@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { fag } from '../../data/fag';
+
+const semestre = ['BM4', 'BM5', 'BM6', 'BM7'];
+const daekket = (f: (typeof fag)[number]) =>
+  f.omraader.filter((e) => e.formler?.length || e.begreber?.length || e.stof?.length || e.links?.length).length;
+const ects = (x: number) => String(x).replace('.', ',');
+---
+<Base title="Fag" description="Fagene i Termiske maskiner og anlæg på maskinmesteruddannelsen med formler, begreber og stoftabeller til hvert eksamensområde.">
+  <p class="label">Termiske maskiner og anlæg</p>
+  <h1>Fag</h1>
+  <p class="lead">
+    De ni TM-fag fra BM4 til BM7. Hvert fag har sine eksamensområder fra undervisningsvejledningen, og under hvert
+    område står det, jeg har samlet til det: formler med regner, begreber, stoftabeller, modeller og noter.
+  </p>
+  {semestre.map((sem) => (
+    <section>
+      <h2 class="label">{sem}</h2>
+      <ul class="cards">
+        {fag.filter((f) => f.semestre.some((s) => s.sem === sem)).map((f) => {
+          const s = f.semestre.find((x) => x.sem === sem)!;
+          return (
+            <li>
+              <h3><a href={`/fag/${f.slug}/`}>{f.navn}</a></h3>
+              <p>{s.del ? `${s.del} · ` : ''}{ects(s.ects)} ECTS</p>
+              <p class="meta">{daekket(f)} af {f.omraader.length} eksamensområder har indhold</p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</Base>

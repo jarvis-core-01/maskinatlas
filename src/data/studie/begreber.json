@@ -1,0 +1,1512 @@
+{
+ "fag": [
+  {
+   "navn": "Centrifugalpumper",
+   "kat": [
+    "Centrifugalpumper"
+   ]
+  },
+  {
+   "navn": "Hydraulik og pneumatik",
+   "kat": [
+    "Hydraulik og pneumatik"
+   ]
+  },
+  {
+   "navn": "Styrke og materialelære",
+   "kat": [
+    "Statik og styrke",
+    "Materialer og korrosion"
+   ]
+  },
+  {
+   "navn": "Vedligeholdsteknik",
+   "kat": [
+    "Strategi og pålidelighed",
+    "Tilstandskontrol (NDE)"
+   ]
+  },
+  {
+   "navn": "Miljøteknik og renseanlæg",
+   "kat": [
+    "Spildevand",
+    "Støj"
+   ]
+  }
+ ],
+ "begreber": [
+  {
+   "id": "loftehojde",
+   "kat": "Centrifugalpumper",
+   "t": "Løftehøjde",
+   "s": "H",
+   "kort": "energi pumpen giver væsken",
+   "d": "Den energi, pumpen tilfører væsken pr. vægtenhed, udtrykt som en højde i meter væskesøjle. Den er uafhængig af væskens densitet – trykstigningen er det ikke.",
+   "f": "Δp = ρ · g · H",
+   "u": "m (mVs)",
+   "se": [
+    "mVs",
+    "pumpekurve",
+    "driftspunkt"
+   ]
+  },
+  {
+   "id": "flow",
+   "kat": "Centrifugalpumper",
+   "t": "Volumenstrøm (flow)",
+   "s": "q_V",
+   "kort": "hvor meget pumpen leverer",
+   "d": "Den væskemængde, pumpen leverer pr. tidsenhed. Måles med flowmåler og sammenholdes med normal drift: et fald kan tyde på tilstopning, slid eller luft.",
+   "u": "m³/h eller m³/s",
+   "se": [
+    "driftspunkt",
+    "pumpekurve"
+   ]
+  },
+  {
+   "id": "pumpekurve",
+   "kat": "Centrifugalpumper",
+   "t": "Pumpekarakteristik",
+   "kort": "pumpens H som funktion af flow",
+   "d": "Producentens kurve, der viser løftehøjden (og ofte virkningsgrad, effekt og NPSH_r) som funktion af flowet ved et bestemt omdrejningstal. Løftehøjden falder, når flowet stiger.",
+   "f": "H ≈ H_0 − a_p · q_V²",
+   "se": [
+    "anlaegskurve",
+    "driftspunkt",
+    "BEP"
+   ]
+  },
+  {
+   "id": "anlaegskurve",
+   "kat": "Centrifugalpumper",
+   "t": "Anlægskarakteristik",
+   "kort": "anlæggets behov for løftehøjde",
+   "d": "Den løftehøjde, anlægget kræver ved et givet flow: den statiske del (geometrisk højde + trykforskel) plus tryktabet, som vokser med flowet i anden. Færre bøjninger, bredere rør og mindre ventiler giver en fladere kurve.",
+   "f": "H = H_st + k_a · q_V²",
+   "se": [
+    "pumpekurve",
+    "driftspunkt",
+    "tryktab",
+    "statisk"
+   ]
+  },
+  {
+   "id": "driftspunkt",
+   "kat": "Centrifugalpumper",
+   "t": "Driftspunkt",
+   "kort": "hvor pumpe- og anlægskurve mødes",
+   "d": "Det punkt, hvor pumpekarakteristikken skærer anlægskarakteristikken – her kører pumpen. Det flytter sig, hvis anlægget ændres (ventil, tilstopning) eller pumpen reguleres.",
+   "f": "q_V = √((H_0 − H_st) / (a_p + k_a))",
+   "se": [
+    "pumpekurve",
+    "anlaegskurve",
+    "BEP"
+   ]
+  },
+  {
+   "id": "BEP",
+   "kat": "Centrifugalpumper",
+   "t": "Bedste virkningsgrad (BEP)",
+   "s": "BEP",
+   "kort": "punktet med højest virkningsgrad",
+   "d": "Best Efficiency Point – det flow, hvor pumpen har den højeste virkningsgrad. Her er kræfterne på pumpehjulet i ligevægt, så pumpen får lang levetid. Langt fra BEP stiger radialkræfter, vibrationer og slid på lejer og tætninger.",
+   "f": "r = q_V / q_BEP",
+   "se": [
+    "driftspunkt",
+    "virkningsgrad",
+    "taetning"
+   ]
+  },
+  {
+   "id": "virkningsgrad",
+   "kat": "Centrifugalpumper",
+   "t": "Virkningsgrad (pumpe)",
+   "s": "η",
+   "kort": "nyttig effekt / tilført effekt",
+   "d": "Forholdet mellem den hydrauliske effekt i væsken og akseleffekten. Samlet består den af hydraulisk, volumetrisk og mekanisk virkningsgrad. For hele aggregatet ganges med motorens virkningsgrad.",
+   "f": "η = P_h / P   ·   η = η_h · η_v · η_m",
+   "se": [
+    "pumpeeffekt",
+    "BEP"
+   ]
+  },
+  {
+   "id": "pumpeeffekt",
+   "kat": "Centrifugalpumper",
+   "t": "Hydraulisk effekt og akseleffekt",
+   "s": "P_h, P",
+   "kort": "effekt i væsken og på akslen",
+   "d": "Den hydrauliske effekt er den effekt, væsken får tilført. Akseleffekten er det, motoren skal levere på akslen – større på grund af tabene i pumpen.",
+   "f": "P_h = ρ · g · q_V · H   ·   P = P_h / η",
+   "u": "W",
+   "se": [
+    "virkningsgrad",
+    "affinitet"
+   ]
+  },
+  {
+   "id": "tryktab",
+   "kat": "Centrifugalpumper",
+   "t": "Tryktab i rør",
+   "s": "H_f",
+   "kort": "tab ved friktion og modstande",
+   "d": "Den løftehøjde, der går tabt til friktion i rørene og i bøjninger, ventiler og indsnævringer. Tabet vokser med hastigheden i anden, så et større rør giver et markant mindre tab.",
+   "f": "H_f = (λ · L / d + Σζ) · v² / (2 · g)",
+   "u": "m",
+   "se": [
+    "lambda",
+    "zeta",
+    "anlaegskurve"
+   ]
+  },
+  {
+   "id": "lambda",
+   "kat": "Centrifugalpumper",
+   "t": "Rørfriktionstal",
+   "s": "λ",
+   "kort": "friktion i et lige rør",
+   "d": "Dimensionsløst tal for friktionen i et lige rør. Afhænger af Reynolds tal og rørets relative ruhed og aflæses i Moody-diagrammet (eller beregnes, fx Colebrook).",
+   "se": [
+    "tryktab",
+    "zeta"
+   ]
+  },
+  {
+   "id": "zeta",
+   "kat": "Centrifugalpumper",
+   "t": "Enkeltmodstand",
+   "s": "ζ",
+   "kort": "tab i bøjning, ventil, indløb",
+   "d": "Modstandstal for en komponent som en bøjning, en ventil eller en indsnævring. Tabet er ζ gange hastighedshøjden.",
+   "f": "H_f = ζ · v² / (2 · g)",
+   "se": [
+    "tryktab",
+    "lambda"
+   ]
+  },
+  {
+   "id": "statisk",
+   "kat": "Centrifugalpumper",
+   "t": "Statisk løftehøjde",
+   "s": "H_st",
+   "kort": "højde + trykforskel uden flow",
+   "d": "Den del af anlæggets behov, der ikke afhænger af flowet: den geometriske højdeforskel mellem væskespejlene plus forskellen i tryk over væskespejlene, omregnet til højde.",
+   "f": "H_st = H_geo + (p_2 − p_1) / (ρ · g)",
+   "u": "m",
+   "se": [
+    "anlaegskurve",
+    "loftehojde"
+   ]
+  },
+  {
+   "id": "kavitation",
+   "kat": "Centrifugalpumper",
+   "t": "Kavitation",
+   "kort": "dampbobler der imploderer",
+   "d": "Hvis trykket i pumpen falder under væskens damptryk, koger væsken og danner dampbobler. Når boblerne når et område med højere tryk, imploderer de og slår materiale løs fra pumpehjulet. Høres som »grus« i pumpen og giver fald i løftehøjde og flow.",
+   "se": [
+    "damptryk",
+    "NPSHa",
+    "NPSHr"
+   ]
+  },
+  {
+   "id": "damptryk",
+   "kat": "Centrifugalpumper",
+   "t": "Damptryk",
+   "s": "p_v",
+   "kort": "trykket hvor væsken koger",
+   "d": "Det tryk, hvor væsken koger ved den aktuelle temperatur. Stiger kraftigt med temperaturen, så varmt vand kaviterer langt lettere end koldt.",
+   "u": "Pa (bar)",
+   "se": [
+    "kavitation",
+    "NPSHa"
+   ]
+  },
+  {
+   "id": "NPSHa",
+   "kat": "Centrifugalpumper",
+   "t": "NPSH til rådighed",
+   "s": "NPSH_a",
+   "kort": "anlæggets sikkerhed mod kokning",
+   "d": "Net Positive Suction Head available: hvor meget trykket ved pumpens sugestuds ligger over damptrykket, regnet i meter. Bestemmes af anlægget – tryk på sugesiden, højde, tab i sugeledningen og temperatur.",
+   "f": "NPSH_a = (p_a − p_v) / (ρ · g) + z_s − H_fs",
+   "u": "m",
+   "se": [
+    "NPSHr",
+    "kavitation",
+    "damptryk"
+   ]
+  },
+  {
+   "id": "NPSHr",
+   "kat": "Centrifugalpumper",
+   "t": "Krævet NPSH",
+   "s": "NPSH_r",
+   "kort": "pumpens krav – fra producenten",
+   "d": "Net Positive Suction Head required: den NPSH, pumpen mindst skal have. Producenten bestemmer den som det punkt, hvor løftehøjden er faldet 3 % på grund af kavitation, så der skal altid være margin.",
+   "f": "M = NPSH_a − NPSH_r > 0 (med margin)",
+   "u": "m",
+   "se": [
+    "NPSHa",
+    "kavitation"
+   ]
+  },
+  {
+   "id": "seriepar",
+   "kat": "Centrifugalpumper",
+   "t": "Serie- og parallelkobling",
+   "kort": "mere tryk eller mere flow",
+   "d": "To pumper i serie lægger løftehøjderne sammen (mere tryk). To pumper i parallel lægger flowet sammen ved samme løftehøjde (mere flow). Den faktiske gevinst afhænger af anlægskarakteristikken.",
+   "f": "Serie: H = H_1 + H_2   ·   Parallel: q_V = q_1 + q_2",
+   "se": [
+    "driftspunkt",
+    "anlaegskurve"
+   ]
+  },
+  {
+   "id": "drovling",
+   "kat": "Centrifugalpumper",
+   "t": "Drøvleregulering",
+   "kort": "ventil der strammer flowet",
+   "d": "Flowet reduceres ved at lukke en ventil, så anlægskarakteristikken bliver stejlere. Enkelt og billigt, men ventilen brænder energi af – pumpen kører med fuld hastighed og løfter mod en kunstig modstand.",
+   "f": "P_tab = ρ · g · q_V · ΔH / η",
+   "se": [
+    "frekvens",
+    "anlaegskurve"
+   ]
+  },
+  {
+   "id": "frekvens",
+   "kat": "Centrifugalpumper",
+   "t": "Frekvensregulering",
+   "kort": "omdrejningstallet styres",
+   "d": "En frekvensomformer ændrer motorens omdrejningstal, så pumpekurven flytter sig. Effekten falder med omdrejningstallet i tredje (affinitetslovene), så det sparer meget energi ved delvis last – omformeren har dog selv et lille tab.",
+   "se": [
+    "affinitet",
+    "drovling"
+   ]
+  },
+  {
+   "id": "affinitet",
+   "kat": "Centrifugalpumper",
+   "t": "Affinitetslovene",
+   "kort": "q ~ n, H ~ n², P ~ n³",
+   "d": "Sammenhængen mellem omdrejningstal og ydelse for samme pumpe: flowet følger omdrejningstallet, løftehøjden følger det i anden og effekten i tredje. Gælder langs en affinitetsparabel gennem origo.",
+   "f": "q_2/q_1 = n_2/n_1   ·   H_2/H_1 = (n_2/n_1)²   ·   P_2/P_1 = (n_2/n_1)³",
+   "se": [
+    "frekvens",
+    "pumpeeffekt"
+   ]
+  },
+  {
+   "id": "nq",
+   "kat": "Centrifugalpumper",
+   "t": "Specifikt omdrejningstal",
+   "s": "n_q",
+   "kort": "pumpehjulets type",
+   "d": "Et nøgletal, der beskriver pumpehjulets form ved BEP: lavt n_q = radialhjul til stor løftehøjde og lille flow, højt n_q = aksialhjul til stort flow og lille løftehøjde.",
+   "f": "n_q = n · √q_V / H^0,75",
+   "se": [
+    "BEP"
+   ]
+  },
+  {
+   "id": "taetning",
+   "kat": "Centrifugalpumper",
+   "t": "Akseltætning (pakdåse / mekanisk tætning)",
+   "kort": "tætner hvor akslen går ud",
+   "d": "Tætningen hvor akslen går gennem pumpehuset. En pakdåse skal dryppe lidt for at blive kølet og smurt og slides over tid. En mekanisk tætning (glideringstætning) er tæt, men tåler ikke tørløb. Drift langt fra BEP giver akselbøjning og slid på tætningen.",
+   "se": [
+    "BEP"
+   ]
+  },
+  {
+   "id": "mVs",
+   "kat": "Centrifugalpumper",
+   "t": "Meter vandsøjle",
+   "s": "mVs",
+   "kort": "tryk som højde af vand",
+   "d": "Tryk udtrykt som højden af en vandsøjle. 10 mVs svarer til ca. 1 bar (ved vand: 1 mVs ≈ 9,81 kPa).",
+   "f": "p = ρ · g · h",
+   "u": "m",
+   "se": [
+    "loftehojde"
+   ]
+  },
+  {
+   "id": "pumpefejl",
+   "kat": "Centrifugalpumper",
+   "t": "Nøgleværdier ved fejlfinding",
+   "kort": "flow, tryk og strømforbrug",
+   "d": "Tre målinger fortæller det meste om pumpens tilstand: flowet (leverer den det, den plejer?), trykket på suge- og trykside (løftehøjde og driftspunkt, kavitationsrisiko) og motorens strømforbrug (belastning). Dertil lyde, vibrationer, lejer og opretning af koblingen.",
+   "se": [
+    "flow",
+    "driftspunkt",
+    "kavitation"
+   ]
+  },
+  {
+   "id": "hyd-tryk",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Tryk og flow i hydraulik",
+   "s": "p, q_V",
+   "kort": "tryk giver kraft, flow giver fart",
+   "d": "I et hydraulisk anlæg bestemmer trykket, hvor stor kraft en cylinder kan give, og flowet bestemmer, hvor hurtigt den bevæger sig. Trykket opstår først, når noget gør modstand – pumpen leverer flow, belastningen skaber trykket.",
+   "f": "F = p · A · η   ·   v = q_V / A   ·   P = p · q_V",
+   "se": [
+    "cylinder",
+    "hydpumpe",
+    "trykbegr"
+   ]
+  },
+  {
+   "id": "cylinder",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Hydraulikcylinder",
+   "kort": "lineær bevægelse og kraft",
+   "d": "Omsætter tryk og flow til en lineær bevægelse. Dobbeltvirkende: tryk på begge sider af stemplet. Enkeltvirkende: tryk på én side og retur med fjeder eller last. Ved indskud virker trykket kun på ringarealet, så kraften er mindre og farten større.",
+   "f": "Udskud: F = p · π · D² / 4 · η   ·   Indskud: F = p · π/4 · (D² − d²) · η",
+   "se": [
+    "arealforhold",
+    "difkobling",
+    "hyd-tryk"
+   ]
+  },
+  {
+   "id": "arealforhold",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Arealforhold",
+   "s": "φ",
+   "kort": "stempelareal / ringareal",
+   "d": "Forholdet mellem stempelarealet og ringarealet i en cylinder. Det bestemmer forskellen i kraft og hastighed mellem ud- og indskud – og kan give trykforstærkning på stangsiden, hvis udløbet lukkes.",
+   "f": "φ = D² / (D² − d²)   ·   p_r = p_s · φ",
+   "se": [
+    "cylinder",
+    "difkobling"
+   ]
+  },
+  {
+   "id": "difkobling",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Differentialkobling",
+   "kort": "hurtigt udskud med returolien",
+   "d": "Olien fra stangsiden ledes tilbage til stempelsiden under udskud. Så bevæger cylinderen sig hurtigere (som om arealet kun var stangens), men kraften bliver tilsvarende mindre.",
+   "f": "v = q_V / (π · d² / 4)",
+   "se": [
+    "cylinder",
+    "arealforhold"
+   ]
+  },
+  {
+   "id": "hydpumpe",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Hydraulikpumpe (fortrængningspumpe)",
+   "s": "V_g",
+   "kort": "leverer et fast volumen pr. omdrejning",
+   "d": "Hydraulikpumper er fortrængningspumper: tandhjuls-, vinge- (rotary vane) og stempelpumper. De leverer et næsten fast volumen pr. omdrejning (slagvolumenet V_g) uanset trykket – derfor skal anlægget have en trykbegrænsningsventil.",
+   "f": "q_V = V_g · n · η_v   ·   P = q_V · p / η_t",
+   "se": [
+    "hydvirk",
+    "trykbegr",
+    "hydmotor"
+   ]
+  },
+  {
+   "id": "hydvirk",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Virkningsgrader i hydraulik",
+   "s": "η_v, η_hm, η_t",
+   "kort": "lækage- og friktionstab",
+   "d": "Den volumetriske virkningsgrad η_v viser tab ved intern lækage (slid giver lavere η_v og mindre flow). Den hydraulisk-mekaniske η_hm viser friktionstab. Totalvirkningsgraden er produktet. Alle tab bliver til varme i olien.",
+   "f": "η_t = η_v · η_hm   ·   η_v = q_V / (V_g · n)   ·   Φ = P · (1 − η_t)",
+   "se": [
+    "hydpumpe",
+    "lakage"
+   ]
+  },
+  {
+   "id": "hydmotor",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Hydraulikmotor",
+   "kort": "roterende bevægelse fra olie",
+   "d": "Det modsatte af en pumpe: olietryk og flow omsættes til moment og omdrejninger. Momentet følger trykfaldet over motoren, omdrejningstallet følger flowet. Pumpe + motor i lukket kreds kaldes en hydrostatisk transmission.",
+   "f": "M = V_g · Δp · η_hm / (2π)   ·   n = q_V · η_v / V_g",
+   "se": [
+    "hydpumpe",
+    "hydvirk"
+   ]
+  },
+  {
+   "id": "trykbegr",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Trykbegrænsningsventil",
+   "kort": "beskytter mod overtryk",
+   "d": "Åbner til tank, når trykket overstiger fjederens indstilling, og begrænser dermed det højeste tryk i anlægget. Den arbejder fx, når en cylinder står i yderposition, eller belastningen er for stor – så bliver energien til varme.",
+   "se": [
+    "hydpumpe",
+    "hyd-tryk"
+   ]
+  },
+  {
+   "id": "retningsventil",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Retningsventil",
+   "s": "4/3",
+   "kort": "styrer hvor olien løber hen",
+   "d": "Ventil, der bestemmer flowets vej, fx en 4/3-ventil: 4 tilslutninger (P, T, A, B) og 3 stillinger (ud, stop, ind). Betjenes manuelt, med magnetspole eller med pilottryk.",
+   "se": [
+    "cylinder"
+   ]
+  },
+  {
+   "id": "akkumulator",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Akkumulator",
+   "s": "p_0",
+   "kort": "lager af olie under tryk",
+   "d": "Beholder med en gaspude (kvælstof) bag en blære, membran eller et stempel. Den optager olie under tryk og afgiver den igen, når der skal bruges meget flow i kort tid, eller den dæmper trykstød. Forfyldningstrykket p_0 sættes lidt under det laveste arbejdstryk.",
+   "f": "p_0 = f_p · p_1   ·   ΔV = V_0 · p_0 · (1/p_1 − 1/p_2)   (isoterm)",
+   "se": [
+    "hyd-tryk"
+   ]
+  },
+  {
+   "id": "viskositet",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Viskositet",
+   "s": "ν",
+   "kort": "hvor tyktflydende olien er",
+   "d": "Oliens indre friktion. Høj viskositet = tyktflydende: større tryktab, træg start, mere varme. Lav viskositet = tyndtflydende: mere intern lækage og slid. Viskositeten falder, når olien bliver varm. ISO VG 46 = 46 cSt ved 40 °C.",
+   "u": "mm²/s (cSt)",
+   "se": [
+    "olieanalyse",
+    "oliealdring"
+   ]
+  },
+  {
+   "id": "renhed",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Oliens renhed og filtre",
+   "s": "β",
+   "kort": "partikler slider komponenterne",
+   "d": "De fleste fejl i hydraulik skyldes forurenet olie. Renheden angives med en ISO 4406-kode (antal partikler pr. størrelse). Et filters betaværdi β er partikler før delt med partikler efter filteret – β = 200 betyder, at 99,5 % holdes tilbage. Et bypass-filter renser olien kontinuerligt.",
+   "f": "β = N_f / N_e   ·   η_f = 1 − 1/β",
+   "se": [
+    "olieanalyse",
+    "lakage"
+   ]
+  },
+  {
+   "id": "olieanalyse",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Olieanalyse",
+   "kort": "oliens tilstand fra en prøve",
+   "d": "En olieprøve viser: syretal (TAN, mg KOH/g – højt = olien er nedbrudt), viskositet (for høj eller lav), metalindhold (slid i komponenterne) og vandindhold (korrosion og dårlig smøring). Tages med fast interval, så udviklingen kan følges.",
+   "se": [
+    "viskositet",
+    "renhed",
+    "oliealdring"
+   ]
+  },
+  {
+   "id": "oliealdring",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Olietemperatur og ældning",
+   "kort": "10 °C varmere halverer levetiden",
+   "d": "Stigende olietemperatur tyder på friktion, intern lækage eller dårlig køling. Varm olie ældes (oxiderer) hurtigere: som tommelfingerregel halveres levetiden for hver 10 °C over den normale driftstemperatur.",
+   "f": "L = L_0 · 2^((T_0 − T) / 10)",
+   "se": [
+    "viskositet",
+    "hydvirk"
+   ]
+  },
+  {
+   "id": "lakage",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Intern lækage",
+   "kort": "olie der smutter forbi",
+   "d": "Olie, der løber forbi slidte tætninger, stempler eller ventilsæder i stedet for at udføre arbejde. Tegn: cylinderen kører langsomt eller synker, flowet falder, temperaturen stiger. Ekstern lækage ses som olie uden på anlægget.",
+   "se": [
+    "hydvirk",
+    "oliealdring"
+   ]
+  },
+  {
+   "id": "styremaskine",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Styremaskinetest (SOLAS)",
+   "kort": "35° til 30° modsat side på 28 s",
+   "d": "SOLAS kræver, at hovedstyremaskinen kan dreje roret fra 35° til den ene side til 30° til den anden side på højst 28 s. Tiden måles og sammenlignes gennem skibets levetid – en stigende tid er tegn på slid eller lækage.",
+   "u": "s",
+   "se": [
+    "lakage"
+   ]
+  },
+  {
+   "id": "trykluftkval",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Trykluftkvalitet og trykdugpunkt",
+   "kort": "tør og ren luft",
+   "d": "Når luft komprimeres, kondenserer vanddampen. Vand i trykluft giver korrosion og frost, så det fjernes med vandudskiller, aftapning af tanke og køle- eller adsorptionstørrer. Trykdugpunktet er den temperatur, hvor vandet begynder at kondensere ved arbejdstrykket.",
+   "f": "x = 0,622 · p_s / (p − p_s)",
+   "se": [
+    "normalliter",
+    "trykluftlaek"
+   ]
+  },
+  {
+   "id": "normalliter",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Normalliter (fri luft)",
+   "s": "q_N",
+   "kort": "luftmængde ved atmosfæretryk",
+   "d": "Luftforbrug angives som fri luft ved atmosfæretryk, så kompressorer og forbrugere kan sammenlignes. Komprimeret luft fylder mindre – derfor ganges med trykforholdet.",
+   "f": "q_N = q_V · (p + p_a) / p_a",
+   "se": [
+    "trykluftlaek"
+   ]
+  },
+  {
+   "id": "trykluftlaek",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Lækage i trykluftanlæg",
+   "kort": "stigende driftstimer på kompressoren",
+   "d": "Lækager er det største tab i trykluftanlæg. Tegn: kompressoren kører flere timer eller oftere. Findes med lækagesøgespray eller ultralyd – start ved koblinger, samlinger og slanger i bevægelse. Mængden kan måles med beholdermetoden.",
+   "f": "q_L = V · (p_1 − p_2) / (p_a · t)",
+   "se": [
+    "normalliter",
+    "trykluftkval"
+   ]
+  },
+  {
+   "id": "trykforhold",
+   "kat": "Hydraulik og pneumatik",
+   "t": "Trykforhold og flertrinskompression",
+   "s": "π",
+   "kort": "slut- / starttryk",
+   "d": "Forholdet mellem kompressorens afgangs- og sugetryk. Et højt trykforhold giver høj sluttemperatur og lav volumetrisk virkningsgrad, så der bruges flere trin med mellemkøling. Mindst arbejde, når mellemtrykket er det geometriske gennemsnit.",
+   "f": "π = p_2 / p_1   ·   p_m = √(p_1 · p_2)",
+   "se": [
+    "normalliter"
+   ]
+  },
+  {
+   "id": "ligevaegt",
+   "kat": "Statik og styrke",
+   "t": "Ligevægtsbetingelser",
+   "kort": "summen af kræfter og momenter er nul",
+   "d": "Et legeme i hvile er i ligevægt: summen af alle vandrette kræfter, alle lodrette kræfter og alle momenter om et vilkårligt punkt er nul. Bruges til at finde reaktionerne.",
+   "f": "ΣF_x = 0   ·   ΣF_y = 0   ·   ΣM = 0",
+   "se": [
+    "reaktioner",
+    "snitkraefter"
+   ]
+  },
+  {
+   "id": "reaktioner",
+   "kat": "Statik og styrke",
+   "t": "Reaktioner (understøtningskræfter)",
+   "s": "R_A, R_B",
+   "kort": "kræfterne fra understøtningerne",
+   "d": "De kræfter, understøtningerne giver tilbage på konstruktionen (aktion = reaktion). Findes med ligevægtsbetingelserne, før snitkræfterne kan bestemmes.",
+   "f": "R_A = F · b / L",
+   "u": "N",
+   "se": [
+    "ligevaegt",
+    "snitkraefter"
+   ]
+  },
+  {
+   "id": "snitkraefter",
+   "kat": "Statik og styrke",
+   "t": "Snitkræfter og N-, V- og M-kurver",
+   "s": "N, V, M",
+   "kort": "kræfterne inde i bjælken",
+   "d": "Lægger man et snit i bjælken, skal der virke en normalkraft N, en forskydningskraft V (i bogen Q) og et bøjningsmoment M for at holde den del i ligevægt. Kurverne viser dem langs bjælken – det største moment bestemmer profilet. Egenvægt giver en skrå V-kurve og en buet M-kurve.",
+   "f": "M_b = F · L / 4  (punktlast midt)   ·   M_b = q · L² / 8  (jævn last)",
+   "se": [
+    "reaktioner",
+    "boejning"
+   ]
+  },
+  {
+   "id": "spaending",
+   "kat": "Statik og styrke",
+   "t": "Normal- og forskydningsspænding",
+   "s": "σ, τ",
+   "kort": "kraft pr. areal",
+   "d": "Spænding er kraft pr. areal. Normalspændingen σ står vinkelret på snittet (træk eller tryk), forskydningsspændingen τ ligger i snittet (fx i en bolt eller en svejsesøm).",
+   "f": "σ = F / A   ·   τ = F / A",
+   "u": "MPa (N/mm²)",
+   "se": [
+    "hooke",
+    "flyde",
+    "sikkerhed"
+   ]
+  },
+  {
+   "id": "hooke",
+   "kat": "Statik og styrke",
+   "t": "Tøjning og Hookes lov",
+   "s": "ε, E",
+   "kort": "spænding ∝ tøjning",
+   "d": "Tøjningen er den relative forlængelse. Inden for det elastiske område er spænding og tøjning proportionale; konstanten er elasticitetsmodulet E – for stål ca. 210 000 MPa. Et højt E giver lille forlængelse.",
+   "f": "ε = ΔL / L_0   ·   σ = E · ε   ·   ΔL = F · L / (E · A)",
+   "u": "MPa",
+   "se": [
+    "traekproeve",
+    "flyde"
+   ]
+  },
+  {
+   "id": "flyde",
+   "kat": "Statik og styrke",
+   "t": "Flydespænding og brudstyrke",
+   "s": "R_e, R_m",
+   "kort": "hvornår stålet giver efter og brister",
+   "d": "Flydespændingen R_e (f_y) er spændingen, hvor materialet begynder at få blivende deformation – den nedre flydespænding bruges ved dimensionering. Brudstyrken R_m er den største spænding i trækprøven. S235 har R_e = 235 MPa.",
+   "f": "σ_till = R_e / n",
+   "u": "MPa",
+   "se": [
+    "traekproeve",
+    "sikkerhed",
+    "hooke"
+   ]
+  },
+  {
+   "id": "sikkerhed",
+   "kat": "Statik og styrke",
+   "t": "Sikkerhedsfaktor og partialkoefficient",
+   "s": "n, γ_M0",
+   "kort": "margin mod svigt",
+   "d": "Sikkerhedsfaktoren n er forholdet mellem materialets styrke og den aktuelle spænding. I Eurocode-metoden bruges i stedet partialkoefficienter: lasten ganges op, og materialets styrke divideres med γ_M0.",
+   "f": "n = R_e / σ   ·   σ ≤ f_y / γ_M0",
+   "se": [
+    "last",
+    "flyde"
+   ]
+  },
+  {
+   "id": "last",
+   "kat": "Statik og styrke",
+   "t": "Karakteristisk og regningsmæssig last",
+   "s": "F_Ed",
+   "kort": "lasten før og efter sikkerhedstillæg",
+   "d": "Den karakteristiske last er den forventede last. Den regningsmæssige last F_Ed er den karakteristiske last ganget med en partialkoefficient – det er den, konstruktionen dimensioneres efter.",
+   "u": "N",
+   "se": [
+    "sikkerhed"
+   ]
+  },
+  {
+   "id": "boejning",
+   "kat": "Statik og styrke",
+   "t": "Bøjningsspænding og modstandsmoment",
+   "s": "σ_b, W",
+   "kort": "spænding i en bøjet bjælke",
+   "d": "Ved bøjning er spændingen størst i yderfibrene. Modstandsmomentet W er en tværsnitskonstant, der fortæller hvor godt profilet modstår bøjning – det findes i profiltabellen (fx IPE) eller beregnes som I / e.",
+   "f": "σ_b = M_b / W   ·   W = I / e   ·   W_rekt = b · h² / 6",
+   "u": "MPa, mm³",
+   "se": [
+    "inerti",
+    "snitkraefter",
+    "profiler"
+   ]
+  },
+  {
+   "id": "inerti",
+   "kat": "Statik og styrke",
+   "t": "Inertimoment og Steiners sætning",
+   "s": "I",
+   "kort": "tværsnittets stivhed",
+   "d": "Inertimomentet (arealmomentet) beskriver, hvor stift et tværsnit er mod bøjning – materiale langt fra tyngdeaksen tæller meget. Steiners sætning flytter inertimomentet til en anden akse.",
+   "f": "I_rekt = b · h³ / 12   ·   I = I_0 + A · a²",
+   "u": "mm⁴",
+   "se": [
+    "boejning",
+    "nedboejning"
+   ]
+  },
+  {
+   "id": "nedboejning",
+   "kat": "Statik og styrke",
+   "t": "Nedbøjning",
+   "s": "f",
+   "kort": "hvor meget bjælken synker",
+   "d": "Bjælkens udbøjning under last. Den afhænger af E·I – en større profil (fx IPE180 frem for IPE160) bøjer mindre. For stor nedbøjning kan skade andre bygningsdele, selv om styrken er i orden.",
+   "f": "f = F · L³ / (48 · E · I)  (punktlast midt)   ·   f_till = L / n_f",
+   "u": "mm",
+   "se": [
+    "inerti",
+    "boejning"
+   ]
+  },
+  {
+   "id": "vridning",
+   "kat": "Statik og styrke",
+   "t": "Vridning",
+   "s": "τ, M_v",
+   "kort": "aksler der drejes",
+   "d": "En aksel, der overfører et moment, bliver vredet. Forskydningsspændingen er størst i overfladen og bestemmes af det polære modstandsmoment W_p.",
+   "f": "τ = M_v / W_p   ·   W_p = π · d³ / 16   ·   φ = M_v · L / (G · I_p)",
+   "u": "MPa",
+   "se": [
+    "vonmises",
+    "spaending"
+   ]
+  },
+  {
+   "id": "vonmises",
+   "kat": "Statik og styrke",
+   "t": "Sammensat spænding (von Mises)",
+   "s": "σ_e",
+   "kort": "bøjning og vridning samtidig",
+   "d": "Når et emne både bøjes og vrides (fx en aksel), samles spændingerne til én ækvivalent spænding, der sammenlignes med flydespændingen.",
+   "f": "σ_e = √(σ² + 3 · τ²)",
+   "u": "MPa",
+   "se": [
+    "vridning",
+    "boejning",
+    "flyde"
+   ]
+  },
+  {
+   "id": "knaek",
+   "kat": "Statik og styrke",
+   "t": "Søjleknækning",
+   "s": "F_k, λ",
+   "kort": "slanke trykstænger bøjer ud",
+   "d": "En slank trykstang svigter ved at bøje ud til siden, længe før materialet flyder. Eulers formel giver knæklasten; slankhedsforholdet afgør, om knækning eller flydning er dimensionerende.",
+   "f": "F_k = π² · E · I / L_k²   ·   λ = L_k / √(I / A)",
+   "u": "N",
+   "se": [
+    "inerti",
+    "flyde"
+   ]
+  },
+  {
+   "id": "udmatning",
+   "kat": "Statik og styrke",
+   "t": "Udmattelse",
+   "kort": "brud efter mange lastskift",
+   "d": "Gentagne lastskift kan give brud ved spændinger langt under flydespændingen. Revnen starter typisk ved et kærv (hul, skarpt hjørne, svejsning) og vokser for hver cyklus.",
+   "f": "σ_a = σ_D · k_o · k_s / (β_k · n)",
+   "se": [
+    "flyde",
+    "brudtyper"
+   ]
+  },
+  {
+   "id": "termsp",
+   "kat": "Statik og styrke",
+   "t": "Termisk spænding",
+   "kort": "fastholdt emne der varmes op",
+   "d": "Et emne, der ikke kan udvide sig frit, får en spænding, når temperaturen ændres. Vigtigt for rør, bolte og konstruktioner med store temperaturforskelle.",
+   "f": "σ = E · α · ΔT",
+   "u": "MPa",
+   "se": [
+    "hooke"
+   ]
+  },
+  {
+   "id": "profiler",
+   "kat": "Statik og styrke",
+   "t": "Stålprofiler (IPE, HEB)",
+   "kort": "standardbjælker med tabelværdier",
+   "d": "Valsede standardprofiler. IPE er smalle I-profiler til bjælker, HE-profiler (HEA, HEB) er bredflangede og bruges ofte til søjler. Profiltabellen giver areal, I, W og egenvægt.",
+   "se": [
+    "boejning",
+    "inerti"
+   ]
+  },
+  {
+   "id": "traekproeve",
+   "kat": "Materialer og korrosion",
+   "t": "Trækprøve og arbejdskurve",
+   "kort": "spænding-tøjnings-kurven",
+   "d": "En prøvestang trækkes til brud. Arbejdskurven viser først et elastisk område (retlinjet – hældningen er E), så flydning med blivende forlængelse, derefter deformationshærdning op til brudstyrken og til sidst indsnøring og brud. Giver E, R_e, R_m og brudforlængelse.",
+   "f": "A = (L_u − L_0) / L_0   ·   Z = (S_0 − S_u) / S_0",
+   "se": [
+    "hooke",
+    "flyde"
+   ]
+  },
+  {
+   "id": "slagsejhed",
+   "kat": "Materialer og korrosion",
+   "t": "Slagsejhed (Charpy)",
+   "s": "KV",
+   "kort": "evne til at tåle slag",
+   "d": "Et pendul slår en kærvet prøve over, og den energi, der bruges, måles. Viser om materialet er sejt eller sprødt – lav temperatur og højt kulstofindhold giver sprødere brud.",
+   "f": "KV = m · g · (h_1 − h_2)",
+   "u": "J",
+   "se": [
+    "brudtyper",
+    "haardhed"
+   ]
+  },
+  {
+   "id": "haardhed",
+   "kat": "Materialer og korrosion",
+   "t": "Hårdhedsprøvning",
+   "s": "HB, HV, HRC",
+   "kort": "modstand mod indtrykning",
+   "d": "Et hårdt legeme presses ned i overfladen. Brinell (kugle) og Vickers (diamantpyramide) måler aftrykkets størrelse; Rockwell måler indtrængningsdybden. Bruges til at kontrollere hærdning og svejsninger – og giver et skøn over brudstyrken.",
+   "f": "R_m ≈ 3,4 · HB  (stål)",
+   "se": [
+    "slagsejhed",
+    "traekproeve"
+   ]
+  },
+  {
+   "id": "brudtyper",
+   "kat": "Materialer og korrosion",
+   "t": "Sejt og sprødt brud",
+   "kort": "deformeres eller knækker",
+   "d": "Ved et sejt brud deformeres metallet kraftigt først – det giver en advarsel. Et sprødt brud sker pludseligt uden deformation. Kulde, højt kulstofindhold og kærve øger risikoen for sprødt brud.",
+   "se": [
+    "slagsejhed",
+    "udmatning"
+   ]
+  },
+  {
+   "id": "cev",
+   "kat": "Materialer og korrosion",
+   "t": "Kulstofækvivalent (svejsbarhed)",
+   "s": "CEV",
+   "kort": "risiko for hærdning ved svejsning",
+   "d": "Et samlet mål for stålets indhold af kulstof og legeringselementer. Jo højere CEV, jo større risiko for hårde, sprøde zoner og revner ved svejsning – over ca. 0,45 skal der typisk forvarmes.",
+   "f": "CEV = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15",
+   "u": "%",
+   "se": [
+    "brudtyper"
+   ]
+  },
+  {
+   "id": "korrosion",
+   "kat": "Materialer og korrosion",
+   "t": "Korrosion",
+   "kort": "metal der nedbrydes",
+   "d": "Kemisk korrosion sker uden vand, oftest ved høj temperatur. Elektrokemisk korrosion kræver en elektrolyt (strømledende væske) og ilt: jern afgiver elektroner, bliver til ioner og danner rust. Jern får et porøst oxidlag; aluminium og rustfrit stål et tæt, beskyttende lag.",
+   "f": "CR = Δm / (ρ · A · t)   ·   t_rest = (s − s_min) / CR",
+   "se": [
+    "grubetaering",
+    "katodisk",
+    "korrklasse"
+   ]
+  },
+  {
+   "id": "grubetaering",
+   "kat": "Materialer og korrosion",
+   "t": "Grubetæring",
+   "kort": "dyb, skjult tæring i et punkt",
+   "d": "Korrosionen samles i et lille punkt (fx ved en urenhed eller en skade i oxidlaget) og graver sig dybt ned. Den kan være skjult og mindske godstykkelsen, så en bærende konstruktion svigter uden synligt varsel.",
+   "se": [
+    "korrosion"
+   ]
+  },
+  {
+   "id": "katodisk",
+   "kat": "Materialer og korrosion",
+   "t": "Katodisk beskyttelse og galvanisering",
+   "kort": "et mindre ædelt metal ofres",
+   "d": "Et mindre ædelt metal (zink, aluminium, magnesium) forbindes med stålet og afgiver elektroner, så stålet ikke korroderer – offeranoden tæres i stedet. Galvanisering (zinklag) virker på samme måde. Andre metoder: oliefilm, maling/lak og anodisering af aluminium.",
+   "f": "m = I · t / (C_a · u)",
+   "se": [
+    "korrosion"
+   ]
+  },
+  {
+   "id": "korrklasse",
+   "kat": "Materialer og korrosion",
+   "t": "Korrosivitetsklasser",
+   "kort": "hvor aggressivt miljøet er",
+   "d": "Miljøet deles i klasser fra C1 (tørt indendørs) til C5/CX (kyst og offshore med salt). Saltvand er en bedre elektrolyt end rent vand, så tæringen går hurtigere ved kysten – det bestemmer valget af overfladebehandling.",
+   "se": [
+    "korrosion",
+    "katodisk"
+   ]
+  },
+  {
+   "id": "vedligehold",
+   "kat": "Strategi og pålidelighed",
+   "t": "Vedligehold",
+   "kort": "holde anlægget funktionsdygtigt",
+   "d": "Alt det tekniske og administrative arbejde, der holder et anlæg i stand til at gøre sit arbejde, eller som sætter det i stand igen efter en fejl. Målet er høj tilgængelighed og pålidelighed til de lavest mulige samlede omkostninger.",
+   "se": [
+    "korrigerende",
+    "forebyggende",
+    "tilstandsbaseret"
+   ]
+  },
+  {
+   "id": "korrigerende",
+   "kat": "Strategi og pålidelighed",
+   "t": "Korrigerende vedligehold",
+   "kort": "reparation efter havari",
+   "d": "Vedligehold, der først udføres, når fejlen er sket (»kør til havari«). Billigt at planlægge, men giver uplanlagte stop, ventetid på reservedele og risiko for følgeskader og personskade.",
+   "se": [
+    "forebyggende",
+    "tilstandsbaseret",
+    "mtbf"
+   ]
+  },
+  {
+   "id": "forebyggende",
+   "kat": "Strategi og pålidelighed",
+   "t": "Forebyggende (periodisk) vedligehold",
+   "kort": "udskiftning efter fast interval",
+   "d": "Komponenter efterses eller skiftes efter et fast interval (driftstimer eller kalendertid), uanset tilstand. Forhindrer mange havarier, men skifter også dele, der kunne have holdt længere.",
+   "se": [
+    "korrigerende",
+    "tilstandsbaseret"
+   ]
+  },
+  {
+   "id": "tilstandsbaseret",
+   "kat": "Strategi og pålidelighed",
+   "t": "Tilstandsbaseret vedligehold",
+   "kort": "indgreb når målinger viser fejl",
+   "d": "Anlæggets tilstand overvåges (vibration, termografi, olieanalyse …), og der gribes ind, når målingerne viser en begyndende fejl – før havari. Gør det muligt at bestille dele og planlægge reparationen. NDE er grundlaget.",
+   "se": [
+    "pf",
+    "nde",
+    "vibration"
+   ]
+  },
+  {
+   "id": "pf",
+   "kat": "Strategi og pålidelighed",
+   "t": "P-F-interval",
+   "s": "PF",
+   "kort": "fra opdaget fejl til havari",
+   "d": "Tiden fra en fejl kan opdages (P = potentiel fejl) til komponenten svigter (F = funktionsfejl). Inspektionsintervallet skal være kortere end P-F-intervallet – typisk det halve eller mindre – så fejlen fanges i tide.",
+   "f": "T_i = PF / n",
+   "u": "tid",
+   "se": [
+    "tilstandsbaseret",
+    "nde"
+   ]
+  },
+  {
+   "id": "mtbf",
+   "kat": "Strategi og pålidelighed",
+   "t": "MTBF, MTTR og MWT",
+   "s": "MTBF",
+   "kort": "drifts-, reparations- og ventetid",
+   "d": "MTBF (mean time between failures) er den gennemsnitlige driftstid mellem fejl – høj MTBF = høj pålidelighed. MTTR (mean time to repair) er tiden til fejlfinding og reparation. MWT (mean waiting time) er ventetid på dele og folk. Kendes fejlen på forhånd, falder MTTR og MWT.",
+   "f": "MTBF = t_drift / n_f   ·   λ_f = 1 / MTBF",
+   "u": "h",
+   "se": [
+    "tilgaengelighed",
+    "paalidelighed"
+   ]
+  },
+  {
+   "id": "tilgaengelighed",
+   "kat": "Strategi og pålidelighed",
+   "t": "Tilgængelighed",
+   "s": "A",
+   "kort": "andel af tiden anlægget kan køre",
+   "d": "Den andel af tiden, anlægget er klar til drift. Øges ved at gøre MTBF længere (færre fejl) og MTTR kortere (hurtigere reparation).",
+   "f": "A = MTBF / (MTBF + MTTR)",
+   "u": "%",
+   "se": [
+    "mtbf",
+    "oee"
+   ]
+  },
+  {
+   "id": "paalidelighed",
+   "kat": "Strategi og pålidelighed",
+   "t": "Pålidelighed og redundans",
+   "s": "R",
+   "kort": "sandsynlighed for at det virker",
+   "d": "Sandsynligheden for, at en komponent virker uden fejl i en given tid. I serie skal alle virke, så pålideligheden falder; i parallel (redundans) er én nok, så den stiger kraftigt.",
+   "f": "R = e^(−t / MTBF)   ·   Serie: R = R_1 · R_2   ·   Parallel: R = 1 − (1 − R_1)(1 − R_2)",
+   "se": [
+    "mtbf"
+   ]
+  },
+  {
+   "id": "oee",
+   "kat": "Strategi og pålidelighed",
+   "t": "OEE (samlet udstyrseffektivitet)",
+   "s": "OEE",
+   "kort": "tilgængelighed × ydelse × kvalitet",
+   "d": "Et nøgletal for, hvor godt et anlæg udnyttes: den planlagte tid ganget ned med tab fra stop (tilgængelighed), langsom drift (ydelse) og kassation (kvalitet).",
+   "f": "OEE = A · P · Q",
+   "u": "%",
+   "se": [
+    "tilgaengelighed"
+   ]
+  },
+  {
+   "id": "fmea",
+   "kat": "Strategi og pålidelighed",
+   "t": "FMEA og risikotal",
+   "s": "RPN",
+   "kort": "prioritering af fejlmuligheder",
+   "d": "Fejltilstands- og effektanalyse: for hver mulig fejl vurderes alvor (S), hyppighed (O) og hvor svær den er at opdage (D). Produktet (RPN) viser, hvor vedligeholdet gør mest gavn. Et simpelt risikotal er alvor × sandsynlighed.",
+   "f": "RPN = S · O · D   ·   R = S · K",
+   "se": [
+    "vedligehold"
+   ]
+  },
+  {
+   "id": "nedetid",
+   "kat": "Strategi og pålidelighed",
+   "t": "Nedetid",
+   "kort": "tid hvor anlægget står stille",
+   "d": "Den tid, anlægget ikke kan producere. Uplanlagt nedetid er dyr: tabt produktion plus reparation, ofte med ekstra omkostninger til hastelevering og overtid.",
+   "f": "K = t · (k_p + k_r)",
+   "u": "h, kr",
+   "se": [
+    "tilgaengelighed",
+    "mtbf"
+   ]
+  },
+  {
+   "id": "nde",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "NDE (ikke-destruktiv evaluering)",
+   "s": "NDE",
+   "kort": "undersøgelse uden at ødelægge",
+   "d": "Metoder til at undersøge materialer og komponenter uden at beskadige dem. Dynamiske metoder på bevægelige dele: vibrationsanalyse. Statiske metoder: termografi, ultralyd, hvirvelstrøm, penetrant, magnetpulver og endoskopi.",
+   "se": [
+    "tilstandsbaseret",
+    "vibration",
+    "termografi"
+   ]
+  },
+  {
+   "id": "vibration",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Vibrationsmåling (RMS)",
+   "s": "v_rms",
+   "kort": "hvor meget maskinen ryster",
+   "d": "Vibrationshastigheden måles med et (piezoelektrisk) accelerometer på lejehuset og angives som RMS i mm/s – et mål for vibrationernes energi. Stigende RMS tyder på ubalance, opretningsfejl eller lejeskader. Sensoren bør monteres fast (gevind); en magnet kan give fejlmålinger.",
+   "f": "v_rms = v_p / √2   ·   v = 2π · f · s",
+   "u": "mm/s",
+   "se": [
+    "frekvensanalyse",
+    "ubalance",
+    "lejefrekvens"
+   ]
+  },
+  {
+   "id": "frekvensanalyse",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Frekvensanalyse (FFT)",
+   "kort": "hvilke frekvenser vibrerer",
+   "d": "Vibrationssignalet deles op i frekvenser. Toppe ved bestemte frekvenser peger på bestemte fejl: 1× omdrejningsfrekvensen = ubalance, 2× = ofte opretningsfejl, lejefrekvenser = lejeskade, tandindgreb = gearfejl.",
+   "f": "f_1 = n   ·   GMF = z · n   ·   BPF = z_s · n",
+   "u": "Hz",
+   "se": [
+    "envelope",
+    "lejefrekvens",
+    "ubalance"
+   ]
+  },
+  {
+   "id": "envelope",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Envelope-spektrum",
+   "kort": "finder små stød fra lejeskader",
+   "d": "Når en lejekugle rammer en revne, opstår små stød, som drukner i de store lavfrekvente vibrationer. Envelope-analysen filtrerer det lavfrekvente væk og viser stødenes gentagelsesfrekvens – som så sammenlignes med lejets fejlfrekvenser.",
+   "se": [
+    "lejefrekvens",
+    "frekvensanalyse"
+   ]
+  },
+  {
+   "id": "lejefrekvens",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Lejefrekvenser",
+   "s": "BPFO, BPFI",
+   "kort": "fejlfrekvenser for ydre/indre bane",
+   "d": "Hvert rulleleje har karakteristiske fejlfrekvenser for ydre bane (BPFO), indre bane (BPFI), rullelegeme (BSF) og bur (FTF). De beregnes ud fra lejets geometri og omdrejningstallet – eller slås op i producentens værktøj (fx SKF Bearing Assist).",
+   "f": "BPFO = N_b / 2 · n · (1 − d/D · cos α)   ·   BPFI = N_b / 2 · n · (1 + d/D · cos α)",
+   "u": "Hz",
+   "se": [
+    "envelope",
+    "frekvensanalyse"
+   ]
+  },
+  {
+   "id": "crest",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Crestfaktor",
+   "s": "CF",
+   "kort": "spids i forhold til RMS",
+   "d": "Forholdet mellem signalets spidsværdi og RMS. Begyndende lejeskader giver korte stød og en høj crestfaktor; når skaden breder sig, stiger RMS, og crestfaktoren falder igen.",
+   "f": "CF = a_peak / a_rms",
+   "se": [
+    "vibration",
+    "lejefrekvens"
+   ]
+  },
+  {
+   "id": "ubalance",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Ubalance og afbalancering",
+   "kort": "skævt fordelt masse på rotoren",
+   "d": "En rotor, hvor massen ikke er jævnt fordelt omkring aksen, giver en roterende centrifugalkraft og vibration ved 1× omdrejningsfrekvensen. Den tilladte restubalance angives med en G-klasse (ISO 21940).",
+   "f": "F = m · r · ω²   ·   U = G · m · 1000 / ω",
+   "se": [
+    "vibration",
+    "frekvensanalyse"
+   ]
+  },
+  {
+   "id": "opretning",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Opretning (alignment)",
+   "kort": "akslerne skal flugte",
+   "d": "Motor- og pumpeaksel skal ligge på linje i koblingen. Fejlopretning giver vibrationer (ofte 2× omdrejningsfrekvensen), slid på lejer, tætninger og kobling. Kontrolleres med laser- eller måleursudstyr.",
+   "se": [
+    "vibration",
+    "frekvensanalyse"
+   ]
+  },
+  {
+   "id": "resonans",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Egenfrekvens og resonans",
+   "s": "f_n",
+   "kort": "når maskinen svinger med sig selv",
+   "d": "Alle konstruktioner har egenfrekvenser. Rammer en påvirkning (fx omdrejningsfrekvensen) en egenfrekvens, forstærkes svingningerne kraftigt – resonans. Kritisk omdrejningstal er den hastighed, hvor akslen går i resonans.",
+   "f": "f_n = 1/(2π) · √(k / m)",
+   "u": "Hz",
+   "se": [
+    "vibration"
+   ]
+  },
+  {
+   "id": "termografi",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Termografi og emissivitet",
+   "s": "ε",
+   "kort": "temperatur med infrarødt kamera",
+   "d": "Et infrarødt kamera (typisk 8–14 µm) viser temperaturforskelle berøringsfrit, mens anlægget kører – fx løse forbindelser og overbelastning i el-tavler, lejer og isolering. Emissiviteten (0–1) fortæller, hvor godt overfladen udstråler; blanke metaller har lav emissivitet og giver fejlmålinger.",
+   "f": "ΔT_2 = ΔT_1 · (I_2 / I_1)²",
+   "u": "K",
+   "se": [
+    "nde",
+    "ultralyd"
+   ]
+  },
+  {
+   "id": "ultralyd",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Ultralyd",
+   "kort": "lyd over 20 kHz",
+   "d": "Luftbåren ultralyd hører lækager (trykluft, damp) og elektriske udladninger. Kontaktmåling sender en lydpuls ind i materialet og måler ekkoets tid – så findes godstykkelse og indre fejl.",
+   "f": "s = c · t / 2",
+   "u": "mm",
+   "se": [
+    "nde",
+    "termografi"
+   ]
+  },
+  {
+   "id": "hvirvelstrom",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Hvirvelstrømsprøvning",
+   "kort": "revner i ledende materialer",
+   "d": "En spole med vekselstrøm inducerer hvirvelstrømme i et elektrisk ledende materiale. En revne eller korrosion ændrer strømmene og dermed spolens impedans. Meget følsom for overfladefejl, fx i varmevekslerrør.",
+   "se": [
+    "nde",
+    "penetrant"
+   ]
+  },
+  {
+   "id": "penetrant",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Væskepenetrant og magnetpulver",
+   "kort": "synliggør revner i overfladen",
+   "d": "Penetrant: rengør, påfør indtrængningsvæske (vent indtrængningstiden – længere under 15 °C), fjern overskud, påfør fremkalder – revner og porer tegner sig. Magnetpulver: emnet magnetiseres, og jernpulver samles ved revner i og lige under overfladen (kun magnetiske materialer).",
+   "se": [
+    "nde",
+    "hvirvelstrom"
+   ]
+  },
+  {
+   "id": "endoskopi",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Endoskopi",
+   "kort": "kig ind uden at skille ad",
+   "d": "Visuel inspektion af indvendige flader (rør, cylindre, turbiner) gennem et optisk instrument: stive boroskoper med linser giver bedst billede, fleksible fiberskoper og videoskoper kan komme rundt om hjørner.",
+   "se": [
+    "nde"
+   ]
+  },
+  {
+   "id": "renseproces",
+   "kat": "Spildevand",
+   "t": "Renseanlæggets trin",
+   "kort": "mekanisk, biologisk og kemisk",
+   "d": "Spildevand renses i flere trin: mekanisk (rist, sand- og fedtfang), biologisk (bakterier i procestanken nedbryder organisk stof og fjerner kvælstof), kemisk (fældning af fosfor) og efterklaring. Formålet er at fjerne organisk stof, kvælstof og fosfor. Slammet kan bruges til biogas.",
+   "se": [
+    "mekanisk",
+    "aktivslam",
+    "fosforfaeld",
+    "efterklaring"
+   ]
+  },
+  {
+   "id": "mekanisk",
+   "kat": "Spildevand",
+   "t": "Mekanisk rensning",
+   "kort": "rist, sand- og fedtfang",
+   "d": "Første trin: risten (fx 10 mm) fjerner større genstande som papir og plast. I sand- og fedtfanget blæses luft ind, så sandet bundfælder, og fedtet flyder op og skrabes af. Beskytter pumper og procestanke.",
+   "f": "v_o = q_V / A  (overfladebelastning)",
+   "se": [
+    "renseproces"
+   ]
+  },
+  {
+   "id": "aktivslam",
+   "kat": "Spildevand",
+   "t": "Biologisk rensning (aktiv slam)",
+   "kort": "bakterier æder det organiske stof",
+   "d": "I procestanken blæses luft ind, og bakterierne (den aktive slam) nedbryder det organiske stof til CO₂ og vand. Iltbehovet er en stor del af anlæggets elforbrug.",
+   "f": "OC = a · B_BOD + b · B_N",
+   "se": [
+    "nitrifikation",
+    "slamalder",
+    "bod"
+   ]
+  },
+  {
+   "id": "nitrifikation",
+   "kat": "Spildevand",
+   "t": "Nitrifikation og denitrifikation",
+   "kort": "kvælstof fjernes som N₂-gas",
+   "d": "Kvælstof fjernes ved at skifte mellem beluftning og ingen beluftning. Med ilt omdanner bakterierne ammonium (NH₄⁺) til nitrat (NO₃⁻) – nitrifikation. Uden ilt omdannes nitrat til kvælstofgas (N₂), der går til atmosfæren – denitrifikation.",
+   "se": [
+    "aktivslam",
+    "naeringssalte"
+   ]
+  },
+  {
+   "id": "fosforfaeld",
+   "kat": "Spildevand",
+   "t": "Kemisk fosforfældning",
+   "kort": "jernklorid binder fosfor",
+   "d": "Fosfor fjernes kemisk ved at tilsætte et fældningsmiddel, typisk jernklorid (FeCl₃). Fosfatet bindes, små partikler samles til fnug (flokke) og bundfælder med slammet.",
+   "f": "ṁ = q_V · c_d  (dosering)",
+   "se": [
+    "naeringssalte",
+    "renseproces"
+   ]
+  },
+  {
+   "id": "efterklaring",
+   "kat": "Spildevand",
+   "t": "Efterklaring",
+   "kort": "slam skilles fra rent vand",
+   "d": "I efterklaringstanken bundfælder den aktive slam, og det rensede klarvand løber til udledning. En del slam pumpes tilbage til procestanken (returslam), resten tages ud som overskudsslam.",
+   "se": [
+    "aktivslam",
+    "slamalder"
+   ]
+  },
+  {
+   "id": "slamalder",
+   "kat": "Spildevand",
+   "t": "Slamalder",
+   "s": "θ",
+   "kort": "hvor længe slammet bliver i anlægget",
+   "d": "Den gennemsnitlige tid, bakterierne opholder sig i anlægget. De langsomt voksende nitrifikationsbakterier kræver en lang slamalder – er den for kort, skylles de ud, og kvælstoffjernelsen svigter.",
+   "f": "θ = V · X / (q_ox · X_ox + q_ud · X_ud)",
+   "u": "døgn",
+   "se": [
+    "nitrifikation",
+    "efterklaring"
+   ]
+  },
+  {
+   "id": "opholdstid",
+   "kat": "Spildevand",
+   "t": "Hydraulisk opholdstid",
+   "s": "t_h",
+   "kort": "hvor længe vandet bliver i tanken",
+   "d": "Tankens volumen divideret med flowet. Ved regnvejr stiger flowet, opholdstiden falder, og rensningen bliver dårligere.",
+   "f": "t_h = V / q_V",
+   "u": "h",
+   "se": [
+    "slamalder"
+   ]
+  },
+  {
+   "id": "bod",
+   "kat": "Spildevand",
+   "t": "Organisk stof (BI₅ / COD)",
+   "s": "BOD_5",
+   "kort": "mål for iltforbrugende stof",
+   "d": "BI₅ (BOD₅) er den mængde ilt, bakterier bruger på at nedbryde det organiske stof på 5 døgn. COD måler det samlede kemiske iltforbrug. Begge bruges i udledningskravene.",
+   "u": "mg O₂/l",
+   "se": [
+    "pe",
+    "rensegrad"
+   ]
+  },
+  {
+   "id": "pe",
+   "kat": "Spildevand",
+   "t": "Personækvivalent",
+   "s": "PE",
+   "kort": "spildevand fra én person",
+   "d": "Enhed for et anlægs belastning: den mængde organisk stof, én person i gennemsnit udleder – 60 g BI₅ pr. døgn. Industrispildevand omregnes også til PE.",
+   "f": "PE = B / B_pe",
+   "se": [
+    "bod"
+   ]
+  },
+  {
+   "id": "rensegrad",
+   "kat": "Spildevand",
+   "t": "Rensegrad og udledningskrav",
+   "s": "η_r",
+   "kort": "hvor meget anlægget fjerner",
+   "d": "Rensegraden er den andel af stoffet, anlægget fjerner. Udledningskravene (bekendtgørelse om spildevandstilladelser) fastsætter højeste koncentrationer eller mindste rensegrad for organisk stof, kvælstof og fosfor – driftsdata sammenlignes med kravene.",
+   "f": "η_r = (c_ind − c_ud) / c_ind",
+   "u": "%",
+   "se": [
+    "bod",
+    "naeringssalte"
+   ]
+  },
+  {
+   "id": "naeringssalte",
+   "kat": "Spildevand",
+   "t": "Næringssalte og iltsvind",
+   "kort": "N og P giver algevækst",
+   "d": "Kvælstof og fosfor i udledningen gøder søer og fjorde (eutrofiering). Algerne opblomstrer, skygger for lyset og dør; når de nedbrydes, bruges ilten – iltsvind, så fisk og bunddyr dør.",
+   "se": [
+    "nitrifikation",
+    "fosforfaeld"
+   ]
+  },
+  {
+   "id": "pfas",
+   "kat": "Spildevand",
+   "t": "PFAS",
+   "kort": "evighedskemikalier",
+   "d": "En stor gruppe (tusindvis) af fluorholdige kemikalier, der næsten ikke nedbrydes i naturen. Bruges eller er brugt i fx brandskum og imprægneret tøj. Renseanlæg fjerner dem kun dårligt, så de kan ende i slam og vandmiljø.",
+   "se": [
+    "rensegrad"
+   ]
+  },
+  {
+   "id": "h2s",
+   "kat": "Spildevand",
+   "t": "Svovlbrinte (H₂S) og arbejde i kloak",
+   "kort": "giftig gas i kloakken",
+   "d": "Svovlbrinte dannes, når spildevand rådner uden ilt. Gassen er tungere end luft, meget giftig og lammer lugtesansen ved høje koncentrationer. Ved nedstigning: gasmåler, udsugning/ventilation, faldsikring og løfteudstyr, afspærring og vagtpersoner – samt hygiejne pga. smitterisiko.",
+   "se": [
+    "renseproces"
+   ]
+  },
+  {
+   "id": "lydstoej",
+   "kat": "Støj",
+   "t": "Lyd og støj",
+   "s": "λ, f",
+   "kort": "trykbølger – uønsket lyd er støj",
+   "d": "Lyd er tryksvingninger i luften. Frekvensen (Hz) bestemmer tonehøjden, lydtrykket (dB) styrken. Støj er uønsket eller sundhedsskadelig lyd.",
+   "f": "λ = c / f   (c ≈ 343 m/s i luft)",
+   "u": "Hz, m",
+   "se": [
+    "decibel",
+    "vaegtning"
+   ]
+  },
+  {
+   "id": "decibel",
+   "kat": "Støj",
+   "t": "Decibel og lydtrykniveau",
+   "s": "L_p",
+   "kort": "logaritmisk skala for lyd",
+   "d": "Lydtrykniveauet angives i decibel, en logaritmisk skala. To lige store kilder giver +3 dB, ti gange så meget energi giver +10 dB. Derfor lægges dB ikke sammen direkte.",
+   "f": "L_p = 20 · log(p / p_0)   ·   L_sum = 10 · log(Σ 10^(L_i / 10))",
+   "u": "dB",
+   "se": [
+    "vaegtning",
+    "aktionsvaerdi"
+   ]
+  },
+  {
+   "id": "vaegtning",
+   "kat": "Støj",
+   "t": "A- og C-vægtning",
+   "kort": "filtre der efterligner øret",
+   "d": "Støjmålinger vægtes med frekvensfiltre. A-filteret følger ørets følsomhed og bruges til almindelig støj (dB(A)). C-filteret bruges ved impulsstøj og lavfrekvent støj (dB(C)).",
+   "se": [
+    "decibel",
+    "oktav"
+   ]
+  },
+  {
+   "id": "oktav",
+   "kat": "Støj",
+   "t": "Oktavbånd",
+   "kort": "støjen delt op i frekvensbånd",
+   "d": "En frekvensanalyse af støj deler den i oktav- eller 1/3-oktavbånd. Så kan de dominerende frekvenser – og dermed den største støjsynder – findes og bekæmpes målrettet.",
+   "se": [
+    "vaegtning",
+    "stoejbek"
+   ]
+  },
+  {
+   "id": "hoereskade",
+   "kat": "Støj",
+   "t": "Høreskader",
+   "kort": "langvarig støj ødelægger hørelsen",
+   "d": "Øret er mest følsomt omkring 3–4 kHz, og her opstår støjskader først. Skaden afhænger af niveau, frekvens og eksponeringstid. Impulsstøj kan give akutte skader. Høreskader er som regel blivende.",
+   "se": [
+    "aktionsvaerdi",
+    "stoejbek"
+   ]
+  },
+  {
+   "id": "aktionsvaerdi",
+   "kat": "Støj",
+   "t": "Aktions- og grænseværdier for støj",
+   "kort": "80 · 85 dB(A) og 137 dB(C)",
+   "d": "Ved 80 dB(A) (nedre aktionsværdi) skal arbejdsgiveren tilbyde høreværn og information. Ved 85 dB(A) skal der laves en handlingsplan, og høreværn skal bruges. I Danmark er 85 dB(A) grænseværdien for daglig eksponering (8 timer) og 137 dB(C) for impulsstøj; EU-direktivets 87 dB(A) gælder med høreværnets dæmpning.",
+   "u": "dB(A), dB(C)",
+   "se": [
+    "decibel",
+    "hoereskade",
+    "stoejbek"
+   ]
+  },
+  {
+   "id": "stoejbek",
+   "kat": "Støj",
+   "t": "Støjbekæmpelse",
+   "kort": "kilde → vej → person",
+   "d": "Støj bekæmpes i denne rækkefølge: ved kilden (mindre støjende maskine, vedligehold, anden arbejdsmetode), på vejen (skærmvægge, afstand, lydabsorbenter på vægge og lofter) og til sidst hos personen (høreværn, kortere ophold). Tekniske løsninger går forud for høreværn.",
+   "se": [
+    "aktionsvaerdi",
+    "efterklang"
+   ]
+  },
+  {
+   "id": "efterklang",
+   "kat": "Støj",
+   "t": "Efterklangstid",
+   "s": "T",
+   "kort": "hvor længe lyden hænger i rummet",
+   "d": "Den tid, det tager lyden at falde 60 dB, efter at kilden er stoppet. Hårde flader giver lang efterklang og højere støjniveau; lydabsorberende materialer gør den kortere. Beregnes med Sabines formel.",
+   "f": "T = 0,161 · V / A   (A = Σ α_i · S_i)",
+   "u": "s",
+   "se": [
+    "stoejbek"
+   ]
+  }
+ ]
+}

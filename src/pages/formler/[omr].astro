@@ -1,0 +1,160 @@
+---
+// Ét formelområde fra Formelsamlingen: hver formel med LaTeX, variabler, brug og en lille regner.
+// LaTeX og regnerens felter laves ved build; math.js hentes først i browseren, når en regner åbnes.
+import katex from 'katex';
+import Base from '../../layouts/Base.astro';
+import { omraader, formler, fagForOmraade } from '../../lib/studie';
+import { prosa } from '../../lib/prosa';
+import { formelTex, nameTex, ulbl, standardMaal, regn, type Formel } from '../../lib/formel';
+
+export function getStaticPaths() {
+  return omraader.map((o) => ({ params: { omr: o.id }, props: { o } }));
+}
+const { o } = Astro.props as { o: (typeof omraader)[number] };
+const liste = formler.filter((f) => f.o === o.id);
+const fagListe = fagForOmraade(o.id);
+
+const tex = (s: string, display = false) => katex.renderToString(s, { displayMode: display, throwOnError: true, strict: 'ignore' });
+const vis = (x: unknown) => (x === undefined || x === null ? '' : String(x).replace('.', ','));
+
+// Hver formel skal kunne regnes med sine egne eksempeltal; ellers stopper bygget her.
+for (const f of liste) {
+  const maal = standardMaal(f);
+  const ex = Object.fromEntries(Object.entries(f.v).map(([s, v]) => [s, v[2] as string | number]));
+  const r = regn(f, maal, ex);
+  if (!r.ok) throw new Error(`Formel ${f.id} kan ikke regnes med eksempeltallene: ${r.mangler?.join(', ') ?? r.advarsler.join(', ')}`);
+}
+// Regneren i browseren skal kun bruge ligning, variabler og tjek, ikke tekst.
+const regnData = Object.fromEntries(liste.map((f: Formel) => [f.id, { eq: f.eq, v: f.v, neg: f.neg, chk: f.chk, find: f.find, c: f.c }]));
+---
+<Base title={o.navn} description={`${liste.length} formler om ${o.navn.toLowerCase()} med forklaring, enheder og regner.`}>
+  <p class="label"><a href="/formler/">Formler</a> · {o.gruppe}</p>
+  <h1>{o.navn}</h1>
+  <p class="lead">{liste.length} formler med forklaring, enheder og eksempler. Åbn regneren under en formel for at regne med dine egne tal; den finder den variabel, du vælger.</p>
+  {fagListe.length > 0 && (
+    <p class="meta">Bruges i {fagListe.map((f, i) => <>{i > 0 && ', '}<a href={`/fag/${f.slug}/`}>{f.navn}</a></>)}</p>
+  )}
+
+  <nav class="indhold" aria-label="Formler på siden" data-pagefind-ignore>
+    <ul class="kompakt">{liste.map((f) => <li><a href={`#${f.id}`}>{f.n}</a></li>)}</ul>
+  </nav>
+
+  {liste.map((f) => {
+    const maal = standardMaal(f);
+    return (
+      <article class="formel">
+        <h2 class="formel-navn" id={f.id}>{f.n}{f.top && <span class="maerke">Bruges ofte</span>}</h2>
+        <div class="formel-tex" set:html={tex(formelTex(f.eq), true)} />
+        <p set:html={prosa(f.k)} />
+        <table class="variabler">
+          <thead><tr><th>Symbol</th><th>Betydning</th><th>Enhed</th><th>Eksempel</th></tr></thead>
+          <tbody>
+            {Object.entries(f.v).map(([s, [navn, enhed, ex]]) => (
+              <tr>
+                <td set:html={tex(nameTex(s))} />
+                <td>{navn}{f.c?.includes(s) && <span class="meta"> (konstant)</span>}</td>
+                <td>{ulbl(enhed ?? '')}</td>
+                <td>{vis(ex)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {f.brug.length > 0 && (
+          <>
+            <p class="lille">Bruges til</p>
+            <ul class="brug">{f.brug.map((b) => <li set:html={prosa(b)} />)}</ul>
+          </>
+        )}
+        {f.kilde && <p class="meta">Bemærk: <Fragment set:html={prosa(f.kilde)} /></p>}
+        <details class="regner" data-id={f.id} data-pagefind-ignore>
+          <summary>Regn med formlen</summary>
+          <form class="regner-form" autocomplete="off">
+            <label class="maal">Find
+              <select name="__maal">
+                {Object.entries(f.v).map(([s, [navn]]) => <option value={s} selected={s === maal}>{navn} ({s})</option>)}
+              </select>
+            </label>
+            <div class="felter">
+              {Object.entries(f.v).map(([s, [navn, enhed, ex]]) => (
+                <label class="felt" data-sym={s}>
+                  <span class="felt-sym" set:html={tex(nameTex(s))} />
+                  <span class="felt-navn">{navn}</span>
+                  <input name={s} inputmode="decimal" value={s === maal ? '' : vis(ex)} aria-label={navn} />
+                  <span class="felt-enhed">{ulbl(enhed ?? '')}</span>
+                </label>
+              ))}
+            </div>
+            <output class="svar" aria-live="polite"></output>
+          </form>
+        </details>
+      </article>
+    );
+  })}
+
+  <p class="meta">
+    Formlerne er fra min egen formelsamling (appen Formelsamlingen), som jeg har bygget under uddannelsen.
+    Regneren regner i SI-enheder ligesom appen. Tjek altid resultatet mod din egen forståelse.
+  </p>
+  <script type="application/json" id="regn-data" set:html={JSON.stringify(regnData).replace(/</g, '\\u003c')} />
+</Base>
+
+<script>
+  // Regneren: math.js og løseren hentes først, når en regner åbnes første gang.
+  type Data = Record<string, any>;
+  const data: Data = JSON.parse(document.getElementById('regn-data')!.textContent!);
+  let kerne: Promise<typeof import('../../lib/formel')> | null = null;
+  const TEGN: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => TEGN[c]);
+
+  function opsaet(d: HTMLDetailsElement) {
+    if (d.dataset.klar) return;
+    d.dataset.klar = '1';
+    const f = { ...data[d.dataset.id!], id: d.dataset.id };
+    const form = d.querySelector('form')!;
+    const svar = form.querySelector('output')!;
+    const vaelg = form.querySelector('select')!;
+    const felter = [...form.querySelectorAll<HTMLInputElement>('.felt input')];
+    kerne ??= import('../../lib/formel');
+    // Et regnet resultat vises med 4 cifre, men regnes videre med fuld præcision, til brugeren retter i feltet.
+    const vaerdi = (i: HTMLInputElement) => (i.dataset.fuld && i.value === i.dataset.vist ? i.dataset.fuld : i.value);
+    const opdater = async () => {
+      const k = await kerne!;
+      const maal = vaelg.value;
+      const vaerdier: Record<string, string> = {};
+      for (const i of felter) {
+        const er = i.name === maal;
+        i.readOnly = er;
+        i.closest('.felt')!.classList.toggle('er-maal', er);
+        if (!er) vaerdier[i.name] = vaerdi(i);
+      }
+      const r = k.regn(f, maal, vaerdier);
+      const maalFelt = felter.find((i) => i.name === maal)!;
+      if (r.ok) {
+        const x = k.fromSI(r.x!, f.v[maal][1] ?? '');
+        maalFelt.value = maalFelt.dataset.vist = k.fmtDa(x, 4);
+        maalFelt.dataset.fuld = String(x);
+        const linjer = [`<strong>${esc(maal)} = ${esc(r.tekst!)}</strong>`];
+        if (r.alts?.length) linjer.push(`Andre løsninger: ${esc(r.alts.join('; '))}`);
+        for (const a of r.advarsler) linjer.push(`<span class="advarsel">${esc(a)}</span>`);
+        for (const n of r.noter) linjer.push(esc(n));
+        svar.innerHTML = linjer.join('<br>');
+      } else {
+        maalFelt.value = '';
+        delete maalFelt.dataset.fuld;
+        svar.textContent = r.mangler ? `Skriv et tal i: ${r.mangler.join(', ')}` : r.advarsler.join(' ');
+      }
+    };
+    form.addEventListener('input', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT') opdater(); });
+    vaelg.addEventListener('change', () => {
+      const i = felter.find((x) => x.name === vaelg.value)!;
+      i.value = '';
+      delete i.dataset.fuld;
+      opdater();
+    });
+    form.addEventListener('submit', (e) => e.preventDefault());
+    opdater();
+  }
+  document.querySelectorAll<HTMLDetailsElement>('details.regner').forEach((d) => {
+    d.addEventListener('toggle', () => d.open && opsaet(d));
+  });
+</script>

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: npsh-margin-kilde
+expected_outcome: |
+  Forklarer at marginen ikke er én fast regel, skelner krav fra tommelfingerregler, peger på kilder der kan slås op og opfinder ingen sidetal eller paragraffer.

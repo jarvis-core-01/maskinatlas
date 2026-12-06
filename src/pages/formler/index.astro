@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { omraader, formler } from '../../lib/studie';
+
+const sider = (await getCollection('formler')).sort((a, b) => a.data.order - b.data.order);
+const grupper = [...new Set(omraader.map((o) => o.gruppe))];
+const antal = (id: string) => formler.filter((f) => f.o === id).length;
+---
+<Base title="Formler" description="Formelsamling til termiske maskiner og anlæg: formler med forklaring, enheder, eksempler og regner.">
+  <h1>Formler</h1>
+  <p class="lead">
+    {formler.length} formler til termiske maskiner og anlæg fra min egen formelsamling, delt op i områder. Hver formel
+    har forklaring, enheder, eksempler og en regner, der kan finde den variabel, du mangler.
+  </p>
+  {grupper.map((g) => (
+    <section>
+      <h2 class="label">{g}</h2>
+      <ul class="cards">
+        {omraader.filter((o) => o.gruppe === g).map((o) => (
+          <li>
+            <h3><a href={`/formler/${o.id}/`}>{o.navn}</a></h3>
+            <p class="meta">{antal(o.id)} formler</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <h2 class="label">Noter og udledninger</h2>
+  <ul class="cards">
+    {sider.map((s) => (
+      <li>
+        <h3><a href={`/formler/${s.id}/`}>{s.data.title}</a></h3>
+        <p>{s.data.description}</p>
+        <p class="meta">{s.data.fag}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

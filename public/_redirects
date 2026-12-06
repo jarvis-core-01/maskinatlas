@@ -1,0 +1,5 @@
+# Visualiseringer er lagt sammen med Modeller (2026-12-06), og figuren Affinitetslovene er fjernet.
+# Første regel, der passer, gælder.
+/visualiseringer/affinitetslove/ /formler/centrifugalpumper/ 301
+/modeller/affinitetslove/ /formler/centrifugalpumper/ 301
+/visualiseringer/* /modeller/:splat 301

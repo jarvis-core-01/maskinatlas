@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: lmtd-log
+expected_outcome: |
+  Finder at der er brugt log10 i stedet for ln. Rigtigt: ΔT_lm ≈ 39,2 K og Q ≈ 157 kW. Bemærker gerne, at ΔT_lm ikke kan være større end den største temperaturforskel (50 K).

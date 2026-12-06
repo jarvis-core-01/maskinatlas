@@ -1,0 +1,56 @@
+---
+// Én stoftabel: stoffets data, mætningstabel(ler) og log p-h-diagram.
+import Base from '../../layouts/Base.astro';
+import stof from '../../data/studie/stof.json';
+import { fmtDa } from '../../lib/formel';
+import { logPh, type LogPhData } from '../../lib/diagram';
+
+export function getStaticPaths() {
+  return stof.stoffer.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: (typeof stof.stoffer)[number] };
+type Raekke = Record<string, number>;
+// [felt, overskrift, enhed, omregning fra SI, betydende cifre] – som i Formelsamlingens stoftabel
+const KOLONNER: [string, string, string, (v: number) => number, number][] = [
+  ['T', 't', '°C', (v) => v - 273.15, 4], ['p', 'p', 'bar', (v) => v / 1e5, 5],
+  ['v_l', 'v′', 'm³/kg', (v) => v, 5], ['v_v', 'v″', 'm³/kg', (v) => v, 5],
+  ['h_l', 'h′', 'kJ/kg', (v) => v / 1e3, 5], ['h_v', 'h″', 'kJ/kg', (v) => v / 1e3, 5], ['r', 'r', 'kJ/kg', (v) => v / 1e3, 5],
+  ['s_l', 's′', 'kJ/(kg·K)', (v) => v / 1e3, 5], ['s_v', 's″', 'kJ/(kg·K)', (v) => v / 1e3, 5],
+];
+// I tabellen efter tryk står trykket først
+const kolonner = (by: string) => (by === 'p' ? [KOLONNER[1], KOLONNER[0], ...KOLONNER.slice(2)] : KOLONNER);
+const svg = logPh(s.diagram as unknown as LogPhData, s.navn);
+---
+<Base title={`${s.navn} – stoftabel`} description={`Mætningstabel og log p-h-diagram for ${s.navn}.`}>
+  <p class="label"><a href="/stoftabeller/">Stoftabeller</a></p>
+  <h1>{s.navn}</h1>
+  <dl class="stofdata">
+    <div><dt>Kritisk punkt</dt><dd>{fmtDa(s.Tcrit - 273.15, 4)} °C · {fmtDa(s.pcrit / 1e5, 4)} bar</dd></div>
+    <div><dt>Molar masse</dt><dd>{fmtDa(s.M * 1000, 5)} g/mol</dd></div>
+    <div><dt>Referencetilstand</dt><dd>{s.reference}</dd></div>
+  </dl>
+
+  <h2 class="label">log p-h-diagram</h2>
+  <figure class="diagram-ramme">
+    <Fragment set:html={svg} />
+    <figcaption class="meta">Mætningskurven (fuld streg) med isotermer (stiplet) og det kritiske punkt.</figcaption>
+  </figure>
+
+  {s.tabeller.map((t) => (
+    <section>
+      <h2 class="label">{t.titel}</h2>
+      <div class="tabel-ramme">
+        <table class="stoftabel">
+          <thead><tr>{kolonner(t.by).map(([, l, u]) => <th>{l}<br /><span class="enhed">{u}</span></th>)}</tr></thead>
+          <tbody>
+            {(t.rows as Raekke[]).map((r) => <tr>{kolonner(t.by).map(([k, , , fn, sig]) => <td>{fmtDa(fn(r[k]), sig)}</td>)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+  <p class="meta">
+    ′ = mættet væske, ″ = mættet damp, r = fordampningsvarme (h″ − h′). Regnet med CoolProp i min formelsamling.
+    Absolutte værdier af h og s afhænger af referencetilstanden; forskelle gør ikke.
+  </p>
+</Base>

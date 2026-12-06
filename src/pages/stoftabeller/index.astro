@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import stof from '../../data/studie/stof.json';
+import { fmtDa } from '../../lib/formel';
+
+const vand = stof.stoffer.filter((s) => s.id === 'Water');
+const koel = stof.stoffer.filter((s) => s.id !== 'Water');
+---
+<Base title="Stoftabeller" description="Mætningstabeller og log p-h-diagrammer for vand og kølemidler samt Mollier h,x-diagram for fugtig luft.">
+  <h1>Stoftabeller</h1>
+  <p class="lead">
+    Mætningstabeller og log p-h-diagrammer regnet med CoolProp, og et Mollier h,x-diagram for fugtig luft. Tallene er
+    regnet på forhånd fra min formelsamling, så de kan slås op uden net til en beregningsserver.
+  </p>
+  <h2 class="label">Vand og luft</h2>
+  <ul class="cards to-kolonner">
+    {vand.map((s) => (
+      <li><h3><a href={`/stoftabeller/${s.slug}/`}>{s.navn}</a></h3><p>Mætningstabel efter temperatur og tryk, log p-h-diagram</p></li>
+    ))}
+    <li><h3><a href="/stoftabeller/fugtig-luft/">Fugtig luft</a></h3><p>Mollier h,x-diagram og mætningstabel ved 1013,25 hPa</p></li>
+  </ul>
+  <h2 class="label">Kølemidler</h2>
+  <ul class="cards to-kolonner">
+    {koel.map((s) => (
+      <li>
+        <h3><a href={`/stoftabeller/${s.slug}/`}>{s.navn}</a></h3>
+        <p class="meta">Kritisk punkt {fmtDa(s.Tcrit - 273.15, 4)} °C / {fmtDa(s.pcrit / 1e5, 4)} bar</p>
+      </li>
+    ))}
+  </ul>
+</Base>

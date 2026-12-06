@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: gaslov-overtryk
+expected_outcome: |
+  Finder begge fejl: manometertrykket er overtryk og skal gøres absolut (ca. 9 bar), og temperaturen skal være i kelvin (293,15 K). Rigtigt resultat ca. 5,35 kg.

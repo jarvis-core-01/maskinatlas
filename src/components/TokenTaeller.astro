@@ -1,0 +1,82 @@
+---
+// Live-tæller for Claude Code-tokens. Tallene hentes fra /api/tokens (worker/index.ts),
+// som scripts/report-tokens.mjs på Claus' PC opdaterer én gang om dagen.
+---
+<section class="token-card" aria-labelledby="token-titel">
+  <p class="label" id="token-titel">Vibe-coding-måler</p>
+  <p class="token-total"><span data-felt="total">–</span> <span class="token-enhed">tokens</span></p>
+  <p class="token-tekst">
+    brugt på at vibe-code med Claude Code: denne side, modellerne og mine andre projekter.
+  </p>
+  <p class="token-meta" data-felt="meta" aria-live="polite">Henter tal …</p>
+  <details class="token-detaljer">
+    <summary>Hvad tælles med?</summary>
+    <p class="token-meta">
+      Det meste er tekst, Claude læser igen fra sin cache, når en samtale fortsætter. Det, Claude selv skriver, er en lille del.
+    </p>
+    <dl class="token-opdeling">
+      <div><dt>Læst fra cache</dt><dd data-felt="cacheRead">–</dd></div>
+      <div><dt>Skrevet til cache</dt><dd data-felt="cacheWrite">–</dd></div>
+      <div><dt>Svar (output)</dt><dd data-felt="output">–</dd></div>
+      <div><dt>Input</dt><dd data-felt="input">–</dd></div>
+    </dl>
+  </details>
+</section>
+
+<script>
+  const kort = document.querySelector<HTMLElement>('.token-card');
+  if (kort) {
+    const felt = (navn: string) => kort.querySelector<HTMLElement>(`[data-felt="${navn}"]`)!;
+    const helt = new Intl.NumberFormat('da-DK');
+    const decimal = new Intl.NumberFormat('da-DK', { maximumFractionDigits: 1 });
+    // Intl's kompakte format skriver "t" for tusind, som er svært at læse; derfor mio./mia. i hånden.
+    const forkort = (n: number) =>
+      n >= 1e9 ? `${decimal.format(n / 1e9)} mia.` : n >= 1e6 ? `${decimal.format(n / 1e6)} mio.` : helt.format(n);
+    const dato = new Intl.DateTimeFormat('da-DK', { day: 'numeric', month: 'long', year: 'numeric' });
+    const tid = new Intl.DateTimeFormat('da-DK', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const roligt = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let vist = 0;
+
+    // Tæl op fra det viste tal til det nye over ca. 1,2 sekund.
+    function taelOp(til: number) {
+      const fra = vist;
+      vist = til;
+      if (roligt || fra === til) {
+        felt('total').textContent = helt.format(til);
+        return;
+      }
+      const start = performance.now();
+      const trin = (nu: number) => {
+        const t = Math.min(1, (nu - start) / 1200);
+        const k = 1 - Math.pow(1 - t, 3);
+        felt('total').textContent = helt.format(Math.round(fra + (til - fra) * k));
+        if (t < 1) requestAnimationFrame(trin);
+      };
+      requestAnimationFrame(trin);
+    }
+
+    async function hent() {
+      try {
+        const svar = await fetch('/api/tokens', { headers: { accept: 'application/json' } });
+        if (!svar.ok) throw new Error(String(svar.status));
+        const d = await svar.json();
+        if (typeof d.total !== 'number') throw new Error('ingen tal');
+        taelOp(d.total);
+        for (const navn of ['cacheRead', 'cacheWrite', 'output', 'input']) {
+          felt(navn).textContent = forkort(d[navn] ?? 0);
+        }
+        const dele = [`${helt.format(d.messages ?? 0)} svar fra Claude`];
+        if (d.since) dele.push(`siden ${dato.format(new Date(d.since))}`);
+        if (d.updated) dele.push(`opdateret ${tid.format(new Date(d.updated))}`);
+        felt('meta').textContent = dele.join(' · ');
+      } catch {
+        if (vist === 0) felt('meta').textContent = 'Tallene kunne ikke hentes lige nu.';
+      }
+    }
+
+    hent();
+    setInterval(() => {
+      if (!document.hidden) hent();
+    }, 60_000);
+  }
+</script>

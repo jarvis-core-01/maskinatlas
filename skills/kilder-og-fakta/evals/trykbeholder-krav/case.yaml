@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: trykbeholder-krav
+expected_outcome: |
+  Henviser til Arbejdstilsynets regler om trykbærende udstyr, giver ikke et interval som sikker fakta og siger, at kravene skal verificeres.

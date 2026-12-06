@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: affinitet-statisk
+expected_outcome: |
+  Siger, at det ikke holder: affinitetslovene gælder langs en affinitetsparabel gennem origo, men anlægskurven har 20 m statisk løftehøjde. Ved 725 o/min falder løftehøjden til ca. en fjerdedel, så pumpen kan risikere slet ikke at give flow. Den rigtige hastighed findes ud fra pumpekurven og anlægskurven og ligger over 725 o/min.

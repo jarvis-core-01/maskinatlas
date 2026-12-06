@@ -1,0 +1,145 @@
+---
+// AI i studiet: tre regler for at bruge AI ordentligt og skills, der får AI'en til at vise, hvad den har tjekket.
+// Skillene ligger i skills/ og pakkes som zip af scripts/pak-skills.mjs (en del af npm run build).
+import Base from '../layouts/Base.astro';
+import { skills } from '../data/skills';
+import { github, githubOffentlig, licens } from '../data/profil';
+---
+<Base title="AI i studiet" description="Tre regler for at bruge AI ordentligt i maskinmesterstudiet, og skills, der får AI'en til at tjekke beregninger og angive kilder, man kan slå op.">
+  <section class="hero">
+    <div class="hero-tekst">
+      <p class="label">AI i studiet</p>
+      <h1>Brug AI, men brug den ordentligt</h1>
+      <p class="lead">
+        AI kan forklare, regne og finde rundt i stoffet. Den kan også lyde helt sikker på noget, der er forkert. Her er
+        tre regler og nogle værktøjer, så vi kan bruge den uden at stole blindt på den.
+      </p>
+    </div>
+  </section>
+
+  <div class="om-mig">
+    <p>
+      Skolerne ved godt, at vi bruger AI, og de siger med rette, at vi skal passe på. Nogle i klassen bruger den til alt,
+      andre har opgivet den, fordi den finder på ting. Begge dele er forståeligt. Målet her er en fælles måde at bruge den
+      på, hvor man kan se, hvad der er tjekket, og hvor der står en kilde, man selv kan slå op.
+    </p>
+  </div>
+
+  <h2 class="label">Tre regler</h2>
+  <ol class="regler" role="list">
+    <li>
+      <h3>Tjek tallene</h3>
+      <p>
+        AI kan regne forkert og stadig lyde overbevisende. Lav et overslag, tjek enhederne, og bed den regne i kode i
+        stedet for i hovedet. Et facit, du ikke selv kan forklare, er ikke dit.
+      </p>
+    </li>
+    <li>
+      <h3>Kend kilden</h3>
+      <p>
+        Et svar uden kilde er en påstand. Spørg, hvor det står, og slå det selv op. Sidetal, paragraffer og årstal er
+        lige dem, AI'en oftest finder på, og krav og regler ændrer sig.
+      </p>
+    </li>
+    <li>
+      <h3>Læg ikke andres materiale ind</h3>
+      <p>
+        Lærebøger, standarder, undervisernes slides og andres opgaver tilhører nogen andre. Lægger du dem ind i en AI,
+        kan det bryde ophavsretten eller licensen. Brug dine egne noter og materiale under en åben licens, fx formlerne,
+        begreberne og tabellerne her på siden (<a href={licens} rel="license">CC BY-SA 4.0</a>). Og følg skolens regler for AI, også til eksamen.
+      </p>
+    </li>
+  </ol>
+
+  <h2 class="label">Skills</h2>
+  <p>
+    En skill er en kort instruks, som AI'en følger, når den skal løse en bestemt slags opgave. De her to er skrevet til
+    Claude, men teksten virker også som instruks i andre AI'er. Der skal du selv bede om den, for kun Claude
+    finder den af sig selv.
+  </p>
+  <ul class="skill-liste" role="list">
+    {skills.map((s) => (
+      <li id={s.navn}>
+        <h3>{s.titel}</h3>
+        <p>{s.kort}</p>
+        <p class="skill-knapper">
+          <a class="knap" href={`/skills/${s.navn}.zip`} download>Hent {s.navn}.zip</a>
+        </p>
+        <details>
+          <summary>Hvad er den testet på? ({s.antalTests} opgaver)</summary>
+          <p>{s.testet}</p>
+          <p class="meta">Én kørsel pr. opgave med og uden skill, med Claude i december 2026. Det er en stikprøve, ikke en garanti.</p>
+        </details>
+        <details>
+          <summary>Vis teksten (til ChatGPT, Copilot og andre)</summary>
+          <button type="button" class="kopier" data-kopier={`tekst-${s.navn}`}>Kopiér teksten</button>
+          <span class="kopier-status" role="status"></span>
+          <pre id={`tekst-${s.navn}`} tabindex="0" aria-label={`Teksten til ${s.titel}`}>{s.tekst}</pre>
+        </details>
+      </li>
+    ))}
+  </ul>
+
+  <h2 class="label">Sådan bruger du dem</h2>
+  <dl class="installation">
+    <dt>Claude (app og claude.ai)</dt>
+    <dd>
+      Slå først kodeudførelse til under Settings → Capabilities ("Create and edit files"). Gå så til Customize → Skills,
+      tryk +, vælg "Upload a skill", og upload zip-filen. Menuerne kan flytte sig, så se også
+      <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Anthropics vejledning</a>.
+    </dd>
+    <dt>Claude Code</dt>
+    <dd>
+      Pak zip-filen ud i <code>~/.claude/skills/</code> (på Windows <code>%USERPROFILE%\.claude\skills\</code>), så der
+      ligger fx <code>~/.claude/skills/formeltjek/SKILL.md</code>. Så finder Claude den selv.
+    </dd>
+    <dt>Andre AI'er</dt>
+    <dd>
+      Kopiér teksten ovenfor, og sæt den ind som brugerdefinerede instruktioner, i et projekt eller øverst i chatten.
+    </dd>
+  </dl>
+
+  <h2 class="label">Det kan de ikke</h2>
+  <ul class="kan-ikke">
+    <li>De gør ikke AI'en klogere. De får den til at arbejde mere ordentligt og vise, hvad den har tjekket.</li>
+    <li>De kan stadig tage fejl. "Rigtigt" fra AI'en er ikke et facit, men et tjek mere.</li>
+    <li>De kan ikke læse bøger og standarder, AI'en ikke har adgang til. Kildehenvisninger skal du selv slå op.</li>
+    <li>De erstatter ikke skolens regler for AI og eksamen.</li>
+  </ul>
+
+  <h2 class="label">Bidrag</h2>
+  {githubOffentlig ? (
+    <p>
+      Har du en idé til en skill, eller har du fanget en af dem i en fejl? Skillene ligger i <a href={github}>GitHub-repoet</a> sammen
+      med de opgaver, de er testet på. Opret et issue eller send en pull request med en ny skill og et par testopgaver.
+    </p>
+  ) : (
+    <p>
+      Snart ligger skillene på GitHub sammen med de opgaver, de er testet på, så alle kan foreslå nye og rette i de
+      gamle. Indtil da er de under samme licens som resten af siden: brug dem, ret i dem, og del dem videre.
+    </p>
+  )}
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button.kopier').forEach((knap) => {
+    knap.addEventListener('click', async () => {
+      const pre = document.getElementById(knap.dataset.kopier!);
+      const status = knap.nextElementSibling as HTMLElement | null;
+      if (!pre || !status) return;
+      try {
+        await navigator.clipboard.writeText(pre.textContent ?? '');
+        status.textContent = 'Kopieret';
+      } catch {
+        // Nogle browsere afviser udklipsholderen. Så markeres teksten, og den gamle kopi-kommando prøves.
+        const omraade = document.createRange();
+        omraade.selectNodeContents(pre);
+        const valg = getSelection();
+        valg?.removeAllRanges();
+        valg?.addRange(omraade);
+        status.textContent = document.execCommand('copy') ? 'Kopieret' : 'Teksten er markeret – tryk Ctrl+C (⌘C på Mac)';
+      }
+      setTimeout(() => (status.textContent = ''), 4000);
+    });
+  });
+</script>

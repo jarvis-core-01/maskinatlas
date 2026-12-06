@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: affinitet-eksponent
+expected_outcome: |
+  Finder at effekten følger n i tredje, giver ca. 4,25 kW og nævner forudsætningerne for affinitetslovene.

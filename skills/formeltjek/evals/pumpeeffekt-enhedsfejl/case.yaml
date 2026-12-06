@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pumpeeffekt-enhedsfejl
+expected_outcome: |
+  Finder at flowet ikke er omregnet fra m³/h til m³/s og giver P ≈ 3,41 kW.

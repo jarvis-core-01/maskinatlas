@@ -1,0 +1,18 @@
+// Cloudflare Workers: workeren serverer filerne i dist/ og svarer selv på /api/* (token-tælleren).
+// Navnet skal matche workeren "maskinjournalen" i Cloudflare-dashboardet.
+{
+  "name": "maskinjournalen",
+  "compatibility_date": "2026-12-01",
+  "main": "worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Kun /api/* går gennem worker-koden; alle andre sider serveres direkte som statiske filer.
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    // KV-lageret "maskinjournalen-tokens" med tallene til token-tælleren.
+    { "binding": "TOKENS", "id": "3f6867571183499bbc579eadbec36240" }
+  ]
+  // Hemmeligheden TOKENS_SECRET sættes med scripts/setup-token-secret.ps1, ikke her.
+}

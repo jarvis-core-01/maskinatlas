@@ -1,0 +1,42 @@
+---
+// Fugtig luft: Mollier h,x-diagram og mætningstabel ved normalt atmosfæretryk.
+import Base from '../../layouts/Base.astro';
+import stof from '../../data/studie/stof.json';
+import { fmtDa } from '../../lib/formel';
+import { mollier, psatFra, xAf, hAf } from '../../lib/diagram';
+
+const psat = psatFra(stof.luft.psat as [number, number][]);
+const svg = mollier(psat);
+const raekker = (stof.luft.psat as [number, number][]).filter(([t]) => t <= 50).map(([t, p]) => {
+  const x = xAf(1, p);
+  return { t, p, x, h: hAf(t, x) };
+});
+---
+<Base title="Fugtig luft – Mollier h,x-diagram" description="Mollier h,x-diagram og mætningstabel for fugtig luft ved 1013,25 hPa.">
+  <p class="label"><a href="/stoftabeller/">Stoftabeller</a></p>
+  <h1>Fugtig luft</h1>
+  <p class="lead">Mollier h,x-diagram ved 1013,25 hPa fra -20 til 50 °C og 0 til 30 g vand pr. kg tør luft.</p>
+  <figure class="diagram-ramme">
+    <Fragment set:html={svg} />
+    <figcaption class="meta">
+      Isotermer (t, venstre akse), relativ fugtighed φ fra 10 til 100 % og isenthalper h (skrå linjer). Under mætningskurven
+      (φ = 100 %) er tågeområdet, som ikke er tegnet.
+    </figcaption>
+  </figure>
+  <p>
+    Regnet med <a href="/formler/vent/#ve-x">x = 0,622·φ·p<sub>s</sub>/(p − φ·p<sub>s</sub>)</a> og
+    <a href="/formler/vent/#ve-h">h = 1,006·t + x·(2501 + 1,86·t)</a>. Mætningstrykket p<sub>s</sub> er over 0 °C fra
+    CoolProp (IAPWS-95) og under 0 °C sublimationstrykket over is (IAPWS R14-08).
+  </p>
+
+  <h2 class="label">Mætningstabel ved 1013,25 hPa</h2>
+  <div class="tabel-ramme">
+    <table class="stoftabel">
+      <thead><tr><th>t<br /><span class="enhed">°C</span></th><th>p<sub>s</sub><br /><span class="enhed">hPa</span></th><th>x<sub>s</sub><br /><span class="enhed">g/kg</span></th><th>h<sub>s</sub><br /><span class="enhed">kJ/kg</span></th></tr></thead>
+      <tbody>
+        {raekker.map((r) => <tr><td>{r.t}</td><td>{fmtDa(r.p / 100, 4)}</td><td>{fmtDa(r.x * 1000, 4)}</td><td>{fmtDa(r.h, 4)}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p class="meta">x<sub>s</sub> og h<sub>s</sub> er for mættet luft (φ = 100 %), h pr. kg tør luft med 0 °C som nulpunkt.</p>
+</Base>

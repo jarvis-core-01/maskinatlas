@@ -1,0 +1,28 @@
+---
+// Oversigten over alt interaktivt: 3D-modellerne og de interaktive figurer (se [slug].astro).
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { modeller, modelBillede } from '../../data/modeller';
+
+const figurer = await getCollection('visualiseringer');
+const kort = [
+  ...modeller.map((m) => ({ slug: m.slug, title: m.title, description: m.description, fag: m.fag })),
+  ...figurer.map((f) => ({ slug: f.id, title: f.data.title, description: f.data.description, fag: f.data.fag })),
+];
+---
+<Base title="Modeller">
+  <h1>Interaktive modeller</h1>
+  <p class="lead">3D-modeller og figurer, der kører direkte i browseren. Drej, zoom og skru på tallene.</p>
+  <ul class="cards model-kort">
+    {kort.map((m) => (
+      <li>
+        <img src={modelBillede(m.slug)} alt="" width="960" height="540" loading="lazy" decoding="async" />
+        <div>
+          <h3><a href={`/modeller/${m.slug}/`}>{m.title}</a></h3>
+          <p>{m.description}</p>
+          <p class="meta">{m.fag}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>

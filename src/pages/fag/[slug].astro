@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { fag, type Fag } from '../../data/fag';
+import { formelById, begrebById, omraadeById, formelHref, begrebHref, stofHref, STOF_NAVNE } from '../../lib/studie';
+
+export function getStaticPaths() {
+  return fag.map((f) => ({ params: { slug: f.slug }, props: { f } }));
+}
+const { f } = Astro.props as { f: Fag };
+const ects = (x: number) => String(x).replace('.', ',');
+const semTekst = f.semestre.map((s) => `${s.sem}${s.del ? ` (${s.del})` : ''}: ${ects(s.ects)} ECTS`).join(' · ');
+---
+<Base title={f.navn} description={`${f.navn} (Termiske maskiner og anlæg): eksamensområder med formler, begreber og stoftabeller.`}>
+  <p class="label"><a href="/fag/">Fag</a> · Termiske maskiner og anlæg</p>
+  <h1>{f.navn}</h1>
+  <p class="meta">{semTekst}</p>
+
+  <h2 class="label">Formelsamling</h2>
+  <ul class="kompakt">
+    {f.formelOmraader.map((o) => <li><a href={`/formler/${o}/`}>{omraadeById.get(o)!.navn}</a></li>)}
+  </ul>
+
+  <h2 class="label">Eksamensområder</h2>
+  <ol class="eksamen">
+    {f.omraader.map((e) => {
+      const tom = !(e.formler?.length || e.begreber?.length || e.stof?.length || e.links?.length);
+      return (
+        <li>
+          <h3>{e.titel}{tom && <span class="maerke">Under opbygning</span>}</h3>
+          {e.links?.length ? (
+            <p><span class="lille">Materiale</span> {e.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.titel}</a> <span class="meta">({l.type})</span></>)}</p>
+          ) : null}
+          {e.formler?.length ? (
+            <p><span class="lille">Formler</span> {e.formler.map((id, i) => <>{i > 0 && ' · '}<a href={formelHref(id)}>{formelById.get(id)!.n}</a></>)}</p>
+          ) : null}
+          {e.begreber?.length ? (
+            <p><span class="lille">Begreber</span> {e.begreber.map((id, i) => <>{i > 0 && ' · '}<a href={begrebHref(id)}>{begrebById.get(id)!.t}</a></>)}</p>
+          ) : null}
+          {e.stof?.length ? (
+            <p><span class="lille">Stoftabeller</span> {e.stof.map((s, i) => <>{i > 0 && ' · '}<a href={stofHref(s)}>{STOF_NAVNE[s]}</a></>)}</p>
+          ) : null}
+        </li>
+      );
+    })}
+  </ol>
+  <p class="meta">Eksamensområderne er fra skolens undervisningsvejledning (UV-vejl 130, E2026). Indholdet under dem er mit eget.</p>
+</Base>
