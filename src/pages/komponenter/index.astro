@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import { komponenter } from '../../komponenter';
+---
+<Base title="Komponenter" description="3D-modeller af enkelte maskinkomponenter med begreber, enheder og definitioner lagt på.">
+  <h1>Komponenter</h1>
+  <p>Én komponent ad gangen i 3D. Klik på et label for at se, hvad begrebet betyder, og hvilken enhed det måles i.</p>
+  <ul>
+    {komponenter.map((k) => <li><a href={`/komponenter/${k.id}/`}>{k.titel}</a> – {k.beskrivelse}</li>)}
+  </ul>
+</Base>

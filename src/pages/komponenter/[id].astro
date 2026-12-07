@@ -1,0 +1,80 @@
+---
+// Én side pr. komponent. Labels slås op i begrebsordbogen her ved build, så navn, symbol, enhed og definition
+// altid er de samme som på /begreber/. Mangler et begreb, stopper bygget; mangler et ankerpunkt, fejler siden i browseren.
+import Base from '../../layouts/Base.astro';
+import { komponenter } from '../../komponenter';
+import { LAG, type Lag } from '../../komponenter/typer';
+import type { VistLabel } from '../../komponenter/viser';
+import type { Komponent } from '../../komponenter/typer';
+import { begrebById, begrebHref, omraader } from '../../lib/studie';
+import { prosa } from '../../lib/prosa';
+
+export function getStaticPaths() {
+  return komponenter.map((k) => ({ params: { id: k.id }, props: { k } }));
+}
+const { k } = Astro.props as { k: Komponent };
+
+const labels: VistLabel[] = k.labels.map((l) => {
+  const b = l.begreb ? begrebById.get(l.begreb) : undefined;
+  if (l.begreb && !b) throw new Error(`${k.id}: label "${l.id}" peger på ukendt begreb "${l.begreb}"`);
+  const navn = l.navn ?? b?.t;
+  const def = l.def ?? b?.d;
+  if (!navn || !def) throw new Error(`${k.id}: label "${l.id}" mangler navn eller definition`);
+  const symbol = l.symbol ?? b?.s;
+  const enhed = l.enhed ?? b?.u;
+  return {
+    id: l.id,
+    lag: l.lag,
+    navn: prosa(navn),
+    symbolHtml: symbol ? prosa(symbol) : null,
+    enhed: enhed ? prosa(enhed) : null,
+    def: prosa(def),
+    link: b ? begrebHref(b.id) : null,
+  };
+});
+const kk = k.kilde;
+if (!kk || !/^https:\/\//.test(kk.url) || !kk.titel || !kk.udgave || !kk.model || kk.maal.length === 0) {
+  throw new Error(`${k.id}: mangler kilde (datablad med titel, udgave, model, https-link og mindst ét mål)`);
+}
+if (k.formler && !omraader.some((o) => `/formler/${o.id}/` === k.formler)) throw new Error(`${k.id}: ukendt formelside ${k.formler}`);
+const lag = Object.entries(LAG) as [Lag, string][];
+---
+<Base title={k.titel} description={k.beskrivelse} wide>
+  <div class="komp" data-id={k.id} data-labels={JSON.stringify(labels)}>
+    <div class="model-bar">
+      <h1>{k.titel}</h1>
+      <div class="komp-knapper" role="group" aria-label="Vis begreber">
+        {lag.map(([id, navn]) => <button type="button" class="komp-chip" data-lag={id} aria-pressed="false">{navn}</button>)}
+        <button type="button" class="komp-chip" data-handling="bevaeg">Stop bevægelsen</button>
+        <button type="button" class="komp-chip" data-handling="nulstil">Nulstil visning</button>
+      </div>
+    </div>
+    <div class="komp-flade">
+      <div class="komp-scene">
+        <canvas class="komp-laerred" aria-label={`3D-model af ${k.titel.toLowerCase()}. Træk for at dreje, rul for at zoome.`}></canvas>
+        <div class="komp-labels"></div>
+      </div>
+      <aside class="komp-side">
+        <p class="meta">{k.beskrivelse}</p>
+        <div class="komp-panel" aria-live="polite"></div>
+        <details class="komp-kilde">
+          <summary>Tegnet efter datablad: {kk.udgiver} {kk.model.split(' (')[0].split(',')[0]}</summary>
+          <p><a href={kk.url}>{kk.titel}</a> ({kk.udgiver}, {kk.udgave}). Model: {kk.model}.</p>
+          <p class="meta">Fra databladet:</p>
+          <ul>{kk.maal.map((x) => <li>{x}</li>)}</ul>
+          <p class="meta">Antaget (står ikke i databladet):</p>
+          <ul>{kk.antaget.map((x) => <li>{x}</li>)}</ul>
+        </details>
+        <p class="meta komp-note">Model uden mål og tal. Træk for at dreje, rul for at zoome, højreklik og træk for at flytte.{k.formler && <> Formlerne finder du under <a href={k.formler}>{k.fag}</a>.</>}</p>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { komponenter } from '../../komponenter';
+  import { start, type VistLabel } from '../../komponenter/viser';
+  const rod = document.querySelector<HTMLElement>('.komp')!;
+  const k = komponenter.find((x) => x.id === rod.dataset.id)!;
+  start(rod, k, JSON.parse(rod.dataset.labels!) as VistLabel[]);
+</script>

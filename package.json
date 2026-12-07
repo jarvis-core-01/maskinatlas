@@ -20,11 +20,13 @@
     "astro": "^7.4.14",
     "katex": "^0.16.47",
     "mathjs": "^15.3.0",
+    "pagefind": "^1.6.0",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
-    "pagefind": "^1.6.0"
+    "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/three": "^0.187.0",
     "wrangler": "^4.171.0"
   }
 }
