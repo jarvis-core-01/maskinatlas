@@ -51,6 +51,28 @@ export interface Kilde {
   model: string;
   maal: string[];
   antaget: string[];
+  /** Hvor delelisten kommer fra, fx "Snittegningen i databladets produktbeskrivelse". */
+  stykliste: string;
+  /** Andre dokumenter fra producenter, fx en snittegning eller et datablad for akseltætningen. */
+  bilag?: Bilag[];
+}
+
+export interface Bilag {
+  titel: string;
+  udgiver: string;
+  udgave: string;
+  url: string;
+  /** Hvad dokumentet er brugt til i modellen. */
+  brugtTil: string;
+}
+
+/**
+ * En del fra producentens snittegning eller stykliste. Alle dele skal være tegnet, så hver del peger på et label
+ * i laget "dele". Flere dele kan dele et label, hvis de sidder samlet (fx skruerne i et dæksel).
+ */
+export interface Del {
+  navn: string;
+  label: string;
 }
 
 export interface Komponent {
@@ -62,6 +84,8 @@ export interface Komponent {
   /** Link til formlerne for komponenten, hvis der er nogen. */
   formler?: string;
   kilde: Kilde;
+  /** Producentens stykliste. Bygget stopper, hvis en del ikke peger på et label i laget "dele". */
+  dele: Del[];
   labels: Label[];
   byg(three: typeof THREE): Model;
 }

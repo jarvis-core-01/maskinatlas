@@ -2,6 +2,7 @@
 // og viser navn, symbol, enhed og definition, når man klikker på et label.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { lukSnitflader } from './snitflader';
 import type { Komponent, Lag } from './typer';
 
 /** Et label, som siden har slået op i begreber.json på byggetidspunktet. */
@@ -25,7 +26,7 @@ export function start(rod: HTMLElement, komponent: Komponent, labels: VistLabel[
   const nulstilKnap = rod.querySelector<HTMLButtonElement>('[data-handling="nulstil"]')!;
   const lagKnapper = [...rod.querySelectorAll<HTMLButtonElement>('[data-lag]')];
 
-  const renderer = new THREE.WebGLRenderer({ canvas: lærred, antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ canvas: lærred, antialias: true, alpha: true, stencil: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.localClippingEnabled = true;
   const scene = new THREE.Scene();
@@ -39,6 +40,7 @@ export function start(rod: HTMLElement, komponent: Komponent, labels: VistLabel[
 
   const model = komponent.byg(THREE);
   scene.add(model.gruppe);
+  scene.add(lukSnitflader(model.gruppe)); // massive snitflader, hvor modellen er skåret op
 
   const kamera = new THREE.PerspectiveCamera(35, 1, 0.05, 100);
   const styring = new OrbitControls(kamera, lærred);

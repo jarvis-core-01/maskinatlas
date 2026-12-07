@@ -1,11 +1,15 @@
-// Centrifugalpumpe med aksialt indløb, spiralhus og lejebuk (end-suction, EN 733), tegnet efter Grundfos' datablad
-// for NK 125-400 (se kilde nedenfor). Alle mål er i mm fra databladet og skaleres med mm(); det, databladet ikke
-// viser, er antaget og står i kilde.antaget.
+// Centrifugalpumpe med aksialt indløb, spiralhus og lejebuk (end-suction, EN 733), tegnet efter Grundfos' dokumenter
+// for NK 125-400: de ydre mål fra databladet, alle dele og deres rækkefølge fra snittegningen i NK-databogen (model A)
+// og akseltætningen efter EagleBurgmanns datablad for en gummibælgtætning efter EN 12756 til samme akseldiameter
+// (se kilde nedenfor). Alle mål er i mm og skaleres med mm(); det, dokumenterne ikke viser, er antaget og står i
+// kilde.antaget.
 // Modellen bygges med akslen langs lokal z (sugeflangen mod +z); hele pumpen drejes, så akslen ligger langs verdens x.
-// Spiralhus og pumpehjul er skåret over på midten (verdens x > 0 er fjernet), lejebukken og sugestudsen på langs.
+// Den øverste kvart mod beskueren er skåret væk (lokal x < 0 og y > 0), ligesom på en snittegning, så alle indre dele
+// kan ses. De runde dele får massive snitflader. Som på en snittegning er akslen, kiler, spændskive, møtrik,
+// lejekuglerne, manometrene og strømbåndene ikke skåret.
 import type * as THREE from 'three';
 import type { Komponent } from './typer';
-import { cylZ, manometer, materialer, strømbånd, TRYKFARVER } from './dele';
+import { cylZ, drej, fjeder, type Kile, kugleleje, manometer, materialer, oring, sekskant, strømbånd, TRYKFARVER } from './dele';
 
 const mm = (x: number) => x / 438; // 1 enhed = pumpehjulets diameter Ø438 (største hjul i kurvebladet)
 
@@ -27,11 +31,24 @@ const FOD_L = mm(200); // m_1: fodens længde langs akslen
 const FOD_C = mm(38); // c: fodens tykkelse
 const BAGFOD_Z = mm(370); // w: udløbets centerlinje → bagerste fod
 const BAGFOD_B = mm(110); // n_3
-// Flangernes ydre diameter efter EN 1092-1 (databladet: DIN-flanger, PN 10 eller PN 16 – ens ydre diameter i disse størrelser)
+const R_TÆT = mm(48 / 2); // akseltætningens diameter (tabellen over varianter, s. 17: d_5 42, tætning 48)
+// Flangernes ydre diameter efter EN 1092-2 (NK-databogen: støbejernsflanger efter EN 1092-2, PN 10 eller PN 16 –
+// samme ydre diameter i disse størrelser)
 const R_FL_SUG = mm(285 / 2);
 const R_FL_TRYK = mm(250 / 2);
 
-// Antaget (ikke i databladet)
+// Akseltætningen: EagleBurgmann eMG12 til akseldiameter d_1 = 48 (databladets måltabel, s. 6; sædet G6, s. 3)
+const T_L1 = mm(36); // l_1: bælgens ende → tætningsfladerne
+const T_L1K = mm(45); // l_1k: hele tætningen med sæde
+const T_R3 = mm(56.8 / 2); // d_3: glideringens yderdiameter
+const T_RA = mm(70.5 / 2); // d_a: største yderdiameter (fjederen)
+const T_RB = mm(53 / 2); // d_b: bælgens hale
+const T_RST = mm(74 / 2); // d_ST: mindste boring i tætningskammeret
+const T_R6 = mm(59 / 2); // d_6: boringen til sædet
+const T_R7 = mm(66 / 2); // d_7: boringen til sædets O-ring
+const T_L10 = mm(10); // l_10: sædets indbygningslængde
+
+// Antaget (ikke i dokumenterne). Placeringen af delene langs akslen er skaleret efter NK-databogens snittegning.
 const VAEG = 0.04;
 const B = 0.16; // halv bredde af spiralhuset
 const FL_T = mm(22); // flangetykkelse
@@ -39,6 +56,46 @@ const RØR_V = mm(10); // rørvæg
 const R0 = 0.56; // spiralhusets inderside ved tungen
 const K = 0.2; // så meget spiralen vokser hele vejen rundt
 const Y_RØR = 0.8; // hvor den runde trykstuds begynder
+const HJUL_FOR = 0.13; // pumpehjulets forside (forskiven)
+const HJUL_BAG = -0.13; // pumpehjulets bagside (bagskiven)
+const R_HUL_BAG = 0.5; // spiralhusets bagåbning, som pumpehjulet trækkes ud gennem
+const R_HUL_FOR = 0.53; // forvæggens drejede del om pumpehjulet går hertil; udenfor er væggen flad
+// Pumpehjulets profil (meridiansnittet), skaleret efter snittegningen. Udløbet ligger midt i spiralhuset (z = 0).
+const B2 = 0.058; // udløbets bredde mellem skiverne
+const T_SKIVE = 0.015; // skivernes tykkelse
+const R_ØJE = R_SUG + 0.01; // øjet: indersiden af den forreste hals
+const R_NAV = 0.075; // navets forende, som stikker frem i øjet
+const R_BORING = mm(19); // navets boring (akslen under pumpehjulet)
+const SPALTE = 0.018; // fra skiverne til husets vægge
+const R_HALS_BAG = 0.19; // den bageste hals' inderside; slidringen sidder uden om den
+// Forskiven bøjer fra aksial ved øjet til radial: en kvart ellipse med centrum i (FOR_R, HJUL_FOR)
+const FOR_R = 0.33;
+const FOR_A = FOR_R - R_ØJE;
+const FOR_B = HJUL_FOR - B2 / 2;
+// Navet går over i bagskiven: en kvart ellipse fra navets forende ud til BAG_R og derfra en svag kegle ud til kanten
+const BAG_R = 0.25;
+const BAG_Z0 = 0.025;
+const BAG_Z1 = -0.035;
+const zFor = (r: number) => (r >= FOR_R ? B2 / 2 : HJUL_FOR - FOR_B * Math.sqrt(1 - ((FOR_R - r) / FOR_A) ** 2));
+const zBag = (r: number) =>
+  r >= BAG_R
+    ? BAG_Z1 + ((-B2 / 2 - BAG_Z1) * (r - BAG_R)) / (R_HJUL - BAG_R)
+    : BAG_Z0 - (BAG_Z0 - BAG_Z1) * Math.sqrt(1 - ((BAG_R - r) / (BAG_R - R_NAV)) ** 2);
+/** Kvart ellipse i profilet fra vinklen fra (0 = punktet (cr − a, cz), hvor kurven er aksial) til (cr, cz − b), hvor den er radial. */
+const kvartEllipse = (cr: number, cz: number, a: number, b: number, fra = 0, n = 12): [number, number][] =>
+  Array.from({ length: n + 1 }, (_, i) => {
+    const f = fra + ((Math.PI / 2 - fra) * i) / n;
+    return [cr - a * Math.cos(f), cz - b * Math.sin(f)] as [number, number];
+  });
+const Z_HALE = HJUL_BAG - mm(18); // afstandsringens længde → hvor tætningens bælg begynder
+const Z_FLADE = Z_HALE - T_L1; // tætningsfladerne
+const Z_HUS_SLUT = Z_FLADE + mm(2); // tætningshusets bagkant (pakningen ligger mellem den og dækslet)
+const LEJE = { d: mm(50), D: mm(110), B: mm(27) }; // sporkuglelejer, skaleret efter snittegningen
+const Z_LEJE_PUMPE = -mm(222);
+const Z_LEJE_KOBLING = -mm(392);
+const Z_BUK_FRONT = -0.434; // lejehusets forvæg
+const R_BUK = 0.16; // lejehusets yderradius
+const Z_BUK_SLUT = -F + L_ENDE; // lejebukkens bagkant (her begynder det frie akselende)
 // Spiralen starter ved tungen under udløbets venstre væg og slutter under den højre, efter en hel omgang mod uret
 const TH0 = Math.PI / 2 + Math.asin(R_TRYK / R0);
 const TH1 = 2.5 * Math.PI - Math.asin(R_TRYK / (R0 + K));
@@ -47,7 +104,7 @@ const rUd = (th: number) => R0 + (K * (th - TH0)) / (TH1 - TH0);
 export const centrifugalpumpe: Komponent = {
   id: 'centrifugalpumpe',
   titel: 'Centrifugalpumpe',
-  beskrivelse: 'Enkelttrins centrifugalpumpe med aksialt indløb og lejebuk: pumpehjul, spiralhus, aksel, lejer og tætning – og hvor tryk, flow og effekt hører til.',
+  beskrivelse: 'Enkelttrins centrifugalpumpe med aksialt indløb og lejebuk, skåret op som på en snittegning: pumpehjul, slidringe, akseltætning, lejer og alle de andre dele – og hvor tryk, flow og effekt hører til.',
   fag: 'Centrifugalpumper',
   formler: '/formler/pumpe/',
   kilde: {
@@ -61,28 +118,86 @@ export const centrifugalpumpe: Komponent = {
       'Afstand fra sugeflangen til udløbets centerlinje og fra udløbets centerlinje til akselenden',
       'Akselhøjde over foden og afstand fra akslen til trykflangen',
       'Akselendens diameter og længde og kilens størrelse',
+      'Akseltætningens diameter',
       'Føddernes placering, bredde, længde og tykkelse',
       'Pumpehjulets diameter (største hjul i kurvebladet)',
     ],
     antaget: [
-      'Flangernes ydre diameter er taget fra EN 1092-1; databladet angiver kun DIN-flanger i PN 10 eller PN 16',
+      'Flangernes ydre diameter er taget fra EN 1092-2 (støbejernsflanger), som NK-databogen henviser til',
       'Spiralhusets form og bredde, tungens placering og vægtykkelser',
-      'Antal og form af skovle',
-      'Lejebukkens form, lejernes placering og tætningshuset',
+      'Pumpehjulets profil (skiver, nav og halse) og antal og form af skovle: profilet er skaleret efter snittegningen',
+      'Delenes placering langs akslen og formen af tætningshus, tætningsdæksel og lejebuk: skaleret efter snittegningen, som gælder for flere størrelser',
+      'Lejernes størrelse: Grundfos oplyser kun, at det er kuglelejer efter DIN 625, så boring, udvendig diameter og bredde er skaleret efter snittegningen',
+      'Akseltætningens form: tegnet efter EagleBurgmanns gummibælgtætning til samme akseldiameter (EN 12756); Grundfos oplyser kun typen, og at tætningen er fra Burgmann',
+      'Akslens diametre ved pumpehjulet og mellem lejerne',
+      'Propperne er tegnet som almindelige skruepropper',
       'Omløbsretningen (med uret set fra akselenden)',
     ],
+    stykliste: 'Snittegningen af NK model A i Grundfos’ NK-databog (se bilag), som gælder for denne størrelse; slyngringen er nævnt i bogens tekst',
+    bilag: [
+      {
+        titel: 'Grundfos data booklet NK, NKE – single stage end-suction pumps according to EN 733, 50 Hz',
+        udgiver: 'Grundfos (forhandlerkopi fra Motralec; Grundfos’ egen server afviste hentning)',
+        udgave: 'kopien har intet udgavenummer',
+        url: 'https://www.motralec.com/public/fichiers/docs/Grundfos_NKE_NK_English.pdf',
+        brugtTil: 'Snittegningen med styklisten (model A), materialerne, akseltætningens type og lejernes type',
+      },
+      {
+        titel: 'EagleBurgmann eMG12 – elastomer bellows seal',
+        udgiver: 'EagleBurgmann',
+        udgave: 'datablad af 17.10.2026',
+        url: 'https://www.eagleburgmann.com/en/products/mechanical-seals/mechanical-seals-for-pumps/elastomer-bellows-seals/emg12/download_pdf/',
+        brugtTil: 'Akseltætningens dele og indbygningsmål for akseldiameteren i Grundfos-databladet',
+      },
+    ],
   },
+  dele: [
+    { navn: 'Spiralhus', label: 'spiralhus' },
+    { navn: 'Tætningshus', label: 'taetningshus' },
+    { navn: 'Slidring i spiralhuset', label: 'slidringe' },
+    { navn: 'Slidring i tætningshuset', label: 'slidringe' },
+    { navn: 'Afstandsring', label: 'afstandsring' },
+    { navn: 'Aksel', label: 'aksel' },
+    { navn: 'Pumpehjul', label: 'hjul' },
+    { navn: 'Spændskive', label: 'fastgoerelse' },
+    { navn: 'Låsemøtrik', label: 'fastgoerelse' },
+    { navn: 'Pumpehjulskile', label: 'fastgoerelse' },
+    { navn: 'Lejehus (lejebuk)', label: 'lejebuk' },
+    { navn: 'Kugleleje ved koblingen', label: 'leje' },
+    { navn: 'Kugleleje ved pumpen', label: 'leje' },
+    { navn: 'Roterende tætningsring', label: 'glidering' },
+    { navn: 'Stationært sæde', label: 'saede' },
+    { navn: 'Tætningsdæksel', label: 'taetningsdaeksel' },
+    { navn: 'Pakning til tætningsdækslet', label: 'pakninger' },
+    { navn: 'Pakning til pumpehuset', label: 'pakninger' },
+    { navn: 'Udluftningsprop', label: 'propper' },
+    { navn: 'Aftapningsprop', label: 'propper' },
+    { navn: 'Manometerprop', label: 'propper' },
+    { navn: 'Slyngring', label: 'slyngring' },
+  ],
   labels: [
-    { id: 'hjul', lag: 'dele', navn: 'Pumpehjul', def: 'Den roterende del med skovle. Væsken kommer ind i midten (øjet) og slynges ud mod kanten, så den får fart og tryk. Skovlene er bagudbøjede i forhold til omløbsretningen.' },
+    { id: 'hjul', lag: 'dele', navn: 'Pumpehjul', def: 'Den roterende del med skovle mellem en for- og en bagskive. Væsken kommer ind i midten (øjet) og slynges ud mod kanten, så den får fart og tryk. Skovlene er bagudbøjede i forhold til omløbsretningen.' },
     { id: 'spiralhus', lag: 'dele', navn: 'Spiralhus', def: 'Huset omkring pumpehjulet. Kanalen bliver bredere hele vejen rundt mod udløbet, så væskens fart bliver omsat til tryk.' },
     { id: 'sugestuds', lag: 'dele', navn: 'Sugestuds', def: 'Indløbet. Væsken løber ind langs akslen og rammer pumpehjulets øje.' },
     { id: 'trykstuds', lag: 'dele', navn: 'Trykstuds', def: 'Udløbet. Her forlader væsken spiralhuset med højere tryk. På denne pumpe sidder udløbet lodret over akslens centerlinje.' },
-    { id: 'aksel', lag: 'dele', navn: 'Aksel', def: 'Overfører drejningsmomentet fra motoren til pumpehjulet.' },
-    { id: 'taetning', lag: 'dele', begreb: 'taetning', navn: 'Akseltætning' },
-    { id: 'leje', lag: 'dele', navn: 'Lejer', def: 'Bærer akslen og optager de radiale og aksiale kræfter fra pumpehjulet. Kræfterne er mindst, når pumpen kører tæt på bedste virkningsgrad.' },
-    { id: 'akselende', lag: 'dele', navn: 'Akselende med kile', def: 'Her sidder koblingen til motoren. Kilen overfører drejningsmomentet. Pumpen og motoren skal være oprettet, så koblingen ikke giver vibrationer og lejeslid.' },
+    { id: 'slidringe', lag: 'dele', navn: 'Slidringe', def: 'Udskiftelige ringe i spiralhuset og i tætningshuset ud for pumpehjulets for- og bagkant. Spalten mellem ring og hjul er lille, så kun lidt væske løber tilbage fra tryksiden til sugesiden. Bliver ringene slidt, vokser spalten, den indre lækage stiger, og virkningsgraden falder.' },
+    { id: 'fastgoerelse', lag: 'dele', navn: 'Pumpehjulskile, spændskive og låsemøtrik', def: 'Kilen overfører drejningsmomentet fra akslen til pumpehjulet. Spændskiven og låsemøtrikken på akselenden holder hjulet fast på akslen.' },
+    { id: 'afstandsring', lag: 'dele', navn: 'Afstandsring', def: 'Ring på akslen mellem pumpehjulet og akseltætningen. Den giver tætningen den rigtige plads på akslen, så fjederen trykker glideringen mod sædet med den rigtige kraft.' },
+    { id: 'taetningshus', lag: 'dele', navn: 'Tætningshus', def: 'Lukker spiralhuset bagud og danner kammeret, akseltætningen sidder i. En boring fører væske fra pumpen ind til tætningsfladerne, så de bliver kølet og skyllet. Tætningshuset trækkes ud bagud sammen med lejebuk, aksel, pumpehjul og tætning, uden at spiralhuset skal af rørene.' },
+    {
+      id: 'glidering', lag: 'dele', begreb: 'taetning', navn: 'Akseltætning: den roterende del',
+      def: 'Den mekaniske akseltætning drejer med akslen og består af en gummibælg, en fjeder og en glidering af kul. Bælgen tætner mod akslen. Fjederen trykker glideringen mod det stationære sæde. Mellem de to planslebne flader ligger en meget tynd væskefilm, der både tætner og smører. Løber pumpen tør, bliver fladerne ødelagt.',
+    },
+    { id: 'saede', lag: 'dele', navn: 'Akseltætning: det stationære sæde', def: 'Den faste ring i akseltætningen, af siliciumkarbid. Den sidder i tætningsdækslet med en O-ring udenom, der tætner mod dækslet. Glideringen løber mod sædets planslebne flade.' },
+    { id: 'taetningsdaeksel', lag: 'dele', navn: 'Tætningsdæksel', def: 'Dækslet, der holder akseltætningens stationære sæde. Det er boltet på tætningshuset med en pakning imellem.' },
+    { id: 'pakninger', lag: 'dele', navn: 'Pakninger', def: 'Flade pakninger mellem spiralhus og tætningshus og mellem tætningshus og tætningsdæksel. De tætner de faste samlinger, der er boltet sammen.' },
+    { id: 'aksel', lag: 'dele', navn: 'Aksel', def: 'Overfører drejningsmomentet fra motoren til pumpehjulet. Den er tykkest mellem lejerne og har afsatser, som pumpehjul, tætning og lejer sidder op ad.' },
+    { id: 'slyngring', lag: 'dele', navn: 'Slyngring', def: 'Ring på akslen mellem akseltætningen og lejebukken. Siver der væske langs akslen fra tætningen, slynger ringen den væk, så den ikke kommer ind i lejerne.' },
+    { id: 'leje', lag: 'dele', navn: 'Kuglelejer', def: 'To kuglelejer i lejebukken bærer akslen og optager de radiale og aksiale kræfter fra pumpehjulet. De er smurt for livstid. Kræfterne er mindst, når pumpen kører tæt på bedste virkningsgrad.' },
     { id: 'lejebuk', lag: 'dele', navn: 'Lejebuk', def: 'Huset med lejerne bag spiralhuset. Den kan trækkes bagud sammen med aksel og pumpehjul, uden at spiralhuset skal af rørene – så kan pumpehjul og tætning efterses.' },
+    { id: 'akselende', lag: 'dele', navn: 'Akselende med kile', def: 'Her sidder koblingen til motoren. Kilen overfører drejningsmomentet. Pumpen og motoren skal være oprettet, så koblingen ikke giver vibrationer og lejeslid.' },
     { id: 'fod', lag: 'dele', navn: 'Fødder', def: 'Pumpen står på fødder under spiralhuset og under lejebukken og boltes fast til et fundament eller en bundramme sammen med motoren.' },
+    { id: 'propper', lag: 'dele', navn: 'Propper', def: 'Proppen i toppen af spiralhuset bruges til at fylde pumpen og lukke luft ud, proppen i bunden til at tømme den. Proppen på trykflangen kan skiftes ud med et manometer.' },
     {
       id: 'p1', lag: 'tryk', navn: 'Sugetryk', symbol: 'p_1', enhed: 'bar (Pa)',
       def: 'Trykket ved pumpens indløb, målt med et manometer eller vakuummeter på sugestudsen. Falder det for langt, kommer man ned mod damptrykket, og pumpen kan kavitere.',
@@ -108,9 +223,12 @@ export const centrifugalpumpe: Komponent = {
   ],
 
   byg(T) {
-    const snitX = new T.Plane(new T.Vector3(-1, 0, 0), 0); // fjerner verdens x > 0
-    const snitZ = new T.Plane(new T.Vector3(0, 0, -1), 0); // fjerner verdens z > 0
-    const m = materialer(T, { x: [snitX], z: [snitZ] });
+    // Kvartsnit: fjerner det, der ligger både ved verdens z > 0 (lokal x < 0) og y > 0
+    const snit = [new T.Plane(new T.Vector3(0, 0, -1), 0), new T.Plane(new T.Vector3(0, -1, 0), 0)];
+    const m = materialer(T, { x: snit, z: snit, kryds: true });
+    // De runde dele skæres med samme kvart (vinklerne π/2 til π om akslen) og får massive snitflader
+    const KILE: Kile = [Math.PI / 2, Math.PI];
+    const dr = (profil: [number, number][], mat: THREE.Material) => drej(T, profil, mat, { kile: KILE });
     const gruppe = new T.Group();
     const lokal = new T.Group();
     lokal.rotation.y = Math.PI / 2; // lokal z → verdens x
@@ -121,7 +239,7 @@ export const centrifugalpumpe: Komponent = {
       return new T.Mesh(g, mat);
     };
 
-    // Spiralhusets ydervæg: et bånd langs spiralen
+    // ---- Spiralhus (med studse, flanger, slidring og propper) ----
     const N = 120;
     const indre: THREE.Vector2[] = [];
     const ydre: THREE.Vector2[] = [];
@@ -139,16 +257,32 @@ export const centrifugalpumpe: Komponent = {
     const yEnde = Math.sqrt((R0 + K) ** 2 - R_TRYK ** 2);
     lokal.add(kasse(-R_TRYK - VAEG, -R_TRYK, yTunge, Y_RØR, -B, B, m.hus), kasse(R_TRYK, R_TRYK + VAEG, yEnde, Y_RØR, -B, B, m.hus));
 
-    // Bagvæg: spiralhusets omrids med hul til akslen
-    const omrids = new T.Shape();
-    omrids.moveTo(-R_TRYK - VAEG, Y_RØR);
-    omrids.lineTo(-R_TRYK - VAEG, yTunge);
-    for (const p of ydre) omrids.lineTo(p.x, p.y);
-    omrids.lineTo(R_TRYK + VAEG, Y_RØR);
-    omrids.holes.push(new T.Path().absarc(0, 0, 0.06, 0, Math.PI * 2, true));
-    const bagvaeg = new T.ExtrudeGeometry(omrids, { depth: 0.03, bevelEnabled: false });
-    bagvaeg.translate(0, 0, -B - 0.03);
-    lokal.add(new T.Mesh(bagvaeg, m.hus));
+    // For- og bagvæg: spiralhusets omrids med et rundt hul i midten
+    const væg = (hul: number, z0: number, z1: number) => {
+      const omrids = new T.Shape();
+      omrids.moveTo(-R_TRYK - VAEG, Y_RØR);
+      omrids.lineTo(-R_TRYK - VAEG, yTunge);
+      for (const p of ydre) omrids.lineTo(p.x, p.y);
+      omrids.lineTo(R_TRYK + VAEG, Y_RØR);
+      omrids.holes.push(new T.Path().absarc(0, 0, hul, 0, Math.PI * 2, true));
+      const geo = new T.ExtrudeGeometry(omrids, { depth: z1 - z0, bevelEnabled: false, curveSegments: 48 });
+      geo.translate(0, 0, z0);
+      return new T.Mesh(geo, m.hus);
+    };
+    lokal.add(væg(R_HUL_FOR, B, B + 0.03)); // forvæg mod sugestudsen
+    lokal.add(væg(R_HUL_BAG, -B - 0.03, -B)); // bagvæg med åbning til pumpehjulet
+    // Forvæggens drejede del om pumpehjulet: boring til den forreste slidring, en kant foran den og en væg, der følger
+    // forskiven i en lille afstand
+    const R_SLID_FOR = 0.235; // boringen til den forreste slidring
+    const fA = FOR_A - T_SKIVE - SPALTE;
+    const fB = FOR_B - T_SKIVE - SPALTE;
+    lokal.add(dr([
+      [R_SUG, B + 0.03], [R_SUG, 0.175], [R_SLID_FOR, 0.175], [R_SLID_FOR, HJUL_FOR],
+      ...kvartEllipse(FOR_R, HJUL_FOR, fA, fB, Math.acos((FOR_R - R_SLID_FOR) / fA)),
+      [R_HUL_FOR, B2 / 2 + T_SKIVE + SPALTE], [R_HUL_FOR, B + 0.03],
+    ], m.hus));
+    // Forreste slidring (bronze) om pumpehjulets hals
+    lokal.add(dr([[0.199, HJUL_FOR], [R_SLID_FOR, HJUL_FOR], [R_SLID_FOR, 0.175], [0.199, 0.175]], m.bronze));
 
     // Trykstuds og -flange, lodret over akslen
     const trykrør = cylZ(T, R_TRYK + RØR_V, 0, H2 - FL_T - Y_RØR, m.hus, R_TRYK);
@@ -160,7 +294,10 @@ export const centrifugalpumpe: Komponent = {
     lokal.add(trykrør, trykflange);
 
     // Sugestuds og -flange langs akslen
-    lokal.add(cylZ(T, R_SUG + RØR_V, B, A_SUG - FL_T, m.husSnitZ, R_SUG), cylZ(T, R_FL_SUG, A_SUG - FL_T, A_SUG, m.husSnitZ, R_SUG));
+    lokal.add(
+      dr([[R_SUG, B + 0.03], [R_SUG + RØR_V, B + 0.03], [R_SUG + RØR_V, A_SUG - FL_T], [R_SUG, A_SUG - FL_T]], m.hus),
+      dr([[R_SUG, A_SUG - FL_T], [R_FL_SUG, A_SUG - FL_T], [R_FL_SUG, A_SUG], [R_SUG, A_SUG]], m.hus),
+    );
 
     // Fødder under spiralhuset (to puder med ben op til huset)
     for (const s of [-1, 1]) {
@@ -168,68 +305,172 @@ export const centrifugalpumpe: Komponent = {
       lokal.add(kasse(s * FOD_X - FOD_B / 4, s * FOD_X + FOD_B / 4, -H1 + FOD_C, -0.45, -B, B, m.fod));
     }
 
-    // Pumpehjul: bagskive, nav, seks bagudbøjede skovle og forskive med øje (forskiven er skåret over)
+    // Skruepropper: sekskanthoved og gevind ind i godset, langs retningen ud fra huset
+    const prop = (punkt: THREE.Vector3, ud: THREE.Vector3) => {
+      const g = new T.Group();
+      g.add(cylZ(T, mm(9), -mm(14), 0, m.staal), sekskant(T, mm(14), 0, mm(10), m.staal));
+      g.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), ud.clone().normalize());
+      g.position.copy(punkt);
+      return g;
+    };
+    const vPrim = 2.5 * Math.PI - 0.55; // lidt til højre for udløbet, på den side, der ikke er skåret væk
+    const rPrim = rUd(vPrim) + VAEG;
+    const primPunkt = new T.Vector3(rPrim * Math.cos(vPrim), rPrim * Math.sin(vPrim), -0.05);
+    const vAft = 1.5 * Math.PI - 0.45; // nederst, på siden mod beskueren
+    const rAft = rUd(vAft) + VAEG;
+    lokal.add(
+      prop(primPunkt, new T.Vector3(Math.cos(vPrim), Math.sin(vPrim), 0)),
+      prop(new T.Vector3(rAft * Math.cos(vAft), rAft * Math.sin(vAft), 0), new T.Vector3(Math.cos(vAft), Math.sin(vAft), 0)),
+      prop(new T.Vector3(R_FL_TRYK, H2 - FL_T / 2, 0), new T.Vector3(1, 0, 0)),
+    );
+
+    // ---- Pumpehjul: lukket hjul med forskive og bagskive med nav, en hals på hver side og seks bagudbøjede skovle ----
+    // Skiverne og navet er runde og står stille med snittet i; kun skovlene drejer.
+    const ts = T_SKIVE;
+    lokal.add(dr([
+      [R_ØJE, 0.175], ...kvartEllipse(FOR_R, HJUL_FOR, FOR_A, FOR_B), [R_HJUL, B2 / 2], [R_HJUL, B2 / 2 + ts],
+      ...kvartEllipse(FOR_R, HJUL_FOR, FOR_A - ts, FOR_B - ts).reverse(), [R_ØJE + ts, 0.175],
+    ], m.roterende)); // forskive med øje og forreste hals
+    lokal.add(dr([
+      [R_BORING, 0.03], [R_NAV, 0.03], ...kvartEllipse(BAG_R, BAG_Z0, BAG_R - R_NAV, BAG_Z0 - BAG_Z1), [R_HJUL, -B2 / 2],
+      [R_HJUL, -B2 / 2 - ts], [R_HALS_BAG + mm(6.5), -0.06], [R_HALS_BAG + mm(6.5), -0.135], [R_HALS_BAG, -0.135],
+      [R_HALS_BAG, -0.075], [0.095, -0.075], [0.095, HJUL_BAG], [R_BORING, HJUL_BAG],
+    ], m.roterende)); // nav og bagskive med bageste hals
+    // Skovlene fylder kanalen mellem skiverne og går lidt ind i dem, så der ikke er sprækker
     const hjul = new T.Group();
-    hjul.add(cylZ(T, R_HJUL, -0.13, -0.1, m.roterende));
-    hjul.add(cylZ(T, 0.08, -0.13, 0.03, m.roterende));
-    const forskive = new T.Shape().absarc(0, 0, R_HJUL, 0, Math.PI * 2, false);
-    forskive.holes.push(new T.Path().absarc(0, 0, R_SUG + 0.01, 0, Math.PI * 2, true));
-    const forGeo = new T.ExtrudeGeometry(forskive, { depth: 0.03, bevelEnabled: false, curveSegments: 48 });
-    forGeo.translate(0, 0, 0.1);
-    hjul.add(new T.Mesh(forGeo, m.roterende));
     for (let k = 0; k < 6; k++) {
-      const pkt: THREE.Vector2[] = [];
-      const tilbage: THREE.Vector2[] = [];
-      for (let i = 0; i <= 16; i++) {
-        const r = 0.16 + ((R_HJUL - 0.16) * i) / 16;
-        const v = (k * Math.PI) / 3 - (1.3 * (r - 0.16)) / (R_HJUL - 0.16); // bagudbøjet: drejer modsat omløbet
-        const t = 0.014;
-        pkt.push(new T.Vector2(r * Math.cos(v) - t * Math.sin(v), r * Math.sin(v) + t * Math.cos(v)));
-        tilbage.push(new T.Vector2(r * Math.cos(v) + t * Math.sin(v), r * Math.sin(v) - t * Math.cos(v)));
+      const n = 16;
+      const R1 = 0.2; // skovlenes forkant ude ved øjet
+      const t = 0.014;
+      const h: THREE.Vector3[][] = [];
+      for (let i = 0; i <= n; i++) {
+        const r = R1 + ((R_HJUL - R1) * i) / n;
+        const v = (k * Math.PI) / 3 - (1.3 * (r - R1)) / (R_HJUL - R1); // bagudbøjet: drejer modsat omløbet
+        const [c, sn] = [Math.cos(v), Math.sin(v)];
+        const [z0, z1] = [zBag(r) - 0.003, zFor(r) + 0.003];
+        const a = [r * c - t * sn, r * sn + t * c];
+        const b = [r * c + t * sn, r * sn - t * c];
+        h.push([new T.Vector3(a[0], a[1], z0), new T.Vector3(b[0], b[1], z0), new T.Vector3(b[0], b[1], z1), new T.Vector3(a[0], a[1], z1)]);
       }
-      const skovl = new T.ExtrudeGeometry(new T.Shape([...pkt, ...tilbage.reverse()]), { depth: 0.2, bevelEnabled: false });
-      skovl.translate(0, 0, -0.1);
-      hjul.add(new T.Mesh(skovl, m.roterende));
+      const pos: number[] = [];
+      const firkant = (p: THREE.Vector3, q: THREE.Vector3, r: THREE.Vector3, u: THREE.Vector3) => {
+        for (const w of [p, q, r, p, r, u]) pos.push(w.x, w.y, w.z);
+      };
+      for (let i = 0; i < n; i++) for (let j = 0; j < 4; j++) firkant(h[i][j], h[i][(j + 1) % 4], h[i + 1][(j + 1) % 4], h[i + 1][j]);
+      firkant(h[0][3], h[0][2], h[0][1], h[0][0]);
+      firkant(h[n][0], h[n][1], h[n][2], h[n][3]);
+      const geo = new T.BufferGeometry();
+      geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+      geo.computeVertexNormals();
+      hjul.add(new T.Mesh(geo, m.roterende));
     }
     lokal.add(hjul);
 
-    // Aksel med frit akselende og kile, tætningshus, lejebuk med to kuglelejer, bagerste fod
+    // ---- Aksel og det, der drejer med den og ikke er rundt (kiler, møtrik). Akslen er ikke skåret. ----
     const aksel = new T.Group();
-    aksel.add(cylZ(T, R_AKSEL, -F, 0, m.staal));
-    aksel.add(kasse(-KILE_B / 2, KILE_B / 2, 0, KILE_TOP, -F + mm(10), -F + mm(100), m.staal));
+    const afsatser: [number, number, number][] = [
+      [R_AKSEL, -F, -0.932], // frit akselende (d_5)
+      [LEJE.d / 2, -0.932, -0.858], // lejesæde ved koblingen
+      [mm(28), -0.858, -0.544], // mellem lejerne
+      [LEJE.d / 2, -0.544, -0.47], // lejesæde ved pumpen
+      [R_TÆT, -0.47, HJUL_BAG], // under tætningen
+      [R_BORING, HJUL_BAG, 0.03], // under pumpehjulet
+      [mm(15), 0.03, 0.1], // gevind til møtrikken
+    ];
+    for (const [r, z0, z1] of afsatser) aksel.add(cylZ(T, r, z0, z1, m.staal));
+    aksel.add(kasse(-KILE_B / 2, KILE_B / 2, 0, KILE_TOP, -F + mm(10), -F + mm(100), m.staal)); // kile i akselenden
+    // Pumpehjulskile, spændskive og låsemøtrik
+    aksel.add(kasse(-mm(5), mm(5), R_BORING - mm(4), R_BORING + mm(4), HJUL_BAG + 0.005, 0.025, m.staal));
+    aksel.add(cylZ(T, mm(30), 0.03, 0.0414, m.staal, mm(15)));
+    aksel.add(sekskant(T, mm(26.5), 0.0414, 0.0964, m.staal, mm(15)));
     lokal.add(aksel);
-    lokal.add(cylZ(T, 0.1, -0.3, -B - 0.03, m.leje, R_AKSEL + 0.005)); // tætningshus
-    const bukSlut = -F + L_ENDE;
-    lokal.add(cylZ(T, 0.2, bukSlut, -B - 0.03, m.husSnitZ, 0.17));
-    lokal.add(cylZ(T, 0.2, bukSlut, bukSlut + 0.03, m.husSnitZ, R_AKSEL + 0.005));
-    lokal.add(kasse(-BAGFOD_B / 2, BAGFOD_B / 2, -H1, -0.19, -BAGFOD_Z - 0.07, -BAGFOD_Z + 0.07, m.fod));
-    const kugleBure: THREE.Group[] = [];
-    for (const z of [-0.38, -0.85]) {
-      lokal.add(cylZ(T, 0.17, z - 0.035, z + 0.035, m.leje, 0.14));
-      lokal.add(cylZ(T, 0.08, z - 0.035, z + 0.035, m.leje, R_AKSEL));
-      const bur = new T.Group();
-      for (let i = 0; i < 9; i++) {
-        const kugle = new T.Mesh(new T.SphereGeometry(0.03, 16, 12), m.staal);
-        kugle.position.set(0.11 * Math.cos((i * 2 * Math.PI) / 9), 0.11 * Math.sin((i * 2 * Math.PI) / 9), z);
-        bur.add(kugle);
-      }
-      lokal.add(bur);
-      kugleBure.push(bur);
+    // Afstandsring mellem pumpehjulet og tætningen, og slyngring foran lejebukken (runde: står stille med snittet i)
+    lokal.add(dr([[R_TÆT, Z_HALE], [mm(31), Z_HALE], [mm(31), HJUL_BAG], [R_TÆT, HJUL_BAG]], m.staalSnit));
+    lokal.add(dr([[R_TÆT, -0.382], [mm(42), -0.386], [mm(42), -0.396], [R_TÆT, -0.4]], m.staalSnit));
+
+    // ---- Akseltætningen (glideringstætning med gummibælg), roterende del ----
+    // s er afstanden i mm fra bælgens hale mod tætningsfladerne; r er radius i mm.
+    const zs = (s: number) => Z_HALE - mm(s);
+    const p = (r: number, s: number): [number, number] => [mm(r), zs(s)];
+    const bølge = (s: number) => 26 + 1.1 * Math.sin((2 * Math.PI * (s - 9.5)) / 11.5); // bælgens fold
+    const yderFold: [number, number][] = [];
+    const inderFold: [number, number][] = [];
+    for (let i = 0; i <= 16; i++) {
+      const s = 9.5 + (11.5 * i) / 16;
+      yderFold.push(p(bølge(s) + 0.8, s));
+      inderFold.unshift(p(bølge(s) - 0.8, s));
+    }
+    const fjederRing = (s0: number, s1: number, r0: number) =>
+      dr([[mm(r0), zs(s0)], [T_RA - mm(0.2), zs(s0)], [T_RA - mm(0.2), zs(s1)], [mm(r0), zs(s1)]], m.staalSnit);
+    lokal.add(
+      dr([
+        p(24, 0), [T_RB, zs(0)], [T_RB, zs(5)], p(29.5, 5), p(29.5, 9.5), ...yderFold,
+        p(31, 21), p(31, 30), p(28.6, 30), p(28.6, 27), p(25.2, 27), ...inderFold, p(24, 9.5),
+      ], m.gummi), // bælgen
+      dr([[mm(25.4), zs(28)], [T_R3, zs(28)], [T_R3, zs(35.4)], [T_R3 - mm(0.6), zs(36)], [mm(25.4), zs(36)]], m.kul), // glideringen
+      fjederRing(9.5, 10.5, 27), // fjederskål ved halen
+      fjederRing(19.5, 21, 31), // fjederskål ved hovedet
+      fjeder(T, T_RA - mm(1.9), mm(1.8), zs(10.6), zs(19.4), 2.5, m.fjeder, KILE),
+    );
+
+    // ---- Akseltætningen, stationær del: sæde af siliciumkarbid med O-ring ----
+    lokal.add(dr([[mm(25.5), Z_FLADE], [T_R6, Z_FLADE], [T_R6, Z_HALE - T_L1K], [mm(25.5), Z_HALE - T_L1K]], m.keramik)); // l_1k = l_1 + sædets længde
+    lokal.add(oring(T, (T_R6 + T_R7) / 2, (T_R7 - T_R6) / 2 - mm(0.1), Z_FLADE - mm(4), m.gummi, KILE));
+
+    // ---- Tætningshus: prop i bagåbningen med en væg, der følger bagskiven, et sæde til den bageste slidring,
+    // flange mod spiralhuset og kammer om tætningen ----
+    const bagVæg = (r: number) => -0.06 + ((-B2 / 2 - ts + 0.06) * (r - R_HALS_BAG - mm(6.5))) / (R_HJUL - R_HALS_BAG - mm(6.5)) - SPALTE;
+    lokal.add(dr([
+      [T_RST, -B], [0.207, -B], [0.207, -0.135], [0.235, -0.135], [0.235, bagVæg(0.235)], [R_HUL_BAG, bagVæg(R_HUL_BAG)],
+      [R_HUL_BAG, -B - 0.034], [0.56, -B - 0.034], [0.56, -B - 0.05], [0.13, -B - 0.05],
+      [0.13, Z_HUS_SLUT + 0.015], [0.16, Z_HUS_SLUT + 0.015], [0.16, Z_HUS_SLUT], [T_RST, Z_HUS_SLUT],
+    ], m.hus));
+    lokal.add(dr([[0.207, -0.135], [0.235, -0.135], [0.235, -0.1], [0.207, -0.1]], m.bronze)); // bageste slidring
+    lokal.add(dr([[R_HUL_BAG, -B - 0.03], [0.56, -B - 0.03], [0.56, -B - 0.034], [R_HUL_BAG, -B - 0.034]], m.pakning)); // pakning mod spiralhuset
+
+    // ---- Tætningsdæksel med pakning; boringen holder sædet og dets O-ring ----
+    lokal.add(dr([[T_R7 + mm(1), Z_FLADE + mm(2)], [0.16, Z_FLADE + mm(2)], [0.16, Z_FLADE], [T_R7 + mm(1), Z_FLADE]], m.pakning));
+    lokal.add(dr([
+      [T_R7, Z_FLADE], [0.16, Z_FLADE], [0.16, Z_FLADE - mm(16)], [mm(44), Z_FLADE - mm(16)], [mm(44), Z_FLADE - mm(25)],
+      [mm(27), Z_FLADE - mm(25)], [mm(27), Z_FLADE - T_L10 - mm(1)], [T_R6 + mm(0.1), Z_FLADE - T_L10 - mm(1)],
+      [T_R6 + mm(0.1), Z_FLADE - mm(7)], [T_R7, Z_FLADE - mm(7)],
+    ], m.hus));
+    for (let i = 0; i < 4; i++) {
+      // Fire møtrikker på tætningsdækslet
+      const v = Math.PI / 4 + (i * Math.PI) / 2;
+      const møtrik = sekskant(T, mm(10), Z_FLADE - mm(26), Z_FLADE - mm(16), m.staalSnit);
+      møtrik.position.set(mm(58) * Math.cos(v), mm(58) * Math.sin(v), 0);
+      lokal.add(møtrik);
     }
 
-    // Manometre på suge- og trykstuds
-    const p1 = manometer(T, m, new T.Vector3(0, R_SUG + RØR_V, (B + A_SUG - FL_T) / 2), new T.Vector3(0, 1, 0), new T.Vector3(-1, 0, 0));
-    const p2 = manometer(T, m, new T.Vector3(-R_TRYK - RØR_V, (Y_RØR + H2 - FL_T) / 2, 0), new T.Vector3(-1, 0, 0), new T.Vector3(0, 0, 1));
+    // ---- Lejebuk: flange mod tætningshuset, kegleformet mellemstykke og lejehus med endedæksel ----
+    lokal.add(dr([[0.4, -B - 0.05], [0.56, -B - 0.05], [0.56, -B - 0.075], [0.47, -B - 0.075], [R_BUK + 0.005, Z_BUK_FRONT - 0.006], [R_BUK - 0.025, Z_BUK_FRONT - 0.006], [0.44, -B - 0.075], [0.4, -B - 0.075]], m.hus));
+    lokal.add(dr([[mm(27), Z_BUK_FRONT], [R_BUK, Z_BUK_FRONT], [R_BUK, -0.932], [LEJE.D / 2, -0.932], [LEJE.D / 2, Z_BUK_FRONT - 0.023], [mm(27), Z_BUK_FRONT - 0.023]], m.hus));
+    lokal.add(dr([[R_AKSEL + mm(2), -0.932], [R_BUK, -0.932], [R_BUK, Z_BUK_SLUT], [R_AKSEL + mm(2), Z_BUK_SLUT]], m.hus));
+    lokal.add(kasse(-BAGFOD_B / 2, BAGFOD_B / 2, -H1, -R_BUK + 0.02, -BAGFOD_Z - 0.07, -BAGFOD_Z + 0.07, m.fod));
+    const lejePumpe = kugleleje(T, m, { ...LEJE, zMidt: Z_LEJE_PUMPE, kile: KILE });
+    const lejeKobling = kugleleje(T, m, { ...LEJE, zMidt: Z_LEJE_KOBLING, kile: KILE });
+    lokal.add(lejePumpe.gruppe, lejeKobling.gruppe);
+
+    // ---- Manometre på suge- og trykstuds (på den side, der ikke er skåret væk) ----
+    const vP1 = 0.6;
+    const p1 = manometer(
+      T, m,
+      new T.Vector3((R_SUG + RØR_V) * Math.sin(vP1), (R_SUG + RØR_V) * Math.cos(vP1), (B + A_SUG - FL_T) / 2),
+      new T.Vector3(Math.sin(vP1), Math.cos(vP1), 0),
+      new T.Vector3(-Math.cos(vP1), Math.sin(vP1), 0),
+    );
+    const p2 = manometer(T, m, new T.Vector3(R_TRYK + RØR_V, (Y_RØR + H2 - FL_T) / 2, 0), new T.Vector3(1, 0, 0), new T.Vector3(0, 0, 1));
     lokal.add(p1.gruppe, p2.gruppe);
 
-    // Væsken som strømbånd: ind langs akslen og ud gennem pumpehjulet, derefter rundt i spiralhuset og op i
-    // trykstudsen. Farven viser trykket: blå ved indløbet, turkis efter pumpehjulet, guld i trykstudsen.
+    // ---- Væsken som strømbånd: ind langs akslen og ud gennem pumpehjulet, derefter rundt i spiralhuset og op i
+    // trykstudsen. Farven viser trykket: blå ved indløbet, turkis efter pumpehjulet, guld i trykstudsen. ----
     const sugeKurver: [number, number, number][][] = [];
     for (let k = 0; k < 6; k++) {
       const a = (k * Math.PI) / 3;
       const rr = 0.09;
-      const p = (r: number, v: number, z: number): [number, number, number] => [r * Math.cos(v), r * Math.sin(v), z];
-      sugeKurver.push([p(rr, a, A_SUG + 0.12), p(rr, a, 0.12), p(0.2, a + 0.35, 0), p(0.42, a + 0.9, 0), p(R_HJUL + 0.02, a + 1.3, 0)]);
+      const q = (r: number, v: number, z: number): [number, number, number] => [r * Math.cos(v), r * Math.sin(v), z];
+      sugeKurver.push([q(rr, a, A_SUG + 0.12), q(rr, a, 0.12), q(0.2, a + 0.35, 0), q(0.42, a + 0.9, 0), q(R_HJUL + 0.02, a + 1.3, 0)]);
     }
     const sug = strømbånd(T, sugeKurver, { start: TRYKFARVER.lav, slut: TRYKFARVER.midt, midtVed: 0.7, radius: 0.035, fart: 0.5, antal: 50, opacitet: 0.85 });
     const spiralKurver: [number, number, number][][] = [0.35, 0.6, 0.85].map((andel, nr) => {
@@ -249,40 +490,52 @@ export const centrifugalpumpe: Komponent = {
 
     const OMEGA = 2.2; // rad/s – langsomt, så man kan følge med
     lokal.updateMatrixWorld(true);
+    // Ankre for indre dele ligger i snitfladen (lokal x = 0, øverste halvdel), så de kan ses
     const v = (x: number, y: number, z: number) => lokal.localToWorld(new T.Vector3(x, y, z));
     const ankre = {
-      hjul: v(0.3, -0.3, -0.05),
+      hjul: v(0, 0.4, -B2 / 2 - T_SKIVE / 2),
       spiralhus: v(-rUd(Math.PI) - VAEG, -0.05, -0.08),
-      sugestuds: v(0, R_SUG + RØR_V, A_SUG - 0.03),
-      trykstuds: v(0, H2, 0.05),
-      aksel: v(0, R_AKSEL, -0.6),
-      taetning: v(0, 0.1, -0.25),
-      leje: v(0, 0.17, -0.38),
-      lejebuk: v(-0.2, 0.05, -0.62),
+      sugestuds: v(0, R_SUG + RØR_V / 2, A_SUG - 0.05),
+      trykstuds: v(0, (Y_RØR + H2) / 2, R_TRYK + RØR_V / 2),
+      slidringe: v(0, 0.217, 0.155),
+      fastgoerelse: v(0, mm(22), 0.07),
+      afstandsring: v(0, mm(28), (Z_HALE + HJUL_BAG) / 2),
+      taetningshus: v(0, 0.11, -0.22),
+      glidering: v(0, mm(27), zs(32)),
+      saede: v(0, mm(27.5), Z_FLADE - mm(4.5)),
+      taetningsdaeksel: v(0, mm(55), Z_FLADE - mm(10)),
+      pakninger: v(0, 0.53, -B - 0.032),
+      aksel: v(0, mm(28), -0.7),
+      slyngring: v(0, mm(38), -0.391),
+      leje: v(0, 0.115, Z_LEJE_PUMPE),
+      lejebuk: v(0, R_BUK - 0.015, -0.7),
       akselende: v(0, KILE_TOP, -F + mm(55)),
       fod: v(-FOD_X, -H1 + FOD_C, 0),
+      propper: lokal.localToWorld(primPunkt.clone().add(new T.Vector3(Math.cos(vPrim), Math.sin(vPrim), 0).multiplyScalar(mm(10)))),
       p1: lokal.localToWorld(p1.midt.clone()),
       p2: lokal.localToWorld(p2.midt.clone()),
       flow: v(0, Y_RØR - 0.05, 0),
       H: v(-0.5, -0.45, 0),
       npsh: v(0, -R_SUG, A_SUG - 0.05),
-      kavitation: v(0, 0.12, 0.08),
+      kavitation: v(0, 0.2, 0.03),
       n: v(0, -R_AKSEL, -F + mm(30)),
       Paksel: v(0, -R_AKSEL, -F + mm(90)),
       Ph: v(0.05, H2, 0),
-      eta: v(-0.45, 0.4, -0.1),
+      eta: v(0, 0.47, 0),
     };
 
     return {
       gruppe,
       ankre,
       lagObjekter: { tryk: [sug.gruppe, spiral.gruppe] },
-      kamera: { position: [1.7, 1.2, 3.0], mål: [-0.35, 0.05, 0] },
+      kamera: { position: [1.0, 1.5, 3.2], mål: [-0.4, 0.1, 0] },
       opdater(t) {
-        const vinkel = OMEGA * t;
+        const vinkel = (OMEGA * t) % (2 * Math.PI);
         hjul.rotation.z = vinkel;
         aksel.rotation.z = vinkel;
-        for (const bur of kugleBure) bur.rotation.z = 0.4 * vinkel; // kuglerne løber med ca. 40 % af akslens fart
+        // Kuglerne løber med cirka 40 % af akslens fart
+        lejePumpe.drejBur(0.4 * OMEGA * t);
+        lejeKobling.drejBur(0.4 * OMEGA * t);
         sug.opdater(t);
         spiral.opdater(t);
       },

@@ -1,6 +1,6 @@
 ---
 // Én side pr. komponent. Labels slås op i begrebsordbogen her ved build, så navn, symbol, enhed og definition
-// altid er de samme som på /begreber/. Mangler et begreb, stopper bygget; mangler et ankerpunkt, fejler siden i browseren.
+// altid er de samme som på /begreber/. Før siderne bygges, tjekker tjek.ts alle komponenter og stopper bygget ved fejl.
 import Base from '../../layouts/Base.astro';
 import { komponenter } from '../../komponenter';
 import { LAG, type Lag } from '../../komponenter/typer';
@@ -8,8 +8,11 @@ import type { VistLabel } from '../../komponenter/viser';
 import type { Komponent } from '../../komponenter/typer';
 import { begrebById, begrebHref, omraader } from '../../lib/studie';
 import { prosa } from '../../lib/prosa';
+import { tjekAlle } from '../../komponenter/tjek';
 
 export function getStaticPaths() {
+  // Stopper bygget med en liste over alle fejl i alle komponenter (se tjek.ts).
+  tjekAlle(komponenter);
   return komponenter.map((k) => ({ params: { id: k.id }, props: { k } }));
 }
 const { k } = Astro.props as { k: Komponent };
@@ -33,9 +36,6 @@ const labels: VistLabel[] = k.labels.map((l) => {
   };
 });
 const kk = k.kilde;
-if (!kk || !/^https:\/\//.test(kk.url) || !kk.titel || !kk.udgave || !kk.model || kk.maal.length === 0) {
-  throw new Error(`${k.id}: mangler kilde (datablad med titel, udgave, model, https-link og mindst ét mål)`);
-}
 if (k.formler && !omraader.some((o) => `/formler/${o.id}/` === k.formler)) throw new Error(`${k.id}: ukendt formelside ${k.formler}`);
 const lag = Object.entries(LAG) as [Lag, string][];
 ---
@@ -64,6 +64,13 @@ const lag = Object.entries(LAG) as [Lag, string][];
           <ul>{kk.maal.map((x) => <li>{x}</li>)}</ul>
           <p class="meta">Antaget (står ikke i databladet):</p>
           <ul>{kk.antaget.map((x) => <li>{x}</li>)}</ul>
+          <p class="meta">Delene følger {kk.stykliste.charAt(0).toLowerCase() + kk.stykliste.slice(1)}.</p>
+          {kk.bilag?.length ? (
+            <>
+              <p class="meta">Andre dokumenter fra producenter:</p>
+              <ul>{kk.bilag.map((b) => <li><a href={b.url}>{b.titel}</a> ({b.udgiver}, {b.udgave}): {b.brugtTil}</li>)}</ul>
+            </>
+          ) : null}
         </details>
         <p class="meta komp-note">Model uden mål og tal. Træk for at dreje, rul for at zoome, højreklik og træk for at flytte.{k.formler && <> Formlerne finder du under <a href={k.formler}>{k.fag}</a>.</>}</p>
       </aside>

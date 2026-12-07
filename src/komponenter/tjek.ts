@@ -1,0 +1,170 @@
+// Tjek, der kører ved build for alle komponenter. De fanger de fejl, der er lette at lave, når en ny model tegnes:
+// et label uden ankerpunkt, en del fra producentens stykliste, der ikke er tegnet, tal i teksterne, geometri med
+// NaN, en model i forkert skala, og et ankerpunkt, der ligger langt fra modellen. Alle fejl samles og vises på én gang.
+import * as THREE from 'three';
+import { LAG, type Komponent } from './typer';
+import { begrebById } from '../lib/studie';
+
+// Tekster på modellen må slet ikke have tal (symboler som p_1 er undtaget: tallet er en del af formeltegnet). Kildeteksterne må godt nævne standarder (EN, ISO) og trykklasser,
+// men ikke de mål, der er taget fra databladet: dem skal der stå en beskrivelse af, og tallet står i koden.
+const CIFFER = /[0-9]/;
+const MAAL = /[0-9]\s*(mm|cm|m|µm|kW|W|bar|kPa|MPa|Pa|°|o\/min|rpm|min|l\/min|m³|cm³|Nm|Hz|%|kg)(?![a-zæøå])/i;
+// Samme grænser som kameraets OrbitControls i viser.ts.
+const AFSTAND = { min: 1.5, max: 14 };
+
+const endelig = (v: THREE.Vector3) => Number.isFinite(v.x) && Number.isFinite(v.y) && Number.isFinite(v.z);
+
+/** Tjekker alle komponenter og stopper bygget med én samlet liste over fejlene. */
+export function tjekAlle(komponenter: Komponent[]): void {
+  const fejl: string[] = [];
+  const set = new Set<string>();
+  for (const k of komponenter) {
+    if (set.has(k.id)) fejl.push(`Komponenten "${k.id}" findes to gange i index.ts`);
+    set.add(k.id);
+    const f = tjekKomponent(k);
+    if (f.length) fejl.push(`Komponenten "${k.id}" har ${f.length} fejl:\n  - ${f.join('\n  - ')}`);
+  }
+  if (fejl.length) throw new Error(`\n${fejl.join('\n')}\n`);
+}
+
+/** Returnerer fejlene i én komponent (tom liste, hvis den er i orden). */
+export function tjekKomponent(k: Komponent): string[] {
+  const fejl: string[] = [];
+  const tekstUdenTal = (hvor: string, tekst: string | undefined) => {
+    if (tekst && CIFFER.test(tekst)) fejl.push(`${hvor} indeholder et tal ("${tekst}"). Modellen skal være uden tal.`);
+  };
+  const kildeUdenMaal = (hvor: string, tekst: string | undefined) => {
+    if (tekst && MAAL.test(tekst)) fejl.push(`${hvor} indeholder et mål ("${tekst}"). Beskriv målet; tallet hører til i koden.`);
+  };
+
+  // Tekster på siden
+  tekstUdenTal('titel', k.titel);
+  tekstUdenTal('beskrivelse', k.beskrivelse);
+
+  // Labels
+  const ids = new Set<string>();
+  for (const l of k.labels) {
+    if (ids.has(l.id)) fejl.push(`label "${l.id}" findes to gange`);
+    ids.add(l.id);
+    if (!(l.lag in LAG)) fejl.push(`label "${l.id}" har ukendt lag "${l.lag}"`);
+    const b = l.begreb ? begrebById.get(l.begreb) : undefined;
+    if (l.begreb && !b) fejl.push(`label "${l.id}" peger på ukendt begreb "${l.begreb}" (se src/data/studie/begreber.json)`);
+    const navn = l.navn ?? b?.t;
+    const def = l.def ?? b?.d;
+    if (!navn || !def) fejl.push(`label "${l.id}" mangler navn eller definition`);
+    tekstUdenTal(`label "${l.id}": navn`, navn);
+    tekstUdenTal(`label "${l.id}": definition`, def);
+    tekstUdenTal(`label "${l.id}": enhed`, l.enhed ?? b?.u);
+  }
+
+  // Kilde
+  const kk = k.kilde;
+  if (!kk) fejl.push('mangler kilde');
+  else {
+    if (!/^https:\/\//.test(kk.url)) fejl.push('kilde.url skal være et https-link til databladet');
+    for (const felt of ['titel', 'udgiver', 'udgave', 'model', 'stykliste'] as const) {
+      if (!kk[felt]?.trim()) fejl.push(`kilde.${felt} mangler`);
+    }
+    if (!kk.maal?.length) fejl.push('kilde.maal er tom: skriv, hvilke mål der er taget fra databladet');
+    if (!Array.isArray(kk.antaget)) fejl.push('kilde.antaget mangler (skriv en tom liste, hvis intet er antaget)');
+    kk.maal?.forEach((x) => kildeUdenMaal('kilde.maal', x));
+    kk.antaget?.forEach((x) => kildeUdenMaal('kilde.antaget', x));
+    kildeUdenMaal('kilde.stykliste', kk.stykliste);
+    for (const b of kk.bilag ?? []) {
+      if (!/^https:\/\//.test(b.url)) fejl.push(`bilag "${b.titel}": url skal være et https-link`);
+      if (!b.titel?.trim() || !b.udgiver?.trim() || !b.udgave?.trim() || !b.brugtTil?.trim()) {
+        fejl.push(`bilag "${b.titel ?? b.url}": titel, udgiver, udgave og brugtTil skal udfyldes`);
+      }
+      kildeUdenMaal(`bilag "${b.titel}": brugtTil`, b.brugtTil);
+    }
+  }
+
+  // Producentens stykliste: alle dele skal være tegnet og have et label i laget "dele".
+  if (!k.dele?.length) fejl.push('dele er tom: skriv producentens stykliste (snittegningen), del for del');
+  for (const d of k.dele ?? []) {
+    tekstUdenTal(`del "${d.navn}"`, d.navn);
+    const l = k.labels.find((x) => x.id === d.label);
+    if (!l) fejl.push(`del "${d.navn}" peger på label "${d.label}", som ikke findes`);
+    else if (l.lag !== 'dele') fejl.push(`del "${d.navn}" peger på label "${d.label}", som ikke ligger i laget "dele"`);
+  }
+
+  // Modellen
+  let model;
+  try {
+    model = k.byg(THREE);
+  } catch (e) {
+    fejl.push(`byg() fejler: ${(e as Error).message}`);
+  }
+  if (model) {
+    const meldt = new Set<THREE.Object3D>(); // hver ødelagt del meldes kun én gang
+    const tjekGeometri = (hvornaar: string) => {
+      model.gruppe.updateMatrixWorld(true);
+      let antal = 0;
+      model.gruppe.traverse((o) => {
+        if (!meldt.has(o) && o.matrixWorld.elements.some((x) => !Number.isFinite(x))) {
+          fejl.push(`${hvornaar}: "${o.name || o.type}" har en ugyldig placering (NaN)`);
+          meldt.add(o);
+        }
+        const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined;
+        const pos = g?.getAttribute?.('position');
+        if (!pos) return;
+        antal++;
+        if (meldt.has(o)) return;
+        const a = pos.array as ArrayLike<number>;
+        for (let i = 0; i < a.length; i++) {
+          if (!Number.isFinite(a[i])) {
+            meldt.add(o);
+            fejl.push(`${hvornaar}: geometrien i "${o.name || o.type}" har NaN eller uendelige punkter`);
+            break;
+          }
+        }
+      });
+      if (antal === 0) fejl.push(`${hvornaar}: modellen har ingen geometri`);
+    };
+
+    tjekGeometri('efter byg');
+    const ødelagt = meldt.size > 0;
+    const kasse = new THREE.Box3().setFromObject(model.gruppe);
+    const str = kasse.getSize(new THREE.Vector3());
+    const stoerst = Math.max(str.x, str.y, str.z);
+    if (!ødelagt && !(stoerst > 1 && stoerst < 12)) {
+      fejl.push(`modellen er ${stoerst.toFixed(2)} enheder stor; den skal være mellem en og tolv, så kameraet kan vise den (tjek skalaen i mm())`);
+    }
+    // Ankerpunkter må ligge lidt uden for modellen (fx på en flangekant), men ikke langt væk.
+    const ramme = kasse.clone().expandByScalar(stoerst * 0.15);
+
+    for (const l of k.labels) {
+      const p = model.ankre[l.id];
+      if (!p) fejl.push(`label "${l.id}" har intet ankerpunkt i modellen`);
+      else if (!endelig(p)) fejl.push(`label "${l.id}" har et ugyldigt ankerpunkt (NaN)`);
+      else if (!ødelagt && !ramme.containsPoint(p)) fejl.push(`label "${l.id}" har et ankerpunkt langt uden for modellen`);
+    }
+    for (const id of Object.keys(model.ankre)) {
+      if (!ids.has(id)) fejl.push(`ankerpunktet "${id}" har intet label`);
+    }
+    for (const lag of Object.keys(model.lagObjekter ?? {})) {
+      if (!(lag in LAG)) fejl.push(`lagObjekter har ukendt lag "${lag}"`);
+    }
+
+    const pos = new THREE.Vector3(...model.kamera.position);
+    const maal = new THREE.Vector3(...model.kamera.mål);
+    const afstand = pos.distanceTo(maal);
+    if (!(afstand >= AFSTAND.min && afstand <= AFSTAND.max)) {
+      fejl.push(`kameraet står ${afstand.toFixed(2)} fra sit mål; det skal være mellem ${AFSTAND.min} og ${AFSTAND.max}`);
+    }
+    if (!ødelagt && !kasse.clone().expandByScalar(stoerst * 0.25).containsPoint(maal)) fejl.push('kameraets mål ligger uden for modellen');
+
+    // Bevægelsen må ikke give NaN, heller ikke efter lang tid.
+    for (const t of [0, 0.37, 2.5, 600]) {
+      try {
+        model.opdater(t);
+      } catch (e) {
+        fejl.push(`opdater(${t}) fejler: ${(e as Error).message}`);
+        break;
+      }
+      tjekGeometri(`efter opdater(${t})`);
+    }
+  }
+
+  return [...new Set(fejl)];
+}

@@ -1,21 +1,40 @@
-// Små byggeklodser, som flere komponenter bruger: materialer, cylindre langs en akse og et manometer.
+// Små byggeklodser, som flere komponenter bruger: materialer, cylindre og drejede dele langs en akse (også med lukkede
+// snitflader), maskinelementer (kugleleje, O-ring, fjeder, sekskant) og et manometer.
 import type * as THREE from 'three';
 
-export function materialer(T: typeof THREE, snit: { x?: THREE.Plane[]; z?: THREE.Plane[] } = {}) {
+/**
+ * Materialerne. snit.x skærer huse og roterende dele, snit.z skærer de øvrige huse og de små indre dele (tætninger,
+ * lejer, pakninger). Med kryds: true fjernes kun det, der ligger bag alle planerne – et hjørnesnit.
+ * Samme stof har samme farve i alle modeller: gummi er næsten sort, kul mørkegrå, keramik næsten hvid, bronze gylden,
+ * aluminium blågrå og plast hvid.
+ */
+export function materialer(T: typeof THREE, snit: { x?: THREE.Plane[]; z?: THREE.Plane[]; kryds?: boolean } = {}) {
   const std = (farve: number, ekstra: THREE.MeshStandardMaterialParameters = {}) =>
-    new T.MeshStandardMaterial({ color: farve, roughness: 0.6, metalness: 0.1, side: T.DoubleSide, ...ekstra });
+    new T.MeshStandardMaterial({ color: farve, roughness: 0.6, metalness: 0.1, side: T.DoubleSide, clipIntersection: !!snit.kryds, ...ekstra });
+  const x = snit.x ?? [];
+  const z = snit.z ?? [];
   return {
-    hus: std(0xc9ced6, { clippingPlanes: snit.x ?? [] }),
-    husSnitZ: std(0xc9ced6, { clippingPlanes: snit.z ?? [] }),
-    roterende: std(0xe58a5c, { roughness: 0.5, clippingPlanes: snit.x ?? [] }),
+    hus: std(0xc9ced6, { clippingPlanes: x }),
+    husSnitZ: std(0xc9ced6, { clippingPlanes: z }),
+    roterende: std(0xe58a5c, { roughness: 0.5, clippingPlanes: x }),
     roterendeHel: std(0xe58a5c, { roughness: 0.5 }),
     staal: std(0x9aa3ad, { metalness: 0.6, roughness: 0.35 }),
+    staalSnit: std(0x9aa3ad, { metalness: 0.6, roughness: 0.35, clippingPlanes: z }),
     leje: std(0x6f7987, { metalness: 0.5, roughness: 0.4 }),
+    lejeSnit: std(0x6f7987, { metalness: 0.5, roughness: 0.4, clippingPlanes: z }),
     fod: std(0xa9b0ba, { roughness: 0.8 }),
     skive: std(0xf6f6f3, { roughness: 0.9 }),
     ramme: std(0x434955, { roughness: 0.5 }),
     viser: std(0xd2453b),
     olie: std(0x2f6fe0, { roughness: 0.4, transparent: true, opacity: 0.85 }),
+    gummi: std(0x232528, { roughness: 0.9, clippingPlanes: z }),
+    kul: std(0x5b616c, { roughness: 0.75, clippingPlanes: z }),
+    keramik: std(0xeeeeea, { roughness: 0.3, clippingPlanes: z }),
+    fjeder: std(0x8c96a3, { metalness: 0.7, roughness: 0.3, clippingPlanes: z }),
+    bronze: std(0xb88a4a, { metalness: 0.5, roughness: 0.45, clippingPlanes: z }),
+    pakning: std(0x55604f, { roughness: 0.95, clippingPlanes: z }),
+    alu: std(0xaebac8, { roughness: 0.5, metalness: 0.15, clippingPlanes: z }),
+    plast: std(0xf0eee4, { roughness: 0.8, clippingPlanes: z }),
   };
 }
 export type Materialer = ReturnType<typeof materialer>;
@@ -33,6 +52,189 @@ export function cylZ(T: typeof THREE, r: number, z0: number, z1: number, mat: TH
     geo.rotateX(Math.PI / 2);
     geo.translate(0, 0, (z0 + z1) / 2);
   }
+  return new T.Mesh(geo, mat);
+}
+
+/**
+ * Kile: det stykke af en drejet del, der er skåret væk ved et snit, som vinklerne [fra, til] i radianer, mod uret fra
+ * +x i xy-planet. Et kvartsnit, der fjerner x < 0 og y > 0, er [π/2, π].
+ */
+export type Kile = [number, number];
+
+// Samme materiale uden snitplaner: en del med lukkede snitflader skal ikke også skæres af planerne, for så flimrer
+// fladerne, der ligger præcis i planet.
+const uskåret = new WeakMap<THREE.Material, THREE.Material>();
+function udenSnit(mat: THREE.Material) {
+  let hel = uskåret.get(mat);
+  if (!hel) {
+    hel = mat.clone();
+    hel.clippingPlanes = null;
+    // En plan snitflade spejler intet, så metal bliver næsten sort uden et miljøkort: gør den mat som på en tegning
+    if ('metalness' in hel) (hel as THREE.MeshStandardMaterial).metalness = Math.min((hel as THREE.MeshStandardMaterial).metalness, 0.2);
+    uskåret.set(mat, hel);
+  }
+  return hel;
+}
+
+/**
+ * Drejet del langs z-aksen: profilet er en lukket kontur af punkter [r, z] (radius, aksial position), som drejes
+ * rundt om akslen. Bruges til huse, ringe, bælge og andet, der er rundt om akslen.
+ * Med kile tegnes delen kun uden for kilen, og snitfladerne lukkes, så profilet står massivt som på en snittegning.
+ * En del med kile må ikke drejes om z, for så drejer snittet med: læg den i en gruppe, der står stille (den er rund og
+ * ser ens ud, uanset om den drejer), og lad kun det, der ikke er rundt (skovle, kiler, møtrikker), dreje.
+ */
+export function drej(T: typeof THREE, profil: [number, number][], mat: THREE.Material, o: { kile?: Kile; segmenter?: number } = {}) {
+  const pkt = profil.map(([r, z]) => new T.Vector2(r, z));
+  if (!pkt[0].equals(pkt[pkt.length - 1])) pkt.push(pkt[0].clone());
+  const segmenter = o.segmenter ?? 64;
+  if (!o.kile) {
+    const geo = new T.LatheGeometry(pkt, segmenter);
+    geo.rotateX(Math.PI / 2); // drejeaksen y → z
+    return new T.Mesh(geo, mat);
+  }
+  // LatheGeometry lægger vinklen φ fra +z mod +x; efter drejningen y → z svarer φ til vinklen φ − π/2 i xy-planet.
+  const [fra, til] = o.kile;
+  const længde = 2 * Math.PI - (til - fra);
+  const hel = udenSnit(mat);
+  const geo = new T.LatheGeometry(pkt, Math.max(8, Math.round((segmenter * længde) / (2 * Math.PI))), til + Math.PI / 2, længde);
+  geo.rotateX(Math.PI / 2);
+  const gruppe = new T.Group();
+  gruppe.add(new T.Mesh(geo, hel));
+  // Snitfladerne: profilet selv, lagt i de to halvplaner, hvor kilen begynder og slutter
+  const form = new T.Shape(pkt.slice(0, -1));
+  for (const v of [fra, til]) {
+    const flade = new T.ShapeGeometry(form);
+    const pos = flade.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const r = pos.getX(i);
+      const z = pos.getY(i);
+      pos.setXYZ(i, r * Math.cos(v), r * Math.sin(v), z);
+    }
+    flade.computeVertexNormals();
+    gruppe.add(new T.Mesh(flade, hel));
+  }
+  return gruppe;
+}
+
+/**
+ * Sporkugleleje langs z med centrum i zMidt: inderring, yderring og en krans af kugler i et bur. d, D og B er boring,
+ * udvendig diameter og bredde. Ringene bruger materialet ring; med kile skæres ringene og burets ringe med lukkede
+ * snitflader, mens kuglerne vises hele som på en snittegning.
+ * Returnerer { gruppe, drejBur }: kald drejBur(vinkel) med cirka 40 % af akslens vinkel. Med kile skjules de kugler,
+ * der ligger helt inde i det bortskårne stykke, så kun kuglerne i snitfladerne ses, som på en snittegning.
+ */
+export function kugleleje(T: typeof THREE, m: Materialer, o: { d: number; D: number; B: number; zMidt: number; ring?: THREE.Material; kile?: Kile }) {
+  const ring = o.ring ?? m.lejeSnit;
+  const ri = o.d / 2;
+  const ry = o.D / 2;
+  const rK = 0.16 * (o.D - o.d); // kuglens radius: cirka en tredjedel af ringhøjden
+  const rP = (ri + ry) / 2; // kuglernes centerkreds
+  const z0 = o.zMidt - o.B / 2;
+  const z1 = o.zMidt + o.B / 2;
+  const f = o.B * 0.06; // fase på ringenes kanter
+  const gruppe = new T.Group();
+  // Inderring og yderring med en løbebane: en rille, der er en cirkelbue lidt større end kuglen
+  const rille = (s: number): [number, number][] => {
+    const pkt: [number, number][] = [];
+    for (let i = -6; i <= 6; i++) {
+      const dz = (i / 6) * 0.78 * rK;
+      pkt.push([rP + s * Math.sqrt((1.04 * rK) ** 2 - dz ** 2), o.zMidt + dz]);
+    }
+    return pkt;
+  };
+  const skulder = Math.sqrt((1.04 * rK) ** 2 - (0.78 * rK) ** 2); // rillens kant
+  const k = { kile: o.kile };
+  gruppe.add(drej(T, [[ri, z0 + f], [ri + f, z0], [rP - skulder, z0], ...rille(-1), [rP - skulder, z1], [ri + f, z1], [ri, z1 - f]], ring, k));
+  gruppe.add(drej(T, [[ry, z0 + f], [ry - f, z0], [rP + skulder, z0], ...rille(1), [rP + skulder, z1], [ry - f, z1], [ry, z1 - f]], ring, k));
+  const bur = new T.Group();
+  const antal = Math.max(7, Math.round((2 * Math.PI * rP) / (2 * rK * 1.7)));
+  const kugleGeo = new T.SphereGeometry(rK, 18, 12);
+  const kugler: THREE.Mesh[] = [];
+  for (let i = 0; i < antal; i++) {
+    const v = (i * 2 * Math.PI) / antal;
+    const kugle = new T.Mesh(kugleGeo, m.staal);
+    kugle.position.set(rP * Math.cos(v), rP * Math.sin(v), o.zMidt);
+    bur.add(kugle);
+    kugler.push(kugle);
+  }
+  // Buret: to tynde, presset stålringe på hver side af kuglerne. De er runde og står stille, så et snit i dem ikke drejer.
+  for (const s of [-1, 1]) {
+    const zb = o.zMidt + s * 0.7 * rK;
+    const [a, b, c, d] = [rP - 0.32 * rK, rP + 0.32 * rK, zb - 0.06 * rK, zb + 0.06 * rK];
+    gruppe.add(drej(T, [[a, c], [b, c], [b, d], [a, d]], m.fjeder, k));
+  }
+  gruppe.add(bur);
+  const halv = rK / rP; // kuglens halve vinkelbredde set fra akslen
+  const toPi = 2 * Math.PI;
+  function drejBur(vinkel: number) {
+    bur.rotation.z = vinkel % toPi;
+    if (!o.kile) return;
+    const [fra, til] = o.kile;
+    kugler.forEach((kugle, i) => {
+      const v = ((((i * toPi) / antal + bur.rotation.z - fra) % toPi) + toPi) % toPi; // vinkel målt fra kilens start
+      kugle.visible = !(v > halv && v < til - fra - halv);
+    });
+  }
+  drejBur(0);
+  return { gruppe, drejBur };
+}
+
+/** O-ring (torus) om z-aksen: rMidt er ringens midterradius, rSnor snorens radius. Med kile ses det runde snit. */
+export function oring(T: typeof THREE, rMidt: number, rSnor: number, z: number, mat: THREE.Material, kile?: Kile) {
+  if (kile) {
+    const snor: [number, number][] = [];
+    for (let i = 0; i < 20; i++) snor.push([rMidt + rSnor * Math.cos((i * Math.PI) / 10), z + rSnor * Math.sin((i * Math.PI) / 10)]);
+    return drej(T, snor, mat, { kile });
+  }
+  const geo = new T.TorusGeometry(rMidt, rSnor, 12, 64);
+  geo.translate(0, 0, z);
+  return new T.Mesh(geo, mat);
+}
+
+/**
+ * Skruefjeder om z-aksen fra z0 til z1: rMidt er vindingernes midterradius, rTraad trådens radius. Med kile lukkes
+ * trådens snit med små skiver, hvor vindingerne går gennem snitfladerne; fjederen skal så stå stille.
+ */
+export function fjeder(T: typeof THREE, rMidt: number, rTraad: number, z0: number, z1: number, vindinger: number, mat: THREE.Material, kile?: Kile) {
+  const pkt: THREE.Vector3[] = [];
+  const n = Math.ceil(vindinger * 32);
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const v = t * vindinger * 2 * Math.PI;
+    pkt.push(new T.Vector3(rMidt * Math.cos(v), rMidt * Math.sin(v), z0 + (z1 - z0) * t));
+  }
+  const tråd = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pkt), n, rTraad, 8, false), mat);
+  tråd.userData.åben = true; // røret har ingen ender, så snitflader.ts springer det over
+  if (!kile) return tråd;
+  const gruppe = new T.Group();
+  gruppe.add(tråd);
+  const hel = udenSnit(mat);
+  const skive = new T.CircleGeometry(rTraad, 16);
+  for (const v of kile) {
+    for (let k = 0; ; k++) {
+      const t = (v + 2 * Math.PI * k) / (2 * Math.PI * vindinger);
+      if (t > 1) break;
+      const s = new T.Mesh(skive, hel);
+      s.position.set(rMidt * Math.cos(v), rMidt * Math.sin(v), z0 + (z1 - z0) * t);
+      s.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3(-Math.sin(v), Math.cos(v), 0));
+      gruppe.add(s);
+    }
+  }
+  return gruppe;
+}
+
+/** Sekskant (møtrik eller skruehoved) langs z fra z0 til z1 med hjørneradius r og evt. et rundt hul. */
+export function sekskant(T: typeof THREE, r: number, z0: number, z1: number, mat: THREE.Material, hul = 0) {
+  const form = new T.Shape();
+  for (let i = 0; i < 6; i++) {
+    const v = (i * Math.PI) / 3 + Math.PI / 6;
+    if (i === 0) form.moveTo(r * Math.cos(v), r * Math.sin(v));
+    else form.lineTo(r * Math.cos(v), r * Math.sin(v));
+  }
+  form.closePath();
+  if (hul > 0) form.holes.push(new T.Path().absarc(0, 0, hul, 0, Math.PI * 2, true));
+  const geo = new T.ExtrudeGeometry(form, { depth: z1 - z0, bevelEnabled: false, curveSegments: 24 });
+  geo.translate(0, 0, z0);
   return new T.Mesh(geo, mat);
 }
 
