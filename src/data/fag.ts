@@ -290,7 +290,7 @@ const el: FagData[] = [
       {
         titel: 'Kablers strømværdi og belastning',
         formler: ['in-IB', 'in-samtid', 'in-kabeltemp', 'in-3h'],
-        begreber: ['IB', 'Iz', 'betingelser', 'I2', 'korrektion', 'forlaegning', 'samtidighed', 'parallel', 'harmoniske'],
+        begreber: ['IB', 'Iz', 'betingelser', 'I2', 'korrektion', 'forlaegning', 'isolering', 'lederm', 'samtidighed', 'parallel', 'harmoniske'],
       },
       {
         titel: 'Kortslutningsstrømme og kortslutningsbeskyttelse',

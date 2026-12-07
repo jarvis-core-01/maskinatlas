@@ -77,7 +77,7 @@ export const ulbl = (u = '') =>
   ULBL[u] ??
   String(u)
     .replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^4/g, '⁴')
-    .replace(/\bohm\b/g, 'Ω').replace(/\bdegC\b/g, '°C').replace(/\byear\b/g, 'år');
+    .replace(/\b([kmM]?)ohm\b/g, '$1Ω').replace(/\bdegC\b/g, '°C').replace(/\byear\b/g, 'år');
 
 const UCACHE = new Map<string, [number, number]>();
 /** SI = v·k + o */

@@ -55,8 +55,8 @@ npm run preview    # viser det byggede site
 ### Studiedata fra Formelsamlingen
 
 Formler, begreber og stoftabeller er et øjebliksbillede fra Formelsamlingen, min egen studieapp, som ikke er
-offentlig (kun områderne fra TM, Elektroteknik og automation; intet fra DS/HD 60364). Hent det igen fra appen og
-kontrollér før udgivelse:
+offentlig (kun områderne fra TM, Elektroteknik og automation; ingen formler med DS/HD 60364 som kilde og ingen
+tabelværdier fra standarden). Hent det igen fra appen og kontrollér før udgivelse:
 
 ```sh
 FORMELSAMLINGEN=http://ADRESSE:PORT npm run hent-studiedata  # skriver src/data/studie/*.json

@@ -22,8 +22,9 @@ const formelHtml = (id: string) => begrebTex[id].tex.split(String.raw` \qquad `)
 
 // Symbolet: forkortelser (BEP, NPSH) og fodtegn efter _ opret, græske bogstaver som LaTeX.
 const GR: Record<string, string> = { η: 'eta', λ: 'lambda', ζ: 'zeta', φ: 'varphi', ν: 'nu', β: 'beta', π: 'pi', σ: 'sigma', τ: 'tau', ε: 'varepsilon', γ: 'gamma', θ: 'theta', κ: 'kappa', ρ: 'rho', ω: 'omega' };
-// Mellemrum i et symbol ("I_k min", "cos φ") skal ses og ikke forsvinde i \mathrm.
-const mrum = (x: string) => x.replace(/ /g, '\\ ');
+// Mellemrum i et symbol ("I_k min", "cos φ") skal ses og ikke forsvinde i \mathrm; ">" i "I>" er en del af
+// symbolet og ikke et ulighedstegn med luft omkring.
+const mrum = (x: string) => x.replace(/ /g, '\\ ').replace(/>/g, '{>}');
 const symDel = (x: string) => {
   const [b, ...fod] = x.split('_');
   const base = GR[b] ? '\\' + GR[b] : b.length > 1 ? `\\mathrm{${mrum(b)}}` : b;
@@ -55,7 +56,7 @@ const katId = (kat: string) => 'kat-' + kat.toLowerCase().replace(/æ/g, 'ae').r
           <dl class="begreber">
             {iKat(k).map((b) => (
               <div class="begreb">
-                <dt id={b.id}>{b.t}{b.s && !b.t.includes(`(${b.s})`) && <span class="symbol"> (<Fragment set:html={symHtml(b.s)} />)</span>}</dt>
+                <dt id={b.id}>{b.t}{b.s && !b.t.includes(`(${b.s})`) && !b.t.startsWith(`${b.s}-`) && <span class="symbol"> (<Fragment set:html={symHtml(b.s)} />)</span>}</dt>
                 <dd>
                   <p set:html={prosa(b.d)} />
                   {b.f && <p class="begreb-formel" set:html={formelHtml(b.id)} />}
