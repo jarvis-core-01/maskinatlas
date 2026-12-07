@@ -5,6 +5,7 @@ import { kontraventil } from './kontraventil';
 import { saedeventil } from './saedeventil';
 import { smudsfanger } from './smudsfanger';
 import { tandhjulspumpe } from './tandhjulspumpe';
+import { trykbegraensningsventil } from './trykbegraensningsventil';
 import type { Komponent } from './typer';
 
-export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe, saedeventil, kontraventil, smudsfanger, flowmaaler];
+export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe, saedeventil, kontraventil, smudsfanger, flowmaaler, trykbegraensningsventil];
