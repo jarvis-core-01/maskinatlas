@@ -1,7 +1,7 @@
 ---
 // Forsiden: salgslinjen først ("Rigtige tal til maskinmestre – for dig og din AI"), så materialet og modellerne.
 // Salgslinjen er sidens røde tråd: hvert afsnit siger, hvad du selv får, og hvad du kan give din AI.
-// Hvem der står bag, bloggen og token-tælleren kommer til sidst. CV'et ligger på /om/.
+// Hvem der står bag kommer lige efter materialet; bloggen og token-tælleren til sidst. CV'et ligger på /om/.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import TokenTaeller from '../components/TokenTaeller.astro';
@@ -20,6 +20,13 @@ const fmt = new Intl.DateTimeFormat('da-DK', { dateStyle: 'long' });
 const figurer = await getCollection('visualiseringer'); // de interaktive figurer under /modeller/
 const tal = new Intl.NumberFormat('da-DK');
 const FUGTIG_LUFT = 1; // fugtig luft har sin egen side ved siden af stofferne i stof.json
+// Forsiden viser et udvalg af modellerne (to rækker), resten ligger under /modeller/.
+const FORSIDE_MODELLER = ['centrifugalpumpe', 'pumpekurver', 'lejer-og-akseltaetning', 'hydraulik-opbygning'];
+const udvalgte = FORSIDE_MODELLER.map((slug) => {
+  const m = modeller.find((x) => x.slug === slug);
+  if (!m) throw new Error(`Forsiden: ukendt model ${slug} i FORSIDE_MODELLER`);
+  return m;
+});
 
 // Samme rækkefølge som menuen (Base.astro).
 const materiale = [
@@ -35,7 +42,7 @@ const materiale = [
   <section class="hero">
     <div class="hero-tekst">
       <p class="label">Maskinjournalen · open source</p>
-      <h1>Rigtige tal til maskin&shy;mestre – for dig og din&nbsp;AI</h1>
+      <h1>Rigtige tal til maskin&shy;mestre <span class="hero-linje">for dig og din&nbsp;AI</span></h1>
       <p class="lead">
         Tjekkede formler, stoftabeller og AI-skills fra maskinmesterstudiet. Open source: hent, brug, ret og del.
       </p>
@@ -63,23 +70,6 @@ const materiale = [
     <p class="meta">Snart kan du også hente det hele som filer på GitHub og selv bidrage med formler, rettelser og noter.</p>
   )}
 
-  <h2 class="label">Modeller</h2>
-  <ul class="cards model-kort">
-    {modeller.map((m) => (
-      <li>
-        <img src={modelBillede(m.slug)} alt="" width="960" height="540" loading="lazy" decoding="async" />
-        <div>
-          <h3><a href={`/modeller/${m.slug}/`}>{m.title}</a></h3>
-          <p>{m.description}</p>
-        </div>
-      </li>
-    ))}
-  </ul>
-  <p class="meta">
-    Under <a href="/modeller/">Modeller</a> ligger også komponenterne, tegnet efter producentens datablad:{' '}
-    {komponenter.map((k, i) => <>{i > 0 && ', '}<a href={`/komponenter/${k.id}/`}>{k.titel.toLowerCase()}</a></>)}.
-  </p>
-
   <h2 class="label">Hvem står bag</h2>
   <div class="intro">
     <a class="intro-foto" href="/om/"><img class="portraet" src="/img/claus.webp" alt="Portræt af Claus Holgersen" width="348" height="348" /></a>
@@ -99,6 +89,24 @@ const materiale = [
       </p>
     </div>
   </div>
+
+  <h2 class="label">Modeller</h2>
+  <ul class="cards model-kort">
+    {udvalgte.map((m) => (
+      <li>
+        <img src={modelBillede(m.slug)} alt="" width="960" height="540" loading="lazy" decoding="async" />
+        <div>
+          <h3><a href={`/modeller/${m.slug}/`}>{m.title}</a></h3>
+          <p>{m.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="meta">
+    Og komponenterne, tegnet efter producentens datablad:{' '}
+    {komponenter.map((k, i) => <>{i > 0 && ', '}<a href={`/komponenter/${k.id}/`}>{k.titel.toLowerCase()}</a></>)}.
+  </p>
+  <p class="meta"><a href="/modeller/">Alle modeller →</a></p>
 
   {posts.length > 0 && (
     <>

@@ -185,7 +185,9 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
   box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--line);
 }
 .om-mig p { font-size: 1.05rem; }
-.hero h1 { overflow-wrap: anywhere; hyphens: manual; }
+.hero h1 { overflow-wrap: anywhere; hyphens: manual; text-wrap: balance; }
+/* Forsidens salgslinje: "for dig og din AI" på sin egen linje i accentfarven, så den ikke rives over midt i */
+.hero-linje { display: block; color: var(--accent-text); }
 .intro { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; margin-top: 1.5rem; }
 .intro .portraet { width: 92px; }
 .intro .om-mig p:first-child { margin-top: 0; }
