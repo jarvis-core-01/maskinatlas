@@ -1,6 +1,10 @@
 // Alle komponentmodeller. En ny komponent: lav en fil med et Komponent-objekt og tilføj den her.
 import { centrifugalpumpe } from './centrifugalpumpe';
+import { flowmaaler } from './flowmaaler';
+import { kontraventil } from './kontraventil';
+import { saedeventil } from './saedeventil';
+import { smudsfanger } from './smudsfanger';
 import { tandhjulspumpe } from './tandhjulspumpe';
 import type { Komponent } from './typer';
 
-export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe];
+export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe, saedeventil, kontraventil, smudsfanger, flowmaaler];

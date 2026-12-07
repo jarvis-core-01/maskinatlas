@@ -23,6 +23,8 @@ export interface Label {
    * er den rækkefølge, de første gang optræder i labels.
    */
   gruppe?: string;
+  /** Kun i et anlæg: komponentens id, så labelet linker til komponentens egen side. */
+  komponent?: string;
   begreb?: string;
   navn?: string;
   /** Symbol med understregning for sænket skrift, fx "p_1" eller "q_V". */
@@ -41,6 +43,23 @@ export interface Model {
   /** Kaldes hvert billede; t er tid i sekunder, mens bevægelsen kører. */
   opdater(t: number): void;
   kamera: { position: [number, number, number]; mål: [number, number, number] };
+  /**
+   * Modellens skala: hvor mange enheder én mm er (komponentens mm(1)). Skal sættes, når modellen har tilslutninger,
+   * så et anlæg kan sætte modeller med hver sin skala sammen i samme målestok.
+   */
+  enhedPrMm?: number;
+  /** Flanger og andre tilslutninger, som et anlæg kan forbinde rør og andre komponenter til. */
+  tilslutninger?: Record<string, Tilslutning>;
+}
+
+/** En tilslutning (fx en flange) i verdenskoordinater. */
+export interface Tilslutning {
+  /** Midten af flangens anlægsflade. */
+  punkt: THREE.Vector3;
+  /** Enhedsvektor ud af komponenten, vinkelret på anlægsfladen. */
+  retning: THREE.Vector3;
+  /** Nominel diameter (DN) i mm. */
+  dn: number;
 }
 
 /**
@@ -93,5 +112,21 @@ export interface Komponent {
   /** Producentens stykliste. Bygget stopper, hvis en del ikke peger på et label i laget "dele". */
   dele: Del[];
   labels: Label[];
+  byg(three: typeof THREE): Model;
+}
+
+/**
+ * Et anlæg: komponentmodeller sat sammen flange mod flange med rør imellem (se placering.ts). Hver komponent har
+ * sit eget label, der linker til komponentens side, og strømbåndet løber gennem hele anlægget.
+ */
+export interface Anlaeg {
+  id: string;
+  titel: string;
+  beskrivelse: string;
+  /** Fag fra src/data/fag.ts. */
+  fag: string;
+  labels: Label[];
+  /** Det, der er antaget ved sammensætningen (rækkefølge, rørføring, længder). Komponenternes egne kilder står på deres sider. */
+  antaget: string[];
   byg(three: typeof THREE): Model;
 }

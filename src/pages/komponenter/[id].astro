@@ -6,10 +6,10 @@ import { komponenter } from '../../komponenter';
 import { LAG, type Lag } from '../../komponenter/typer';
 import type { VistLabel } from '../../komponenter/viser';
 import type { Komponent } from '../../komponenter/typer';
-import { begrebById, begrebHref, omraader } from '../../lib/studie';
+import { omraader } from '../../lib/studie';
 import { fagHref } from '../../data/fag';
-import { prosa } from '../../lib/prosa';
 import { tjekAlle } from '../../komponenter/tjek';
+import { visteLabels } from '../../komponenter/visteLabels';
 
 export function getStaticPaths() {
   // Stopper bygget med en liste over alle fejl i alle komponenter (se tjek.ts).
@@ -18,25 +18,7 @@ export function getStaticPaths() {
 }
 const { k } = Astro.props as { k: Komponent };
 
-const labels: VistLabel[] = k.labels.map((l) => {
-  const b = l.begreb ? begrebById.get(l.begreb) : undefined;
-  if (l.begreb && !b) throw new Error(`${k.id}: label "${l.id}" peger på ukendt begreb "${l.begreb}"`);
-  const navn = l.navn ?? b?.t;
-  const def = l.def ?? b?.d;
-  if (!navn || !def) throw new Error(`${k.id}: label "${l.id}" mangler navn eller definition`);
-  const symbol = l.symbol ?? b?.s;
-  const enhed = l.enhed ?? b?.u;
-  return {
-    id: l.id,
-    lag: l.lag,
-    gruppe: l.gruppe ?? null,
-    navn: prosa(navn),
-    symbolHtml: symbol ? prosa(symbol) : null,
-    enhed: enhed ? prosa(enhed) : null,
-    def: prosa(def),
-    link: b ? begrebHref(b.id) : null,
-  };
-});
+const labels: VistLabel[] = visteLabels(k.id, k.labels);
 const kk = k.kilde;
 if (k.formler && !omraader.some((o) => `/formler/${o.id}/` === k.formler)) throw new Error(`${k.id}: ukendt formelside ${k.formler}`);
 const lag = Object.entries(LAG) as [Lag, string][];

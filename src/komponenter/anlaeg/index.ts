@@ -1,0 +1,5 @@
+// Alle anlæg. Et nyt anlæg: lav en fil med et Anlaeg-objekt og tilføj det her.
+import { pumpeanlaeg } from './pumpeanlaeg';
+import type { Anlaeg } from '../typer';
+
+export const anlaeg: Anlaeg[] = [pumpeanlaeg];

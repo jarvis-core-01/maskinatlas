@@ -15,11 +15,13 @@ export interface VistLabel {
   enhed: string | null;
   def: string;
   link: string | null;
+  /** Teksten på linket (til begrebsordbogen eller, i et anlæg, til komponentens side). */
+  linkTekst: string;
 }
 
 const STREG = 12; // px fra ankerpunkt til label (som i site.css)
 
-export function start(rod: HTMLElement, komponent: Komponent, labels: VistLabel[]) {
+export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>, labels: VistLabel[]) {
   const lærred = rod.querySelector<HTMLCanvasElement>('.komp-laerred')!;
   const lagDiv = rod.querySelector<HTMLElement>('.komp-labels')!;
   const panel = rod.querySelector<HTMLElement>('.komp-panel')!;
@@ -86,7 +88,7 @@ export function start(rod: HTMLElement, komponent: Komponent, labels: VistLabel[
       <h2>${l.navn}${l.symbolHtml ? ` <span class="komp-sym">(${l.symbolHtml})</span>` : ''}</h2>
       ${l.enhed ? `<p class="komp-enhed">Enhed: ${l.enhed}</p>` : ''}
       <p>${l.def}</p>
-      ${l.link ? `<p><a href="${l.link}">Mere i begrebsordbogen →</a></p>` : ''}`;
+      ${l.link ? `<p><a href="${l.link}">${l.linkTekst}</a></p>` : ''}`;
   }
   vælg(null);
 
