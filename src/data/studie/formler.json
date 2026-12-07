@@ -16074,7 +16074,7 @@
      0.08
     ]
    },
-   "k": "Faktor 2 fordi strømmen løber ud og hjem. Krav: typisk maks 4 % ved installationen (DS/HD 60364-5-52).",
+   "k": "Faktor 2, fordi strømmen løber ud og hjem. DS/HD 60364-5-52 (anneks G) anbefaler en grænse for spændingsfaldet, og den er lavere for belysning end for anden brug.",
    "brug": [
     "Tjek en lang 230 V-gruppeledning til stikkontakter i lejligheden.",
     "Vurdér kablet til en udendørs belysningsstander langt fra tavlen."
@@ -16806,16 +16806,6 @@
     "3. harmoniske",
     "nulleder",
     "korrektion"
-   ],
-   "chk": [
-    [
-     "h_3 > 0.33",
-     "Over 33 % – dimensionér efter nullederen"
-    ],
-    [
-     "h_3 > 0.15 and h_3 <= 0.33",
-     "15–33 % – reducér strømværdien (faktor 0,86)"
-    ]
    ]
   },
   {
@@ -19873,7 +19863,7 @@
      0.5
     ]
    },
-   "k": "D-leddet reagerer på hvor hurtigt fejlen ændrer sig – dæmper oversving, men forstærker målestøj.",
+   "k": "D-leddet reagerer på fejlens ændringshastighed – dæmper oversving, men forstærker målestøj.",
    "brug": [
     "Vurdér om differentialdelen dæmper oversving på en trykregulering.",
     "Undgå derivat på støjende flowmåling, da bidraget forstærker støjen."

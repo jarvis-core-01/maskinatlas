@@ -47,12 +47,19 @@ const RETTELSER = {
   'sm-Mind': (f) => {
     f.k = 'Indspændingsmomentet qL²/12 er 2/3 af det største moment ved simpel understøtning (qL²/8). Midt på bjælken er momentet qL²/24.';
   },
-  // Grænsen på 33 % er fra en tabel i DS/HD 60364-5-52, anneks E
+  // Grænserne (15 og 33 %) og faktoren 0,86 er fra tabel E.52.1 i DS/HD 60364-5-52
   'in-3h': (f) => {
     f.k = '3. harmoniske fra de tre faser lægges sammen i nullederen. Er der mange af dem, kan nullederen blive den mest belastede leder, og så skal kablet dimensioneres efter nulstrømmen (DS/HD 60364-5-52, anneks E).';
+    delete f.chk;
+  },
+  // "Typisk maks 4 %" står ikke i DS/HD 60364-5-52; tabel G.52.1 har andre grænser, og dem gengiver vi ikke
+  'in-ufald1': (f) => {
+    f.k = 'Faktor 2, fordi strømmen løber ud og hjem. DS/HD 60364-5-52 (anneks G) anbefaler en grænse for spændingsfaldet, og den er lavere for belysning end for anden brug.';
   },
   // Henviste til en tabel, der kun findes i appen
   'in-Ia': (f) => { f.kilde = 'EN 60898-1 (B, C, D)'; },
+  // Samme vending som et automationsprojekt i undervisningsmaterialet
+  'rg-Dled': (f) => { f.k = 'D-leddet reagerer på fejlens ændringshastighed – dæmper oversving, men forstærker målestøj.'; },
 };
 
 // Begreber, der gengiver en tabel fra DS/HD 60364, bliver i appen.
@@ -84,6 +91,23 @@ const BEGREB_RETTELSER = {
   },
   spfald: (b) => {
     b.d = 'Spændingen, der går tabt i kablet ved belastning. DS/HD 60364-5-52 anbefaler en grænse for spændingsfaldet fra forsyningspunktet, og den er lavere for belysning end for anden brug.';
+  },
+  // El-begreber, hvor appens tekst lå tæt på DS/HD 60364-4-41's forklaring af R_A og Z_s
+  RA: (b) => {
+    b.d = 'Den samlede modstand i TT-systemets jordforbindelse: beskyttelseslederen fra de udsatte dele og jordelektroden ned i jorden. Den skal være så lav, at spændingen på de udsatte dele højst bliver 50 V, når fejlstrømmen er I_Δn.';
+  },
+  Zs: (b) => {
+    b.d = 'Impedansen i den vej, strømmen løber ved en fejl mellem fase og PE: fra transformeren eller generatoren ud gennem fasen til fejlstedet og hjem igen gennem PE. Den bestemmer fejlstrømmen, og i TN-systemer skal Z_s · I_a ≤ U_0.';
+  },
+  // Korte vendinger, der stod ordret i kompendier og bøger
+  TN: (b) => {
+    b.d = 'Systemjording, hvor transformerens nulpunkt er jordet, og de udsatte ledende dele har forbindelse til nulpunktet via PE (TN-S), PEN (TN-C) eller først PEN og så PE + N (TN-C-S). En fejl giver en stor fejlstrøm, så overstrømsudstyr kan klare fejlbeskyttelsen.';
+  },
+  PE: (b) => {
+    b.d = 'Leder, der forbinder udsatte ledende dele med hovedjordklemmen, så fejlstrømmen har en vej tilbage. Tværsnittet tages fra tabel 54.2 eller regnes ud efter 543.1.2.';
+  },
+  kappa: (b) => {
+    b.d = 'Forholdet mellem stødstrømmen og √2·I_k. Det bestemmes af forholdet R/X i kredsen frem til fejlen: 1,02 ved ren modstand, op mod 2 ved ren reaktans.';
   },
   isolering: (b) => {
     b.d = 'Isolationen bestemmer, hvor varm lederen må blive: PVC (termoplast) 70 °C i drift og XLPE/EPR (termohærdende) 90 °C. XLPE tåler også mere ved kortslutning, og derfor har et XLPE-kabel højere strømværdi og højere k.';

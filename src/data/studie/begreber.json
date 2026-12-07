@@ -411,7 +411,7 @@
    "t": "Stødfaktor",
    "s": "κ",
    "kort": "stødstrøm / (√2 · I_k)",
-   "d": "Forholdet mellem stødstrømmen og √2·I_k. Afhænger af R/X-forholdet i kortslutningskredsen: 1,02 ved ren modstand, op mod 2 ved ren reaktans.",
+   "d": "Forholdet mellem stødstrømmen og √2·I_k. Det bestemmes af forholdet R/X i kredsen frem til fejlen: 1,02 ved ren modstand, op mod 2 ved ren reaktans.",
    "f": "κ = 1,02 + 0,98 · e^(−3R/X)",
    "se": [
     "stodstrom",
@@ -532,7 +532,7 @@
    "t": "Fejlsløjfeimpedans",
    "s": "Z_s",
    "kort": "impedans i hele fejlsløjfen",
-   "d": "Impedansen i hele fejlsløjfen ved en fejl mellem fase og PE: strømkilden, faselederen frem til fejlstedet og beskyttelseslederen tilbage. I TN-systemer skal Z_s · I_a ≤ U_0.",
+   "d": "Impedansen i den vej, strømmen løber ved en fejl mellem fase og PE: fra transformeren eller generatoren ud gennem fasen til fejlstedet og hjem igen gennem PE. Den bestemmer fejlstrømmen, og i TN-systemer skal Z_s · I_a ≤ U_0.",
    "f": "Z_s · I_a ≤ U_0",
    "u": "Ω",
    "se": [
@@ -629,7 +629,7 @@
    "kat": "Net og jording",
    "t": "TN-system",
    "kort": "nulpunkt jordet, PE til nulpunkt",
-   "d": "Systemjording, hvor transformerens nulpunkt er jordet, og de udsatte ledende dele er forbundet til dette punkt via PE (TN-S), PEN (TN-C) eller først PEN og så PE + N (TN-C-S). En fejl giver en stor fejlstrøm, så overstrømsudstyr kan klare fejlbeskyttelsen.",
+   "d": "Systemjording, hvor transformerens nulpunkt er jordet, og de udsatte ledende dele har forbindelse til nulpunktet via PE (TN-S), PEN (TN-C) eller først PEN og så PE + N (TN-C-S). En fejl giver en stor fejlstrøm, så overstrømsudstyr kan klare fejlbeskyttelsen.",
    "se": [
     "TT",
     "IT",
@@ -668,7 +668,7 @@
    "t": "Beskyttelsesleder",
    "s": "PE",
    "kort": "beskyttelsesleder til jord",
-   "d": "Leder, der forbinder udsatte ledende dele med hovedjordklemmen, så fejlstrømmen har en vej tilbage. Tværsnittet vælges efter tabel 54.2 eller beregnes efter 543.1.2.",
+   "d": "Leder, der forbinder udsatte ledende dele med hovedjordklemmen, så fejlstrømmen har en vej tilbage. Tværsnittet tages fra tabel 54.2 eller regnes ud efter 543.1.2.",
    "f": "S_PE = √(I²t) / k",
    "se": [
     "PEN",
@@ -707,7 +707,7 @@
    "t": "Jordelektrodemodstand",
    "s": "R_A",
    "kort": "modstand i jordelektroden",
-   "d": "Summen af modstanden i jordelektroden og beskyttelseslederen til de udsatte ledende dele i et TT-system.",
+   "d": "Den samlede modstand i TT-systemets jordforbindelse: beskyttelseslederen fra de udsatte dele og jordelektroden ned i jorden. Den skal være så lav, at spændingen på de udsatte dele højst bliver 50 V, når fejlstrømmen er I_Δn.",
    "f": "R_A · I_Δn ≤ 50 V",
    "u": "Ω",
    "se": [
