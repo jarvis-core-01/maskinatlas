@@ -3,7 +3,7 @@
 export const linkedin = 'https://www.linkedin.com/in/claus-holgersen-108bb5265/';
 export const github = 'https://github.com/jarvis-core-01/maskinjournalen';
 /** Sæt til true, når repoet på GitHub er gjort offentligt. Indtil da vises ingen GitHub-links. */
-export const githubOffentlig = false;
+export const githubOffentlig = true;
 export const licens = 'https://creativecommons.org/licenses/by-sa/4.0/deed.da';
 
 export interface Punkt {
