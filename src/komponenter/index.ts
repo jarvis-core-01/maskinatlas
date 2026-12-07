@@ -1,5 +1,6 @@
 // Alle komponentmodeller. En ny komponent: lav en fil med et Komponent-objekt og tilføj den her.
 import { akkumulator } from './akkumulator';
+import { asynkronmotor } from './asynkronmotor';
 import { aksialstempelpumpe } from './aksialstempelpumpe';
 import { centrifugalpumpe } from './centrifugalpumpe';
 import { dekanter } from './dekanter';
@@ -22,4 +23,4 @@ import { tandhjulspumpe } from './tandhjulspumpe';
 import { trykbegraensningsventil } from './trykbegraensningsventil';
 import type { Komponent } from './typer';
 
-export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe, saedeventil, kontraventil, smudsfanger, flowmaaler, trykbegraensningsventil, retningsventil, hydraulikcylinder, akkumulator, returfilter, aksialstempelpumpe, kugleleje, spjaeldventil, pneumatikcylinder, skruekompressor, dykpumpe, kapselblaeser, dekanter, stroemventil, rulleleje];
+export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe, saedeventil, kontraventil, smudsfanger, flowmaaler, trykbegraensningsventil, retningsventil, hydraulikcylinder, akkumulator, returfilter, aksialstempelpumpe, kugleleje, spjaeldventil, pneumatikcylinder, skruekompressor, dykpumpe, kapselblaeser, dekanter, stroemventil, rulleleje, asynkronmotor];
