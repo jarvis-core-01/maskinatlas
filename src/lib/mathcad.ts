@@ -26,8 +26,6 @@ const MANGLER: Record<string, [string, number]> = {
   kJ: ['J', 3], MJ: ['J', 6], mPa: ['Pa', -3], mbar: ['bar', -3], 'mΩ': ['Ω', -3],
   kVA: ['W', 3], MVA: ['W', 6], kvar: ['W', 3],
 };
-// Dem af dem, som Fredericia Maskinmesterskoles skabelon selv definerer (ikke mPa).
-const I_SKOLESKABELON = new Set(['kJ', 'MJ', 'mbar', 'mΩ', 'kVA', 'MVA', 'kvar']);
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const id = (label: string, tekst: string) => `<id labels="${label}" xml:space="preserve">${tekst}</id>`;
@@ -81,7 +79,7 @@ export function enhed(u = ''): string | null {
 function maengde(x: number, u = ''): string {
   if (u === '%') return apply('percent', tal(x));
   // °C betyder noget forskelligt i Mathcad: absolut temperatur i et almindeligt ark, men en temperaturforskel
-  // (°C := Δ°C) i Fredericia Maskinmesterskoles skabelon. Kelvin regner ens begge steder, så temperaturen
+  // i en skabelon, der definerer °C := Δ°C. Kelvin regner ens begge steder, så temperaturen
   // gives i K med eksempeltallet synligt.
   if (u === 'degC') return apply('scale', `<parens>${apply('plus', tal(x), tal(273.15))}</parens>`, id('UNIT', 'K'));
   const e = enhed(u);
@@ -126,8 +124,8 @@ function udtryk(n: any, f: F, forælder?: string): string {
 const region = (i: number, top: number, indhold: string) =>
   `<region id="mj${i}" top="${top}" left="0" xmlns="http://schemas.mathsoft.com/worksheet50"><math><define xmlns="http://schemas.mathsoft.com/math50">${indhold}</define></math></region>\n`;
 
-/** Hele teksten til udklipsholderen for én formel. Med skole udelades de enheder, skoleskabelonen har. */
-export function mathcadXml(f: F, { skole = false } = {}): string {
+/** Hele teksten til udklipsholderen for én formel. */
+export function mathcadXml(f: F): string {
   const maal = standardMaal(f as Formel);
   const [l, r] = splitEq(f.eq);
   const ln: MathNode = FM.parse(l), rn: MathNode = FM.parse(r);
@@ -158,8 +156,7 @@ export function mathcadXml(f: F, { skole = false } = {}): string {
   }
   regioner.push(region(regioner.length, top, `${navn(maal)}<eval>${regning}<unitOverride>${visEnhed}</unitOverride></eval>`));
   // Enheder, Mathcad mangler, defineres før alt andet (rykker resten ned).
-  const brugte = Object.keys(MANGLER)
-    .filter((u) => !(skole && I_SKOLESKABELON.has(u)) && regioner.some((r) => r.includes(`>${u}</id>`)));
+  const brugte = Object.keys(MANGLER).filter((u) => regioner.some((r) => r.includes(`>${u}</id>`)));
   if (brugte.length) {
     const ryk = brugte.length * 30 + 18;
     const defs = brugte.map((u, i) => {

@@ -347,7 +347,6 @@ h2.formel-navn:target, h2.formel-navn:target + .formel-tex .katex-display { bord
 .mathcad { margin: .6rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 .mathcad-knap { font: inherit; font-size: .88rem; color: var(--accent-text); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: .3rem .7rem; cursor: pointer; }
 .mathcad-knap:hover { background: var(--surface-2); }
-.mathcad-skole { display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; }
 .felter { display: grid; gap: .4rem; }
 .felt { display: grid; grid-template-columns: 3.5rem 1fr 8rem 5rem; align-items: center; gap: .6rem; font-size: .92rem; }
 .felt input { width: 100%; text-align: right; font-variant-numeric: tabular-nums; }
