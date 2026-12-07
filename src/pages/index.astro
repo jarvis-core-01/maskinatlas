@@ -1,10 +1,12 @@
 ---
 // Forsiden: salgslinjen først ("Rigtige tal til maskinmestre – for dig og din AI"), så materialet og modellerne.
+// Salgslinjen er sidens røde tråd: hvert afsnit siger, hvad du selv får, og hvad du kan give din AI.
 // Hvem der står bag, bloggen og token-tælleren kommer til sidst. CV'et ligger på /om/.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import TokenTaeller from '../components/TokenTaeller.astro';
 import { modeller, modelBillede } from '../data/modeller';
+import { komponenter } from '../komponenter';
 import { fag } from '../data/fag';
 import { formler, begreber } from '../lib/studie';
 import { skills } from '../data/skills';
@@ -19,13 +21,14 @@ const figurer = await getCollection('visualiseringer'); // de interaktive figure
 const tal = new Intl.NumberFormat('da-DK');
 const FUGTIG_LUFT = 1; // fugtig luft har sin egen side ved siden af stofferne i stof.json
 
+// Samme rækkefølge som menuen (Base.astro).
 const materiale = [
-  { href: '/formler/', tal: formler.length, navn: 'formler', tekst: 'Med forklaring, enheder og en regner, der finder den variabel, du mangler.' },
-  { href: '/stoftabeller/', tal: stof.stoffer.length + FUGTIG_LUFT, navn: 'stoftabeller', tekst: 'Vand, kølemidler og fugtig luft, med log p-h- og Mollier-diagram.' },
-  { href: '/skills/', tal: skills.length, navn: 'AI-skills', tekst: "Får AI'en til at tjekke beregninger og angive kilder, du kan slå op." },
-  { href: '/begreber/', tal: begreber.length, navn: 'begreber', tekst: 'Kort forklaret, med symbol, enhed og formel.' },
-  { href: '/modeller/', tal: modeller.length + figurer.length, navn: 'modeller', tekst: 'Pumper, lejer, akseltætninger og hydraulik, som du kan dreje og skrue på.' },
   { href: '/fag/', tal: fag.length, navn: 'TM-fag', tekst: 'Fra BM4 til BM7, med eksamensområder og links til det, der hører til.' },
+  { href: '/formler/', tal: formler.length, navn: 'formler', tekst: 'Med forklaring, enheder og en regner, der finder den variabel, du mangler.' },
+  { href: '/begreber/', tal: begreber.length, navn: 'begreber', tekst: 'Kort forklaret, med symbol, enhed og formel.' },
+  { href: '/stoftabeller/', tal: stof.stoffer.length + FUGTIG_LUFT, navn: 'stoftabeller', tekst: 'Vand, kølemidler og fugtig luft, med log p-h- og Mollier-diagram.' },
+  { href: '/modeller/', tal: modeller.length + figurer.length + komponenter.length, navn: 'modeller', tekst: 'Pumper, lejer, akseltætninger og hydraulik, som du kan dreje og skrue på.' },
+  { href: '/skills/', tal: skills.length, navn: 'AI-skills', tekst: "Får AI'en til at tjekke beregninger og angive kilder, du kan slå op." },
 ];
 ---
 <Base title="Maskinjournalen" description="Rigtige tal til maskinmestre – for dig og din AI. Tjekkede formler, stoftabeller og AI-skills fra maskinmesterstudiet. Open source: hent, brug, ret og del.">
@@ -53,14 +56,14 @@ const materiale = [
   </ul>
   {githubOffentlig ? (
     <p class="meta">
-      Det hele ligger også som filer på <a href={github}>GitHub</a>. Har du en formel, en rettelse eller en note, så opret
-      et issue eller send en pull request. Det er sådan, det bliver bedre.
+      Det hele ligger også som filer på <a href={github}>GitHub</a>, så du kan give det til din AI. Har du en formel, en
+      rettelse eller en note, så opret et issue eller send en pull request. Det er sådan, det bliver bedre.
     </p>
   ) : (
     <p class="meta">Snart kan du også hente det hele som filer på GitHub og selv bidrage med formler, rettelser og noter.</p>
   )}
 
-  <h2 class="label">3D-modeller</h2>
+  <h2 class="label">Modeller</h2>
   <ul class="cards model-kort">
     {modeller.map((m) => (
       <li>
@@ -72,6 +75,10 @@ const materiale = [
       </li>
     ))}
   </ul>
+  <p class="meta">
+    Under <a href="/modeller/">Modeller</a> ligger også komponenterne, tegnet efter producentens datablad:{' '}
+    {komponenter.map((k, i) => <>{i > 0 && ', '}<a href={`/komponenter/${k.id}/`}>{k.titel.toLowerCase()}</a></>)}.
+  </p>
 
   <h2 class="label">Hvem står bag</h2>
   <div class="intro">

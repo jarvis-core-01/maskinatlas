@@ -262,6 +262,7 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 /* Modelvisning: modellen fylder skærmen under headeren */
 .model-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .7rem clamp(1rem, 4vw, 2rem); border-bottom: 1px solid var(--line); }
 .model-bar h1 { font-size: 1.25rem; margin: 0; }
+.model-bar .model-links { margin: 0; }
 .model-frame { flex: 1; width: 100%; min-height: 80vh; border: 0; display: block; }
 
 /* Komponenter: 3D-model med begreber lagt på (src/komponenter/) */
@@ -427,3 +428,8 @@ h3.kat { margin: 2rem 0 .3rem; color: var(--muted); font-size: .95rem; }
 .installation dt { font-weight: 600; color: var(--heading); margin-top: .8rem; }
 .installation dd { margin: .2rem 0 0; }
 .kan-ikke li { margin-bottom: .3rem; }
+
+/* "Til din AI": samme kasse på sektionssiderne (src/components/TilDinAi.astro) */
+.til-ai { margin: 1.5rem 0 0; padding: .9rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; }
+.til-ai p { margin: 0; color: var(--muted); }
+.til-ai .label { margin-bottom: .35rem; }

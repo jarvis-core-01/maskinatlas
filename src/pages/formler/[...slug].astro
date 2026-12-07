@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { fagHref } from '../../data/fag';
 
 export async function getStaticPaths() {
   const sider = await getCollection('formler');
@@ -11,8 +12,8 @@ const { Content } = await render(side);
 ---
 <Base title={side.data.title} description={side.data.description}>
   <article>
+    <p class="label"><a href="/formler/">Formler</a> · <a href={fagHref(side.data.fag)}>{side.data.fag}</a></p>
     <h1>{side.data.title}</h1>
-    <p class="meta">{side.data.fag}</p>
     <Content />
   </article>
 </Base>

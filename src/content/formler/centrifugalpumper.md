@@ -1,7 +1,7 @@
 ---
 title: Centrifugalpumper
 description: Løftehøjde, effekt, virkningsgrad, tryktab, NPSH og affinitetslove.
-fag: TM – Anlæg for transport af væsker
+fag: Centrifugalpumper
 order: 1
 ---
 

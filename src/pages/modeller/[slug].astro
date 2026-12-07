@@ -4,6 +4,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { modeller, type Model } from '../../data/modeller';
+import { fagHref } from '../../data/fag';
 
 export async function getStaticPaths() {
   const figurer = await getCollection('visualiseringer');
@@ -21,7 +22,7 @@ const Content = figur ? (await render(figur)).Content : null;
   <Base title={model.title} description={model.description} wide>
     <div class="model-bar">
       <h1>{model.title}</h1>
-      <a href={`/3d/${model.slug}/`}>Åbn i fuld skærm</a>
+      <p class="meta model-links">Fag: <a href={fagHref(model.fag)}>{model.fag}</a> · <a href={`/3d/${model.slug}/`}>Åbn i fuld skærm</a></p>
     </div>
     <iframe class="model-frame" src={`/3d/${model.slug}/`} title={model.title} allow="fullscreen"></iframe>
   </Base>
@@ -29,6 +30,7 @@ const Content = figur ? (await render(figur)).Content : null;
 {figur && Content && (
   <Base title={figur.data.title} description={figur.data.description}>
     <article>
+      <p class="label"><a href="/modeller/">Modeller</a> · <a href={fagHref(figur.data.fag)}>{figur.data.fag}</a></p>
       <h1>{figur.data.title}</h1>
       <Content />
       <script is:inline>

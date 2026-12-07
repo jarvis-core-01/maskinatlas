@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import TilDinAi from '../../components/TilDinAi.astro';
 import stof from '../../data/studie/stof.json';
 import { fmtDa } from '../../lib/formel';
 
@@ -7,11 +8,15 @@ const vand = stof.stoffer.filter((s) => s.id === 'Water');
 const koel = stof.stoffer.filter((s) => s.id !== 'Water');
 ---
 <Base title="Stoftabeller" description="Mætningstabeller og log p-h-diagrammer for vand og kølemidler samt Mollier h,x-diagram for fugtig luft.">
+  <p class="label">Termiske maskiner og anlæg</p>
   <h1>Stoftabeller</h1>
   <p class="lead">
-    Mætningstabeller og log p-h-diagrammer regnet med CoolProp, og et Mollier h,x-diagram for fugtig luft. Tallene er
-    regnet på forhånd fra min formelsamling, så de kan slås op uden net til en beregningsserver.
+    Mætningstabeller og log p-h-diagrammer for vand og kølemidler, regnet med CoolProp, og et Mollier h,x-diagram for
+    fugtig luft.
   </p>
+  <TilDinAi hvad="tabellerne" fil="src/data/studie/stof.json">
+    Så kan den slå op i tabellen i stedet for at gætte.
+  </TilDinAi>
   <h2 class="label">Vand og luft</h2>
   <ul class="cards to-kolonner">
     {vand.map((s) => (

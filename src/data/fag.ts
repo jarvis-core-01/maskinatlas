@@ -9,7 +9,7 @@ export interface Eksamensomraade {
   formler?: string[]; // formel-id'er fra src/data/studie/formler.json
   begreber?: string[]; // begreb-id'er fra src/data/studie/begreber.json
   stof?: string[]; // stof-slugs fra stoftabellerne, "fugtig-luft" for Mollier-diagrammet
-  links?: Link[]; // 3D-modeller, interaktive figurer, noter
+  links?: Link[]; // 3D-modeller, komponenter, interaktive figurer, noter
 }
 export interface Fag {
   slug: string;
@@ -21,6 +21,7 @@ export interface Fag {
 
 const model = (slug: string, titel: string): Link => ({ href: `/modeller/${slug}/`, titel, type: '3D-model' });
 const note = (slug: string, titel: string): Link => ({ href: `/formler/${slug}/`, titel, type: 'Formelsamling' });
+const komponent = (id: string, titel: string): Link => ({ href: `/komponenter/${id}/`, titel, type: '3D-komponent' });
 
 export const fag: Fag[] = [
   {
@@ -74,7 +75,7 @@ export const fag: Fag[] = [
         formler: ['pu-hyd', 'pu-aksel', 'pu-tryk', 'pu-H', 'pu-Hanlaeg', 'pu-pumpekurve', 'pu-driftspunkt', 'pu-serie', 'pu-parallel', 'pu-npsha', 'pu-npshcheck', 'st-darcy', 'st-enkelt', 'st-systemkurve'],
         begreber: ['loftehojde', 'pumpekurve', 'anlaegskurve', 'driftspunkt', 'statisk', 'tryktab', 'kavitation', 'damptryk', 'NPSHa', 'NPSHr', 'seriepar'],
         stof: ['vand'],
-        links: [model('centrifugalpumpe', 'Sådan virker en centrifugalpumpe'), model('installation-og-drift', 'Installation og drift af centrifugalpumper'), model('pumpekurver', 'Pumpekurver: serie og parallel'), note('centrifugalpumper', 'Centrifugalpumper')],
+        links: [komponent('centrifugalpumpe', 'Centrifugalpumpe'), model('centrifugalpumpe', 'Sådan virker en centrifugalpumpe'), model('installation-og-drift', 'Installation og drift af centrifugalpumper'), model('pumpekurver', 'Pumpekurver: serie og parallel'), note('centrifugalpumper', 'Centrifugalpumper')],
       },
       {
         titel: 'Drift, vedligehold og fejlfinding',
@@ -94,7 +95,7 @@ export const fag: Fag[] = [
         titel: 'Opbygning, drift og vedligehold',
         formler: ['hy-cylF', 'hy-cylFind', 'hy-cylv', 'hy-cylvind', 'hy-diff', 'hy-arealf', 'hy-pumpQ', 'hy-pumpP', 'hy-motM', 'hy-motn', 'hy-akku', 'hy-akkuforf', 'hy-pneuF', 'hy-pneuluft'],
         begreber: ['hyd-tryk', 'cylinder', 'arealforhold', 'difkobling', 'hydpumpe', 'hydmotor', 'trykbegr', 'retningsventil', 'akkumulator', 'trykluftkval', 'normalliter', 'trykforhold'],
-        links: [model('hydraulik-opbygning', 'Opbygning, drift og vedligehold af hydraulik')],
+        links: [komponent('tandhjulspumpe', 'Tandhjulspumpe'), model('hydraulik-opbygning', 'Opbygning, drift og vedligehold af hydraulik')],
       },
       {
         titel: 'Drift, vedligehold og nøgleværdier',
@@ -187,3 +188,13 @@ export const fag: Fag[] = [
     ],
   },
 ];
+
+/**
+ * Link til et fag ud fra dets navn. Modeller, komponenter og noter skriver faget med samme navn som her,
+ * så det står ens overalt; et ukendt navn stopper bygget.
+ */
+export const fagHref = (navn: string) => {
+  const f = fag.find((x) => x.navn === navn);
+  if (!f) throw new Error(`Ukendt fag "${navn}": brug et navn fra src/data/fag.ts (${fag.map((x) => x.navn).join(', ')})`);
+  return `/fag/${f.slug}/`;
+};

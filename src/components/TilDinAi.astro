@@ -1,0 +1,24 @@
+---
+// "For dig og din AI" er sidens røde tråd. Kassen står på sektionssiderne og siger det samme hver gang:
+// hvilken fil materialet ligger i, og at man gerne må give det til sin AI. Sidens eget tip står i <slot />.
+import { github, githubOffentlig, licens } from '../data/profil';
+
+interface Props {
+  /** Hvad filen indeholder, i bestemt flertal: "formlerne", "begreberne", "tabellerne". */
+  hvad: string;
+  /** Stien i repoet, fx src/data/studie/formler.json. */
+  fil: string;
+}
+const { hvad, fil } = Astro.props;
+const filnavn = fil.split('/').at(-1);
+---
+<aside class="til-ai" data-pagefind-ignore>
+  <p class="label">Til din AI</p>
+  <p>
+    {githubOffentlig ? (
+      <>Alle {hvad} ligger i én fil, <a href={`${github}/blob/main/${fil}`}>{filnavn}</a>, på GitHub. </>
+    ) : null}
+    Du må gerne give dem til din AI, for de er under <a href={licens} rel="license">CC BY-SA 4.0</a>.
+    <slot />
+  </p>
+</aside>

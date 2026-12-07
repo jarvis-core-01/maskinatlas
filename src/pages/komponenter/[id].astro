@@ -7,6 +7,7 @@ import { LAG, type Lag } from '../../komponenter/typer';
 import type { VistLabel } from '../../komponenter/viser';
 import type { Komponent } from '../../komponenter/typer';
 import { begrebById, begrebHref, omraader } from '../../lib/studie';
+import { fagHref } from '../../data/fag';
 import { prosa } from '../../lib/prosa';
 import { tjekAlle } from '../../komponenter/tjek';
 
@@ -72,7 +73,12 @@ const lag = Object.entries(LAG) as [Lag, string][];
             </>
           ) : null}
         </details>
-        <p class="meta komp-note">Model uden mål og tal. Træk for at dreje, rul for at zoome, højreklik og træk for at flytte.{k.formler && <> Formlerne finder du under <a href={k.formler}>{k.fag}</a>.</>}</p>
+        <p class="meta komp-note">
+          Modellen viser begreberne, ikke tallene.{' '}
+          {k.formler ? <>Tallene finder du i <a href={k.formler}>formlerne</a>, og alt til faget under <a href={fagHref(k.fag)}>{k.fag}</a>.</>
+            : <>Alt til faget finder du under <a href={fagHref(k.fag)}>{k.fag}</a>.</>}
+        </p>
+        <p class="meta">Træk for at dreje, rul for at zoome, højreklik og træk for at flytte.</p>
       </aside>
     </div>
   </div>

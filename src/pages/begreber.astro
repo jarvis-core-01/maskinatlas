@@ -2,6 +2,7 @@
 // Begrebsordbog: TM-begreberne fra Formelsamlingen, grupperet efter fag og kategori.
 import katex from 'katex';
 import Base from '../layouts/Base.astro';
+import TilDinAi from '../components/TilDinAi.astro';
 import { begreber, begrebFag, begrebById } from '../lib/studie';
 import { begrebTex } from '../data/begreb-tex';
 import { prosa } from '../lib/prosa';
@@ -30,8 +31,12 @@ const symHtml = (s: string) => tex(s.split(', ').map(symDel).join(',\\ '));
 const katId = (kat: string) => 'kat-' + kat.toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'oe').replace(/å/g, 'aa').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 ---
 <Base title="Begreber" description="Ordbog over begreber i termiske maskiner og anlæg: pumper, hydraulik, styrkelære, vedligehold, renseanlæg og støj.">
+  <p class="label">Termiske maskiner og anlæg</p>
   <h1>Begreber</h1>
   <p class="lead">{begreber.length} begreber fra TM-fagene med definition, symbol, enhed og den formel eller regel, der hører til.</p>
+  <TilDinAi hvad="begreberne" fil="src/data/studie/begreber.json">
+    Så bruger den de samme ord og symboler som her.
+  </TilDinAi>
   <nav class="indhold" aria-label="Kategorier" data-pagefind-ignore>
     <ul class="kompakt">
       {begrebFag.flatMap((f) => f.kat).map((k) => <li><a href={`#${katId(k)}`}>{k}</a></li>)}

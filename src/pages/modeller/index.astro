@@ -13,10 +13,11 @@ const kort = [
   ...figurer.map((f) => ({ slug: f.id, title: f.data.title, description: f.data.description, fag: f.data.fag })),
 ];
 ---
-<Base title="Modeller">
-  <h1>Interaktive modeller</h1>
+<Base title="Modeller" description="3D-modeller af pumper, lejer, akseltætninger og hydraulik, der kører direkte i browseren, og skill'en, de er lavet med.">
+  <p class="label">Termiske maskiner og anlæg</p>
+  <h1>Modeller</h1>
   <p class="lead">3D-modeller og figurer, der kører direkte i browseren. Drej, zoom og skru på tallene.</p>
-  <h2>Lav selv en model</h2>
+  <h2 class="label">Lav selv en model</h2>
   <p>
     Komponenterne herunder er lavet med Claude Code og skill'en her. Hent den, eller kopiér teksten. Flere skills finder
     du under <a href="/skills/">AI i studiet</a>.
@@ -24,8 +25,11 @@ const kort = [
   <ul class="skill-liste" role="list">
     {skills.filter((s) => s.slags === 'model').map((s) => <SkillKort s={s} />)}
   </ul>
-  <h2>Komponenter</h2>
-  <p>Én komponent ad gangen, tegnet efter et datablad, med begreber, enheder og definitioner lagt på modellen.</p>
+  <h2 class="label">Komponenter</h2>
+  <p>
+    Én komponent ad gangen, tegnet efter producentens datablad, med alle dele og med begreber, enheder og definitioner
+    lagt på modellen.
+  </p>
   <ul class="cards">
     {komponenter.map((k) => (
       <li>
@@ -35,7 +39,8 @@ const kort = [
       </li>
     ))}
   </ul>
-  <h2>Modeller og figurer</h2>
+  <h2 class="label">Modeller og figurer</h2>
+  <p>Forklaringer i flere trin, med tal og skydere, du kan skrue på.</p>
   <ul class="cards model-kort">
     {kort.map((m) => (
       <li>

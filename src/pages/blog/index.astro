@@ -6,8 +6,10 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const fmt = new Intl.DateTimeFormat('da-DK', { dateStyle: 'long' });
 ---
-<Base title="Blog">
+<Base title="Blog" description="Indlæg om maskinmesterstudiet, jobbet som servicetekniker og de små projekter ved siden af.">
+  <p class="label">Studie, job og projekter</p>
   <h1>Blog</h1>
+  <p class="lead">Om maskinmesterstudiet, jobbet som servicetekniker og de små projekter, jeg bygger ved siden af.</p>
   <ul class="cards">
     {posts.map((p) => (
       <li>

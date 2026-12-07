@@ -13,7 +13,7 @@ interface Props {
   /** Med i søgeindekset (Pagefind). Søgesiden selv er ikke. */
   soegbar?: boolean;
 }
-const { title, description = 'En open source maskinmesteruddannelse: formler, begreber, stoftabeller og 3D-modeller, som alle må hente og bruge.', wide = false, soegbar = true } = Astro.props;
+const { title, description = 'Rigtige tal til maskinmestre – for dig og din AI: formler, begreber, stoftabeller, 3D-modeller og AI-skills fra maskinmesterstudiet, som alle må hente og bruge.', wide = false, soegbar = true } = Astro.props;
 const fullTitle = title === 'Maskinjournalen' ? title : `${title} · Maskinjournalen`;
 const path = Astro.url.pathname;
 const nav = [

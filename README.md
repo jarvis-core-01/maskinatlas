@@ -1,7 +1,7 @@
 # maskinjournalen.dk
 
-En open source maskinmesteruddannelse: formler med regner, begreber, stoftabeller og 3D-modeller fra
-maskinmesteruddannelsen, som alle må hente, bruge, rette i og dele videre. Plus en blog om studie, job og små projekter.
+Rigtige tal til maskinmestre – for dig og din AI: formler med regner, begreber, stoftabeller, 3D-modeller og AI-skills
+fra maskinmesterstudiet, som alle må hente, bruge, rette i og dele videre. Plus en blog om studie, job og små projekter.
 Siden er bygget med Astro og hostes på Cloudflare Workers som statiske filer plus et lille API til token-tælleren.
 
 ## Hent materialet
@@ -15,6 +15,8 @@ Alt ligger som almindelige filer i repoet, så du kan bruge det uden siden:
 | Stoftabeller (vand, kølemidler, fugtig luft) | `src/data/studie/stof.json` |
 | Fag og eksamensområder | `src/data/fag.ts` |
 | 3D-modeller (selvstændige HTML-filer, åbn dem direkte i browseren) | `public/3d/<navn>/index.html` |
+| Komponentmodeller, tegnet efter producentens datablad | `src/komponenter/<navn>.ts` |
+| AI-skills | `skills/<navn>/SKILL.md` |
 
 Download det hele som zip under **Code → Download ZIP**, eller `git clone`.
 
@@ -43,7 +45,8 @@ npm run preview    # viser det byggede site
 | Blogindlæg (markdown, KaTeX med `$…$`) | `src/content/blog/*.md` | `/blog/<fil>/` |
 | Formelsamlinger (markdown, KaTeX) | `src/content/formler/*.md` | `/formler/<fil>/` |
 | 3D-modeller (færdige HTML-filer fra Visualize) | `public/3d/<navn>/index.html` + en linje i `src/data/modeller.ts` | `/modeller/<navn>/` |
-| Interaktive figurer (Claude-widgets) | fragment i `src/widgets/<navn>.html` + tekst i `src/content/visualiseringer/<navn>.md` (`widget: <navn>`, `fag: …`) + billede i `public/img/modeller/<navn>.webp` | `/modeller/<navn>/` |
+| Komponentmodeller (three.js, tegnet efter datablad med skill'en `komponentmodel`) | `src/komponenter/<navn>.ts` + en linje i `src/komponenter/index.ts` | `/komponenter/<navn>/` |
+| Interaktive figurer (Claude-widgets) | fragment i `src/widgets/<navn>.html` + tekst i `src/content/visualiseringer/<navn>.md` (`widget: <navn>`, `fag:` et fagnavn fra `src/data/fag.ts`) + billede i `public/img/modeller/<navn>.webp` | `/modeller/<navn>/` |
 | TM-fag med eksamensområder | `src/data/fag.ts` | `/fag/<fag>/` |
 | Formler med regner (fra Formelsamlingen) | `src/data/studie/formler.json` | `/formler/<område>/` |
 | Begrebsordbog | `src/data/studie/begreber.json` | `/begreber/` |
