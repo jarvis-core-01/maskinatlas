@@ -143,6 +143,7 @@ Det vigtigste:
 - **Snit:** indre dele skal kunne ses. Brug clipping-planer, der skærer huset over, men ikke de dele, der skal ses hele.
 - **Labels**
   - Lag `dele` bruges til delene, `tryk` til tryk, flow og løftehøjde, `effekt` til effekt, tab og virkningsgrad.
+  - Har modellen mange dele (fx en pumpe med ventil), så giv hvert dele-label en `gruppe` ("Akseltætning", "Ventilhus og kegle" …). Siden viser så én gruppe ad gangen. Hold hver gruppe på højst otte labels, så de ikke stables op over modellen. Enten har alle dele-labels en gruppe, eller ingen har.
   - Brug et `begreb` fra `src/data/studie/begreber.json`, når det passer (`grep '"id"' …`). Ellers skriver du selv `navn` og `def`.
   - Ret ikke begreber.json uden at spørge.
 - **Kilde:** udfyld `kilde` med maal, antaget og stykliste, og læg ekstra dokumenter i `bilag`.
@@ -171,7 +172,7 @@ Ret alle fejl, som tjek.ts melder, og byg igen, indtil bygget går igennem. Type
 2. Åbn `http://localhost:4321/komponenter/<id>/` i browseren. I Claude-appen: `preview_start {url: "…"}`; `preview_start` med navn virker ikke her.
 3. Læs konsollen (`read_console_messages`). Den skal være uden fejl.
 4. Tag skærmbilleder fra startkameraet og fra mindst to andre vinkler. Drej med musen, eller sæt kameraet via JS til fejlsøgning.
-5. Slå hvert lag til ved at klikke `.komp-chip[data-lag=…]` via `find`/ref eller JS. Klik med koordinater slår nogle gange to gange.
+5. Slå hvert lag til ved at klikke `.komp-chip[data-lag=…]` via `find`/ref eller JS. Klik med koordinater slår nogle gange to gange. Har delene grupper, så klik også hver `.komp-chip[data-gruppe=…]`.
 6. Tjek, at hvert label peger på den rigtige del, og at labels ikke dækker hinanden.
 7. **Læg skærmbilledet ved siden af producentens tegning** (Read begge billeder), og gå dem igennem:
    - delenes rækkefølge;

@@ -17,6 +17,12 @@ export type Lag = keyof typeof LAG;
 export interface Label {
   id: string;
   lag: Lag;
+  /**
+   * Kun i laget "dele": hvilken gruppe delen hører til, fx "Akseltætning". Har dele-labels en gruppe, viser siden
+   * en knap pr. gruppe, og kun én gruppe vises ad gangen, så labels ikke dækker modellen. Gruppernes rækkefølge
+   * er den rækkefølge, de første gang optræder i labels.
+   */
+  gruppe?: string;
   begreb?: string;
   navn?: string;
   /** Symbol med understregning for sænket skrift, fx "p_1" eller "q_V". */

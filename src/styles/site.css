@@ -272,6 +272,9 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 .komp-knapper { display: flex; flex-wrap: wrap; gap: .4rem; }
 .komp-chip { font: inherit; font-size: .85rem; padding: .3rem .75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
 .komp-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.komp-grupper { flex-basis: 100%; justify-content: flex-end; }
+.komp-grupper[hidden] { display: none; }
+.komp-grupper .komp-chip { font-size: .8rem; padding: .2rem .65rem; }
 .komp-chip:focus-visible, .komp-label:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .komp-flade { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; min-height: 78vh; }
 .komp-scene { position: relative; overflow: hidden; }

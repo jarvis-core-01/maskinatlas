@@ -47,6 +47,7 @@ export function tjekKomponent(k: Komponent): string[] {
     if (ids.has(l.id)) fejl.push(`label "${l.id}" findes to gange`);
     ids.add(l.id);
     if (!(l.lag in LAG)) fejl.push(`label "${l.id}" har ukendt lag "${l.lag}"`);
+    if (l.gruppe !== undefined && l.lag !== 'dele') fejl.push(`label "${l.id}" har en gruppe, men kun labels i laget "dele" kan have det`);
     const b = l.begreb ? begrebById.get(l.begreb) : undefined;
     if (l.begreb && !b) fejl.push(`label "${l.id}" peger på ukendt begreb "${l.begreb}" (se src/data/studie/begreber.json)`);
     const navn = l.navn ?? b?.t;
@@ -56,6 +57,21 @@ export function tjekKomponent(k: Komponent): string[] {
     tekstUdenTal(`label "${l.id}": definition`, def);
     tekstUdenTal(`label "${l.id}": enhed`, l.enhed ?? b?.u);
   }
+  // Grupper i laget "dele": enten har alle dele-labels en gruppe, eller ingen har (ellers forsvinder de uden gruppe)
+  const deleLabels = k.labels.filter((l) => l.lag === 'dele');
+  const udenGruppe = deleLabels.filter((l) => !l.gruppe);
+  if (udenGruppe.length && udenGruppe.length < deleLabels.length) {
+    fejl.push(`dele-labels uden gruppe, selvom andre dele har en: ${udenGruppe.map((l) => l.id).join(', ')}`);
+  }
+  const iGruppe = new Map<string, number>();
+  for (const l of deleLabels) {
+    if (l.gruppe === undefined) continue;
+    tekstUdenTal(`label "${l.id}": gruppe`, l.gruppe);
+    if (!l.gruppe.trim() || l.gruppe.trim() !== l.gruppe) fejl.push(`label "${l.id}": gruppen "${l.gruppe}" er tom eller har mellemrum før eller efter`);
+    iGruppe.set(l.gruppe, (iGruppe.get(l.gruppe) ?? 0) + 1);
+  }
+  // Mange labels i én gruppe stables op over modellen (viseren løfter overlappende labels)
+  for (const [g, n] of iGruppe) if (n > 8) fejl.push(`gruppen "${g}" har mere end otte labels: del den i to`);
 
   // Kilde
   const kk = k.kilde;

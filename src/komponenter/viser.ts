@@ -9,6 +9,7 @@ import type { Komponent, Lag } from './typer';
 export interface VistLabel {
   id: string;
   lag: Lag;
+  gruppe: string | null;
   navn: string;
   symbolHtml: string | null;
   enhed: string | null;
@@ -25,6 +26,8 @@ export function start(rod: HTMLElement, komponent: Komponent, labels: VistLabel[
   const bevægKnap = rod.querySelector<HTMLButtonElement>('[data-handling="bevaeg"]')!;
   const nulstilKnap = rod.querySelector<HTMLButtonElement>('[data-handling="nulstil"]')!;
   const lagKnapper = [...rod.querySelectorAll<HTMLButtonElement>('[data-lag]')];
+  const gruppeRække = rod.querySelector<HTMLElement>('.komp-grupper');
+  const gruppeKnapper = [...rod.querySelectorAll<HTMLButtonElement>('[data-gruppe]')];
 
   const renderer = new THREE.WebGLRenderer({ canvas: lærred, antialias: true, alpha: true, stencil: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -89,11 +92,16 @@ export function start(rod: HTMLElement, komponent: Komponent, labels: VistLabel[
 
   // Lag
   const aktive = new Set<Lag>(['dele']);
+  // Dele-gruppe: kun én vises ad gangen, og siden starter på den første gruppe; '' er "Alle dele".
+  // Uden grupper vises alle dele som før.
+  let gruppe = gruppeKnapper.find((k) => k.dataset.gruppe)?.dataset.gruppe ?? '';
   function visLag() {
     for (const k of lagKnapper) k.setAttribute('aria-pressed', String(aktive.has(k.dataset.lag as Lag)));
+    for (const k of gruppeKnapper) k.setAttribute('aria-pressed', String(k.dataset.gruppe === gruppe));
+    if (gruppeRække) gruppeRække.hidden = !aktive.has('dele');
     for (const [lid, k] of knapper) {
       const l = labels.find((x) => x.id === lid)!;
-      k.hidden = !aktive.has(l.lag);
+      k.hidden = !aktive.has(l.lag) || (l.lag === 'dele' && gruppe !== '' && l.gruppe !== gruppe);
       if (k.hidden && valgt === lid) vælg(null);
     }
     for (const [lag, objekter] of Object.entries(model.lagObjekter ?? {})) {
@@ -105,6 +113,12 @@ export function start(rod: HTMLElement, komponent: Komponent, labels: VistLabel[
       const lag = k.dataset.lag as Lag;
       if (aktive.has(lag)) aktive.delete(lag);
       else aktive.add(lag);
+      visLag();
+    });
+  }
+  for (const k of gruppeKnapper) {
+    k.addEventListener('click', () => {
+      gruppe = k.dataset.gruppe ?? '';
       visLag();
     });
   }

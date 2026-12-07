@@ -29,6 +29,7 @@ const labels: VistLabel[] = k.labels.map((l) => {
   return {
     id: l.id,
     lag: l.lag,
+    gruppe: l.gruppe ?? null,
     navn: prosa(navn),
     symbolHtml: symbol ? prosa(symbol) : null,
     enhed: enhed ? prosa(enhed) : null,
@@ -39,6 +40,8 @@ const labels: VistLabel[] = k.labels.map((l) => {
 const kk = k.kilde;
 if (k.formler && !omraader.some((o) => `/formler/${o.id}/` === k.formler)) throw new Error(`${k.id}: ukendt formelside ${k.formler}`);
 const lag = Object.entries(LAG) as [Lag, string][];
+// Grupperne i laget "dele" i den rækkefølge, de første gang optræder (se Label.gruppe i typer.ts).
+const grupper = [...new Set(labels.flatMap((l) => (l.lag === 'dele' && l.gruppe ? [l.gruppe] : [])))];
 ---
 <Base title={k.titel} description={k.beskrivelse} wide>
   <div class="komp" data-id={k.id} data-labels={JSON.stringify(labels)}>
@@ -49,6 +52,12 @@ const lag = Object.entries(LAG) as [Lag, string][];
         <button type="button" class="komp-chip" data-handling="bevaeg">Stop bevægelsen</button>
         <button type="button" class="komp-chip" data-handling="nulstil">Nulstil visning</button>
       </div>
+      {grupper.length > 0 && (
+        <div class="komp-knapper komp-grupper" role="group" aria-label="Vis dele fra">
+          {grupper.map((g) => <button type="button" class="komp-chip" data-gruppe={g} aria-pressed="false">{g}</button>)}
+          <button type="button" class="komp-chip" data-gruppe="" aria-pressed="false">Alle dele</button>
+        </div>
+      )}
     </div>
     <div class="komp-flade">
       <div class="komp-scene">
