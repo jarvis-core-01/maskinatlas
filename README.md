@@ -74,7 +74,7 @@ formel-, begreb- og stof-id'er; et ukendt id stopper bygget. Et område uden ind
 
 `npm run build` bygger søgeindekset med Pagefind efter Astro (`dist/pagefind/`). Alt i `<main>` på sider med
 `Base.astro` kommer med; søgesiden selv (`/soeg/`) gør ikke. Søgningen virker derfor kun i det byggede site, ikke i
-`npm run dev`.
+`npm run dev`. `pagefind.yml` holder formlernes LaTeX-kode og mærker som "Bruges ofte" ude af indekset.
 
 ## Forside og token-tæller
 
