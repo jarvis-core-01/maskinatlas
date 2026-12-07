@@ -49,7 +49,9 @@ export function logPh(d: LogPhData, navn: string): string {
     return `<text x="${f1(X(q[0]) + 5)}" y="${f1(Y(q[1]) + 4)}" class="iso-l" text-anchor="start">${lbl}</text>`;
   }).join('');
   const id = 'clip-' + navn.replace(/\W/g, '');
-  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="log p-h-diagram for ${navn}">
+  // Aksernes mål, så beregneren på siden kan sætte prikker og aflæse h og p (src/components/Stofberegner.astro)
+  const akse = JSON.stringify({ W, H, ...m, h0, h1, lp0, lp1 });
+  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="log p-h-diagram for ${navn}" data-akse='${akse}'>
   <defs><clipPath id="${id}"><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath></defs>
   <g class="akse">${yt.map((p) => `<line x1="${m.l}" x2="${W - m.r}" y1="${f1(Y(p))}" y2="${f1(Y(p))}" class="gitter"/><text x="${m.l - 6}" y="${f1(Y(p) + 4)}" text-anchor="end">${fmtDa(p / 1e5, 3)}</text>`).join('')}
     ${xt.map((h) => `<line y1="${m.t}" y2="${H - m.b}" x1="${f1(X(h))}" x2="${f1(X(h))}" class="gitter"/><text x="${f1(X(h))}" y="${H - m.b + 16}" text-anchor="middle">${fmtDa(h / 1e3, 4)}</text>`).join('')}
@@ -59,7 +61,9 @@ export function logPh(d: LogPhData, navn: string): string {
     <path d="${path(d.dome)}" class="kurve"/>
     <circle cx="${f1(X(dome[ci][0]))}" cy="${f1(Y(dome[ci][1]))}" r="3.5" class="kritisk"/>
     ${isoLabels}
+    <g class="proces"></g><g class="punkter"></g>
   </g>
+  <line class="sigte" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" visibility="hidden"/><line class="sigte" x1="${m.l}" x2="${W - m.r}" y1="0" y2="0" visibility="hidden"/>
 </svg>`;
 }
 
