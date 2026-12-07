@@ -11,6 +11,7 @@ import { flowmaaler } from '../flowmaaler';
 import { kontraventil } from '../kontraventil';
 import { saedeventil } from '../saedeventil';
 import { smudsfanger } from '../smudsfanger';
+import { spjaeldventil } from '../spjaeldventil';
 import { forbind, iSkala, rør } from '../placering';
 import type { Anlaeg, Model } from '../typer';
 
@@ -28,10 +29,12 @@ export const pumpeanlaeg: Anlaeg = {
   antaget: [
     'Rørenes længde og føring er valgt, så alle komponenter kan ses på én gang',
     'Kontraventilen sidder direkte på pumpens trykflange og drøvleventilen oven på den, med udløbet mod lejebukken',
+    'Spjældventilen i sugeledningen er vist delvist åben, som på dens egen side; i drift står den helt åben',
     'Rørene er stålrør med flanger efter EN 10220 og EN 1092-1 i samme størrelse som pumpens studse; godstykkelsen er antaget',
   ],
   labels: [
     { id: 'pumpe', lag: 'dele', komponent: 'centrifugalpumpe', navn: 'Centrifugalpumpe', def: 'Pumpen giver væsken tryk: pumpehjulet slynger den ud i spiralhuset, hvor farten bliver omsat til tryk. Den suger fra sugeledningen og trykker op i trykledningen.' },
+    { id: 'spjaeld', lag: 'dele', komponent: 'spjaeldventil', navn: 'Spjældventil', def: 'Afspærringsventilen i sugeledningen. Den er helt åben i drift og lukkes, når pumpen eller smudsfangeren skal skilles ad.' },
     { id: 'smuds', lag: 'dele', komponent: 'smudsfanger', navn: 'Smudsfanger', def: 'Sien fanger snavs, før det når pumpen. Den sidder i sugeledningen lige før pumpen; når den stopper til, falder trykket ved pumpens indløb, så den skal renses i tide.' },
     { id: 'kontra', lag: 'dele', komponent: 'kontraventil', navn: 'Kontraventil', def: 'Lukker, når pumpen stopper, så væsken i trykledningen ikke løber baglæns gennem pumpen og får den til at dreje den forkerte vej. Den sidder lige efter pumpen og før drøvleventilen.' },
     { id: 'ventil', lag: 'dele', komponent: 'saedeventil', navn: 'Drøvleventil', def: 'En sædeventil med V-port-kegle direkte på pumpens trykflange. Med den kan man drøvle flowet, så pumpen kører i det driftspunkt, anlægget skal bruge.' },
@@ -70,8 +73,13 @@ export const pumpeanlaeg: Anlaeg = {
     forbind(T, smuds, 'ud', pt.sug, { lokal: new T.Vector3(0, -1, 0), verden: new T.Vector3(0, -1, 0) }, SKALA, { spejlZ: true });
     gruppe.add(smuds.gruppe);
 
+    // Afspærringsventil (spjældventil) før smudsfangeren, så pumpen kan skilles fra sugeledningen
+    const spjæld = spjaeldventil.byg(T);
+    forbind(T, spjæld, 'ud', smuds.tilslutninger!.ind, { lokal: new T.Vector3(0, 1, 0), verden: new T.Vector3(0, 1, 0) }, SKALA, { spejlZ: true });
+    gruppe.add(spjæld.gruppe);
+
     // Rørene
-    const sug = rør(T, m.hus, smuds.tilslutninger!.ind, SUG_L, SKALA);
+    const sug = rør(T, m.hus, spjæld.tilslutninger!.ind, SUG_L, SKALA);
     const tryk = rør(T, m.hus, ventil.tilslutninger!.ud, TRYK_L, SKALA);
     // Flowmåleren i trykledningen. Strømningen går mod −x, så den vendes og spejles som smudsfangeren.
     const flow = flowmaaler.byg(T);
@@ -83,7 +91,7 @@ export const pumpeanlaeg: Anlaeg = {
     // Væsken i rørene: blå ind mod pumpen, turkis efter drøvleventilen (trykket er faldet over den)
     const ligeBånd = (fra: THREE.Vector3, til: THREE.Vector3, tvær: THREE.Vector3) =>
       [-1, 0, 1].map((k) => [fra, til].map((p) => p.clone().addScaledVector(tvær, k * 40 * SKALA).toArray() as [number, number, number]));
-    const sugStrøm = strømbånd(T, ligeBånd(sug.ende.punkt, smuds.tilslutninger!.ind.punkt, new T.Vector3(0, 1, 0)), { start: TRYKFARVER.lav, radius: 15 * SKALA, fart: 0.3, antal: 30, opacitet: 0.85 });
+    const sugStrøm = strømbånd(T, ligeBånd(sug.ende.punkt, spjæld.tilslutninger!.ind.punkt, new T.Vector3(0, 1, 0)), { start: TRYKFARVER.lav, radius: 15 * SKALA, fart: 0.3, antal: 30, opacitet: 0.85 });
     const trykStrøm = strømbånd(T, ligeBånd(ventil.tilslutninger!.ud.punkt, tryk.ende.punkt, new T.Vector3(0, 1, 0)), { start: TRYKFARVER.midt, radius: 15 * SKALA, fart: 0.3, antal: 16, opacitet: 0.9 });
     const tryk2Strøm = strømbånd(T, ligeBånd(flow.tilslutninger!.ud.punkt, tryk2.ende.punkt, new T.Vector3(0, 1, 0)), { start: TRYKFARVER.midt, radius: 15 * SKALA, fart: 0.3, antal: 24, opacitet: 0.9 });
     gruppe.add(sugStrøm.gruppe, trykStrøm.gruppe, tryk2Strøm.gruppe);
@@ -91,11 +99,12 @@ export const pumpeanlaeg: Anlaeg = {
     const midt = (a: THREE.Vector3, b: THREE.Vector3) => a.clone().add(b).multiplyScalar(0.5);
     const ankre: Record<string, THREE.Vector3> = {
       pumpe: pumpe.ankre.spiralhus.clone(),
+      spjaeld: spjæld.ankre.sp_haandtag.clone(),
       smuds: smuds.ankre.s_daeksel.clone(),
       kontra: kontra.ankre.rvk_hus.clone(),
       ventil: ventil.ankre.ventil_overstykke.clone(),
       flowmaaler: flow.ankre.f_klemkasse.clone(),
-      sugeledning: midt(smuds.tilslutninger!.ind.punkt, sug.ende.punkt).add(new T.Vector3(0, (168.3 / 2) * SKALA, 0)),
+      sugeledning: midt(spjæld.tilslutninger!.ind.punkt, sug.ende.punkt).add(new T.Vector3(0, (168.3 / 2) * SKALA, 0)),
       trykledning: midt(flow.tilslutninger!.ud.punkt, tryk2.ende.punkt).add(new T.Vector3(0, (139.7 / 2) * SKALA, 0)),
       p1: pumpe.ankre.p1.clone(),
       p2: pumpe.ankre.p2.clone(),
@@ -105,10 +114,11 @@ export const pumpeanlaeg: Anlaeg = {
     return {
       gruppe,
       ankre,
-      lagObjekter: { tryk: [...(pumpe.lagObjekter?.tryk ?? []), ...(smuds.lagObjekter?.tryk ?? []), ...(kontra.lagObjekter?.tryk ?? []), ...(ventil.lagObjekter?.tryk ?? []), ...(flow.lagObjekter?.tryk ?? []), sugStrøm.gruppe, trykStrøm.gruppe, tryk2Strøm.gruppe] },
+      lagObjekter: { tryk: [...(pumpe.lagObjekter?.tryk ?? []), ...(spjæld.lagObjekter?.tryk ?? []), ...(smuds.lagObjekter?.tryk ?? []), ...(kontra.lagObjekter?.tryk ?? []), ...(ventil.lagObjekter?.tryk ?? []), ...(flow.lagObjekter?.tryk ?? []), sugStrøm.gruppe, trykStrøm.gruppe, tryk2Strøm.gruppe] },
       kamera: { position: [0.3, 1.3, 6.8], mål: [0, 0.5, 0] },
       opdater(t) {
         pumpe.opdater(t);
+        spjæld.opdater(t);
         smuds.opdater(t);
         kontra.opdater(t);
         ventil.opdater(t);
