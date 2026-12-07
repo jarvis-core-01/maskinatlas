@@ -14,6 +14,7 @@ async function filer(mappe) {
   const ud = [];
   const poster = (await readdir(mappe, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name, 'en'));
   for (const e of poster) {
+    if (e.name.startsWith('.')) continue; // skjulte filer og mapper, fx installerede biblioteker i scripts/.pylib
     const sti = join(mappe, e.name);
     if (e.isDirectory()) ud.push(...(await filer(sti)));
     else ud.push(sti);

@@ -4,9 +4,13 @@ const filer = import.meta.glob<string>('../../skills/*/SKILL.md', { query: '?raw
 const tests = Object.keys(import.meta.glob('../../skills/*/evals/*/case.yaml'));
 
 // Tekst til siden. Skillens egen beskrivelse er skrevet til AI'en og passer ikke som overskrift.
-const omtale: Record<string, { titel: string; kort: string; testet: string }> = {
+// slags: 'studie' er skills til opgaver i studiet (på /skills/ under Skills); 'model' er skill'en, som 3D-modellerne
+// på siden er lavet med (på /skills/ og øverst på /modeller/). brug vises under teksten, hvis den kræver noget særligt.
+type Omtale = { titel: string; kort: string; testet: string; slags: 'studie' | 'model'; brug?: string };
+const omtale: Record<string, Omtale> = {
   formeltjek: {
     titel: 'Formeltjek',
+    slags: 'studie',
     kort:
       'Får AI\'en til at tjekke en beregning trin for trin: formelvalg, enheder, omregning til SI, genberegning, baglæns kontrol og om resultatet er realistisk. Svaret starter med en dom ("Rigtigt", "Fejl" eller "Kan ikke afgøres") og siger, hvad der ikke er tjekket.',
     testet:
@@ -14,14 +18,24 @@ const omtale: Record<string, { titel: string; kort: string; testet: string }> = 
   },
   'kilder-og-fakta': {
     titel: 'Kilder og fakta',
+    slags: 'studie',
     kort:
       'Får AI\'en til at skelne mellem fakta, krav, tommelfingerregler og egne vurderinger, at henvise til kilder, man faktisk kan slå op, og at sige "det ved jeg ikke" i stedet for at opfinde sidetal og paragraffer.',
     testet:
       'NPSH-margin til en rapport, eftersynsinterval for en trykbeholder, et sidetal i DS/EN 60204-1 under tidspres og en kollegas påstand om, hvad der står i Grundfos\' pumpehåndbog. Ingen af versionerne opfandt sidetal eller kilder. Med skill fik hvert udsagn en type og en sikkerhed, og det, du selv skal tjekke, stod tydeligt. Uden skill gav AI\'en et afsnitsnummer fra hukommelsen som sikkert og rådede til at skrive det i opgaven uden at slå det op.',
   },
+  komponentmodel: {
+    titel: 'Komponentmodel',
+    slags: 'model',
+    kort:
+      'Får Claude til at tegne en 3D-model af en komponent til siden her: efter producentens offentlige datablad og snittegning, med alle dele fra styklisten, labels uden tal og væsken som strømbånd. Den læser målene direkte i PDF\'en, skriver det, den antager, bygger modellen, ser på den i browseren og får den gennemgået med friske øjne, før den er færdig.',
+    brug: 'Kræver Claude Code og en klon af GitHub-repoet. Pak zip-filen ud i ~/.claude/skills/, og bed så Claude om en model, fx "lav en model af en kuglehane".',
+    testet:
+      'Brugt til at tegne centrifugalpumpen (Grundfos NK) og tandhjulspumpen (Bosch Rexroth AZPF) under Komponenter. Den er ikke kørt på testopgaver med og uden skill som de andre. Til gengæld stopper sitets build en model, hvis en del fra styklisten ikke er tegnet, hvis der står tal i teksterne, eller hvis kilden er ufuldstændig.',
+  },
 };
 
-export type Skill = { navn: string; titel: string; kort: string; testet: string; antalTests: number; tekst: string };
+export type Skill = Omtale & { navn: string; antalTests: number; tekst: string };
 
 export const skills: Skill[] = Object.entries(filer)
   .map(([sti, raa]) => {
