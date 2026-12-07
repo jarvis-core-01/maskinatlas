@@ -99,6 +99,7 @@ export const skruekompressor: Komponent = {
       'Akseafstanden, rotorprofilerne og vindingen er antaget, med fire lapper på hanrotoren og seks på hunrotoren, som det er almindeligt',
       'Husets vægge, lejerne, akseltætningen og akslerne er tegnet efter snittegningen af en typisk WRV uden mål',
       'Reguleringsskyderen, cylinderen og stillingsmelderen, fødderne og trykportens placering under huset er antaget',
+      'Hvor langt drivakslen stikker ud, er antaget, så den samlede længde passer',
       'Huset er skåret vandret gennem rotorernes akser, så sugestudsen oven på huset er skåret væk',
     ],
     stykliste: 'Snittegningen og listen over egenskaber i produktbladet for WRV 163',
@@ -131,7 +132,7 @@ export const skruekompressor: Komponent = {
     { id: 'sk_trykleje', lag: 'dele', gruppe: 'Rotorer og lejer', navn: 'Aksiallejer', def: 'Trykket skubber rotorerne mod sugesiden. Skrå kuglelejer i trykenden tager den kraft og holder rotorerne i den rigtige stilling, så de ikke rører endevæggen.' },
     { id: 'sk_hus', lag: 'dele', gruppe: 'Hus og regulering', navn: 'Rotorhus', def: 'Huset om rotorerne har to boringer, der går ind i hinanden. Spillerummet mellem rotorerne og boringen er lille og tætnes af olien.' },
     { id: 'sk_kappe', lag: 'dele', gruppe: 'Hus og regulering', navn: 'Dobbelt væg', def: 'Uden om rotorhuset er en ydre kappe. Rummet imellem fører gassen fra sugestudsen på toppen til rotorerne og fra trykenden ned til trykstudsen under huset, og det dæmper støjen.' },
-    { id: 'sk_skyder', lag: 'dele', gruppe: 'Hus og regulering', navn: 'Reguleringsskyder', def: 'Under rotorerne udgør skyderen en del af boringen. Skubbes den mod trykenden, åbnes en spalte, så en del af gassen løber tilbage til sugesiden uden at blive presset sammen. Så kan ydelsen reguleres trinløst ned fra fuld last.' },
+    { id: 'sk_skyder', lag: 'dele', gruppe: 'Hus og regulering', navn: 'Reguleringsskyder', def: 'Under rotorerne udgør skyderen en del af boringen. Skubbes den mod trykenden, åbnes en spalte, så en del af gassen løber tilbage til sugesiden uden at blive presset sammen. Så kan ydelsen reguleres trinløst ned fra fuld last. Her ses stangen, der forbinder skyderen med cylinderen.' },
     { id: 'sk_cyl', lag: 'dele', gruppe: 'Hus og regulering', navn: 'Cylinder til skyderen', def: 'Skyderen flyttes af et stempel i en hydraulisk cylinder, der drives af olietrykket fra kompressorens eget oliesystem.' },
     { id: 'sk_melder', lag: 'dele', gruppe: 'Hus og regulering', navn: 'Stillingsmelder', def: 'En stang fra stemplet går ind i melderen, der melder skyderens stilling og dermed kompressorens ydelse til styringen.' },
     { id: 'sk_fod', lag: 'dele', gruppe: 'Hus og regulering', navn: 'Fødder', def: 'Kompressoren boltes fast på rammen med fødderne. Rammen skal være stiv, så kompressor og motor bliver ved med at flugte.' },
@@ -268,7 +269,7 @@ export const skruekompressor: Komponent = {
         a.dr([[rI, x], [rK - k * 0.7, x], [rK - k * 0.7, x + b], [rI, x + b]], m.lejeSnit);
         a.dr([[rK + k * 0.7, x], [rY, x], [rY, x + b], [rK + k * 0.7, x + b]], m.lejeSnit);
         for (let i = 0; i < 12; i++) {
-          const w = Math.PI + (i / 11) * Math.PI; // kun den nederste halvdel; den øverste er skåret væk
+          const w = Math.PI + ((i + 0.5) / 12) * Math.PI; // kun den nederste halvdel; den øverste er skåret væk
           const kugle = new T.Mesh(new T.SphereGeometry(mm(k), 12, 8), m.staal);
           kugle.position.set(mm(rK * Math.cos(w)), mm(rK * Math.sin(w)), mm(x + b / 2));
           a.g.add(kugle);
@@ -377,9 +378,9 @@ export const skruekompressor: Komponent = {
         sk_cyl: p(415, CYL_Y, -U_M + 40),
         sk_melder: p(800, CYL_Y, -U_M + 40),
         sk_fod: p(-85, -150, -U_M + B_TOT / 2),
-        trykforhold: p(L + 60, -150, -U_M),
-        sk_vi: p(L - 10, -30, -U_M),
-        sk_olie: p(L * 0.45, 30, -U_M),
+        trykforhold: p(L + 40, -120, -U_M),
+        sk_vi: p(L - 12, 60, -U_M),
+        sk_olie: p(L * 0.45, 66, -U_M),
       },
       lagObjekter: { tryk: [strøm.gruppe] },
       kamera: { position: [0.6, 2.0, 1.75], mål: [0.72, -0.12, -0.15] },
@@ -392,7 +393,7 @@ export const skruekompressor: Komponent = {
       enhedPrMm: mm(1),
       tilslutninger: {
         sug: { punkt: p(120, C_OP, -U_M), retning: new T.Vector3(0, 1, 0), dn: SUG_D },
-        tryk: { punkt: p(L + 60, -235, -U_M), retning: new T.Vector3(0, -1, 0), dn: 80 },
+        tryk: { punkt: p(L + 60, -235, -U_M), retning: new T.Vector3(0, -1, 0), dn: TRYK_D },
       },
     };
   },
