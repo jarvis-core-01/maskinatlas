@@ -91,6 +91,42 @@
    "sort": 32
   },
   {
+   "id": "elg",
+   "navn": "Elektroteknik – jævnstrøm",
+   "gruppe": "El",
+   "sort": 40
+  },
+  {
+   "id": "ac",
+   "navn": "Vekselstrøm og 3-faset",
+   "gruppe": "El",
+   "sort": 41
+  },
+  {
+   "id": "elmas",
+   "navn": "Elektriske maskiner og drev",
+   "gruppe": "El",
+   "sort": 42
+  },
+  {
+   "id": "inst",
+   "navn": "El-installationer og forsyning",
+   "gruppe": "El",
+   "sort": 43
+  },
+  {
+   "id": "elek",
+   "navn": "Elektronik, måleteknik og signaler",
+   "gruppe": "Automation og måling",
+   "sort": 50
+  },
+  {
+   "id": "reg",
+   "navn": "Regulering og automation",
+   "gruppe": "Automation og måling",
+   "sort": 51
+  },
+  {
    "id": "vedl",
    "navn": "Vedligehold og pålidelighed",
    "gruppe": "Ledelse, økonomi og miljø",
@@ -14054,6 +14090,5798 @@
     "motor",
     "starttid",
     "inerti"
+   ]
+  },
+  {
+   "id": "eg-ohm",
+   "o": "elg",
+   "n": "Ohms lov",
+   "eq": "U = R * I",
+   "v": {
+    "U": [
+     "Spænding",
+     "V"
+    ],
+    "R": [
+     "Modstand",
+     "ohm",
+     23
+    ],
+    "I": [
+     "Strøm",
+     "A",
+     10
+    ]
+   },
+   "k": "Spænding = modstand × strøm.",
+   "brug": [
+    "Beregn strømmen i en styreledning ud fra spænding og modstand.",
+    "Find spændingsfaldet over en lang kabelstrækning på et skib."
+   ],
+   "t": [
+    "ohm",
+    "spænding",
+    "strøm",
+    "modstand"
+   ],
+   "top": true
+  },
+  {
+   "id": "eg-P",
+   "o": "elg",
+   "n": "Effekt (jævnstrøm)",
+   "eq": "P = U * I",
+   "v": {
+    "P": [
+     "Effekt",
+     "W"
+    ],
+    "U": [
+     "Spænding",
+     "V",
+     230
+    ],
+    "I": [
+     "Strøm",
+     "A",
+     10
+    ]
+   },
+   "k": "Effekt = spænding × strøm.",
+   "brug": [
+    "Beregn effekten på en jævnstrømsforsyning til et styresystem.",
+    "Vurdér belastningen på en batterigruppe i en nødstrømsforsyning."
+   ],
+   "t": [
+    "effekt",
+    "watt"
+   ],
+   "top": true
+  },
+  {
+   "id": "eg-PR",
+   "o": "elg",
+   "n": "Effekt i modstand (I²R)",
+   "eq": "P = I^2 * R",
+   "v": {
+    "P": [
+     "Effekt / tab",
+     "W"
+    ],
+    "I": [
+     "Strøm",
+     "A",
+     10
+    ],
+    "R": [
+     "Modstand",
+     "ohm",
+     0.5
+    ]
+   },
+   "k": "Tab i ledninger og viklinger stiger med strømmen i anden.",
+   "brug": [
+    "Vurdér tabet i et langt kabel, når strømmen til motoren øges.",
+    "Tjek opvarmningen i en motorvikling ved overbelastning."
+   ],
+   "t": [
+    "effekt",
+    "tab",
+    "varme"
+   ]
+  },
+  {
+   "id": "eg-PU",
+   "o": "elg",
+   "n": "Effekt ud fra spænding og modstand",
+   "eq": "P = U^2 / R",
+   "v": {
+    "P": [
+     "Effekt",
+     "W"
+    ],
+    "U": [
+     "Spænding",
+     "V",
+     230
+    ],
+    "R": [
+     "Modstand",
+     "ohm",
+     26.45
+    ]
+   },
+   "k": "Fx varmelegemer.",
+   "brug": [
+    "Dimensionér et varmelegeme til tankvarmen på et skib.",
+    "Beregn effektforbruget af et varmelegeme i en værkstedsbygning."
+   ],
+   "t": [
+    "effekt",
+    "varmelegeme"
+   ]
+  },
+  {
+   "id": "eg-serie",
+   "o": "elg",
+   "n": "Modstande i serie",
+   "eq": "R = R_1 + R_2 + R_3",
+   "v": {
+    "R": [
+     "Samlet modstand",
+     "ohm"
+    ],
+    "R_1": [
+     "R₁",
+     "ohm",
+     10
+    ],
+    "R_2": [
+     "R₂",
+     "ohm",
+     20
+    ],
+    "R_3": [
+     "R₃",
+     "ohm",
+     30
+    ]
+   },
+   "k": "I serie lægges modstandene sammen.",
+   "brug": [
+    "Find den samlede modstand i en række sensorer på en lang ledning.",
+    "Beregn den samlede modstand i en måleløkke med flere klemmer."
+   ],
+   "t": [
+    "serie",
+    "modstand"
+   ]
+  },
+  {
+   "id": "eg-parallel",
+   "o": "elg",
+   "n": "Modstande i parallel",
+   "eq": "1 / R = 1 / R_1 + 1 / R_2 + 1 / R_3",
+   "v": {
+    "R": [
+     "Samlet modstand",
+     "ohm"
+    ],
+    "R_1": [
+     "R₁",
+     "ohm",
+     10
+    ],
+    "R_2": [
+     "R₂",
+     "ohm",
+     20
+    ],
+    "R_3": [
+     "R₃",
+     "ohm",
+     30
+    ]
+   },
+   "k": "Den samlede modstand er altid mindre end den mindste.",
+   "brug": [
+    "Beregn den samlede modstand af to parallelkoblede varmelegemer.",
+    "Vurdér den samlede modstand i parallelle jordelektroder."
+   ],
+   "t": [
+    "parallel",
+    "modstand"
+   ]
+  },
+  {
+   "id": "eg-leder",
+   "o": "elg",
+   "n": "Lederens modstand",
+   "eq": "R = rho_e * L / A",
+   "v": {
+    "R": [
+     "Modstand",
+     "ohm"
+    ],
+    "rho_e": [
+     "Resistivitet",
+     "ohm mm^2/m",
+     0.0175
+    ],
+    "L": [
+     "Længde",
+     "m",
+     100
+    ],
+    "A": [
+     "Tværsnit",
+     "mm^2",
+     2.5
+    ]
+   },
+   "k": "Kobber 0,0175 Ω·mm²/m ved 20 °C, aluminium 0,0285.",
+   "brug": [
+    "Dimensionér kobberkablet til en motor ud fra længde og tværsnit.",
+    "Beregn ledermodstanden i en lang aluminiumsforsyning til et anlæg."
+   ],
+   "t": [
+    "leder",
+    "kabel",
+    "resistivitet",
+    "kobber"
+   ],
+   "top": true
+  },
+  {
+   "id": "eg-temp",
+   "o": "elg",
+   "n": "Modstandens temperaturafhængighed",
+   "eq": "R_T = R_20 * (1 + alpha_R * (T - T_20))",
+   "v": {
+    "R_T": [
+     "Modstand ved T",
+     "ohm"
+    ],
+    "R_20": [
+     "Modstand ved 20 °C",
+     "ohm",
+     0.7
+    ],
+    "alpha_R": [
+     "Temperaturkoefficient (Cu 0,00393)",
+     "K^-1",
+     0.00393
+    ],
+    "T": [
+     "Temperatur",
+     "degC",
+     70
+    ],
+    "T_20": [
+     "Referencetemperatur",
+     "degC",
+     20
+    ]
+   },
+   "k": "Kobber har ca. 20 % højere modstand ved 70 °C. Bruges også til at måle viklingstemperatur.",
+   "brug": [
+    "Beregn kobberviklingens modstand ved driftstemperatur i motoren.",
+    "Bestem viklingstemperaturen ud fra en målt modstandsændring."
+   ],
+   "t": [
+    "temperatur",
+    "modstand",
+    "vikling",
+    "pt100"
+   ],
+   "c": [
+    "T_20"
+   ]
+  },
+  {
+   "id": "eg-deler",
+   "o": "elg",
+   "n": "Spændingsdeler",
+   "eq": "U_2 = U * R_2 / (R_1 + R_2)",
+   "v": {
+    "U_2": [
+     "Udgangsspænding",
+     "V"
+    ],
+    "U": [
+     "Indgangsspænding",
+     "V",
+     24
+    ],
+    "R_1": [
+     "R₁",
+     "kohm",
+     10
+    ],
+    "R_2": [
+     "R₂",
+     "kohm",
+     4.7
+    ]
+   },
+   "k": "Spændingen deles i forhold til modstandene.",
+   "brug": [
+    "Find spændingen over et målepunkt i en simpel spændingsdeler.",
+    "Beregn referencespændingen i en styrekreds med to modstande."
+   ],
+   "t": [
+    "spændingsdeler",
+    "elektronik"
+   ]
+  },
+  {
+   "id": "eg-kirch",
+   "o": "elg",
+   "n": "Strømdeler (to grene)",
+   "eq": "I_1 = I * R_2 / (R_1 + R_2)",
+   "v": {
+    "I_1": [
+     "Strøm i gren 1",
+     "A"
+    ],
+    "I": [
+     "Samlet strøm",
+     "A",
+     10
+    ],
+    "R_1": [
+     "R₁",
+     "ohm",
+     10
+    ],
+    "R_2": [
+     "R₂",
+     "ohm",
+     30
+    ]
+   },
+   "k": "Mest strøm går gennem den mindste modstand.",
+   "brug": [
+    "Find strømfordelingen mellem to parallelle grene i et styrekredsløb.",
+    "Beregn strømmen i en målegren med en shunt."
+   ],
+   "t": [
+    "strømdeler",
+    "parallel"
+   ]
+  },
+  {
+   "id": "eg-energi",
+   "o": "elg",
+   "n": "Elektrisk energi",
+   "eq": "E = P * t",
+   "v": {
+    "E": [
+     "Energi",
+     "kWh"
+    ],
+    "P": [
+     "Effekt",
+     "kW",
+     2
+    ],
+    "t": [
+     "Tid",
+     "h",
+     5
+    ]
+   },
+   "k": "Effekt gange tid. 1 kWh = 3,6 MJ.",
+   "brug": [
+    "Beregn energiforbruget for en pumpe over et driftsdøgn.",
+    "Omregn et målt forbrug fra kWh til MJ i en rapport."
+   ],
+   "t": [
+    "energi",
+    "kwh",
+    "forbrug"
+   ],
+   "top": true
+  },
+  {
+   "id": "eg-pris",
+   "o": "elg",
+   "n": "Elpris for et forbrug",
+   "eq": "K = P * t * p_el",
+   "v": {
+    "K": [
+     "Pris",
+     "kr"
+    ],
+    "P": [
+     "Effekt",
+     "kW",
+     4
+    ],
+    "t": [
+     "Driftstid",
+     "h",
+     6000
+    ],
+    "p_el": [
+     "Elpris inkl. afgifter",
+     "kr/kWh",
+     1.8
+    ]
+   },
+   "k": "Hvad det koster at køre en maskine.",
+   "brug": [
+    "Beregn driftsomkostningen for en kompressor i en uge.",
+    "Sammenlign elprisen for to ventilatorer over en måned."
+   ],
+   "t": [
+    "elpris",
+    "omkostning",
+    "drift"
+   ]
+  },
+  {
+   "id": "eg-C",
+   "o": "elg",
+   "n": "Kondensator – ladning",
+   "eq": "Q = C * U",
+   "v": {
+    "Q": [
+     "Ladning",
+     "C"
+    ],
+    "C": [
+     "Kapacitet",
+     "uF",
+     100
+    ],
+    "U": [
+     "Spænding",
+     "V",
+     24
+    ]
+   },
+   "k": "Ladning = kapacitet × spænding.",
+   "brug": [
+    "Find ladningen i en filterkondensator ved en given spænding.",
+    "Beregn ladningen i en DC-kondensator i en frekvensomformer."
+   ],
+   "t": [
+    "kondensator",
+    "kapacitet",
+    "ladning"
+   ]
+  },
+  {
+   "id": "eg-EC",
+   "o": "elg",
+   "n": "Energi i kondensator",
+   "eq": "E = 0.5 * C * U^2",
+   "v": {
+    "E": [
+     "Energi",
+     "J"
+    ],
+    "C": [
+     "Kapacitet",
+     "uF",
+     1000
+    ],
+    "U": [
+     "Spænding",
+     "V",
+     400
+    ]
+   },
+   "k": "Store kondensatorer (fx i frekvensomformere) kan være farlige længe efter afbrydelse.",
+   "brug": [
+    "Vurdér energien i en DC-kondensator før arbejde på frekvensomformeren.",
+    "Tjek resterende energi i kondensatorer efter afbrydelse af en omformer."
+   ],
+   "t": [
+    "kondensator",
+    "energi",
+    "frekvensomformer"
+   ]
+  },
+  {
+   "id": "eg-RC",
+   "o": "elg",
+   "n": "RC-tidskonstant",
+   "eq": "tau = R * C",
+   "v": {
+    "tau": [
+     "Tidskonstant",
+     "s"
+    ],
+    "R": [
+     "Modstand",
+     "kohm",
+     100
+    ],
+    "C": [
+     "Kapacitet",
+     "uF",
+     10
+    ]
+   },
+   "k": "Efter 5 τ er kondensatoren næsten helt op- eller afladet.",
+   "brug": [
+    "Find tidskonstanten for en RC-kreds i et målekredsløb.",
+    "Vurdér hvor hurtigt et filter i en styreindgang reagerer."
+   ],
+   "t": [
+    "rc",
+    "tidskonstant",
+    "kondensator",
+    "afladning"
+   ]
+  },
+  {
+   "id": "eg-afl",
+   "o": "elg",
+   "n": "Kondensatorafladning",
+   "eq": "U = U_0 * exp(-t / (R * C))",
+   "v": {
+    "U": [
+     "Spænding til tiden t",
+     "V"
+    ],
+    "U_0": [
+     "Startspænding",
+     "V",
+     560
+    ],
+    "t": [
+     "Tid",
+     "s",
+     60
+    ],
+    "R": [
+     "Afladningsmodstand",
+     "kohm",
+     100
+    ],
+    "C": [
+     "Kapacitet",
+     "uF",
+     2000
+    ]
+   },
+   "k": "Hvor lang tid før DC-mellemkredsen er under 50 V? Find t.",
+   "brug": [
+    "Beregn ventetiden før DC-mellemkredsen er spændingsfri i en omformer.",
+    "Vurdér sikkerhedsventetiden for kondensatorer før servicearbejde."
+   ],
+   "t": [
+    "afladning",
+    "kondensator",
+    "sikkerhed",
+    "frekvensomformer"
+   ]
+  },
+  {
+   "id": "eg-EL",
+   "o": "elg",
+   "n": "Energi i spole",
+   "eq": "E = 0.5 * L * I^2",
+   "v": {
+    "E": [
+     "Energi",
+     "J"
+    ],
+    "L": [
+     "Induktans",
+     "mH",
+     100
+    ],
+    "I": [
+     "Strøm",
+     "A",
+     10
+    ]
+   },
+   "k": "Energien frigives som gnist/overspænding, når strømmen brydes.",
+   "brug": [
+    "Vurdér overspændingen i en magnetventil ved brud på strømmen.",
+    "Tjek beskyttelsen mod gnister ved afbrydelse af en motorspole."
+   ],
+   "t": [
+    "spole",
+    "induktans",
+    "energi"
+   ]
+  },
+  {
+   "id": "eg-RL",
+   "o": "elg",
+   "n": "RL-tidskonstant",
+   "eq": "tau = L / R",
+   "v": {
+    "tau": [
+     "Tidskonstant",
+     "ms"
+    ],
+    "L": [
+     "Induktans",
+     "mH",
+     100
+    ],
+    "R": [
+     "Modstand",
+     "ohm",
+     10
+    ]
+   },
+   "k": "Hvor hurtigt strømmen i en spole bygges op.",
+   "brug": [
+    "Find hvor hurtigt strømmen i en magnetspole opbygges.",
+    "Vurdér opstartstiden for en relæspole i et styresystem."
+   ],
+   "t": [
+    "rl",
+    "spole",
+    "tidskonstant"
+   ]
+  },
+  {
+   "id": "eg-batt",
+   "o": "elg",
+   "n": "Batteriets driftstid",
+   "eq": "t = C_b * U * eta / P",
+   "v": {
+    "t": [
+     "Driftstid",
+     "h"
+    ],
+    "C_b": [
+     "Kapacitet",
+     "Ah",
+     100
+    ],
+    "U": [
+     "Spænding",
+     "V",
+     24
+    ],
+    "eta": [
+     "Udnyttelse (DoD × virkningsgrad)",
+     "%",
+     80
+    ],
+    "P": [
+     "Belastning",
+     "W",
+     300
+    ]
+   },
+   "k": "Hvor længe et batteri kan holde en belastning.",
+   "brug": [
+    "Beregn driftstiden for et nødbatteri ved en given belastning.",
+    "Vurdér om et UPS-batteri kan forsyne styretavlen under et strømsvigt."
+   ],
+   "t": [
+    "batteri",
+    "ups",
+    "nødstrøm",
+    "kapacitet"
+   ]
+  },
+  {
+   "id": "ac-eff",
+   "o": "ac",
+   "n": "Effektivværdi (sinus)",
+   "eq": "U = U_max / sqrt(2)",
+   "v": {
+    "U": [
+     "Effektivværdi (RMS)",
+     "V"
+    ],
+    "U_max": [
+     "Spidsværdi",
+     "V",
+     325
+    ]
+   },
+   "k": "230 V er effektivværdien. Spidsværdien er 325 V.",
+   "brug": [
+    "Omregn en oscilloskopmåling af spidsværdi til effektiv netspænding.",
+    "Tjek at multimeteret måler TRMS ved forvrænget netspænding."
+   ],
+   "t": [
+    "rms",
+    "effektivværdi",
+    "spidsværdi",
+    "sinus"
+   ]
+  },
+  {
+   "id": "ac-XL",
+   "o": "ac",
+   "n": "Induktiv reaktans",
+   "eq": "X_L = 2 * pi * f * L",
+   "v": {
+    "X_L": [
+     "Induktiv reaktans",
+     "ohm"
+    ],
+    "f": [
+     "Frekvens",
+     "Hz",
+     50
+    ],
+    "L": [
+     "Induktans",
+     "mH",
+     100
+    ]
+   },
+   "k": "En spoles 'modstand' mod vekselstrøm stiger med frekvensen.",
+   "brug": [
+    "Beregn reaktansen af en motorspole for at vurdere startstrømmen.",
+    "Find spolens reaktans i en filterdrossel til frekvensomformer."
+   ],
+   "t": [
+    "reaktans",
+    "spole",
+    "induktiv"
+   ]
+  },
+  {
+   "id": "ac-XC",
+   "o": "ac",
+   "n": "Kapacitiv reaktans",
+   "eq": "X_C = 1 / (2 * pi * f * C)",
+   "v": {
+    "X_C": [
+     "Kapacitiv reaktans",
+     "ohm"
+    ],
+    "f": [
+     "Frekvens",
+     "Hz",
+     50
+    ],
+    "C": [
+     "Kapacitet",
+     "uF",
+     100
+    ]
+   },
+   "k": "En kondensators 'modstand' falder med frekvensen.",
+   "brug": [
+    "Vurdér kondensatorens reaktans i en kompenseringsbank på et anlæg.",
+    "Find reaktansen af kabelkapacitansen på lange kabler til søs."
+   ],
+   "t": [
+    "reaktans",
+    "kondensator",
+    "kapacitiv"
+   ]
+  },
+  {
+   "id": "ac-Z",
+   "o": "ac",
+   "n": "Impedans (serie R–X)",
+   "eq": "Z = sqrt(R^2 + (X_L - X_C)^2)",
+   "v": {
+    "Z": [
+     "Impedans",
+     "ohm"
+    ],
+    "R": [
+     "Resistans",
+     "ohm",
+     30
+    ],
+    "X_L": [
+     "Induktiv reaktans",
+     "ohm",
+     40
+    ],
+    "X_C": [
+     "Kapacitiv reaktans",
+     "ohm",
+     0
+    ]
+   },
+   "k": "Den samlede 'modstand' i et vekselstrømskredsløb.",
+   "brug": [
+    "Beregn impedansen af en motorfase ud fra målt modstand og reaktans.",
+    "Find impedansen i en strømkreds for at beregne fejlstrømmen."
+   ],
+   "t": [
+    "impedans",
+    "z"
+   ]
+  },
+  {
+   "id": "ac-cos",
+   "o": "ac",
+   "n": "Effektfaktor fra R og Z",
+   "eq": "cos_phi = R / Z",
+   "v": {
+    "cos_phi": [
+     "Effektfaktor cos φ",
+     ""
+    ],
+    "R": [
+     "Resistans",
+     "ohm",
+     30
+    ],
+    "Z": [
+     "Impedans",
+     "ohm",
+     50
+    ]
+   },
+   "k": "Forholdet mellem resistans og impedans.",
+   "brug": [
+    "Beregn cos φ for en ventilatormotor ud fra målt modstand og impedans.",
+    "Vurdér lavt cos φ på en pumpe, når R er lille i forhold til Z."
+   ],
+   "t": [
+    "cos phi",
+    "effektfaktor"
+   ]
+  },
+  {
+   "id": "ac-res",
+   "o": "ac",
+   "n": "Resonansfrekvens",
+   "eq": "f_0 = 1 / (2 * pi * sqrt(L * C))",
+   "v": {
+    "f_0": [
+     "Resonansfrekvens",
+     "Hz"
+    ],
+    "L": [
+     "Induktans",
+     "mH",
+     10
+    ],
+    "C": [
+     "Kapacitet",
+     "uF",
+     100
+    ]
+   },
+   "k": "Her er X_L = X_C. Vigtigt ved kompensering og harmoniske.",
+   "brug": [
+    "Find resonansfrekvensen i et filter for at undgå harmoniske i nettet.",
+    "Tjek kompenseringsbankens resonans, så den ikke rammer en harmonisk."
+   ],
+   "t": [
+    "resonans",
+    "harmoniske",
+    "kompensering"
+   ]
+  },
+  {
+   "id": "ac-P1",
+   "o": "ac",
+   "n": "Aktiv effekt – 1-faset",
+   "eq": "P = U * I * cos_phi",
+   "v": {
+    "P": [
+     "Aktiv effekt",
+     "kW"
+    ],
+    "U": [
+     "Spænding",
+     "V",
+     230
+    ],
+    "I": [
+     "Strøm",
+     "A",
+     10
+    ],
+    "cos_phi": [
+     "Effektfaktor",
+     "",
+     0.85
+    ]
+   },
+   "k": "Den effekt der laver nyttigt arbejde.",
+   "brug": [
+    "Beregn den aktive effekt i et enfaset varmelegeme i en bygning.",
+    "Find den aktive effekt i en enfaset belysningsgruppe i et kontor."
+   ],
+   "t": [
+    "effekt",
+    "1-faset",
+    "cos phi"
+   ],
+   "top": true
+  },
+  {
+   "id": "ac-P3",
+   "o": "ac",
+   "n": "Aktiv effekt – 3-faset",
+   "eq": "P = sqrt(3) * U * I * cos_phi",
+   "v": {
+    "P": [
+     "Aktiv effekt",
+     "kW",
+     14.72
+    ],
+    "U": [
+     "Hovedspænding (linjespænding)",
+     "V",
+     400
+    ],
+    "I": [
+     "Linjestrøm",
+     "A",
+     25
+    ],
+    "cos_phi": [
+     "Effektfaktor",
+     "",
+     0.85
+    ]
+   },
+   "k": "Den vigtigste el-formel for motorer og anlæg. U er spændingen mellem faserne.",
+   "brug": [
+    "Beregn den aktive effekt i en 3-faset pumpemotor på skibet.",
+    "Beregn motorens aktive effekt ud fra typeskiltets strøm og cos φ."
+   ],
+   "t": [
+    "effekt",
+    "3-faset",
+    "motor",
+    "trefaset"
+   ],
+   "top": true,
+   "find": "I"
+  },
+  {
+   "id": "ac-S3",
+   "o": "ac",
+   "n": "Tilsyneladende effekt – 3-faset",
+   "eq": "S = sqrt(3) * U * I",
+   "v": {
+    "S": [
+     "Tilsyneladende effekt",
+     "kVA"
+    ],
+    "U": [
+     "Hovedspænding",
+     "V",
+     400
+    ],
+    "I": [
+     "Linjestrøm",
+     "A",
+     25
+    ]
+   },
+   "k": "Dimensionerer kabler, transformere og generatorer.",
+   "brug": [
+    "Dimensionér kablet til en 3-faset generator på kraftvarmeværket.",
+    "Vælg transformerens mærkeeffekt ud fra den tilsyneladende effekt."
+   ],
+   "t": [
+    "kva",
+    "tilsyneladende",
+    "3-faset"
+   ]
+  },
+  {
+   "id": "ac-trekant",
+   "o": "ac",
+   "n": "Effekttrekanten",
+   "eq": "S = sqrt(P^2 + Q^2)",
+   "v": {
+    "S": [
+     "Tilsyneladende effekt",
+     "kVA"
+    ],
+    "P": [
+     "Aktiv effekt",
+     "kW",
+     85
+    ],
+    "Q": [
+     "Reaktiv effekt",
+     "kvar",
+     52.7
+    ]
+   },
+   "k": "P, Q og S hænger sammen som siderne i en retvinklet trekant.",
+   "brug": [
+    "Find Q ud fra målt P og S på et el-anlæg i industrien.",
+    "Kontrollér at målt S ikke er mindre end P på en elmåler."
+   ],
+   "t": [
+    "effekttrekant",
+    "reaktiv",
+    "kvar"
+   ],
+   "top": true
+  },
+  {
+   "id": "ac-Q",
+   "o": "ac",
+   "n": "Reaktiv effekt",
+   "eq": "Q = P * tan(acos(cos_phi))",
+   "v": {
+    "Q": [
+     "Reaktiv effekt",
+     "kvar"
+    ],
+    "P": [
+     "Aktiv effekt",
+     "kW",
+     85
+    ],
+    "cos_phi": [
+     "Effektfaktor",
+     "",
+     0.85
+    ]
+   },
+   "k": "Den 'blinde' effekt der svinger frem og tilbage.",
+   "brug": [
+    "Beregn den reaktive effekt for en asynkronmotor med lavt cos φ.",
+    "Vurdér blindeffekten fra en svejsetransformer i et værksted."
+   ],
+   "t": [
+    "reaktiv",
+    "kvar",
+    "cos phi"
+   ]
+  },
+  {
+   "id": "ac-komp",
+   "o": "ac",
+   "n": "Kompensering – nødvendig kondensatoreffekt",
+   "eq": "Q_C = P * (tan(acos(cos_phi_1)) - tan(acos(cos_phi_2)))",
+   "v": {
+    "Q_C": [
+     "Kondensatoreffekt",
+     "kvar"
+    ],
+    "P": [
+     "Aktiv effekt",
+     "kW",
+     100
+    ],
+    "cos_phi_1": [
+     "Effektfaktor før",
+     "",
+     0.75
+    ],
+    "cos_phi_2": [
+     "Ønsket effektfaktor",
+     "",
+     0.95
+    ]
+   },
+   "k": "Hvor meget kondensatorbatteri der skal til for at hæve cos φ.",
+   "brug": [
+    "Beregn kompenseringseffekten for et pumpeanlæg med lavt cos φ.",
+    "Find kondensatoreffekten, så cos φ hæves til kravet i netaftalen."
+   ],
+   "t": [
+    "kompensering",
+    "kondensatorbatteri",
+    "cos phi",
+    "kvar"
+   ],
+   "top": true
+  },
+  {
+   "id": "ac-kompC",
+   "o": "ac",
+   "n": "Kondensatorens kapacitet (3-faset, trekant)",
+   "eq": "C = Q_C / (3 * 2 * pi * f * U^2)",
+   "v": {
+    "C": [
+     "Kapacitet pr. fase",
+     "uF"
+    ],
+    "Q_C": [
+     "Kondensatoreffekt",
+     "kvar",
+     50
+    ],
+    "f": [
+     "Frekvens",
+     "Hz",
+     50
+    ],
+    "U": [
+     "Hovedspænding",
+     "V",
+     400
+    ]
+   },
+   "k": "Kondensatorer i trekant ligger over hovedspændingen.",
+   "brug": [
+    "Beregn kapaciteten af trekantkoblede kondensatorer i et batteri.",
+    "Dimensionér kondensatorerne i trekant ud fra hovedspændingen."
+   ],
+   "t": [
+    "kompensering",
+    "kondensator",
+    "kapacitet"
+   ]
+  },
+  {
+   "id": "ac-stjerne",
+   "o": "ac",
+   "n": "Stjerne: fasespænding",
+   "eq": "U_f = U / sqrt(3)",
+   "v": {
+    "U_f": [
+     "Fasespænding",
+     "V"
+    ],
+    "U": [
+     "Hovedspænding",
+     "V",
+     400
+    ]
+   },
+   "k": "I stjerne er fasespændingen 400/√3 = 230 V, og fasestrøm = linjestrøm.",
+   "brug": [
+    "Tjek fasespændingen på en stjernekoblet motor i en pumpestation.",
+    "Mål fasespændingen mellem fase og nul i en tavle på et skib."
+   ],
+   "t": [
+    "stjerne",
+    "fasespænding",
+    "y"
+   ]
+  },
+  {
+   "id": "ac-trekantI",
+   "o": "ac",
+   "n": "Trekant: fasestrøm",
+   "eq": "I_f = I / sqrt(3)",
+   "v": {
+    "I_f": [
+     "Fasestrøm (i viklingen)",
+     "A"
+    ],
+    "I": [
+     "Linjestrøm",
+     "A",
+     25
+    ]
+   },
+   "k": "I trekant er fasespænding = hovedspænding, og fasestrømmen er linjestrøm/√3.",
+   "brug": [
+    "Find fasestrømmen i en trekantkoblet motor ud fra målt linjestrøm.",
+    "Vurdér fasestrømmen i trekantkoblede viklinger på en generator."
+   ],
+   "t": [
+    "trekant",
+    "delta",
+    "fasestrøm"
+   ]
+  },
+  {
+   "id": "ac-sd",
+   "o": "ac",
+   "n": "Stjerne–trekant-start: strøm",
+   "eq": "I_Y = I_D / 3",
+   "v": {
+    "I_Y": [
+     "Startstrøm i stjerne",
+     "A"
+    ],
+    "I_D": [
+     "Startstrøm direkte i trekant",
+     "A",
+     180
+    ]
+   },
+   "k": "Stjernestart giver en tredjedel af strømmen – og en tredjedel af momentet.",
+   "brug": [
+    "Vurdér startstrømmen ved stjerne-trekant-start af en pumpemotor.",
+    "Tjek at startmomentet er nok til ventilatoren ved stjernestart."
+   ],
+   "t": [
+    "stjerne-trekant",
+    "start",
+    "startstrøm"
+   ]
+  },
+  {
+   "id": "ac-nul",
+   "o": "ac",
+   "n": "Strøm i nul ved skæv belastning (cos φ = 1)",
+   "eq": "I_N = sqrt(I_1^2 + I_2^2 + I_3^2 - I_1 * I_2 - I_2 * I_3 - I_3 * I_1)",
+   "v": {
+    "I_N": [
+     "Nulstrøm",
+     "A"
+    ],
+    "I_1": [
+     "L1",
+     "A",
+     16
+    ],
+    "I_2": [
+     "L2",
+     "A",
+     10
+    ],
+    "I_3": [
+     "L3",
+     "A",
+     6
+    ]
+   },
+   "k": "Ved ens belastning er nulstrømmen 0. Gælder for ohmsk belastning uden harmoniske.",
+   "brug": [
+    "Beregn nullederstrømmen i en tavle med ujævnt fordelt enfaset last.",
+    "Find nullederstrømmen på et skib, når de tre faser belastes ulige."
+   ],
+   "t": [
+    "nul",
+    "skævbelastning",
+    "neutral"
+   ]
+  },
+  {
+   "id": "ac-thd",
+   "o": "ac",
+   "n": "Total harmonisk forvrængning (THD)",
+   "eq": "THD = sqrt(I_3^2 + I_5^2 + I_7^2) / I_1",
+   "v": {
+    "THD": [
+     "THD",
+     "%"
+    ],
+    "I_3": [
+     "3. harmoniske",
+     "A",
+     2
+    ],
+    "I_5": [
+     "5. harmoniske",
+     "A",
+     6
+    ],
+    "I_7": [
+     "7. harmoniske",
+     "A",
+     3
+    ],
+    "I_1": [
+     "Grundtone",
+     "A",
+     40
+    ]
+   },
+   "k": "Mål for forvrængning fra frekvensomformere, LED, PC'er.",
+   "brug": [
+    "Beregn THD ud fra målte harmoniske strømme, før du vælger filter.",
+    "Vurdér THD fra LED-armaturer i en kontorbygning med mange PC'er."
+   ],
+   "t": [
+    "harmoniske",
+    "thd",
+    "forvrængning",
+    "netkvalitet"
+   ]
+  },
+  {
+   "id": "em-sync",
+   "o": "elmas",
+   "n": "Synkront omdrejningstal",
+   "eq": "n_s = f / p",
+   "v": {
+    "n_s": [
+     "Synkront omdrejningstal",
+     "rpm"
+    ],
+    "f": [
+     "Frekvens",
+     "Hz",
+     50
+    ],
+    "p": [
+     "Antal polpar",
+     "",
+     2
+    ]
+   },
+   "k": "50 Hz: 2-polet 3000, 4-polet 1500, 6-polet 1000 omdr/min.",
+   "brug": [
+    "Vælg poltal, så motoren passer til ønsket omdrejningstal på pumpen.",
+    "Kontrollér poltal ved udskiftning af motor på en pumpe."
+   ],
+   "t": [
+    "synkron",
+    "omdrejning",
+    "poler",
+    "polpar"
+   ],
+   "top": true
+  },
+  {
+   "id": "em-slip",
+   "o": "elmas",
+   "n": "Slip",
+   "eq": "s = (n_s - n) / n_s",
+   "v": {
+    "s": [
+     "Slip",
+     "%"
+    ],
+    "n_s": [
+     "Synkront omdrejningstal",
+     "rpm",
+     1500
+    ],
+    "n": [
+     "Rotorens omdrejningstal",
+     "rpm",
+     1460
+    ]
+   },
+   "k": "Asynkronmotorer kører lidt langsommere end synkront – typisk 2–5 % slip.",
+   "brug": [
+    "Mål omdrejninger på en kørende kølepumpe og beregn slippet.",
+    "Vurdér om motoren er overbelastet, hvis slippet stiger markant."
+   ],
+   "t": [
+    "slip",
+    "asynkron",
+    "induktionsmotor"
+   ]
+  },
+  {
+   "id": "em-Pmotor",
+   "o": "elmas",
+   "n": "Motorens optagne effekt",
+   "eq": "P_1 = P_2 / eta",
+   "v": {
+    "P_1": [
+     "Optaget elektrisk effekt",
+     "kW"
+    ],
+    "P_2": [
+     "Afgivet akseleffekt (mærkeplade)",
+     "kW",
+     15
+    ],
+    "eta": [
+     "Virkningsgrad",
+     "%",
+     92
+    ]
+   },
+   "k": "Mærkepladen angiver akseleffekten – ikke det motoren trækker fra nettet.",
+   "brug": [
+    "Find nettilslutningseffekten til en pumpe ud fra akseleffekten.",
+    "Beregn elforbruget for en motor på et skibs hjælpemaskineri."
+   ],
+   "t": [
+    "motor",
+    "effekt",
+    "virkningsgrad",
+    "mærkeplade"
+   ]
+  },
+  {
+   "id": "em-Imotor",
+   "o": "elmas",
+   "n": "Motorens mærkestrøm (3-faset)",
+   "eq": "I = P_2 / (sqrt(3) * U * cos_phi * eta)",
+   "v": {
+    "I": [
+     "Strøm",
+     "A"
+    ],
+    "P_2": [
+     "Akseleffekt",
+     "kW",
+     15
+    ],
+    "U": [
+     "Hovedspænding",
+     "V",
+     400
+    ],
+    "cos_phi": [
+     "Effektfaktor",
+     "",
+     0.85
+    ],
+    "eta": [
+     "Virkningsgrad",
+     "%",
+     92
+    ]
+   },
+   "k": "Den strøm motoren trækker ved mærkelast. Bruges til kabel og motorværn.",
+   "brug": [
+    "Dimensionér kabel og motorværn til en 3-faset ventilatormotor.",
+    "Indstil termorelæet til motorens mærkestrøm på en kedelpumpe."
+   ],
+   "t": [
+    "motor",
+    "strøm",
+    "mærkestrøm",
+    "motorværn"
+   ],
+   "top": true
+  },
+  {
+   "id": "em-M",
+   "o": "elmas",
+   "n": "Motorens moment",
+   "eq": "M = P_2 / (2 * pi * n)",
+   "v": {
+    "M": [
+     "Moment",
+     "N m"
+    ],
+    "P_2": [
+     "Akseleffekt",
+     "kW",
+     15
+    ],
+    "n": [
+     "Omdrejningstal",
+     "rpm",
+     1460
+    ]
+   },
+   "k": "Tommelfingerregel: M [Nm] ≈ 9550 × P [kW] / n [omdr/min].",
+   "brug": [
+    "Beregn akslens moment på en gearkasse ved kendt effekt og hastighed.",
+    "Tjek om koblingen kan overføre momentet fra motoren ved fuld last."
+   ],
+   "t": [
+    "moment",
+    "motor",
+    "aksel"
+   ],
+   "top": true
+  },
+  {
+   "id": "em-Mstart",
+   "o": "elmas",
+   "n": "Momentet ved spændingsfald",
+   "eq": "M_2 = M_1 * (U_2 / U_1)^2",
+   "v": {
+    "M_2": [
+     "Moment ved lavere spænding",
+     "N m"
+    ],
+    "M_1": [
+     "Moment ved mærkespænding",
+     "N m",
+     200
+    ],
+    "U_2": [
+     "Faktisk spænding",
+     "V",
+     360
+    ],
+    "U_1": [
+     "Mærkespænding",
+     "V",
+     400
+    ]
+   },
+   "k": "Momentet falder med spændingen i anden – vigtigt ved lange kabler og blød-start.",
+   "brug": [
+    "Vurdér startmomentet, når spændingen falder ved lang kabel til pumpen.",
+    "Kontrollér at motoren kan starte under lav netspænding på skibet."
+   ],
+   "t": [
+    "moment",
+    "spændingsfald",
+    "softstarter"
+   ]
+  },
+  {
+   "id": "em-trafo",
+   "o": "elmas",
+   "n": "Transformerens omsætningsforhold",
+   "eq": "U_1 / U_2 = N_1 / N_2",
+   "v": {
+    "U_1": [
+     "Primærspænding",
+     "V",
+     10000
+    ],
+    "U_2": [
+     "Sekundærspænding",
+     "V",
+     400
+    ],
+    "N_1": [
+     "Vindinger primær",
+     "",
+     2500
+    ],
+    "N_2": [
+     "Vindinger sekundær",
+     "",
+     100
+    ]
+   },
+   "k": "Spændingen omsættes i forhold til vindingstallet.",
+   "brug": [
+    "Find sekundærspændingen på en transformer med kendt vindingstal.",
+    "Beregn vindingstallet på sekundærsiden ved udskiftning af transformer."
+   ],
+   "t": [
+    "transformer",
+    "omsætning",
+    "vindinger"
+   ],
+   "find": "U_2"
+  },
+  {
+   "id": "em-trafoI",
+   "o": "elmas",
+   "n": "Transformer – strømme",
+   "eq": "I_1 * U_1 = I_2 * U_2",
+   "v": {
+    "I_1": [
+     "Primærstrøm",
+     "A",
+     36.4
+    ],
+    "U_1": [
+     "Primærspænding",
+     "V",
+     10000
+    ],
+    "I_2": [
+     "Sekundærstrøm",
+     "A",
+     909
+    ],
+    "U_2": [
+     "Sekundærspænding",
+     "V",
+     400
+    ]
+   },
+   "k": "Effekten er (næsten) den samme på begge sider.",
+   "brug": [
+    "Beregn primærstrømmen i en transformer, der forsyner en kedelstation.",
+    "Find strømmen på lavspændingssiden ud fra effekten i transformeren."
+   ],
+   "t": [
+    "transformer",
+    "strøm"
+   ],
+   "find": "I_2"
+  },
+  {
+   "id": "em-trafoIn",
+   "o": "elmas",
+   "n": "Transformerens mærkestrøm",
+   "eq": "I_n = S_n / (sqrt(3) * U)",
+   "v": {
+    "I_n": [
+     "Mærkestrøm",
+     "A"
+    ],
+    "S_n": [
+     "Mærkeeffekt",
+     "kVA",
+     630
+    ],
+    "U": [
+     "Spænding på den side",
+     "V",
+     400
+    ]
+   },
+   "k": "Strømmen ved fuld last på den valgte side.",
+   "brug": [
+    "Beregn mærkestrømmen på en transformer før valg af sikringer.",
+    "Vælg afbryder til transformerens lavspændingsside efter fuld last."
+   ],
+   "t": [
+    "transformer",
+    "mærkestrøm"
+   ]
+  },
+  {
+   "id": "em-uk",
+   "o": "elmas",
+   "n": "Kortslutningsstrøm fra transformer (uk)",
+   "eq": "I_k = I_n / u_k",
+   "v": {
+    "I_k": [
+     "Kortslutningsstrøm ved klemmerne",
+     "kA"
+    ],
+    "I_n": [
+     "Mærkestrøm",
+     "A",
+     909
+    ],
+    "u_k": [
+     "Kortslutningsspænding",
+     "%",
+     4
+    ]
+   },
+   "k": "Største strøm transformeren kan levere ved kortslutning (uendeligt stærkt net).",
+   "brug": [
+    "Find kortslutningsstrømmen for at dimensionere afbrydere i tavlen.",
+    "Vurdér kortslutningsstrømmen før udskiftning af transformer i anlægget."
+   ],
+   "t": [
+    "kortslutning",
+    "uk",
+    "transformer"
+   ],
+   "top": true
+  },
+  {
+   "id": "em-trafotab",
+   "o": "elmas",
+   "n": "Transformerens tab ved delbelastning",
+   "eq": "P_tab = P_0 + P_k * (S / S_n)^2",
+   "v": {
+    "P_tab": [
+     "Samlet tab",
+     "kW"
+    ],
+    "P_0": [
+     "Tomgangstab",
+     "kW",
+     0.9
+    ],
+    "P_k": [
+     "Kobbertab ved mærkelast",
+     "kW",
+     6.5
+    ],
+    "S": [
+     "Aktuel belastning",
+     "kVA",
+     400
+    ],
+    "S_n": [
+     "Mærkeeffekt",
+     "kVA",
+     630
+    ]
+   },
+   "k": "Jerntabet er konstant, kobbertabet stiger med belastningen i anden.",
+   "brug": [
+    "Beregn årligt tab i transformer med svingende last på fjernvarmeanlæg.",
+    "Vurdér tab i transformer ved lav nattelast i bygningsforsyningen."
+   ],
+   "t": [
+    "transformer",
+    "tab",
+    "jerntab",
+    "kobbertab"
+   ]
+  },
+  {
+   "id": "em-gen",
+   "o": "elmas",
+   "n": "Generatorens frekvens",
+   "eq": "f = p * n",
+   "v": {
+    "f": [
+     "Frekvens",
+     "Hz"
+    ],
+    "p": [
+     "Polpar",
+     "",
+     2
+    ],
+    "n": [
+     "Omdrejningstal",
+     "rpm",
+     1500
+    ]
+   },
+   "k": "En 4-polet generator skal køre 1500 omdr/min for at give 50 Hz.",
+   "brug": [
+    "Kontrollér generatorens omdrejninger på et hjælpeaggregat ombord.",
+    "Indstil dieselgeneratorens omdrejninger, så frekvensen holdes stabil."
+   ],
+   "t": [
+    "generator",
+    "frekvens",
+    "nødgenerator"
+   ]
+  },
+  {
+   "id": "em-dcmotor",
+   "o": "elmas",
+   "n": "DC-motor – modspænding",
+   "eq": "U = E + I_a * R_a",
+   "v": {
+    "U": [
+     "Klemspænding",
+     "V",
+     220
+    ],
+    "E": [
+     "Modelektromotorisk kraft",
+     "V",
+     210
+    ],
+    "I_a": [
+     "Ankerstrøm",
+     "A",
+     50
+    ],
+    "R_a": [
+     "Ankermodstand",
+     "ohm",
+     0.2
+    ]
+   },
+   "k": "Ved start er E = 0, så strømmen bliver meget stor uden startmodstand.",
+   "brug": [
+    "Kontrollér startstrømmen på en DC-motor til kranløftet ved start.",
+    "Vurdér behovet for startmodstand på en gammel DC-motor i værkstedet."
+   ],
+   "t": [
+    "dc-motor",
+    "jævnstrømsmotor",
+    "anker"
+   ],
+   "find": "I_a"
+  },
+  {
+   "id": "em-vf",
+   "o": "elmas",
+   "n": "Frekvensomformer – U/f-forhold",
+   "eq": "U_2 = U_n * f_2 / f_n",
+   "v": {
+    "U_2": [
+     "Udgangsspænding",
+     "V"
+    ],
+    "U_n": [
+     "Mærkespænding",
+     "V",
+     400
+    ],
+    "f_2": [
+     "Udgangsfrekvens",
+     "Hz",
+     35
+    ],
+    "f_n": [
+     "Mærkefrekvens",
+     "Hz",
+     50
+    ]
+   },
+   "k": "Under mærkefrekvensen holdes U/f konstant, så motoren beholder sit moment.",
+   "brug": [
+    "Indstil omformeren på en blæser, så motoren beholder sit moment.",
+    "Tjek spændingsgrænsen på motoren, når frekvensen sænkes i drift."
+   ],
+   "t": [
+    "frekvensomformer",
+    "vfd",
+    "u/f"
+   ]
+  },
+  {
+   "id": "em-besp",
+   "o": "elmas",
+   "n": "Besparelse med frekvensomformer (pumpe/ventilator)",
+   "eq": "P_2 = P_1 * (f_2 / f_1)^3",
+   "v": {
+    "P_2": [
+     "Effekt ved lavere frekvens",
+     "kW"
+    ],
+    "P_1": [
+     "Effekt ved fuld fart",
+     "kW",
+     15
+    ],
+    "f_2": [
+     "Ny frekvens",
+     "Hz",
+     40
+    ],
+    "f_1": [
+     "Gammel frekvens",
+     "Hz",
+     50
+    ]
+   },
+   "k": "Affinitetsloven: effekten falder med frekvensen i tredje (uden statisk løftehøjde).",
+   "brug": [
+    "Beregn besparelsen ved at styre en kølepumpe med frekvensomformer.",
+    "Vurdér investering i omformer til ventilator med varierende behov."
+   ],
+   "t": [
+    "frekvensomformer",
+    "besparelse",
+    "affinitet"
+   ]
+  },
+  {
+   "id": "em-ie",
+   "o": "elmas",
+   "n": "Årlig besparelse ved højere motorvirkningsgrad",
+   "eq": "E_b = P_2 * t * (1 / eta_1 - 1 / eta_2)",
+   "v": {
+    "E_b": [
+     "Energibesparelse",
+     "MWh"
+    ],
+    "P_2": [
+     "Akseleffekt",
+     "kW",
+     15
+    ],
+    "t": [
+     "Driftstimer",
+     "h",
+     6000
+    ],
+    "eta_1": [
+     "Gammel virkningsgrad (fx IE2)",
+     "%",
+     91
+    ],
+    "eta_2": [
+     "Ny virkningsgrad (fx IE4)",
+     "%",
+     94
+    ]
+   },
+   "k": "Hvad en mere effektiv motor sparer om året.",
+   "brug": [
+    "Vurdér merpris for en effektiv motor mod årlig energibesparelse.",
+    "Sammenlign to motortilbud ud fra driftstid og årlig energiomkostning."
+   ],
+   "t": [
+    "ie3",
+    "ie4",
+    "motor",
+    "energibesparelse"
+   ]
+  },
+  {
+   "id": "em-trafovalg",
+   "o": "elmas",
+   "n": "Transformerens nødvendige mærkeeffekt",
+   "eq": "S_n = g * P / (cos_phi * k_l)",
+   "v": {
+    "S_n": [
+     "Nødvendig mærkeeffekt",
+     "kVA"
+    ],
+    "g": [
+     "Samtidighedsfaktor",
+     "",
+     0.8
+    ],
+    "P": [
+     "Installeret effekt",
+     "kW",
+     600
+    ],
+    "cos_phi": [
+     "Effektfaktor",
+     "",
+     0.9
+    ],
+    "k_l": [
+     "Ønsket belastningsgrad",
+     "%",
+     80
+    ]
+   },
+   "k": "Vælg nærmeste standardstørrelse over (fx 400, 500, 630, 800, 1000 kVA).",
+   "brug": [
+    "Vælg transformerstørrelse til ny værkstedsbygning med motorlaster.",
+    "Dimensionér transformer til kedelstation ud fra samtidighedsfaktor."
+   ],
+   "t": [
+    "transformer",
+    "valg",
+    "dimensionering",
+    "forsyning"
+   ],
+   "top": true
+  },
+  {
+   "id": "em-motorstartI",
+   "o": "elmas",
+   "n": "Startstrøm for asynkronmotor",
+   "eq": "I_start = k_I * I_n",
+   "v": {
+    "I_start": [
+     "Startstrøm",
+     "A"
+    ],
+    "k_I": [
+     "Forhold I_start / I_n (typisk 6–8)",
+     "",
+     7
+    ],
+    "I_n": [
+     "Motorens mærkestrøm",
+     "A",
+     50
+    ]
+   },
+   "k": "Direkte start. Stjerne–trekant giver en tredjedel, softstarter og frekvensomformer mindre.",
+   "brug": [
+    "Vurdér netpåvirkning fra startstrøm ved direkte start af kompressor.",
+    "Vælg stjerne-trekant-start for at reducere startstrømmen på pumpen."
+   ],
+   "t": [
+    "motor",
+    "start",
+    "startstrøm",
+    "asynkron"
+   ]
+  },
+  {
+   "id": "in-ufald1",
+   "o": "inst",
+   "n": "Spændingsfald – 1-faset",
+   "eq": "Delta_U = 2 * I * L * (rho_e / A * cos_phi + x * sin(acos(cos_phi)))",
+   "v": {
+    "Delta_U": [
+     "Spændingsfald",
+     "V"
+    ],
+    "I": [
+     "Strøm",
+     "A",
+     16
+    ],
+    "L": [
+     "Kabellængde (enkelt vej)",
+     "m",
+     40
+    ],
+    "rho_e": [
+     "Resistivitet (Cu ved driftstemp. ≈ 0,0225)",
+     "ohm mm^2/m",
+     0.0225
+    ],
+    "A": [
+     "Tværsnit",
+     "mm^2",
+     2.5
+    ],
+    "cos_phi": [
+     "Effektfaktor",
+     "",
+     1
+    ],
+    "x": [
+     "Reaktans pr. meter",
+     "mohm/m",
+     0.08
+    ]
+   },
+   "k": "Faktor 2 fordi strømmen løber ud og hjem. Krav: typisk maks 4 % ved installationen (DS/HD 60364-5-52).",
+   "brug": [
+    "Tjek en lang 230 V-gruppeledning til stikkontakter i lejligheden.",
+    "Vurdér kablet til en udendørs belysningsstander langt fra tavlen."
+   ],
+   "t": [
+    "spændingsfald",
+    "kabel",
+    "1-faset"
+   ],
+   "top": true
+  },
+  {
+   "id": "in-ufald3",
+   "o": "inst",
+   "n": "Spændingsfald – 3-faset",
+   "eq": "Delta_U = sqrt(3) * I * L * (rho_e / A * cos_phi + x * sin(acos(cos_phi)))",
+   "v": {
+    "Delta_U": [
+     "Spændingsfald (mellem faser)",
+     "V"
+    ],
+    "I": [
+     "Strøm",
+     "A",
+     50
+    ],
+    "L": [
+     "Kabellængde",
+     "m",
+     80
+    ],
+    "rho_e": [
+     "Resistivitet",
+     "ohm mm^2/m",
+     0.0225
+    ],
+    "A": [
+     "Tværsnit",
+     "mm^2",
+     16
+    ],
+    "cos_phi": [
+     "Effektfaktor",
+     "",
+     0.85
+    ],
+    "x": [
+     "Reaktans pr. meter",
+     "mohm/m",
+     0.08
+    ]
+   },
+   "k": "Spændingsfald i et symmetrisk belastet 3-faset kabel.",
+   "brug": [
+    "Tjek et 400 V-kabel til en motor på værkstedsgulvet.",
+    "Kontrollér kablet til en pumpe på et skibs maskinrum."
+   ],
+   "t": [
+    "spændingsfald",
+    "kabel",
+    "3-faset"
+   ],
+   "top": true
+  },
+  {
+   "id": "in-tvaersnit",
+   "o": "inst",
+   "n": "Mindste tværsnit for spændingsfald (3-faset, cos φ ≈ 1)",
+   "eq": "A = sqrt(3) * I * L * rho_e * cos_phi / Delta_U",
+   "v": {
+    "A": [
+     "Mindste tværsnit",
+     "mm^2"
+    ],
+    "I": [
+     "Strøm",
+     "A",
+     50
+    ],
+    "L": [
+     "Længde",
+     "m",
+     80
+    ],
+    "rho_e": [
+     "Resistivitet",
+     "ohm mm^2/m",
+     0.0225
+    ],
+    "cos_phi": [
+     "Effektfaktor",
+     "",
+     0.85
+    ],
+    "Delta_U": [
+     "Tilladt spændingsfald",
+     "V",
+     16
+    ]
+   },
+   "k": "Vælg derefter nærmeste standardtværsnit over (1,5 – 2,5 – 4 – 6 – 10 – 16 – 25 – 35 – 50 …). Reaktans er udeladt.",
+   "brug": [
+    "Find minimumstværsnittet til en 3-faset føder til et industrianlæg.",
+    "Vælg kabel til en fødeledning på en lang kranbane i havnen."
+   ],
+   "t": [
+    "tværsnit",
+    "kabel",
+    "dimensionering"
+   ]
+  },
+  {
+   "id": "in-tab",
+   "o": "inst",
+   "n": "Effekttab i kabel (3-faset)",
+   "eq": "P_tab = 3 * I^2 * rho_e * L / A",
+   "v": {
+    "P_tab": [
+     "Effekttab",
+     "W"
+    ],
+    "I": [
+     "Strøm",
+     "A",
+     50
+    ],
+    "rho_e": [
+     "Resistivitet",
+     "ohm mm^2/m",
+     0.0225
+    ],
+    "L": [
+     "Længde",
+     "m",
+     80
+    ],
+    "A": [
+     "Tværsnit",
+     "mm^2",
+     16
+    ]
+   },
+   "k": "Varmetab i de tre faseledere.",
+   "brug": [
+    "Beregn varmetabet i en lang føder til en kedelpumpe.",
+    "Vurdér tabet i kablet til en generator på et skib."
+   ],
+   "t": [
+    "kabeltab",
+    "effekttab",
+    "kabel"
+   ]
+  },
+  {
+   "id": "in-Ik3",
+   "o": "inst",
+   "n": "3-faset kortslutningsstrøm",
+   "eq": "I_k3 = c * U_n / (sqrt(3) * Z_k)",
+   "v": {
+    "I_k3": [
+     "Kortslutningsstrøm",
+     "kA"
+    ],
+    "c": [
+     "Spændingsfaktor (maks 1,05–1,1, min 0,95)",
+     "",
+     1.05
+    ],
+    "U_n": [
+     "Nominel hovedspænding",
+     "V",
+     400
+    ],
+    "Z_k": [
+     "Kortslutningsimpedans (net + trafo + kabel)",
+     "mohm",
+     15
+    ]
+   },
+   "k": "Den største strøm ved kortslutning – afgør brydeevnen på afbrydere (IEC 60909).",
+   "brug": [
+    "Find den største fejlstrøm ved hovedtavlen for valg af afbryder.",
+    "Kontrollér brydeevnen på en hovedafbryder i en industritavle."
+   ],
+   "t": [
+    "kortslutning",
+    "ik",
+    "brydeevne",
+    "iec 60909"
+   ],
+   "top": true
+  },
+  {
+   "id": "in-Ia",
+   "o": "inst",
+   "n": "Udkoblingsstrøm for automatsikring",
+   "eq": "I_a = k_m * I_n",
+   "v": {
+    "I_a": [
+     "Udkoblingsstrøm (magnetisk)",
+     "A"
+    ],
+    "k_m": [
+     "Faktor – øvre magnetiske grænse (B: 5, C: 10, D: 20)",
+     "",
+     5
+    ],
+    "I_n": [
+     "Mærkestrøm",
+     "A",
+     16
+    ]
+   },
+   "k": "Strømmen der sikrer øjeblikkelig (magnetisk) udløsning af en MCB. Brug den ØVRE grænse for karakteristikken.",
+   "brug": [
+    "Find udkoblingsstrømmen for en C16-automat på et værksted.",
+    "Vælg automatkarakteristik ud fra motorens startstrøm på skibet."
+   ],
+   "t": [
+    "automatsikring",
+    "b-kurve",
+    "c-kurve",
+    "udkobling"
+   ],
+   "kilde": "EN 60898-1 (B, C, D)"
+  },
+  {
+   "id": "in-maxL",
+   "o": "inst",
+   "n": "Største kabellængde for udkobling",
+   "eq": "L = c * U_0 / I_a / (rho_e * (1 / A_f + 1 / A_pe))",
+   "v": {
+    "L": [
+     "Største kabellængde",
+     "m"
+    ],
+    "c": [
+     "Faktor for net/temperatur (≈ 0,8)",
+     "",
+     0.8
+    ],
+    "U_0": [
+     "Fasespænding",
+     "V",
+     230
+    ],
+    "I_a": [
+     "Udkoblingsstrøm",
+     "A",
+     80
+    ],
+    "rho_e": [
+     "Resistivitet",
+     "ohm mm^2/m",
+     0.0225
+    ],
+    "A_f": [
+     "Fasens tværsnit",
+     "mm^2",
+     2.5
+    ],
+    "A_pe": [
+     "PE-lederens tværsnit",
+     "mm^2",
+     2.5
+    ]
+   },
+   "k": "Forenklet: faktoren 0,8 dækker for impedansen før kablet. Bruges til hurtig kontrol.",
+   "brug": [
+    "Find længste tilladte kabellængde til en gruppe i en lejlighed.",
+    "Kontrollér hurtigt en kabelrute til en pumpe på et skib."
+   ],
+   "t": [
+    "kabellængde",
+    "udkobling",
+    "fejlsløjfe"
+   ],
+   "kilde": "Forenklet metode – kontrollér med målt Zs"
+  },
+  {
+   "id": "in-Zkabel",
+   "o": "inst",
+   "n": "Kablets sløjfeimpedans",
+   "eq": "Z = rho_e * L * (1 / A_f + 1 / A_pe)",
+   "v": {
+    "Z": [
+     "Kablets sløjfeimpedans",
+     "ohm"
+    ],
+    "rho_e": [
+     "Resistivitet",
+     "ohm mm^2/m",
+     0.0225
+    ],
+    "L": [
+     "Længde",
+     "m",
+     30
+    ],
+    "A_f": [
+     "Fasens tværsnit",
+     "mm^2",
+     2.5
+    ],
+    "A_pe": [
+     "PE-lederens tværsnit",
+     "mm^2",
+     2.5
+    ]
+   },
+   "k": "Kablets bidrag til fejlsløjfen (frem i fasen, tilbage i PE). Reaktans udeladt for små tværsnit.",
+   "brug": [
+    "Beregn kablets bidrag til fejlsløjfen i et 400 V-hovedkabel.",
+    "Vurdér fejlsløjfen i et langt kabel til en udendørs kedelpumpe."
+   ],
+   "t": [
+    "fejlsløjfe",
+    "impedans",
+    "kabel"
+   ]
+  },
+  {
+   "id": "in-samtid",
+   "o": "inst",
+   "n": "Belastning med samtidighedsfaktor",
+   "eq": "P = g * P_inst",
+   "v": {
+    "P": [
+     "Dimensionerende effekt",
+     "kW"
+    ],
+    "g": [
+     "Samtidighedsfaktor",
+     "",
+     0.7
+    ],
+    "P_inst": [
+     "Installeret effekt",
+     "kW",
+     120
+    ]
+   },
+   "k": "Ikke alt kører på én gang.",
+   "brug": [
+    "Beregn tavlens dimensionerende effekt for kontorer i en bygning.",
+    "Find effektbehovet til en gruppe køkkenapparater i en lejlighed."
+   ],
+   "t": [
+    "samtidighed",
+    "dimensionering",
+    "tavle"
+   ]
+  },
+  {
+   "id": "in-isomodst",
+   "o": "inst",
+   "n": "Isolationsmodstand – lækstrøm",
+   "eq": "I_l = U / R_iso",
+   "v": {
+    "I_l": [
+     "Lækstrøm",
+     "mA"
+    ],
+    "U": [
+     "Prøvespænding",
+     "V",
+     500
+    ],
+    "R_iso": [
+     "Isolationsmodstand",
+     "Mohm",
+     1
+    ]
+   },
+   "k": "Krav ved måling med 500 V DC: typisk min. 1 MΩ.",
+   "brug": [
+    "Mål isolationen på en motor før idriftsættelse på et skib.",
+    "Vurdér måleresultatet fra et nyt kabel i en industrihal."
+   ],
+   "t": [
+    "isolationsmodstand",
+    "megger",
+    "måling"
+   ]
+  },
+  {
+   "id": "in-jord",
+   "o": "inst",
+   "n": "Berøringsspænding (TT/ jordfejl)",
+   "eq": "U_b = I_d * R_A",
+   "v": {
+    "U_b": [
+     "Berøringsspænding",
+     "V"
+    ],
+    "I_d": [
+     "Fejlstrøm (fx RCD's IΔn)",
+     "mA",
+     30
+    ],
+    "R_A": [
+     "Jordelektrodens modstand",
+     "ohm",
+     200
+    ]
+   },
+   "k": "Krav i TT: R_A × IΔn ≤ 50 V.",
+   "brug": [
+    "Mål jordelektroden for en TT-installation i et sommerhus.",
+    "Vurdér jordingen af en fritstående pumpestation med RCD."
+   ],
+   "t": [
+    "jordfejl",
+    "rcd",
+    "hpfi",
+    "tt",
+    "jord"
+   ],
+   "chk": [
+    [
+     "U_b <= 50",
+     "Under 50 V – OK"
+    ],
+    [
+     "U_b > 50",
+     "Over 50 V – ikke OK"
+    ]
+   ]
+  },
+  {
+   "id": "in-ZT",
+   "o": "inst",
+   "n": "Transformerens kortslutningsimpedans",
+   "eq": "Z_T = u_k * U^2 / S_n",
+   "v": {
+    "Z_T": [
+     "Impedans set fra sekundærsiden",
+     "mohm"
+    ],
+    "u_k": [
+     "Kortslutningsspænding",
+     "%",
+     6
+    ],
+    "U": [
+     "Sekundær hovedspænding",
+     "V",
+     400
+    ],
+    "S_n": [
+     "Mærkeeffekt",
+     "kVA",
+     630
+    ]
+   },
+   "k": "Transformerens bidrag til kortslutningsimpedansen.",
+   "brug": [
+    "Find transformerens bidrag ved beregning af fejlstrømmen i tavlen.",
+    "Vælg transformer til forsyning af et værksted ud fra kravet til I_k."
+   ],
+   "t": [
+    "transformer",
+    "impedans",
+    "kortslutning",
+    "uk"
+   ],
+   "top": true
+  },
+  {
+   "id": "in-RT",
+   "o": "inst",
+   "n": "Transformerens resistans",
+   "eq": "R_T = P_k * U^2 / S_n^2",
+   "v": {
+    "R_T": [
+     "Resistans",
+     "mohm"
+    ],
+    "P_k": [
+     "Kobbertab ved mærkelast",
+     "kW",
+     6.5
+    ],
+    "U": [
+     "Hovedspænding",
+     "V",
+     400
+    ],
+    "S_n": [
+     "Mærkeeffekt",
+     "kVA",
+     630
+    ]
+   },
+   "k": "Reaktansen findes derefter som X_T = √(Z_T² − R_T²).",
+   "brug": [
+    "Find transformerens ohmske modstand til kortslutningsberegning.",
+    "Beregn tabsdelen for en fabrikstransformer ud fra kortslutningstabet."
+   ],
+   "t": [
+    "transformer",
+    "resistans",
+    "kortslutning"
+   ]
+  },
+  {
+   "id": "in-XT",
+   "o": "inst",
+   "n": "Reaktans fra impedans og resistans",
+   "eq": "X = sqrt(Z^2 - R^2)",
+   "v": {
+    "X": [
+     "Reaktans",
+     "mohm"
+    ],
+    "Z": [
+     "Impedans",
+     "mohm",
+     15.24
+    ],
+    "R": [
+     "Resistans",
+     "mohm",
+     2.62
+    ]
+   },
+   "k": "Pythagoras på impedanstrekanten.",
+   "brug": [
+    "Find reaktansen i et transformer-anlæg, når Z og R er beregnet.",
+    "Beregn reaktansen i en transformer til kortslutningsberegningen."
+   ],
+   "t": [
+    "reaktans",
+    "impedans"
+   ]
+  },
+  {
+   "id": "in-ZQ",
+   "o": "inst",
+   "n": "Nettets impedans fra kortslutningseffekt",
+   "eq": "Z_Q = c * U^2 / S_k",
+   "v": {
+    "Z_Q": [
+     "Nettets impedans (set fra lavspændingssiden)",
+     "mohm"
+    ],
+    "c": [
+     "Spændingsfaktor",
+     "",
+     1.1
+    ],
+    "U": [
+     "Hovedspænding",
+     "V",
+     400
+    ],
+    "S_k": [
+     "Kortslutningseffekt i tilslutningspunktet",
+     "MVA",
+     250
+    ]
+   },
+   "k": "Det overliggende net er ikke uendeligt stærkt. Forsyningen oplyser S_k″.",
+   "brug": [
+    "Beregn nettets bidrag ud fra forsyningens oplyste S_k″ i tavleprojekt.",
+    "Find nettets andel før valg af afbryder til et industrianlæg."
+   ],
+   "t": [
+    "netimpedans",
+    "kortslutningseffekt",
+    "sk"
+   ]
+  },
+  {
+   "id": "in-Zsum",
+   "o": "inst",
+   "n": "Samlet kortslutningsimpedans",
+   "eq": "Z_k = sqrt((R_Q + R_T + R_L)^2 + (X_Q + X_T + X_L)^2)",
+   "v": {
+    "Z_k": [
+     "Samlet impedans",
+     "mohm"
+    ],
+    "R_Q": [
+     "Net R",
+     "mohm",
+     0.07
+    ],
+    "R_T": [
+     "Transformer R",
+     "mohm",
+     2.62
+    ],
+    "R_L": [
+     "Kabel R",
+     "mohm",
+     5
+    ],
+    "X_Q": [
+     "Net X",
+     "mohm",
+     0.7
+    ],
+    "X_T": [
+     "Transformer X",
+     "mohm",
+     15
+    ],
+    "X_L": [
+     "Kabel X",
+     "mohm",
+     2
+    ]
+   },
+   "k": "Læg R'erne og X'erne sammen hver for sig – ikke impedanserne direkte.",
+   "brug": [
+    "Læg R- og X-værdier for net, trafo og kabel sammen ved fejlberegning.",
+    "Vurdér fejlstrømmen i en skibstavle efter en ændring i forsyningen."
+   ],
+   "t": [
+    "kortslutning",
+    "impedans",
+    "iec 60909"
+   ]
+  },
+  {
+   "id": "in-ip",
+   "o": "inst",
+   "n": "Stødkortslutningsstrøm",
+   "eq": "i_p = (1.02 + 0.98 * exp(-3 * R_X)) * sqrt(2) * I_k",
+   "v": {
+    "i_p": [
+     "Stødstrøm (spidsværdi)",
+     "kA"
+    ],
+    "R_X": [
+     "Forholdet R/X",
+     "",
+     0.2
+    ],
+    "I_k": [
+     "Kortslutningsstrøm (effektiv)",
+     "kA",
+     15
+    ]
+   },
+   "k": "Den største øjeblikkelige strøm. Afgør den dynamiske holdbarhed af skinner og afbrydere.",
+   "brug": [
+    "Tjek skinnerne i en ny hovedtavle mod stødstrømmen før montering.",
+    "Kontrollér afbryderens dynamiske holdbarhed ved store transformere."
+   ],
+   "t": [
+    "stødstrøm",
+    "ip",
+    "kortslutning",
+    "kappa"
+   ]
+  },
+  {
+   "id": "in-kabeltemp",
+   "o": "inst",
+   "n": "Kablets ledertemperatur ved delbelastning",
+   "eq": "theta = theta_a + (theta_max - theta_a) * (I / I_z)^2",
+   "v": {
+    "theta": [
+     "Ledertemperatur",
+     "degC"
+    ],
+    "theta_a": [
+     "Omgivelsestemperatur",
+     "degC",
+     30
+    ],
+    "theta_max": [
+     "Tilladt ledertemperatur (PVC 70, PEX 90)",
+     "degC",
+     70
+    ],
+    "I": [
+     "Aktuel strøm",
+     "A",
+     20
+    ],
+    "I_z": [
+     "Kablets strømværdi",
+     "A",
+     27
+    ]
+   },
+   "k": "Temperaturstigningen følger strømmen i anden. Bruges også til at vælge resistivitet ved spændingsfald.",
+   "brug": [
+    "Vurdér kabeltemperaturen i en motorcentral, der kører ved delvis last.",
+    "Tjek kablet til varmepumpen i sommerdrift, hvor belastningen er lav."
+   ],
+   "t": [
+    "kabeltemperatur",
+    "belastning",
+    "strømværdi"
+   ]
+  },
+  {
+   "id": "in-3h",
+   "o": "inst",
+   "n": "Nulleder-strøm fra 3. harmoniske",
+   "eq": "I_N = 3 * h_3 * I_L",
+   "v": {
+    "I_N": [
+     "Strøm i nullederen",
+     "A"
+    ],
+    "h_3": [
+     "3. harmoniske i forhold til fasestrømmen",
+     "%",
+     40
+    ],
+    "I_L": [
+     "Fasestrøm",
+     "A",
+     50
+    ]
+   },
+   "k": "3. harmoniske fra de tre faser lægges sammen i nullederen. Er der mange af dem, kan nullederen blive den mest belastede leder, og så skal kablet dimensioneres efter nulstrømmen (DS/HD 60364-5-52, anneks E).",
+   "brug": [
+    "Tjek nullederen i en kontorbygnings tavle med mange computere.",
+    "Dimensionér nullederen i en værkstedstavle med frekvensomformere."
+   ],
+   "t": [
+    "harmoniske",
+    "3. harmoniske",
+    "nulleder",
+    "korrektion"
+   ],
+   "chk": [
+    [
+     "h_3 > 0.33",
+     "Over 33 % – dimensionér efter nullederen"
+    ],
+    [
+     "h_3 > 0.15 and h_3 <= 0.33",
+     "15–33 % – reducér strømværdien (faktor 0,86)"
+    ]
+   ]
+  },
+  {
+   "id": "in-jordspyd",
+   "o": "inst",
+   "n": "Jordspydets overgangsmodstand",
+   "eq": "R_A = rho_j / (2 * pi * L) * log(4 * L / d)",
+   "v": {
+    "R_A": [
+     "Overgangsmodstand",
+     "ohm"
+    ],
+    "rho_j": [
+     "Jordens resistivitet (ler 50, sand 200–1000)",
+     "ohm m",
+     100
+    ],
+    "L": [
+     "Spydets længde",
+     "m",
+     3
+    ],
+    "d": [
+     "Spydets diameter",
+     "mm",
+     20
+    ]
+   },
+   "k": "Lodret jordspyd. Længere spyd giver lavere modstand.",
+   "brug": [
+    "Vælg længere jordspyd, hvis målt modstand ved et skur er for høj.",
+    "Find spydlængden til en ny transformerstation med dårlig jord."
+   ],
+   "t": [
+    "jordelektrode",
+    "jordspyd",
+    "overgangsmodstand",
+    "tt"
+   ]
+  },
+  {
+   "id": "in-jordbaand",
+   "o": "inst",
+   "n": "Overgangsmodstand for vandret jordbånd (tilnærmet)",
+   "eq": "R_A = 2 * rho_j / L",
+   "v": {
+    "R_A": [
+     "Overgangsmodstand",
+     "ohm"
+    ],
+    "rho_j": [
+     "Jordens resistivitet",
+     "ohm m",
+     100
+    ],
+    "L": [
+     "Båndets længde",
+     "m",
+     20
+    ]
+   },
+   "k": "Grov tommelfingerformel for et nedgravet bånd eller tov.",
+   "brug": [
+    "Lav et overslag over jordbåndets modstand ved et mastefundament.",
+    "Estimér modstanden af et nedgravet jordbånd til et skur i grus."
+   ],
+   "t": [
+    "jordelektrode",
+    "jordbånd",
+    "fundamentsjord"
+   ],
+   "kilde": "Tilnærmelse"
+  },
+  {
+   "id": "in-RAmax",
+   "o": "inst",
+   "n": "Største jordmodstand i TT-system",
+   "eq": "R_A = U_L / I_Dn",
+   "v": {
+    "R_A": [
+     "Største tilladte modstand",
+     "ohm"
+    ],
+    "U_L": [
+     "Grænse for berøringsspænding",
+     "V",
+     50
+    ],
+    "I_Dn": [
+     "RCD'ens mærkefejlstrøm IΔn",
+     "mA",
+     30
+    ]
+   },
+   "k": "Med en 30 mA RCD må jordmodstanden være op til 1667 Ω – i praksis tilstræbes langt mindre.",
+   "brug": [
+    "Tjek jordmodstanden i et TT-anlæg på en landbrugsejendom.",
+    "Kontrollér at målt jordmodstand ved gården holder sig under grænsen."
+   ],
+   "t": [
+    "tt",
+    "rcd",
+    "jordmodstand",
+    "fejlbeskyttelse"
+   ]
+  },
+  {
+   "id": "in-IC",
+   "o": "inst",
+   "n": "Kondensatorbatteriets strøm og kabeldimension",
+   "eq": "I_dim = 1.43 * Q_C / (sqrt(3) * U)",
+   "v": {
+    "I_dim": [
+     "Dimensionerende strøm",
+     "A"
+    ],
+    "Q_C": [
+     "Kondensatoreffekt",
+     "kvar",
+     100
+    ],
+    "U": [
+     "Hovedspænding",
+     "V",
+     400
+    ]
+   },
+   "k": "Faktoren 1,43 (= 1,3 × 1,1) dækker for harmoniske og kapacitetstolerance (EN 60831).",
+   "brug": [
+    "Dimensionér kablet til en kondensatorbank i en pumpestation.",
+    "Vælg kabel til en kompensationsbank i en industritavle med harmoniske."
+   ],
+   "t": [
+    "kompensering",
+    "kondensatorbatteri",
+    "kabel",
+    "dimensionering"
+   ]
+  },
+  {
+   "id": "in-trin",
+   "o": "inst",
+   "n": "Antal kompenseringstrin",
+   "eq": "n_t = Q_C / Q_trin",
+   "v": {
+    "n_t": [
+     "Antal trin",
+     ""
+    ],
+    "Q_C": [
+     "Samlet kondensatoreffekt",
+     "kvar",
+     100
+    ],
+    "Q_trin": [
+     "Effekt pr. trin",
+     "kvar",
+     12.5
+    ]
+   },
+   "k": "Små trin giver fin regulering af cos φ. Mindste trin bør passe til den laveste belastning.",
+   "brug": [
+    "Vælg mindre trin til et værksted med svingende belastning.",
+    "Fastlæg trinstørrelsen til et anlæg med små natlige belastninger."
+   ],
+   "t": [
+    "kompensering",
+    "trin",
+    "regulator"
+   ]
+  },
+  {
+   "id": "in-resharm",
+   "o": "inst",
+   "n": "Resonans mellem kompensering og transformer",
+   "eq": "h_r = sqrt(S_k / Q_C)",
+   "v": {
+    "h_r": [
+     "Resonansordenstal",
+     ""
+    ],
+    "S_k": [
+     "Kortslutningseffekt på samleskinnen",
+     "MVA",
+     15
+    ],
+    "Q_C": [
+     "Indkoblet kondensatoreffekt",
+     "kvar",
+     300
+    ]
+   },
+   "k": "Ligger h_r tæt på 5, 7, 11 eller 13, kan harmoniske forstærkes kraftigt – så skal kondensatorerne have forkoblede drosselspoler.",
+   "brug": [
+    "Tjek resonansen før en kondensatorbank tilsluttes en ny transformer.",
+    "Vurdér behov for drosler i et værksted med mange frekvensomformere."
+   ],
+   "t": [
+    "resonans",
+    "harmoniske",
+    "kompensering",
+    "verdrosslet"
+   ],
+   "chk": [
+    [
+     "abs(h_r - 5) < 0.6 or abs(h_r - 7) < 0.6 or abs(h_r - 11) < 0.6 or abs(h_r - 13) < 0.6",
+     "Tæt på en harmonisk – risiko for resonans"
+    ]
+   ]
+  },
+  {
+   "id": "in-motorstart",
+   "o": "inst",
+   "n": "Spændingsfald ved motorstart",
+   "eq": "u = S_start / S_k",
+   "v": {
+    "u": [
+     "Spændingsfald",
+     "%"
+    ],
+    "S_start": [
+     "Motorens startbelastning (√3·U·I_start)",
+     "kVA",
+     250
+    ],
+    "S_k": [
+     "Kortslutningseffekt hvor motoren tilsluttes",
+     "MVA",
+     8
+    ]
+   },
+   "k": "Tilnærmelse. Store fald (over ca. 5–10 %) kan give flimmer og få kontaktorer til at falde ud.",
+   "brug": [
+    "Kontrollér spændingsfaldet ved start af en stor pumpemotor i bygning.",
+    "Vurdér om kontaktorer i en kompressorstation tåler opstartsfaldet."
+   ],
+   "t": [
+    "motorstart",
+    "spændingsfald",
+    "flimmer",
+    "startstrøm"
+   ]
+  },
+  {
+   "id": "in-maxLufald",
+   "o": "inst",
+   "n": "Største kabellængde for spændingsfald (3-faset)",
+   "eq": "L = Delta_U * A / (sqrt(3) * I * rho_e * cos_phi)",
+   "v": {
+    "L": [
+     "Største længde",
+     "m"
+    ],
+    "Delta_U": [
+     "Tilladt spændingsfald",
+     "V",
+     16
+    ],
+    "A": [
+     "Tværsnit",
+     "mm^2",
+     16
+    ],
+    "I": [
+     "Strøm",
+     "A",
+     50
+    ],
+    "rho_e": [
+     "Resistivitet",
+     "ohm mm^2/m",
+     0.0225
+    ],
+    "cos_phi": [
+     "Effektfaktor",
+     "",
+     0.85
+    ]
+   },
+   "k": "Hvor langt kablet må være (reaktans udeladt).",
+   "brug": [
+    "Beregn maksimal længde til en kabelføring til et skur på havnen.",
+    "Find den længste tilladelige kabelstrækning til en værkstedsgruppe."
+   ],
+   "t": [
+    "kabellængde",
+    "spændingsfald"
+   ]
+  },
+  {
+   "id": "in-selekt",
+   "o": "inst",
+   "n": "Selektivitet mellem sikringer (gG)",
+   "eq": "r_s = I_n1 / I_n2",
+   "v": {
+    "r_s": [
+     "Forhold for- / efterliggende",
+     ""
+    ],
+    "I_n1": [
+     "Forsikring (opstrøms)",
+     "A",
+     63
+    ],
+    "I_n2": [
+     "Eftersikring (nedstrøms)",
+     "A",
+     35
+    ]
+   },
+   "k": "Tommelfingerregel for smeltesikringer gG: forholdet skal være mindst 1,6. Ellers brug producentens selektivitetstabeller.",
+   "brug": [
+    "Tjek selektiviteten mellem gruppe- og hovedsikring i en tavle.",
+    "Vælg sikringer, så kun den fejlramte gruppe frakobles ved fejl."
+   ],
+   "t": [
+    "selektivitet",
+    "sikring",
+    "gg"
+   ],
+   "chk": [
+    [
+     "r_s >= 1.6",
+     "Selektiv (tommelfingerregel)"
+    ],
+    [
+     "r_s < 1.6",
+     "Ikke sikker selektivitet – tjek tabeller"
+    ]
+   ]
+  },
+  {
+   "id": "in-IB",
+   "o": "inst",
+   "n": "Belastningsstrøm for en gruppe/tavle",
+   "eq": "I_B = g * P / (sqrt(3) * U * cos_phi)",
+   "v": {
+    "I_B": [
+     "Belastningsstrøm",
+     "A"
+    ],
+    "g": [
+     "Samtidighedsfaktor",
+     "",
+     0.8
+    ],
+    "P": [
+     "Installeret aktiv effekt",
+     "kW",
+     60
+    ],
+    "U": [
+     "Hovedspænding",
+     "V",
+     400
+    ],
+    "cos_phi": [
+     "Effektfaktor",
+     "",
+     0.9
+    ]
+   },
+   "k": "Dimensionerende strøm til kabel og tavle.",
+   "brug": [
+    "Beregn strømmen til en ny gruppetavle i et kontorbyggeri.",
+    "Find dimensionsgrundlaget for en motorgruppe på et skibs maskinrum."
+   ],
+   "t": [
+    "belastningsstrøm",
+    "tavle",
+    "dimensionering",
+    "ib"
+   ]
+  },
+  {
+   "id": "in-paraS",
+   "o": "inst",
+   "n": "Paralleldrift af transformere – belastningsfordeling",
+   "eq": "S_1 = S * (S_n1 / u_k1) / (S_n1 / u_k1 + S_n2 / u_k2)",
+   "v": {
+    "S_1": [
+     "Belastning på transformer 1",
+     "kVA"
+    ],
+    "S": [
+     "Samlet belastning",
+     "kVA",
+     1200
+    ],
+    "S_n1": [
+     "Mærkeeffekt transformer 1",
+     "kVA",
+     630
+    ],
+    "u_k1": [
+     "Kortslutningsspænding transformer 1",
+     "%",
+     4
+    ],
+    "S_n2": [
+     "Mærkeeffekt transformer 2",
+     "kVA",
+     800
+    ],
+    "u_k2": [
+     "Kortslutningsspænding transformer 2",
+     "%",
+     6
+    ]
+   },
+   "k": "Transformeren med lavest u_k tager forholdsvis mest. Kræver samme omsætning og koblingsciffer.",
+   "brug": [
+    "Tjek fordelingen, før to transformere køres parallelt på et værft.",
+    "Kontrollér koblingsciffer og omsætning, før en ny transformer kobles til."
+   ],
+   "t": [
+    "transformer",
+    "paralleldrift",
+    "uk",
+    "forsyning"
+   ],
+   "top": true
+  },
+  {
+   "id": "in-paraMax",
+   "o": "inst",
+   "n": "Paralleldrift – største vedvarende belastning",
+   "eq": "S_max = u_kmin * (S_n1 / u_k1 + S_n2 / u_k2)",
+   "v": {
+    "S_max": [
+     "Største samlede belastning",
+     "kVA"
+    ],
+    "u_kmin": [
+     "Laveste u_k af de to",
+     "%",
+     4
+    ],
+    "S_n1": [
+     "Mærkeeffekt transformer 1",
+     "kVA",
+     630
+    ],
+    "u_k1": [
+     "Kortslutningsspænding transformer 1",
+     "%",
+     4
+    ],
+    "S_n2": [
+     "Mærkeeffekt transformer 2",
+     "kVA",
+     800
+    ],
+    "u_k2": [
+     "Kortslutningsspænding transformer 2",
+     "%",
+     6
+    ]
+   },
+   "k": "Begrænses af transformeren med lavest u_k, der når sin mærkeeffekt først.",
+   "brug": [
+    "Vurdér maksimal last, før en ekstra trafo parallelkobles i stationen.",
+    "Begræns belastningen på en gammel trafo i en paralleldrift."
+   ],
+   "t": [
+    "transformer",
+    "paralleldrift",
+    "belastning",
+    "forsyning"
+   ]
+  },
+  {
+   "id": "in-Sk",
+   "o": "inst",
+   "n": "Kortslutningseffekt",
+   "eq": "S_k = sqrt(3) * U * I_k",
+   "v": {
+    "S_k": [
+     "Kortslutningseffekt",
+     "MVA"
+    ],
+    "U": [
+     "Hovedspænding",
+     "kV",
+     10
+    ],
+    "I_k": [
+     "Kortslutningsstrøm",
+     "kA",
+     12
+    ]
+   },
+   "k": "Nettets styrke i et punkt. Bruges til at finde nettets impedans og vælge afbrydere.",
+   "brug": [
+    "Find kortslutningseffekten i tilslutningspunktet for et solcelleanlæg.",
+    "Tjek om en afbryder kan klare kortslutningseffekten i en hovedtavle."
+   ],
+   "t": [
+    "kortslutning",
+    "kortslutningseffekt",
+    "forsyning",
+    "net"
+   ]
+  },
+  {
+   "id": "in-Zomregn",
+   "o": "inst",
+   "n": "Omregning af impedans over transformer",
+   "eq": "Z_2 = Z_1 * (U_2 / U_1)^2",
+   "v": {
+    "Z_2": [
+     "Impedans på sekundærsiden",
+     "mohm"
+    ],
+    "Z_1": [
+     "Impedans på primærsiden",
+     "ohm",
+     0.5
+    ],
+    "U_2": [
+     "Sekundærspænding",
+     "V",
+     400
+    ],
+    "U_1": [
+     "Primærspænding",
+     "kV",
+     10
+    ]
+   },
+   "k": "Alle impedanser skal regnes om til samme spændingsniveau, før de lægges sammen.",
+   "brug": [
+    "Omregn kabelimpedansen til lavspænding, før fejlberegning i tavlen.",
+    "Flyt impedanser til samme spændingsniveau i et skibs elforsyning."
+   ],
+   "t": [
+    "impedans",
+    "transformer",
+    "kortslutning",
+    "omregning"
+   ]
+  },
+  {
+   "id": "in-ur",
+   "o": "inst",
+   "n": "Transformerens relative resistans",
+   "eq": "u_r = P_k / S_n",
+   "v": {
+    "u_r": [
+     "Relativ resistans (resistiv del af u_k)",
+     "%"
+    ],
+    "P_k": [
+     "Kortslutningstab (kobbertab)",
+     "kW",
+     6.5
+    ],
+    "S_n": [
+     "Mærkeeffekt",
+     "kVA",
+     630
+    ]
+   },
+   "k": "Bruges sammen med u_x = √(u_k² − u_r²) til spændingsfaldet over transformeren.",
+   "brug": [
+    "Find u_r i databladet fra kortslutningsprøvningen af transformeren.",
+    "Brug u_r til at vurdere spændingsfald ved start af en stor motor."
+   ],
+   "t": [
+    "transformer",
+    "resistans",
+    "kobbertab",
+    "spændingsfald"
+   ]
+  },
+  {
+   "id": "in-trafofald",
+   "o": "inst",
+   "n": "Spændingsfald over transformer",
+   "eq": "u = S / S_n * (u_r * cos_phi + sqrt(u_k^2 - u_r^2) * sin(acos(cos_phi)))",
+   "v": {
+    "u": [
+     "Relativt spændingsfald",
+     "%"
+    ],
+    "S": [
+     "Belastning",
+     "kVA",
+     500
+    ],
+    "S_n": [
+     "Mærkeeffekt",
+     "kVA",
+     630
+    ],
+    "u_r": [
+     "Relativ resistans",
+     "%",
+     1
+    ],
+    "cos_phi": [
+     "Belastningens effektfaktor",
+     "",
+     0.85
+    ],
+    "u_k": [
+     "Kortslutningsspænding",
+     "%",
+     6
+    ]
+   },
+   "k": "Tilnærmet formel. Induktiv belastning giver større fald end ren ohmsk.",
+   "brug": [
+    "Vurdér spændingsfaldet til en motorgruppe på skibets forsyningsnet.",
+    "Tjek spændingsfaldet ved fuld last på en transformer i en fabrik."
+   ],
+   "t": [
+    "transformer",
+    "spændingsfald",
+    "forsyning",
+    "uk"
+   ]
+  },
+  {
+   "id": "in-trafoeta",
+   "o": "inst",
+   "n": "Transformerens virkningsgrad ved belastning",
+   "eq": "eta = S * cos_phi / (S * cos_phi + P_0 + P_k * (S / S_n)^2)",
+   "v": {
+    "eta": [
+     "Virkningsgrad",
+     "%"
+    ],
+    "S": [
+     "Belastning",
+     "kVA",
+     400
+    ],
+    "cos_phi": [
+     "Effektfaktor",
+     "",
+     0.9
+    ],
+    "P_0": [
+     "Tomgangstab (jerntab)",
+     "kW",
+     0.8
+    ],
+    "P_k": [
+     "Kortslutningstab ved mærkelast",
+     "kW",
+     6.5
+    ],
+    "S_n": [
+     "Mærkeeffekt",
+     "kVA",
+     630
+    ]
+   },
+   "k": "Tomgangstabet er konstant, kobbertabet vokser med belastningen i anden.",
+   "brug": [
+    "Beregn virkningsgraden for transformeren ved delvis last om natten.",
+    "Vurdér transformerens tab ved lav last i en bygningsforsyning."
+   ],
+   "t": [
+    "transformer",
+    "virkningsgrad",
+    "tab",
+    "energi"
+   ]
+  },
+  {
+   "id": "in-trafoopt",
+   "o": "inst",
+   "n": "Belastning med højeste virkningsgrad (transformer)",
+   "eq": "S_opt = S_n * sqrt(P_0 / P_k)",
+   "v": {
+    "S_opt": [
+     "Belastning ved bedste virkningsgrad",
+     "kVA"
+    ],
+    "S_n": [
+     "Mærkeeffekt",
+     "kVA",
+     630
+    ],
+    "P_0": [
+     "Tomgangstab",
+     "kW",
+     0.8
+    ],
+    "P_k": [
+     "Kortslutningstab",
+     "kW",
+     6.5
+    ]
+   },
+   "k": "Virkningsgraden er størst, når kobbertab = jerntab.",
+   "brug": [
+    "Find den last, hvor transformeren har højest virkningsgrad i drift.",
+    "Vælg transformerstørrelse, så typisk last ligger nær optimum."
+   ],
+   "t": [
+    "transformer",
+    "virkningsgrad",
+    "optimal",
+    "valg"
+   ]
+  },
+  {
+   "id": "in-SM",
+   "o": "inst",
+   "n": "Strømtransformer – sekundærstrøm",
+   "eq": "I_2 = I_1 * I_2n / I_1n",
+   "v": {
+    "I_2": [
+     "Sekundærstrøm (til relæ/måler)",
+     "A"
+    ],
+    "I_1": [
+     "Primærstrøm",
+     "A",
+     400
+    ],
+    "I_2n": [
+     "Mærke-sekundærstrøm",
+     "A",
+     5
+    ],
+    "I_1n": [
+     "Mærke-primærstrøm",
+     "A",
+     600
+    ]
+   },
+   "k": "Omsætning fx 600/5 A. Sekundærkredsen må aldrig afbrydes under drift – kortslut den først.",
+   "brug": [
+    "Beregn strømmen i relækredsen ud fra CT-omsætningen på tavlen.",
+    "Kortslut CT'ens sekundærside, før måleinstrumentet afmonteres."
+   ],
+   "t": [
+    "strømtransformer",
+    "måletransformer",
+    "relæ",
+    "måling"
+   ]
+  },
+  {
+   "id": "in-SpT",
+   "o": "inst",
+   "n": "Spændingstransformer – sekundærspænding",
+   "eq": "U_2 = U_1 * U_2n / U_1n",
+   "v": {
+    "U_2": [
+     "Sekundærspænding",
+     "V"
+    ],
+    "U_1": [
+     "Primærspænding",
+     "kV",
+     10.4
+    ],
+    "U_2n": [
+     "Mærke-sekundærspænding",
+     "V",
+     100
+    ],
+    "U_1n": [
+     "Mærke-primærspænding",
+     "kV",
+     10
+    ]
+   },
+   "k": "Omsætning fx 10000/100 V. Sekundærsiden må aldrig kortsluttes.",
+   "brug": [
+    "Beregn sekundærspændingen til målekredsen på en mellemspændingstavle.",
+    "Kontrollér, at SpT's sekundærside ikke er kortsluttet ved målinger."
+   ],
+   "t": [
+    "spændingstransformer",
+    "måletransformer",
+    "måling",
+    "målerfelt"
+   ]
+  },
+  {
+   "id": "in-relae",
+   "o": "inst",
+   "n": "Overstrømsrelæ – indstilling (primær)",
+   "eq": "I_s = k_s * I_B / k_r",
+   "v": {
+    "I_s": [
+     "Indstillet primær tilstrømning (I>)",
+     "A"
+    ],
+    "k_s": [
+     "Sikkerhedsfaktor",
+     "",
+     1.2
+    ],
+    "I_B": [
+     "Største driftsstrøm",
+     "A",
+     36
+    ],
+    "k_r": [
+     "Relæets tilbagefaldsforhold",
+     "",
+     0.95
+    ]
+   },
+   "k": "Relæet må ikke koble ud ved normal maksimal drift, men skal se den mindste kortslutning. Del med strømtransformerens omsætning for sekundær indstilling.",
+   "brug": [
+    "Indstil overstrømsrelæet over normal driftsstrøm på generatortavlen.",
+    "Kontrollér indstillingen mod mindste kortslutningsstrøm på afgangen."
+   ],
+   "t": [
+    "relæ",
+    "overstrøm",
+    "indstilling",
+    "beskyttelse",
+    "transformer"
+   ],
+   "top": true
+  },
+  {
+   "id": "in-IDMT",
+   "o": "inst",
+   "n": "Inverst tidsrelæ (IEC normal invers)",
+   "eq": "t = TMS * 0.14 / ((I / I_s)^0.02 - 1)",
+   "v": {
+    "t": [
+     "Udkoblingstid",
+     "s"
+    ],
+    "TMS": [
+     "Tidsmultiplikator",
+     "",
+     0.1
+    ],
+    "I": [
+     "Fejlstrøm",
+     "A",
+     1000
+    ],
+    "I_s": [
+     "Indstillet strøm",
+     "A",
+     200
+    ]
+   },
+   "k": "Kurve efter IEC 60255. Selektivitet: det forreste relæ skal koble ud mindst ca. 0,3–0,4 s før det bagved.",
+   "brug": [
+    "Indstil TMS, så forreste relæ udløser 0,3–0,4 s før det bagved.",
+    "Tegn udløsekurverne i en fejlanalyse af et skibs forsyningsnet."
+   ],
+   "t": [
+    "relæ",
+    "selektivitet",
+    "strøm-tid",
+    "idmt",
+    "beskyttelse"
+   ]
+  },
+  {
+   "id": "in-IE",
+   "o": "inst",
+   "n": "Jordslutningsstrøm i isoleret net",
+   "eq": "I_E = sqrt(3) * U * 2 * pi * f * C_0",
+   "v": {
+    "I_E": [
+     "Kapacitiv jordslutningsstrøm",
+     "A"
+    ],
+    "U": [
+     "Hovedspænding",
+     "kV",
+     10
+    ],
+    "f": [
+     "Frekvens",
+     "Hz",
+     50
+    ],
+    "C_0": [
+     "Nettets samlede kapacitet pr. fase til jord",
+     "uF",
+     3
+    ]
+   },
+   "k": "Ved jordslutning i et isoleret net løber kapacitiv strøm fra de to raske faser. Kan kompenseres med en Petersen-spole.",
+   "brug": [
+    "Beregn jordslutningsstrømmen, når kabelnettet udvides med nye afgange.",
+    "Vurdér, om kompensation er nødvendig i et isoleret industrinet."
+   ],
+   "t": [
+    "jordslutning",
+    "isoleret net",
+    "kapacitet",
+    "højspænding"
+   ],
+   "c": [
+    "f"
+   ]
+  },
+  {
+   "id": "in-petersen",
+   "o": "inst",
+   "n": "Petersen-spole (slukkespole) – reaktans",
+   "eq": "X_L = 1 / (3 * 2 * pi * f * C_0)",
+   "v": {
+    "X_L": [
+     "Spolens reaktans",
+     "ohm"
+    ],
+    "f": [
+     "Frekvens",
+     "Hz",
+     50
+    ],
+    "C_0": [
+     "Kapacitet pr. fase til jord",
+     "uF",
+     3
+    ]
+   },
+   "k": "Spolen afstemmes, så dens induktive strøm ophæver den kapacitive jordslutningsstrøm.",
+   "brug": [
+    "Afstem spolen efter nettets målte kapacitet ved ny kabelstrækning.",
+    "Kontrollér afstemningen, når nettet udvides med nye kabelstrækninger."
+   ],
+   "t": [
+    "petersen",
+    "slukkespole",
+    "jordslutning",
+    "kompensering"
+   ],
+   "c": [
+    "f"
+   ]
+  },
+  {
+   "id": "in-UE",
+   "o": "inst",
+   "n": "Jordpotentialstigning (EPR)",
+   "eq": "U_E = r * I_F * Z_E",
+   "v": {
+    "U_E": [
+     "Jordpotentialstigning",
+     "V"
+    ],
+    "r": [
+     "Reduktionsfaktor (kabelskærme)",
+     "",
+     0.6
+    ],
+    "I_F": [
+     "Jordfejlstrøm",
+     "A",
+     500
+    ],
+    "Z_E": [
+     "Jordingsanlæggets impedans",
+     "ohm",
+     0.5
+    ]
+   },
+   "k": "DS/EN 50522: sammenlign med den tilladte berøringsspænding U_Tp for fejlvarigheden (se standardens figur). Er U_E ≤ 2·U_Tp, er anlægget normalt i orden.",
+   "brug": [
+    "Beregn potentialstigningen ved jordfejl i en transformerstation.",
+    "Vurdér berøringsspændingen ved en mast i et nyt forsyningsanlæg."
+   ],
+   "t": [
+    "jording",
+    "en 50522",
+    "berøringsspænding",
+    "højspænding",
+    "epr"
+   ],
+   "top": true
+  },
+  {
+   "id": "in-UEkrav",
+   "o": "inst",
+   "n": "Jordpotentialstigning i forhold til tilladt berøringsspænding",
+   "eq": "k_E = U_E / U_Tp",
+   "v": {
+    "k_E": [
+     "Forhold U_E / U_Tp",
+     ""
+    ],
+    "U_E": [
+     "Jordpotentialstigning",
+     "V",
+     300
+    ],
+    "U_Tp": [
+     "Tilladt berøringsspænding (fra fejlvarighed)",
+     "V",
+     220
+    ]
+   },
+   "k": "Hurtig kontrol efter DS/EN 50522. Tjek altid standarden for den konkrete fejlvarighed.",
+   "brug": [
+    "Tjek forholdet mod tilladt berøringsspænding for den konkrete fejltid.",
+    "Kontrollér, om en stationsjord i en fabrik holder under grænseværdien."
+   ],
+   "t": [
+    "jording",
+    "en 50522",
+    "berøringsspænding",
+    "kontrol"
+   ],
+   "chk": [
+    [
+     "k_E > 2",
+     "Over 2 · U_Tp – kræver særlige tiltag (M-tiltag) eller måling af berøringsspænding efter DS/EN 50522"
+    ]
+   ]
+  },
+  {
+   "id": "in-tyngde",
+   "o": "inst",
+   "n": "Belastningstyngdepunkt (placering af tavle)",
+   "eq": "x_T = (P_1*x_1 + P_2*x_2 + P_3*x_3 + P_4*x_4) / (P_1 + P_2 + P_3 + P_4)",
+   "v": {
+    "x_T": [
+     "Tavlens koordinat (tyngdepunktet)",
+     "m"
+    ],
+    "P_1": [
+     "Belastning 1 (effekt eller strøm)",
+     "",
+     173
+    ],
+    "x_1": [
+     "Koordinat for belastning 1",
+     "m",
+     2
+    ],
+    "P_2": [
+     "Belastning 2",
+     "",
+     200
+    ],
+    "x_2": [
+     "Koordinat for belastning 2",
+     "m",
+     28
+    ],
+    "P_3": [
+     "Belastning 3",
+     "",
+     36
+    ],
+    "x_3": [
+     "Koordinat for belastning 3",
+     "m",
+     10
+    ],
+    "P_4": [
+     "Belastning 4 (0 hvis der kun er tre)",
+     "",
+     288
+    ],
+    "x_4": [
+     "Koordinat for belastning 4",
+     "m",
+     32
+    ]
+   },
+   "k": "Tavlen placeres i belastningernes vægtede gennemsnit, så kablerne bliver korte, hvor strømmen er stor. Regn x og y hver for sig med samme formel. Brug samme størrelse for alle P (fx kW eller A). Flere end fire belastninger: læg dem sammen to og to, eller regn Σ(P·x)/ΣP i hånden.",
+   "brug": [
+    "Find hvor en ny underfordelingstavle skal placeres ud fra maskinernes effekt og placering på tegningen.",
+    "Vurdér om en eksisterende tavle står fornuftigt i forhold til de største belastninger."
+   ],
+   "t": [
+    "tyngdepunkt",
+    "belastningstyngdepunkt",
+    "tavle",
+    "placering",
+    "underfordeling",
+    "koordinat"
+   ],
+   "kilde": "Tyngdepunktsmetoden – NKK's løsningsforslag, el-autorisationsprøven aug. 2025, opg. 2.4.1"
+  },
+  {
+   "id": "ek-420",
+   "o": "elek",
+   "n": "4–20 mA-signal til måleværdi",
+   "eq": "y = y_min + (I - 4) / 16 * (y_max - y_min)",
+   "v": {
+    "y": [
+     "Måleværdi",
+     "",
+     6.25
+    ],
+    "y_min": [
+     "Måleområdets bund (ved 4 mA)",
+     "",
+     0
+    ],
+    "I": [
+     "Signal [mA]",
+     "",
+     14
+    ],
+    "y_max": [
+     "Måleområdets top (ved 20 mA)",
+     "",
+     10
+    ]
+   },
+   "k": "Omregn et analogt signal til den fysiske værdi (fx 0–10 bar).",
+   "brug": [
+    "Omregn strømsignalet fra en trykgiver til bar i kedelanlægget.",
+    "Find tanktrykket ud fra signalet på PLC-indgangen i pumperummet."
+   ],
+   "t": [
+    "4-20 ma",
+    "skalering",
+    "transmitter",
+    "analog"
+   ],
+   "top": true,
+   "find": "y"
+  },
+  {
+   "id": "ek-420inv",
+   "o": "elek",
+   "n": "Måleværdi til 4–20 mA",
+   "eq": "I = 4 + 16 * (y - y_min) / (y_max - y_min)",
+   "v": {
+    "I": [
+     "Signal [mA]",
+     ""
+    ],
+    "y": [
+     "Måleværdi",
+     "",
+     6.25
+    ],
+    "y_min": [
+     "Bund",
+     "",
+     0
+    ],
+    "y_max": [
+     "Top",
+     "",
+     10
+    ]
+   },
+   "k": "Hvilken strøm transmitteren skal sende ved en given værdi.",
+   "brug": [
+    "Beregn strømsignalet til transmitteren, så det svarer til nyt setpunkt.",
+    "Tjek hvilken strøm niveautransmitteren skal give ved fuld tank."
+   ],
+   "t": [
+    "4-20 ma",
+    "skalering"
+   ]
+  },
+  {
+   "id": "ek-010",
+   "o": "elek",
+   "n": "0–10 V-signal til måleværdi",
+   "eq": "y = y_min + U / 10 * (y_max - y_min)",
+   "v": {
+    "y": [
+     "Måleværdi",
+     "",
+     50
+    ],
+    "y_min": [
+     "Bund (0 V)",
+     "",
+     0
+    ],
+    "U": [
+     "Signal [V]",
+     "",
+     5
+    ],
+    "y_max": [
+     "Top (10 V)",
+     "",
+     100
+    ]
+   },
+   "k": "Lineær skalering af et spændingssignal.",
+   "brug": [
+    "Skalér 0–10 V-signalet fra ventilstyringen til åbning i procent.",
+    "Find pumpens flow ud fra spændingssignalet fra flowmåleren."
+   ],
+   "t": [
+    "0-10 v",
+    "skalering",
+    "analog"
+   ]
+  },
+  {
+   "id": "ek-adc",
+   "o": "elek",
+   "n": "ADC-opløsning",
+   "eq": "Delta = (y_max - y_min) / 2^n",
+   "v": {
+    "Delta": [
+     "Mindste trin",
+     ""
+    ],
+    "y_max": [
+     "Top",
+     "",
+     10
+    ],
+    "y_min": [
+     "Bund",
+     "",
+     0
+    ],
+    "n": [
+     "Antal bit",
+     "",
+     12
+    ]
+   },
+   "k": "Hvor fint en analog indgang kan opløse signalet. 12 bit = 4096 trin.",
+   "brug": [
+    "Vurdér om en 12 bit-indgang er fin nok til temperaturovervågning.",
+    "Beregn trinstørrelsen på PLC'ens analoge indgang til en trykmåling."
+   ],
+   "t": [
+    "adc",
+    "bit",
+    "opløsning",
+    "plc"
+   ]
+  },
+  {
+   "id": "ek-pt100",
+   "o": "elek",
+   "n": "Pt100 – modstand ved temperatur (0–100 °C, lineær)",
+   "eq": "R = R_0 * (1 + 0.00385 * T)",
+   "v": {
+    "R": [
+     "Modstand",
+     "ohm"
+    ],
+    "R_0": [
+     "Modstand ved 0 °C",
+     "ohm",
+     100
+    ],
+    "T": [
+     "Temperatur [°C]",
+     "",
+     50
+    ]
+   },
+   "k": "Tilnærmelse med α = 0,00385. Pt1000: R₀ = 1000 Ω.",
+   "brug": [
+    "Beregn modstanden i en Pt100 ved driftstemperatur i et varmeanlæg.",
+    "Tjek Pt1000-føleren i fremløbet ved kendt temperatur med multimeter."
+   ],
+   "t": [
+    "pt100",
+    "temperaturføler",
+    "rtd"
+   ]
+  },
+  {
+   "id": "ek-cvd",
+   "o": "elek",
+   "n": "Pt100 – Callendar–Van Dusen (0–850 °C)",
+   "eq": "R = R_0 * (1 + 3.9083e-3 * T - 5.775e-7 * T^2)",
+   "v": {
+    "R": [
+     "Modstand",
+     "ohm"
+    ],
+    "R_0": [
+     "R ved 0 °C",
+     "ohm",
+     100
+    ],
+    "T": [
+     "Temperatur [°C]",
+     "",
+     150
+    ]
+   },
+   "k": "Den præcise formel (IEC 60751) for positive temperaturer.",
+   "brug": [
+    "Beregn Pt100-modstanden præcist ved en ovnsmåling op til 850 °C.",
+    "Vurdér afvigelsen fra den lineære tilnærmelse ved høje temperaturer."
+   ],
+   "t": [
+    "pt100",
+    "callendar",
+    "iec 60751"
+   ]
+  },
+  {
+   "id": "ek-tk",
+   "o": "elek",
+   "n": "Termoelement (type K, tilnærmet)",
+   "eq": "U = 0.041 * (T_m - T_r)",
+   "v": {
+    "U": [
+     "Termospænding [mV]",
+     ""
+    ],
+    "T_m": [
+     "Målepunktets temperatur [°C]",
+     "",
+     400
+    ],
+    "T_r": [
+     "Referencetemperatur (kold samling) [°C]",
+     "",
+     20
+    ]
+   },
+   "k": "Type K giver ca. 41 µV/K. Brug tabeller for præcise værdier.",
+   "brug": [
+    "Vurdér termospændingen fra en type K-føler i en røggaskanal.",
+    "Tjek kompensationen for koldloddet ved type K-målinger i tavlen."
+   ],
+   "t": [
+    "termoelement",
+    "type k",
+    "temperatur"
+   ]
+  },
+  {
+   "id": "ek-wheat",
+   "o": "elek",
+   "n": "Wheatstone-bro i balance",
+   "eq": "R_x = R_3 * R_2 / R_1",
+   "v": {
+    "R_x": [
+     "Ukendt modstand",
+     "ohm"
+    ],
+    "R_3": [
+     "R₃",
+     "ohm",
+     100
+    ],
+    "R_2": [
+     "R₂",
+     "ohm",
+     220
+    ],
+    "R_1": [
+     "R₁",
+     "ohm",
+     200
+    ]
+   },
+   "k": "Bruges i strain gauges og præcisionsmålinger.",
+   "brug": [
+    "Find den ukendte modstand i en bro ved balance under kalibrering.",
+    "Dimensionér brogrenene, så målebroen kan balanceres ved nulpunkt."
+   ],
+   "t": [
+    "wheatstone",
+    "bro",
+    "strain gauge"
+   ]
+  },
+  {
+   "id": "ek-strain",
+   "o": "elek",
+   "n": "Strain gauge – modstandsændring",
+   "eq": "Delta_R = k_g * R * epsilon",
+   "v": {
+    "Delta_R": [
+     "Modstandsændring",
+     "ohm"
+    ],
+    "k_g": [
+     "Gauge factor",
+     "",
+     2
+    ],
+    "R": [
+     "Grundmodstand",
+     "ohm",
+     350
+    ],
+    "epsilon": [
+     "Tøjning",
+     "%",
+     0.1
+    ]
+   },
+   "k": "Modstanden ændres proportionalt med tøjningen.",
+   "brug": [
+    "Beregn modstandsændringen i en strain gauge på en akseltap.",
+    "Vurdér målesignalet fra en strain gauge på skrueakslen."
+   ],
+   "t": [
+    "strain gauge",
+    "vejecelle",
+    "tøjning"
+   ]
+  },
+  {
+   "id": "ek-led",
+   "o": "elek",
+   "n": "Formodstand til LED",
+   "eq": "R = (U - U_f) / I_f",
+   "v": {
+    "R": [
+     "Formodstand",
+     "ohm"
+    ],
+    "U": [
+     "Forsyningsspænding",
+     "V",
+     24
+    ],
+    "U_f": [
+     "LED'ens spændingsfald",
+     "V",
+     2.1
+    ],
+    "I_f": [
+     "LED-strøm",
+     "mA",
+     10
+    ]
+   },
+   "k": "Begrænser strømmen gennem en LED.",
+   "brug": [
+    "Dimensionér formodstanden til en status-LED i styreskabet.",
+    "Vælg modstandens effekt ud fra strømmen gennem LED'en i tavlen."
+   ],
+   "t": [
+    "led",
+    "formodstand",
+    "lampe"
+   ]
+  },
+  {
+   "id": "ek-opinv",
+   "o": "elek",
+   "n": "Operationsforstærker – inverterende",
+   "eq": "U_ud = -R_f / R_i * U_ind",
+   "v": {
+    "U_ud": [
+     "Udgang",
+     "V"
+    ],
+    "R_f": [
+     "Tilbagekobling",
+     "kohm",
+     100
+    ],
+    "R_i": [
+     "Indgang",
+     "kohm",
+     10
+    ],
+    "U_ind": [
+     "Indgang",
+     "V",
+     -0.5
+    ]
+   },
+   "k": "Forstærkning = −R_f/R_i.",
+   "brug": [
+    "Dimensionér modstandene i en inverterende forstærker til givertrinnet.",
+    "Vurdér polariteten på udgangssignalet fra en inverterende forstærker."
+   ],
+   "t": [
+    "operationsforstærker",
+    "op-amp",
+    "forstærker"
+   ],
+   "neg": true
+  },
+  {
+   "id": "ek-opnon",
+   "o": "elek",
+   "n": "Operationsforstærker – ikke-inverterende",
+   "eq": "U_ud = (1 + R_f / R_i) * U_ind",
+   "v": {
+    "U_ud": [
+     "Udgang",
+     "V"
+    ],
+    "R_f": [
+     "Tilbagekobling",
+     "kohm",
+     100
+    ],
+    "R_i": [
+     "Til stel",
+     "kohm",
+     10
+    ],
+    "U_ind": [
+     "Indgang",
+     "V",
+     0.5
+    ]
+   },
+   "k": "Forstærkning = 1 + R_f/R_i.",
+   "brug": [
+    "Vælg modstandene, så forstærkeren giver den ønskede forstærkning.",
+    "Beregn forstærkningen i en forstærker, der skal hæve givers spænding."
+   ],
+   "t": [
+    "operationsforstærker",
+    "op-amp"
+   ],
+   "neg": true
+  },
+  {
+   "id": "ek-ensret",
+   "o": "elek",
+   "n": "Middelværdi efter helbølgeensretning",
+   "eq": "U_DC = 2 * sqrt(2) * U / pi",
+   "v": {
+    "U_DC": [
+     "Middelværdi",
+     "V"
+    ],
+    "U": [
+     "AC effektivværdi",
+     "V",
+     24
+    ]
+   },
+   "k": "Uden kondensator. Med glattekondensator nærmer den sig spidsværdien √2·U.",
+   "brug": [
+    "Beregn DC-spændingen efter ensretning af vekselspænding i styreenheden.",
+    "Vurdér DC-niveauet fra en helbølgeensretter i en lille strømforsyning."
+   ],
+   "t": [
+    "ensretter",
+    "dc",
+    "diode"
+   ]
+  },
+  {
+   "id": "ek-3fens",
+   "o": "elek",
+   "n": "3-faset ensretter (B6) – DC-spænding",
+   "eq": "U_DC = 1.35 * U",
+   "v": {
+    "U_DC": [
+     "DC-spænding",
+     "V"
+    ],
+    "U": [
+     "Hovedspænding",
+     "V",
+     400
+    ]
+   },
+   "k": "Frekvensomformerens mellemkreds ved 400 V: ca. 540 V DC (op mod 565 V ubelastet).",
+   "brug": [
+    "Find mellemkredsspændingen i en frekvensomformer ved 400 V-net.",
+    "Vurdér DC-spændingen fra en B6-ensretter i et servodrev."
+   ],
+   "t": [
+    "ensretter",
+    "mellemkreds",
+    "frekvensomformer",
+    "dc-bus"
+   ]
+  },
+  {
+   "id": "ek-ripple",
+   "o": "elek",
+   "n": "Rippel med glattekondensator",
+   "eq": "U_r = I / (2 * f * C)",
+   "v": {
+    "U_r": [
+     "Rippelspænding (top-top)",
+     "V"
+    ],
+    "I": [
+     "Belastningsstrøm",
+     "A",
+     1
+    ],
+    "f": [
+     "Netfrekvens",
+     "Hz",
+     50
+    ],
+    "C": [
+     "Kapacitet",
+     "uF",
+     4700
+    ]
+   },
+   "k": "Helbølgeensretning (rippel med 2·f).",
+   "brug": [
+    "Beregn rippelspændingen på glattekondensatoren i en 24 V forsyning.",
+    "Dimensionér glattekondensatoren i en UPS, så rippelen holdes lav."
+   ],
+   "t": [
+    "rippel",
+    "kondensator",
+    "strømforsyning"
+   ]
+  },
+  {
+   "id": "ek-db",
+   "o": "elek",
+   "n": "Decibel – effektforhold",
+   "eq": "G = 10 * log10(P_2 / P_1)",
+   "v": {
+    "G": [
+     "Forstærkning [dB]",
+     ""
+    ],
+    "P_2": [
+     "Effekt ud",
+     "W",
+     100
+    ],
+    "P_1": [
+     "Effekt ind",
+     "W",
+     1
+    ]
+   },
+   "k": "+3 dB = dobbelt effekt, +10 dB = ti gange.",
+   "brug": [
+    "Omregn forstærkningen i en signalforstærker fra effekt til dB.",
+    "Vurdér signaldæmpningen i en kabelstrækning til et procesbusnet."
+   ],
+   "t": [
+    "decibel",
+    "db",
+    "forstærkning"
+   ],
+   "neg": true
+  },
+  {
+   "id": "ek-maaleusik",
+   "o": "elek",
+   "n": "Måleusikkerhed fra nøjagtighedsklasse",
+   "eq": "u = k * M / 100",
+   "v": {
+    "u": [
+     "Usikkerhed (±)",
+     ""
+    ],
+    "k": [
+     "Klasse (% af fuldt udslag)",
+     "",
+     1.5
+    ],
+    "M": [
+     "Måleområde (fuldt udslag)",
+     "",
+     16
+    ]
+   },
+   "k": "Et manometer klasse 1,6 på 0–16 bar kan vise ±0,26 bar forkert – uanset visningen.",
+   "brug": [
+    "Vurdér, hvor meget et manometer klasse 1,6 kan afvige ved aflæsning.",
+    "Find den største fejl på en trykmåler i kedelanlægget ud fra klassen."
+   ],
+   "t": [
+    "nøjagtighed",
+    "klasse",
+    "usikkerhed",
+    "manometer"
+   ]
+  },
+  {
+   "id": "ek-relfejl",
+   "o": "elek",
+   "n": "Relativ fejl",
+   "eq": "f_r = (x_m - x_s) / x_s",
+   "v": {
+    "f_r": [
+     "Relativ fejl",
+     "%"
+    ],
+    "x_m": [
+     "Målt værdi",
+     "",
+     10.3
+    ],
+    "x_s": [
+     "Sand værdi (reference)",
+     "",
+     10
+    ]
+   },
+   "k": "Hvor mange procent målingen afviger fra referencen (kalibrering).",
+   "brug": [
+    "Beregn procentafvigelsen fra referencemanometer ved kalibrering.",
+    "Vurdér, om flowmåleren på pumpeanlægget skal justeres efter test."
+   ],
+   "t": [
+    "fejl",
+    "kalibrering",
+    "afvigelse"
+   ],
+   "neg": true
+  },
+  {
+   "id": "ek-usiksum",
+   "o": "elek",
+   "n": "Samlet usikkerhed (kvadratisk sum)",
+   "eq": "u_c = sqrt(u_1^2 + u_2^2 + u_3^2)",
+   "v": {
+    "u_c": [
+     "Samlet standardusikkerhed",
+     ""
+    ],
+    "u_1": [
+     "Bidrag 1",
+     "",
+     0.1
+    ],
+    "u_2": [
+     "Bidrag 2",
+     "",
+     0.05
+    ],
+    "u_3": [
+     "Bidrag 3",
+     "",
+     0.02
+    ]
+   },
+   "k": "Uafhængige usikkerheder lægges sammen kvadratisk (GUM). Udvidet: U = 2·u_c (95 %).",
+   "brug": [
+    "Beregn den samlede usikkerhed på en tryk- og temperaturmåling.",
+    "Find den udvidede usikkerhed U for et kalibreringsresultat til rapport."
+   ],
+   "t": [
+    "usikkerhed",
+    "gum",
+    "måling"
+   ]
+  },
+  {
+   "id": "ek-std",
+   "o": "elek",
+   "n": "Standardafvigelse fra spredning",
+   "eq": "s = sqrt(S_kv / (n - 1))",
+   "v": {
+    "s": [
+     "Standardafvigelse",
+     ""
+    ],
+    "S_kv": [
+     "Sum af kvadrerede afvigelser fra middel",
+     "",
+     0.48
+    ],
+    "n": [
+     "Antal målinger",
+     "",
+     10
+    ]
+   },
+   "k": "Mål for hvor meget målingerne spreder sig.",
+   "brug": [
+    "Beregn spredningen på gentagne temperaturmålinger i en tank.",
+    "Vurdér stabiliteten af en PLC-føler ud fra gentagne aflæsninger."
+   ],
+   "t": [
+    "standardafvigelse",
+    "statistik",
+    "spredning"
+   ]
+  },
+  {
+   "id": "ek-flowmag",
+   "o": "elek",
+   "n": "Magnetisk flowmåler – induceret spænding",
+   "eq": "U = B * d * v",
+   "v": {
+    "U": [
+     "Induceret spænding",
+     "mV"
+    ],
+    "B": [
+     "Magnetisk fluxtæthed",
+     "T",
+     0.01
+    ],
+    "d": [
+     "Rørdiameter (elektrodeafstand)",
+     "mm",
+     100
+    ],
+    "v": [
+     "Strømningshastighed",
+     "m/s",
+     2
+    ]
+   },
+   "k": "Faradays lov. Virker kun for ledende væsker.",
+   "brug": [
+    "Vælg elektromagnetisk måling til spildevand med ledende væske.",
+    "Tjek elektrodesignalet, hvis kølevandsmåleren viser for lav værdi."
+   ],
+   "t": [
+    "flowmåler",
+    "magnetisk",
+    "induktiv"
+   ]
+  },
+  {
+   "id": "rg-K",
+   "o": "reg",
+   "n": "Procesforstærkning (statisk)",
+   "eq": "K_p = Delta_y / Delta_u",
+   "v": {
+    "K_p": [
+     "Procesforstærkning",
+     ""
+    ],
+    "Delta_y": [
+     "Ændring i måleværdi [% af område]",
+     "",
+     20
+    ],
+    "Delta_u": [
+     "Ændring i styresignal [%]",
+     "",
+     10
+    ]
+   },
+   "k": "Hvor meget processen ændrer sig pr. ændring i signal. Find den ved et steptest.",
+   "brug": [
+    "Find K_p ved steptest på kedlens temperaturloop.",
+    "Beregn K_p for kølevandsventilen ud fra målt temperaturændring."
+   ],
+   "t": [
+    "procesforstærkning",
+    "steptest",
+    "statisk"
+   ]
+  },
+  {
+   "id": "rg-1orden",
+   "o": "reg",
+   "n": "1. ordens system – steprespons",
+   "eq": "y = K * Delta_u * (1 - exp(-t / tau))",
+   "v": {
+    "y": [
+     "Ændring i output",
+     ""
+    ],
+    "K": [
+     "Procesforstærkning",
+     "",
+     2
+    ],
+    "Delta_u": [
+     "Stepstørrelse",
+     "",
+     10
+    ],
+    "t": [
+     "Tid",
+     "s",
+     60
+    ],
+    "tau": [
+     "Tidskonstant",
+     "s",
+     60
+    ]
+   },
+   "k": "Efter 1 τ er 63 % af ændringen nået, efter 5 τ næsten 100 %.",
+   "brug": [
+    "Bestem τ for varmeveksler ud fra udgangstemperatur ved trin.",
+    "Vurdér ved 5 τ, om dampledningens tryk er stabilt før justering."
+   ],
+   "t": [
+    "1. orden",
+    "tidskonstant",
+    "steprespons"
+   ]
+  },
+  {
+   "id": "rg-1ordendod",
+   "o": "reg",
+   "n": "1. orden med dødtid – steprespons",
+   "eq": "y = K * Delta_u * (1 - exp(-(t - L) / tau))",
+   "v": {
+    "y": [
+     "Ændring i output (for t > L)",
+     ""
+    ],
+    "K": [
+     "Procesforstærkning",
+     "",
+     2
+    ],
+    "Delta_u": [
+     "Stepstørrelse",
+     "",
+     10
+    ],
+    "t": [
+     "Tid",
+     "s",
+     90
+    ],
+    "L": [
+     "Dødtid",
+     "s",
+     20
+    ],
+    "tau": [
+     "Tidskonstant",
+     "s",
+     60
+    ]
+   },
+   "k": "Mange procesanlæg (temperatur, niveau) kan beskrives sådan.",
+   "brug": [
+    "Vurdér dødtiden i temperaturregulering af fødevand til kedlen.",
+    "Modellér kølevandstemperaturen med dødtid før regulatorindstilling."
+   ],
+   "t": [
+    "dødtid",
+    "fopdt",
+    "steprespons"
+   ]
+  },
+  {
+   "id": "rg-P",
+   "o": "reg",
+   "n": "P-regulator",
+   "eq": "u = u_0 + K_c * e_r",
+   "v": {
+    "u": [
+     "Styresignal",
+     "%"
+    ],
+    "u_0": [
+     "Arbejdspunkt (bias)",
+     "%",
+     50
+    ],
+    "K_c": [
+     "Forstærkning K_p",
+     "",
+     2
+    ],
+    "e_r": [
+     "Fejl (setpunkt − måleværdi)",
+     "%",
+     5
+    ]
+   },
+   "k": "Signalet er proportionalt med fejlen. Giver altid en blivende afvigelse ved belastning.",
+   "brug": [
+    "Tjek afvigelsen på kølevandsventilen når belastningen ændrer sig.",
+    "Vurdér om blivende afvigelse er acceptabel på en hjælpeforsyning."
+   ],
+   "t": [
+    "p-regulator",
+    "proportional"
+   ],
+   "neg": true
+  },
+  {
+   "id": "rg-Xp",
+   "o": "reg",
+   "n": "Proportionalbånd",
+   "eq": "X_p = 1 / K_c",
+   "v": {
+    "X_p": [
+     "Proportionalbånd",
+     "%"
+    ],
+    "K_c": [
+     "Forstærkning",
+     "",
+     2
+    ]
+   },
+   "k": "Xp = 100 %/K. Lille Xp = stor forstærkning.",
+   "brug": [
+    "Omregn K_c til Xp på temperaturregulatoren i kedelanlægget.",
+    "Undgå lille Xp på niveauregulator, da sløjfen let svinger."
+   ],
+   "t": [
+    "proportionalbånd",
+    "xp"
+   ]
+  },
+  {
+   "id": "rg-PI",
+   "o": "reg",
+   "n": "PI-regulator (konstant fejl over tid)",
+   "eq": "u = K_c * (e_r + e_r * t / T_i)",
+   "v": {
+    "u": [
+     "Styresignal-ændring",
+     "%"
+    ],
+    "K_c": [
+     "Forstærkning",
+     "",
+     2
+    ],
+    "e_r": [
+     "Konstant fejl",
+     "%",
+     5
+    ],
+    "t": [
+     "Tid",
+     "s",
+     30
+    ],
+    "T_i": [
+     "Integraltid",
+     "s",
+     60
+    ]
+   },
+   "k": "Integralleddet bliver ved med at ændre signalet, indtil fejlen er væk.",
+   "brug": [
+    "Indstil integralleddet på fødevandsniveau, så fejlen forsvinder.",
+    "Tjek, om integraldelen driver ventilen i mætning ved opstart."
+   ],
+   "t": [
+    "pi-regulator",
+    "integral",
+    "ti"
+   ]
+  },
+  {
+   "id": "rg-zn",
+   "o": "reg",
+   "n": "Ziegler–Nichols (svingningsmetoden) – PI",
+   "eq": "K_c = 0.45 * K_u",
+   "v": {
+    "K_c": [
+     "Anbefalet forstærkning",
+     ""
+    ],
+    "K_u": [
+     "Kritisk forstærkning (vedvarende svingning)",
+     "",
+     6
+    ]
+   },
+   "k": "Find K_u ved at skrue op for P, til sløjfen svinger vedvarende. T_i = T_u/1,2.",
+   "brug": [
+    "Find K_u på kølekredsen ved at øge K_c, til svinget er vedvarende.",
+    "Beregn K_c ud fra målt K_u og T_u på fødevandsreguleringen."
+   ],
+   "t": [
+    "ziegler-nichols",
+    "indregulering",
+    "tuning"
+   ]
+  },
+  {
+   "id": "rg-znTi",
+   "o": "reg",
+   "n": "Ziegler–Nichols – integraltid (PI)",
+   "eq": "T_i = T_u / 1.2",
+   "v": {
+    "T_i": [
+     "Integraltid",
+     "s"
+    ],
+    "T_u": [
+     "Svingningstid ved K_u",
+     "s",
+     120
+    ]
+   },
+   "k": "Hører sammen med K_c = 0,45 K_u.",
+   "brug": [
+    "Beregn T_i ud fra målt T_u på kedelens niveauregulering.",
+    "Indstil T_i på dampregulering efter målt svingeperiode T_u."
+   ],
+   "t": [
+    "ziegler-nichols",
+    "integraltid"
+   ]
+  },
+  {
+   "id": "rg-znPID",
+   "o": "reg",
+   "n": "Ziegler–Nichols – PID",
+   "eq": "K_c = 0.6 * K_u",
+   "v": {
+    "K_c": [
+     "Forstærkning",
+     ""
+    ],
+    "K_u": [
+     "Kritisk forstærkning",
+     "",
+     6
+    ]
+   },
+   "k": "PID: K = 0,6 K_u, T_i = T_u/2, T_d = T_u/8.",
+   "brug": [
+    "Indstil PID på varmeveksler ud fra K_u og T_u fra svingeforsøget.",
+    "Vurdér Td på temperaturloop, hvis målesignalet er støjende."
+   ],
+   "t": [
+    "ziegler-nichols",
+    "pid"
+   ]
+  },
+  {
+   "id": "rg-simc",
+   "o": "reg",
+   "n": "SIMC-indregulering (PI) – forstærkning",
+   "eq": "K_c = tau / (K * (tau_c + L))",
+   "v": {
+    "K_c": [
+     "Forstærkning",
+     ""
+    ],
+    "tau": [
+     "Processens tidskonstant",
+     "s",
+     60
+    ],
+    "K": [
+     "Procesforstærkning",
+     "",
+     2
+    ],
+    "tau_c": [
+     "Ønsket lukket-sløjfe tidskonstant (fx = L)",
+     "s",
+     20
+    ],
+    "L": [
+     "Dødtid",
+     "s",
+     20
+    ]
+   },
+   "k": "Skogestads robuste metode. T_i = min(τ, 4(τ_c + L)).",
+   "brug": [
+    "Beregn K_c for kølevandssløjfen med kendt K, τ og dødtid L.",
+    "Vælg τ_c, så fødevandssløjfen bliver robust mod modelfejl."
+   ],
+   "t": [
+    "simc",
+    "skogestad",
+    "indregulering",
+    "tuning"
+   ]
+  },
+  {
+   "id": "rg-simcTi",
+   "o": "reg",
+   "n": "SIMC – integraltid",
+   "eq": "T_i = min(tau, 4 * (tau_c + L))",
+   "v": {
+    "T_i": [
+     "Integraltid",
+     "s"
+    ],
+    "tau": [
+     "Tidskonstant",
+     "s",
+     60
+    ],
+    "tau_c": [
+     "Ønsket lukket-sløjfe tidskonstant",
+     "s",
+     20
+    ],
+    "L": [
+     "Dødtid",
+     "s",
+     20
+    ]
+   },
+   "k": "Den mindste af de to.",
+   "brug": [
+    "Beregn T_i for en langsom tanktemperatur og sammenlign med τ.",
+    "Sæt T_i til mindste af τ og 4(τ_c+L) ved idriftsættelse af kedlen."
+   ],
+   "t": [
+    "simc",
+    "integraltid"
+   ]
+  },
+  {
+   "id": "rg-kvs",
+   "o": "reg",
+   "n": "Ventildimensionering – nødvendig Kvs",
+   "eq": "K_vs = 1.25 * q_V / sqrt(Delta_p * 1000 / rho)",
+   "v": {
+    "K_vs": [
+     "Kvs [m³/h ved 1 bar] (med 25 % margin)",
+     ""
+    ],
+    "q_V": [
+     "Flow [m³/h]",
+     "",
+     10
+    ],
+    "Delta_p": [
+     "Tryktab over fuldt åben ventil [bar]",
+     "",
+     0.4
+    ],
+    "rho": [
+     "Densitet [kg/m³]",
+     "",
+     998
+    ]
+   },
+   "k": "Vælg nærmeste Kvs fra kataloget. Tallene indsættes uden enheder.",
+   "brug": [
+    "Dimensionér Kvs til en fødevandsventil ved kendt flow.",
+    "Vælg nærmeste katalogværdi af Kvs til en dampventil på kedlen."
+   ],
+   "t": [
+    "kvs",
+    "ventil",
+    "dimensionering",
+    "reguleringsventil"
+   ],
+   "top": true
+  },
+  {
+   "id": "rg-autoritet",
+   "o": "reg",
+   "n": "Ventilautoritet",
+   "eq": "a = Delta_p_v / (Delta_p_v + Delta_p_r)",
+   "v": {
+    "a": [
+     "Ventilautoritet",
+     "%"
+    ],
+    "Delta_p_v": [
+     "Tryktab over fuldt åben ventil",
+     "kPa",
+     40
+    ],
+    "Delta_p_r": [
+     "Tryktab i resten af kredsen",
+     "kPa",
+     40
+    ]
+   },
+   "k": "Bør være mindst 0,5 for god regulering.",
+   "brug": [
+    "Tjek a for kølevandsventilen ved fuld belastning i projekteringen.",
+    "Vurdér a ved delvis last, hvor differenstrykket over røret er højt."
+   ],
+   "t": [
+    "ventilautoritet",
+    "regulering",
+    "ventil"
+   ],
+   "chk": [
+    [
+     "a >= 0.5",
+     "God autoritet"
+    ],
+    [
+     "a < 0.5",
+     "For lav – ventilen regulerer dårligt"
+    ]
+   ]
+  },
+  {
+   "id": "rg-niveau",
+   "o": "reg",
+   "n": "Niveau ud fra differenstryk",
+   "eq": "h = Delta_p / (rho * g)",
+   "v": {
+    "h": [
+     "Niveau",
+     "m"
+    ],
+    "Delta_p": [
+     "Differenstryk",
+     "mbar",
+     150
+    ],
+    "rho": [
+     "Densitet",
+     "kg/m^3",
+     998
+    ],
+    "g": [
+     "Tyngdeacceleration",
+     "m/s^2",
+     9.81
+    ]
+   },
+   "k": "Niveaumåling med tryktransmitter i bunden af tanken.",
+   "brug": [
+    "Beregn niveau i fødevandstanken ud fra differenstryk i bunden.",
+    "Tjek densitet, før du omregner differenstryk til niveau i tanken."
+   ],
+   "t": [
+    "niveau",
+    "tryktransmitter",
+    "tank",
+    "måling"
+   ],
+   "c": [
+    "g"
+   ]
+  },
+  {
+   "id": "rg-scan",
+   "o": "reg",
+   "n": "Samplingtid (tommelfingerregel)",
+   "eq": "T_s = tau / 10",
+   "v": {
+    "T_s": [
+     "Største samplingtid",
+     "s"
+    ],
+    "tau": [
+     "Processens tidskonstant",
+     "s",
+     60
+    ]
+   },
+   "k": "Sampl mindst 10 gange pr. tidskonstant.",
+   "brug": [
+    "Vælg samplingtid i PLC'en til en langsom tanktemperatur.",
+    "Tjek at PLC'ens samplingtid passer til en hurtig trykloop."
+   ],
+   "t": [
+    "sampling",
+    "plc",
+    "scantid"
+   ]
+  },
+  {
+   "id": "rg-overshoot",
+   "o": "reg",
+   "n": "Oversving",
+   "eq": "OS = (y_max - y_ss) / y_ss",
+   "v": {
+    "OS": [
+     "Oversving",
+     "%"
+    ],
+    "y_max": [
+     "Største værdi",
+     "",
+     23
+    ],
+    "y_ss": [
+     "Slutværdi",
+     "",
+     20
+    ]
+   },
+   "k": "Mål for hvor aggressiv reguleringen er.",
+   "brug": [
+    "Vurdér oversvinget ved setpunktsskift på fødevandssløjfen.",
+    "Sammenlign oversvinget for to indstillinger af kølevandsregulatoren."
+   ],
+   "t": [
+    "oversving",
+    "overshoot",
+    "steprespons"
+   ]
+  },
+  {
+   "id": "rg-dekay",
+   "o": "reg",
+   "n": "Dæmpningsforhold (decay ratio)",
+   "eq": "DR = A_2 / A_1",
+   "v": {
+    "DR": [
+     "Dæmpningsforhold",
+     ""
+    ],
+    "A_2": [
+     "Andet oversving",
+     "",
+     0.75
+    ],
+    "A_1": [
+     "Første oversving",
+     "",
+     3
+    ]
+   },
+   "k": "Ziegler–Nichols sigter mod 1/4 (kvartdæmpning).",
+   "brug": [
+    "Mål A_2/A_1 på trend efter forstyrrelse for at vurdere dæmpningen.",
+    "Justér K_c, indtil toppene i kølevandstrenden falder hurtigt nok."
+   ],
+   "t": [
+    "dæmpning",
+    "kvartdæmpning"
+   ]
+  },
+  {
+   "id": "rg-smith",
+   "o": "reg",
+   "n": "Tidskonstant fra steprespons (Smiths metode)",
+   "eq": "tau = 1.5 * (t_63 - t_28)",
+   "v": {
+    "tau": [
+     "Tidskonstant",
+     "s"
+    ],
+    "t_63": [
+     "Tid til 63,2 % af ændringen",
+     "s",
+     80
+    ],
+    "t_28": [
+     "Tid til 28,3 % af ændringen",
+     "s",
+     40
+    ]
+   },
+   "k": "To aflæsninger på trendkurven giver tidskonstanten. Dødtiden er L = t₆₃ − τ.",
+   "brug": [
+    "Aflæs t_63 og t_28 på steprespons fra en varmeveksler i drift.",
+    "Bestem τ på en tank ved at aflæse trendkurven efter et trin i flow."
+   ],
+   "t": [
+    "steptest",
+    "trinsvar",
+    "tidskonstant",
+    "trendkurve"
+   ],
+   "top": true
+  },
+  {
+   "id": "rg-smithL",
+   "o": "reg",
+   "n": "Dødtid fra steprespons (Smiths metode)",
+   "eq": "L = t_63 - tau",
+   "v": {
+    "L": [
+     "Dødtid",
+     "s"
+    ],
+    "t_63": [
+     "Tid til 63,2 %",
+     "s",
+     80
+    ],
+    "tau": [
+     "Tidskonstant",
+     "s",
+     60
+    ]
+   },
+   "k": "Hører sammen med τ = 1,5·(t₆₃ − t₂₈).",
+   "brug": [
+    "Find L som t_63 minus τ på trendkurven fra kølevandssløjfen.",
+    "Tjek L mod transporttiden i rørstrækningen før indstilling."
+   ],
+   "t": [
+    "dødtid",
+    "steptest",
+    "trinsvar"
+   ]
+  },
+  {
+   "id": "rg-Kpeng",
+   "o": "reg",
+   "n": "Procesforstærkning med måleområder",
+   "eq": "K = (Delta_y / S_y) / Delta_u",
+   "v": {
+    "K": [
+     "Procesforstærkning (dimensionsløs)",
+     ""
+    ],
+    "Delta_y": [
+     "Ændring i måleværdi",
+     "",
+     4
+    ],
+    "S_y": [
+     "Transmitterens måleområde (span)",
+     "",
+     20
+    ],
+    "Delta_u": [
+     "Ændring i styresignal",
+     "%",
+     10
+    ]
+   },
+   "k": "Regn i procent af måleområde og procent af styresignal, så forstærkningen kan bruges direkte i regulatoren.",
+   "brug": [
+    "Omregn ændring i procent af måleområdet til K for fødevandssløjfen.",
+    "Beregn K i % af måleområde for en trykmåler på dampledningen."
+   ],
+   "t": [
+    "procesforstærkning",
+    "steptest",
+    "span"
+   ]
+  },
+  {
+   "id": "rg-integr",
+   "o": "reg",
+   "n": "Integrerende proces – forstærkning",
+   "eq": "K_i = Delta_r / Delta_u",
+   "v": {
+    "K_i": [
+     "Integrerende forstærkning [1/min]",
+     ""
+    ],
+    "Delta_r": [
+     "Ændring i hældning [% af måleområde pr. min]",
+     "",
+     2
+    ],
+    "Delta_u": [
+     "Ændring i styresignal [%]",
+     "",
+     10
+    ]
+   },
+   "k": "Niveau i en tank uden selvregulering stiger med konstant hastighed efter et step.",
+   "brug": [
+    "Vurdér niveauregulering i en lænsetank uden selvregulering.",
+    "Beregn K_i for en tank, hvis niveau stiger lineært efter ventilstep."
+   ],
+   "t": [
+    "integrerende",
+    "niveau",
+    "tank"
+   ]
+  },
+  {
+   "id": "rg-zntrin",
+   "o": "reg",
+   "n": "Ziegler–Nichols (trinsvar) – PI",
+   "eq": "K_c = 0.9 * tau / (K * L)",
+   "v": {
+    "K_c": [
+     "Forstærkning",
+     ""
+    ],
+    "tau": [
+     "Tidskonstant",
+     "s",
+     60
+    ],
+    "K": [
+     "Procesforstærkning",
+     "",
+     2
+    ],
+    "L": [
+     "Dødtid",
+     "s",
+     20
+    ]
+   },
+   "k": "Ud fra trinsvarsundersøgelsen. T_i = 3,33·L. (PID: K = 1,2τ/(K·L), T_i = 2L, T_d = 0,5L.)",
+   "brug": [
+    "Find K_c ud fra trinforsøget på en varmtvandsbeholder.",
+    "Indstil PI-regulatoren på fjernvarmeveksleren efter et trinforsøg."
+   ],
+   "t": [
+    "ziegler-nichols",
+    "trinsvar",
+    "indregulering",
+    "pi"
+   ]
+  },
+  {
+   "id": "rg-zntrinTi",
+   "o": "reg",
+   "n": "Ziegler–Nichols (trinsvar) – integraltid PI",
+   "eq": "T_i = 3.33 * L",
+   "v": {
+    "T_i": [
+     "Integraltid",
+     "s"
+    ],
+    "L": [
+     "Dødtid",
+     "s",
+     20
+    ]
+   },
+   "k": "Hører til PI-indstillingen fra trinsvar.",
+   "brug": [
+    "Beregn T_i til PI-regulator på varmtvandsbeholder efter trinforsøg.",
+    "Sæt integraltiden ud fra den målte forsinkelse i trinsvaret."
+   ],
+   "t": [
+    "ziegler-nichols",
+    "integraltid"
+   ]
+  },
+  {
+   "id": "rg-lambda",
+   "o": "reg",
+   "n": "Lambda-indregulering (PI)",
+   "eq": "K_c = tau / (K * (lambda_c + L))",
+   "v": {
+    "K_c": [
+     "Forstærkning",
+     ""
+    ],
+    "tau": [
+     "Tidskonstant",
+     "s",
+     60
+    ],
+    "K": [
+     "Procesforstærkning",
+     "",
+     2
+    ],
+    "lambda_c": [
+     "Ønsket lukket-sløjfe tidskonstant λ",
+     "s",
+     60
+    ],
+    "L": [
+     "Dødtid",
+     "s",
+     20
+    ]
+   },
+   "k": "T_i = τ. Større λ = roligere regulering. Meget brugt i procesindustrien.",
+   "brug": [
+    "Vælg større λ, når dampkedlens trykregulering skal være roligere.",
+    "Indstil PI-regulatoren på en procesvarmeveksler med valgt λ-værdi."
+   ],
+   "t": [
+    "lambda",
+    "indregulering",
+    "pi",
+    "tuning"
+   ]
+  },
+  {
+   "id": "rg-ess",
+   "o": "reg",
+   "n": "Blivende afvigelse med P-regulator",
+   "eq": "e_ss = Delta_r / (1 + K_c * K)",
+   "v": {
+    "e_ss": [
+     "Blivende afvigelse",
+     "%"
+    ],
+    "Delta_r": [
+     "Ændring i setpunkt",
+     "%",
+     10
+    ],
+    "K_c": [
+     "Regulatorens forstærkning",
+     "",
+     2
+    ],
+    "K": [
+     "Procesforstærkning",
+     "",
+     1.5
+    ]
+   },
+   "k": "P-regulering når aldrig helt setpunktet – derfor I-led.",
+   "brug": [
+    "Tjek om P-regulering på niveauet giver for stor blivende afvigelse.",
+    "Vurdér behovet for I-led, når P-regulatoren ikke rammer setpunktet."
+   ],
+   "t": [
+    "p-regulator",
+    "blivende afvigelse",
+    "offset"
+   ]
+  },
+  {
+   "id": "rg-OS2",
+   "o": "reg",
+   "n": "Oversving for 2. ordens system",
+   "eq": "OS = exp(-zeta * pi / sqrt(1 - zeta^2))",
+   "v": {
+    "OS": [
+     "Oversving",
+     "%"
+    ],
+    "zeta": [
+     "Dæmpningsgrad ζ",
+     "",
+     0.4
+    ]
+   },
+   "k": "ζ = 0,7 giver ca. 5 % oversving. Kun for 0 < ζ < 1.",
+   "brug": [
+    "Vurdér oversving på en positionsregulering af en lastkran.",
+    "Vælg dæmpningen, så en ventilaktuator ikke overskyder setpunktet."
+   ],
+   "t": [
+    "2. orden",
+    "dæmpning",
+    "oversving"
+   ]
+  },
+  {
+   "id": "rg-ts",
+   "o": "reg",
+   "n": "Indsvingningstid (2 %) for 2. ordens system",
+   "eq": "t_s = 4 / (zeta * omega_n)",
+   "v": {
+    "t_s": [
+     "Indsvingningstid",
+     "s"
+    ],
+    "zeta": [
+     "Dæmpningsgrad",
+     "",
+     0.4
+    ],
+    "omega_n": [
+     "Egenfrekvens",
+     "rad/s",
+     0.1
+    ]
+   },
+   "k": "Tid til at holde sig inden for ±2 % af slutværdien.",
+   "brug": [
+    "Beregn indsvingningstiden for en hastighedsregulering på en pumpe.",
+    "Vurdér, om en temperaturregulering når ±2 % inden processens tidsfrist."
+   ],
+   "t": [
+    "indsvingning",
+    "2. orden",
+    "settling"
+   ]
+  },
+  {
+   "id": "rg-tank",
+   "o": "reg",
+   "n": "Niveauændring i tank",
+   "eq": "v_h = (q_ind - q_ud) / A",
+   "v": {
+    "v_h": [
+     "Niveauændring",
+     "m/h"
+    ],
+    "q_ind": [
+     "Tilløb",
+     "m^3/h",
+     20
+    ],
+    "q_ud": [
+     "Afløb",
+     "m^3/h",
+     15
+    ],
+    "A": [
+     "Tankens bundareal",
+     "m^2",
+     5
+    ]
+   },
+   "k": "Massebalance: forskellen mellem ind og ud fylder eller tømmer tanken.",
+   "brug": [
+    "Beregn hvor hurtigt en lænsetank fyldes ved ubalance i pumpeflowet.",
+    "Tjek niveauet i en buffertank på fjernvarmeanlægget over tid."
+   ],
+   "t": [
+    "niveau",
+    "massebalance",
+    "tank"
+   ],
+   "neg": true
+  },
+  {
+   "id": "rg-tautemp",
+   "o": "reg",
+   "n": "Termisk tidskonstant",
+   "eq": "tau = m * c / (U * A)",
+   "v": {
+    "tau": [
+     "Tidskonstant",
+     "min"
+    ],
+    "m": [
+     "Masse der opvarmes",
+     "kg",
+     500
+    ],
+    "c": [
+     "Varmekapacitet",
+     "kJ/(kg K)",
+     4.18
+    ],
+    "U": [
+     "U-værdi",
+     "W/(m^2 K)",
+     500
+    ],
+    "A": [
+     "Varmeoverførende areal",
+     "m^2",
+     2
+    ]
+   },
+   "k": "Hvor træg en temperaturproces er.",
+   "brug": [
+    "Vurdér hvor træg en varmevekslers temperatur er ved isolationsskift.",
+    "Find tidskonstanten for et kedelrør, før regulatoren indstilles."
+   ],
+   "t": [
+    "tidskonstant",
+    "temperatur",
+    "proces"
+   ]
+  },
+  {
+   "id": "rg-opvarm",
+   "o": "reg",
+   "n": "Opvarmningstid",
+   "eq": "t = m * c * Delta_T / P",
+   "v": {
+    "t": [
+     "Tid",
+     "min"
+    ],
+    "m": [
+     "Masse",
+     "kg",
+     500
+    ],
+    "c": [
+     "Varmekapacitet",
+     "kJ/(kg K)",
+     4.18
+    ],
+    "Delta_T": [
+     "Temperaturstigning",
+     "K",
+     40
+    ],
+    "P": [
+     "Tilført effekt",
+     "kW",
+     30
+    ]
+   },
+   "k": "Tid til at varme en masse op uden tab – fx ved on/off-regulering.",
+   "brug": [
+    "Beregn opvarmningstiden for en varmtvandsbeholder med elvarmelegeme.",
+    "Vurdér on/off-regulering af en ovn ud fra opvarmningstiden."
+   ],
+   "t": [
+    "opvarmning",
+    "tid",
+    "on-off"
+   ]
+  },
+  {
+   "id": "rg-ligepct",
+   "o": "reg",
+   "n": "Ligeprocentisk ventil – Kv ved delvis åbning",
+   "eq": "K_v = K_vs * R^(h - 1)",
+   "v": {
+    "K_v": [
+     "Kv ved åbningsgraden h",
+     ""
+    ],
+    "K_vs": [
+     "Kvs (fuldt åben)",
+     "",
+     16
+    ],
+    "R": [
+     "Reguleringsforhold (typisk 30–50)",
+     "",
+     50
+    ],
+    "h": [
+     "Åbningsgrad",
+     "%",
+     60
+    ]
+   },
+   "k": "Hver ens ændring i vandring giver samme procentvise ændring i flow. God til varmevekslere.",
+   "brug": [
+    "Vælg ligeprocentisk ventil til varmevekslerens reguleringsventil.",
+    "Beregn Kv ved delvis åbning af en ventil på fjernvarmeveksleren."
+   ],
+   "t": [
+    "ventilkarakteristik",
+    "ligeprocentisk",
+    "kv"
+   ]
+  },
+  {
+   "id": "rg-raw",
+   "o": "reg",
+   "n": "PLC-analogværdi (Siemens 0–27648) til måleværdi",
+   "eq": "y = y_min + raw / 27648 * (y_max - y_min)",
+   "v": {
+    "y": [
+     "Måleværdi",
+     "",
+     5
+    ],
+    "y_min": [
+     "Bund",
+     "",
+     0
+    ],
+    "raw": [
+     "Råværdi fra analogindgang",
+     "",
+     13824
+    ],
+    "y_max": [
+     "Top",
+     "",
+     10
+    ]
+   },
+   "k": "Siemens S7 skalerer 4–20 mA / 0–10 V til 0–27648.",
+   "brug": [
+    "Omregn PLC-værdien fra trykgiveren til bar i S7-programmet.",
+    "Skalér den rå analogværdi fra en temperaturføler i PLC'en."
+   ],
+   "t": [
+    "plc",
+    "skalering",
+    "analog",
+    "siemens",
+    "27648"
+   ]
+  },
+  {
+   "id": "rg-loop",
+   "o": "reg",
+   "n": "Største belastningsmodstand i 4–20 mA-sløjfe",
+   "eq": "R_L = (U_s - U_t) / I_max",
+   "v": {
+    "R_L": [
+     "Største sløjfemodstand",
+     "ohm"
+    ],
+    "U_s": [
+     "Forsyningsspænding",
+     "V",
+     24
+    ],
+    "U_t": [
+     "Transmitterens mindste spænding",
+     "V",
+     12
+    ],
+    "I_max": [
+     "Største strøm",
+     "mA",
+     20
+    ]
+   },
+   "k": "Summen af indgangsmodstande, kabel og evt. displays må ikke overstige dette.",
+   "brug": [
+    "Tjek at 4–20 mA-sløjfen kan forsynes med displays og barrierer.",
+    "Vurdér om kabellængde og displays overskrider sløjfens belastning."
+   ],
+   "t": [
+    "4-20 ma",
+    "sløjfe",
+    "transmitter",
+    "belastning"
+   ]
+  },
+  {
+   "id": "rg-namur",
+   "o": "reg",
+   "n": "Fejlgrænser for 4–20 mA (NAMUR NE43)",
+   "eq": "I_c = I",
+   "v": {
+    "I_c": [
+     "Kontrolleret signal [mA]",
+     ""
+    ],
+    "I": [
+     "Målt signal [mA]",
+     "",
+     3.4
+    ]
+   },
+   "k": "Under 3,6 mA eller over 21 mA betyder fejl på transmitter eller kabel.",
+   "brug": [
+    "Tjek transmitterens signal, hvis strømmen falder under 3,6 mA.",
+    "Find fejl i trykgiverens kabel, når signalet ligger under grænsen."
+   ],
+   "t": [
+    "namur",
+    "4-20 ma",
+    "fejlfinding",
+    "kabelbrud"
+   ],
+   "chk": [
+    [
+     "I < 3.6",
+     "Under 3,6 mA – fejl (fx kabelbrud)"
+    ],
+    [
+     "I > 21",
+     "Over 21 mA – fejl (fx kortslutning)"
+    ],
+    [
+     "I >= 3.8 and I <= 20.5",
+     "Normalt måleområde"
+    ]
+   ]
+  },
+  {
+   "id": "rg-Dled",
+   "o": "reg",
+   "n": "D-leddets bidrag",
+   "eq": "u_D = K_c * T_d * r_e",
+   "v": {
+    "u_D": [
+     "D-bidrag til styresignal [%]",
+     ""
+    ],
+    "K_c": [
+     "Forstærkning",
+     "",
+     2
+    ],
+    "T_d": [
+     "Differentialtid [s]",
+     "",
+     10
+    ],
+    "r_e": [
+     "Fejlens ændringshastighed [% pr. s]",
+     "",
+     0.5
+    ]
+   },
+   "k": "D-leddet reagerer på hvor hurtigt fejlen ændrer sig – dæmper oversving, men forstærker målestøj.",
+   "brug": [
+    "Vurdér om differentialdelen dæmper oversving på en trykregulering.",
+    "Undgå derivat på støjende flowmåling, da bidraget forstærker støjen."
+   ],
+   "t": [
+    "d-led",
+    "pid",
+    "differential"
    ]
   },
   {

@@ -47,7 +47,7 @@ npm run preview    # viser det byggede site
 | 3D-modeller (færdige HTML-filer fra Visualize) | `public/3d/<navn>/index.html` + en linje i `src/data/modeller.ts` | `/modeller/<navn>/` |
 | Komponentmodeller (three.js, tegnet efter datablad med skill'en `komponentmodel`) | `src/komponenter/<navn>.ts` + en linje i `src/komponenter/index.ts` | `/komponenter/<navn>/` |
 | Interaktive figurer (Claude-widgets) | fragment i `src/widgets/<navn>.html` + tekst i `src/content/visualiseringer/<navn>.md` (`widget: <navn>`, `fag:` et fagnavn fra `src/data/fag.ts`) + billede i `public/img/modeller/<navn>.webp` | `/modeller/<navn>/` |
-| TM-fag med eksamensområder | `src/data/fag.ts` | `/fag/<fag>/` |
+| Fag (TM og Elektroteknik) med eksamensområder | `src/data/fag.ts` | `/fag/<fag>/` |
 | Formler med regner (fra Formelsamlingen) | `src/data/studie/formler.json` | `/formler/<område>/` |
 | Begrebsordbog | `src/data/studie/begreber.json` | `/begreber/` |
 | Stoftabeller og diagrammer | `src/data/studie/stof.json` | `/stoftabeller/<stof>/` |
@@ -55,7 +55,8 @@ npm run preview    # viser det byggede site
 ### Studiedata fra Formelsamlingen
 
 Formler, begreber og stoftabeller er et øjebliksbillede fra Formelsamlingen, min egen studieapp, som ikke er
-offentlig (kun TM-områder, ingen DS/HD 60364-tabeller). Hent det igen fra appen og kontrollér før udgivelse:
+offentlig (kun områderne fra TM, Elektroteknik og automation; intet fra DS/HD 60364). Hent det igen fra appen og
+kontrollér før udgivelse:
 
 ```sh
 FORMELSAMLINGEN=http://ADRESSE:PORT npm run hent-studiedata  # skriver src/data/studie/*.json

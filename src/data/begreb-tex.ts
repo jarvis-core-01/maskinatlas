@@ -310,4 +310,158 @@ export const begrebTex: Record<string, { f: string; tex: string }> = {
     f: "T = 0,161 · V / A   (A = Σ α_i · S_i)",
     tex: String.raw`T = 0{,}161 \cdot \frac{V}{A} \quad \left(A = \Sigma\, \alpha_i \cdot S_i\right)`,
   },
+
+  // El-installation
+  "smeltetid": {
+    f: "t_vs = I²t_s / I_p²",
+    tex: String.raw`t_{\mathrm{vs}} = \frac{I^2 t_{\mathrm{s}}}{I_{\mathrm{p}}^2}`,
+  },
+  "virtueltid": {
+    f: "t_v = I²t / I_p²",
+    tex: String.raw`t_{\mathrm{v}} = \frac{I^2 t}{I_{\mathrm{p}}^2}`,
+  },
+  "brydetid": {
+    f: "t_bryde = t_s + t_L",
+    tex: String.raw`t_{\mathrm{bryde}} = t_{\mathrm{s}} + t_{\mathrm{L}}`,
+  },
+  "I2t": {
+    f: "I²t = ∫ i² dt",
+    tex: String.raw`I^2 t = \int i^2 \, \mathrm{d}t`,
+  },
+  "I2ts": {
+    f: "I²t_s = I_k² · t_vs",
+    tex: String.raw`I^2 t_{\mathrm{s}} = I_{\mathrm{k}}^2 \cdot t_{\mathrm{vs}}`,
+  },
+  "I2ta": {
+    f: "I²t_a = I²t_s + I²t_L",
+    tex: String.raw`I^2 t_{\mathrm{a}} = I^2 t_{\mathrm{s}} + I^2 t_{\mathrm{L}}`,
+  },
+  "I2tL": {
+    f: "I²t_L = I²t_a − I²t_s(1 ms)",
+    tex: String.raw`I^2 t_{\mathrm{L}} = I^2 t_{\mathrm{a}} - I^2 t_{\mathrm{s}}(1\ \mathrm{ms})`,
+  },
+  "I2": {
+    f: "I_2 ≤ 1,45 · I_z",
+    tex: String.raw`I_2 \le 1{,}45 \cdot I_{\mathrm{z}}`,
+  },
+  "Ia": {
+    f: "Z_s · I_a ≤ U_0",
+    tex: String.raw`Z_{\mathrm{s}} \cdot I_{\mathrm{a}} \le U_0`,
+  },
+  "Ik": {
+    f: "I_k = c · U / (√3 · Z_k)",
+    tex: String.raw`I_{\mathrm{k}} = \frac{c \cdot U}{\sqrt{3} \cdot Z_{\mathrm{k}}}`,
+  },
+  "stodstrom": {
+    f: "i_s = κ · √2 · I_k",
+    tex: String.raw`i_{\mathrm{s}} = \kappa \cdot \sqrt{2} \cdot I_{\mathrm{k}}`,
+  },
+  "kappa": {
+    f: "κ = 1,02 + 0,98 · e^(−3R/X)",
+    tex: String.raw`\kappa = 1{,}02 + 0{,}98 \cdot e^{-3R/X}`,
+  },
+  "Sk": {
+    f: "S_k = √3 · U · I_k   ·   Z_net = c · U² / S_k",
+    tex: String.raw`S_{\mathrm{k}} = \sqrt{3} \cdot U \cdot I_{\mathrm{k}} \qquad Z_{\mathrm{net}} = \frac{c \cdot U^2}{S_{\mathrm{k}}}`,
+  },
+  "uk": {
+    f: "Z_T = u_k · U² / S_n",
+    tex: String.raw`Z_{\mathrm{T}} = \frac{u_{\mathrm{k}} \cdot U^2}{S_{\mathrm{n}}}`,
+  },
+  "Zs": {
+    f: "Z_s · I_a ≤ U_0",
+    tex: String.raw`Z_{\mathrm{s}} \cdot I_{\mathrm{a}} \le U_0`,
+  },
+  "Ief": {
+    f: "I_ef ≈ c · U_0 / Z_s  ≥  I_a",
+    tex: String.raw`I_{\mathrm{ef}} \approx \frac{c \cdot U_0}{Z_{\mathrm{s}}} \ge I_{\mathrm{a}}`,
+  },
+  "TT": {
+    f: "R_A · I_Δn ≤ 50 V",
+    tex: String.raw`R_{\mathrm{A}} \cdot I_{\Delta\mathrm{n}} \le 50\ \mathrm{V}`,
+  },
+  "PE": {
+    f: "S_PE = √(I²t) / k",
+    tex: String.raw`S_{\mathrm{PE}} = \frac{\sqrt{I^2 t}}{k}`,
+  },
+  "RA": {
+    f: "R_A · I_Δn ≤ 50 V",
+    tex: String.raw`R_{\mathrm{A}} \cdot I_{\Delta\mathrm{n}} \le 50\ \mathrm{V}`,
+  },
+  "IB": {
+    f: "Betingelse 1: I_B ≤ I_n ≤ I_z",
+    tex: String.raw`\text{Betingelse 1: } I_{\mathrm{B}} \le I_{\mathrm{n}} \le I_{\mathrm{z}}`,
+  },
+  "Iz": {
+    f: "I_z = I_z,tabel · k_t · k_s · …",
+    tex: String.raw`I_{\mathrm{z}} = I_{\mathrm{z,tabel}} \cdot k_{\mathrm{t}} \cdot k_{\mathrm{s}} \cdots`,
+  },
+  "betingelser": {
+    f: "I_B ≤ I_n ≤ I_z   og   I_2 ≤ 1,45 · I_z",
+    tex: String.raw`I_{\mathrm{B}} \le I_{\mathrm{n}} \le I_{\mathrm{z}} \qquad I_2 \le 1{,}45 \cdot I_{\mathrm{z}}`,
+  },
+  "kS": {
+    f: "I²t ≤ k² · S²   ·   t = (k · S / I)²",
+    tex: String.raw`I^2 t \le k^2 \cdot S^2 \qquad t = \left(\frac{k \cdot S}{I}\right)^2`,
+  },
+  "spfald": {
+    f: "ΔU = b · I · L · (ρ/S · cos φ + x · sin φ)",
+    tex: String.raw`\Delta U = b \cdot I \cdot L \cdot \left(\frac{\rho}{S} \cos\varphi + x \sin\varphi\right)`,
+  },
+  "startstrom": {
+    f: "I_start ≈ (5…8) · I_1/1",
+    tex: String.raw`I_{\mathrm{start}} \approx (5 \ldots 8) \cdot I_{1/1}`,
+  },
+  "fuldlast": {
+    f: "I_1/1 = P / (√3 · U · cos φ · η)",
+    tex: String.raw`I_{1/1} = \frac{P}{\sqrt{3} \cdot U \cdot \cos\varphi \cdot \eta}`,
+  },
+  "ydstart": {
+    f: "I_start,Y ≈ I_start,Δ / 3",
+    tex: String.raw`I_{\mathrm{start,Y}} \approx \frac{I_{\mathrm{start},\Delta}}{3}`,
+  },
+  "cosphi": {
+    f: "cos φ = P / S",
+    tex: String.raw`\cos\varphi = \frac{P}{S}`,
+  },
+  "effekt": {
+    f: "S = √3 · U · I   ·   P = S · cos φ   ·   S² = P² + Q²",
+    tex: String.raw`S = \sqrt{3} \cdot U \cdot I \qquad P = S \cdot \cos\varphi \qquad S^2 = P^2 + Q^2`,
+  },
+  "energitab": {
+    f: "P_tab = 3 · I² · R   ·   E = P_tab · t",
+    tex: String.raw`P_{\mathrm{tab}} = 3 \cdot I^2 \cdot R \qquad E = P_{\mathrm{tab}} \cdot t`,
+  },
+  "uR": {
+    f: "u_R = P_k / S_n · 100 %   ·   R_T = u_R · U² / S_n",
+    tex: String.raw`u_{\mathrm{R}} = \frac{P_{\mathrm{k}}}{S_{\mathrm{n}}} \cdot 100\,\% \qquad R_{\mathrm{T}} = \frac{u_{\mathrm{R}} \cdot U^2}{S_{\mathrm{n}}}`,
+  },
+  "resistivitet": {
+    f: "R = ρ · L / S",
+    tex: String.raw`R = \frac{\rho \cdot L}{S}`,
+  },
+  "parallel": {
+    f: "I_z = n · I_z,1",
+    tex: String.raw`I_{\mathrm{z}} = n \cdot I_{\mathrm{z},1}`,
+  },
+  "forstefejl": {
+    f: "R_A · I_d ≤ 50 V",
+    tex: String.raw`R_{\mathrm{A}} \cdot I_{\mathrm{d}} \le 50\ \mathrm{V}`,
+  },
+  "relae": {
+    f: "t = TMS · 0,14 / ((I / I_s)^0,02 − 1)   (IEC normal invers)",
+    tex: String.raw`t = \frac{\mathrm{TMS} \cdot 0{,}14}{(I / I_{\mathrm{s}})^{0{,}02} - 1} \quad \text{(IEC normal invers)}`,
+  },
+  "petersen": {
+    f: "X_L = 1 / (3 · ω · C_0)   (fuld kompensering)",
+    tex: String.raw`X_{\mathrm{L}} = \frac{1}{3 \cdot \omega \cdot C_0} \quad \text{(fuld kompensering)}`,
+  },
+  "EPR": {
+    f: "U_E = I_E · Z_E",
+    tex: String.raw`U_{\mathrm{E}} = I_{\mathrm{E}} \cdot Z_{\mathrm{E}}`,
+  },
+  "symkomp": {
+    f: "I_k1 = √3 · c · U_n / |Z_1 + Z_2 + Z_0|",
+    tex: String.raw`I_{\mathrm{k1}} = \frac{\sqrt{3} \cdot c \cdot U_{\mathrm{n}}}{|Z_1 + Z_2 + Z_0|}`,
+  },
 };

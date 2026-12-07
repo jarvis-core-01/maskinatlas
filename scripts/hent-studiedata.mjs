@@ -1,20 +1,29 @@
-// Henter TM-formler, TM-begreber og stoftabeller fra Formelsamlingen (Claus' egen studieapp, som ikke er
+// Henter formler, begreber og stoftabeller fra Formelsamlingen (Claus' egen studieapp, som ikke er
 // offentlig) og gemmer et øjebliksbillede i src/data/studie/. Siden bygges kun ud fra de gemte filer, så
 // Cloudflare behøver ikke kunne nå appen. Kør det med appens adresse i FORMELSAMLINGEN:
 //
 //   FORMELSAMLINGEN=http://ADRESSE:PORT node scripts/hent-studiedata.mjs
 //
-// Kun TM-områder og TM-begreber kommer med. Tabeller med DS/HD 60364-værdier og alt fra El, ledelse osv. bliver
-// i appen. Kontrollér ændringerne med `git diff src/data/studie` og `npm run tjek` før de udgives.
+// Kun områderne og begreberne fra TM, Elektroteknik og automation kommer med. Formler og begreber, der bygger på
+// DS/HD 60364 (DS-håndbog 183), og alt fra ledelse osv. bliver i appen. Kontrollér ændringerne med
+// `git diff src/data/studie` og `npm run tjek`, før de udgives.
 import { mkdir, writeFile } from 'node:fs/promises';
 
 if (!process.env.FORMELSAMLINGEN) throw new Error('Sæt FORMELSAMLINGEN til Formelsamlingens adresse');
 const BASE = process.env.FORMELSAMLINGEN.replace(/\/$/, '');
 const UD = new URL('../src/data/studie/', import.meta.url);
 
-// Formelområder, der hører til TM-fagene (se semesterkortet i appen). "skib" er BM5/BM8 og ikke TM.
+// Formelområder på siden (se semesterkortet i appen). "skib" er BM5/BM8 og hører ikke til fagene her.
 const TM_OMR = ['termo', 'varme', 'strom', 'pumpe', 'komp', 'hyd', 'motor', 'damp', 'koel', 'vent', 'rens', 'styrke', 'mask', 'dyn', 'vedl', 'kem'];
-const TM_BEGREB_FAG = ['Centrifugalpumper', 'Hydraulik og pneumatik', 'Styrke og materialelære', 'Vedligeholdsteknik', 'Miljøteknik og renseanlæg'];
+const EL_OMR = ['elg', 'ac', 'elmas', 'inst']; // Elektroteknik (UV-vejl 140)
+const AUT_OMR = ['elek', 'reg']; // Procesanalyse og automation (UV-vejl 150)
+const OMR = [...TM_OMR, ...EL_OMR, ...AUT_OMR];
+const BEGREB_FAG = ['Centrifugalpumper', 'Hydraulik og pneumatik', 'Styrke og materialelære', 'Vedligeholdsteknik', 'Miljøteknik og renseanlæg', 'El-installation'];
+
+// DS/HD 60364 må ikke udgives (DS-håndbog 183 er ophavsretligt beskyttet): en formel, hvis kilde er standarden, bliver i appen.
+const fraDS = (f) => /DS\/HD|DS-håndbog/.test(f.kilde ?? '');
+// Formler, der ikke består scripts/tjek-formler.mjs, bliver i appen, til de er rettet dér. Id → hvad der er galt.
+const UDELADT = {};
 
 // Stoftabeller: kølemidler i mætningstabel fra -50 °C op til lige under kritisk punkt, vand for sig.
 const KOELEMIDLER = ['R717', 'R744', 'R134a', 'R290', 'R1234yf', 'R32', 'R600a'];
@@ -38,10 +47,47 @@ const RETTELSER = {
   'sm-Mind': (f) => {
     f.k = 'Indspændingsmomentet qL²/12 er 2/3 af det største moment ved simpel understøtning (qL²/8). Midt på bjælken er momentet qL²/24.';
   },
+  // Grænsen på 33 % er fra en tabel i DS/HD 60364-5-52, anneks E
+  'in-3h': (f) => {
+    f.k = '3. harmoniske fra de tre faser lægges sammen i nullederen. Er der mange af dem, kan nullederen blive den mest belastede leder, og så skal kablet dimensioneres efter nulstrømmen (DS/HD 60364-5-52, anneks E).';
+  },
+  // Henviste til en tabel, der kun findes i appen
+  'in-Ia': (f) => { f.kilde = 'EN 60898-1 (B, C, D)'; },
 };
 
+// Begreber, der gengiver en tabel fra DS/HD 60364, bliver i appen.
+const BEGREB_UDELADT = { tabel411: 'gengiver tabel 41.1 i DS/HD 60364-4-41' };
 // Begreber, hvor appens tekst ligger for tæt på kilden. Skal også rettes i appen, ligesom RETTELSER.
 const BEGREB_RETTELSER = {
+  // El-begreber, hvor appens tekst lå for tæt på IEC 60050/IEC 60269's definitioner
+  In: (b) => {
+    b.d = 'Den strøm, sikringen eller afbryderen er bygget til at føre hele tiden. Under de forhold, producenten angiver, bliver den ikke ødelagt af det. For en indstillelig afbryder er det den strøm, den er indstillet til.';
+  },
+  Ip: (b) => {
+    b.d = 'Den kortslutningsstrøm, kredsen selv ville drive, hvis sikringen ikke var der til at begrænse den. Den angives som effektivværdi, og det er den, man går ind med på x-aksen i sikringens kurver.';
+  },
+  udsat: (b) => {
+    b.d = 'Metal på materiellet, som man kan røre ved, og som er uden spænding i normal drift, fx et motorhus eller et tavleskab. Svigter isolationen, kan det komme under spænding, og derfor forbindes det til PE.';
+  },
+  fremmed: (b) => {
+    b.d = 'Metal, der ikke hører til el-installationen, men som kan føre et andet potential ind i bygningen, som regel jordens. Fx vand- og varmerør, ventilationskanaler og bygningsstål.';
+  },
+  // El-begreber med tabelværdier fra DS/HD 60364 (tabel 41.1, 43A og G.52.1)
+  udkoblingstid: (b) => {
+    b.d = 'Tiden fra fejlen opstår, til beskyttelsesudstyret har afbrudt forsyningen. Ved fejlbeskyttelse sætter DS/HD 60364-4-41 en grænse for den længste tid, og den er kortere for grupper end for forsyningskredse.';
+  },
+  Ia: (b) => {
+    b.d = 'Den strøm, der får beskyttelsesudstyret til at koble ud inden for den krævede udkoblingstid. For en sikring aflæses den i smeltekurven; for en RCD er den I_Δn.';
+  },
+  kfaktor: (b) => {
+    b.d = 'Konstant for lederen og isolationen, der angiver, hvor meget kortslutningsvarme lederen tåler fra driftstemperaturen op til den højeste temperatur, isolationen tåler. Den er større for kobber end for aluminium og større for XLPE end for PVC. Værdien slås op i standarden eller i kabelproducentens katalog.';
+  },
+  spfald: (b) => {
+    b.d = 'Spændingen, der går tabt i kablet ved belastning. DS/HD 60364-5-52 anbefaler en grænse for spændingsfaldet fra forsyningspunktet, og den er lavere for belysning end for anden brug.';
+  },
+  isolering: (b) => {
+    b.d = 'Isolationen bestemmer, hvor varm lederen må blive: PVC (termoplast) 70 °C i drift og XLPE/EPR (termohærdende) 90 °C. XLPE tåler også mere ved kortslutning, og derfor har et XLPE-kabel højere strømværdi og højere k.';
+  },
   // Appens tekst var næsten ordret DS/EN 13306's definition
   vedligehold: (b) => {
     b.d = 'Alt det tekniske og administrative arbejde, der holder et anlæg i stand til at gøre sit arbejde, eller som sætter det i stand igen efter en fejl. Målet er høj tilgængelighed og pålidelighed til de lavest mulige samlede omkostninger.';
@@ -50,10 +96,12 @@ const BEGREB_RETTELSER = {
 
 async function formler(data) {
   const omraader = data.areas
-    .filter((a) => TM_OMR.includes(a.id))
+    .filter((a) => OMR.includes(a.id))
     .map((a) => ({ id: a.id, navn: a.navn, gruppe: a.gruppe, sort: a.sort }));
+  const udeladt = data.formulas.filter((f) => OMR.includes(f.o) && (fraDS(f) || UDELADT[f.id]));
+  if (udeladt.length) console.log(`Bliver i appen: ${udeladt.map((f) => f.id).join(', ')}`);
   const liste = data.formulas
-    .filter((f) => TM_OMR.includes(f.o))
+    .filter((f) => OMR.includes(f.o) && !fraDS(f) && !UDELADT[f.id])
     .map((f) => ({
       id: f.id,
       o: f.o,
@@ -79,10 +127,15 @@ async function formler(data) {
 
 function begreber(data) {
   const b = data.begreber;
-  const fag = b.fag.filter((f) => TM_BEGREB_FAG.includes(f.navn));
+  // I rækkefølgen fra BEGREB_FAG (TM-fagene først, som på resten af siden)
+  const fag = BEGREB_FAG.map((navn) => {
+    const f = b.fag.find((x) => x.navn === navn);
+    if (!f) throw new Error(`Begrebsfaget "${navn}" findes ikke i appen`);
+    return f;
+  });
   const kat = new Set(fag.flatMap((f) => f.kat));
   const liste = b.begreber
-    .filter((x) => kat.has(x.kat))
+    .filter((x) => kat.has(x.kat) && !BEGREB_UDELADT[x.id])
     // kilden (k) er appens egne noter om, hvor teksten kommer fra, og kommer ikke med
     .map(({ id, kat, t, s, kort, d, f, u, se }) => ({ id, kat, t, s, kort, d, f, u, se }));
   for (const x of liste) BEGREB_RETTELSER[x.id]?.(x);

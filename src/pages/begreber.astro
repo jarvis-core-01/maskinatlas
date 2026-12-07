@@ -1,5 +1,5 @@
 ---
-// Begrebsordbog: TM-begreberne fra Formelsamlingen, grupperet efter fag og kategori.
+// Begrebsordbog: begreberne fra Formelsamlingen (TM-fagene og el-installation), grupperet efter fag og kategori.
 import katex from 'katex';
 import Base from '../layouts/Base.astro';
 import TilDinAi from '../components/TilDinAi.astro';
@@ -21,19 +21,22 @@ for (const b of begreber) {
 const formelHtml = (id: string) => begrebTex[id].tex.split(String.raw` \qquad `).map((d) => `<span class="bf">${tex(String.raw`\displaystyle ` + d)}</span>`).join('');
 
 // Symbolet: forkortelser (BEP, NPSH) og fodtegn efter _ opret, græske bogstaver som LaTeX.
-const GR: Record<string, string> = { η: 'eta', λ: 'lambda', ζ: 'zeta', φ: 'varphi', ν: 'nu', β: 'beta', π: 'pi', σ: 'sigma', τ: 'tau', ε: 'varepsilon', γ: 'gamma', θ: 'theta' };
+const GR: Record<string, string> = { η: 'eta', λ: 'lambda', ζ: 'zeta', φ: 'varphi', ν: 'nu', β: 'beta', π: 'pi', σ: 'sigma', τ: 'tau', ε: 'varepsilon', γ: 'gamma', θ: 'theta', κ: 'kappa', ρ: 'rho', ω: 'omega' };
+// Mellemrum i et symbol ("I_k min", "cos φ") skal ses og ikke forsvinde i \mathrm.
+const mrum = (x: string) => x.replace(/ /g, '\\ ');
 const symDel = (x: string) => {
   const [b, ...fod] = x.split('_');
-  const base = GR[b] ? '\\' + GR[b] : b.length > 1 ? `\\mathrm{${b}}` : b;
-  return fod.length ? `${base}_{\\mathrm{${fod.join(',')}}}` : base;
+  const base = GR[b] ? '\\' + GR[b] : b.length > 1 ? `\\mathrm{${mrum(b)}}` : b;
+  return fod.length ? `${base}_{\\mathrm{${mrum(fod.join(','))}}}` : base;
 };
-const symHtml = (s: string) => tex(s.split(', ').map(symDel).join(',\\ '));
+// Flere symboler skilles med ", " eller " / " (fx "I_cu / I_cn").
+const symHtml = (s: string) => tex(s.split(', ').map((d) => d.split(' / ').map(symDel).join('\\ /\\ ')).join(',\\ '));
 const katId = (kat: string) => 'kat-' + kat.toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'oe').replace(/å/g, 'aa').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 ---
-<Base title="Begreber" description="Ordbog over begreber i termiske maskiner og anlæg: pumper, hydraulik, styrkelære, vedligehold, renseanlæg og støj.">
-  <p class="label">Termiske maskiner og anlæg</p>
+<Base title="Begreber" description="Ordbog over begreber fra maskinmesterstudiet: pumper, hydraulik, styrkelære, vedligehold, renseanlæg, støj og el-installation.">
+  <p class="label">Ordbog</p>
   <h1>Begreber</h1>
-  <p class="lead">{begreber.length} begreber fra TM-fagene med definition, symbol, enhed og den formel eller regel, der hører til.</p>
+  <p class="lead">{begreber.length} begreber fra TM-fagene og el-installation med definition, symbol, enhed og den formel eller regel, der hører til.</p>
   <TilDinAi hvad="begreberne" fil="src/data/studie/begreber.json">
     Så bruger den de samme ord og symboler som her.
   </TilDinAi>

@@ -1,8 +1,25 @@
-// De ni fag i Termiske maskiner og anlæg (TM) med eksamensområderne fra UV-vejl 130 – Termiske maskiner og
-// anlæg E2026 (Fredericia Maskinmesterskole). Kun områdernes titler står her; underpunkterne er skolens tekst.
+// Fagene fra to undervisningsvejledninger på Fredericia Maskinmesterskole:
+// - Termiske maskiner og anlæg (TM): de ni fag med eksamensområderne fra UV-vejl 130, E2026.
+// - Elektroteknik: de syv fag fra UV-vejl 140, E2026. Kun BM5 har en liste over eksamensområder. På BM4, BM6
+//   og BM7 er emnerne overskrifterne i læringsmålene, og på BM6 og BM7 er læringsmålene samlet efter emne.
+// Kun titlerne står her; underpunkterne er skolens tekst.
 //
-// Hvert eksamensområde peger på det indhold på siden, der dækker det. Et område uden indhold vises som
+// Hvert område peger på det indhold på siden, der dækker det. Et område uden indhold vises som
 // "under opbygning". Id'erne kontrolleres ved build (src/lib/studie.ts), så et forkert id stopper bygget.
+export type Modul = 'TM' | 'El';
+export const moduler: Record<Modul, { navn: string; omraadeNavn: string; fodnote: string }> = {
+  TM: {
+    navn: 'Termiske maskiner og anlæg',
+    omraadeNavn: 'Eksamensområder',
+    fodnote: 'Eksamensområderne er fra skolens undervisningsvejledning (UV-vejl 130, E2026). Indholdet under dem er mit eget.',
+  },
+  El: {
+    navn: 'Elektroteknik',
+    omraadeNavn: 'Emner',
+    fodnote:
+      'Emnerne følger skolens undervisningsvejledning (UV-vejl 140, E2026). På BM5 er det eksamensområderne. På BM4, BM6 og BM7 er det overskrifterne i læringsmålene, og på BM6 og BM7 har jeg samlet læringsmålene efter emne. Indholdet under emnerne er mit eget.',
+  },
+};
 export interface Link { href: string; titel: string; type: string }
 export interface Eksamensomraade {
   titel: string;
@@ -17,13 +34,15 @@ export interface Fag {
   semestre: { sem: string; del?: string; ects: number }[];
   formelOmraader: string[];
   omraader: Eksamensomraade[];
+  modul: Modul;
 }
+type FagData = Omit<Fag, 'modul'>;
 
 const model = (slug: string, titel: string): Link => ({ href: `/modeller/${slug}/`, titel, type: '3D-model' });
 const note = (slug: string, titel: string): Link => ({ href: `/formler/${slug}/`, titel, type: 'Formelsamling' });
 const komponent = (id: string, titel: string): Link => ({ href: `/komponenter/${id}/`, titel, type: '3D-komponent' });
 
-export const fag: Fag[] = [
+const tm: FagData[] = [
   {
     slug: 'anlaeg-til-energiforsyning',
     navn: 'Anlæg til energiforsyning',
@@ -188,6 +207,131 @@ export const fag: Fag[] = [
     ],
   },
 ];
+
+// Elektroteknik (UV-vejl 140). Rækkefølgen følger vejledningen.
+const KORTSLUTNING = ['in-Ik3', 'in-Zkabel', 'in-ZQ', 'in-ZT', 'in-RT', 'in-XT', 'in-Zomregn', 'in-Zsum', 'in-ip', 'in-Sk'];
+const TRAFO_MAALING = ['em-trafoIn', 'em-uk', 'em-trafotab', 'in-ur', 'in-ZT', 'in-RT', 'in-XT', 'in-trafofald', 'in-trafoeta', 'in-trafoopt'];
+const el: FagData[] = [
+  {
+    slug: 'elektriske-beregninger',
+    navn: 'Elektriske beregninger',
+    semestre: [{ sem: 'BM4', ects: 9 }],
+    formelOmraader: ['elg', 'ac'],
+    omraader: [
+      {
+        titel: 'Jævnstrømskredsløb',
+        formler: ['eg-ohm', 'eg-P', 'eg-PR', 'eg-PU', 'eg-serie', 'eg-parallel', 'eg-deler', 'eg-kirch', 'eg-leder', 'eg-temp', 'eg-energi', 'eg-pris', 'eg-C', 'eg-EC', 'eg-RC', 'eg-afl', 'eg-EL', 'eg-RL', 'eg-batt'],
+        begreber: ['resistivitet'],
+      },
+      { titel: '1-faset vekselspænding og -strøm', formler: ['ac-eff', 'ac-XL', 'ac-XC', 'ac-Z', 'ac-cos', 'ac-res', 'ac-P1', 'ac-trekant', 'ac-Q'], begreber: ['effekt', 'cosphi'] },
+      { titel: '3-faset vekselspænding og -strøm', formler: ['ac-stjerne', 'ac-trekantI', 'ac-P3', 'ac-S3', 'ac-nul', 'ac-komp', 'ac-kompC'], begreber: ['effekt', 'cosphi', 'N'] },
+      { titel: 'Målinger i laboratoriet', formler: ['ek-maaleusik', 'ek-relfejl', 'ek-usiksum'] },
+    ],
+  },
+  {
+    slug: 'elektriske-maskiner',
+    navn: 'Elektriske maskiner',
+    semestre: [
+      { sem: 'BM4', ects: 2 },
+      { sem: 'BM5', ects: 7 },
+    ],
+    formelOmraader: ['elmas'],
+    omraader: [
+      { titel: 'Synkronmaskinen', formler: ['em-sync', 'em-gen'] },
+      { titel: '1-faset transformer', formler: ['em-trafo', 'em-trafoI', 'em-trafotab', 'in-ZT', 'in-RT', 'in-XT', 'in-ur', 'in-trafofald', 'in-trafoeta'], begreber: ['uk', 'uR'] },
+      { titel: 'Måling på 3-faset transformer', formler: TRAFO_MAALING, begreber: ['uk', 'uR'] },
+      { titel: 'Parallelkobling af 3-fasede transformere', formler: ['in-paraS', 'in-paraMax'], begreber: ['uk'] },
+      { titel: 'Roterende elektriske maskiner', formler: ['em-sync', 'em-slip', 'em-Pmotor', 'em-M', 'em-dcmotor', 'em-ie'] },
+      { titel: 'Synkrongenerator', formler: ['em-gen', 'ac-P3', 'ac-Q'], begreber: ['effekt', 'cosphi'] },
+      { titel: 'Kortslutningsmotor', formler: ['em-slip', 'em-Imotor', 'em-M', 'em-Mstart', 'em-motorstartI', 'ac-sd'], begreber: ['startstrom', 'fuldlast', 'ydstart'] },
+    ],
+  },
+  {
+    slug: 'relaeteknik',
+    navn: 'Relæteknik',
+    semestre: [{ sem: 'BM4', ects: 1 }],
+    formelOmraader: [],
+    omraader: [{ titel: 'Små styringer', formler: ['ac-sd'], begreber: ['kontaktor', 'motorvaern', 'ydstart'] }],
+  },
+  {
+    slug: 'elektroteknik-og-spaendingsfald',
+    navn: 'Elektroteknik og spændingsfald i distributionsanlæg',
+    semestre: [{ sem: 'BM5', ects: 5 }],
+    formelOmraader: ['ac', 'inst'],
+    omraader: [
+      { titel: 'Spændingstransienter og elektromagnetisk interferens' },
+      { titel: 'Solcelleanlæg' },
+      { titel: 'Frekvensomformer', formler: ['ek-ensret', 'ek-3fens', 'ek-ripple', 'ac-thd', 'em-vf', 'em-besp'], begreber: ['harmoniske'] },
+      {
+        titel: '3-fasede belastninger',
+        formler: ['ac-P3', 'ac-S3', 'ac-Q', 'ac-nul', 'in-ufald1', 'in-ufald3', 'in-tvaersnit', 'in-maxLufald', 'in-tab'],
+        begreber: ['effekt', 'cosphi', 'spfald', 'resistivitet', 'energitab'],
+      },
+    ],
+  },
+  {
+    slug: 'skibshovedfordelingsanlaeg',
+    navn: 'Skibshovedfordelingsanlæg',
+    semestre: [{ sem: 'BM5', ects: 1 }],
+    formelOmraader: [],
+    omraader: [{ titel: 'Skibshovedfordelingsanlæg', formler: ['in-isomodst'], begreber: ['TN', 'TT', 'IT', 'IMD', 'forstefejl', 'andenfejl'] }],
+  },
+  {
+    slug: 'elektriske-installationer',
+    navn: 'Elektriske installationer',
+    semestre: [
+      { sem: 'BM6', ects: 8 },
+      { sem: 'BM7', ects: 7 },
+    ],
+    formelOmraader: ['inst'],
+    omraader: [
+      { titel: 'Bekendtgørelser, standarder og autorisationskravet' },
+      { titel: 'Valg af materiel: kabler, sikringer og afbrydere', begreber: ['In', 'gG', 'aM', 'MCB', 'MCCB', 'lastadskiller', 'RCD', 'brydeevne', 'strombegr', 'isolering', 'lederm'] },
+      {
+        titel: 'Kablers strømværdi og belastning',
+        formler: ['in-IB', 'in-samtid', 'in-kabeltemp', 'in-3h'],
+        begreber: ['IB', 'Iz', 'betingelser', 'I2', 'korrektion', 'forlaegning', 'samtidighed', 'parallel', 'harmoniske'],
+      },
+      {
+        titel: 'Kortslutningsstrømme og kortslutningsbeskyttelse',
+        formler: KORTSLUTNING,
+        begreber: ['Ip', 'Ik', 'Ik3', 'Ikmin', 'stodstrom', 'kappa', 'DCled', 'cfaktor', 'Sk', 'Znet', 'uk', 'uR', 'RX', 'generatorfjern', 'kS', 'kfaktor', 'adiabatisk', 'I2t'],
+      },
+      { titel: 'Spændingsfald', formler: ['in-ufald1', 'in-ufald3', 'in-tvaersnit', 'in-maxLufald', 'in-motorstart', 'in-tab'], begreber: ['spfald', 'spaendingsdyk', 'resistivitet', 'energitab'] },
+      {
+        titel: 'Fejlbeskyttelse i TN, TT og IT',
+        formler: ['in-Ia', 'in-maxL', 'in-jord', 'in-RAmax'],
+        begreber: ['grundbeskyttelse', 'fejlbeskyttelse', 'automatiskafb', 'Zs', 'Ief', 'U0', 'UB', 'udsat', 'fremmed', 'Ia', 'udkoblingstid', 'RCD', 'TN', 'TT', 'IT', 'forstefejl', 'andenfejl', 'IMD'],
+      },
+      { titel: 'Jording og potentialudligning', formler: ['in-jordspyd', 'in-jordbaand'], begreber: ['PE', 'PEN', 'N', 'RA', 'hovedjord', 'jordingsleder', 'potentialudligning', 'supplerende', 'udligningsleder'] },
+      { titel: 'Fasekompensering', formler: ['ac-komp', 'ac-kompC', 'in-IC', 'in-trin', 'in-resharm'], begreber: ['cosphi', 'effekt'] },
+      { titel: 'Installation til motorer og maskiner', formler: ['em-Imotor', 'em-motorstartI', 'ac-sd', 'in-motorstart'], begreber: ['startstrom', 'fuldlast', 'motorvaern', 'kontaktor', 'ydstart'] },
+      { titel: 'Tavler', formler: ['in-tyngde'], begreber: ['forsyning'] },
+      { titel: 'Selektivitet', formler: ['in-selekt'], begreber: ['selektivitet', 'smeltetid', 'virtueltid', 'lysbuetid', 'brydetid', 'I2ts', 'I2ta', 'I2tL', 'Ic'] },
+      { titel: 'Afprøvning og idriftsættelse', formler: ['in-isomodst'], begreber: ['RCD', 'RA', 'Ik'] },
+      { titel: 'Maskinsikkerhed: elektrisk udstyr på maskiner' },
+    ],
+  },
+  {
+    slug: 'forsyningsanlaeg',
+    navn: 'Forsyningsanlæg',
+    semestre: [{ sem: 'BM7', ects: 5 }],
+    formelOmraader: ['inst'],
+    omraader: [
+      { titel: 'Produktions-, transmissions- og distributionsanlæg' },
+      { titel: 'Bekendtgørelser om sikkerhed ved elektriske anlæg' },
+      { titel: 'Valg af distributionstransformer og paralleldrift', formler: ['em-trafovalg', 'em-trafoIn', 'em-uk', 'in-paraS', 'in-paraMax', 'in-trafofald', 'in-trafoeta', 'in-trafoopt'], begreber: ['uk'] },
+      { titel: 'Kabler i distributionsnettet', formler: ['in-IB', 'in-ufald3', 'in-tvaersnit', ...KORTSLUTNING], begreber: ['Iz', 'spfald', 'kS', 'kfaktor', 'adiabatisk'] },
+      { titel: 'Beskyttelse af distributionstransformere og relæindstilling', formler: ['in-SM', 'in-relae', 'in-IDMT'], begreber: ['HSP', 'relae', 'CT'] },
+      { titel: 'Selektivitet i distributionsnettet', formler: ['in-selekt', 'in-IDMT'], begreber: ['selektivitet', 'relae'] },
+      { titel: 'Måletransformere', formler: ['in-SM', 'in-SpT'], begreber: ['CT'] },
+      { titel: 'Jording i højspændingsanlæg', formler: ['in-IE', 'in-petersen', 'in-UE', 'in-UEkrav'], begreber: ['jordslutning', 'petersen', 'symkomp', 'EPR', 'UB'] },
+      { titel: 'Kobling og jording i højspændingsanlæg' },
+    ],
+  },
+];
+
+export const fag: Fag[] = [...tm.map((f) => ({ ...f, modul: 'TM' as const })), ...el.map((f) => ({ ...f, modul: 'El' as const }))];
 
 /**
  * Link til et fag ud fra dets navn. Modeller, komponenter og noter skriver faget med samme navn som her,

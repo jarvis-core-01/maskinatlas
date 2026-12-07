@@ -32,9 +32,1191 @@
     "Spildevand",
     "Støj"
    ]
+  },
+  {
+   "navn": "El-installation",
+   "kat": [
+    "Sikringer og afbrydere",
+    "Kortslutning",
+    "Fejlbeskyttelse",
+    "Net og jording",
+    "Kabler og belastning",
+    "Motor og drift",
+    "Højspænding"
+   ]
   }
  ],
  "begreber": [
+  {
+   "id": "In",
+   "kat": "Sikringer og afbrydere",
+   "t": "Mærkestrøm",
+   "s": "I_n",
+   "kort": "det sikringen kan føre konstant",
+   "d": "Den strøm, sikringen eller afbryderen er bygget til at føre hele tiden. Under de forhold, producenten angiver, bliver den ikke ødelagt af det. For en indstillelig afbryder er det den strøm, den er indstillet til.",
+   "u": "A",
+   "se": [
+    "IB",
+    "Iz",
+    "betingelser"
+   ]
+  },
+  {
+   "id": "gG",
+   "kat": "Sikringer og afbrydere",
+   "t": "gG-sikring",
+   "s": "gG",
+   "kort": "sikring mod overlast og kortslutning",
+   "d": "Smeltesikring til fuld-område-beskyttelse af kabler og ledninger: den kan bryde alle strømme fra den mindste smeltestrøm op til brydeevnen, så den beskytter både mod overbelastning og kortslutning.",
+   "se": [
+    "aM",
+    "I2",
+    "smeltetid"
+   ]
+  },
+  {
+   "id": "aM",
+   "kat": "Sikringer og afbrydere",
+   "t": "aM-sikring",
+   "s": "aM",
+   "kort": "motorsikring, kun kortslutning",
+   "d": "Delområde-sikring (motorsikring): den bryder kun strømme over et vist multiplum af mærkestrømmen og beskytter derfor kun mod kortslutning. Overbelastning skal klares af fx et motorværn.",
+   "se": [
+    "gG"
+   ]
+  },
+  {
+   "id": "smeltetid",
+   "kat": "Sikringer og afbrydere",
+   "t": "Smeltetid (virtuel)",
+   "s": "t_vs",
+   "kort": "til tråden er smeltet",
+   "d": "Tiden fra kortslutningen opstår, til sikringens smeltetråd er smeltet (pre-arcing). Katalogernes tid/strøm-kurver viser den virtuelle smeltetid t_vs = I²t_s / I_p². Lysbuetiden kommer oven i.",
+   "f": "t_vs = I²t_s / I_p²",
+   "u": "s",
+   "se": [
+    "virtueltid",
+    "lysbuetid",
+    "I2ts"
+   ]
+  },
+  {
+   "id": "virtueltid",
+   "kat": "Sikringer og afbrydere",
+   "t": "Virtuel tid",
+   "s": "t_v",
+   "kort": "I²t divideret med I²",
+   "d": "En regnetid: en I²t-værdi divideret med kvadratet på den prospektive strøm. Den gør det muligt at aflæse tid og I²t i samme kurve, selv om strømmen i virkeligheden ikke er konstant.",
+   "f": "t_v = I²t / I_p²",
+   "u": "s",
+   "se": [
+    "smeltetid"
+   ]
+  },
+  {
+   "id": "lysbuetid",
+   "kat": "Sikringer og afbrydere",
+   "t": "Lysbuetid",
+   "s": "t_L",
+   "kort": "til lysbuen er slukket",
+   "d": "Tiden fra smeltetråden er smeltet, til lysbuen i sikringen er slukket og strømmen er afbrudt. Op til ca. 20·I_n er den uden betydning, ved store kortslutningsstrømme udgør den en stor del af brydetiden.",
+   "u": "s",
+   "se": [
+    "brydetid",
+    "I2tL"
+   ]
+  },
+  {
+   "id": "brydetid",
+   "kat": "Sikringer og afbrydere",
+   "t": "Brydetid",
+   "kort": "smeltetid + lysbuetid",
+   "d": "Sikringens samlede tid fra fejlen opstår, til strømmen er afbrudt: smeltetid + lysbuetid.",
+   "f": "t_bryde = t_s + t_L",
+   "u": "s",
+   "se": [
+    "smeltetid",
+    "lysbuetid",
+    "udkoblingstid"
+   ]
+  },
+  {
+   "id": "I2t",
+   "kat": "Sikringer og afbrydere",
+   "t": "Energigennemstrømning (Joule-integral)",
+   "s": "I²t",
+   "kort": "varmen kortslutningen afsætter",
+   "d": "Integralet af strømmen i anden over tiden – et mål for den varme, kortslutningen afsætter i kablet. Ved konstant strøm er I²t = I²·t. Kablet tåler kortslutningen, når I²t ≤ k²S².",
+   "f": "I²t = ∫ i² dt",
+   "u": "A²s",
+   "se": [
+    "I2ts",
+    "I2ta",
+    "kS"
+   ]
+  },
+  {
+   "id": "I2ts",
+   "kat": "Sikringer og afbrydere",
+   "t": "Smelteintegral",
+   "s": "I²t_s",
+   "kort": "energi til at smelte tråden",
+   "d": "Den energi (I²t), der skal til for at smelte sikringens smeltetråd. Ved en given strøm er den I_k² · t_vs. Tabellerne angiver den mindste værdi ved 1 ms og 4 ms.",
+   "f": "I²t_s = I_k² · t_vs",
+   "u": "A²s",
+   "se": [
+    "I2ta",
+    "smeltetid",
+    "selektivitet"
+   ]
+  },
+  {
+   "id": "I2ta",
+   "kat": "Sikringer og afbrydere",
+   "t": "Totalintegral",
+   "s": "I²t_a",
+   "kort": "samlet energi gennem sikringen",
+   "d": "Den samlede energi, sikringen lukker igennem under hele brydningen: smelteenergi + lysbueenergi. Afhænger af spændingen – brug 400 V-kolonnen i et 400 V-net. Skolens metode: t ≥ 0,1 s → I²·t; 0,01–0,1 s → I²·t + (I²t_a − I²t_s); under kurven → I²t_a fra tabellen.",
+   "f": "I²t_a = I²t_s + I²t_L",
+   "u": "A²s",
+   "se": [
+    "I2ts",
+    "I2tL",
+    "kS"
+   ]
+  },
+  {
+   "id": "I2tL",
+   "kat": "Sikringer og afbrydere",
+   "t": "Lysbueenergi",
+   "s": "I²t_L",
+   "kort": "energi mens lysbuen brænder",
+   "d": "Den energi, der går igennem, mens lysbuen brænder i sikringen. Regnes som tabellens totalintegral minus det mindste smelteintegral (1 ms). Uden betydning, når smeltetiden er over 0,1 s.",
+   "f": "I²t_L = I²t_a − I²t_s(1 ms)",
+   "u": "A²s",
+   "se": [
+    "I2ta",
+    "lysbuetid"
+   ]
+  },
+  {
+   "id": "Ic",
+   "kat": "Sikringer og afbrydere",
+   "t": "Gennemsluppet spidsstrøm (cut-off)",
+   "s": "I_c",
+   "kort": "højeste strøm sikringen lukker igennem",
+   "d": "Den højeste øjebliksværdi strømmen når, før en strømbegrænsende sikring har afbrudt. Aflæses i strømbegrænsningsdiagrammet ud fra den prospektive kortslutningsstrøm. Opgaver kalder den ofte »stødstrømmen«.",
+   "u": "A (spidsværdi)",
+   "se": [
+    "strombegr",
+    "stodstrom",
+    "Ip"
+   ]
+  },
+  {
+   "id": "strombegr",
+   "kat": "Sikringer og afbrydere",
+   "t": "Strømbegrænsning",
+   "kort": "sikringen stopper strømmen før toppen",
+   "d": "Ved store kortslutningsstrømme smelter sikringen så hurtigt, at strømmen aldrig når sin naturlige spidsværdi (stødstrømmen). Det skåner kabler, skinner og efterfølgende udstyr.",
+   "se": [
+    "Ic",
+    "stodstrom"
+   ]
+  },
+  {
+   "id": "brydeevne",
+   "kat": "Sikringer og afbrydere",
+   "t": "Brydeevne",
+   "s": "I_cu / I_cn",
+   "kort": "største strøm der kan afbrydes",
+   "d": "Den største prospektive kortslutningsstrøm, sikringen eller afbryderen kan afbryde sikkert. Skal være mindst lige så stor som I_k3 maks på stedet. NH-sikringer: typisk 120 kA, NEOZED: 50 kA.",
+   "u": "kA",
+   "se": [
+    "Ik3",
+    "Ip"
+   ]
+  },
+  {
+   "id": "selektivitet",
+   "kat": "Sikringer og afbrydere",
+   "t": "Selektivitet",
+   "kort": "kun nærmeste beskyttelse kobler ud",
+   "d": "Kun det beskyttelsesudstyr, der er nærmest fejlen, kobler ud – resten af anlægget bliver ved med at køre. For to sikringer i serie: forsikringens smelte-I²t skal være større end eftersikringens total-I²t. gG-sikringer er selektive ved mærkestrømsforhold 1:1,6 (Siemens: 1:1,25 op til 400 V).",
+   "se": [
+    "I2ts",
+    "I2ta"
+   ]
+  },
+  {
+   "id": "udkoblingstid",
+   "kat": "Sikringer og afbrydere",
+   "t": "Udkoblingstid",
+   "kort": "til forsyningen er afbrudt",
+   "d": "Tiden fra fejlen opstår, til beskyttelsesudstyret har afbrudt forsyningen. Ved fejlbeskyttelse sætter DS/HD 60364-4-41 en grænse for den længste tid, og den er kortere for grupper end for forsyningskredse.",
+   "u": "s",
+   "se": [
+    "Ia"
+   ]
+  },
+  {
+   "id": "I2",
+   "kat": "Sikringer og afbrydere",
+   "t": "Sikker udløsestrøm",
+   "s": "I_2",
+   "kort": "strøm der sikkert udløser",
+   "d": "Den strøm, der med sikkerhed får beskyttelsesudstyret til at koble ud inden for den konventionelle tid (1–2 timer). gG ≥ 16 A: I_2 = 1,6·I_n. Automatsikring (EN 60898): I_2 = 1,45·I_n.",
+   "f": "I_2 ≤ 1,45 · I_z",
+   "u": "A",
+   "se": [
+    "betingelser",
+    "Iz"
+   ]
+  },
+  {
+   "id": "Ia",
+   "kat": "Sikringer og afbrydere",
+   "t": "Udløsestrøm for fejlbeskyttelse",
+   "s": "I_a",
+   "kort": "strøm der udløser til tiden",
+   "d": "Den strøm, der får beskyttelsesudstyret til at koble ud inden for den krævede udkoblingstid. For en sikring aflæses den i smeltekurven; for en RCD er den I_Δn.",
+   "f": "Z_s · I_a ≤ U_0",
+   "u": "A",
+   "se": [
+    "Zs",
+    "Ief",
+    "udkoblingstid"
+   ]
+  },
+  {
+   "id": "MCB",
+   "kat": "Sikringer og afbrydere",
+   "t": "Automatsikring (MCB)",
+   "kort": "automatsikring B, C, D",
+   "d": "Minikredsbryder med termisk udløser (overbelastning) og magnetisk udløser (kortslutning). Karakteristikken angiver, hvornår den magnetiske del slår til: B 3–5·I_n, C 5–10·I_n, D 10–20·I_n.",
+   "se": [
+    "MCCB",
+    "I2"
+   ]
+  },
+  {
+   "id": "MCCB",
+   "kat": "Sikringer og afbrydere",
+   "t": "Kredsbryder (MCCB)",
+   "kort": "stor afbryder i støbt hus",
+   "d": "Større effektafbryder i støbt hus (fx ABB Tmax XT) med indstillelige udløsere. Bruges til forsyninger og store afgange. Dens I²t (specific let-through energy) aflæses i producentens kurver.",
+   "se": [
+    "MCB",
+    "I2t"
+   ]
+  },
+  {
+   "id": "lastadskiller",
+   "kat": "Sikringer og afbrydere",
+   "t": "Lastadskiller (sikringslastafbryder)",
+   "kort": "afbryder med sikringer",
+   "d": "Kombineret skillested og afbryder med indbyggede sikringer. Kan slutte og bryde belastningsstrøm; kortslutningen klares af sikringerne.",
+   "se": [
+    "gG"
+   ]
+  },
+  {
+   "id": "RCD",
+   "kat": "Sikringer og afbrydere",
+   "t": "Fejlstrømsafbryder (RCD)",
+   "s": "I_Δn",
+   "kort": "kobler ud ved fejlstrøm til jord",
+   "d": "Afbryder, der måler forskellen mellem strømmen ud og ind (fejlstrøm til jord) og kobler ud, når den overstiger mærkeudløsestrømmen I_Δn (fx 30 mA). Må ikke bruges i TN-C-systemer.",
+   "u": "A",
+   "se": [
+    "TT",
+    "Ia"
+   ]
+  },
+  {
+   "id": "Ip",
+   "kat": "Kortslutning",
+   "t": "Prospektiv kortslutningsstrøm",
+   "s": "I_p",
+   "kort": "strømmen uden sikring (effektivværdi)",
+   "d": "Den kortslutningsstrøm, kredsen selv ville drive, hvis sikringen ikke var der til at begrænse den. Den angives som effektivværdi, og det er den, man går ind med på x-aksen i sikringens kurver.",
+   "u": "A (effektivværdi)",
+   "se": [
+    "Ik",
+    "Ic"
+   ]
+  },
+  {
+   "id": "Ik",
+   "kat": "Kortslutning",
+   "t": "Kortslutningsstrøm",
+   "s": "I_k",
+   "kort": "strøm ved kortslutning",
+   "d": "Den strøm, der løber ved en kortslutning et bestemt sted i anlægget – bestemt af spændingen og impedansen fra kilden til fejlstedet. Beregnes både som største (I_k3 maks) og mindste (I_k min) værdi.",
+   "f": "I_k = c · U / (√3 · Z_k)",
+   "u": "A",
+   "se": [
+    "Ik3",
+    "Ikmin",
+    "Ip",
+    "cfaktor"
+   ]
+  },
+  {
+   "id": "Ik3",
+   "kat": "Kortslutning",
+   "t": "Største kortslutningsstrøm (3-polet)",
+   "s": "I_k3 maks",
+   "kort": "størst – til brydeevne og I²t",
+   "d": "Strømmen ved en symmetrisk 3-polet kortslutning lige efter beskyttelsesudstyret, regnet med c_max og kolde ledere. Bruges til at kontrollere brydeevne, kortslutningsholdbarhed og I²t ved kablets start.",
+   "u": "A",
+   "se": [
+    "Ik",
+    "brydeevne",
+    "Ikmin"
+   ]
+  },
+  {
+   "id": "Ikmin",
+   "kat": "Kortslutning",
+   "t": "Mindste kortslutningsstrøm",
+   "s": "I_k min",
+   "kort": "mindst – til udkobling og kabel",
+   "d": "Den mindste strøm ved en kortslutning i kablets fjerneste ende (ofte 1-polet til N eller PE), regnet med c_min og varme ledere. Bruges til at kontrollere, at sikringen når at koble ud, og at kablet tåler kortslutningen (t ≤ (k·S/I)²).",
+   "u": "A",
+   "se": [
+    "Ik",
+    "kS",
+    "Ief"
+   ]
+  },
+  {
+   "id": "stodstrom",
+   "kat": "Kortslutning",
+   "t": "Stødstrøm",
+   "s": "i_s",
+   "kort": "højeste øjebliksværdi uden begrænsning",
+   "d": "Kortslutningsstrømmens største øjebliksværdi i første halvperiode, når intet begrænser den. Den indeholder et DC-led og er derfor større end √2·I_k. Med en strømbegrænsende sikring når strømmen kun op til I_c – derfor kaldes I_c også stødstrømmen i opgaverne.",
+   "f": "i_s = κ · √2 · I_k",
+   "u": "A (spidsværdi)",
+   "se": [
+    "kappa",
+    "DCled",
+    "Ic"
+   ]
+  },
+  {
+   "id": "kappa",
+   "kat": "Kortslutning",
+   "t": "Stødfaktor",
+   "s": "κ",
+   "kort": "stødstrøm / (√2 · I_k)",
+   "d": "Forholdet mellem stødstrømmen og √2·I_k. Afhænger af R/X-forholdet i kortslutningskredsen: 1,02 ved ren modstand, op mod 2 ved ren reaktans.",
+   "f": "κ = 1,02 + 0,98 · e^(−3R/X)",
+   "se": [
+    "stodstrom",
+    "DCled"
+   ]
+  },
+  {
+   "id": "DCled",
+   "kat": "Kortslutning",
+   "t": "DC-led",
+   "kort": "jævnstrømsdel der hæver første top",
+   "d": "Den aftagende jævnstrømsdel, kortslutningsstrømmen får, hvis fejlen opstår, mens spændingen er tæt på nul. Den får første spids til at blive op til ca. dobbelt så høj som den stationære spids. Strømbegrænsningsdiagrammet viser spidsen med og uden DC-led.",
+   "se": [
+    "stodstrom",
+    "kappa"
+   ]
+  },
+  {
+   "id": "cfaktor",
+   "kat": "Kortslutning",
+   "t": "Spændingsfaktor",
+   "s": "c",
+   "kort": "tillæg for spændingsvariation",
+   "d": "Faktor, der tager højde for spændingsvariationer i nettet. Lavspænding: c_max = 1,05 (tolerance +6 %) eller 1,10 (+10 %) ved største kortslutningsstrøm, c_min = 0,95 ved mindste.",
+   "se": [
+    "Ik",
+    "Ik3",
+    "Ikmin"
+   ]
+  },
+  {
+   "id": "Sk",
+   "kat": "Kortslutning",
+   "t": "Kortslutningseffekt",
+   "s": "S_k",
+   "kort": "nettets styrke",
+   "d": "Nettets »styrke« i et punkt: produktet af spændingen og kortslutningsstrømmen. Netselskabet opgiver den ofte for at give netimpedansen.",
+   "f": "S_k = √3 · U · I_k   ·   Z_net = c · U² / S_k",
+   "u": "VA (MVA)",
+   "se": [
+    "Znet"
+   ]
+  },
+  {
+   "id": "Znet",
+   "kat": "Kortslutning",
+   "t": "Netimpedans",
+   "s": "Z_net",
+   "kort": "impedans foran installationen",
+   "d": "Impedansen i det forsyningsnet, der ligger før installationen (transformer og net foran). Den første del af kortslutningsimpedansen.",
+   "u": "Ω",
+   "se": [
+    "Sk",
+    "Zs",
+    "uk"
+   ]
+  },
+  {
+   "id": "uk",
+   "kat": "Kortslutning",
+   "t": "Kortslutningsspænding (transformer)",
+   "s": "u_k",
+   "kort": "transformerens kortslutningsspænding",
+   "d": "Den spænding i procent af mærkespændingen, der skal til for at drive mærkestrømmen gennem den kortsluttede transformer. Jo mindre u_k, jo større kortslutningsstrøm.",
+   "f": "Z_T = u_k · U² / S_n",
+   "u": "%",
+   "se": [
+    "Znet",
+    "Ik3"
+   ]
+  },
+  {
+   "id": "generatorfjern",
+   "kat": "Kortslutning",
+   "t": "Generatorfjern kortslutning",
+   "kort": "AC-strømmen aftager ikke",
+   "d": "Kortslutning så langt fra generatorerne, at AC-delen af strømmen ikke aftager under fejlen – det normale i en installation forsynet fra en transformer. Så er I_k'' = I_k.",
+   "se": [
+    "Ik"
+   ]
+  },
+  {
+   "id": "fejlbeskyttelse",
+   "kat": "Fejlbeskyttelse",
+   "t": "Fejlbeskyttelse",
+   "kort": "mod stød ved isolationsfejl",
+   "d": "Beskyttelse mod elektrisk stød ved en isolationsfejl, så udsatte ledende dele ikke bliver farlige at røre (tidl. beskyttelse mod indirekte berøring). Normalt opnået ved automatisk afbrydelse af forsyningen.",
+   "se": [
+    "grundbeskyttelse",
+    "automatiskafb",
+    "Zs"
+   ]
+  },
+  {
+   "id": "grundbeskyttelse",
+   "kat": "Fejlbeskyttelse",
+   "t": "Grundbeskyttelse",
+   "kort": "mod at røre spændingsførende dele",
+   "d": "Beskyttelse mod at røre spændingsførende dele under normal drift – fx isolation, kapsling og afskærmning (tidl. beskyttelse mod direkte berøring).",
+   "se": [
+    "fejlbeskyttelse"
+   ]
+  },
+  {
+   "id": "automatiskafb",
+   "kat": "Fejlbeskyttelse",
+   "t": "Automatisk afbrydelse af forsyningen",
+   "kort": "fejlen kobles ud hurtigt nok",
+   "d": "Beskyttelsesmetoden, hvor overstrømsudstyr eller RCD kobler fejlen ud så hurtigt, at berøringsspændingen ikke når at blive farlig. Kræver, at fejlstrømmen er stor nok til at nå udkoblingstiden.",
+   "se": [
+    "fejlbeskyttelse",
+    "Zs"
+   ]
+  },
+  {
+   "id": "Zs",
+   "kat": "Fejlbeskyttelse",
+   "t": "Fejlsløjfeimpedans",
+   "s": "Z_s",
+   "kort": "impedans i hele fejlsløjfen",
+   "d": "Impedansen i hele fejlsløjfen ved en fejl mellem fase og PE: strømkilden, faselederen frem til fejlstedet og beskyttelseslederen tilbage. I TN-systemer skal Z_s · I_a ≤ U_0.",
+   "f": "Z_s · I_a ≤ U_0",
+   "u": "Ω",
+   "se": [
+    "Ia",
+    "Ief",
+    "U0"
+   ]
+  },
+  {
+   "id": "Ief",
+   "kat": "Fejlbeskyttelse",
+   "t": "Fejlstrøm (fase–PE)",
+   "s": "I_ef",
+   "kort": "strøm ved fejl fase–PE",
+   "d": "Strømmen ved en isolationsfejl mellem en faseleder og PE/udsat ledende del. Den mindste værdi (fejl i kablets fjerneste ende) skal være mindst I_a, ellers kobler sikringen ikke ud til tiden.",
+   "f": "I_ef ≈ c · U_0 / Z_s  ≥  I_a",
+   "u": "A",
+   "se": [
+    "Zs",
+    "Ia"
+   ]
+  },
+  {
+   "id": "U0",
+   "kat": "Fejlbeskyttelse",
+   "t": "Spænding mod jord",
+   "s": "U_0",
+   "kort": "fase mod jord, 230 V",
+   "d": "Den nominelle spænding mellem fase og jord. I et dansk 400 V-net er U_0 = 230 V.",
+   "u": "V",
+   "se": [
+    "Zs"
+   ]
+  },
+  {
+   "id": "udsat",
+   "kat": "Fejlbeskyttelse",
+   "t": "Udsat ledende del",
+   "kort": "metal på materiellet, til PE",
+   "d": "Metal på materiellet, som man kan røre ved, og som er uden spænding i normal drift, fx et motorhus eller et tavleskab. Svigter isolationen, kan det komme under spænding, og derfor forbindes det til PE.",
+   "se": [
+    "fremmed",
+    "PE"
+   ]
+  },
+  {
+   "id": "fremmed",
+   "kat": "Fejlbeskyttelse",
+   "t": "Fremmed ledende del",
+   "kort": "rør og stål udefra",
+   "d": "Metal, der ikke hører til el-installationen, men som kan føre et andet potential ind i bygningen, som regel jordens. Fx vand- og varmerør, ventilationskanaler og bygningsstål.",
+   "se": [
+    "udsat",
+    "potentialudligning"
+   ]
+  },
+  {
+   "id": "UB",
+   "kat": "Fejlbeskyttelse",
+   "t": "Berøringsspænding",
+   "s": "U_B",
+   "kort": "spænding man kan få ved en fejl",
+   "d": "Spændingen mellem to dele, der kan berøres samtidig, under en fejl. Grænsen for vedvarende berøring er 50 V a.c. – derfor kravet R_A · I_Δn ≤ 50 V i TT-systemer.",
+   "u": "V",
+   "se": [
+    "TT",
+    "RA"
+   ]
+  },
+  {
+   "id": "potentialudligning",
+   "kat": "Fejlbeskyttelse",
+   "t": "Beskyttende potentialudligning",
+   "kort": "fremmede dele til hovedjord",
+   "d": "Forbindelse af fremmede ledende dele (vand, varme, bygningsstål) til hovedjordklemmen, så der ikke opstår farlige spændingsforskelle i bygningen.",
+   "se": [
+    "supplerende",
+    "hovedjord"
+   ]
+  },
+  {
+   "id": "supplerende",
+   "kat": "Fejlbeskyttelse",
+   "t": "Supplerende beskyttende potentialudligning",
+   "kort": "ekstra udligning lokalt",
+   "d": "Ekstra udligningsforbindelser mellem alle samtidig berørbare dele i et område. Bruges, når udkoblingstiden ikke kan overholdes.",
+   "se": [
+    "potentialudligning",
+    "udkoblingstid"
+   ]
+  },
+  {
+   "id": "TN",
+   "kat": "Net og jording",
+   "t": "TN-system",
+   "kort": "nulpunkt jordet, PE til nulpunkt",
+   "d": "Systemjording, hvor transformerens nulpunkt er jordet, og de udsatte ledende dele er forbundet til dette punkt via PE (TN-S), PEN (TN-C) eller først PEN og så PE + N (TN-C-S). En fejl giver en stor fejlstrøm, så overstrømsudstyr kan klare fejlbeskyttelsen.",
+   "se": [
+    "TT",
+    "IT",
+    "PEN",
+    "Zs"
+   ]
+  },
+  {
+   "id": "TT",
+   "kat": "Net og jording",
+   "t": "TT-system",
+   "kort": "egen jordelektrode, kræver RCD",
+   "d": "Systemjording, hvor transformerens nulpunkt er jordet, og installationens udsatte ledende dele har deres egen, separate jordelektrode. Fejlstrømmen går gennem jorden og er lille, så der kræves normalt RCD.",
+   "f": "R_A · I_Δn ≤ 50 V",
+   "se": [
+    "TN",
+    "IT",
+    "RCD",
+    "RA"
+   ]
+  },
+  {
+   "id": "IT",
+   "kat": "Net og jording",
+   "t": "IT-system",
+   "kort": "isoleret fra jord",
+   "d": "Systemjording, hvor forsyningen er isoleret fra jord (eller jordet over en stor impedans). Første fejl giver kun en lille strøm, så driften kan fortsætte – men den skal meldes af en isolationsovervågning og rettes, før en anden fejl opstår.",
+   "se": [
+    "TN",
+    "TT"
+   ]
+  },
+  {
+   "id": "PE",
+   "kat": "Net og jording",
+   "t": "Beskyttelsesleder",
+   "s": "PE",
+   "kort": "beskyttelsesleder til jord",
+   "d": "Leder, der forbinder udsatte ledende dele med hovedjordklemmen, så fejlstrømmen har en vej tilbage. Tværsnittet vælges efter tabel 54.2 eller beregnes efter 543.1.2.",
+   "f": "S_PE = √(I²t) / k",
+   "se": [
+    "PEN",
+    "udsat",
+    "kS"
+   ]
+  },
+  {
+   "id": "PEN",
+   "kat": "Net og jording",
+   "t": "PEN-leder",
+   "s": "PEN",
+   "kort": "PE og N i én leder",
+   "d": "Leder, der samtidig er beskyttelsesleder (PE) og nulleder (N) – bruges i TN-C. Den fører driftsstrøm, så en RCD kan ikke bruges, og den må aldrig afbrydes.",
+   "se": [
+    "PE",
+    "N",
+    "TN"
+   ]
+  },
+  {
+   "id": "N",
+   "kat": "Net og jording",
+   "t": "Nulleder",
+   "s": "N",
+   "kort": "nulleder med driftsstrøm",
+   "d": "Leder forbundet til nulpunktet, som fører driftsstrøm tilbage fra enfasede forbrugere. Den er spændingsførende og må ikke bruges som beskyttelsesleder.",
+   "se": [
+    "PE",
+    "PEN"
+   ]
+  },
+  {
+   "id": "RA",
+   "kat": "Net og jording",
+   "t": "Jordelektrodemodstand",
+   "s": "R_A",
+   "kort": "modstand i jordelektroden",
+   "d": "Summen af modstanden i jordelektroden og beskyttelseslederen til de udsatte ledende dele i et TT-system.",
+   "f": "R_A · I_Δn ≤ 50 V",
+   "u": "Ω",
+   "se": [
+    "TT",
+    "RCD"
+   ]
+  },
+  {
+   "id": "hovedjord",
+   "kat": "Net og jording",
+   "t": "Hovedjordklemme",
+   "kort": "samlepunkt for jord og udligning",
+   "d": "Den klemme eller skinne, hvor jordingslederen, beskyttelseslederne og potentialudligningslederne samles.",
+   "se": [
+    "potentialudligning",
+    "PE"
+   ]
+  },
+  {
+   "id": "forsyning",
+   "kat": "Net og jording",
+   "t": "Forsyningskreds og gruppe",
+   "kort": "tavle-tilførsel vs. gruppe",
+   "d": "En forsyningskreds (stikledning) fører strøm frem til en tavle; en gruppe er en strømkreds fra tavlen ud til forbrugerne. Skelnet er vigtigt, fordi udkoblingstiden er 5 s for forsyningskredse (TN), men kortere for grupper.",
+   "se": []
+  },
+  {
+   "id": "IB",
+   "kat": "Kabler og belastning",
+   "t": "Dimensioneringsstrøm",
+   "s": "I_B",
+   "kort": "strømmen i normal drift",
+   "d": "Den strøm, kredsen skal føre under normal drift – belastningsstrømmen, evt. korrigeret med samtidighedsfaktor og udvidelsesfaktor.",
+   "f": "Betingelse 1: I_B ≤ I_n ≤ I_z",
+   "u": "A",
+   "se": [
+    "In",
+    "Iz",
+    "betingelser",
+    "samtidighed"
+   ]
+  },
+  {
+   "id": "Iz",
+   "kat": "Kabler og belastning",
+   "t": "Strømværdi (kablets)",
+   "s": "I_z",
+   "kort": "strøm kablet tåler konstant",
+   "d": "Den strøm, kablet kan føre konstant uden at blive varmere end tilladt – tabelværdien for forlægningsmåden ganget med korrektionsfaktorerne. Parallelle kabler: summen.",
+   "f": "I_z = I_z,tabel · k_t · k_s · …",
+   "u": "A",
+   "se": [
+    "korrektion",
+    "forlaegning",
+    "betingelser"
+   ]
+  },
+  {
+   "id": "betingelser",
+   "kat": "Kabler og belastning",
+   "t": "Betingelse 1 og 2 (overbelastning)",
+   "kort": "I_B ≤ I_n ≤ I_z og I_2 ≤ 1,45 I_z",
+   "d": "Kablet er beskyttet mod overbelastning, når begge er opfyldt. Betingelse 1: I_B ≤ I_n ≤ I_z. Betingelse 2: I_2 ≤ 1,45·I_z.",
+   "f": "I_B ≤ I_n ≤ I_z   og   I_2 ≤ 1,45 · I_z",
+   "se": [
+    "IB",
+    "In",
+    "Iz",
+    "I2"
+   ]
+  },
+  {
+   "id": "kS",
+   "kat": "Kabler og belastning",
+   "t": "Kortslutningsbeskyttelse af kablet (k²S²)",
+   "s": "k²S²",
+   "kort": "I²t ≤ k²S²",
+   "d": "Kablet tåler kortslutningen, hvis den energi, der går igennem, er mindre end k²S². For sikringer: smeltetiden ved I_k min må højst være t = (k·S / I)². Ved tider under 0,1 s og ved strømbegrænsende udstyr bruges I²t fra kataloget.",
+   "f": "I²t ≤ k² · S²   ·   t = (k · S / I)²",
+   "u": "A²s",
+   "se": [
+    "kfaktor",
+    "I2t",
+    "Ikmin"
+   ]
+  },
+  {
+   "id": "kfaktor",
+   "kat": "Kabler og belastning",
+   "t": "Materialekonstant",
+   "s": "k",
+   "kort": "k for leder og isolation",
+   "d": "Konstant for lederen og isolationen, der angiver, hvor meget kortslutningsvarme lederen tåler fra driftstemperaturen op til den højeste temperatur, isolationen tåler. Den er større for kobber end for aluminium og større for XLPE end for PVC. Værdien slås op i standarden eller i kabelproducentens katalog.",
+   "u": "A·√s/mm²",
+   "se": [
+    "kS",
+    "PE",
+    "adiabatisk"
+   ]
+  },
+  {
+   "id": "adiabatisk",
+   "kat": "Kabler og belastning",
+   "t": "Adiabatisk opvarmning",
+   "kort": "varmen bliver i lederen",
+   "d": "Antagelsen bag k²S²: under en kort kortslutning (≤ 5 s) når varmen ikke at slippe ud af lederen, så al energien bliver i kobberet/aluminiet.",
+   "se": [
+    "kS",
+    "kfaktor"
+   ]
+  },
+  {
+   "id": "korrektion",
+   "kat": "Kabler og belastning",
+   "t": "Korrektionsfaktorer",
+   "s": "k_t, k_s",
+   "kort": "nedsætter kablets strømværdi",
+   "d": "Faktorer, der nedsætter kablets strømværdi, når forholdene er værre end tabellens: k_t for omgivelsestemperatur, k_s for samlet forlægning (flere kabler sammen), og for kabler i jord også jordens termiske modstand.",
+   "se": [
+    "Iz",
+    "forlaegning"
+   ]
+  },
+  {
+   "id": "forlaegning",
+   "kat": "Kabler og belastning",
+   "t": "Forlægningsmåde (installationsmetode)",
+   "kort": "hvordan kablet er lagt",
+   "d": "Hvordan kablet er lagt (i rør i væg, på væg, på kabelbakke, i jord …). Bestemmer, hvilken tabel og kolonne strømværdien aflæses i (A1, B2, C, D1, E, F …). Kabler under 30 % belastet kan ses bort fra i samlet forlægning.",
+   "se": [
+    "Iz",
+    "korrektion"
+   ]
+  },
+  {
+   "id": "spfald",
+   "kat": "Kabler og belastning",
+   "t": "Spændingsfald",
+   "s": "ΔU",
+   "kort": "tabt spænding i kablet",
+   "d": "Spændingen, der går tabt i kablet ved belastning. DS/HD 60364-5-52 anbefaler en grænse for spændingsfaldet fra forsyningspunktet, og den er lavere for belysning end for anden brug.",
+   "f": "ΔU = b · I · L · (ρ/S · cos φ + x · sin φ)",
+   "u": "V eller %",
+   "se": [
+    "IB"
+   ]
+  },
+  {
+   "id": "samtidighed",
+   "kat": "Kabler og belastning",
+   "t": "Samtidighedsfaktor",
+   "s": "sf",
+   "kort": "andel der kører samtidig",
+   "d": "Forholdet mellem den største belastning, der i praksis optræder samtidig, og summen af alle tilsluttede belastninger. Ganges på summen for at få dimensioneringsstrømmen.",
+   "se": [
+    "IB"
+   ]
+  },
+  {
+   "id": "startstrom",
+   "kat": "Motor og drift",
+   "t": "Startstrøm",
+   "s": "I_start",
+   "kort": "strømmen når motoren starter",
+   "d": "Den strøm, en asynkronmotor trækker i starten, før den er oppe i omdrejninger. Ved direkte start typisk 5–8 gange fuldlaststrømmen. Kan give spændingsdyk og skal tåles af sikringen, uden at den smelter.",
+   "f": "I_start ≈ (5…8) · I_1/1",
+   "u": "A",
+   "se": [
+    "fuldlast",
+    "ydstart",
+    "spaendingsdyk",
+    "motorvaern"
+   ]
+  },
+  {
+   "id": "fuldlast",
+   "kat": "Motor og drift",
+   "t": "Fuldlaststrøm",
+   "s": "I_1/1",
+   "kort": "motorens strøm ved fuld last",
+   "d": "Motorens mærkestrøm ved mærkeeffekt – står på typeskiltet. Motorværnet indstilles normalt til denne strøm.",
+   "f": "I_1/1 = P / (√3 · U · cos φ · η)",
+   "u": "A",
+   "se": [
+    "motorvaern",
+    "startstrom",
+    "cosphi"
+   ]
+  },
+  {
+   "id": "motorvaern",
+   "kat": "Motor og drift",
+   "t": "Motorværn (MMS)",
+   "kort": "termisk + magnetisk motorbeskyttelse",
+   "d": "Motorbeskyttelsesafbryder med indstillelig termisk udløser (overbelastning, indstilles til I_1/1) og magnetisk udløser (kortslutning). Erstatter sikring + termorelæ.",
+   "se": [
+    "fuldlast",
+    "kontaktor",
+    "In"
+   ]
+  },
+  {
+   "id": "kontaktor",
+   "kat": "Motor og drift",
+   "t": "Kontaktor",
+   "kort": "fjernstyret afbryder til drift",
+   "d": "Afbryder, der styres af en spole og bruges til at tænde og slukke under normal drift. Den kan ikke bryde kortslutningsstrømme og skal koordineres med en kortslutningsbeskyttelse (sikring, motorværn eller kredsbryder).",
+   "se": [
+    "motorvaern",
+    "selektivitet"
+   ]
+  },
+  {
+   "id": "ydstart",
+   "kat": "Motor og drift",
+   "t": "Stjerne-trekant-start",
+   "s": "Y/Δ",
+   "kort": "start i stjerne, drift i trekant",
+   "d": "Motoren startes med viklingerne i stjerne og skiftes til trekant, når den er oppe i omdrejninger. I stjerne får hver vikling kun U/√3, så startstrøm og startmoment falder til ca. 1/3.",
+   "f": "I_start,Y ≈ I_start,Δ / 3",
+   "se": [
+    "startstrom"
+   ]
+  },
+  {
+   "id": "spaendingsdyk",
+   "kat": "Motor og drift",
+   "t": "Spændingsdyk",
+   "kort": "kortvarigt fald i spændingen",
+   "d": "Et kortvarigt fald i spændingen, fx når en stor motor starter direkte og trækker sin startstrøm gennem net og kabel. Store dyk kan få andet udstyr til at falde ud.",
+   "se": [
+    "startstrom",
+    "spfald"
+   ]
+  },
+  {
+   "id": "cosphi",
+   "kat": "Motor og drift",
+   "t": "Effektfaktor",
+   "s": "cos φ",
+   "kort": "andelen af nyttig effekt",
+   "d": "Forholdet mellem aktiv effekt P og tilsyneladende effekt S. Ved ren modstand er cos φ = 1; motorer og transformere trækker reaktiv effekt og har lavere cos φ.",
+   "f": "cos φ = P / S",
+   "se": [
+    "effekt"
+   ]
+  },
+  {
+   "id": "effekt",
+   "kat": "Motor og drift",
+   "t": "Aktiv, reaktiv og tilsyneladende effekt",
+   "s": "P, Q, S",
+   "kort": "W, var og VA",
+   "d": "Aktiv effekt P (W) bliver til arbejde og varme. Reaktiv effekt Q (var) pendler frem og tilbage i magnetfelter. Tilsyneladende effekt S (VA) er det, kabler og transformere skal dimensioneres efter.",
+   "f": "S = √3 · U · I   ·   P = S · cos φ   ·   S² = P² + Q²",
+   "u": "W, var, VA",
+   "se": [
+    "cosphi"
+   ]
+  },
+  {
+   "id": "energitab",
+   "kat": "Motor og drift",
+   "t": "Energitab i kabler",
+   "kort": "varme der går tabt i lederen",
+   "d": "Strømmen opvarmer lederens modstand. Tabet vokser med strømmen i anden, så et større tværsnit kan betale sig ved lang driftstid.",
+   "f": "P_tab = 3 · I² · R   ·   E = P_tab · t",
+   "u": "W, kWh",
+   "se": [
+    "resistivitet",
+    "IB"
+   ]
+  },
+  {
+   "id": "harmoniske",
+   "kat": "Motor og drift",
+   "t": "Harmoniske (3. harmoniske i nullederen)",
+   "kort": "overtoner der samles i nul",
+   "d": "Ulineære belastninger (elektronik, LED, frekvensomformere) trækker strøm med overtoner. 3., 9., 15. … harmoniske fra de tre faser lægges sammen i nullederen, så den kan føre mere strøm end faserne. Så skal strømværdien reduceres efter anneks E, og nullederen kan kræve overbelastningsdetektering.",
+   "se": [
+    "N",
+    "Iz"
+   ]
+  },
+  {
+   "id": "RX",
+   "kat": "Kortslutning",
+   "t": "R/X-forhold",
+   "s": "R/X",
+   "kort": "modstand mod reaktans i fejlkredsen",
+   "d": "Forholdet mellem resistans og reaktans i kortslutningskredsen. Lille R/X (tæt på transformeren) giver stort DC-led og høj stødfaktor; langt ude i kablerne bliver R/X stort.",
+   "se": [
+    "kappa",
+    "DCled"
+   ]
+  },
+  {
+   "id": "uR",
+   "kat": "Kortslutning",
+   "t": "Resistiv kortslutningsspænding",
+   "s": "u_R",
+   "kort": "trafoens kobbertab i procent",
+   "d": "Den del af transformerens kortslutningsspænding, der skyldes viklingernes modstand. Bestemmes ud fra kortslutningstabet P_k og giver transformerens R.",
+   "f": "u_R = P_k / S_n · 100 %   ·   R_T = u_R · U² / S_n",
+   "u": "%",
+   "se": [
+    "uk",
+    "Znet"
+   ]
+  },
+  {
+   "id": "isolering",
+   "kat": "Kabler og belastning",
+   "t": "Isolering: PVC og XLPE",
+   "kort": "70 °C eller 90 °C på lederen",
+   "d": "Isolationen bestemmer, hvor varm lederen må blive: PVC (termoplast) 70 °C i drift og XLPE/EPR (termohærdende) 90 °C. XLPE tåler også mere ved kortslutning, og derfor har et XLPE-kabel højere strømværdi og højere k.",
+   "u": "°C",
+   "se": [
+    "kfaktor",
+    "Iz"
+   ]
+  },
+  {
+   "id": "lederm",
+   "kat": "Kabler og belastning",
+   "t": "Ledermateriale: Cu og Al",
+   "kort": "kobber leder bedre end aluminium",
+   "d": "Aluminium har ca. 1,6 gange så stor resistivitet som kobber, så et Al-kabel skal have større tværsnit for samme strømværdi. Al er billigere og lettere og bruges til større forsyningskabler. Aluminium må ikke bruges som jordingsleder.",
+   "se": [
+    "resistivitet",
+    "kfaktor"
+   ]
+  },
+  {
+   "id": "resistivitet",
+   "kat": "Kabler og belastning",
+   "t": "Resistivitet",
+   "s": "ρ",
+   "kort": "modstand pr. længde og tværsnit",
+   "d": "Modstanden i 1 m leder med 1 mm² tværsnit. Den stiger med temperaturen, så ved spændingsfald og kortslutning bruges værdien ved driftstemperaturen (fx Cu ≈ 0,0225 Ω·mm²/m).",
+   "f": "R = ρ · L / S",
+   "u": "Ω·mm²/m",
+   "se": [
+    "lederm",
+    "spfald",
+    "energitab"
+   ]
+  },
+  {
+   "id": "parallel",
+   "kat": "Kabler og belastning",
+   "t": "Parallelle kabler",
+   "kort": "flere kabler deler strømmen",
+   "d": "To eller flere kabler i parallel til samme kreds. Strømværdien er summen, hvis strømmen fordeles ligeligt – kablerne skal være af samme materiale, tværsnit og længde uden afgreninger. Hvert kabel skal også være beskyttet mod kortslutning.",
+   "f": "I_z = n · I_z,1",
+   "se": [
+    "Iz",
+    "kS"
+   ]
+  },
+  {
+   "id": "IMD",
+   "kat": "Net og jording",
+   "t": "Isolationsovervågning (IMD)",
+   "kort": "melder første fejl i IT-net",
+   "d": "Udstyr, der hele tiden måler isolationen mellem nettet og jord i et IT-system og giver alarm ved den første fejl, så den kan rettes, før der kommer en fejl nummer to.",
+   "se": [
+    "IT",
+    "forstefejl"
+   ]
+  },
+  {
+   "id": "forstefejl",
+   "kat": "Net og jording",
+   "t": "Første fejl (IT)",
+   "s": "I_d",
+   "kort": "lille strøm – driften fortsætter",
+   "d": "Første isolationsfejl i et IT-system giver kun en lille fejlstrøm I_d (gennem nettets kapacitet), så forsyningen behøver ikke afbrydes. Berøringsspændingen skal dog holdes nede.",
+   "f": "R_A · I_d ≤ 50 V",
+   "u": "A",
+   "se": [
+    "andenfejl",
+    "IMD",
+    "IT"
+   ]
+  },
+  {
+   "id": "andenfejl",
+   "kat": "Net og jording",
+   "t": "Anden fejl (IT)",
+   "kort": "kobles ud som i TN eller TT",
+   "d": "Kommer der en fejl på en anden fase, mens den første stadig er der, opstår en kortslutning via de udsatte dele. Er de udsatte dele forbundet til fælles jord, skal den kobles ud efter TN-reglerne, ellers efter TT-reglerne.",
+   "se": [
+    "forstefejl",
+    "TN",
+    "TT"
+   ]
+  },
+  {
+   "id": "udligningsleder",
+   "kat": "Net og jording",
+   "t": "Leder til beskyttende udligning",
+   "kort": "forbinder rør og stål til hovedjord",
+   "d": "Leder fra fremmede ledende dele til hovedjordklemmen. Tværsnit mindst halvdelen af den største beskyttelsesleder i installationen og mindst 6 mm² Cu. Ved supplerende udligning: mellem to udsatte dele som den mindste PE, mellem en udsat og en fremmed del ½ PE.",
+   "u": "mm²",
+   "se": [
+    "potentialudligning",
+    "supplerende",
+    "PE"
+   ]
+  },
+  {
+   "id": "jordingsleder",
+   "kat": "Net og jording",
+   "t": "Jordingsleder",
+   "kort": "hovedjordklemme til jordelektrode",
+   "d": "Lederen mellem hovedjordklemmen og jordelektroden. Mindst 6 mm² kobber (50 mm² stål). Aluminium må ikke bruges.",
+   "u": "mm²",
+   "se": [
+    "hovedjord",
+    "RA"
+   ]
+  },
+  {
+   "id": "HSP",
+   "kat": "Højspænding",
+   "t": "Højspændingssikring (HH)",
+   "kort": "sikring foran transformeren",
+   "d": "Strømbegrænsende sikring på transformerens højspændingsside. Den beskytter mod kortslutning i transformeren og skal tåle transformerens indkoblingsstrøm uden at smelte.",
+   "se": [
+    "relae",
+    "selektivitet"
+   ]
+  },
+  {
+   "id": "relae",
+   "kat": "Højspænding",
+   "t": "Overstrømsrelæ (IDMT)",
+   "s": "I>",
+   "kort": "relæ der udløser efter strømmen",
+   "d": "Relæ, der via strømtransformere måler strømmen og giver udløsesignal til en effektafbryder. Med inverst tidsforløb (IDMT) går det hurtigere, jo større strømmen er. Indstilles med startstrøm I_s og tidsfaktor TMS.",
+   "f": "t = TMS · 0,14 / ((I / I_s)^0,02 − 1)   (IEC normal invers)",
+   "u": "s",
+   "se": [
+    "CT",
+    "selektivitet"
+   ]
+  },
+  {
+   "id": "CT",
+   "kat": "Højspænding",
+   "t": "Strømtransformer (CT)",
+   "kort": "omsætter stor strøm til 1 eller 5 A",
+   "d": "Transformer, der giver en lille sekundærstrøm (1 A eller 5 A) i et fast forhold til primærstrømmen, så relæer og målere kan måle den. Beskyttelseskerner (fx 5P20) holder nøjagtigheden op til et multiplum af mærkestrømmen.",
+   "se": [
+    "relae"
+   ]
+  },
+  {
+   "id": "jordslutning",
+   "kat": "Højspænding",
+   "t": "Jordslutning",
+   "kort": "fejl mellem fase og jord i HSP-net",
+   "d": "En fase får forbindelse til jord. Hvor stor strømmen bliver, afhænger af nulpunktsbehandlingen: isoleret net (lille kapacitiv strøm), kompenseret net (Petersen-spole) eller modstandsjordet net.",
+   "u": "A",
+   "se": [
+    "petersen",
+    "EPR",
+    "symkomp"
+   ]
+  },
+  {
+   "id": "petersen",
+   "kat": "Højspænding",
+   "t": "Petersen-spole (slukkespole)",
+   "kort": "spole der slukker jordfejl",
+   "d": "En spole i transformerens nulpunkt, hvis induktive strøm modvirker nettets kapacitive jordslutningsstrøm. Så bliver fejlstrømmen lille, og lysbuen ved en jordslutning slukker af sig selv.",
+   "f": "X_L = 1 / (3 · ω · C_0)   (fuld kompensering)",
+   "u": "Ω",
+   "se": [
+    "jordslutning"
+   ]
+  },
+  {
+   "id": "EPR",
+   "kat": "Højspænding",
+   "t": "Jordpotentialstigning (EPR)",
+   "s": "U_E",
+   "kort": "jordens spænding under en fejl",
+   "d": "Når en fejlstrøm løber i jordingsanlægget, hæves dets potential i forhold til fjern jord. Stigningen giver berørings- og skridtspændinger, som skal holdes under grænserne.",
+   "f": "U_E = I_E · Z_E",
+   "u": "V",
+   "se": [
+    "jordslutning",
+    "UB"
+   ]
+  },
+  {
+   "id": "symkomp",
+   "kat": "Højspænding",
+   "t": "Symmetriske komponenter",
+   "kort": "plus-, minus- og nulsystem",
+   "d": "Metode, hvor et usymmetrisk system (fx en 1-polet fejl) deles op i tre symmetriske systemer: plus-, minus- og nulsystemet. Det gør det muligt at regne usymmetriske kortslutninger og jordslutninger.",
+   "f": "I_k1 = √3 · c · U_n / |Z_1 + Z_2 + Z_0|",
+   "se": [
+    "jordslutning",
+    "Ikmin"
+   ]
+  },
   {
    "id": "loftehojde",
    "kat": "Centrifugalpumper",

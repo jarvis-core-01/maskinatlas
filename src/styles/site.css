@@ -79,6 +79,7 @@ img { max-width: 100%; height: auto; }
   margin: 0 0 .5rem;
 }
 h2.label { margin: 3rem 0 1.1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
+h3.label { margin: 1.75rem 0 .9rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
 
 /* Header: navnet i Bodoni, menuen dæmpet, fast i toppen med let sløring */
 .site-header {
@@ -165,9 +166,9 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
   transition: border-color .15s ease, background-color .15s ease;
 }
 .cards li:hover { border-color: var(--accent-dim); background: var(--surface-2); }
-.cards h3 { margin: 0 0 .3rem; font-size: 1.08rem; }
-.cards h3 a { color: var(--heading); text-decoration: none; }
-.cards h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 12px; } /* hele kortet er klikbart */
+.cards :is(h3, h4) { margin: 0 0 .3rem; font-size: 1.08rem; font-weight: 600; color: var(--heading); line-height: 1.2; }
+.cards :is(h3, h4) a { color: var(--heading); text-decoration: none; }
+.cards :is(h3, h4) a::after { content: ''; position: absolute; inset: 0; border-radius: 12px; } /* hele kortet er klikbart */
 .cards p { margin: 0; color: var(--muted); }
 
 /* Forside: navn, portræt, token-måler og CV */

@@ -1,26 +1,31 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { fag, type Fag } from '../../data/fag';
+import { fag, moduler, type Fag } from '../../data/fag';
 import { formelById, begrebById, omraadeById, formelHref, begrebHref, stofHref, STOF_NAVNE } from '../../lib/studie';
 
 export function getStaticPaths() {
   return fag.map((f) => ({ params: { slug: f.slug }, props: { f } }));
 }
 const { f } = Astro.props as { f: Fag };
+const m = moduler[f.modul];
 const ects = (x: number) => String(x).replace('.', ',');
 const semTekst = f.semestre.map((s) => `${s.sem}${s.del ? ` (${s.del})` : ''}: ${ects(s.ects)} ECTS`).join(' · ');
 ---
-<Base title={f.navn} description={`${f.navn} (Termiske maskiner og anlæg): eksamensområder med formler, begreber og stoftabeller.`}>
-  <p class="label"><a href="/fag/">Fag</a> · Termiske maskiner og anlæg</p>
+<Base title={f.navn} description={`${f.navn} (${m.navn}): ${m.omraadeNavn.toLowerCase()} med formler, begreber og stoftabeller.`}>
+  <p class="label"><a href="/fag/">Fag</a> · {m.navn}</p>
   <h1>{f.navn}</h1>
   <p class="meta">{semTekst}</p>
 
-  <h2 class="label">Formelsamling</h2>
-  <ul class="kompakt">
-    {f.formelOmraader.map((o) => <li><a href={`/formler/${o}/`}>{omraadeById.get(o)!.navn}</a></li>)}
-  </ul>
+  {f.formelOmraader.length > 0 && (
+    <>
+      <h2 class="label">Formelsamling</h2>
+      <ul class="kompakt">
+        {f.formelOmraader.map((o) => <li><a href={`/formler/${o}/`}>{omraadeById.get(o)!.navn}</a></li>)}
+      </ul>
+    </>
+  )}
 
-  <h2 class="label">Eksamensområder</h2>
+  <h2 class="label">{m.omraadeNavn}</h2>
   <ol class="eksamen">
     {f.omraader.map((e) => {
       const tom = !(e.formler?.length || e.begreber?.length || e.stof?.length || e.links?.length);
@@ -43,5 +48,5 @@ const semTekst = f.semestre.map((s) => `${s.sem}${s.del ? ` (${s.del})` : ''}: $
       );
     })}
   </ol>
-  <p class="meta">Eksamensområderne er fra skolens undervisningsvejledning (UV-vejl 130, E2026). Indholdet under dem er mit eget.</p>
+  <p class="meta">{m.fodnote}</p>
 </Base>
