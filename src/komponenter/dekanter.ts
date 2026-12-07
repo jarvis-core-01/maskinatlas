@@ -43,13 +43,14 @@ export const dekanter: Komponent = {
     model: 'Aldec 20 til afvanding af biologisk slam',
     maal: [
       'Dekanterens længde, bredde og højde',
-      'Tromlens diameter og konussens vinkel',
-      'Sneglens stigning',
+      'Tromlens diameter og konussens vinkel (teknisk ark)',
+      'Sneglens stigning (teknisk ark)',
     ],
     antaget: [
-      'Tromlens og konussens længde er sat efter forholdet på snittegningen i produktbladet',
+      'Tromlens cylindriske længde er sat efter forholdet på snittegningen i produktbladet; konussens længde er regnet ud fra konusvinklen og en antaget radius ved faststofudløbet',
       'Damhøjden, slamlaget, fordeleren og sneglens nav er tegnet efter snittegningen uden mål',
       'Huset, rammen, lejehusene, gearet, motorerne og remtrækket er tegnet uden mål og placeret, så de passer i længden, bredden og højden',
+      'Ribberne, der holder damskiven og navet i tromlens ender, og fødeørets tilslutning er antaget eller ikke tegnet',
     ],
     stykliste: 'Den nummererede snittegning af den roterende del i produktbladet',
     bilag: [
@@ -75,7 +76,7 @@ export const dekanter: Komponent = {
   labels: [
     { id: 'de_tromle', lag: 'dele', gruppe: 'Tromle og snegl', navn: 'Tromle', def: 'Den vandrette tromle af rustfrit stål drejer meget hurtigt. Slammet slynges ud mod væggen og lægger sig som et lag, mens vandet står som en ring inden for det.' },
     { id: 'de_snegl', lag: 'dele', gruppe: 'Tromle og snegl', navn: 'Snegl', def: 'Sneglen inde i tromlen drejer samme vej, men lidt langsommere. Forskellen skubber slammet langs væggen hen mod konussen. Sneglens kanter er beskyttet mod slid med hårde fliser.' },
-    { id: 'de_konus', lag: 'dele', gruppe: 'Tromle og snegl', navn: 'Konus', def: 'I konussen skubbes slammet op over væskespejlet. Her løber det sidste vand fra, før slammet kastes ud. En stejl konus giver tørrere slam, men er sværere at skubbe op ad.' },
+    { id: 'de_konus', lag: 'dele', gruppe: 'Tromle og snegl', navn: 'Konus', def: 'I konussen skubbes slammet op over væskespejlet. Her løber det sidste vand fra, før slammet kastes ud. Jo længere stykke slammet skubbes over væskespejlet, jo tørrere bliver det.' },
     { id: 'de_fordeler', lag: 'dele', gruppe: 'Tromle og snegl', navn: 'Fordeler', def: 'Slammet kommer ind gennem fødeøret i midten og bliver sat i rotation i fordeleren, før det løber ud i tromlen. En blid acceleration giver mindre slid og mindre turbulens.' },
     { id: 'de_gear', lag: 'dele', gruppe: 'Tromle og snegl', navn: 'Gear', def: 'Et planetgear mellem tromlen og sneglen giver forskellen i omdrejningstal. Bagdrevsmotoren på gearets aksel styrer forskellen og dermed, hvor hurtigt slammet skubbes ud.' },
     { id: 'de_leje', lag: 'dele', gruppe: 'Tromle og snegl', navn: 'Hovedlejer', def: 'Tromlen bæres af et leje i hver ende i et lejehus på rammen. Lejerne smøres med fedt efter et fast skema, og vibrationerne følges, fordi ubalance i tromlen slider hurtigt.' },
@@ -248,7 +249,7 @@ export const dekanter: Komponent = {
       søjle.position.set(mm(x), mm(120 + (Y_A - 85 - 120) / 2), 0);
       ramme.add(søjle);
     }
-    const tværX = [X0 + 80, -380, X0 + L_TOT - 80];
+    const tværX = [X0 + 80, -380, -135, X_KON1 + 95, X0 + L_TOT - 80];
     for (const x of tværX) {
       const tvær = new T.Mesh(new T.BoxGeometry(mm(60), mm(60), mm(B_TOT - 60)), m.fod);
       tvær.position.set(mm(x), mm(90), 0);
@@ -266,6 +267,11 @@ export const dekanter: Komponent = {
     const X_SKIVE = X_KON1 + 145;
     const motor = akse(Y_M, Z_M);
     motor([[0.01, X_SKIVE + 40], [110, X_SKIVE + 40], [110, X_SKIVE + 340], [0.01, X_SKIVE + 340]], m.hus);
+    const motorBen = new T.Mesh(new T.BoxGeometry(mm(260), mm(Y_M - 110 - 120), mm(160)), m.fod);
+    motorBen.position.set(mm(X_SKIVE + 190), mm(120 + (Y_M - 110 - 120) / 2), mm(Z_M));
+    const motorTvær = new T.Mesh(new T.BoxGeometry(mm(60), mm(60), mm(B_TOT - 60)), m.fod);
+    motorTvær.position.set(mm(X_SKIVE + 190), mm(90), 0);
+    gruppe.add(motorBen, motorTvær);
     motor([[0.01, X_SKIVE - 15], [55, X_SKIVE - 15], [55, X_SKIVE + 15], [0.01, X_SKIVE + 15]], m.staalSnit);
     drev([[55, X_SKIVE - 15], [110, X_SKIVE - 15], [110, X_SKIVE + 15], [55, X_SKIVE + 15]], m.staalSnit);
     const remPkt: THREE.Vector3[] = [];
@@ -304,7 +310,7 @@ export const dekanter: Komponent = {
         de_gear: p(-230, Y_A + 115),
         de_leje: p(X_KON1 + 95, Y_A + 88),
         de_foed: p(X0 + L_TOT - 60, Y_A + 22),
-        de_vaeske: p(-25, Y_A + R_DAM + 6),
+        de_vaeske: p(-25, Y_A + R_DAM - 6),
         de_fast: p(X_KON1 + 13, Y_A - rK(X_KON1) - 4),
         de_hus: p(500, Y_A + R_DÆK - 3, -60),
         de_motor: p(X_SKIVE + 190, Y_M + 110, Z_M),

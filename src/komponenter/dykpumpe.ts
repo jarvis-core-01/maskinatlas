@@ -69,7 +69,7 @@ export const dykpumpe: Komponent = {
     { id: 'dp_hjul', lag: 'dele', gruppe: 'Pumpe', navn: 'Løbehjul', def: 'Løbehjulet har én lang, krum kanal i stedet for mange skovle. Så kan klude, fibre og faste stoffer komme igennem uden at sætte sig fast, og pumpen stopper sjældnere.' },
     { id: 'dp_slid', lag: 'dele', gruppe: 'Pumpe', navn: 'Slidring', def: 'En ring af rustfrit stål ved løbehjulets indløb. Spalten mellem ringen og hjulet skal være lille, ellers løber vandet rundt fra tryksiden til sugesiden, og ydelsen falder. Ringen kan skiftes, når den er slidt.' },
     { id: 'dp_tryk', lag: 'dele', gruppe: 'Pumpe', navn: 'Trykstuds', def: 'Her tilsluttes trykrøret. I en pumpebrønd sidder pumpen normalt på en koblingsfod, så den kan hejses op langs styrerør og sættes ned igen uden at løsne røret.' },
-    { id: 'dp_taet', lag: 'dele', gruppe: 'Pumpe', navn: 'Akseltætning', def: 'En glideringstætning af siliciumkarbid holder vandet ude af oliekammeret. Lækker den, kommer der vand i olien; det opdages ved olieskift eller med en fugtføler, før vandet når motoren.' },
+    { id: 'dp_taet', lag: 'dele', gruppe: 'Pumpe', navn: 'Akseltætning', def: 'To glideringstætninger på akslen: den nederste mod vandet har ringe af siliciumkarbid, den øverste i olien har en ring af kul mod en af keramik. Lækker den nederste, kommer der vand i olien; det opdages ved olieskift eller med en fugtføler, før vandet når motoren.' },
     { id: 'dp_olie', lag: 'dele', gruppe: 'Pumpe', navn: 'Oliekammer', def: 'Kammeret mellem pumpen og motoren er fyldt med olie. Olien smører og køler akseltætningen og er en ekstra barriere, så vandet ikke kan løbe direkte ind i motoren.' },
     { id: 'dp_spaend', lag: 'dele', gruppe: 'Motor', navn: 'Spændebånd', def: 'Et bånd af rustfrit stål holder motordelen fast på pumpehuset. Løsnes det, kan motoren med løbehjulet løftes af, uden at pumpehuset tages fra røret.' },
     { id: 'dp_stator', lag: 'dele', gruppe: 'Motor', navn: 'Stator', def: 'Statoren med viklingerne laver det roterende magnetfelt. Motoren er tør indvendigt og køles af det vand, der står omkring huset, så den skal være dækket af vand, når den kører længe.' },
@@ -111,17 +111,17 @@ export const dykpumpe: Komponent = {
     const nS = 40;
     const midt = (i: number) => {
       const φ = (i / nS) * 1.5 * Math.PI;
-      return { φ, r: R_ØJE + 4 + (R_HJUL - R_ØJE - 6) * (i / nS) };
+      return { φ, r: R_ØJE + 4 + (R_HJUL - R_ØJE - 9) * (i / nS) };
     };
     for (let i = 0; i <= nS; i++) {
       const { φ, r } = midt(i);
-      const p = [mm((r + 4.5) * Math.cos(φ)), mm((r + 4.5) * Math.sin(φ))];
+      const p = [mm((r + 4.5) * Math.cos(φ)), -mm((r + 4.5) * Math.sin(φ))];
       if (i === 0) skovlForm.moveTo(p[0], p[1]);
       else skovlForm.lineTo(p[0], p[1]);
     }
     for (let i = nS; i >= 0; i--) {
       const { φ, r } = midt(i);
-      skovlForm.lineTo(mm((r - 4.5) * Math.cos(φ)), mm((r - 4.5) * Math.sin(φ)));
+      skovlForm.lineTo(mm((r - 4.5) * Math.cos(φ)), -mm((r - 4.5) * Math.sin(φ)));
     }
     const skovl = new T.Mesh(new T.ExtrudeGeometry(skovlForm, { depth: mm(Y_K1 - Y_K0), bevelEnabled: false, curveSegments: 8 }), m.roterende);
     skovl.rotation.x = -Math.PI / 2; // formens y → verdens −z, ekstrudering → verdens y
@@ -228,12 +228,12 @@ export const dykpumpe: Komponent = {
         dp_boejle: p(0, A - 9),
         flow: p(-E - 50, H),
         loftehojde: p(-E + 30, H + 20),
-        dp_fri: p(0, 40),
+        dp_fri: p(8, 45, -14),
       },
       lagObjekter: { tryk: [strøm.gruppe] },
       kamera: { position: [0.6, 1.25, 3.4], mål: [-0.1, 0.9, 0] },
       opdater(t) {
-        hjul.rotation.y = -t * 3;
+        hjul.rotation.y = t * 3; // samme vej som vandet i volutten; skovlen er krummet bagud
         strøm.opdater(t);
       },
       enhedPrMm: mm(1),

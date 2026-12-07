@@ -26,7 +26,9 @@ const PORT = 77.9; // indløb og afgang 3" NPT (rørets lysning)
 const R_P = AX; // delecirklen: halvdelen af akseafstanden
 const R_RUL = R_P / 4; // rullecirklen for en cykloideprofil med to lapper
 const R_BOR = R_P + 2 * R_RUL + 0.3; // boringen
-const L = 228; // løbernes længde (regnet ud fra ydelsen)
+// Løbernes længde: fire lommer pr. omdrejning × lommens areal (ca. 4600 mm² med denne profil) × L ≈ 4,2 l pr. omdrejning,
+// når L = 228. Tabellen giver 407 cfm ved 2950 o/min og 4 psi, ca. 3,9 l pr. omdrejning plus lækagen gennem spalterne.
+const L = 228;
 const ENDE = 25; // endepladernes tykkelse
 const Z_G1 = -L / 2 - ENDE; // gearkassens forkant
 const Z_G0 = Z_G1 - 95; // gearkassens bagkant
@@ -49,7 +51,8 @@ function løberProfil(drejning: number, n = 64): [number, number][] {
         y = (R_P - R_RUL) * Math.sin(t) - R_RUL * Math.sin(((R_P - R_RUL) / R_RUL) * t);
       }
       const v = (k * Math.PI) / 2 + drejning;
-      pkt.push([x * Math.cos(v) - y * Math.sin(v), x * Math.sin(v) + y * Math.cos(v)]);
+      const krymp = 0.996; // en lille spalte mellem løberne
+      pkt.push([krymp * (x * Math.cos(v) - y * Math.sin(v)), krymp * (x * Math.sin(v) + y * Math.cos(v))]);
     }
   }
   return pkt;
@@ -75,7 +78,7 @@ export const kapselblaeser: Komponent = {
     antaget: [
       'Løberne er tegnet med en klassisk cykloideprofil, der passer til akseafstanden, og længden er regnet ud fra ydelsen i tabellen',
       'Portene er tegnet firkantede med rørets lysning som side',
-      'Endepladerne, gearkassen med olien, tandhjulene, lejerne og drivendens dæksel er tegnet uden mål',
+      'Endepladerne, gearkassen med olien, tandhjulene, lejerne og drivendens dæksel er tegnet uden mål, og rullelejet i drivenden er tegnet som et kugleleje',
       'Huset er skåret forfra gennem løberne, men endestykkerne er skåret vandret gennem akslerne, så tandhjulene og lejerne kan ses',
     ],
     stykliste: 'Beskrivelsen af konstruktionen i specifikationsarket (hus, løbere, aksler, tandhjul, lejer og fødder)',
@@ -96,7 +99,7 @@ export const kapselblaeser: Komponent = {
     { id: 'rb_fod', lag: 'dele', gruppe: 'Hus og løbere', navn: 'Fødder', def: 'Fødderne af stål kan skrues af og sættes på en anden side, så blæseren kan stå med akslerne ved siden af hinanden eller over hinanden.' },
     { id: 'rb_gear', lag: 'dele', gruppe: 'Tandhjul og lejer', navn: 'Tandhjul', def: 'To lige store tandhjul på akslerne holder løberne i takt, så de drejer lige hurtigt hver sin vej og aldrig rører hinanden. Tandhjulene dykker ned i olien i gearkassen og slynger den rundt til lejerne.' },
     { id: 'rb_kasse', lag: 'dele', gruppe: 'Tandhjul og lejer', navn: 'Gearkasse med olie', def: 'Gearkassen er fyldt med olie op til et bestemt niveau. For lidt olie slider tandhjulene, og for meget giver varme og lækage. Olien skiftes efter driftstimer.' },
-    { id: 'rb_leje', lag: 'dele', gruppe: 'Tandhjul og lejer', navn: 'Lejer', def: 'Hver aksel bæres af et leje i hver endeplade. I drivenden sidder et rullelejer, der kan tage trækket fra kileremmen; lejerne i drivenden smøres med fedt.' },
+    { id: 'rb_leje', lag: 'dele', gruppe: 'Tandhjul og lejer', navn: 'Lejer', def: 'Hver aksel bæres af et leje i hver endeplade. I drivenden sidder et rulleleje, der kan tage trækket fra kileremmen; lejerne i drivenden smøres med fedt.' },
     { id: 'rb_aksel', lag: 'dele', gruppe: 'Tandhjul og lejer', navn: 'Drivaksel', def: 'Blæseren trækkes af en motor med kilerem eller kobling på den ene aksel. Den anden løber drives af tandhjulene.' },
     { id: 'normalliter', lag: 'tryk', begreb: 'normalliter' },
     { id: 'rb_fortr', lag: 'tryk', navn: 'Fortrængning', def: 'Blæseren flytter næsten det samme rumfang luft pr. omdrejning uanset modtrykket; kun en lille del løber tilbage gennem spalterne. Trykket bestemmes af modstanden i rørene og vanddybden i tanken. Ydelsen reguleres med omdrejningstallet, ikke med en ventil.' },
@@ -157,7 +160,7 @@ export const kapselblaeser: Komponent = {
       g.add(drej(T, akselPkt.map(([r, z]) => [mm(r), mm(z)] as [number, number]), m.staal));
       return g;
     };
-    const zA = Z_D1 - 45; // den ene aksel ender i lejet i drivenden
+    const zA = L / 2 + ENDE + 10; // den ene aksel ender lige efter lejet i drivenden
     const løberA = løber(-AX, -Math.PI / 4, [[0.01, Z_G0 + 30], [15, Z_G0 + 30], [15, zA], [0.01, zA]]);
     const løberB = løber(AX, Math.PI / 4, [[0.01, Z_G0 + 30], [15, Z_G0 + 30], [15, Z_D1 - 30], [U / 2, Z_D1 - 30], [U / 2, Z_D1 + 55], [0.01, Z_D1 + 55]]);
     // Tandhjulene (synkrongear) drejer med løberne og skæres vandret
@@ -168,7 +171,7 @@ export const kapselblaeser: Komponent = {
       for (let i = 0; i < tænder; i++) {
         const v0 = ((i + forskudt) * 2 * Math.PI) / tænder;
         const d = (2 * Math.PI) / tænder;
-        for (const [f, r] of [[-0.5, R_P - 1.25 * modul], [-0.2, R_P + modul], [0.2, R_P + modul], [0.5, R_P - 1.25 * modul]] as const) {
+        for (const [f, r] of [[-0.3, R_P - 1.25 * modul], [-0.12, R_P + modul], [0.12, R_P + modul], [0.3, R_P - 1.25 * modul]] as const) {
           pkt.push([r * Math.cos(v0 + f * d), r * Math.sin(v0 + f * d)]);
         }
       }
@@ -225,8 +228,8 @@ export const kapselblaeser: Komponent = {
       ankre: {
         rb_hus: p(-aH + 20, D2),
         rb_lober: p(AX + 18, D2),
-        rb_ind: p(PORT_H, O_HØJ, -PORT_H),
-        rb_ud: p(0, D2 - bH + 6),
+        rb_ind: p(0, O_HØJ - 6, -PORT_H),
+        rb_ud: p(0, D2 - bH + 6, -PORT_H),
         rb_fod: p(A_FOD / 2, 40, B_FOD / 2 + 5),
         rb_gear: p(-AX + 45, D2, Z_G0 + 42),
         rb_kasse: p(-aH + 6, D2, Z_G0 + 40),
