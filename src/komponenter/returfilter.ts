@@ -101,9 +101,9 @@ export const returfilter: Komponent = {
     const hoved = dr([[D1 / 2 + 1, F2], [F5 / 2, F2], [F5 / 2, 58], [D1 / 2 - 2, 58], [D1 / 2 - 2, 40], [EL_YD + 4, 40], [EL_YD + 4, F2 + 4], [D1 / 2 + 1, F2 + 4]], m.alu);
     // Indløbskanal R fra siden (mørk boring)
     const mørk = new T.MeshStandardMaterial({ color: 0x1b1f26, roughness: 0.9, clippingPlanes: snit });
-    const kanal = new T.Mesh(new T.CylinderGeometry(mm(12.5), mm(12.5), mm(F5 / 2 - EL_YD), 24), mørk);
+    const kanal = new T.Mesh(new T.CylinderGeometry(mm(12.5), mm(12.5), mm(F5 / 2 - 12), 24), mørk);
     kanal.rotation.z = Math.PI / 2;
-    kanal.position.set(mm(-(F5 / 2 + EL_YD) / 2), mm(H4), 0);
+    kanal.position.set(mm(-(F5 / 2 + 12) / 2), mm(H4), 0);
     // Låg (polyamid) med ribber
     const låg = dr([[0.01, 58], [F5 / 2 - 2, 58], [F5 / 2 - 2, top - 14], [F5 / 2 - 18, top - 4], [20, top], [0.01, top]], m.plast);
     const pakning = dr([[F5 / 2 - 10, 57], [F5 / 2 - 4, 57], [F5 / 2 - 4, 59.5], [F5 / 2 - 10, 59.5]], m.gummi);
@@ -112,15 +112,15 @@ export const returfilter: Komponent = {
     // Filterelement: foldet filtermateriale om et hullet støtterør, med endekapper; bypassventil i den øverste endekappe
     const element = new T.Group();
     const bund = -H1 + 42;
-    element.add(dr([[EL_IND, 30], [EL_YD + 2, 30], [EL_YD + 2, 36], [EL_IND, 36]], m.staalSnit));
+    element.add(dr([[EL_IND, 22], [EL_YD + 2, 22], [EL_YD + 2, 28], [EL_IND, 28]], m.staalSnit));
     element.add(dr([[0.01, bund - 6], [EL_YD + 2, bund - 6], [EL_YD + 2, bund], [0.01, bund]], m.staalSnit));
     const folder: [number, number][] = [];
     for (let i = 0; i <= 60; i++) {
-      const y = 30 - ((30 - bund) * i) / 60;
+      const y = 22 - ((22 - bund) * i) / 60;
       folder.push([EL_YD - (i % 2 === 0 ? 0 : 1.5), y]);
     }
-    element.add(dr([[EL_IND + 3, bund], ...folder.reverse(), [EL_IND + 3, 30]], m.skive));
-    element.add(dr([[EL_IND, bund], [EL_IND + 1.5, bund], [EL_IND + 1.5, 30], [EL_IND, 30]], m.staalSnit));
+    element.add(dr([[EL_IND + 3, bund], ...folder.reverse(), [EL_IND + 3, 22]], m.skive));
+    element.add(dr([[EL_IND, bund], [EL_IND + 1.5, bund], [EL_IND + 1.5, 22], [EL_IND, 22]], m.staalSnit));
     const bypass = new T.Group();
     bypass.add(dr([[0.01, 44], [12, 44], [12, 48], [0.01, 48]], m.staalSnit));
     bypass.add(fjeder(T, mm(7), mm(1), mm(48), mm(56), 4, m.fjeder, FOR));
@@ -133,9 +133,10 @@ export const returfilter: Komponent = {
     a.add(hoved, låg, pakning, skål, element, bypass);
     gruppe.add(kanal, indikator);
 
-    // Olien: ind fra siden i R, ned i elementets midte, ud gennem folderne og ned gennem skålen til tanken
+    // Olien: ind fra siden i R over elementet, ned gennem hullet i topkappen til elementets midte, ud gennem folderne
+    // og ned gennem skålen til tanken
     const kurver: [number, number, number][][] = [-1, 1].map((s) =>
-      [[-F5 / 2 - 60, H4, 0], [-EL_YD, H4, 0], [s * 8, 22, 0], [s * 10, -60, 0], [s * (EL_YD + 4), -100, 0], [s * (D1 / 2 - 6), -160, 0], [s * 8, -H1 + 10, 0], [s * 8, -H1 - 50, 0]].map(([x, y, z]) => [mm(x), mm(y), mm(z)] as [number, number, number]));
+      [[-F5 / 2 - 60, H4, 0], [-14, H4, 0], [s * 8, 30, 0], [s * 8, 12, 0], [s * 10, -60, 0], [s * (EL_YD + 4), -100, 0], [s * (D1 / 2 - 6), -160, 0], [s * 8, -H1 + 10, 0], [s * 8, -H1 - 50, 0]].map(([x, y, z]) => [mm(x), mm(y), mm(z)] as [number, number, number]));
     const strøm = strømbånd(T, kurver, { start: TRYKFARVER.midt, slut: TRYKFARVER.lav, midtVed: 0.55, radius: mm(5), fart: 0.25, antal: 24, opacitet: 0.9 });
     gruppe.add(strøm.gruppe);
 

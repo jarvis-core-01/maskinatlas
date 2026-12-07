@@ -29,7 +29,7 @@ export const hydraulikanlaeg: Anlaeg = {
   beskrivelse: 'Et hydraulikaggregat skåret op: pumpen suger fra tanken, trykbegrænsningsventilen holder trykket nede, akkumulatoren gemmer olie, retningsventilen styrer cylinderen, og returfilteret renser olien, før den løber tilbage i tanken.',
   fag: 'Hydraulik og pneumatik',
   antaget: [
-    'Opstillingen, tanken, elmotoren, koblingen, underpladen under retningsventilen og ledningernes føring er valgt, så alle komponenter kan ses på én gang',
+    'Opstillingen, tanken, elmotoren, koblingen, underpladen under retningsventilen, fordeleren på trykledningen og ledningernes føring er valgt, så alle komponenter kan ses på én gang; kanalerne i underpladen og fordeleren er ikke tegnet',
     'Ledningerne er tegnet som gennemsigtige rør; dimensionerne følger portene på komponenterne',
     'Retningsventilen er vist i den stilling, hvor cylinderen kører ud',
   ],
@@ -37,7 +37,7 @@ export const hydraulikanlaeg: Anlaeg = {
     { id: 'pumpe', lag: 'dele', komponent: 'aksialstempelpumpe', navn: 'Pumpe', def: 'Aksialstempelpumpen suger olie fra tanken og leverer flow til anlægget. Trykket opstår først, når cylinderen eller en ventil gør modstand.' },
     { id: 'dbd', lag: 'dele', komponent: 'trykbegraensningsventil', navn: 'Trykbegrænsningsventil', def: 'Sidder lige efter pumpen og åbner til tanken, hvis trykket bliver for højt, fx når cylinderen står i bund. Den beskytter pumpe, ledninger og cylinder.' },
     { id: 'akku', lag: 'dele', komponent: 'akkumulator', navn: 'Akkumulator', def: 'Gemmer olie under tryk på trykledningen. Den hjælper pumpen, når cylinderen skal bevæge sig hurtigt, og dæmper trykstød.' },
-    { id: 'we', lag: 'dele', komponent: 'retningsventil', navn: 'Retningsventil', def: 'Sender olien fra pumpen til den ene side af cylinderen og lader olien fra den anden side løbe til tanken. Den sidder på en underplade med portene på siden.' },
+    { id: 'we', lag: 'dele', komponent: 'retningsventil', navn: 'Retningsventil', def: 'Sender olien fra pumpen til den ene side af cylinderen og lader olien fra den anden side løbe til tanken. Den sidder på en underplade, der fører portene fra ventilens bund ud til siderne.' },
     { id: 'cyl', lag: 'dele', komponent: 'hydraulikcylinder', navn: 'Cylinder', def: 'Omsætter olietrykket til en kraft langs stangen. Kraften er trykket gange arealet, og farten er flowet delt med arealet.' },
     { id: 'filter', lag: 'dele', komponent: 'returfilter', navn: 'Returfilter', def: 'Al olie, der løber tilbage fra retningsventilen, går gennem filteret, før den kommer i tanken. Så bliver snavs fra cylinderen og ventilerne fanget.' },
     { id: 'tank', lag: 'dele', navn: 'Tank', def: 'Tanken rummer olien. Her bundfældes snavs, luft stiger op, og olien kommer af med varme. Returolien skal løbe ud under olieniveauet, og sugeledningen skal tage olien langt fra returen.' },
@@ -88,26 +88,28 @@ export const hydraulikanlaeg: Anlaeg = {
     const we = retningsventil.byg(T);
     forbind(T, we, 'P', { punkt: v(u.x, u.y + u.h, 10.4), retning: new T.Vector3(0, 1, 0), dn: 6 }, { lokal: new T.Vector3(1, 0, 0), verden: new T.Vector3(1, 0, 0) }, S);
     gruppe.add(we.gruppe);
-    const up = (navn: string, dx: number, dz: number): Tilslutning => ({ punkt: v(u.x + dx, u.y + u.h / 2, dz), retning: new T.Vector3(Math.sign(dx), 0, Math.sign(dz)).normalize(), dn: 10 });
-    const uP = up('P', -u.b / 2, 0);
-    const uT = up('T', 0, -u.d / 2);
-    const uA = up('A', u.b / 2, 0);
-    const uB: Tilslutning = { punkt: v(u.x + 20, u.y + u.h, -u.d / 2 + 10), retning: new T.Vector3(0, 1, 0), dn: 10 };
+    // Underpladen fører ventilens porte i bunden ud til siderne (kanalerne i pladen er ikke tegnet): P til venstre,
+    // A og B til højre og T fortil
+    const port = (x: number, y: number, z: number, retning: THREE.Vector3): Tilslutning => ({ punkt: v(x, y, z), retning, dn: 10 });
+    const uP = port(u.x - u.b / 2, u.y + u.h / 2, 0, new T.Vector3(-1, 0, 0));
+    const uA = port(u.x + u.b / 2, u.y + u.h * 0.72, 0, new T.Vector3(1, 0, 0));
+    const uB = port(u.x + u.b / 2, u.y + u.h * 0.28, 0, new T.Vector3(1, 0, 0));
+    const uT = port(u.x, u.y + u.h / 2, u.d / 2, new T.Vector3(0, 0, 1));
 
     // Trykbegrænsningsventil og akkumulator på trykledningen
     const dbd = trykbegraensningsventil.byg(T);
     iSkala(T, dbd, S);
-    flyt(dbd, new T.Matrix4().makeTranslation(-10 * S, (h + 60) * S, -120 * S));
+    flyt(dbd, new T.Matrix4().makeTranslation(60 * S, (h + 60) * S, -110 * S));
     gruppe.add(dbd.gruppe);
     const akku = akkumulator.byg(T);
     iSkala(T, akku, S);
-    flyt(akku, new T.Matrix4().makeTranslation(110 * S, (h + 40) * S, -150 * S));
+    flyt(akku, new T.Matrix4().makeTranslation(250 * S, (h + 40) * S, -135 * S));
     gruppe.add(akku.gruppe);
 
     // Returfilter på låget og cylinder på et stativ ved siden af tanken
     const filter = returfilter.byg(T);
     iSkala(T, filter, S);
-    flyt(filter, new T.Matrix4().makeTranslation(300 * S, h * S, -60 * S));
+    flyt(filter, new T.Matrix4().makeTranslation(285 * S, h * S, 125 * S));
     gruppe.add(filter.gruppe);
     const cyl = hydraulikcylinder.byg(T);
     iSkala(T, cyl, S);
@@ -133,18 +135,27 @@ export const hydraulikanlaeg: Anlaeg = {
     const pt = pumpe.tilslutninger!;
     // Sugeledning fra pumpens S ned i tanken
     ledning(pt.S, { punkt: v(pt.S.punkt.x / S, 70), retning: new T.Vector3(0, 1, 0), dn: 32 }, [], TRYKFARVER.lav, 18);
-    // Trykledning: pumpens B → underpladens P, med afgreninger til trykbegrænsningsventilens P og akkumulatoren
+    // Trykledning: pumpens B → op til en fordeler over tanken → underpladens P. Trykbegrænsningsventilen og
+    // akkumulatoren er koblet til fordeleren.
     const yTryk = 700;
-    ledning(pt.B, uP, [v(pt.B.punkt.x / S, yTryk), v(u.x - u.b / 2 - 60, yTryk)], TRYKFARVER.høj, 10);
-    ledning(dbd.tilslutninger!.P, pt.B, [v(dbd.tilslutninger!.P.punkt.x / S, h + 60, -200), v(pt.B.punkt.x / S, h + 60, -200)], TRYKFARVER.høj, 8);
-    ledning(akku.tilslutninger!.olie, { punkt: v(110, h + 6, -150), retning: new T.Vector3(0, 1, 0), dn: 20 }, [], TRYKFARVER.høj, 10);
-    // Trykbegrænsningsventilens T og underpladens T til tanken gennem låget / returfilteret
-    ledning(dbd.tilslutninger!.T, { punkt: v(dbd.tilslutninger!.T.punkt.x / S, h), retning: new T.Vector3(0, 1, 0), dn: 15 }, [], TRYKFARVER.lav, 8);
-    ledning(uT, filter.tilslutninger!.R, [v(u.x, u.y + u.h / 2, -130), v(filter.tilslutninger!.R.punkt.x / S - 60, filter.tilslutninger!.R.punkt.y / S, -130)], TRYKFARVER.lav, 10);
-    // A og B til cylinderen: A → bundens port (stangen kører ud), B ← topstykkets port (retur)
+    const db = dbd.tilslutninger!;
+    const ak = akku.tilslutninger!;
+    const fordeler = v(db.P.punkt.x / S, yTryk, -10);
+    const fordelerT: Tilslutning = { punkt: fordeler.clone(), retning: new T.Vector3(0, -1, 0), dn: 15 };
+    const fordelerKlods = new T.Mesh(new T.BoxGeometry(60 * S, 40 * S, 40 * S), m.staal);
+    fordelerKlods.position.copy(fordeler);
+    gruppe.add(fordelerKlods);
+    ledning(pt.B, { ...fordelerT, punkt: fordeler.clone().add(v(-30, 0)), retning: new T.Vector3(-1, 0, 0) }, [v(pt.B.punkt.x / S, yTryk)], TRYKFARVER.høj, 10);
+    ledning({ ...fordelerT, punkt: fordeler.clone().add(v(30, 0)), retning: new T.Vector3(1, 0, 0) }, uP, [v(u.x - u.b / 2 - 60, yTryk)], TRYKFARVER.høj, 10);
+    ledning(fordelerT, db.P, [v(db.P.punkt.x / S, db.P.punkt.y / S, -200)], TRYKFARVER.høj, 8);
+    ledning({ ...fordelerT, punkt: fordeler.clone().add(v(0, 0, -20)), retning: new T.Vector3(0, 0, -1) }, ak.olie, [v(ak.olie.punkt.x / S, yTryk, -135), v(ak.olie.punkt.x / S, h + 20, -135)], TRYKFARVER.høj, 10);
+    // Returledninger: trykbegrænsningsventilens T ned i tanken, underpladens T til returfilteret
+    ledning(db.T, { punkt: v(db.T.punkt.x / S, h), retning: new T.Vector3(0, 1, 0), dn: 15 }, [v(db.T.punkt.x / S, db.T.punkt.y / S, -45), v(db.T.punkt.x / S, h + 25, -45)], TRYKFARVER.lav, 8);
+    ledning(uT, filter.tilslutninger!.R, [], TRYKFARVER.lav, 10);
+    // A og B til cylinderen: A → bundens port (stangen kører ud), cylinderens topstykke → B (retur)
     const ct = cyl.tilslutninger!;
-    ledning(uA, ct.B, [v(u.x + u.b / 2 + 80, u.y + u.h / 2), v(u.x + u.b / 2 + 80, 640), v(ct.B.punkt.x / S, 640)], TRYKFARVER.høj, 9);
-    ledning(ct.A, uB, [v(ct.A.punkt.x / S, 680), v(u.x + 20, 680, -u.d / 2 + 10)], TRYKFARVER.lav, 9);
+    ledning(uA, ct.B, [v(u.x + u.b / 2 + 80, u.y + u.h * 0.72), v(u.x + u.b / 2 + 80, 640), v(ct.B.punkt.x / S, 640)], TRYKFARVER.høj, 9);
+    ledning(ct.A, uB, [v(ct.A.punkt.x / S, 600), v(u.x + u.b / 2 + 50, 600), v(u.x + u.b / 2 + 50, u.y + u.h * 0.28)], TRYKFARVER.lav, 9);
 
     const ankre: Record<string, THREE.Vector3> = {
       pumpe: pumpe.ankre.pp_portplade.clone(),

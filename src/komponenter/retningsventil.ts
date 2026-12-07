@@ -3,7 +3,7 @@
 // Snittet er ikke målfast, så kamrene, glideren og fjedrene er skaleret efter det; portene i bunden følger
 // hulbilledet ISO 4401-03, som databladet henviser til. Det står i kilde.antaget.
 // Glideren ligger langs x midt i huset, magneterne sidder i hver ende, og bunden (y = 0) er monteringsfladen med
-// portene P, T, A og B. Forsiden (z > 0) er skåret væk gennem glideren. Glideren er vist trukket af magnet a.
+// portene P, T, A og B. Forsiden (z > 0) er skåret væk gennem glideren. Glideren er vist skubbet mod magnet b af magnet a (magnet a sidder mod −x).
 import type * as THREE from 'three';
 import { drej, fjeder, materialer, sekskant, strømbånd, TRYKFARVER, type Kile } from './dele';
 import type { Komponent, Model } from './typer';
@@ -25,7 +25,7 @@ const HUS_B = 45; // husets bredde (antaget ud fra hulbilledet)
 // Antaget (skaleret efter snittet)
 const BORING_R = 5;
 const KAMRE: [number, number, string][] = [[-25, -19, 'T'], [-14, -8, 'A'], [-3, 3, 'P'], [8, 14, 'B'], [19, 25, 'T']];
-const SKUB = 5; // glideren er trukket af magnet a
+const SKUB = 5; // glideren er skubbet mod +x (magnet b) af magnet a
 
 export const retningsventil: Komponent = {
   id: 'retningsventil',
@@ -47,7 +47,7 @@ export const retningsventil: Komponent = {
       'Snittet i databladet er ikke målfast: kamrenes placering, boringen, glidernes kanter og fjedrene er skaleret efter det',
       'Husets bredde er sat ud fra hulbilledet; kanalen, der forbinder de to T-kamre, og portenes skrå boringer er ikke tegnet',
       'Magneterne er tegnet som en spole om et rør med anker; stikket er tegnet som en enkel kasse',
-      'Glideren er vist trukket af magnet a, så man kan se olien løbe gennem to kamre',
+      'Glideren er vist skubbet af magnet a, så man kan se olien løbe gennem to kamre',
     ],
     stykliste: 'Snittet i databladet (hus, magneter, glider, returfjedre og nødbetjening) og forklaringen til målskitsen (tætningsringe og møtrikker)',
   },
@@ -113,7 +113,7 @@ export const retningsventil: Komponent = {
       o.position.set(mm(x), mm(0.6), mm(z));
       porte.add(c, o);
     }
-    // Glider (3): fire krave og to endekrave, trukket SKUB mod magnet b
+    // Glider (3): krave og endekrave, skubbet SKUB mod magnet b
     const s = SKUB;
     const glider = dr([
       [0.01, -30 + s], [4.95, -30 + s], [4.95, -26 + s], [3, -26 + s], [3, -15 + s], [4.95, -15 + s], [4.95, -7 + s],

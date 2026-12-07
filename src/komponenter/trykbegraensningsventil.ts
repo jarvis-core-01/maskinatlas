@@ -24,7 +24,7 @@ const SW2 = 19; // låsemøtrikken
 const DN = 15; // portene G 1/2
 
 // Antaget: skaleret efter snittet (s. 4), se maal.md. x i mm fra husets endeflade.
-const R_PORT = 21.5 / 2; // portens boring (G 1/2, kernediameter)
+const R_PORT = 18.6 / 2; // portens boring: kernediameteren i gevind G 1/2 (ISO 228-1)
 const SÆDE_X = 62; // keglens sæde
 const LØFT = 1.5; // keglen er vist lidt åben: ventilen begrænser trykket
 
