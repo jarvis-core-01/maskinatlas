@@ -1,5 +1,5 @@
 // Hydraulikanlæg: et aggregat med tank, elmotor og aksialstempelpumpe, trykbegrænsningsventil, akkumulator,
-// retningsventil på en underplade, cylinder og returfilter, sat sammen af komponenternes egne modeller. Hver
+// retningsventil på en underplade, strømventil, cylinder og returfilter, sat sammen af komponenternes egne modeller. Hver
 // komponent er tegnet efter sit eget datablad på sin egen side; her er det kun opstillingen, tanken, motoren,
 // underpladen og ledningernes føring, der er antaget.
 // Verdens akser: x mod højre, y op, beskueren ved +z. Tanken, komponenterne og ledningerne er skåret i z = 0, så man
@@ -10,6 +10,7 @@ import { aksialstempelpumpe } from '../aksialstempelpumpe';
 import { akkumulator } from '../akkumulator';
 import { hydraulikcylinder } from '../hydraulikcylinder';
 import { retningsventil } from '../retningsventil';
+import { stroemventil } from '../stroemventil';
 import { returfilter } from '../returfilter';
 import { trykbegraensningsventil } from '../trykbegraensningsventil';
 import { flyt, forbind, iSkala } from '../placering';
@@ -22,22 +23,25 @@ const OLIE_H = 290;
 const PUMPE = { x: -150, y: 520 }; // pumpens flange og akse
 const UNDERPLADE = { x: 210, y: 380, b: 110, h: 70, d: 90 };
 const CYL = { x: 980, y: 470 }; // cylinderens stangskulder (stangen mod +x) og føddernes underside
+const SV = { x: 430, y: 600 }; // strømventilens underside (på en lille underplade)
 
 export const hydraulikanlaeg: Anlaeg = {
   id: 'hydraulikanlaeg',
   titel: 'Hydraulikanlæg',
-  beskrivelse: 'Et hydraulikaggregat skåret op: pumpen suger fra tanken, trykbegrænsningsventilen holder trykket nede, akkumulatoren gemmer olie, retningsventilen styrer cylinderen, og returfilteret renser olien, før den løber tilbage i tanken.',
+  beskrivelse: 'Et hydraulikaggregat skåret op: pumpen suger fra tanken, trykbegrænsningsventilen holder trykket nede, akkumulatoren gemmer olie, retningsventilen styrer cylinderen, strømventilen bestemmer farten, og returfilteret renser olien, før den løber tilbage i tanken.',
   fag: 'Hydraulik og pneumatik',
   antaget: [
     'Opstillingen, tanken, elmotoren, koblingen, underpladen under retningsventilen, fordeleren på trykledningen og ledningernes føring er valgt, så alle komponenter kan ses på én gang; kanalerne i underpladen og fordeleren er ikke tegnet',
     'Ledningerne er tegnet som gennemsigtige rør; dimensionerne følger portene på komponenterne',
     'Retningsventilen er vist i den stilling, hvor cylinderen kører ud',
+    'Strømventilen sidder på en lille underplade i ledningen til cylinderens bund; kontraventilen, der lader olien løbe uden om den, når cylinderen kører ind, er ikke tegnet',
   ],
   labels: [
     { id: 'pumpe', lag: 'dele', komponent: 'aksialstempelpumpe', navn: 'Pumpe', def: 'Aksialstempelpumpen suger olie fra tanken og leverer flow til anlægget. Trykket opstår først, når cylinderen eller en ventil gør modstand.' },
     { id: 'dbd', lag: 'dele', komponent: 'trykbegraensningsventil', navn: 'Trykbegrænsningsventil', def: 'Sidder lige efter pumpen og åbner til tanken, hvis trykket bliver for højt, fx når cylinderen står i bund. Den beskytter pumpe, ledninger og cylinder.' },
     { id: 'akku', lag: 'dele', komponent: 'akkumulator', navn: 'Akkumulator', def: 'Gemmer olie under tryk på trykledningen. Den hjælper pumpen, når cylinderen skal bevæge sig hurtigt, og dæmper trykstød.' },
     { id: 'we', lag: 'dele', komponent: 'retningsventil', navn: 'Retningsventil', def: 'Sender olien fra pumpen til den ene side af cylinderen og lader olien fra den anden side løbe til tanken. Den sidder på en underplade, der fører portene fra ventilens bund ud til siderne.' },
+    { id: 'sv', lag: 'dele', komponent: 'stroemventil', navn: 'Strømventil', def: 'Sidder i ledningen til cylinderens bund og bestemmer, hvor hurtigt stangen kører ud. Trykvægten holder flowet fast, selv om lasten på stangen ændrer sig.' },
     { id: 'cyl', lag: 'dele', komponent: 'hydraulikcylinder', navn: 'Cylinder', def: 'Omsætter olietrykket til en kraft langs stangen. Kraften er trykket gange arealet, og farten er flowet delt med arealet.' },
     { id: 'filter', lag: 'dele', komponent: 'returfilter', navn: 'Returfilter', def: 'Al olie, der løber tilbage fra retningsventilen, går gennem filteret, før den kommer i tanken. Så bliver snavs fra cylinderen og ventilerne fanget.' },
     { id: 'tank', lag: 'dele', navn: 'Tank', def: 'Tanken rummer olien. Her bundfældes snavs, luft stiger op, og olien kommer af med varme. Returolien skal løbe ud under olieniveauet, og sugeledningen skal tage olien langt fra returen.' },
@@ -152,10 +156,19 @@ export const hydraulikanlaeg: Anlaeg = {
     // Returledninger: trykbegrænsningsventilens T ned i tanken, underpladens T til returfilteret
     ledning(db.T, { punkt: v(db.T.punkt.x / S, h), retning: new T.Vector3(0, 1, 0), dn: 15 }, [v(db.T.punkt.x / S, db.T.punkt.y / S, -45), v(db.T.punkt.x / S, h + 25, -45)], TRYKFARVER.lav, 8);
     ledning(uT, filter.tilslutninger!.R, [], TRYKFARVER.lav, 10);
-    // A og B til cylinderen: A → bundens port (stangen kører ud), cylinderens topstykke → B (retur)
+    // Strømventilen på en underplade på et ben; pladen fører ind- og udløbet fra siderne op til ventilens A og B
+    const sv = stroemventil.byg(T);
+    iSkala(T, sv, S);
+    flyt(sv, new T.Matrix4().makeTranslation(SV.x * S, SV.y * S, 0));
+    gruppe.add(sv.gruppe);
+    gruppe.add(kasse(SV.x - 40, SV.x + 40, SV.y - 40, SV.y, -30, 30, m.hus), kasse(SV.x - 15, SV.x + 15, 0, SV.y - 40, -15, 15, m.fod));
+    const svInd: Tilslutning = { punkt: v(SV.x - 40, SV.y - 20), retning: new T.Vector3(-1, 0, 0), dn: 6 };
+    const svUd: Tilslutning = { punkt: v(SV.x + 40, SV.y - 20), retning: new T.Vector3(1, 0, 0), dn: 6 };
+    // A → strømventilen → bundens port (stangen kører ud), cylinderens topstykke → B (retur) over strømventilen
     const ct = cyl.tilslutninger!;
-    ledning(uA, ct.B, [v(u.x + u.b / 2 + 80, u.y + u.h * 0.72), v(u.x + u.b / 2 + 80, 640), v(ct.B.punkt.x / S, 640)], TRYKFARVER.høj, 9);
-    ledning(ct.A, uB, [v(ct.A.punkt.x / S, 600), v(u.x + u.b / 2 + 50, 600), v(u.x + u.b / 2 + 50, u.y + u.h * 0.28)], TRYKFARVER.lav, 9);
+    ledning(uA, svInd, [v(u.x + u.b / 2 + 65, u.y + u.h * 0.72), v(u.x + u.b / 2 + 65, SV.y - 20)], TRYKFARVER.høj, 9);
+    ledning(svUd, ct.B, [], TRYKFARVER.høj, 9);
+    ledning(ct.A, uB, [v(ct.A.punkt.x / S, 770), v(u.x + u.b / 2 + 30, 770), v(u.x + u.b / 2 + 30, u.y + u.h * 0.28)], TRYKFARVER.lav, 9);
 
     const ankre: Record<string, THREE.Vector3> = {
       pumpe: pumpe.ankre.pp_portplade.clone(),
@@ -163,13 +176,14 @@ export const hydraulikanlaeg: Anlaeg = {
       akku: akku.ankre.sb_gasventil.clone(),
       we: we.ankre.we_magnet.clone(),
       cyl: cyl.ankre.cyl_roer.clone(),
+      sv: sv.ankre.sv_knap.clone(),
       filter: filter.ankre.rf_laag.clone(),
       tank: v(x0 + 80, h),
       motor: v(PUMPE.x - 236, PUMPE.y + motorR),
       'hyd-tryk': v(0, yTryk),
       trykbegr: dbd.ankre.trykbegr.clone(),
     };
-    const modeller = [pumpe, we, dbd, akku, filter, cyl];
+    const modeller = [pumpe, we, dbd, akku, filter, cyl, sv];
     return {
       gruppe,
       ankre,
