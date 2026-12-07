@@ -5,6 +5,7 @@ import { centrifugalpumpe } from './centrifugalpumpe';
 import { dykpumpe } from './dykpumpe';
 import { flowmaaler } from './flowmaaler';
 import { hydraulikcylinder } from './hydraulikcylinder';
+import { kapselblaeser } from './kapselblaeser';
 import { kontraventil } from './kontraventil';
 import { kugleleje } from './kugleleje';
 import { pneumatikcylinder } from './pneumatikcylinder';
@@ -18,4 +19,4 @@ import { tandhjulspumpe } from './tandhjulspumpe';
 import { trykbegraensningsventil } from './trykbegraensningsventil';
 import type { Komponent } from './typer';
 
-export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe, saedeventil, kontraventil, smudsfanger, flowmaaler, trykbegraensningsventil, retningsventil, hydraulikcylinder, akkumulator, returfilter, aksialstempelpumpe, kugleleje, spjaeldventil, pneumatikcylinder, skruekompressor, dykpumpe];
+export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe, saedeventil, kontraventil, smudsfanger, flowmaaler, trykbegraensningsventil, retningsventil, hydraulikcylinder, akkumulator, returfilter, aksialstempelpumpe, kugleleje, spjaeldventil, pneumatikcylinder, skruekompressor, dykpumpe, kapselblaeser];
