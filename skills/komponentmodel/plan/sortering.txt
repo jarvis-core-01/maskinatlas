@@ -1,0 +1,673 @@
+# navn | slags | model / hører til | anlæg | prioritet (kun modeller: A først, B, C senere)
+# slags: model = egen 3D-model efter datablad; samme = samme model som (andet navn, anvendelse eller variant);
+#        del = del af en model (label i den); anlaeg = anlæg, hvor modeller sættes sammen; ikke3d = 2D-figur eller begreb
+# Anlæg: PU pumpeanlæg (eksamen), KV kølevand, SO smøreolie, BR brændstof, SL start- og trykluft, LU ladeluft og udstødning, DA kedel og damp,
+#        KR dampkraftværk, GT gasturbine, KØ køleanlæg og varmepumpe, HY hydraulik og styremaskine, FV ferskvandsproduktion,
+#        LB lænse, ballast og brand, FJ fjernvarme, RA renseanlæg, RG røggasrensning, EF elforsyning om bord,
+#        EI elinstallation, MS motorstyring og frekvensomformerdrev, FR fremdrift og styring, VE ventilation
+## Forbrændingsmotorer
+Dieselmotor|samme|Totakts krydshovedmotor; Firetakts trunkmotor||
+Totaktsmotor|samme|Totakts krydshovedmotor||
+Firetaktsmotor|samme|Firetakts trunkmotor||
+Krydshovedmotor|model|Totakts krydshovedmotor|FR,KV,SO,BR,SL,LU|B
+Trunkmotor (trunkstempelmotor)|model|Firetakts trunkmotor|EF,KV,SO,BR,SL,LU|B
+Hovedmotor|samme|Totakts krydshovedmotor||
+Hjælpemotor|samme|Firetakts trunkmotor||
+Gasmotor|model|Gasmotor (gnisttændt)|FJ,EF|C
+Dual fuel-motor|model|Dual fuel-motor|EF,BR,LU|C
+Ottomotor (benzinmotor)|model|Ottomotor||C
+Stirlingmotor|model|Stirlingmotor||C
+Forbrændingsmotor (stempelmotor) generelt|ikke3d|begreb||
+Langsomtgående motor|samme|Totakts krydshovedmotor||
+Mellemhurtigtgående motor|samme|Firetakts trunkmotor||
+Bundstykke|del|Totakts krydshovedmotor||
+A-ramme / stativ|del|Totakts krydshovedmotor||
+Cylinderblok|del|Firetakts trunkmotor||
+Cylinderforing|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Cylinderdæksel / topstykke|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Stagbolt / ankerbolt|del|Totakts krydshovedmotor||
+Stempel|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Stempelring|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Stempelstang|del|Totakts krydshovedmotor||
+Stempelstangspakdåse|del|Totakts krydshovedmotor||
+Stempelpind / stempelbolt|del|Firetakts trunkmotor||
+Krydshoved|del|Totakts krydshovedmotor||
+Krydshovedleje|del|Totakts krydshovedmotor||
+Plejlstang|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Plejlstangsleje / krumtapleje|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Krumtapaksel|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Hovedleje / rammeleje|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Knastaksel / kamaksel|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Knast|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Rulle på knast (rullevejledning)|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Vippearm|del|Firetakts trunkmotor||
+Stødstang|del|Firetakts trunkmotor||
+Svinghjul|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Krumtaphus|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Eksplosionslem / krumtaphusventil|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Cylindersmøreapparat|del|Totakts krydshovedmotor||
+Bankeføler (knock sensor)|del|Ottomotor; Gasmotor (gnisttændt)||
+Tændrør / glødestift|del|Ottomotor; Gasmotor (gnisttændt)||
+Svingningsdæmper / torsionsdæmper|del|Totakts krydshovedmotor||
+Aksialdæmper|del|Totakts krydshovedmotor||
+Momentkompensator|del|Totakts krydshovedmotor||
+Tørnegear|del|Totakts krydshovedmotor||
+Udstødsventil|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Indsugningsventil|del|Firetakts trunkmotor||
+Brændselsventil / indsprøjtningsventil|model|Brændselsventil|BR|B
+Startluftventil|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Indikatorventil|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Brændstofpumpe (forsyning)|samme|Skruepumpe||
+Indsprøjtningspumpe / højtrykspumpe|model|Indsprøjtningspumpe|BR|B
+Brændstofdyse / forstøverdyse|del|Brændselsventil||
+Injektor|samme|Brændselsventil||
+Common rail|del|Totakts krydshovedmotor; Firetakts trunkmotor||
+Regulator (governor)|model|Regulator (governor)|EF|C
+Brændstofstang / reguleringsstang|del|Indsprøjtningspumpe||
+Turbolader|model|Turbolader|LU|B
+Kompressorhjul (turbolader)|del|Turbolader||
+Turbinehjul|del|Turbolader||
+Ladeluftkøler / skylleluftkøler|samme|Luftkøler (ribberør)||
+Skylleluftreceiver / ladeluftreceiver|del|Totakts krydshovedmotor||
+Udstødsreceiver|del|Totakts krydshovedmotor||
+Hjælpeblæser|del|Totakts krydshovedmotor||
+Skylleluftporte|del|Totakts krydshovedmotor||
+Vandudskiller (ladeluft)|del|Luftkøler (ribberør)||
+Udstødsrør|del|Anlæg: LU||
+Power turbine|samme|Turbolader||
+Udstødsgasrecirkulation (EGR)|del|Anlæg: LU||
+Lyddæmper (udstødning)|del|Anlæg: LU||
+Startluftbeholder / trykluftbeholder|model|Trykluftbeholder|SL|B
+Startmotor|model|Startmotor||C
+Startluftfordeler|del|Totakts krydshovedmotor||
+Manøvreventil|del|Anlæg: SL||
+## Pumper
+Centrifugalpumpe|model|Centrifugalpumpe|PU,KV,LB,FJ,DA|findes
+Flertrinspumpe|model|Flertrinspumpe|DA,KR,FV|B
+Aksialpumpe / propelpumpe|model|Aksial- og halvaksialpumpe||C
+Halvaksial pumpe (mixed flow)|samme|Aksial- og halvaksialpumpe||
+Blokpumpe / in-line-pumpe|samme|Centrifugalpumpe||
+Vådløberpumpe|model|Vådløberpumpe|FJ|B
+Tørløberpumpe|samme|Centrifugalpumpe||
+Dykpumpe|model|Dykpumpe|RA|A
+Selvansugende pumpe / spædepumpe|samme|Centrifugalpumpe||
+Fortrængningspumpe|ikke3d|begreb (overbegreb for stempel-, tandhjuls-, skrue- og vingepumper)||
+Stempelpumpe|model|Stempelpumpe||C
+Aksialstempelpumpe|model|Aksialstempelpumpe|HY|A
+Radialstempelpumpe|model|Radialstempelpumpe|HY|C
+Tandhjulspumpe|model|Tandhjulspumpe|SO,HY,BR|findes
+Vingepumpe / lamelpumpe|model|Vingepumpe|HY|B
+Skruepumpe|model|Skruepumpe|BR,SO|B
+Monopumpe (excentersnekkepumpe)|model|Monopumpe|RA|C
+Membranpumpe|model|Membranpumpe|RA|B
+Doseringspumpe|samme|Membranpumpe||
+Ovalhjulspumpe / lobepumpe|model|Lobe- og ovalhjulspumpe||C
+Vakuumpumpe|model|Vakuumpumpe (vandring)|KR|C
+Ejektor / strålepumpe|model|Ejektor|FV,LB|B
+Håndpumpe|samme|Stempelpumpe||
+Kværnpumpe (grinder)|samme|Dykpumpe||
+Hydraulikpumpe|samme|Aksialstempelpumpe; Tandhjulspumpe; Vingepumpe||
+Variabel pumpe (regulerbar fortrængning)|samme|Aksialstempelpumpe||
+Konstantpumpe|samme|Tandhjulspumpe||
+Cirkulationspumpe|samme|Vådløberpumpe; Centrifugalpumpe||
+Kølevandspumpe|samme|Centrifugalpumpe||
+Søvandspumpe|samme|Centrifugalpumpe||
+Ferskvandspumpe|samme|Centrifugalpumpe||
+Smøreoliepumpe|samme|Skruepumpe; Tandhjulspumpe||
+Fødevandspumpe|samme|Flertrinspumpe||
+Kondensatpumpe|samme|Flertrinspumpe||
+Brandpumpe|samme|Centrifugalpumpe||
+Lænsepumpe|samme|Centrifugalpumpe||
+Ballastpumpe|samme|Centrifugalpumpe||
+Lastpumpe (cargo)|samme|Dykpumpe||
+Transferpumpe|samme|Skruepumpe||
+Booster-/forsyningspumpe|samme|Skruepumpe||
+Reservepumpe / standby-pumpe|ikke3d|rolle i et anlæg (samme pumpe, der står klar)||
+Drænpumpe|samme|Centrifugalpumpe||
+Spildevands-/kloakpumpe|samme|Dykpumpe||
+Fjernvarmepumpe|samme|Centrifugalpumpe||
+Kedeloliepumpe|samme|Tandhjulspumpe||
+Spædevandspumpe|samme|Flertrinspumpe||
+Grundvandspumpe|samme|Dykpumpe||
+Løbehjul / pumpehjul (impeller)|del|Centrifugalpumpe||
+Spiralhus / pumpehus|del|Centrifugalpumpe||
+Ledeskovle / diffusor|del|Flertrinspumpe||
+Slidring / spaltering|del|Centrifugalpumpe||
+Aksialaflastning / udligningsstempel|del|Flertrinspumpe||
+Sugekurv / fodventil|del|Anlæg: LB||
+Pumpeaksel|del|Centrifugalpumpe||
+## Ventiler, haner og spjæld
+Sædeventil / kegleventil|model|Sædeventil|PU,KV,DA,BR|A
+Kugleventil / kuglehane|model|Kugleventil|KV,FJ|B
+Spjældventil / butterflyventil|model|Spjældventil|PU,KV,LB|A
+Skydeventil / skydespjæld|model|Skydeventil|RA,LB|C
+Membranventil|model|Membranventil|RA|C
+Nåleventil|model|Nåleventil||C
+Kontraventil|model|Kontraventil|PU,KV,LB,DA|A
+Drøvleventil|samme|Sædeventil||
+Trevejsventil|samme|Reguleringsventil||
+Tovejsventil|samme|Reguleringsventil||
+Svømmerventil|model|Svømmerventil||C
+Magnetventil|model|Magnetventil|KØ,SL|B
+Motorventil|samme|Sædeventil; Aktuator||
+Pilotventil (forstyret ventil)|samme|Retningsventil||
+Patronventil (cartridge)|model|Patronventil|HY|C
+Hurtiglukkeventil|samme|Sædeventil||
+Afspærringsventil / stopventil|samme|Sædeventil||
+Hovedstopventil|samme|Sædeventil||
+Sikkerhedsventil|model|Sikkerhedsventil|DA,SL|B
+Overtryksventil|samme|Sikkerhedsventil||
+Trykbegrænsningsventil|model|Trykbegrænsningsventil|HY|A
+Reduktionsventil / trykreduktionsventil|model|Reduktionsventil|DA,SL|B
+Trykreguleringsventil / trykholdeventil|samme|Reguleringsventil; Trykbegrænsningsventil||
+Sekvensventil / følgeventil|samme|Trykbegrænsningsventil||
+Modbalanceventil / bremseventil|samme|Trykbegrænsningsventil||
+Aflastningsventil|samme|Trykbegrænsningsventil||
+Slangebrudsventil / rørbrudsventil|model|Slangebrudsventil|HY|C
+Vakuumventil / atmosfæreventil|model|Vakuumventil||C
+Reguleringsventil|model|Reguleringsventil|DA,KR,FJ|B
+Retningsventil|model|Retningsventil|HY|A
+Proportionalventil|model|Proportionalventil|HY|C
+Servoventil|model|Servoventil|HY|C
+Strømventil / flowkontrolventil|model|Strømventil|HY|A
+Strømdelerventil|samme|Strømventil||
+Termostatventil|model|Termostatventil|KV,SO|B
+Blandeventil|samme|Termostatventil||
+Ekspansionsventil|model|Ekspansionsventil|KØ|B
+Bypassventil / omløbsventil|samme|Reguleringsventil||
+Recirkulationsventil|samme|Reguleringsventil||
+Doseringsventil|samme|Nåleventil||
+Dyseventil / dysegruppeventil (turbine)|del|Dampturbine||
+Turbineventil / tilgangsventil|del|Dampturbine||
+Fødevandsventil|samme|Reguleringsventil||
+Bundblæsningsventil|model|Bundblæsningsventil|DA|C
+Skumblæsningsventil|samme|Bundblæsningsventil||
+Udluftningsventil|model|Udluftningsventil||C
+Drænventil / aftapningshane|samme|Kugleventil||
+Prøvehane / saltmålehane|del|Anlæg: DA||
+Manometerventil|del|Manometer||
+Kondenspotte (damplås)|model|Kondenspotte|DA|B
+Vandstandsglas / niveauglas|model|Vandstandsglas|DA|B
+Kedelarmatur|ikke3d|overbegreb for kedlens ventiler og vandstandsglas||
+Dampventil|samme|Sædeventil||
+Spjæld / reguleringsspjæld|model|Spjæld|VE,DA|C
+Røggasspjæld / skorstensspjæld|samme|Spjæld||
+Brandspjæld|samme|Spjæld||
+Aktuator / ventildrev|model|Aktuator|DA,KR,FJ|B
+Positioner (ventilstillingsregulator)|del|Aktuator||
+Ventilmotor / ventilservomotor|samme|Aktuator||
+I/P-omformer|del|Aktuator||
+Ventilkegle / ventilsæde / spindel|del|Sædeventil||
+## Kompressorer, blæsere og ventilatorer
+Stempelkompressor|model|Stempelkompressor|SL,KØ|B
+Skruekompressor|model|Skruekompressor|SL,KØ|A
+Rotationskompressor / lamelkompressor|model|Lamelkompressor||C
+Centrifugal- / turbokompressor|model|Turbokompressor|KØ|C
+Aksialkompressor|del|Gasturbine||
+Membrankompressor|model|Membrankompressor||C
+Totrinskompressor|samme|Stempelkompressor||
+Luftkompressor / startluftkompressor|samme|Stempelkompressor; Skruekompressor||
+Kølekompressor|samme|Stempelkompressor; Skruekompressor||
+Gaskompressor|samme|Turbokompressor||
+Centrifugalblæser / radialblæser|model|Centrifugalblæser|VE,DA|B
+Aksialventilator|model|Aksialventilator|VE|C
+Kapselblæser (roots)|model|Kapselblæser|RA|A
+Forbrændingsluftblæser (trykblæser)|samme|Centrifugalblæser||
+Sugetræksblæser / røggasblæser|samme|Centrifugalblæser||
+Røggasrecirkulationsblæser|samme|Centrifugalblæser||
+Sodblæser|model|Sodblæser|DA|C
+Beluftningsblæser|samme|Kapselblæser||
+Inertgasblæser|samme|Centrifugalblæser||
+Ventilationsanlæg / maskinrumsventilation|anlaeg|VE||
+## Varmevekslere og kølere
+Pladevarmeveksler|model|Pladevarmeveksler|KV,SO,FJ,KØ|B
+Rørvarmeveksler (rørkedel/shell-and-tube)|model|Rørvarmeveksler|KR,DA,BR,SL|B
+Fjernvarmeveksler|samme|Pladevarmeveksler||
+Krydsvarmeveksler|model|Krydsvarmeveksler|VE|C
+Genvindingsvarmeveksler (rekuperator)|samme|Krydsvarmeveksler||
+Ribberør / finnerør|del|Luftkøler (ribberør)||
+Smøreoliekøler|samme|Pladevarmeveksler||
+Centralkøler|samme|Pladevarmeveksler||
+Ferskvandskøler / kølevandskøler|samme|Pladevarmeveksler||
+Søvandskøler / havvandskøler|samme|Pladevarmeveksler||
+Mellemkøler / efterkøler (kompressor)|samme|Rørvarmeveksler||
+Luftkøler|model|Luftkøler (ribberør)|LU,KØ|B
+Generatorkøler (brint/stator)|samme|Luftkøler (ribberør)||
+Prøveudtagskøler|samme|Rørvarmeveksler||
+Underkøler|samme|Rørvarmeveksler||
+Fødevandsforvarmer|samme|Rørvarmeveksler||
+Luftforvarmer|model|Luftforvarmer (roterende)|DA,KR|C
+Olieforvarmer / brændselsolieforvarmer|samme|Rørvarmeveksler||
+Economiser|del|Udstødskedel; Kraftværkskedel||
+Varmtvandsbeholder / varmtvandsveksler|model|Varmtvandsbeholder|FJ|C
+Kondensator (damp/køl)|samme|Rørvarmeveksler||
+Kondensatorrør|del|Rørvarmeveksler||
+Fordamper|samme|Pladevarmeveksler; Luftkøler (ribberør)||
+Ferskvandsgenerator|model|Ferskvandsgenerator|FV|B
+Afgasser|model|Afgasser|KR,DA|C
+Køletårn|model|Køletårn|KR|C
+Varmepumpe|anlaeg|KØ||
+Receiver (kølemiddelbeholder)|del|Anlæg: KØ||
+Tørrefilter (køl)|del|Anlæg: KØ||
+Køleanlæg / kølemaskine|anlaeg|KØ||
+Absorptionskøleanlæg|anlaeg|KØ||
+## Kedler, brændere og dampanlæg
+Røgrørskedel / fyrrørskedel|model|Røgrørskedel|DA,FJ|B
+Vandrørskedel|model|Vandrørskedel|DA,KR|B
+Beholderkedel (tromlekedel)|samme|Vandrørskedel||
+Tvangsgennemløbskedel (Benson)|samme|Kraftværkskedel||
+Udstødskedel (spildvarmekedel)|model|Udstødskedel|LU,DA|B
+Hjælpekedel|samme|Røgrørskedel||
+Kompositkedel|samme|Røgrørskedel||
+Kraftværkskedel / tårnkedel|model|Kraftværkskedel|KR|C
+Elkedel|model|Elkedel|FJ|C
+Varmtvandskedel / fjernvarmekedel|samme|Røgrørskedel||
+Spildeoliekedel / affaldskedel|samme|Røgrørskedel||
+Kedelbeholder / trykbeholder|samme|Røgrørskedel||
+Overbeholder (damptromle)|del|Vandrørskedel||
+Underbeholder (vandtromle)|del|Vandrørskedel||
+Overheder|del|Vandrørskedel; Kraftværkskedel||
+Mellemoverheder / genoverheder|del|Kraftværkskedel||
+Dampkøler / indsprøjtningskøler|del|Kraftværkskedel||
+Kedelrør / vandrør / røgrør|del|Vandrørskedel; Røgrørskedel||
+Faldrør / stigrør|del|Vandrørskedel||
+Membranvæg|del|Kraftværkskedel||
+Brændkammer / fyrrum|del|Røgrørskedel; Vandrørskedel||
+Mandehul / håndhul|del|Røgrørskedel; Vandrørskedel||
+Samlekasse / manifold|del|Vandrørskedel; Kraftværkskedel||
+Dampseparator / vandudskiller (kedel)|del|Vandrørskedel||
+Oliebrænder|model|Oliebrænder|DA|B
+Gasbrænder|model|Gasbrænder|DA,FJ|C
+Rotationsbrænder (rotationsforstøver)|samme|Oliebrænder||
+Dampforstøvningsbrænder|samme|Oliebrænder||
+Kulstøvsbrænder|del|Kraftværkskedel||
+Lav-NOx-brænder|samme|Gasbrænder||
+Tændbrænder / tændelektrode|del|Oliebrænder; Gasbrænder||
+Forstøver|del|Oliebrænder||
+Flammeovervågning / flammeføler|del|Oliebrænder; Gasbrænder||
+Kulmølle|model|Kulmølle|KR|C
+Forbrændingsrist|del|Forbrændingsanlæg||
+Skorsten|del|Anlæg: DA||
+Røggaskanal|del|Anlæg: DA||
+Kulsilo / silo|del|Anlæg: KR||
+Elektrolyseanlæg (elektrolysør)|ikke3d|2D-princip (celle, membran, gasser)||
+Solfanger (solvarme)|model|Solfanger|FJ|C
+Biogasanlæg|anlaeg|RA||
+Dampturbine|model|Dampturbine|KR|B
+Gasturbine|model|Gasturbine|GT|B
+Aktionsturbine (ligetryks-/impulsturbine)|samme|Dampturbine||
+Reaktionsturbine (overtryksturbine)|samme|Dampturbine||
+Kondensationsturbine|samme|Dampturbine||
+Modtryksturbine|samme|Dampturbine||
+Udtagsturbine|samme|Dampturbine||
+Højtryks-, mellemtryks- og lavtryksturbine|samme|Dampturbine||
+Kammerturbine / tromleturbine|samme|Dampturbine||
+Radial- og aksialturbine|samme|Turbolader; Gasturbine||
+Dampmaskine (stempeldampmaskine)|model|Dampmaskine||C
+Vandturbine (Francis, Pelton, Kaplan)|model|Vandturbine||C
+Vindmølle / vindturbine|model|Vindmølle|EF|C
+Turbineskovl / løbeskovl|del|Dampturbine; Gasturbine||
+Ledeskovl / statorskovl (turbine)|del|Dampturbine; Gasturbine||
+Dampdyse (turbine)|del|Dampturbine||
+Turbinerotor|del|Dampturbine; Gasturbine||
+Turbineleje / trykleje|del|Dampturbine; Gasturbine||
+Labyrinttætning / labyrintpakdåse|del|Dampturbine||
+Gasturbinens forbrændingskammer|del|Gasturbine||
+Overhastighedsudløser|del|Dampturbine||
+## Hydraulik og pneumatik
+Hydraulikmotor|model|Hydraulikmotor|HY|B
+Hydraulikcylinder|model|Hydraulikcylinder|HY|A
+Pneumatisk cylinder (luftcylinder)|model|Pneumatisk cylinder|SL|A
+Hydraulisk akkumulator|model|Hydraulisk akkumulator|HY|A
+Hydrauliktank (reservoir)|del|Anlæg: HY||
+Hydraulikfilter (retur-/tryk-/sugefilter)|model|Hydraulikfilter|HY|A
+Hydraulikslange|del|Anlæg: HY||
+Hydraulikaggregat|anlaeg|HY||
+Lufttørrer|model|Lufttørrer|SL|B
+Styremaskine|model|Styremaskine|HY,FR|B
+Drejevinge-styremaskine (rotary vane)|samme|Styremaskine||
+Telemotor|del|Styremaskine||
+Hydrofor (trykvandsanlæg)|model|Hydrofor|FV|C
+## Maskinelementer og transmission
+Kugleleje|model|Kugleleje|PU|A
+Rulleleje|model|Rulleleje||B
+Glideleje|model|Glideleje|FR|B
+Trykleje / aksialleje|model|Trykleje (Michell)|FR|C
+Radialleje|samme|Kugleleje; Glideleje||
+Bæreleje|samme|Glideleje||
+Lejeskål / lejehus / lejebuk|del|Glideleje; Centrifugalpumpe||
+Stævnrør / stævnrørsleje|model|Stævnrør|FR|C
+Propelaksel / mellemaksel|del|Anlæg: FR||
+Drivaksel / udgangsaksel|ikke3d|begreb (den aksel, der trækker noget)||
+Kile og kilenot / splines|del|Byggeklods i alle modeller||
+Akselkobling (stiv/flange)|model|Akselkobling||C
+Elastisk / fleksibel kobling|model|Elastisk kobling|FR|C
+Friktionskobling / lamelkobling|model|Lamelkobling|FR|C
+Hydraulisk kobling / væskekobling|model|Væskekobling||C
+Hvirvelstrømskobling / -bremse|model|Hvirvelstrømsbremse||C
+Kardanaksel / kardanled|model|Kardanaksel||C
+Reduktionsgear|model|Reduktionsgear|FR|B
+Planetgear|model|Planetgear||C
+Tandhjul|del|Reduktionsgear; Planetgear||
+Snekke / snekkehjul|model|Snekkegear||C
+Tandstang / brændstofstang (fuel rack)|del|Indsprøjtningspumpe||
+Vendegear|samme|Reduktionsgear||
+Kæde / kædetræk|model|Kædetræk||C
+Remtræk / kilerem / tandrem|model|Remtræk||C
+Bremse|model|Bremse (skivebremse)||C
+Pakning (flangepakning)|del|Byggeklods i alle modeller||
+O-ring|del|Byggeklods i alle modeller||
+Læbetætning / simmerring|del|Byggeklods i alle modeller||
+Mekanisk tætning (glideringstætning)|model|Mekanisk tætning||findes
+Pakdåse (blødpakning)|del|Sædeventil; Centrifugalpumpe||
+Membran (diafragma)|del|Membranventil; Aktuator; Membranpumpe||
+Spaltetætning / bøsningstætning|del|Centrifugalpumpe||
+Bolt / skrue (skruesamling)|del|Byggeklods i alle modeller||
+Møtrik|del|Byggeklods i alle modeller||
+Skive / låseskive|del|Byggeklods i alle modeller||
+Nitte / nittesamling|del|Byggeklods i alle modeller||
+Svejsesamling / svejsesøm|del|Byggeklods i alle modeller||
+Fjeder|del|Byggeklods i alle modeller||
+Bøsning|del|Byggeklods i alle modeller||
+Flange|del|Byggeklods i alle modeller||
+Stift / split / låsering|del|Byggeklods i alle modeller||
+Bjælke / drager|ikke3d|styrkelære: 2D-figur med kræfter og spændinger||
+Søjle / stang (trykstang, trækstang)|ikke3d|styrkelære: 2D-figur med kræfter og spændinger||
+Trykbeholder|samme|Trykluftbeholder||
+Plade / bundplade|ikke3d|styrkelære: 2D-figur med kræfter og spændinger||
+## Separatorer, filtre og rensning
+Separator (centrifugal)|model|Separator|BR,SO|B
+Purifier / clarifier|samme|Separator||
+Lænsevandsseparator (15 ppm)|model|Lænsevandsseparator|LB|B
+Vandseparator / vandudskiller|samme|Lamelseparator||
+Lamelseparator / afbøjningsseparator|model|Lamelseparator|RA|C
+Cyklon (støvudskiller)|model|Cyklon|RG|C
+Oliefilter / smøreoliefilter|samme|Dobbeltfilter; Automatfilter||
+Brændstoffilter|samme|Dobbeltfilter; Automatfilter||
+Luftfilter / indsugningsfilter|del|Turbolader||
+Automatfilter (selvrensende filter)|model|Automatfilter|SO,BR|B
+Dobbeltfilter (duplex)|model|Dobbeltfilter|SO,BR|B
+Finfilter / grovfilter / forfilter|samme|Dobbeltfilter||
+Patronfilter / posefilter|model|Patronfilter||C
+Sandfilter|model|Sandfilter|FV,RA|C
+Elektrofilter|model|Elektrofilter|RG|C
+Si / strainer / smudsfanger|model|Smudsfanger (Y-si)|PU,KV,LB,DA|A
+Ionbytter (blødgøring/afsaltning)|model|Ionbytter|DA|C
+Omvendt osmose (RO-anlæg)|model|RO-anlæg|FV|C
+Båndfilter / vakuumbåndfilter|model|Båndfilter|RA|C
+## Miljø- og renseanlæg
+Renseanlæg / spildevandsanlæg|anlaeg|RA||
+Rist / ristegods|del|Anlæg: RA||
+Sandfang|del|Anlæg: RA||
+Forklaringstank / efterklaringstank|del|Anlæg: RA||
+Beluftningstank|del|Anlæg: RA||
+Sedimentations- / bundfældningstank|del|Anlæg: RA||
+Slamafvander / dekanter|model|Dekanter|RA|A
+Rådnetank (biogasreaktor)|del|Anlæg: RA||
+Flokkulerings- / fældningstank|del|Anlæg: RA||
+Neutralisationstank|del|Anlæg: RA||
+Reaktionstank / oxidationstank|del|Anlæg: RA||
+UV-anlæg|model|UV-anlæg|RA,FV|C
+Ballastvandsbehandlingsanlæg|anlaeg|LB||
+Forbrændingsanlæg (incinerator)|model|Forbrændingsanlæg|RG|C
+Skrubber / røggasvasker|model|Skrubber|RG|B
+SCR-katalysator (DeNOx)|model|SCR-katalysator|RG,LU|B
+Afsvovlingsanlæg / absorbertårn|samme|Skrubber||
+Dråbefanger|del|Skrubber||
+Røggasrecirkulation|del|Anlæg: RG||
+Lyddæmper / lydabsorbent|ikke3d|begreb (materiale og princip)||
+Støjskærm / lydkapsling|ikke3d|begreb (materiale og princip)||
+Vibrationsisolator / svingningsdæmper (fundament)|model|Vibrationsdæmper||B
+## Tanke, beholdere og rør
+Brændstoftank / lagertank|del|Anlæg: BR||
+Settlingtank|del|Anlæg: BR||
+Servicetank / dagtank|del|Anlæg: BR||
+Smøreolietank / sumptank|del|Anlæg: SO||
+Spildolie- / sludgetank|del|Anlæg: BR||
+Ballasttank|del|Anlæg: LB||
+Bundtank (dobbeltbund)|del|Anlæg: LB||
+Ferskvandstank|del|Anlæg: FV||
+Fødevandstank / fødevandsbeholder|del|Anlæg: DA||
+Ekspansionsbeholder|model|Ekspansionsbeholder|KV,FJ|B
+Akkumuleringstank (varmelager)|del|Anlæg: FJ||
+Kondensatbeholder|del|Anlæg: DA||
+Hydraulik-/olietank|del|Anlæg: HY||
+Kemikalietank / doseringstank|del|Anlæg: RA||
+Lasttank / LNG-tank|ikke3d|skibets lastrum, ikke en maskinkomponent||
+Buffertank / opsamlingstank|del|Anlæg: FJ||
+Kofferdam / tankrum|ikke3d|skibets indretning, ikke en maskinkomponent||
+Observationstank|del|Anlæg: DA||
+Dræntank|del|Anlæg: SO||
+Stålrør / kobberrør / plastrør|del|Byggeklods i alle anlæg||
+Damprør / hoveddamprør|del|Anlæg: DA||
+Fjernvarmerør|model|Præisoleret fjernvarmerør|FJ|C
+Kompensator / ekspansionsbælg|model|Kompensator|DA,FJ,LU|C
+Rørbøjning / T-stykke / reduktion|del|Byggeklods i alle anlæg||
+Slange|del|Byggeklods i alle anlæg||
+Rørophæng / rørbærer|del|Byggeklods i alle anlæg||
+Overløbsrør / udluftningsrør|del|Byggeklods i alle anlæg||
+## Elektriske maskiner
+Asynkronmotor (induktionsmotor)|model|Asynkronmotor|PU,MS,EF|B
+Kortslutningsmotor (kortslutningsrotor)|samme|Asynkronmotor||
+Slæberingsmotor (kontaktringsmotor)|model|Slæberingsmotor||C
+Synkronmotor|samme|Synkrongenerator||
+Reluktansmotor|model|Reluktansmotor||C
+Permanentmagnetmotor (PM-motor)|model|PM-motor|MS|C
+Jævnstrømsmotor (DC-motor)|model|DC-motor||B
+Seriemotor|samme|DC-motor||
+Shuntmotor|samme|DC-motor||
+Kompoundmotor|samme|DC-motor||
+Universalmotor / kommutatormotor|model|Universalmotor||C
+Kondensatormotor (enfaset motor)|model|Kondensatormotor||C
+Skyggepolmotor / spaltepolmotor|model|Skyggepolmotor||C
+Stepmotor (skridtmotor)|model|Stepmotor||C
+Servomotor|model|Servomotor||C
+Dahlandermotor (polomkobling)|samme|Asynkronmotor||
+Lineærmotor|model|Lineærmotor||C
+Hysteresemotor|model|Hysteresemotor||C
+Energisparemotor (IE-klasse)|samme|Asynkronmotor||
+Bremsemotor / gearmotor|model|Gearmotor||C
+Fremdrivningsmotor (el)|samme|Asynkronmotor; Synkrongenerator||
+Synkrongenerator (generator med polhjul)|model|Synkrongenerator|EF|B
+Asynkrongenerator|samme|Asynkronmotor||
+Jævnstrømsgenerator (dynamo)|samme|DC-motor||
+Akselgenerator|samme|Synkrongenerator||
+Dieselgenerator (hjælpegenerator)|anlaeg|EF||
+Nødgenerator|anlaeg|EF||
+Turbogenerator|samme|Synkrongenerator||
+Magnetiseringsgenerator (exciter)|del|Synkrongenerator||
+Tachogenerator|model|Tachogenerator||C
+Permanentmagnetgenerator|samme|PM-motor||
+Vindmøllegenerator|del|Vindmølle||
+Distributionstransformer|model|Transformer|EI,EF|B
+Bloktransformer / hovedtransformer|samme|Transformer||
+Autotransformer / variotransformer|model|Autotransformer||C
+Skilletransformer / sikkerhedstransformer|model|Skilletransformer|EI|C
+Strømtransformer (måletransformer)|model|Strømtransformer|EF,EI|B
+Spændingstransformer (måletransformer)|model|Spændingstransformer|EF,EI|C
+Svejsetransformer|model|Svejsetransformer||C
+Starttransformer|samme|Autotransformer||
+Styrespændingstransformer|samme|Skilletransformer||
+Ringkerne- / kernetransformer|samme|Skilletransformer||
+Rotor|del|Asynkronmotor; Synkrongenerator; DC-motor||
+Stator|del|Asynkronmotor; Synkrongenerator||
+Polhjul|del|Synkrongenerator||
+Anker (jævnstrømsmaskine)|del|DC-motor||
+Kommutator|del|DC-motor||
+Kulbørster|del|DC-motor; Slæberingsmotor||
+Slæberinge|del|Slæberingsmotor; Synkrongenerator||
+Vikling (stator-/rotor-/feltvikling)|del|Asynkronmotor; Synkrongenerator; DC-motor; Transformer||
+Vendepoler|del|DC-motor||
+Jernkerne / blikpakke|del|Asynkronmotor; Transformer||
+Klemkasse / klemrække|del|Asynkronmotor||
+Køleventilator / fremmedventilator|del|Asynkronmotor||
+## Elinstallation og beskyttelse
+Hovedafbryder|samme|Lastadskiller; Effektafbryder (ACB)||
+Effektafbryder (ACB)|model|Effektafbryder (ACB)|EF|B
+Maksimalafbryder / kredsbryder (MCCB)|model|Maksimalafbryder (MCCB)|EF,EI|B
+Automatsikring / minikredsbryder (MCB)|model|Automatsikring (MCB)|EI|B
+Fejlstrømsafbryder (HPFI/RCD)|model|Fejlstrømsafbryder (RCD)|EI|B
+Smeltesikring|model|Smeltesikring|EI|B
+Sektionsafbryder (bus-tie)|samme|Effektafbryder (ACB)||
+Lastadskiller / adskiller|model|Lastadskiller|EI|C
+Motorværn (motorbeskyttelse)|model|Motorværn|MS|B
+Udløser (termisk / magnetisk)|del|Automatsikring (MCB); Maksimalafbryder (MCCB); Motorværn||
+Overspændingsafleder|model|Overspændingsafleder|EI|C
+Nødstop|samme|Trykknap||
+Overstrømsrelæ|ikke3d|2D: funktion og udløsekurve||
+Retureffektrelæ|ikke3d|2D: funktion og indstilling||
+Magnetiseringstabsrelæ|ikke3d|2D: funktion og indstilling||
+Differentialrelæ|ikke3d|2D: funktion og indstilling||
+Buchholz-relæ (gasrelæ)|del|Transformer||
+Spændings- og frekvensrelæ|ikke3d|2D: funktion og indstilling||
+Isolationsovervågning / jordfejlsindikering|ikke3d|2D: funktion i IT-net||
+Lastfordelingsrelæ / effektstyring|ikke3d|2D: funktion (power management)||
+Hjælperelæ|samme|Kontaktor||
+Tidsrelæ|ikke3d|2D: funktion og tidsdiagram||
+Kontaktor|model|Kontaktor|MS|B
+Reed-relæ|ikke3d|2D: princip||
+Halvlederrelæ (SSR)|ikke3d|2D: kredsløb||
+Stjerne-trekantstarter|anlaeg|MS||
+Softstarter|ikke3d|2D: kredsløb og startkurve||
+Direkte start / motorstarter|anlaeg|MS||
+Igangsætter / startmodstand|model|Startmodstand||C
+Trykknap|model|Trykknap|MS|C
+Endestopkontakt / grænsekontakt|model|Endestopkontakt||C
+Hjælpekontakt (slutte/bryde)|del|Kontaktor||
+Omskifter / vælger|ikke3d|2D: diagramsymbol||
+Afbryder til lys / installationsafbryder|ikke3d|2D: diagramsymbol og kobling||
+Hovedtavle (hovedfordelingstavle)|anlaeg|EF||
+Nødtavle|anlaeg|EF||
+Eltavle / fordelingstavle / gruppetavle|anlaeg|EI||
+Styretavle / kontroltavle|anlaeg|MS||
+Samleskinne|del|Anlæg: EF; Anlæg: EI||
+DIN-skinne|del|Byggeklods i alle anlæg||
+Landstrømsforbindelse|del|Anlæg: EF||
+Synkroniseringsudstyr|ikke3d|2D: funktion (synkronisering af generatorer)||
+Fasekompenseringsanlæg (kondensatorbatteri)|anlaeg|EI||
+Nødstrømsanlæg / UPS|anlaeg|EF||
+Installationskabel (PVIKJ, NOIKLX m.fl.)|model|Kabel (snit)|EI|C
+Højspændings- / mellemspændingskabel|samme|Kabel (snit)||
+Skibskabel (halogenfrit)|samme|Kabel (snit)||
+Flerleder- / enlederkabel|samme|Kabel (snit)||
+Kobber- og aluminiumskabel|samme|Kabel (snit)||
+Skærmet kabel / signalkabel / motorkabel|samme|Kabel (snit)||
+Kabelbakke / kabelstige|del|Anlæg: EI||
+Installationsrør / beskyttelsesrør|del|Anlæg: EI||
+Stikkontakt og stikprop|model|Stikkontakt|EI|C
+Samledåse / klemme / kabelsko|del|Anlæg: EI||
+Jordelektrode / jordspyd|del|Anlæg: EI||
+Potentialudligningsskinne / hovedjordklemme|del|Anlæg: EI||
+Beskyttelsesleder (PE) / jordleder|del|Anlæg: EI||
+Lampe / belysningsarmatur|ikke3d|2D: belysning og diagramsymbol||
+Varmelegeme / varmekabel|ikke3d|2D: princip||
+## Effektelektronik og elektronik
+Diode|ikke3d|2D: kredsløb og kurver||
+Zenerdiode|ikke3d|2D: kredsløb og kurver||
+Lysdiode (LED)|ikke3d|2D: kredsløb og kurver||
+Fotodiode / fototransistor|ikke3d|2D: kredsløb og kurver||
+Thyristor|ikke3d|2D: kredsløb og kurver||
+Triac / diac|ikke3d|2D: kredsløb og kurver||
+Transistor (bipolar)|ikke3d|2D: kredsløb og kurver||
+MOSFET|ikke3d|2D: kredsløb og kurver||
+IGBT|ikke3d|2D: kredsløb og kurver||
+Optokobler|ikke3d|2D: kredsløb og kurver||
+Operationsforstærker|ikke3d|2D: kredsløb og kurver||
+Ensretter|ikke3d|2D: kredsløb og kurver (del af frekvensomformeren)||
+Vekselretter / inverter|ikke3d|2D: kredsløb og kurver (del af frekvensomformeren)||
+Frekvensomformer|ikke3d|2D: kredsløb og kurver (i anlægget MS)||
+Boost-konverter|ikke3d|2D: kredsløb og kurver||
+Buck-konverter|ikke3d|2D: kredsløb og kurver||
+PFC (effektfaktorkorrektion)|ikke3d|2D: kredsløb og kurver||
+DC/DC-omformer / chopper|ikke3d|2D: kredsløb og kurver||
+Mellemkreds (DC-link)|ikke3d|2D: kredsløb og kurver (del af frekvensomformeren)||
+Sinusfilter / du/dt-filter|ikke3d|2D: kredsløb og kurver||
+Harmonisk filter / aktivt filter|ikke3d|2D: kredsløb og kurver||
+Modstand (resistor)|ikke3d|2D: kredsløb og kurver||
+Termistor (NTC/PTC)|ikke3d|2D: kredsløb og kurver||
+Spole / drosselspole (induktans)|ikke3d|2D: kredsløb og kurver||
+Kondensator (el, kapacitet)|ikke3d|2D: kredsløb og kurver||
+Blyakkumulator|model|Blyakkumulator|EF|C
+NiCd- og NiMH-batteri|model|NiCd-celle||C
+Litium-ion-batteri|model|Litium-ion-celle||C
+Akkumulatorbatteri (nødstrøm/start)|samme|Blyakkumulator||
+Solcelle / solpanel|ikke3d|2D: princip og kurver||
+Brændselscelle|ikke3d|2D: princip||
+Svejsegenerator / svejseomformer|ikke3d|2D: princip||
+## Måling, sensorer og automation
+Manometer|model|Manometer|PU,KV,DA,HY|findes
+Bourdonrør|del|Manometer||
+Tryktransmitter / trykføler|model|Tryktransmitter||B
+Pressostat (trykafbryder)|model|Pressostat|SL,KØ|B
+Termometer|model|Termometer||C
+Modstandstermometer (Pt100)|model|Temperaturføler med følerlomme||B
+Termoelement|samme|Temperaturføler med følerlomme||
+Temperaturføler / temperaturtransmitter|samme|Temperaturføler med følerlomme||
+Termostat|samme|Termostatventil||
+Magnetisk-induktiv flowmåler|model|Magnetisk-induktiv flowmåler|PU|A
+Ultralydsflowmåler|model|Ultralydsflowmåler||C
+Vortex-flowmåler|model|Vortex-flowmåler||C
+Coriolis-masseflowmåler|model|Coriolis-flowmåler||C
+Turbinemåler / vingehjulsmåler|model|Turbinemåler||C
+Fortrængningsmåler (ovalhjul/ringstempel)|model|Ovalhjulsmåler||C
+Måleblænde / differenstryksflowmåler|model|Måleblænde||B
+Venturirør|model|Venturirør||C
+Pitotrør|model|Pitotrør||C
+Rotameter (svævelegememåler)|model|Rotameter||C
+Niveaumåler / niveautransmitter|model|Niveautransmitter||C
+Niveauafbryder / svømmer|model|Niveauafbryder (svømmer)||C
+Pejling / pejlerør|del|Byggeklods i alle anlæg||
+Ledningsevnemåler (salinometer)|ikke3d|2D: måleprincip||
+pH-måler|ikke3d|2D: måleprincip||
+Iltmåler / lambdasonde|ikke3d|2D: måleprincip||
+Røggasanalysator (CO, CO2, NOx, SO2)|ikke3d|2D: måleprincip||
+Opacitets- / røgtæthedsmåler|ikke3d|2D: måleprincip||
+Viskosimeter|ikke3d|2D: måleprincip||
+Densitetsmåler|ikke3d|2D: måleprincip||
+Olietågedetektor|ikke3d|2D: måleprincip||
+Dugpunktsmåler / fugtmåler|ikke3d|2D: måleprincip||
+Turbiditets- / klarhedsmåler|ikke3d|2D: måleprincip||
+Gasdetektor / brandalarm|ikke3d|2D: måleprincip||
+Multimeter|ikke3d|2D: måleinstrument og målemetode||
+Voltmeter og amperemeter|ikke3d|2D: måleinstrument og målemetode||
+Wattmeter / energimåler (kWh-måler)|ikke3d|2D: måleinstrument og målemetode||
+Isolationsmåler (megger)|ikke3d|2D: måleinstrument og målemetode||
+Oscilloskop|ikke3d|2D: måleinstrument og målemetode||
+Frekvensmåler / cos φ-måler|ikke3d|2D: måleinstrument og målemetode||
+Jordmodstandsmåler / sløjfeimpedansmåler|ikke3d|2D: måleinstrument og målemetode||
+Tachometer / omdrejningstæller|ikke3d|2D: måleprincip||
+Encoder / resolver|ikke3d|2D: måleprincip||
+Accelerometer / vibrationsføler|ikke3d|2D: måleprincip||
+Nærhedsføler (induktiv/kapacitiv)|ikke3d|2D: måleprincip||
+Positions- og vinkelgiver|ikke3d|2D: måleprincip||
+Hall-sensor|ikke3d|2D: måleprincip||
+Strain gauge (trådstrækningsmåler)|ikke3d|2D: måleprincip||
+Vejecelle|ikke3d|2D: måleprincip||
+Fotocelle / lysføler|ikke3d|2D: måleprincip||
+Termografikamera|ikke3d|2D: målemetode (vedligehold)||
+Ultralydsudstyr (lækage/tykkelse)|ikke3d|2D: målemetode (vedligehold)||
+Endoskop / boroskop|ikke3d|2D: målemetode (vedligehold)||
+PLC (programmerbar styring)|ikke3d|2D: styring og program||
+PID-regulator (P, PI, PID)|ikke3d|2D: regulering og kurver||
+On/off-regulator (2-punkt)|ikke3d|2D: regulering og kurver||
+Temperaturregulator|ikke3d|2D: regulering og kurver||
+Trykregulator|samme|Reduktionsventil||
+Niveau- / vandstandsregulator|ikke3d|2D: regulering og kurver||
+Flow- og mængderegulator|ikke3d|2D: regulering og kurver||
+Spændingsregulator (AVR)|ikke3d|2D: regulering og kurver||
+Frekvens- / effektregulator (generator)|ikke3d|2D: regulering og kurver||
+Operatørpanel / HMI|ikke3d|2D: styring||
+SCADA / styresystem|ikke3d|2D: styring||
+Elektronisk motorstyring (ECU)|ikke3d|2D: styring||
+## Skibsudstyr og fremdrift
+Propel (skibsskrue)|model|Propel (fast)|FR|B
+Vridbar propel (CP-propel)|model|CP-propel|FR|B
+Fast propel (FP-propel)|samme|Propel (fast)||
+Bovpropel / thruster|model|Bovpropel|FR|C
+Azimut- / rorpropel (pod)|model|Azimutpropel|FR|C
+Ror|model|Ror|FR|C
+Ankerspil / fortøjningsspil|model|Ankerspil||C
+Kran|model|Kran||C
+Lugedæksel / hydrauliske luger|ikke3d|skibets indretning, ikke en maskinkomponent||
+Stabilisator / slingrekøl|ikke3d|skibets indretning, ikke en maskinkomponent||
+Livbåd / davit|ikke3d|redningsudstyr, ikke en maskinkomponent||
