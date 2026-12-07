@@ -1,6 +1,7 @@
 ---
-// Tilstand og log p-h-diagram for ét stof: to kendte størrelser giver alle egenskaber, og tilstanden vises som en
-// prik i diagrammet. Punkterne kan gemmes som 1, 2, 3 … og forbindes, fx til et kølekredsløb.
+// Tilstand og log p-h-diagram (for vand også T-s-diagram) for ét stof: to kendte størrelser giver alle egenskaber,
+// og tilstanden vises som en prik i diagrammerne. Punkterne kan gemmes som 1, 2, 3 … og forbindes, fx til et
+// kølekredsløb eller en dampproces.
 // Regnes i browseren med CoolProp (src/lib/stofberegner.ts), som Formelsamlingens stoftabel.
 interface Props {
   /** CoolProps navn på stoffet, fx Water eller R717 */
@@ -9,8 +10,10 @@ interface Props {
   Tc: number;
   /** log p-h-diagrammet som SVG (logPh i src/lib/diagram.ts) */
   svg: string;
+  /** T-s-diagrammet som SVG (tsDiagram i src/lib/diagram.ts), kun for vand */
+  tsSvg?: string;
 }
-const { id, Tc, svg } = Astro.props;
+const { id, Tc, svg, tsSvg } = Astro.props;
 
 // [felt, navn, enhed] – samme rækker som Formelsamlingens tilstand, plus mætningstemperatur og overhedning
 const RAEKKER: [string, string, string][] = [
@@ -40,7 +43,7 @@ const GENVEJE: string[][] = vand
 const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x', '', '1'];
 ---
 <section class="stofberegner" data-stof={id} data-start={JSON.stringify(start)}>
-  <h2 class="label">Tilstand og log p-h-diagram</h2>
+  <h2 class="label">{tsSvg ? 'Tilstand, log p-h- og T-s-diagram' : 'Tilstand og log p-h-diagram'}</h2>
   <div class="sb-gitter">
     <div class="sb-venstre kun-js">
       <form class="sb-form" autocomplete="off">
@@ -75,13 +78,28 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
       </div>
     </div>
     <div class="sb-hoejre">
+      {tsSvg && (
+        <div class="sb-faner kun-js" role="group" aria-label="Diagram">
+          <button type="button" class="sb-lille-knap" data-fane="ph" aria-pressed="true">log p-h-diagram</button>
+          <button type="button" class="sb-lille-knap" data-fane="Ts" aria-pressed="false">T-s-diagram</button>
+        </div>
+      )}
       <p class="sb-aflaes meta kun-js">Før musen over diagrammet for at aflæse det. Klik for at slå punktet op.</p>
-      <figure class="diagram-ramme sb-diagram">
+      <figure class="diagram-ramme sb-diagram" data-diagram="ph">
         <Fragment set:html={svg} />
         <figcaption class="meta">
-          Mætningskurven (fuld streg) med isotermer (stiplet) og det kritiske punkt. <span class="kun-js">Prikken med ring er tilstanden fra beregneren; gemte punkter har numre.</span>
+          log p-h: mætningskurven (fuld streg) med isotermer (stiplet) og det kritiske punkt. <span class="kun-js">Prikken med ring er tilstanden fra beregneren; gemte punkter har numre.</span>
         </figcaption>
       </figure>
+      {tsSvg && (
+        <figure class="diagram-ramme sb-diagram" data-diagram="Ts">
+          <Fragment set:html={tsSvg} />
+          <figcaption class="meta">
+            T-s: mætningskurven (fuld streg) med isobarer (stiplet), linjer med konstant dampkvalitet x og det kritiske
+            punkt. To punkter med samme tryk forbindes langs isobaren. <span class="kun-js">Prikken med ring er tilstanden fra beregneren; gemte punkter har numre.</span>
+          </figcaption>
+        </figure>
+      )}
       <div class="sb-punkter kun-js">
         <div class="sb-punkt-knapper">
           <button type="button" class="knap" data-gem disabled>Sæt prik i diagrammet</button>
@@ -137,7 +155,23 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
   const html = (t: string) => t.replace(/\^(-?\d+)/, (_, e: string) => `<sup>${e.replace('-', '−')}</sup>`).replace(/^-/, '−');
   const vis = (v: number, sig: number) => html(fmtDa(v, sig));
 
-  interface Akse { W: number; H: number; l: number; r: number; t: number; b: number; h0: number; h1: number; lp0: number; lp1: number }
+  // Aksernes mål fra data-akse på hvert diagram (logPh og tsDiagram i src/lib/diagram.ts)
+  interface Akse {
+    type: 'ph' | 'Ts'; W: number; H: number; l: number; r: number; t: number; b: number;
+    h0: number; h1: number; lp0: number; lp1: number; s0: number; s1: number; t0: number; t1: number;
+  }
+  type XY = [number, number];
+  interface Diagram {
+    svg: SVGSVGElement; A: Akse; gPunkter: SVGGElement; gProces: SVGGElement; sigte: SVGLineElement[];
+    /** Tilstandens sted i diagrammet (SVG-koordinater) */
+    xy(t: Tilstand): XY;
+    /** Linjen fra a til b */
+    sti(a: Tilstand, b: Tilstand): XY[];
+    /** Aflæsningen ved musen */
+    aflaes(x: number, y: number): string;
+    /** Formularens felter efter et klik */
+    klik(x: number, y: number): string[];
+  }
   const SVGNS = 'http://www.w3.org/2000/svg';
   // Overhedning eller underkøling [K] under det kritiske tryk. Over den kritiske temperatur kalder CoolProp fasen
   // superkritisk gas, men under det kritiske tryk er dampen stadig overhedet i forhold til mætningstemperaturen.
@@ -160,21 +194,62 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
     const punktRamme = rod.querySelector<HTMLElement>('.sb-punkter .tabel-ramme')!;
     const punktBody = rod.querySelector<HTMLElement>('.sb-punkttabel tbody')!;
     const aflaes = rod.querySelector<HTMLElement>('.sb-aflaes')!;
-    const svg = rod.querySelector<SVGSVGElement>('svg.diagram')!;
-    const A: Akse = JSON.parse(svg.dataset.akse!);
-    const gPunkter = svg.querySelector<SVGGElement>('.punkter')!;
-    const gProces = svg.querySelector<SVGGElement>('.proces')!;
-    const [sigteX, sigteY] = svg.querySelectorAll<SVGLineElement>('.sigte');
-
-    const X = (h: number) => A.l + ((h - A.h0) / (A.h1 - A.h0)) * (A.W - A.l - A.r);
-    const Y = (p: number) => A.t + (1 - (Math.log10(p) - A.lp0) / (A.lp1 - A.lp0)) * (A.H - A.t - A.b);
-    const hAf = (x: number) => A.h0 + ((x - A.l) / (A.W - A.l - A.r)) * (A.h1 - A.h0);
-    const pAf = (y: number) => 10 ** (A.lp0 + (1 - (y - A.t) / (A.H - A.t - A.b)) * (A.lp1 - A.lp0));
 
     let stof: Stof | null = null;
     let henter: Promise<Stof | null> | null = null;
     let nu: Tilstand | null = null;
     const punkter: Tilstand[] = [];
+
+    // ------------------------------------------------------------ diagrammerne
+    function lavDiagram(svg: SVGSVGElement): Diagram {
+      const A: Akse = JSON.parse(svg.dataset.akse!);
+      const bredde = A.W - A.l - A.r, hoejde = A.H - A.t - A.b;
+      const faelles = {
+        svg, A, gPunkter: svg.querySelector<SVGGElement>('.punkter')!, gProces: svg.querySelector<SVGGElement>('.proces')!,
+        sigte: [...svg.querySelectorAll<SVGLineElement>('.sigte')],
+      };
+      if (A.type === 'Ts') {
+        // s på den vandrette akse [kJ/(kg·K)], t på den lodrette [°C]
+        const X = (s: number) => A.l + ((s / 1e3 - A.s0) / (A.s1 - A.s0)) * bredde;
+        const Y = (T: number) => A.t + (1 - (T - 273.15 - A.t0) / (A.t1 - A.t0)) * hoejde;
+        const sAf = (x: number) => (A.s0 + ((x - A.l) / bredde) * (A.s1 - A.s0)) * 1e3;
+        const TAf = (y: number) => A.t0 + (1 - (y - A.t) / hoejde) * (A.t1 - A.t0) + 273.15;
+        const xy = (t: { T: number; s: number }): XY => [X(t.s), Y(t.T)];
+        return {
+          ...faelles, xy,
+          sti(a, b) {
+            // Samme tryk: langs isobaren (vandret i det mættede område). Ellers en ret linje.
+            if (stof && Math.abs(a.p - b.p) <= 1e-3 * Math.max(a.p, b.p)) {
+              const pts = stof.isobar(a.p, a.h, b.h);
+              if (pts.length > 1) return [xy(a), ...pts.map(xy), xy(b)];
+            }
+            return [xy(a), xy(b)];
+          },
+          aflaes(x, y) {
+            const s = sAf(x), T = TAf(y), ph = stof?.vedTs(T, s) ?? null;
+            return `s = ${fmtDa(s / 1e3, 4)} kJ/(kg·K) · t = ${fmtDa(T - 273.15, 3)} °C` +
+              (ph ? ` · p = ${fmtDa(ph.p / 1e5, 3)} bar · h = ${fmtDa(ph.h / 1e3, 4)} kJ/kg` : '');
+          },
+          klik: (x, y) => ['T', 'degC', fmtDa(TAf(y) - 273.15, 4), 's', 'kJkgK', fmtDa(sAf(x) / 1e3, 4)],
+        };
+      }
+      // log p-h: h på den vandrette akse, p logaritmisk på den lodrette
+      const X = (h: number) => A.l + ((h - A.h0) / (A.h1 - A.h0)) * bredde;
+      const Y = (p: number) => A.t + (1 - (Math.log10(p) - A.lp0) / (A.lp1 - A.lp0)) * hoejde;
+      const hAf = (x: number) => A.h0 + ((x - A.l) / bredde) * (A.h1 - A.h0);
+      const pAf = (y: number) => 10 ** (A.lp0 + (1 - (y - A.t) / hoejde) * (A.lp1 - A.lp0));
+      const xy = (t: Tilstand): XY => [X(t.h), Y(t.p)];
+      return {
+        ...faelles, xy,
+        sti: (a, b) => [xy(a), xy(b)], // isobarer og isenthalper er rette linjer i log p-h
+        aflaes(x, y) {
+          const h = hAf(x), p = pAf(y), T = stof?.TvedPh(p, h) ?? null;
+          return `h = ${fmtDa(h / 1e3, 4)} kJ/kg · p = ${fmtDa(p / 1e5, 3)} bar` + (T === null ? '' : ` · t = ${fmtDa(T - 273.15, 3)} °C`);
+        },
+        klik: (x, y) => ['p', 'bar', fmtDa(pAf(y) / 1e5, 3), 'h', 'kJkg', fmtDa(hAf(x) / 1e3, 4)],
+      };
+    }
+    const diagrammer = [...rod.querySelectorAll<SVGSVGElement>('svg.diagram[data-akse]')].map(lavDiagram);
 
     // ------------------------------------------------------------ formularen
     // Udfylder valgene for størrelse i; den anden størrelse (andenK) kan ikke vælges to gange.
@@ -262,23 +337,29 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
       if (tekst !== undefined) e.textContent = tekst;
       return e;
     }
-    function tegn() {
-      gPunkter.replaceChildren();
-      gProces.replaceChildren();
+    function tegnDiagram(D: Diagram) {
+      D.gPunkter.replaceChildren();
+      D.gProces.replaceChildren();
       if (punkter.length > 1) {
-        const pts = punkter.map((t) => `${X(t.h).toFixed(1)},${Y(t.p).toFixed(1)}`);
-        gProces.append(el(kreds.checked && punkter.length > 2 ? 'polygon' : 'polyline', { points: pts.join(' '), class: 'sb-linje' }));
+        // Stykkerne 1→2, 2→3 … og til sidst tilbage til 1, hvis det er et kredsløb
+        const par = punkter.slice(1).map((b, i) => [punkter[i], b]);
+        if (kreds.checked && punkter.length > 2) par.push([punkter[punkter.length - 1], punkter[0]]);
+        const d = par.map(([a, b]) => D.sti(a, b).map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('')).join('');
+        D.gProces.append(el('path', { d, class: 'sb-linje' }));
       }
       punkter.forEach((t, i) => {
-        const x = X(t.h), y = Y(t.p);
-        gPunkter.append(el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 4.5, class: 'sb-punkt' }));
-        gPunkter.append(el('text', { x: (x + 7).toFixed(1), y: (y - 7).toFixed(1), class: 'sb-nr' }, String(i + 1)));
+        const [x, y] = D.xy(t);
+        D.gPunkter.append(el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 4.5, class: 'sb-punkt' }));
+        D.gPunkter.append(el('text', { x: (x + 7).toFixed(1), y: (y - 7).toFixed(1), class: 'sb-nr' }, String(i + 1)));
       });
       if (nu) {
-        const x = X(nu.h).toFixed(1), y = Y(nu.p).toFixed(1);
-        gPunkter.append(el('circle', { cx: x, cy: y, r: 8, class: 'sb-nu-ring' }));
-        gPunkter.append(el('circle', { cx: x, cy: y, r: 4.5, class: 'sb-nu' }));
+        const [x, y] = D.xy(nu).map((v) => v.toFixed(1));
+        D.gPunkter.append(el('circle', { cx: x, cy: y, r: 8, class: 'sb-nu-ring' }));
+        D.gPunkter.append(el('circle', { cx: x, cy: y, r: 4.5, class: 'sb-nu' }));
       }
+    }
+    function tegn() {
+      diagrammer.forEach(tegnDiagram);
       gemKnap.textContent = `Sæt prik i diagrammet (punkt ${punkter.length + 1})`;
       rydKnap.hidden = punktRamme.hidden = punkter.length === 0;
       punktBody.innerHTML = punkter.map((t, i) => {
@@ -343,31 +424,39 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
       tegn();
     });
 
-    // Aflæsning og klik i diagrammet
-    const iDiagram = (e: PointerEvent | MouseEvent) => {
-      const r = svg.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width) * A.W, y = ((e.clientY - r.top) / r.height) * A.H;
-      const inde = x >= A.l && x <= A.W - A.r && y >= A.t && y <= A.H - A.b;
-      return { x, y, inde };
-    };
-    const skjulSigte = () => [sigteX, sigteY].forEach((l) => l.setAttribute('visibility', 'hidden'));
-    svg.addEventListener('pointermove', (e) => {
-      const { x, y, inde } = iDiagram(e);
-      if (!inde) return skjulSigte();
-      sigteX.setAttribute('x1', String(x)); sigteX.setAttribute('x2', String(x));
-      sigteY.setAttribute('y1', String(y)); sigteY.setAttribute('y2', String(y));
-      sigteX.setAttribute('visibility', 'visible'); sigteY.setAttribute('visibility', 'visible');
-      const h = hAf(x), p = pAf(y);
-      const T = stof?.TvedPh(p, h) ?? null;
-      aflaes.textContent = `h = ${fmtDa(h / 1e3, 4)} kJ/kg · p = ${fmtDa(p / 1e5, 3)} bar` + (T === null ? '' : ` · t = ${fmtDa(T - 273.15, 3)} °C`);
-    });
-    svg.addEventListener('pointerleave', skjulSigte);
-    svg.addEventListener('click', (e) => {
-      const { x, y, inde } = iDiagram(e);
-      if (!inde) return;
-      saet(['p', 'bar', fmtDa(pAf(y) / 1e5, 3), 'h', 'kJkg', fmtDa(hAf(x) / 1e3, 4)]);
-      beregn();
-    });
+    // Aflæsning og klik i diagrammerne
+    for (const D of diagrammer) {
+      const { svg, A } = D;
+      const iDiagram = (e: PointerEvent | MouseEvent) => {
+        const r = svg.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * A.W, y = ((e.clientY - r.top) / r.height) * A.H;
+        const inde = x >= A.l && x <= A.W - A.r && y >= A.t && y <= A.H - A.b;
+        return { x, y, inde };
+      };
+      const [sigteX, sigteY] = D.sigte;
+      const skjulSigte = () => D.sigte.forEach((l) => l.setAttribute('visibility', 'hidden'));
+      svg.addEventListener('pointermove', (e) => {
+        const { x, y, inde } = iDiagram(e);
+        if (!inde) return skjulSigte();
+        sigteX.setAttribute('x1', String(x)); sigteX.setAttribute('x2', String(x));
+        sigteY.setAttribute('y1', String(y)); sigteY.setAttribute('y2', String(y));
+        D.sigte.forEach((l) => l.setAttribute('visibility', 'visible'));
+        aflaes.textContent = D.aflaes(x, y);
+      });
+      svg.addEventListener('pointerleave', skjulSigte);
+      svg.addEventListener('click', (e) => {
+        const { x, y, inde } = iDiagram(e);
+        if (!inde) return;
+        saet(D.klik(x, y));
+        beregn();
+      });
+    }
+
+    // Faner for log p-h og T-s (kun vand). CSS skjuler det diagram, der ikke er valgt (data-vist).
+    rod.querySelectorAll<HTMLButtonElement>('[data-fane]').forEach((b, _, alle) => b.addEventListener('click', () => {
+      rod.dataset.vist = b.dataset.fane;
+      alle.forEach((a) => a.setAttribute('aria-pressed', String(a === b)));
+    }));
 
     // Har man brugt beregneren før, er CoolProp i browserens cache, og den starter med det samme.
     let brugtFoer = false;

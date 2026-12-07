@@ -7,12 +7,12 @@ import { fmtDa } from '../../lib/formel';
 const vand = stof.stoffer.filter((s) => s.id === 'Water');
 const koel = stof.stoffer.filter((s) => s.id !== 'Water');
 ---
-<Base title="Stoftabeller" description="Slå tilstande op for vand og kølemidler og se dem som prikker i log p-h-diagrammet. Mætningstabeller og Mollier h,x-diagram for fugtig luft.">
+<Base title="Stoftabeller" description="Slå tilstande op for vand og kølemidler og se dem som prikker i log p-h-diagrammet, for vand også i T-s-diagrammet. Mætningstabeller og Mollier h,x-diagram for fugtig luft.">
   <p class="label">Termiske maskiner og anlæg</p>
   <h1>Stoftabeller</h1>
   <p class="lead">
     Slå en tilstand op for vand eller et kølemiddel ud fra to kendte størrelser, og se den som en prik i log
-    p-h-diagrammet, fx alle fire punkter i et kølekredsløb. Med mætningstabeller, regnet med CoolProp, og et Mollier
+    p-h-diagrammet (for vand også i T-s-diagrammet), fx alle fire punkter i et kølekredsløb. Med mætningstabeller, regnet med CoolProp, og et Mollier
     h,x-diagram for fugtig luft.
   </p>
   <TilDinAi hvad="tabellerne" fil="src/data/studie/stof.json">
@@ -21,7 +21,7 @@ const koel = stof.stoffer.filter((s) => s.id !== 'Water');
   <h2 class="label">Vand og luft</h2>
   <ul class="cards to-kolonner">
     {vand.map((s) => (
-      <li><h3><a href={`/stoftabeller/${s.slug}/`}>{s.navn}</a></h3><p>Tilstandsberegner, log p-h-diagram og mætningstabel efter temperatur og tryk</p></li>
+      <li><h3><a href={`/stoftabeller/${s.slug}/`}>{s.navn}</a></h3><p>Tilstandsberegner, log p-h- og T-s-diagram og mætningstabel efter temperatur og tryk</p></li>
     ))}
     <li><h3><a href="/stoftabeller/fugtig-luft/">Fugtig luft</a></h3><p>Mollier h,x-diagram og mætningstabel ved 1013,25 hPa</p></li>
   </ul>

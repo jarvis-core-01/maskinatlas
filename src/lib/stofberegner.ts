@@ -85,6 +85,10 @@ export interface Stof {
   TvedPh(p: number, h: number): number | null;
   /** Mætningstrykket ved temperaturen T, eller null over det kritiske punkt. */
   psat(T: number): number | null;
+  /** Tryk og entalpi ved temperatur og entropi, eller null (til aflæsningen i T-s-diagrammet). */
+  vedTs(T: number, s: number): { p: number; h: number } | null;
+  /** Punkter (T, s) langs isobaren p fra entalpien ha til hb, med knækkene på mætningskurven (til T-s-diagrammet). */
+  isobar(p: number, ha: number, hb: number, n?: number): { T: number; s: number }[];
 }
 
 export function lavStof(CP: CoolProp, id: string): Stof {
@@ -186,5 +190,40 @@ export function lavStof(CP: CoolProp, id: string): Stof {
     });
   }
 
-  return { id, Tc, pc, tilstand, TvedPh, psat };
+  function vedTs(T: number, s: number): { p: number; h: number } | null {
+    try {
+      hjaelp.update(par('SmassT_INPUTS'), s - ds, T);
+      const p: number = hjaelp.p(), h: number = hjaelp.hmass() + dh;
+      return Number.isFinite(p) && Number.isFinite(h) && p <= pmax ? { p, h } : null;
+    } catch (e) {
+      fejltekst(CP, e);
+      return null;
+    }
+  }
+
+  function isobar(p: number, ha: number, hb: number, n = 40): { T: number; s: number }[] {
+    const hs = Array.from({ length: n + 1 }, (_, i) => ha + ((hb - ha) * i) / n);
+    if (p < pc) {
+      for (const q of [0, 1]) { // mættet væske og damp, så knækkene ikke skæres af
+        const hq = tal(() => {
+          hjaelp.update(par('PQ_INPUTS'), p, q);
+          return hjaelp.hmass() + dh;
+        });
+        if (hq !== null && (hq - ha) * (hq - hb) < 0) hs.push(hq);
+      }
+    }
+    hs.sort((a, b) => (hb >= ha ? a - b : b - a));
+    const ud: { T: number; s: number }[] = [];
+    for (const h of hs) {
+      try {
+        hjaelp.update(par('HmassP_INPUTS'), h - dh, p);
+        ud.push({ T: hjaelp.T(), s: hjaelp.smass() + ds });
+      } catch (e) {
+        fejltekst(CP, e);
+      }
+    }
+    return ud;
+  }
+
+  return { id, Tc, pc, tilstand, TvedPh, psat, vedTs, isobar };
 }

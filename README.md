@@ -51,7 +51,7 @@ npm run preview    # viser det byggede site
 | Formler med regner (fra Formelsamlingen) | `src/data/studie/formler.json` | `/formler/<område>/` |
 | Begrebsordbog | `src/data/studie/begreber.json` | `/begreber/` |
 | Stoftabeller og diagrammer | `src/data/studie/stof.json` | `/stoftabeller/<stof>/` |
-| Tilstandsberegner med prikker i log p-h-diagrammet (CoolProp i browseren) | `src/components/Stofberegner.astro`, `src/lib/stofberegner.ts`, `public/coolprop/` | `/stoftabeller/<stof>/` |
+| Tilstandsberegner med prikker i log p-h-diagrammet og for vand i T-s-diagrammet (CoolProp i browseren) | `src/components/Stofberegner.astro`, `src/lib/stofberegner.ts`, `public/coolprop/`, `src/data/ts-vand.json` (fra `npm run ts-diagram`) | `/stoftabeller/<stof>/` |
 
 ### Studiedata fra Formelsamlingen
 

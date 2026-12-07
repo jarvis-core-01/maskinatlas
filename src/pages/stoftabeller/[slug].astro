@@ -1,10 +1,11 @@
 ---
-// Én stoftabel: stoffets data, mætningstabel(ler) og log p-h-diagram.
+// Én stoftabel: stoffets data, mætningstabel(ler), log p-h-diagram og for vand et T-s-diagram.
 import Base from '../../layouts/Base.astro';
 import Stofberegner from '../../components/Stofberegner.astro';
 import stof from '../../data/studie/stof.json';
 import { fmtDa } from '../../lib/formel';
-import { logPh, type LogPhData } from '../../lib/diagram';
+import { logPh, tsDiagram, type LogPhData, type TsData } from '../../lib/diagram';
+import tsVand from '../../data/ts-vand.json';
 
 export function getStaticPaths() {
   return stof.stoffer.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -23,8 +24,10 @@ const nul = (v: number) => (Math.abs(v) < 1e-9 ? 0 : v);
 // I tabellen efter tryk står trykket først
 const kolonner = (by: string) => (by === 'p' ? [KOLONNER[1], KOLONNER[0], ...KOLONNER.slice(2)] : KOLONNER);
 const svg = logPh(s.diagram as unknown as LogPhData, s.navn);
+// T-s-diagrammet findes kun for vand (src/data/ts-vand.json fra scripts/ts-diagram.mjs)
+const tsSvg = s.id === 'Water' ? tsDiagram(tsVand as unknown as TsData) : undefined;
 ---
-<Base title={`${s.navn} – stoftabel`} description={`Slå en tilstand op for ${s.navn}, se den som en prik i log p-h-diagrammet, og brug mætningstabellen.`}>
+<Base title={`${s.navn} – stoftabel`} description={`Slå en tilstand op for ${s.navn}, se den som en prik i log p-h-diagrammet${tsSvg ? ' og T-s-diagrammet' : ''}, og brug mætningstabellen.`}>
   <p class="label"><a href="/stoftabeller/">Stoftabeller</a></p>
   <h1>{s.navn}</h1>
   <dl class="stofdata">
@@ -33,7 +36,7 @@ const svg = logPh(s.diagram as unknown as LogPhData, s.navn);
     <div><dt>Referencetilstand</dt><dd>{s.reference}</dd></div>
   </dl>
 
-  <Stofberegner id={s.id} Tc={s.Tcrit} svg={svg} />
+  <Stofberegner id={s.id} Tc={s.Tcrit} svg={svg} tsSvg={tsSvg} />
 
   {s.tabeller.map((t) => (
     <section>
