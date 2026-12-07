@@ -5,7 +5,8 @@ import katex from 'katex';
 import Base from '../../layouts/Base.astro';
 import { omraader, formler, fagForOmraade } from '../../lib/studie';
 import { prosa } from '../../lib/prosa';
-import { formelTex, nameTex, ulbl, standardMaal, regn, type Formel } from '../../lib/formel';
+import { formelTex, nameTex, ulbl, standardMaal, regn, enhederGaarOp, type Formel } from '../../lib/formel';
+import { mathcadXml } from '../../lib/mathcad';
 
 export function getStaticPaths() {
   return omraader.map((o) => ({ params: { omr: o.id }, props: { o } }));
@@ -24,6 +25,9 @@ for (const f of liste) {
   const r = regn(f, maal, ex);
   if (!r.ok) throw new Error(`Formel ${f.id} kan ikke regnes med eksempeltallene: ${r.mangler?.join(', ') ?? r.advarsler.join(', ')}`);
 }
+// Mathcad regner med enheder, så kun formler, hvor enhederne går op, får knappen. Den skal kunne laves (kaster ellers).
+const tilMathcad = new Set(liste.filter((f) => enhederGaarOp(f)).map((f) => f.id));
+for (const f of liste) if (tilMathcad.has(f.id)) mathcadXml(f);
 // Regneren i browseren skal kun bruge ligning, variabler og tjek, ikke tekst.
 const regnData = Object.fromEntries(liste.map((f: Formel) => [f.id, { eq: f.eq, v: f.v, neg: f.neg, chk: f.chk, find: f.find, c: f.c }]));
 ---
@@ -87,6 +91,12 @@ const regnData = Object.fromEntries(liste.map((f: Formel) => [f.id, { eq: f.eq, 
             <output class="svar" aria-live="polite"></output>
           </form>
         </details>
+        {tilMathcad.has(f.id) && (
+          <p class="mathcad" data-pagefind-ignore>
+            <button type="button" class="mathcad-knap" data-id={f.id}>Kopiér til Mathcad</button>
+            <span class="meta" aria-live="polite"></span>
+          </p>
+        )}
       </article>
     );
   })}
@@ -154,6 +164,40 @@ const regnData = Object.fromEntries(liste.map((f: Formel) => [f.id, { eq: f.eq, 
     form.addEventListener('submit', (e) => e.preventDefault());
     opdater();
   }
+  // Kopiér til Mathcad: formlen med eksempeltal som Mathcad Prime-tekst, der sættes ind med Ctrl+V.
+  // Modulet hentes, når man nærmer sig knappen, så klikket ikke venter på det (nogle browsere kræver det).
+  let mathcad: Promise<typeof import('../../lib/mathcad')> | null = null;
+  const hentMathcad = () => (mathcad ??= import('../../lib/mathcad'));
+  // Reserve, når browseren ikke giver adgang til udklipsholderen (samme metode som PTC's hjælp)
+  const kopierMedFelt = (tekst: string) => {
+    const felt = document.createElement('textarea');
+    felt.value = tekst;
+    felt.style.position = 'fixed';
+    felt.style.opacity = '0';
+    document.body.append(felt);
+    felt.select();
+    const ok = document.execCommand('copy');
+    felt.remove();
+    if (!ok) throw new Error('kopiering afvist');
+  };
+  document.querySelectorAll<HTMLButtonElement>('.mathcad-knap').forEach((b) => {
+    b.addEventListener('pointerenter', hentMathcad, { once: true });
+    b.addEventListener('focus', hentMathcad, { once: true });
+    b.addEventListener('click', async () => {
+      const besked = b.nextElementSibling as HTMLElement;
+      besked.textContent = '';
+      try {
+        const { mathcadXml } = await hentMathcad();
+        const tekst = mathcadXml(data[b.dataset.id!]);
+        if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(tekst).catch(() => kopierMedFelt(tekst));
+        else kopierMedFelt(tekst);
+        b.focus();
+        besked.textContent = 'Kopieret. Klik i Mathcad Prime, og tryk Ctrl+V.';
+      } catch {
+        besked.textContent = 'Kunne ikke kopiere. Browseren tillader det måske ikke her.';
+      }
+    });
+  });
   document.querySelectorAll<HTMLDetailsElement>('details.regner').forEach((d) => {
     d.addEventListener('toggle', () => d.open && opsaet(d));
   });

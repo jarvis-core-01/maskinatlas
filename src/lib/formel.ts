@@ -288,3 +288,29 @@ export function regn(f: Formel, maal: string, vaerdier: Record<string, string | 
   const vis = (x: number) => `${fmtDa(fromSI(x, enhed), 4)} ${enhed ? ulbl(enhed) : ''}`.trim();
   return { ok: true, x: r.x, tekst: vis(r.x), alts: r.alts.map(vis), advarsler, noter };
 }
+
+// ------------------------------------------------------------------ enhedstjek
+// Basisdimensionerne for en enhed: [masse, længde, tid, strøm, temperatur, lys, stofmængde, vinkel, bit, kr, pers]
+const dimensioner = (u?: string): number[] => (!u || u === '-' || u === '%' ? [] : (FM.unit(1, u) as any).dimensions);
+// To andre "enhedssystemer". Vinkel og bit skaleres ikke (rad er dimensionsløs).
+const SKALAER = [
+  [1.7, 2.3, 3.1, 1.3, 1.9, 1.1, 2.9, 1, 1, 1.45, 1.55],
+  [0.6, 0.45, 2.2, 0.8, 0.7, 1.4, 0.55, 1, 1, 0.65, 2.05],
+];
+/** Passer ligningen også i et andet enhedssystem? Kun hvis den er dimensionsmæssigt korrekt, dvs. ingen
+ *  konstant har en skjult enhed (fx /367 for m³/h og kW). Mathcad regner med enheder og ville melde fejl. */
+export function enhederGaarOp(f: Formel): boolean {
+  const maal = standardMaal(f);
+  const ex = Object.fromEntries(Object.entries(f.v).map(([s, v]) => [s, v[2] as string | number]));
+  const r = regn(f, maal, ex);
+  if (!r.ok) return false;
+  const si: Record<string, number> = {};
+  for (const [s, [, u]] of Object.entries(f.v)) si[s] = s === maal ? r.x! : toSI(parseNum(ex[s]), u ?? '');
+  const c = kompiler(f.eq);
+  return SKALAER.every((k) => {
+    const scope: Record<string, number> = {};
+    for (const [s, v] of Object.entries(si)) scope[s] = v * dimensioner(f.v[s][1]).reduce((p, e, i) => p * k[i] ** e, 1);
+    const [l, h] = evalSides(c, scope);
+    return Math.abs(l - h) / Math.max(1e-300, Math.abs(l), Math.abs(h)) < 1e-9;
+  });
+}

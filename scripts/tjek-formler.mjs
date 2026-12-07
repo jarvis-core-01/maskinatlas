@@ -7,19 +7,12 @@
 //
 //   node scripts/tjek-formler.mjs        (afslutter med kode 1 ved fejl)
 import { readFile } from 'node:fs/promises';
-import { FM, kompiler, regn, standardMaal, parseNum, toSI, fromSI } from '../src/lib/formel.ts';
+import { kompiler, regn, standardMaal, parseNum, toSI, fromSI, enhederGaarOp } from '../src/lib/formel.ts';
 
 const { formler } = JSON.parse(await readFile(new URL('../src/data/studie/formler.json', import.meta.url), 'utf8'));
 const KONSTANTER = new Set(['pi', 'e']);
 const FUNKTIONER = new Set(['sqrt', 'log', 'log10', 'ln', 'exp', 'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'atan2', 'sinh', 'cosh', 'tanh', 'abs', 'min', 'max', 'pow', 'floor', 'ceil', 'round']);
 
-// Basisdimensionerne for en enhed: [masse, længde, tid, strøm, temperatur, lys, stofmængde, vinkel, bit, kr, pers]
-const dimensioner = (u) => (!u || u === '-' || u === '%' ? [] : FM.unit(1, u).dimensions);
-// To andre "enhedssystemer". Vinkel og bit skaleres ikke (rad er dimensionsløs).
-const SKALAER = [
-  [1.7, 2.3, 3.1, 1.3, 1.9, 1.1, 2.9, 1, 1, 1.45, 1.55],
-  [0.6, 0.45, 2.2, 0.8, 0.7, 1.4, 0.55, 1, 1, 0.65, 2.05],
-];
 
 const fejl = [], enhedsfejl = [], ikkeEntydig = [];
 for (const f of formler) {
@@ -63,12 +56,7 @@ for (const f of formler) {
   };
   const grund = rest(si);
   if (!(grund < 1e-9)) { fejl.push(`${f.id}: ligningen passer ikke med de løste tal (rest ${grund})`); continue; }
-  const afvig = SKALAER.map((k) => {
-    const scope = {};
-    for (const [s, v] of Object.entries(si)) scope[s] = v * dimensioner(f.v[s][1]).reduce((p, e, i) => p * k[i] ** e, 1);
-    return rest(scope);
-  });
-  if (afvig.some((a) => !(a < 1e-9))) enhedsfejl.push(`${f.id}: ${f.eq}   [${Object.entries(f.v).map(([s, v]) => `${s}: ${v[1] || '–'}`).join(', ')}]`);
+  if (!enhederGaarOp(f)) enhedsfejl.push(`${f.id}: ${f.eq}   [${Object.entries(f.v).map(([s, v]) => `${s}: ${v[1] || '–'}`).join(', ')}]`);
 }
 
 const vis = (titel, l) => { if (l.length) console.log(`\n${titel} (${l.length}):\n  ` + l.join('\n  ')); };
