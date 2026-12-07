@@ -8,7 +8,9 @@
     "directory": "./dist",
     "binding": "ASSETS",
     // Kun /api/* går gennem worker-koden; alle andre sider serveres direkte som statiske filer.
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*"],
+    // En adresse, der ikke findes, får dist/404.html (src/pages/404.astro) med status 404 i stedet for en tom side.
+    "not_found_handling": "404-page"
   },
   "kv_namespaces": [
     // KV-lageret "maskinjournalen-tokens" med tallene til token-tælleren.

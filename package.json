@@ -8,7 +8,7 @@
   "scripts": {
     "predev": "node scripts/pak-skills.mjs",
     "dev": "astro dev",
-    "build": "npm run tjek && node scripts/pak-skills.mjs && astro build && pagefind --site dist",
+    "build": "npm run tjek && node scripts/pak-skills.mjs && astro build && pagefind --site dist && node scripts/sitemap.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "tjek": "node scripts/tjek-formler.mjs",

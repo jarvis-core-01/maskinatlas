@@ -17,7 +17,6 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 const fmt = new Intl.DateTimeFormat('da-DK', { dateStyle: 'long' });
-const figurer = await getCollection('visualiseringer'); // de interaktive figurer under /modeller/
 const tal = new Intl.NumberFormat('da-DK');
 const FUGTIG_LUFT = 1; // fugtig luft har sin egen side ved siden af stofferne i stof.json
 // Forsiden viser et udvalg af modellerne (to rækker), resten ligger under /modeller/.
@@ -34,7 +33,7 @@ const materiale = [
   { href: '/formler/', tal: formler.length, navn: 'formler', tekst: 'Med forklaring, enheder og en regner, der finder den variabel, du mangler.' },
   { href: '/begreber/', tal: begreber.length, navn: 'begreber', tekst: 'Kort forklaret, med symbol, enhed og formel.' },
   { href: '/stoftabeller/', tal: stof.stoffer.length + FUGTIG_LUFT, navn: 'stoftabeller', tekst: 'Vand, kølemidler og fugtig luft, med log p-h- og Mollier-diagram.' },
-  { href: '/modeller/', tal: modeller.length + figurer.length + komponenter.length, navn: 'modeller', tekst: 'Pumper, lejer, akseltætninger og hydraulik, som du kan dreje og skrue på.' },
+  { href: '/modeller/', tal: modeller.length + komponenter.length, navn: 'modeller', tekst: 'Pumper, lejer, akseltætninger og hydraulik, som du kan dreje og skrue på.' },
   { href: '/skills/', tal: skills.length, navn: 'AI-skills', tekst: "Får AI'en til at tjekke beregninger og angive kilder, du kan slå op." },
 ];
 ---
@@ -75,8 +74,8 @@ const materiale = [
     <a class="intro-foto" href="/om/"><img class="portraet" src="/img/claus.webp" alt="Portræt af Claus Holgersen" width="348" height="348" /></a>
     <div class="om-mig">
       <p>
-        Jeg hedder Claus og læser til maskinmester på Fredericia Maskinmesterskole. Ved siden af er jeg servicetekniker
-        hos Tekum. Siden startede, fordi jeg synes, det er ærgerligt, at vi hver især sidder med vores egne noter og
+        Jeg hedder Claus og læser til maskinmester på Fredericia Maskinmesterskole. Ved siden af arbejder jeg som
+        servicetekniker. Siden startede, fordi jeg synes, det er ærgerligt, at vi hver især sidder med vores egne noter og
         formelsamlinger. Vi lærer det samme stof, så lad os hjælpe hinanden.
       </p>
       <p>

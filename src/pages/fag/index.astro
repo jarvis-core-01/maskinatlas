@@ -31,7 +31,7 @@ const modulListe = Object.keys(moduler) as Modul[];
                   <li>
                     <h4><a href={`/fag/${f.slug}/`}>{f.navn}</a></h4>
                     <p>{s.del ? `${s.del} · ` : ''}{ects(s.ects)} ECTS</p>
-                    <p class="meta">{daekket(f)} af {f.omraader.length} {moduler[m].omraadeNavn.toLowerCase()} har indhold</p>
+                    <p class="meta">{moduler[m].omraadeNavn} med indhold: {daekket(f)} af {f.omraader.length}</p>
                   </li>
                 );
               })}

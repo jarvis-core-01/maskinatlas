@@ -1,49 +1,18 @@
 ---
-// Én side pr. model. 3D-modellerne (src/data/modeller.ts) vises i en iframe fra public/3d/<slug>/.
-// De interaktive figurer (src/content/visualiseringer/) har en forklarende tekst over widget'en.
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+// Én side pr. 3D-model (src/data/modeller.ts). Modellen vises i en iframe fra public/3d/<slug>/.
 import Base from '../../layouts/Base.astro';
 import { modeller, type Model } from '../../data/modeller';
 import { fagHref } from '../../data/fag';
 
-export async function getStaticPaths() {
-  const figurer = await getCollection('visualiseringer');
-  const dobbelt = figurer.find((f) => modeller.some((m) => m.slug === f.id));
-  if (dobbelt) throw new Error(`/modeller/${dobbelt.id}/ findes både som 3D-model og som figur`);
-  return [
-    ...modeller.map((model) => ({ params: { slug: model.slug }, props: { model } })),
-    ...figurer.map((figur) => ({ params: { slug: figur.id }, props: { figur } })),
-  ];
+export function getStaticPaths() {
+  return modeller.map((model) => ({ params: { slug: model.slug }, props: { model } }));
 }
-const { model, figur } = Astro.props as { model?: Model; figur?: CollectionEntry<'visualiseringer'> };
-const Content = figur ? (await render(figur)).Content : null;
+const { model } = Astro.props as { model: Model };
 ---
-{model && (
-  <Base title={model.title} description={model.description} wide>
-    <div class="model-bar">
-      <h1>{model.title}</h1>
-      <p class="meta model-links">Fag: <a href={fagHref(model.fag)}>{model.fag}</a> · <a href={`/3d/${model.slug}/`}>Åbn i fuld skærm</a></p>
-    </div>
-    <iframe class="model-frame" src={`/3d/${model.slug}/`} title={model.title} allow="fullscreen"></iframe>
-  </Base>
-)}
-{figur && Content && (
-  <Base title={figur.data.title} description={figur.data.description}>
-    <article>
-      <p class="label"><a href="/modeller/">Modeller</a> · <a href={fagHref(figur.data.fag)}>{figur.data.fag}</a></p>
-      <h1>{figur.data.title}</h1>
-      <Content />
-      <script is:inline>
-        // Lytteren skal stå før iframen, så den første højdemelding ikke går tabt
-        // (se src/pages/widgets/[slug]/index.html.ts).
-        addEventListener('message', function (e) {
-          if (e.origin !== location.origin || !e.data || typeof e.data.widgetHeight !== 'number') return;
-          document.querySelectorAll('.widget-frame').forEach(function (frame) {
-            if (frame.contentWindow === e.source) frame.style.height = e.data.widgetHeight + 'px';
-          });
-        });
-      </script>
-      <iframe class="widget-frame" src={`/widgets/${figur.data.widget}/`} title={figur.data.title}></iframe>
-    </article>
-  </Base>
-)}
+<Base title={model.title} description={model.description} wide>
+  <div class="model-bar">
+    <h1>{model.title}</h1>
+    <p class="meta model-links">Fag: <a href={fagHref(model.fag)}>{model.fag}</a> · <a href={`/3d/${model.slug}/`}>Åbn i fuld skærm</a></p>
+  </div>
+  <iframe class="model-frame" src={`/3d/${model.slug}/`} title={model.title} allow="fullscreen"></iframe>
+</Base>

@@ -1,30 +1,19 @@
 ---
-// Oversigten over alt interaktivt: 3D-modellerne og de interaktive figurer (se [slug].astro).
-import { getCollection } from 'astro:content';
+// Oversigten over alt i 3D: komponenterne (src/komponenter/) og 3D-modellerne (src/data/modeller.ts).
+// Skill'en, komponenterne er lavet med, står til sidst; den står også på /skills/.
 import Base from '../../layouts/Base.astro';
 import { modeller, modelBillede } from '../../data/modeller';
 import { komponenter } from '../../komponenter';
 import { skills } from '../../data/skills';
 import SkillKort from '../../components/SkillKort.astro';
-
-const figurer = await getCollection('visualiseringer');
-const kort = [
-  ...modeller.map((m) => ({ slug: m.slug, title: m.title, description: m.description, fag: m.fag })),
-  ...figurer.map((f) => ({ slug: f.id, title: f.data.title, description: f.data.description, fag: f.data.fag })),
-];
 ---
-<Base title="Modeller" description="3D-modeller af pumper, lejer, akseltætninger og hydraulik, der kører direkte i browseren, og skill'en, de er lavet med.">
+<Base title="Modeller" description="Komponenter tegnet efter producentens datablad og 3D-modeller af pumper, lejer, akseltætninger og hydraulik, der kører direkte i browseren.">
   <p class="label">Termiske maskiner og anlæg</p>
   <h1>Modeller</h1>
-  <p class="lead">3D-modeller og figurer, der kører direkte i browseren. Drej, zoom og skru på tallene.</p>
-  <h2 class="label">Lav selv en model</h2>
-  <p>
-    Komponenterne herunder er lavet med Claude Code og skill'en her. Hent den, eller kopiér teksten. Flere skills finder
-    du under <a href="/skills/">AI i studiet</a>.
+  <p class="lead">
+    Komponenter tegnet efter producentens datablad og 3D-modeller, der forklarer et emne trin for trin. Det hele kører
+    direkte i browseren, så du kan dreje, zoome og se, hvordan det hænger sammen.
   </p>
-  <ul class="skill-liste" role="list">
-    {skills.filter((s) => s.slags === 'model').map((s) => <SkillKort s={s} />)}
-  </ul>
   <h2 class="label">Komponenter</h2>
   <p>
     Én komponent ad gangen, tegnet efter producentens datablad, med alle dele og med begreber, enheder og definitioner
@@ -39,10 +28,10 @@ const kort = [
       </li>
     ))}
   </ul>
-  <h2 class="label">Modeller og figurer</h2>
+  <h2 class="label">Modeller i flere trin</h2>
   <p>Forklaringer i flere trin, med tal og skydere, du kan skrue på.</p>
   <ul class="cards model-kort">
-    {kort.map((m) => (
+    {modeller.map((m) => (
       <li>
         <img src={modelBillede(m.slug)} alt="" width="960" height="540" loading="lazy" decoding="async" />
         <div>
@@ -52,5 +41,13 @@ const kort = [
         </div>
       </li>
     ))}
+  </ul>
+  <h2 class="label">Lav selv en model</h2>
+  <p>
+    Komponenterne ovenfor er lavet med Claude Code og skill'en her. Hent den, eller kopiér teksten. Flere skills finder
+    du under <a href="/skills/">AI i studiet</a>.
+  </p>
+  <ul class="skill-liste" role="list">
+    {skills.filter((s) => s.slags === 'model').map((s) => <SkillKort s={s} />)}
   </ul>
 </Base>

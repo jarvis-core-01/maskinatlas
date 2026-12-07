@@ -22,17 +22,4 @@ const formler = defineCollection({
   }),
 });
 
-// Hver visualisering er en interaktiv figur under /modeller/<id>/ og en Claude-widget: HTML-fragmentet ligger i src/widgets/<widget>.html,
-// og markdown-teksten her er forklaringen, der står over den.
-const visualiseringer = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/visualiseringer' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: z.coerce.date(),
-    widget: z.string(),
-    fag: z.string(),
-  }),
-});
-
-export const collections = { blog, formler, visualiseringer };
+export const collections = { blog, formler };

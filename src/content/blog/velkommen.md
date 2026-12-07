@@ -1,6 +1,6 @@
 ---
 title: Hvorfor jeg deler mine noter
-description: Maskinjournalen er en open source maskinmesteruddannelse. Her er hvorfor, hvad der ligger her, og hvad der kommer.
+description: Hvorfor jeg lægger mine noter og formler fra maskinmesterstudiet ud som open source, hvad der ligger her, og hvad der kommer.
 date: 2026-12-05
 ---
 

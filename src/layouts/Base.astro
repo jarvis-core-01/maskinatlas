@@ -12,10 +12,15 @@ interface Props {
   wide?: boolean;
   /** Med i søgeindekset (Pagefind). Søgesiden selv er ikke. */
   soegbar?: boolean;
+  /** 404-siden: ingen kanonisk adresse, og søgemaskiner skal ikke gemme den. */
+  fejlside?: boolean;
 }
-const { title, description = 'Rigtige tal til maskinmestre – for dig og din AI: formler, begreber, stoftabeller, 3D-modeller og AI-skills fra maskinmesterstudiet, som alle må hente og bruge.', wide = false, soegbar = true } = Astro.props;
+const { title, description = 'Rigtige tal til maskinmestre – for dig og din AI: formler, begreber, stoftabeller, 3D-modeller og AI-skills fra maskinmesterstudiet, som alle må hente og bruge.', wide = false, soegbar = true, fejlside = false } = Astro.props;
 const fullTitle = title === 'Maskinjournalen' ? title : `${title} · Maskinjournalen`;
 const path = Astro.url.pathname;
+const kanonisk = new URL(path, Astro.site);
+// Billedet, LinkedIn, Messenger og andre viser, når et link deles (Open Graph). Lavet ud fra forsidens overskrift.
+const delingsbillede = new URL('/img/deling.png', Astro.site);
 const nav = [
   { href: '/fag/', label: 'Fag' },
   { href: '/formler/', label: 'Formler' },
@@ -34,11 +39,22 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={new URL(path, Astro.site)} />
+    {fejlside ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={kanonisk} />}
     <meta name="description" content={description} />
     <meta name="author" content="Claus Holgersen" />
     <link rel="license" href={licens} />
     <title>{fullTitle}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Maskinjournalen" />
+    <meta property="og:locale" content="da_DK" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!fejlside && <meta property="og:url" content={kanonisk} />}
+    <meta property="og:image" content={delingsbillede} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Maskinjournalen: Rigtige tal til maskinmestre, for dig og din AI" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline set:html={temaScript} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
@@ -77,10 +93,6 @@ const nav = [
         try { localStorage.setItem('tema', nyt); } catch (e) {}
         document.documentElement.dataset.theme = nyt;
         temaKnap.setAttribute('aria-pressed', String(nyt === 'light'));
-        // Widgets i iframes får også en storage-hændelse, men sæt det direkte, så de skifter med det samme.
-        document.querySelectorAll('iframe.widget-frame').forEach(function (f) {
-          try { f.contentDocument.documentElement.dataset.theme = nyt; } catch (e) {}
-        });
       });
       // Menuknappen findes kun på smalle skærme (se site.css).
       var header = document.querySelector('.site-header');

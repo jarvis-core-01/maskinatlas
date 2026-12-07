@@ -27,7 +27,8 @@ også kommercielt, når du nævner kilden og deler dine ændringer på samme vil
 [LICENSE-INDHOLD.md](LICENSE-INDHOLD.md) og [LICENSE](LICENSE). Portrætfotoet er ikke omfattet.
 Skrifttyper og biblioteker fra andre, som er bygget ind i filerne, står i [TREDJEPART.md](TREDJEPART.md).
 
-Finder du en fejl i en formel eller noget, der ikke burde være her, så opret et issue.
+Finder du en fejl i en formel eller noget, der ikke burde være her, så opret et issue. Vil du selv rette eller
+tilføje noget, så læs [CONTRIBUTING.md](CONTRIBUTING.md) først: den siger, hvad der må komme med, og hvordan.
 
 ## Kør lokalt
 
@@ -46,7 +47,6 @@ npm run preview    # viser det byggede site
 | Formelsamlinger (markdown, KaTeX) | `src/content/formler/*.md` | `/formler/<fil>/` |
 | 3D-modeller (færdige HTML-filer fra Visualize) | `public/3d/<navn>/index.html` + en linje i `src/data/modeller.ts` | `/modeller/<navn>/` |
 | Komponentmodeller (three.js, tegnet efter datablad med skill'en `komponentmodel`) | `src/komponenter/<navn>.ts` + en linje i `src/komponenter/index.ts` | `/komponenter/<navn>/` |
-| Interaktive figurer (Claude-widgets) | fragment i `src/widgets/<navn>.html` + tekst i `src/content/visualiseringer/<navn>.md` (`widget: <navn>`, `fag:` et fagnavn fra `src/data/fag.ts`) + billede i `public/img/modeller/<navn>.webp` | `/modeller/<navn>/` |
 | Fag (TM og Elektroteknik) med eksamensområder | `src/data/fag.ts` | `/fag/<fag>/` |
 | Formler med regner (fra Formelsamlingen) | `src/data/studie/formler.json` | `/formler/<område>/` |
 | Begrebsordbog | `src/data/studie/begreber.json` | `/begreber/` |
@@ -75,14 +75,6 @@ formel-, begreb- og stof-id'er; et ukendt id stopper bygget. Et område uden ind
 `npm run build` bygger søgeindekset med Pagefind efter Astro (`dist/pagefind/`). Alt i `<main>` på sider med
 `Base.astro` kommer med; søgesiden selv (`/soeg/`) gør ikke. Søgningen virker derfor kun i det byggede site, ikke i
 `npm run dev`.
-
-### Claude-widgets
-
-Kopiér widget-koden fra Claude uændret ind i `src/widgets/<navn>.html`. Den bliver til en selvstændig side
-under `/widgets/<navn>/` med `public/widget.css`, som definerer de CSS-variabler og klasser, Claude ellers
-leverer (`--text-primary`, `--color-text-primary`, `c-blue`, `.t/.ts/.th` osv.), samt Tabler-ikonerne.
-Mørkt tema som standard, lyst når det er valgt med temaknappen i headeren.
-`sendPrompt()` gør ingenting uden for Claude.
 
 ## Forside og token-tæller
 
@@ -113,5 +105,10 @@ Lokalt med API: `npm run build`, derefter `npx wrangler dev --var TOKENS_SECRET:
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy` (læser `wrangler.jsonc`: `dist/`, `worker/index.ts` og KV-bindingen)
 - Node-version: fra `.node-version` (24)
+
+`npm run build` skriver også `dist/sitemap.xml` (`scripts/sitemap.mjs`, efter Pagefind). En adresse, der ikke findes,
+får `src/pages/404.astro` med status 404 (`not_found_handling` i `wrangler.jsonc`). `public/robots.txt` tillader
+alle crawlere, også AI'er. Det virker kun, når Cloudflares egne AI-blokeringer er slået fra for domænet
+("Block AI bots" og den styrede robots.txt).
 
 KaTeX er låst til 0.16.x, samme version som `rehype-katex` bruger; CSS og HTML skal komme fra samme version.

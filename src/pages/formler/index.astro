@@ -15,6 +15,12 @@ const antal = (id: string) => formler.filter((f) => f.o === id).length;
     {formler.length} formler fra min egen formelsamling, delt op i områder. Hver formel har forklaring, enheder,
     eksempler og en regner, der kan finde den variabel, du mangler.
   </p>
+  <p>
+    Sådan er de tjekket: Før siden bygges, regnes hver formel igennem med sine eksempeltal, og hver variabel findes
+    baglæns. Giver det ikke eksempeltallene igen, stopper bygget, og intet bliver udgivet. Enhederne kontrolleres
+    også, og en formel, hvor de ikke går op i SI, bliver markeret til et tjek i hånden. Det fanger regnefejl og de
+    fleste enhedsfejl, men ikke en formel, der går op og alligevel er den forkerte til opgaven.
+  </p>
   <TilDinAi hvad="formlerne" fil="src/data/studie/formler.json">
     Skal den tjekke en beregning, så brug skill'en <a href="/skills/">Formeltjek</a>.
   </TilDinAi>

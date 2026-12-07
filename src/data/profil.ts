@@ -1,4 +1,5 @@
 // Oplysningerne fra Claus' LinkedIn-profil, vist på forsiden. Ret her, når profilen ændres.
+// Det nuværende job står kun som servicetekniker, uden arbejdsgiver (Claus' valg 2026-12-07).
 
 export const linkedin = 'https://www.linkedin.com/in/claus-holgersen-108bb5265/';
 export const github = 'https://github.com/jarvis-core-01/maskinjournalen';
@@ -16,7 +17,7 @@ export interface Punkt {
 export const erfaring: Punkt[] = [
   {
     titel: 'Servicetekniker (Field Service Technician)',
-    sted: 'Tekum · deltid · Kolding',
+    sted: 'Deltid',
     periode: 'apr. 2024 – nu',
     detaljer: 'Mekanisk og elektromekanisk vedligehold og service ude hos kunderne: fejlfinding, forebyggende og akut vedligehold.',
   },

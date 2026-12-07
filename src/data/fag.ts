@@ -26,7 +26,7 @@ export interface Eksamensomraade {
   formler?: string[]; // formel-id'er fra src/data/studie/formler.json
   begreber?: string[]; // begreb-id'er fra src/data/studie/begreber.json
   stof?: string[]; // stof-slugs fra stoftabellerne, "fugtig-luft" for Mollier-diagrammet
-  links?: Link[]; // 3D-modeller, komponenter, interaktive figurer, noter
+  links?: Link[]; // 3D-modeller, komponenter og noter
 }
 export interface Fag {
   slug: string;
