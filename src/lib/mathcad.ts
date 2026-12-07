@@ -20,12 +20,14 @@ const ENHED: Record<string, string | string[] | null> = {
   g: 'gm', h: 'hr', degC: '°C', year: 'yr', ohm: 'Ω', kohm: 'kΩ', Mohm: 'MΩ', mohm: 'mΩ', uF: 'μF', us: 'μs',
   kWh: ['kW', 'hr'], MWh: ['MW', 'hr'], Ah: ['A', 'hr'], kr: null,
 };
-// Enheder, som Mathcad Prime ikke har (testet i et tomt ark). De defineres øverst i det indsatte, som
-// skoleskabelonen selv gør det. Prime har ikke VA/var, så de defineres ud fra W.
+// Enheder, som Mathcad Prime ikke har (testet i et tomt ark). De defineres øverst i det indsatte.
+// Prime har ikke VA/var, så de defineres ud fra W.
 const MANGLER: Record<string, [string, number]> = {
   kJ: ['J', 3], MJ: ['J', 6], mPa: ['Pa', -3], mbar: ['bar', -3], 'mΩ': ['Ω', -3],
   kVA: ['W', 3], MVA: ['W', 6], kvar: ['W', 3],
 };
+// Dem af dem, som Fredericia Maskinmesterskoles skabelon selv definerer (ikke mPa).
+const I_SKOLESKABELON = new Set(['kJ', 'MJ', 'mbar', 'mΩ', 'kVA', 'MVA', 'kvar']);
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const id = (label: string, tekst: string) => `<id labels="${label}" xml:space="preserve">${tekst}</id>`;
@@ -124,8 +126,8 @@ function udtryk(n: any, f: F, forælder?: string): string {
 const region = (i: number, top: number, indhold: string) =>
   `<region id="mj${i}" top="${top}" left="0" xmlns="http://schemas.mathsoft.com/worksheet50"><math><define xmlns="http://schemas.mathsoft.com/math50">${indhold}</define></math></region>\n`;
 
-/** Hele teksten til udklipsholderen for én formel. */
-export function mathcadXml(f: F): string {
+/** Hele teksten til udklipsholderen for én formel. Med skole udelades de enheder, skoleskabelonen har. */
+export function mathcadXml(f: F, { skole = false } = {}): string {
   const maal = standardMaal(f as Formel);
   const [l, r] = splitEq(f.eq);
   const ln: MathNode = FM.parse(l), rn: MathNode = FM.parse(r);
@@ -156,7 +158,8 @@ export function mathcadXml(f: F): string {
   }
   regioner.push(region(regioner.length, top, `${navn(maal)}<eval>${regning}<unitOverride>${visEnhed}</unitOverride></eval>`));
   // Enheder, Mathcad mangler, defineres før alt andet (rykker resten ned).
-  const brugte = Object.keys(MANGLER).filter((u) => regioner.some((r) => r.includes(`>${u}</id>`)));
+  const brugte = Object.keys(MANGLER)
+    .filter((u) => !(skole && I_SKOLESKABELON.has(u)) && regioner.some((r) => r.includes(`>${u}</id>`)));
   if (brugte.length) {
     const ryk = brugte.length * 30 + 18;
     const defs = brugte.map((u, i) => {

@@ -27,7 +27,9 @@ for (const f of liste) {
 }
 // Mathcad regner med enheder, så kun formler, hvor enhederne går op, får knappen. Den skal kunne laves (kaster ellers).
 const tilMathcad = new Set(liste.filter((f) => enhederGaarOp(f)).map((f) => f.id));
-for (const f of liste) if (tilMathcad.has(f.id)) mathcadXml(f);
+// Valget "skoleskabelon" vises kun ved formler, hvor det ændrer det kopierede.
+const skoleValg = new Set<string>();
+for (const f of liste) if (tilMathcad.has(f.id) && mathcadXml(f) !== mathcadXml(f, { skole: true })) skoleValg.add(f.id);
 // Regneren i browseren skal kun bruge ligning, variabler og tjek, ikke tekst.
 const regnData = Object.fromEntries(liste.map((f: Formel) => [f.id, { eq: f.eq, v: f.v, neg: f.neg, chk: f.chk, find: f.find, c: f.c }]));
 ---
@@ -94,7 +96,12 @@ const regnData = Object.fromEntries(liste.map((f: Formel) => [f.id, { eq: f.eq, 
         {tilMathcad.has(f.id) && (
           <p class="mathcad" data-pagefind-ignore>
             <button type="button" class="mathcad-knap" data-id={f.id}>Kopiér til Mathcad</button>
-            <span class="meta" aria-live="polite"></span>
+            {skoleValg.has(f.id) && (
+              <label class="meta mathcad-skole" title="Skabelonen har selv enheder som kJ og kVA, så linjer som kJ := J·10³ udelades.">
+                <input type="checkbox" autocomplete="off" /> Jeg bruger Fredericia Maskinmesterskoles skabelon
+              </label>
+            )}
+            <span class="meta mathcad-besked" aria-live="polite"></span>
           </p>
         )}
       </article>
@@ -180,15 +187,29 @@ const regnData = Object.fromEntries(liste.map((f: Formel) => [f.id, { eq: f.eq, 
     felt.remove();
     if (!ok) throw new Error('kopiering afvist');
   };
+  // Valget af skoleskabelon gælder alle formler og huskes ligesom temaet.
+  const skoleFelter = [...document.querySelectorAll<HTMLInputElement>('.mathcad-skole input')];
+  let skole = false;
+  try { skole = localStorage.getItem('mathcad-skole') === '1'; } catch {}
+  for (const c of skoleFelter) {
+    c.checked = skole;
+    c.addEventListener('change', () => {
+      skole = c.checked;
+      for (const x of skoleFelter) x.checked = skole;
+      try { localStorage.setItem('mathcad-skole', skole ? '1' : '0'); } catch {}
+    });
+  }
   document.querySelectorAll<HTMLButtonElement>('.mathcad-knap').forEach((b) => {
     b.addEventListener('pointerenter', hentMathcad, { once: true });
     b.addEventListener('focus', hentMathcad, { once: true });
     b.addEventListener('click', async () => {
-      const besked = b.nextElementSibling as HTMLElement;
+      const besked = b.parentElement!.querySelector<HTMLElement>('.mathcad-besked')!;
       besked.textContent = '';
       try {
         const { mathcadXml } = await hentMathcad();
-        const tekst = mathcadXml(data[b.dataset.id!]);
+        // Det kopierede følger det afkrydsningsfelt, man ser ved knappen.
+        const valg = b.parentElement!.querySelector<HTMLInputElement>('.mathcad-skole input');
+        const tekst = mathcadXml(data[b.dataset.id!], { skole: valg?.checked ?? false });
         if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(tekst).catch(() => kopierMedFelt(tekst));
         else kopierMedFelt(tekst);
         b.focus();
