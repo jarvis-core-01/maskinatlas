@@ -9,6 +9,7 @@ import { drej, materialer, strømbånd, type Kile } from '../dele';
 import { dekanter } from '../dekanter';
 import { dykpumpe } from '../dykpumpe';
 import { kapselblaeser } from '../kapselblaeser';
+import { membranpumpe } from '../membranpumpe';
 import { flyt, iSkala } from '../placering';
 import type { Anlaeg, Model, Tilslutning } from '../typer';
 
@@ -18,6 +19,8 @@ const BRØND = { x: 0, r: 800, væg: 150, h: 2000, vand: 1300 };
 const BLÆSER = { x: 1200, y: 800 };
 const TANK = { x0: 1600, x1: 5600, z: 1000, væg: 200, h: 2500, vand: 2200 };
 const KLARING = { x: 7600, r: 1750, væg: 150, h: 2500, vand: 2300 };
+const KEMI = { x: -1550, r: 280, h: 1000, væske: 700 }; // tank med fældningskemikalie
+const DOSER = { x: -950, y: 620 }; // doseringspumpens ventilakse og monteringsplade
 const DEK_X = 11290; // dekanterens nulpunkt (spejlet, så fødeøret vender mod efterklaringstanken)
 const Y_UNDER = -300; // returslamledningen under gulvet
 
@@ -25,6 +28,7 @@ const SPILDEVAND = 0x7a6448;
 const LUFT = 0xe3ecf2;
 const KLARVAND = 0x5aa6c8;
 const SLAM = 0x5b3f24;
+const KEMIKALIE = 0xa0521d;
 
 export const renseanlaeg: Anlaeg = {
   id: 'renseanlaeg',
@@ -34,6 +38,7 @@ export const renseanlaeg: Anlaeg = {
   antaget: [
     'Tankene, pumpebrønden, blæserens stativ og rørføringen er valgt, så alle komponenter kan ses på én gang; tankene er langt mindre end på et rigtigt anlæg',
     'Rist, sandfang, forklaring, slampumper, polymerdosering og styring er ikke tegnet',
+    'Fældningskemikaliet doseres i indløbet (forfældning); det kan også doseres i beluftningstanken',
     'Rørene er tegnet som gennemsigtige rør, og returslamledningen er lagt under gulvet, så den kan ses',
   ],
   labels: [
@@ -43,6 +48,9 @@ export const renseanlaeg: Anlaeg = {
     { id: 'broend', lag: 'dele', navn: 'Pumpebrønd', def: 'Spildevandet løber til brønden med fald i ledningen. Der kan samles giftig svovlbrinte over vandet, så der skal måles og ventileres, før nogen går ned.' },
     { id: 'beluft', lag: 'dele', navn: 'Beluftningstank med beluftere', def: 'Luften fra blæseren kommer ud gennem membranbeluftere i bunden som fine bobler. Boblerne giver ilt til bakterierne og holder slammet svævende.' },
     { id: 'klaring', lag: 'dele', navn: 'Efterklaringstank', def: 'Vandet står roligt, så slamfnuggene synker til bunden. Det klare vand løber over kanten ud, og slammet trækkes ud i bunden.' },
+    { id: 'dosering', lag: 'dele', komponent: 'membranpumpe', navn: 'Doseringspumpe', def: 'Doserer fældningskemikalie, fx jernklorid, i indløbet i takt med spildevandet. Pumpen kan styres efter flowet.' },
+    { id: 'kemitank', lag: 'dele', navn: 'Kemikalietank', def: 'Tanken med fældningskemikalie står i en opsamlingsbakke, fordi kemikaliet er ætsende. Pumpen suger fra bunden.' },
+    { id: 'fosforfaeld', lag: 'tryk', begreb: 'fosforfaeld' },
     { id: 'renseproces', lag: 'tryk', begreb: 'renseproces' },
     { id: 'aktivslam', lag: 'tryk', begreb: 'aktivslam' },
     { id: 'efterklaring', lag: 'tryk', begreb: 'efterklaring' },
@@ -80,6 +88,16 @@ export const renseanlaeg: Anlaeg = {
     iSkala(T, dyk, S);
     flyt(dyk, new T.Matrix4().makeTranslation(b.x * S, b.væg * S, 0).multiply(new T.Matrix4().makeScale(-1, 1, 1)));
     gruppe.add(dyk.gruppe);
+
+    // Kemikalietanken og doseringspumpen på et stativ til venstre for brønden
+    rund(KEMI.x, [[0.01, 0], [KEMI.r, 0], [KEMI.r, KEMI.h], [KEMI.r - 10, KEMI.h], [KEMI.r - 10, 10], [0.01, 10]], væske(0xe9eef2, 0.55));
+    rund(KEMI.x, [[0.01, 10], [KEMI.r - 12, 10], [KEMI.r - 12, KEMI.væske], [0.01, KEMI.væske]], væske(KEMIKALIE, 0.6));
+    gruppe.add(kasse(KEMI.x - KEMI.r - 60, KEMI.x + KEMI.r + 60, 0, 120, -KEMI.r - 60, KEMI.r + 60, m.fod)); // opsamlingsbakke
+    const dos = membranpumpe.byg(T);
+    iSkala(T, dos, S);
+    flyt(dos, new T.Matrix4().makeTranslation(DOSER.x * S, DOSER.y * S, 0));
+    gruppe.add(dos.gruppe);
+    gruppe.add(kasse(DOSER.x + 30, DOSER.x + 190, 0, DOSER.y, -50, 50, m.fod)); // stativ under pumpen
 
     // Beluftningstanken: bund, bagvæg og endevægge (forvæggen er skåret væk), vand og beluftere i bunden
     const t = TANK;
@@ -149,6 +167,11 @@ export const renseanlaeg: Anlaeg = {
     const bobler = strømbånd(T, xBel.map((x, i) => [v(x, yBel + 80, zBel), v(x + 40, 900, zBel + 60), v(x - 30, 1600, zBel - 40), v(x + 20, t.vand, zBel + 30)].map((p) => p.toArray() as [number, number, number])), { start: LUFT, radius: 45 * S, fart: 0.5, antal: 10, opacitet: 0.7 });
     gruppe.add(bobler.gruppe);
     båndene.push(bobler);
+    // Kemikaliet: fra tankens bund til pumpens sugeventil og fra trykventilen op i indløbsrøret
+    const ds = dos.tilslutninger!.sug;
+    const dt = dos.tilslutninger!.tryk;
+    rør([v(KEMI.x + KEMI.r - 40, 60), v(KEMI.x + KEMI.r + 100, 60), v(DOSER.x, 60), ud(ds, 60), ds.punkt.clone()], KEMIKALIE, 12);
+    rør([dt.punkt.clone(), ud(dt, 60), v(DOSER.x, 1500 - 70)], KEMIKALIE, 12);
     // Fra beluftningstanken over i efterklaringstankens indløbscylinder; klart vand ud over kanten
     rør([v(t.x1 - 300, 2000, -300), v(t.x1 + 300, 2000, -300), v(t.x1 + 300, 2750), v(k.x, 2750), v(k.x, 1900)], SPILDEVAND, 70);
     rør([v(k.x + 900, k.vand - 50, -200), v(k.x + k.r - 60, k.vand - 50, -200), v(k.x + k.r + 300, k.vand - 300), v(k.x + k.r + 300, 0)], KLARVAND, 60, false);
@@ -164,18 +187,21 @@ export const renseanlaeg: Anlaeg = {
       broend: v(b.r - b.væg / 2, b.h - 200),
       beluft: v(xBel[3], yBel + 70, zBel),
       klaring: v(k.x - k.r + k.væg / 2, k.h - 300),
-      renseproces: v(-1600, 1500),
+      dosering: dos.ankre.dd_hoved.clone(),
+      kemitank: v(KEMI.x - KEMI.r, 850),
+      fosforfaeld: v(DOSER.x, 1200),
+      renseproces: v(-1900, 1500),
       aktivslam: v(3600, 1600, -300),
       efterklaring: v(k.x - 700, 1500),
       slamalder: v(5000, Y_UNDER),
       h2s: v(-(b.r - b.væg), b.vand + 300),
     };
-    const modeller = [dyk, bl, dek];
+    const modeller = [dyk, bl, dek, dos];
     return {
       gruppe,
       ankre,
       lagObjekter: { tryk: [...modeller.flatMap((md) => md.lagObjekter?.tryk ?? []), ...båndene.map((bb) => bb.gruppe)] },
-      kamera: { position: [1.9, 2.1, 6.0], mål: [1.9, 0.45, 0] },
+      kamera: { position: [1.75, 2.1, 6.2], mål: [1.75, 0.45, 0] },
       opdater(tid) {
         for (const md of modeller) md.opdater(tid);
         for (const bb of båndene) bb.opdater(tid);
