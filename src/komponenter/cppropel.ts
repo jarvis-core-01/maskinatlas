@@ -34,7 +34,7 @@ export const cppropel: Komponent = {
     url: 'https://www.everllence.com/docs/default-source/marine-documents/propeller-after-ship/5_evr_cp_propellers_49-60df_2506_preview.pdf?sfvrsn=64daf353_7',
     model: 'Alpha CP-propel med nav VBS1100 og fire vinger til 6L49/60DF',
     maal: [
-      'Propellens diameter, navets størrelse og omdrejningstallet for den mindste propel til den mindste motor i tabellen',
+      'Propellens diameter og navets størrelse for den mindste propel til den mindste motor i tabellen',
       'Målene Q og R ved navet på skitsen',
       'Fire vinger som standard og hydraulisk servostyring af stigningen (bladets tekst)',
     ],
@@ -60,14 +60,14 @@ export const cppropel: Komponent = {
   labels: [
     { id: 'cp_nav', lag: 'dele', gruppe: 'Propel', navn: 'Nav', def: 'Navet bærer vingerne og rummer servocylinderen og mekanismen, der drejer vingerne. Navkappen agter leder vandet glat af.' },
     { id: 'cp_vinge', lag: 'dele', gruppe: 'Propel', navn: 'Vinge', def: 'Vingen er boltet på vingelejet. Dens stigning bestemmer, hvor langt propellen ville skrue sig frem på en omgang.' },
-    { id: 'cp_leje', lag: 'dele', gruppe: 'Propel', navn: 'Vingeleje', def: 'Den runde fod drejer i navet og tager vingens kræfter. Når den drejer, drejer vingen med.' },
+    { id: 'cp_leje', lag: 'dele', gruppe: 'Propel', navn: 'Vingeleje', def: 'Den runde fod drejer i navet og tager vingens kræfter. Når foden drejer, ændres vingens stigning.' },
     { id: 'cp_krumtap', lag: 'dele', gruppe: 'Propel', navn: 'Krumtap', def: 'Tappen sidder uden for vingelejets midte. Når krydshovedet flytter den på langs, drejer vingelejet.' },
     { id: 'cp_kryds', lag: 'dele', gruppe: 'Propel', navn: 'Krydshoved', def: 'Krydshovedet sidder på stempelstangen og griber om alle vingernes krumtappe, så vingerne drejer lige meget.' },
     { id: 'cp_stempel', lag: 'dele', gruppe: 'Propel', navn: 'Servostempel', def: 'Olietryk på den ene eller den anden side af stemplet flytter det frem eller tilbage og ændrer stigningen.' },
-    { id: 'cp_roer', lag: 'dele', gruppe: 'Propel', navn: 'Olierør', def: 'Røret fører styreolien gennem den hule aksel fra oliefordelingen ved gearet ud til servocylinderen. Det følger stemplet og melder stigningen tilbage.' },
+    { id: 'cp_roer', lag: 'dele', gruppe: 'Propel', navn: 'Olierør', def: 'Røret fører styreolien gennem den hule aksel fra oliefordeleren ved gearet ud til servocylinderen. Det følger stemplet og melder stigningen tilbage.' },
     { id: 'cp_aksel', lag: 'dele', gruppe: 'Aksel', navn: 'Propelaksel', def: 'Den hule aksel overfører momentet og bærer navet. Olierøret ligger i boringen.' },
     { id: 'cp_taet', lag: 'dele', gruppe: 'Aksel', navn: 'Stævnrørstætning', def: 'Tætningen holder havvandet ude og smøreolien i stævnrøret inde.' },
-    { id: 'cp_bosning', lag: 'dele', gruppe: 'Aksel', navn: 'Stævnrørsleje', def: 'Lejet i stævnrøret bærer akslen og propellens vægt.' },
+    { id: 'cp_bosning', lag: 'dele', gruppe: 'Aksel', navn: 'Stævnrørsleje', def: 'Lejet i stævnrøret bærer akslen og propellens vægt. Propellens tryk går gennem akslen til tryklejet.' },
     { id: 'cp_olie', lag: 'tryk', navn: 'Styreolie', def: 'Olien under tryk løber gennem røret til den ene side af servostemplet. Olien fra den anden side løber retur uden om røret.' },
   ],
   byg(T): Model {
@@ -98,7 +98,7 @@ export const cppropel: Komponent = {
     };
 
     // Navet med navkappe, servocylinder og hulrum til krydshovedet, og boringen mod akslen
-    omX(gruppe, [[0, -Q], [120, -Q], [520, -400], [RH, -380], [RH, 350], [420, 800], [420, R], [140, R], [140, 420], [470, 380], [470, -100], [380, -100], [380, -400], [0, -400]], navMat);
+    omX(gruppe, [[0, -Q], [120, -Q], [520, -400], [RH, -380], [RH, 350], [420, 800], [420, R], [140, R], [140, 420], [470, 380], [470, -160], [380, -160], [380, -420], [0, -420]], navMat);
     // Propelakslen med flange, og stævnrøret med tætning og leje (står stille)
     omX(gruppe, [[70, R], [420, R], [420, R + 70], [260, R + 70], [260, X_AKSEL_ENDE], [70, X_AKSEL_ENDE]], stål);
     omX(gruppe, [[262, R + 120], [380, R + 120], [380, R + 220], [262, R + 220]], m.gummi);
@@ -108,8 +108,8 @@ export const cppropel: Komponent = {
     // Servostemplet, stangen og krydshovedet flytter sig på langs; olierøret følger med
     const servo = new T.Group();
     gruppe.add(servo);
-    omX(servo, [[40, -250], [380, -250], [380, -170], [120, -170], [120, -50], [400, -50], [400, 50], [40, 50]], stål);
-    omX(servo, [[30, -250], [40, -250], [40, X_AKSEL_ENDE + 200], [30, X_AKSEL_ENDE + 200]], stål);
+    omX(servo, [[40, -330], [380, -330], [380, -250], [120, -250], [120, -50], [400, -50], [400, 50], [40, 50]], stål);
+    omX(servo, [[30, -330], [40, -330], [40, X_AKSEL_ENDE + 200], [30, X_AKSEL_ENDE + 200]], stål);
 
     // Vingerne: hver på et vingeleje med en krumtap, der drejer om vingens akse (radial)
     const vinge = (fase: number) => {
@@ -117,7 +117,7 @@ export const cppropel: Komponent = {
       const NS = 16;
       const NC = 14;
       const pos: number[] = [];
-      const korde = (t: number) => (700 + 600 * Math.sin(Math.PI * t)) * (1 - 0.7 * t ** 6);
+      const korde = (t: number) => (600 + 650 * Math.sin(Math.PI * t)) * (1 - 0.7 * t ** 6);
       const tyk = (t: number) => 90 * (1 - t) + 14;
       const vinkel = (r: number) => Math.atan((P_D * D) / (2 * Math.PI * r));
       for (const side of [1, -1]) {
@@ -173,14 +173,14 @@ export const cppropel: Komponent = {
 
     // Styreolien gennem røret ud til servocylinderen agten for stemplet
     const P = (pkt: number[][]) => pkt.map(([x, y]) => [mm(x), mm(y), mm(6)] as [number, number, number]);
-    const olie = strømbånd(T, [P([[X_AKSEL_ENDE + 300, 20], [1500, 20], [0, 20], [-240, 20], [-340, 30], [-365, 250]])], {
+    const olie = strømbånd(T, [P([[X_AKSEL_ENDE + 300, 20], [1500, 20], [0, 20], [-300, 20], [-400, 30], [-414, 250]])], {
       start: TRYKFARVER.høj, slut: TRYKFARVER.midt, radius: mm(10), fart: 0.4, antal: 10, opacitet: 0.9,
     });
     gruppe.add(olie.gruppe);
 
     const p = (x: number, y: number, z = 0) => new T.Vector3(mm(x), mm(y), mm(z));
     const ankerKryds = p(0, 300);
-    const ankerStempel = p(-210, 250);
+    const ankerStempel = p(-290, 250);
     const ankerTap = p(0, 390, E_KRUMTAP);
     const ankerVinge = p(0, 1500, -60);
     return {
@@ -202,15 +202,15 @@ export const cppropel: Komponent = {
       kamera: { position: [-4.5, 7.5, 8.5], mål: [0.5, 0.2, 0] },
       opdater(t) {
         // Stigningen svinger fra fremad mod bak og tilbage; stemplet flytter krumtappen tilsvarende
-        const dv = 0.35 * Math.sin(0.4 * t);
+        const dv = 0.55 * Math.sin(0.4 * t);
         const s = E_KRUMTAP * Math.sin(dv);
         for (const sp of spindler) sp.rotation.y = dv;
         servo.position.x = mm(s);
         ankerKryds.x = mm(s);
-        ankerStempel.x = mm(-210 + s);
+        ankerStempel.x = mm(-290 + s);
         // Krumtappen på den øverste vinge ligger i (x, z) = (e·sin, e·cos)
         ankerTap.set(mm(E_KRUMTAP * Math.sin(dv)), mm(390), mm(E_KRUMTAP * Math.cos(dv)));
-        ankerVinge.x = mm(-60 * Math.sin(dv));
+        ankerVinge.set(mm(-60 * Math.sin(dv)), mm(1500), mm(-60 * Math.cos(dv)));
         olie.opdater(t);
       },
       enhedPrMm: mm(1),
