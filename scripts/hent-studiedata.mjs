@@ -4,8 +4,8 @@
 //
 //   FORMELSAMLINGEN=http://ADRESSE:PORT node scripts/hent-studiedata.mjs
 //
-// Kun områderne og begreberne fra TM, Elektroteknik og automation kommer med. Formler og begreber, der bygger på
-// DS/HD 60364 (DS-håndbog 183), og alt fra ledelse osv. bliver i appen. Kontrollér ændringerne med
+// Formlerne kommer med fra områderne i TM, Elektroteknik og automation, og begreberne fra fagene i BEGREB_FAG.
+// Formler og begreber, der bygger på DS/HD 60364 (DS-håndbog 183), bliver i appen. Kontrollér ændringerne med
 // `git diff src/data/studie` og `npm run tjek`, før de udgives.
 import { mkdir, writeFile } from 'node:fs/promises';
 
@@ -18,7 +18,16 @@ const TM_OMR = ['termo', 'varme', 'strom', 'pumpe', 'komp', 'hyd', 'motor', 'dam
 const EL_OMR = ['elg', 'ac', 'elmas', 'inst']; // Elektroteknik (UV-vejl 140)
 const AUT_OMR = ['elek', 'reg']; // Procesanalyse og automation (UV-vejl 150)
 const OMR = [...TM_OMR, ...EL_OMR, ...AUT_OMR];
-const BEGREB_FAG = ['Centrifugalpumper', 'Hydraulik og pneumatik', 'Styrke og materialelære', 'Vedligeholdsteknik', 'Miljøteknik og renseanlæg', 'El-installation'];
+// Begrebsfagene i appen, i semesterrækkefølge. Et nyt fag i appen kommer først med, når det står her.
+const BEGREB_FAG = [
+  'Matematik', 'Fysik og mekanik', 'Kemi', 'Metrologi',
+  'Termodynamik og varmetransmission', 'Anlæg til energiforsyning', 'Forbrændingsmotorer',
+  'Elektriske beregninger', 'Elektriske maskiner', 'Effektelektronik og EMC', 'Skibshovedfordeling og elforsyning',
+  'Procesanalyse og automation',
+  'Centrifugalpumper', 'Hydraulik og pneumatik', 'Miljøteknik og renseanlæg', 'Styrke og materialelære', 'Vedligeholdsteknik',
+  'El-installation', 'Ledelse (miljø, energi og økonomi)', 'Metode', 'Engelsk (bæredygtighed og cirkularitet)',
+  'Køleteknik', 'Klimateknik',
+];
 
 // DS/HD 60364 må ikke udgives (DS-håndbog 183 er ophavsretligt beskyttet): en formel, hvis kilde er standarden, bliver i appen.
 const fraDS = (f) => /DS\/HD|DS-håndbog/.test(f.kilde ?? '');
@@ -155,7 +164,7 @@ async function formler(data) {
 
 function begreber(data) {
   const b = data.begreber;
-  // I rækkefølgen fra BEGREB_FAG (TM-fagene først, som på resten af siden)
+  // I rækkefølgen fra BEGREB_FAG
   const fag = BEGREB_FAG.map((navn) => {
     const f = b.fag.find((x) => x.navn === navn);
     if (!f) throw new Error(`Begrebsfaget "${navn}" findes ikke i appen`);
@@ -169,7 +178,7 @@ function begreber(data) {
   for (const x of liste) BEGREB_RETTELSER[x.id]?.(x);
   const ids = new Set(liste.map((x) => x.id));
   for (const x of liste) x.se = (x.se ?? []).filter((id) => ids.has(id));
-  return { fag: fag.map((f) => ({ navn: f.navn, kat: f.kat })), begreber: liste };
+  return { fag: fag.map((f) => ({ navn: f.navn, sem: f.sem, kat: f.kat })), begreber: liste };
 }
 
 // Mætningstryk for vanddamp til Mollier-diagrammet: over 0,01 °C fra CoolProp (IAPWS-95), under fra
