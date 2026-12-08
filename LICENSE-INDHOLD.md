@@ -37,4 +37,10 @@ kopieret tekst eller figurer fra lærebøger, undervisningsmateriale eller stand
 stammer fra en lærebog, et datablad (fx Grundfos), en standard (fx ISO 4406-skalaen) eller undervisningen, står
 kilden ved siden af som henvisning. Opgaverne er mine egne besvarelser.
 
+## Varemærker
+
+Producent- og produktnavne (fx Grundfos NK eller Danfoss VF 2) er varemærker, der tilhører deres ejere. De er
+nævnt for at vise, hvilket datablad en model er tegnet efter. Maskinjournalen har ingen forbindelse til
+producenterne, og CC BY-SA-licensen giver ingen ret til deres varemærker.
+
 Finder du noget, der ikke burde være her, så opret et issue, så fjerner jeg det.

@@ -12,7 +12,7 @@ import { cylZ, drej, manometer, materialer, oring, strømbånd, TRYKFARVER } fro
 
 const mm = (x: number) => x / 31; // 1 enhed = akselafstanden (antaget 31 mm, se nedenfor)
 
-// Fra databladet (AZPF-11-…AB01MB: målskitsen s. 34; tandtallet s. 2)
+// Fra databladet (AZPF-11-…AB01MB: målskitsen s. 31; tandtallet s. 2)
 const HUS_X = mm(100 / 2); // husets højde 100 mm (langs linjen gennem akslerne)
 const HUS_Y = mm(84 / 2); // husets bredde 84 mm
 const FL_X = mm(120 / 2); // flange 120 × 90 mm, hjørneradius 9 mm
@@ -106,9 +106,9 @@ export const tandhjulspumpe: Komponent = {
   formler: '/formler/hyd/',
   kilde: {
     titel: 'External gear pump High Performance AZPF, data sheet RE 10089',
-    udgiver: 'Bosch Rexroth (kopi hos en forhandler)',
-    udgave: 'RE 10089/2021-11-24',
-    url: 'https://cdn.dzwigi.net.pl/b/v2/0510225006/Document/AZPF.pdf',
+    udgiver: 'Bosch Rexroth',
+    udgave: 'RE 10089/2024-11-14',
+    url: 'https://www.boschrexroth.com/media/d72f947c-79de-4065-a338-9b168b09813e',
     model: 'AZPF størrelse 11, højreløbende, cylindrisk aksel med kile og rektangulær flange',
     maal: [
       'Husets højde og bredde',

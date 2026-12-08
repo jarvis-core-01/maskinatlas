@@ -60,7 +60,7 @@ export const skruepumpe: Komponent = {
   fag: 'Hydraulik og pneumatik',
   kilde: {
     titel: 'L3NG – Schraubenspindelpumpen / Screw pumps (katalog)',
-    udgiver: 'Leistritz Pumpen GmbH (hentet fra forhandleren AxFlow)',
+    udgiver: 'Leistritz Pumpen GmbH (hentet fra forhandleren AxFlow; Leistritz’ egen side har kun en brochure på to sider om L3NG)',
     udgave: 'katalog L3NG, størrelse 20–225',
     url: 'https://www.axflow.com/globalassets/catalog/sb/leistritz-l3ng-pump-en-de.pdf',
     model: 'L3NG 038, flangemonteret, uden overstrømsventil',

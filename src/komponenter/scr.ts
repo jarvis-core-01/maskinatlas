@@ -30,8 +30,8 @@ export const scr: Komponent = {
   kilde: {
     titel: 'DeNOx SCR (product card)',
     udgiver: 'Ecospray',
-    udgave: 'Product card EN',
-    url: 'https://www.egcsa.com/wp-content/uploads/Ecospray_DeNOx-SCR_Product-card_EN.pdf',
+    udgave: 'Product card DeNOx 2024',
+    url: 'https://ecospray.eu/wp-content/uploads/2024/09/Ecospray_Product-Card_DeNOx_2024.pdf',
     model: 'Firkantet reaktor til en motor på et par megawatt med marine diesel, tre lag',
     maal: [
       'Antal katalysatorlag, reaktorens højde med kegler og dens længde og bredde (tabellen)',

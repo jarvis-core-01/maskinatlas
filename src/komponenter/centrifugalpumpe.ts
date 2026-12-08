@@ -154,7 +154,7 @@ export const centrifugalpumpe: Komponent = {
     bilag: [
       {
         titel: 'Grundfos data booklet NK, NKE – single stage end-suction pumps according to EN 733, 50 Hz',
-        udgiver: 'Grundfos (forhandlerkopi fra Motralec; Grundfos’ egen server afviste hentning)',
+        udgiver: 'Grundfos (kopi hos forhandleren Motralec; udgaven kunne ikke findes på Grundfos’ egen server)',
         udgave: 'kopien har intet udgavenummer',
         url: 'https://www.motralec.com/public/fichiers/docs/Grundfos_NKE_NK_English.pdf',
         brugtTil: 'Snittegningen med styklisten (model A), materialerne, akseltætningens type og lejernes type',
