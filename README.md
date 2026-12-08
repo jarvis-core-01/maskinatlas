@@ -43,6 +43,7 @@ npm run preview    # viser det byggede site
 | Hvad | Hvor | URL |
 |---|---|---|
 | Blogindlæg (markdown, KaTeX med `$…$`) | `src/content/blog/*.md` | `/blog/<fil>/` |
+| Værkstedet: det, der er planlagt, i gang og sat i drift | `src/data/vaerkstedet.ts` | `/vaerkstedet/` |
 | Formelsamlinger (markdown, KaTeX) | `src/content/formler/*.md` | `/formler/<fil>/` |
 | Komponentmodeller (three.js, tegnet efter datablad med skill'en `komponentmodel`) | `src/komponenter/<navn>.ts` + en linje i `src/komponenter/index.ts` | `/komponenter/<navn>/` |
 | Fag (TM og Elektroteknik) med eksamensområder | `src/data/fag.ts` | `/fag/<fag>/` |

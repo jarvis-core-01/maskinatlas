@@ -11,6 +11,7 @@ bygget med Astro. Indholdet er under CC BY-SA 4.0, koden under MIT.
 - Opfind aldrig tal, kilder, sidetal eller paragraffer. Ved du det ikke, så sig det.
 - Skriv på dansk med decimalkomma. Fagene hedder det samme som i `src/data/fag.ts`.
 - Komponentmodeller: følg [skills/komponentmodel/SKILL.md](skills/komponentmodel/SKILL.md).
+- Går et projekt på Værkstedet i gang eller bliver færdigt, så flyt det i `src/data/vaerkstedet.ts` i samme commit.
 - Kør `npm run build`, før du siger, at noget er færdigt. Bygget stopper, hvis en formel ikke kan regnes med sine
   eksempeltal, hvis `src/data/fag.ts` peger på et ukendt id, eller hvis en komponentmodel mangler noget. Formler,
   hvor enhederne ikke går op i SI, bliver kun vist i outputtet fra `npm run tjek`, så læs det.
