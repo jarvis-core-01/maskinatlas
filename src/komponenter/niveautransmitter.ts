@@ -13,7 +13,7 @@ import type { Komponent, Model } from './typer';
 // Fra dokumentationen. Mål i mm.
 const D_SONDE = 22;
 const L_SONDE = 259;
-const L_HUS = 249; // fra hættens top til kabelindgangen
+const L_HUS = 249; // fra sondens bund til husets top, hvor kabelindgangen begynder
 const H_HÆTTE = 18;
 const D_KABEL = 8;
 const R_BØJ = 120; // kablets mindste bøjningsradius
@@ -41,7 +41,7 @@ export const niveautransmitter: Komponent = {
     ],
     antaget: [
       'Målecellens, elektronikkens og hættens indre er tegnet efter princippet, ikke efter en snittegning',
-      'Tanken, væsken, klemmen og klemkassens mål er antaget',
+      'Sondens højde over bunden, målecellens, O-ringens og trykudligningsrørets mål og forløb, tanken, væsken, klemmen og klemkassens mål er antaget',
     ],
     stykliste: 'Materialelisten og installationstegningen',
   },
@@ -61,13 +61,13 @@ export const niveautransmitter: Komponent = {
     { id: 'nt_haette', lag: 'dele', gruppe: 'Niveausonde', navn: 'Beskyttelseshætte', def: 'Hætten af plast beskytter membranen mod stød og slam, men lader væsken komme til.' },
     { id: 'nt_taet', lag: 'dele', gruppe: 'Niveausonde', navn: 'Tætning', def: 'En O-ring tætner mellem målecellen og huset, så væsken ikke kommer ind bag membranen.' },
     { id: 'nt_elek', lag: 'dele', gruppe: 'Niveausonde', navn: 'Elektronik', def: 'Elektronikken gør kapaciteten om til et strømsignal i en totrådsløkke, der følger trykket og dermed væskestanden.' },
-    { id: 'nt_kabel', lag: 'dele', gruppe: 'Installation', navn: 'Kabel', def: 'Kablet bærer sonden og har ledere og et tyndt rør, der fører luftens tryk ned bag membranen. Det må ikke knækkes, så røret lukkes.' },
+    { id: 'nt_kabel', lag: 'dele', gruppe: 'Installation', navn: 'Kabel', def: 'Kablet bærer sonden og har ledere og et tyndt rør, der fører luftens tryk ned bag membranen. Kablet må ikke knækkes, for så kan røret lukke.' },
     { id: 'nt_klemme', lag: 'dele', gruppe: 'Installation', navn: 'Klemme', def: 'Klemmen holder kablet, så sonden hænger i den rigtige højde over bunden.' },
-    { id: 'nt_kasse', lag: 'dele', gruppe: 'Installation', navn: 'Klemkasse', def: 'Kablet ender i en tør klemkasse. Et filter lader luft komme ind til røret, men holder fugt ude, så røret ikke stopper til.' },
+    { id: 'nt_kasse', lag: 'dele', gruppe: 'Installation', navn: 'Klemkasse', def: 'Kablet ender i en tør klemkasse. Et filter lader luft komme til røret, men holder vand og snavs ude, så røret ikke stopper til.' },
     { id: 'nt_phydr', lag: 'tryk', navn: 'Hydrostatisk tryk', symbol: 'p_hydr', enhed: 'bar', def: 'Væskesøjlen over membranen trykker med massefylde gange tyngdeacceleration gange højde.' },
-    { id: 'nt_patm', lag: 'tryk', navn: 'Luftens tryk', symbol: 'p_atm', enhed: 'bar', def: 'Luftens tryk virker både på væskeoverfladen og, gennem røret i kablet, bag membranen. Derfor går det ud, og sonden måler kun væskesøjlen.' },
+    { id: 'nt_patm', lag: 'tryk', navn: 'Luftens tryk', symbol: 'p_atm', enhed: 'bar', def: 'Luftens tryk virker både på væskeoverfladen og, gennem røret i kablet, bag membranen. Derfor trækkes det fra, og sonden måler det relative tryk, som kun kommer fra væskesøjlen.' },
     { id: 'nt_h', lag: 'effekt', navn: 'Niveau', symbol: 'h', enhed: 'm', def: 'Væskestanden over membranen er trykket delt med massefylde og tyngdeacceleration. Ændres massefylden, skal sonden indstilles igen.' },
-    { id: 'nt_I', lag: 'effekt', navn: 'Strømsignal', symbol: 'I', enhed: 'mA', def: 'Sonden styrer strømmen i sløjfen mellem den laveste og højeste værdi, så den følger niveauet lineært.' },
+    { id: 'nt_I', lag: 'effekt', navn: 'Strømsignal', symbol: 'I', enhed: 'mA', def: 'Elektronikken styrer strømmen i sløjfen mellem den laveste og højeste værdi, så den følger niveauet lineært.' },
   ],
   byg(T): Model {
     const mm = (x: number) => x / 125; // 1 enhed = 125 mm
@@ -111,7 +111,7 @@ export const niveautransmitter: Komponent = {
     kasse(-TANK.x - T_VÆG, TANK.x + T_VÆG, -T_VÆG, 0, -TANK.z - T_VÆG, TANK.z, tankMat);
     for (const s of [-1, 1]) kasse(s > 0 ? TANK.x : -TANK.x - T_VÆG, s > 0 ? TANK.x + T_VÆG : -TANK.x, 0, TANK.y, -TANK.z - T_VÆG, TANK.z, tankMat);
     kasse(-TANK.x, TANK.x, 0, TANK.y, -TANK.z - T_VÆG, -TANK.z, tankMat);
-    const låg = new T.Shape([new T.Vector2(mm(-TANK.x - T_VÆG), mm(-TANK.z - T_VÆG)), new T.Vector2(mm(TANK.x + T_VÆG), mm(-TANK.z - T_VÆG)), new T.Vector2(mm(TANK.x + T_VÆG), mm(TANK.z)), new T.Vector2(mm(-TANK.x - T_VÆG), mm(TANK.z))]);
+    const låg = new T.Shape([new T.Vector2(mm(-TANK.x - T_VÆG), mm(-TANK.z)), new T.Vector2(mm(TANK.x + T_VÆG), mm(-TANK.z)), new T.Vector2(mm(TANK.x + T_VÆG), mm(TANK.z + T_VÆG)), new T.Vector2(mm(-TANK.x - T_VÆG), mm(TANK.z + T_VÆG))]); // formens y er −z
     låg.holes.push(new T.Path().absarc(0, 0, mm(12), 0, Math.PI * 2, true));
     const lågMesh = new T.Mesh(new T.ExtrudeGeometry(låg, { depth: mm(T_VÆG), bevelEnabled: false, curveSegments: 24 }), tankMat);
     lågMesh.rotation.x = -Math.PI / 2;
@@ -125,25 +125,32 @@ export const niveautransmitter: Komponent = {
     for (let i = 0; i < 4; i++) {
       const a = (i * Math.PI) / 2 + Math.PI / 4;
       const me = new T.Mesh(new T.BoxGeometry(mm(2.5), mm(H_HÆTTE - 6), mm(2.5)), pom);
-      me.position.set(mm(10 * Math.cos(a)), mm(Y0 + H_HÆTTE / 2), mm(10 * Math.sin(a)));
+      me.position.set(mm(9.75 * Math.cos(a)), mm(Y0 + H_HÆTTE / 2), mm(9.75 * Math.sin(a)));
       gruppe.add(me);
     }
     lodret([[0, yH], [9, yH], [9, yH + 1.2], [0, yH + 1.2]], keramik); // membranen
-    lodret([[0, yH + 1.6], [9, yH + 1.6], [9, yH + 12], [0, yH + 12]], keramik); // cellens bagstykke med elektroder
-    lodret([[0, yH + 1.2], [6, yH + 1.2], [6, yH + 1.4], [0, yH + 1.4]], kobber); // elektroderne i spalten
-    lodret([[9.3, yH + 1], [10.2, yH + 1], [10.2, yH + 3], [9.3, yH + 3]], sort); // O-ringen
+    lodret([[1.2, yH + 1.6], [9, yH + 1.6], [9, yH + 12], [1.2, yH + 12]], keramik); // cellens bagstykke med boring til røret
+    lodret([[8.2, yH + 1.2], [9, yH + 1.2], [9, yH + 1.6], [8.2, yH + 1.6]], keramik); // randen, der samler membran og bagstykke
+    lodret([[1.6, yH + 1.2], [6, yH + 1.2], [6, yH + 1.4], [1.6, yH + 1.4]], kobber); // elektroderne i spalten
+    const oRing = new T.Mesh(new T.TorusGeometry(mm(9.25), mm(0.32), 10, 40), sort); // O-ringen mellem cellen og huset
+    oRing.rotation.x = Math.PI / 2;
+    oRing.position.y = mm(yH + 4);
+    gruppe.add(oRing);
+    lodret([[8, yH + 12], [9.5, yH + 12], [9.5, yH + 14], [8, yH + 14]], rustfri); // ansatsen, der holder cellen
     lodret([[9.5, yH], [D_SONDE / 2, yH], [D_SONDE / 2, Y0 + L_HUS], [9.5, Y0 + L_HUS]], rustfri); // huset
     lodret([[0, Y0 + L_HUS - 12], [9.5, Y0 + L_HUS - 12], [9.5, Y0 + L_HUS], [0, Y0 + L_HUS]], sort); // støbemassen foroven
     lodret([[D_KABEL / 2, Y0 + L_HUS], [D_SONDE / 2, Y0 + L_HUS], [D_KABEL / 2 + 0.5, Y0 + L_SONDE], [D_KABEL / 2, Y0 + L_SONDE]], sort); // trækaflastning
-    kasse(-7, 7, yH + 22, Y0 + L_HUS - 20, -1.5, 0, print); // elektronikken
+    kasse(-7, 7, yH + 42, Y0 + L_HUS - 20, -1.5, 0, print); // elektronikken
     // Trykudligningsrøret fra kablet ned til hulrummet bag membranen, og lederne til elektronikken
-    slange([[1.8, Y0 + L_SONDE, -0.6], [1.8, Y0 + L_HUS - 20, -0.6], [1.5, yH + 30, -2.5], [1.2, yH + 13, -2.5]], 0.8, rør);
+    slange([[0, Y0 + L_SONDE, -2], [0, Y0 + L_HUS - 14, -3], [0, yH + 40, -3], [0, yH + 20, -1], [0, yH + 13, 0], [0, yH + 1.5, 0]], 0.8, rør);
     slange([[-2, Y0 + L_SONDE, -0.6], [-2, Y0 + L_HUS - 16, -0.8], [-3, Y0 + L_HUS - 22, -1.2]], 0.5, kobber);
 
     // Kablet op gennem låget til klemmen og videre i en bue til klemkassen
     const yLåg = TANK.y + T_VÆG;
-    slange([[0, Y0 + L_SONDE, 0], [0, 500, 0], [0, yLåg + 40, 0], [0, yLåg + 70, 0], [40, yLåg + 70 + R_BØJ * 0.6, 0], [160, yLåg + 70 + R_BØJ * 0.8, -20], [250, yLåg + 70, -40]], D_KABEL / 2, sort);
-    kasse(-16, 16, yLåg, yLåg + 40, -10, 0, grå); // klemmen på låget
+    const kabelvej: [number, number, number][] = [[0, Y0 + L_SONDE, 0], [0, 500, 0], [0, yLåg + 40, 0], [0, yLåg + 100, 0], [60, yLåg + 100 + R_BØJ * 0.9, -10], [180, yLåg + 100 + R_BØJ * 1.05, -30], [262, yLåg + 165, -55], [270, yLåg + 92, -60]];
+    slange(kabelvej, D_KABEL / 2, sort);
+    slange(kabelvej.map(([x, y, z]) => [x, y, z - 1.8] as [number, number, number]), 0.8, rør); // røret i kablet
+    kasse(-16, 16, yLåg, yLåg + 40, -10, 10, grå); // klemmen på låget
     kasse(-30, 30, yLåg, yLåg + 6, -22, 0, grå);
     kasse(210, 330, yLåg, yLåg + 90, -110, -20, mat(0x3a3f45, { metalness: 0.2 })); // klemkassen
     lodret([[0, yLåg + 90], [9, yLåg + 90], [9, yLåg + 102], [0, yLåg + 102]], mat(0xf2f2f2, { metalness: 0 }), 300, -65, gruppe, 24); // filteret
@@ -167,8 +174,9 @@ export const niveautransmitter: Komponent = {
     const pAtm = pil(0x9aa3ad, 90);
     const pAtmRør = pil(0x9aa3ad, 70);
     pAtmRør.position.set(mm(300), mm(yLåg + 112), mm(-65));
-    const pHydr = pil(0x2f6fe0, 120);
-    pHydr.position.set(mm(-60), mm(Y_MEMBRAN + 40), 0);
+    const pHydr = pil(0x2f6fe0, 10); // i hætten, op mod membranen
+    pHydr.rotation.z = Math.PI;
+    pHydr.position.set(0, mm(Y_MEMBRAN - 6), mm(-3));
     const hLinje = new T.Mesh(new T.BoxGeometry(mm(3), 1, mm(3)), pilMat(0xe0a52b));
     const lagTryk = new T.Group();
     lagTryk.add(væske, pAtm, pAtmRør, pHydr);
@@ -188,8 +196,8 @@ export const niveautransmitter: Komponent = {
       const h = niveau - Y_MEMBRAN;
       hLinje.scale.y = mm(h);
       hLinje.position.set(mm(-30), mm(Y_MEMBRAN + h / 2), 0);
-      pHydr.scale.setScalar(0.5 + 0.5 * (h / 650));
-      ankerVand.y = mm(niveau + 120);
+      pHydr.scale.set(0.4 + 0.3 * (h / 650), 1, 0.4 + 0.3 * (h / 650));
+      ankerVand.y = mm(niveau + 55);
       ankerH.y = mm(Y_MEMBRAN + h / 2);
     };
     stil(0);
@@ -199,12 +207,12 @@ export const niveautransmitter: Komponent = {
         nt_hus: p(D_SONDE / 2, Y0 + 160, 0),
         nt_celle: p(9, yH + 8, 0),
         nt_haette: p(D_SONDE / 2, Y0 + 8, 0),
-        nt_taet: p(10.2, yH + 2, 0),
+        nt_taet: p(9.25, yH + 4.3, 0),
         nt_elek: p(7, Y0 + 120, 0),
         nt_kabel: p(D_KABEL / 2, 420, 0),
         nt_klemme: p(16, yLåg + 30, 0),
         nt_kasse: p(270, yLåg + 90, -20),
-        nt_phydr: p(-60, Y_MEMBRAN + 100, 0),
+        nt_phydr: p(0, Y_MEMBRAN - 12, -3),
         nt_patm: ankerVand,
         nt_h: ankerH,
         nt_I: p(330, yLåg + 45, -20),
