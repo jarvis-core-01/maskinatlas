@@ -257,7 +257,7 @@ export const centrifugalpumpe: Komponent = {
 
 /**
  * Bygger pumpen. Med medVentil sidder drøvleventilen på trykflangen (som på komponentens side); uden den slutter
- * pumpen ved trykflangen, så et anlæg selv kan sætte rør og ventiler på.
+ * pumpen ved trykflangen.
  */
 export function bygPumpe(T: typeof THREE, o: { medVentil: boolean }): Model {
   // Kvartsnit: fjerner det, der ligger både ved verdens z > 0 (lokal x < 0) og y > 0

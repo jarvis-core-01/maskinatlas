@@ -15,7 +15,7 @@ export interface VistLabel {
   enhed: string | null;
   def: string;
   link: string | null;
-  /** Teksten på linket (til begrebsordbogen eller, i et anlæg, til komponentens side). */
+  /** Teksten på linket til begrebsordbogen. */
   linkTekst: string;
 }
 

@@ -43,10 +43,10 @@ export interface Model {
   kamera: { position: [number, number, number]; mål: [number, number, number] };
   /**
    * Modellens skala: hvor mange enheder én mm er (komponentens mm(1)). Skal sættes, når modellen har tilslutninger,
-   * så et anlæg kan sætte modeller med hver sin skala sammen i samme målestok.
+   * så de kan regnes om til mm.
    */
   enhedPrMm?: number;
-  /** Flanger og andre tilslutninger, som et anlæg kan forbinde rør og andre komponenter til. */
+  /** Flanger og andre tilslutninger: hvor de sidder, hvilken vej de vender, og deres DN. */
   tilslutninger?: Record<string, Tilslutning>;
 }
 

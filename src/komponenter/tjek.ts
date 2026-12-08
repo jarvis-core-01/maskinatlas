@@ -161,7 +161,7 @@ export function tjekKomponent(k: Komponent): string[] {
     for (const lag of Object.keys(model.lagObjekter ?? {})) {
       if (!(lag in LAG)) fejl.push(`lagObjekter har ukendt lag "${lag}"`);
     }
-    // Tilslutninger: et anlæg forbinder flanger ud fra dem, så de skal ligge på modellen og pege ud af den
+    // Tilslutninger: flangerne skal ligge på modellen og pege ud af den
     const tilslutninger = Object.entries(model.tilslutninger ?? {});
     if (tilslutninger.length && !(model.enhedPrMm && model.enhedPrMm > 0)) fejl.push('modellen har tilslutninger, men ingen enhedPrMm (skalaen)');
     for (const [navn, t] of tilslutninger) {
