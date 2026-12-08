@@ -88,9 +88,10 @@ export const fejlstroemsafbryder: Komponent = {
     { id: 'rc_sum', lag: 'tryk', navn: 'Summen af strømmene', def: 'Det, der løber ud i fasen, skal komme tilbage i nullen. Er summen ikke nul, løber resten et andet sted hen, typisk til jord gennem en fejl eller et menneske.' },
   ],
   byg(T): Model {
-    const snit = [new T.Plane(new T.Vector3(0, 0, -1), 0), new T.Plane(new T.Vector3(1, 0, 0), -X_SNIT)];
-    const m = materialer(T, { x: snit, z: snit, kryds: true });
     const mm = (x: number) => x / 60; // 1 enhed = 60 mm
+    // Planernes afstand fra origo skal være i modellens enheder, ikke i mm
+    const snit = [new T.Plane(new T.Vector3(0, 0, -1), 0), new T.Plane(new T.Vector3(1, 0, 0), -mm(X_SNIT))];
+    const m = materialer(T, { x: snit, z: snit, kryds: true });
     const gruppe = new T.Group();
     const kasse = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, mat: THREE.Material, mål: THREE.Object3D = gruppe) => {
       const g = new T.BoxGeometry(mm(x1 - x0), mm(y1 - y0), mm(z1 - z0));
