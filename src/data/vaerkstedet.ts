@@ -45,6 +45,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-08', titel: '23 nye komponentmodeller, bl.a. regulator, CP-propel og ottomotor', href: '/modeller/' },
   { dato: '2026-12-08', titel: 'Stoftabeller: T-s-diagram for kølemidlerne, ikke kun for vand', href: '/stoftabeller/' },
   { dato: '2026-12-08', titel: '11 nye komponentmodeller, bl.a. separator, styremaskine og udstødskedel', href: '/modeller/' },
   { dato: '2026-12-08', titel: 'Forsiden: rækker med modeller, man kan swipe i', href: '/' },
