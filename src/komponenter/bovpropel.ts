@@ -1,8 +1,8 @@
 // Bovpropel (elektrisk tunnelthruster) VETUS BOW PRO BOWB057 i et tunnelrør på 150 mm, tegnet efter VETUS' installations-
 // manual 020807.04: hovedmålene (samlet højde over tunnelaksen, motorens bredde og længde fordelt om benets akse,
 // propellens afstand fra benet, tunnelens diameter, mindste vanddybde over tunnelen), de tekniske data (EC-motor med
-// styring og lader, vinkelgear med skrå fortanding og udveksling en til en i oliebad, propel med seks asymmetriske
-// blade af polyacetal, trækkraft, tunnelrør af stål med ydre diameter og godstykkelse) og montagen (mellemflange med
+// styring og lader, vinkelgear med skrå fortanding og udveksling en til en i oliebad, propel med seks
+// blade med asymmetrisk profil af polyacetal, trækkraft, tunnelrør af stål med ydre diameter og godstykkelse) og montagen (mellemflange med
 // pakning og isoleringsbøsninger, fleksibel kobling, zinkanode, frigang mellem propel og tunnelvæg, afrundet overgang
 // til skroget, tunnellængde). Motorens, halestykkets og propellens former er tegnet efter tegningen; skroget er et
 // forenklet snit gennem forskibet.
@@ -44,12 +44,14 @@ export const bovpropel: Komponent = {
     model: 'BOW PRO BOWB057, tunnel på 150 mm',
     maal: [
       'Samlet højde over tunnelaksen, motorens bredde og længde om benets akse, propellens afstand fra benet, tunnelens diameter og mindste vanddybde over tunnelen (hovedmålene)',
-      'EC-motor med styring og lader, vinkelgear med skrå fortanding i oliebad, propel med seks asymmetriske blade af polyacetal, trækkraft, optaget effekt og driftsform, tunnelrør af stål (de tekniske data)',
+      'EC-motor med styring og lader, vinkelgear med skrå fortanding i oliebad, propel med seks blade med asymmetrisk profil af polyacetal, trækkraft, optaget effekt og driftsform, tunnelrør af stål (de tekniske data)',
       'Mellemflange med pakning og isoleringsbøsninger, fleksibel kobling, zinkanode, frigang mellem propel og tunnelvæg, afrundede tunnelender og tunnellængde (montagen)',
     ],
     antaget: [
       'Motorens, styringens, halestykkets og propellens former er tegnet efter tegningen, ikke efter mål',
-      'Skroget er et forenklet snit gennem forskibet',
+      'Skroget er et forenklet snit gennem forskibet med antaget form og pladetykkelse; tunnelens længde følger skroget',
+      'Vandlinjen er tegnet i den mindste tilladte dybde over tunnelen',
+      'Vinkelgearet er tegnet som to glatte keglehjul uden tænder',
     ],
     stykliste: 'Montagetegningerne og de tekniske data',
   },
@@ -66,12 +68,12 @@ export const bovpropel: Komponent = {
   labels: [
     { id: 'bp_motor', lag: 'dele', gruppe: 'Bovpropel', navn: 'Motor', def: 'En børsteløs motor med indbygget styring. Den må kun køre i korte perioder ad gangen, fordi den er bygget lille til en stor effekt.' },
     { id: 'bp_kobling', lag: 'dele', gruppe: 'Bovpropel', navn: 'Kobling', def: 'En fleksibel kobling mellem motoren og akslen ned til halestykket tager små skævheder og stød.' },
-    { id: 'bp_flange', lag: 'dele', gruppe: 'Bovpropel', navn: 'Mellemflange', def: 'Flangen spændes på tunnelrøret med en pakning og isolerende bøsninger, så halestykket ikke får elektrisk forbindelse til et tunnelrør af metal og tærer.' },
+    { id: 'bp_flange', lag: 'dele', gruppe: 'Bovpropel', navn: 'Mellemflange', def: 'Flangen spændes på tunnelrøret med en pakning og isolerende bøsninger, så der ikke opstår galvanisk tæring mellem halestykket og et tunnelrør af metal.' },
     { id: 'bp_hale', lag: 'dele', gruppe: 'Bovpropel', navn: 'Halestykke', def: 'I halestykket vender et vinkelgear i oliebad bevægelsen fra den lodrette aksel til propelakslen langs tunnelen.' },
-    { id: 'bp_propel', lag: 'dele', gruppe: 'Bovpropel', navn: 'Propel', def: 'Propellen af plast har asymmetriske blade og må ikke stikke ud af tunnelen. Der skal være en lille frigang til tunnelvæggen hele vejen rundt.' },
+    { id: 'bp_propel', lag: 'dele', gruppe: 'Bovpropel', navn: 'Propel', def: 'Propellen af plast har seks blade med asymmetrisk profil og må ikke stikke ud af tunnelen. Der skal være en lille frigang til tunnelvæggen hele vejen rundt.' },
     { id: 'bp_zink', lag: 'dele', gruppe: 'Bovpropel', navn: 'Zinkanode', def: 'Zinkanoden tæres i stedet for halestykket og skal skiftes, før den er brugt op.' },
-    { id: 'bp_tunnel', lag: 'dele', gruppe: 'Bovpropel', navn: 'Tunnelrør', def: 'Røret går tværs gennem skroget under vandlinjen. Afrundede ender giver mere trækkraft og mindre modstand, når skibet sejler.' },
-    { id: 'bp_skrog', lag: 'dele', gruppe: 'Bovpropel', navn: 'Skrog', def: 'Tunnelen skal ligge så dybt, at der er vand nok over den, ellers suger propellen luft og mister trækkraft.' },
+    { id: 'bp_tunnel', lag: 'dele', gruppe: 'Bovpropel', navn: 'Tunnelrør', def: 'Røret går tværs gennem skroget under vandlinjen. Overgangen til skroget påvirker både trækkraften og skibets modstand under sejlads; afrundede ender er bedre end skarpe.' },
+    { id: 'bp_skrog', lag: 'dele', gruppe: 'Bovpropel', navn: 'Skrog', def: 'Forskibet, som tunnelen går tværs igennem. Tunnelen skal ligge så dybt under vandlinjen, at propellen ikke suger luft og mister trækkraft.' },
     { id: 'bp_vand', lag: 'tryk', navn: 'Vandstrøm', def: 'Propellen skyder vandet ud af tunnelen til den ene side, og stævnen skubbes til den anden.' },
     { id: 'bp_F', lag: 'effekt', navn: 'Trækkraft', symbol: 'F', enhed: 'N', def: 'Kraften, propellen skubber stævnen med. Den bliver mindre, hvis tunnelen er for lang, eller enderne er skarpe.' },
     { id: 'bp_P', lag: 'effekt', navn: 'Optaget effekt', symbol: 'P', enhed: 'kW', def: 'Den elektriske effekt fra batteriet. Strømmen er stor, så kablerne skal være tykke og korte.' },
@@ -116,47 +118,50 @@ export const bovpropel: Komponent = {
       return me;
     };
 
+    const rT = D_TUNNEL / 2;
+    const rR = D_RØR / 2;
+    const rKant = rT + R_KANT; // hvor afrundingen møder skrogets yderside
+    const y0 = rR + 32; // mellemflangens top
+
     // Skroget: to skrå sider og en bund, med et elliptisk hul, hvor tunnelen går igennem siden
     const hældV = Math.atan(HÆLD);
-    const bredde = (y: number) => B0 + HÆLD * y;
+    const bredde = (y: number) => B0 + HÆLD * y; // sidens inderside
     for (const s of [-1, 1]) {
       const l = (Y_SKROG1 - Y_KØL) / Math.cos(hældV);
       const u0 = -Y_KØL / Math.cos(hældV); // hvor siden krydser tunnelens akse
       const form = new T.Shape([new T.Vector2(0, mm(-Z_SKROG)), new T.Vector2(mm(l), mm(-Z_SKROG)), new T.Vector2(mm(l), mm(Z_SKROG)), new T.Vector2(0, mm(Z_SKROG))]);
-      form.holes.push(new T.Path().absellipse(mm(u0), 0, mm(D_RØR / 2 / Math.cos(hældV)), mm(D_RØR / 2), 0, Math.PI * 2, true, 0));
+      form.holes.push(new T.Path().absellipse(mm(u0), 0, mm(rKant / Math.cos(hældV)), mm(rKant), 0, Math.PI * 2, true, 0));
       const plade = new T.Mesh(new T.ExtrudeGeometry(form, { depth: mm(T_PLADE), bevelEnabled: false, curveSegments: 40 }), skrogMat);
-      // Pladens u går op langs siden, v langs z; den drejes ind i xy-planet
+      // Pladens u går op langs siden, v langs z, tykkelsen udad; den drejes ind i xy-planet og spejles for bagbord
+      plade.rotation.x = Math.PI / 2;
+      const indre = new T.Group();
+      indre.add(plade);
+      indre.scale.y = s;
       const g = new T.Group();
       g.position.set(mm(s * bredde(Y_KØL)), mm(Y_KØL), 0);
       g.rotation.z = Math.PI / 2 - s * hældV;
-      if (s < 0) g.rotation.z = Math.PI / 2 + hældV;
-      plade.rotation.x = Math.PI / 2;
-      plade.position.z = 0;
-      const indre = new T.Group();
-      indre.add(plade);
-      if (s > 0) indre.scale.z = -1;
       g.add(indre);
       gruppe.add(g);
     }
     kasse(-bredde(Y_KØL), bredde(Y_KØL), Y_KØL - T_PLADE, Y_KØL, -Z_SKROG, Z_SKROG, skrogMat); // bunden
 
-    // Tunnelrøret med afrundede ender, mellemflangen ovenpå og halestykket med vinkelgear og propel i tunnelen
-    const rT = D_TUNNEL / 2;
-    const rR = D_RØR / 2;
-    const xEnde = bredde(0) + 6;
-    omX([[rT, -xEnde], [rR, -xEnde], [rR, xEnde], [rT, xEnde]], stål);
-    // Afrundede tunnelender, der går jævnt over i skroget
-    for (const s of [-1, 1]) {
-      const bue: [number, number][] = [];
-      for (let i = 0; i <= 8; i++) {
-        const a = (i / 8) * (Math.PI / 2);
-        bue.push([rT + R_KANT - R_KANT * Math.cos(a), s * (xEnde + R_KANT * Math.sin(a))]);
-      }
-      const yder: [number, number][] = [[rR + R_KANT, s * (xEnde + R_KANT)], [rR, s * xEnde]];
-      omX(s < 0 ? [...bue.reverse(), ...yder.reverse()] : [...bue, ...yder], stål);
+    // Tunnelrøret fra skrogside til skrogside med afrundede ender. Det drejes som et lige rør og forskydes langs aksen,
+    // så enderne følger de skrå sider; røret er stadig cylindrisk, fordi kun x flyttes.
+    const xYder = B0 + T_PLADE / Math.cos(hældV); // skrogets yderside i tunnelens akse
+    const højre: [number, number][] = [];
+    for (let i = 0; i <= 8; i++) {
+      const a = (i / 8) * (Math.PI / 2);
+      højre.push([rKant - R_KANT * Math.cos(a), xYder - R_KANT + R_KANT * Math.sin(a)]);
     }
+    højre.push([rKant, B0 - 2], [rR, B0 - 2]); // kraven, der fylder hullet i pladen
+    const tunnel = drej(T, mmP([...højre, ...højre.slice().reverse().map(([r, x]) => [r, -x] as [number, number])]), stål) as THREE.Mesh;
+    tunnel.geometry.rotateY(Math.PI / 2); // drejeaksen z → x
+    const pos = tunnel.geometry.attributes.position;
+    for (let i = 0; i < pos.count; i++) pos.setX(i, pos.getX(i) + Math.sign(pos.getX(i)) * HÆLD * pos.getY(i));
+    tunnel.geometry.computeVertexNormals();
+    gruppe.add(tunnel);
     // Mellemflangen: en sadel på tunnelens top med pakning
-    kasse(-70, 70, rR - 6, rR + 14, -55, 55, alu);
+    kasse(-70, 70, rR, rR + 14, -55, 55, alu);
     kasse(-62, 62, rR + 14, rR + 17, -48, 48, gummi);
     kasse(-60, 60, rR + 17, rR + 32, -45, 45, alu);
     // Halestykket: benet ned gennem tunnelvæggen og gearhuset langs tunnelen med zinkanode i den ene ende
@@ -167,27 +172,29 @@ export const bovpropel: Komponent = {
     gruppe.add(benMesh);
     omX([[0, -62], [14, -60], [24, -45], [26, -20], [26, 50], [22, 62], [0, 62]], alu); // gearhuset
     omX([[0, -76], [10, -74], [14, -66], [14, -62], [0, -62]], zink); // zinkanoden
-    // Gearene i oliebadet: tandhjul på den lodrette aksel og på propelakslen
+    // Vinkelgearet en til en i oliebadet: to ens keglehjul, hvis spidser mødes, hvor akslerne krydser hinanden
     const drev = new T.Group();
     gruppe.add(drev);
-    lodret([[0, 0], [3.5, 0], [3.5, rR + 70], [0, rR + 70]], messing, 0, drev, 16); // den lodrette aksel
-    const tandL = new T.Mesh(new T.ConeGeometry(mm(14), mm(10), 20, 1, true), messing);
-    tandL.position.y = mm(10);
-    tandL.rotation.x = Math.PI;
+    lodret([[0, 4], [3.5, 4], [3.5, y0 + 20], [0, y0 + 20]], messing, 0, drev, 16); // den lodrette aksel op i koblingen
+    const tandL = new T.Mesh(new T.ConeGeometry(mm(14), mm(14), 20, 1, true), messing);
+    tandL.rotation.x = Math.PI; // spidsen nedad
+    tandL.position.y = mm(7);
     drev.add(tandL);
     const propel = new T.Group();
     gruppe.add(propel);
-    omX([[0, 0], [3.5, 0], [3.5, X_PROPEL + 30], [0, X_PROPEL + 30]], messing, propel, 16); // propelakslen
-    const tandP = new T.Mesh(new T.ConeGeometry(mm(14), mm(10), 20, 1, true), messing);
-    tandP.rotation.z = Math.PI / 2;
-    tandP.position.x = mm(-10);
+    omX([[0, -14], [3.5, -14], [3.5, X_PROPEL + 30], [0, X_PROPEL + 30]], messing, propel, 16); // propelakslen
+    const tandP = new T.Mesh(new T.ConeGeometry(mm(14), mm(14), 20, 1, true), messing);
+    tandP.rotation.z = -Math.PI / 2; // spidsen mod propellen, hjulet på zinkanodens side
+    tandP.position.x = mm(-7);
     propel.add(tandP);
     omX([[0, X_PROPEL - 18], [16, X_PROPEL - 16], [17, X_PROPEL + 14], [10, X_PROPEL + 22], [0, X_PROPEL + 22]], propMat, propel); // navet
-    const rSpids = rT - FRIGANG;
+    const stigning = Math.PI / 2 - 0.55;
+    // Bladspidsen ligger lidt ud til siden og drejes med stigningen ud af planet; frigangen gælder for det yderste punkt
+    const rSpids = Math.sqrt((rT - FRIGANG) ** 2 - (8 * Math.sin(stigning)) ** 2);
     for (let i = 0; i < 6; i++) {
       const blad = new T.Shape([new T.Vector2(mm(-8), mm(14)), new T.Vector2(mm(10), mm(14)), new T.Vector2(mm(18), mm(rSpids - 12)), new T.Vector2(mm(8), mm(rSpids)), new T.Vector2(mm(-6), mm(rSpids - 4)), new T.Vector2(mm(-12), mm(rSpids - 30))]);
       const me = new T.Mesh(new T.ExtrudeGeometry(blad, { depth: mm(3), bevelEnabled: false }), propMat);
-      me.rotation.y = Math.PI / 2 - 0.55; // bladets stigning
+      me.rotation.y = stigning;
       me.position.x = mm(X_PROPEL);
       const g = new T.Group();
       g.rotation.x = (i * Math.PI) / 3;
@@ -196,20 +203,23 @@ export const bovpropel: Komponent = {
     }
 
     // Motoren: koblingshus, motor med køleribber og topdæksel, styringen med køleflader mod −x og kabelforskruninger
-    const y0 = rR + 32;
     lodret([[44, y0], [52, y0], [52, y0 + 52], [44, y0 + 52]], alu); // koblingshuset er hult
     lodret([[0, y0 + 52], [52, y0 + 52], [52, y0 + 60], [0, y0 + 60]], alu);
-    lodret([[4, y0 + 18], [30, y0 + 18], [30, y0 + 42], [4, y0 + 42]], gummi); // den fleksible kobling
+    lodret([[0, y0 + 18], [30, y0 + 18], [30, y0 + 42], [0, y0 + 42]], gummi); // den fleksible kobling mellem de to aksler
     lodret([[0, y0 + 42], [5, y0 + 42], [5, y0 + 52], [0, y0 + 52]], messing); // motorens aksel
     lodret([[0, y0 + 60], [L_HØJRE - 15, y0 + 60], [L_HØJRE - 15, H_TOP - 30], [0, H_TOP - 30]], motorMat);
     for (let y = y0 + 75; y < H_TOP - 40; y += 14) lodret([[L_HØJRE - 15, y], [L_HØJRE, y], [L_HØJRE, y + 5], [L_HØJRE - 15, y + 5]], motorMat);
     lodret([[0, H_TOP - 30], [L_HØJRE - 15, H_TOP - 30], [L_HØJRE - 25, H_TOP], [0, H_TOP]], blå);
     kasse(-L_VENSTRE, -60, y0 + 70, H_TOP - 20, -B_MOTOR / 2, B_MOTOR / 2, motorMat); // styringen
     for (let x = -L_VENSTRE; x < -70; x += 12) kasse(x, x + 5, y0 + 90, H_TOP - 40, -B_MOTOR / 2 - 16, -B_MOTOR / 2, motorMat);
-    for (const zc of [-40, 0, 40]) lodret([[0, 0], [9, 0], [9, 18], [0, 18]], gummi, -L_VENSTRE + 40 + zc).position.set(mm(-L_VENSTRE + 50), mm(y0 + 70 - 18), mm(zc));
+    for (const zc of [-40, 0, 40]) {
+      const forskruning = lodret([[0, 0], [9, 0], [9, 18], [0, 18]], gummi, -L_VENSTRE + 50);
+      forskruning.position.y = mm(y0 + 70 - 18);
+      forskruning.position.z = mm(zc);
+    }
 
-    // Vandlinjen og vandet (laget "tryk"): strømmen skifter retning med propellen
-    const yVand = rR + DYBDE_MIN + 60;
+    // Vandlinjen (tegnet i den mindste dybde over tunnelen) og vandet (laget "tryk"): strømmen skifter retning med propellen
+    const yVand = rR + DYBDE_MIN;
     const vandMat = new T.MeshStandardMaterial({ color: 0x3f8fd8, transparent: true, opacity: 0.18, depthWrite: false, side: T.DoubleSide, clippingPlanes: snit });
     // Vandlinjen uden for skroget på begge sider
     const vandlinje = new T.Group();
@@ -221,7 +231,7 @@ export const bovpropel: Komponent = {
       vandlinje.add(flade);
     }
     const P = (pkt: [number, number, number][]) => pkt.map(([x, y, z]) => [mm(x), mm(y), mm(z)] as [number, number, number]);
-    const strøm = (retning: number) => strømbånd(T, [-40, 40].map((y) => P([[-retning * 470, y, -30], [-retning * xEnde, y * 0.8, -30], [0, y * 0.9, -30], [retning * xEnde, y * 0.8, -30], [retning * 490, y * 1.6, -30]])), {
+    const strøm = (retning: number) => strømbånd(T, [-40, 40].map((y) => P([[-retning * 470, y, -30], [-retning * xYder, y * 0.8, -30], [0, y * 0.9, -30], [retning * xYder, y * 0.8, -30], [retning * 490, y * 1.6, -30]])), {
       start: TRYKFARVER.lav, slut: TRYKFARVER.midt, radius: mm(5), fart: 0.8, antal: 6, opacitet: 0.9,
     });
     const tilHøjre = strøm(1);
@@ -241,7 +251,7 @@ export const bovpropel: Komponent = {
       sidst = t;
       vinkel += retning * dt * 20;
       propel.rotation.x = vinkel;
-      drev.rotation.y = -vinkel;
+      drev.rotation.y = vinkel; // keglehjulene ruller på hinanden
       tilHøjre.gruppe.visible = retning > 0;
       tilVenstre.gruppe.visible = retning < 0;
     };
