@@ -17,7 +17,9 @@ const E_PORT = 42; // mellem portene på tværs
 const F_PORT = 283; // den nederste port over gulvet
 const G_PORT = 80; // mellem portene i højden
 const Q_PORT = 15; // portene stikker ud
-const K_FOD = 15; // fødderne stikker frem
+const K_FOD = 15; // fodhullet fra siden
+const M_FOD = 80; // det bageste fodhul fra bagenden
+const N_FOD = 275; // mellem fodhullerne på langs
 const L_FOD = 240; // mellem fodhullerne på tværs
 // Antaget
 const Y_BUND = 25; // bundpladen
@@ -26,7 +28,7 @@ const EV_IND = -110; // fordamperens tilslutninger på vekslerens side
 const EV_UD = -20;
 const SEP = { x: -60, z: -90 };
 const KOMP = { x: -60, z: 60 };
-const AKK = { x: 10, z: 60 };
+const AKK = { x: 30, z: 60 };
 const VENT = { x: 55, y: 135, z: 145, r: 70 };
 const KOND = { x0: -5, x1: 125, y0: 40, y1: 230, z0: 185, z1: 215 };
 const KAP = { x: 110, z: 110 };
@@ -71,15 +73,15 @@ export const lufttoerrer: Komponent = {
   labels: [
     { id: 'lt_ind', lag: 'dele', gruppe: 'Luft', navn: 'Indløb', def: 'Varm, fugtig trykluft fra kompressoren og beholderen kommer ind gennem den øverste port bagpå.' },
     { id: 'lt_ud', lag: 'dele', gruppe: 'Luft', navn: 'Udløb', def: 'Den tørre luft går ud gennem den nederste port bagpå til trykluftnettet.' },
-    { id: 'lt_veksler', lag: 'dele', gruppe: 'Luft', navn: 'Varmeveksler', def: 'Øverst køler den udgående kolde luft den indkommende varme luft (forkøler og genopvarmer). Nederst køler kølemidlet luften ned til trykdugpunktet, så vandet fortættes (fordamper).' },
-    { id: 'lt_separator', lag: 'dele', gruppe: 'Luft', navn: 'Vandudskiller', def: 'Den kolde luft skifter retning, og dråberne af kondensvand slynges ud og samles forneden.' },
-    { id: 'lt_draen', lag: 'dele', gruppe: 'Luft', navn: 'Automatisk dræn', def: 'En svømmer løfter sig og åbner for afløbet, når der står vand i koppen. Når anlægget er uden tryk, står drænet åbent.' },
+    { id: 'lt_veksler', lag: 'dele', gruppe: 'Luft', navn: 'Varmeveksler', def: 'Øverst køler den udgående kolde luft den indkommende varme luft (forkøleren og genopvarmeren). Nederst køler kølemidlet luften ned til trykdugpunktet, så vandet fortættes (fordamperen).' },
+    { id: 'lt_separator', lag: 'dele', gruppe: 'Luft', navn: 'Vandudskiller', def: 'Den kolde luft skifter retning, og vanddråberne slynges ud og samles forneden.' },
+    { id: 'lt_draen', lag: 'dele', gruppe: 'Luft', navn: 'Automatisk dræn', def: 'En svømmer løfter sig og åbner for afløbet, når der står vand i koppen. Drænet er normalt åbent: uden tryk står det åbent, så koppen tømmes, når trykket tages af.' },
     { id: 'lt_termometer', lag: 'dele', gruppe: 'Luft', navn: 'Fordampningstermometer', def: 'Viser temperaturen, hvor kølemidlet fordamper, og dermed om tørreren køler nok.' },
     { id: 'lt_kompressor', lag: 'dele', gruppe: 'Kølekreds', navn: 'Kølekompressor', def: 'Suger kølemiddeldampen fra fordamperen og trykker den op, så den kan fortættes i kondensatoren.' },
-    { id: 'lt_kondensator', lag: 'dele', gruppe: 'Kølekreds', navn: 'Kondensator', def: 'Her afgiver det varme kølemiddel varme til luften fra ventilatoren og fortættes til væske.' },
+    { id: 'lt_kondensator', lag: 'dele', gruppe: 'Kølekreds', navn: 'Kondensator', def: 'Her afgiver det varme kølemiddel varme til den luft, ventilatoren trækker igennem, og fortættes til væske.' },
     { id: 'lt_ventilator', lag: 'dele', gruppe: 'Kølekreds', navn: 'Ventilator', def: 'Ventilatoren trækker rumluft gennem kondensatoren. Trykafbryderen starter og stopper den.' },
     { id: 'lt_kapillar', lag: 'dele', gruppe: 'Kølekreds', navn: 'Kapillarrør', def: 'Det lange, tynde rør drøvler kølemidlet, så trykket og temperaturen falder, før det går ind i fordamperen.' },
-    { id: 'lt_bypass', lag: 'dele', gruppe: 'Kølekreds', navn: 'Mængdereguleringsventil', def: 'Ved lille luftmængde leder ventilen varm gas fra kompressoren uden om kondensatoren til fordamperen, så vandet i veksleren ikke fryser.' },
+    { id: 'lt_bypass', lag: 'dele', gruppe: 'Kølekreds', navn: 'Mængdereguleringsventil', def: 'Ved lille luftmængde leder ventilen varm gas fra kompressoren uden om kondensatoren til fordamperen, så fordamperen ikke fryser til.' },
     { id: 'lt_pressostat', lag: 'dele', gruppe: 'Kølekreds', navn: 'Trykafbryder', def: 'Måler trykket efter kondensatoren og starter ventilatoren, når trykket stiger, og stopper den igen, når det falder.' },
     { id: 'lt_fugtig', lag: 'tryk', navn: 'Fugtig luft', def: 'Den varme, fugtige luft køles først af den udgående luft og så af kølemidlet, før den går ned i vandudskilleren.' },
     { id: 'lt_toer', lag: 'tryk', navn: 'Tør luft', def: 'Efter vandudskilleren varmes den kolde luft op igen af den indkommende luft, så rørene uden for tørreren ikke dugger.' },
@@ -153,7 +155,8 @@ export const lufttoerrer: Komponent = {
     const zB = -B / 2;
     const zF = B / 2;
     const side: [number, number][] = [[zB, Y_BUND], [zF, Y_BUND], [zF, 455], [190, C], [-205, C], [zB, 475]];
-    for (const s of [-1, 1]) kasse(s * L_FOD / 2 - 18, s * L_FOD / 2 + 18, 0, 20, zB, zF + K_FOD, m.ramme);
+    // Fire fødder ved fodhullerne (hullet sidder K fra siden, så L er bredden minus to gange K)
+    for (const s of [-1, 1]) for (const z of [zB + M_FOD, zB + M_FOD + N_FOD]) kasse(s > 0 ? L_FOD / 2 - K_FOD : -A / 2, s > 0 ? A / 2 : -L_FOD / 2 + K_FOD, 0, 20, z - 25, z + 25, m.ramme);
     kasse(-A / 2, A / 2, 20, Y_BUND, zB, zF, kab);
     langsX(side, -A / 2, -A / 2 + 2, kab);
     kasse(-A / 2 + 2, A / 2, Y_BUND, 475, zB, zB + 2, kab);
@@ -184,7 +187,8 @@ export const lufttoerrer: Komponent = {
 
     // Varmeveksleren (isoleret) øverst bagtil, vandudskilleren og drænkoppen under den
     kasse(VEKSLER.x0, VEKSLER.x1, VEKSLER.y0, VEKSLER.y1, VEKSLER.z0, VEKSLER.z1, isolering);
-    rør([SEP.x, VEKSLER.y0, SEP.z], [SEP.x, 255, SEP.z], 14, m.staal);
+    kasse(-A / 2 + 2, VEKSLER.x0 + 4, 300, 320, -100, -20, m.ramme); // konsol til venstre side
+    for (const dz of [12, -12]) rør([SEP.x, VEKSLER.y0, SEP.z + dz], [SEP.x, 252, SEP.z + dz], 8, m.staal); // ind foran, ud bagved
     lodret([[0, 175], [30, 175], [32, 185], [32, 245], [26, 255], [0, 255]], alu, SEP.x, SEP.z);
     lodret([[0, 95], [12, 95], [26, 120], [28, 172], [0, 172]], kop, SEP.x, SEP.z);
     lodret([[0, 165], [28, 165], [28, 177], [0, 177]], alu, SEP.x, SEP.z);
@@ -198,12 +202,14 @@ export const lufttoerrer: Komponent = {
     lodret([[0, 35], [45, 35], [55, 50], [55, 180], [45, 198], [0, 203]], kompMat, KOMP.x, KOMP.z, 40);
     lodret([[0, 80], [22, 80], [22, 190], [0, 190]], kompMat, AKK.x, AKK.z, 24);
     rør([AKK.x - 22, 100, AKK.z], [KOMP.x + 55, 100, KOMP.z], 5, kobber);
+    kasse(KOMP.x + 50, AKK.x - 18, 145, 158, AKK.z - 10, AKK.z + 10, m.ramme); // spændebånd til kompressoren
 
     // Kondensatoren bag forsiden: lameller af aluminium, kobberrør og samlekasser i enderne
     for (let x = KOND.x0 + 2; x < KOND.x1; x += 4) kasse(x, x + 0.6, KOND.y0, KOND.y1, KOND.z0, KOND.z1, alu);
     for (let y = KOND.y0 + 15; y < KOND.y1; y += 32) rør([KOND.x0 - 6, y, 200], [KOND.x1 + 6, y, 200], 4, kobber);
     kasse(KOND.x0 - 11, KOND.x0 - 5, KOND.y0, KOND.y1, 192, 208, kobber);
     kasse(KOND.x1 + 1, KOND.x1 + 7, KOND.y0, KOND.y1, 192, 208, kobber);
+    for (const x of [KOND.x0, KOND.x1 - 10]) kasse(x, x + 10, Y_BUND, KOND.y0, KOND.z0, KOND.z1, m.ramme); // konsoller
     // Ventilatoren bag kondensatoren: skærm, motor på en konsol, og vingerne, der drejer
     const skærm = new T.Mesh(new T.TorusGeometry(mm(VENT.r + 4), mm(3), 8, 48), hel(0x50565e));
     skærm.position.set(mm(VENT.x), mm(VENT.y), mm(VENT.z));
@@ -230,7 +236,7 @@ export const lufttoerrer: Komponent = {
     // Kølerørene (kobber): trykrør fra kompressoren til kondensatoren, væskerør til kapillarrøret, kapillarrøret,
     // stigrøret til fordamperen, sugerøret tilbage til væskeudskilleren og omløbet med mængdereguleringsventilen
     kæde([[KOMP.x, 203, KOMP.z], [KOMP.x, 245, KOMP.z], [KOMP.x, 245, 200], [KOND.x0 - 8, 245, 200], [KOND.x0 - 8, KOND.y1, 200]], 4, kobber);
-    kæde([[KOND.x1 + 4, KOND.y0, 200], [KOND.x1 + 4, 45, 200], [KOND.x1 + 4, 45, KAP.z], [KAP.x, 45, KAP.z], [KAP.x, 55, KAP.z]], 3.5, kobber);
+    kæde([[KOND.x1 + 4, KOND.y0, 200], [KOND.x1 + 4, 45, 200], [KOND.x1 + 4, 45, KAP.z], [KAP.x + 12, 45, KAP.z], [KAP.x + 12, 55, KAP.z]], 3.5, kobber);
     const spiral: THREE.Vector3[] = [];
     for (let i = 0; i <= 160; i++) {
       const v = (i / 160) * 8 * 2 * Math.PI;
@@ -251,16 +257,16 @@ export const lufttoerrer: Komponent = {
     const P = (pkt: [number, number, number, number?][]) =>
       pkt.map(([x, y, z, ud = 0]) => [mm(x + mod.x * ud), mm(y + mod.y * ud), mm(z + mod.z * ud)] as [number, number, number]);
     const xF = VEKSLER.x1 + 6; // vekslerens side mod beskueren
-    const fugtig = strømbånd(T, [P([[xInd, yInd, zB - 60], [xInd, yInd, VEKSLER.z0 - 5], [xF, 430, VEKSLER.z0 + 15], [xF, 430, VEKSLER.z1 - 25], [xF, 375, VEKSLER.z1 - 15], [xF, 315, VEKSLER.z1 - 35], [xF, 300, VEKSLER.z0 + 25], [SEP.x + 38, 250, SEP.z + 12], [SEP.x + 38, 190, SEP.z + 10]])], {
-      start: TRYKFARVER.høj, slut: TRYKFARVER.lav, midtVed: 0.6, radius: mm(5), fart: 0.25, antal: 10, opacitet: 0.9,
+    const fugtig = strømbånd(T, [P([[xInd, yInd, zB - 60], [xInd, yInd, VEKSLER.z0 - 5], [xF, 430, VEKSLER.z0 + 15], [xF, 430, VEKSLER.z1 - 25], [xF, 375, VEKSLER.z1 - 15], [xF, 315, VEKSLER.z1 - 35], [xF, 300, VEKSLER.z0 + 25], [SEP.x, 262, SEP.z + 12, 14], [SEP.x + 38, 235, SEP.z + 12], [SEP.x + 38, 190, SEP.z + 10]])], {
+      start: 0xe07a5f, slut: 0x7fb8e0, midtVed: 0.6, radius: mm(5), fart: 0.25, antal: 10, opacitet: 0.9,
     });
-    const tør = strømbånd(T, [P([[SEP.x + 38, 195, SEP.z - 10], [SEP.x + 38, 255, SEP.z - 14], [xF, 300, -60], [xF, 400, -40], [xF, 400, VEKSLER.z0 + 10], [xUd, yUd, VEKSLER.z0 - 5], [xUd, yUd, zB - 60]])], {
-      start: TRYKFARVER.lav, slut: TRYKFARVER.midt, radius: mm(5), fart: 0.25, antal: 8, opacitet: 0.9,
+    const tør = strømbånd(T, [P([[SEP.x + 38, 195, SEP.z - 10], [SEP.x + 38, 240, SEP.z - 12], [SEP.x, 262, SEP.z - 12, 14], [xF, 300, -60], [xF, 400, -40], [xF, 400, VEKSLER.z0 + 10], [xUd, yUd, VEKSLER.z0 - 5], [xUd, yUd, zB - 60]])], {
+      start: 0x7fb8e0, slut: 0xc9b98f, radius: mm(5), fart: 0.25, antal: 8, opacitet: 0.9,
     });
-    const kondens = strømbånd(T, [P([[SEP.x, 120, SEP.z], [SEP.x, 95, SEP.z], [SEP.x, 50, SEP.z, 9], [SEP.x, 50, -200, 9], [xDræn, 50, -200, 9], [xDræn, 50, zB - 50, 9]])], {
+    const kondens = strømbånd(T, [P([[SEP.x, 120, SEP.z], [SEP.x, 95, SEP.z], [SEP.x, 50, SEP.z, 6], [SEP.x, 50, -200, 6], [xDræn, 50, -200, 6], [xDræn, 50, zB - 50, 6]])], {
       start: 0x7fd3f0, radius: mm(4), fart: 0.2, antal: 6, opacitet: 0.9,
     });
-    const køl = strømbånd(T, [P([[KOMP.x, 200, KOMP.z, 9], [KOMP.x, 245, KOMP.z, 9], [KOMP.x, 245, 200, 9], [KOND.x0 - 8, 240, 200, 9], [KOND.x0 + 40, KOND.y1 - 10, KOND.z1 + 6], [KOND.x1 - 10, 170, KOND.z1 + 6], [KOND.x0 + 20, 110, KOND.z1 + 6], [KOND.x1 - 10, KOND.y0 + 10, KOND.z1 + 6], [KOND.x1 + 4, 45, 200, 8], [KOND.x1 + 4, 45, KAP.z, 8], [KAP.x, 55, KAP.z, 18], [KAP.x, 110, KAP.z, 18], [KAP.x, 300, KAP.z, 8], [KAP.x, 300, EV_IND, 8], [xF, 300, EV_IND], [xF, 330, (EV_IND + EV_UD) / 2], [xF, 345, EV_UD, 4], [40, 345, EV_UD, 9], [40, 230, EV_UD, 9], [40, 230, AKK.z, 9], [AKK.x, 230, AKK.z, 9], [AKK.x, 190, AKK.z, 26], [AKK.x, 100, AKK.z, 26]])], {
+    const køl = strømbånd(T, [P([[KOMP.x, 200, KOMP.z, 9], [KOMP.x, 245, KOMP.z, 9], [KOMP.x, 245, 200, 9], [KOND.x0 - 8, 240, 200, 9], [KOND.x0 + 40, KOND.y1 - 10, KOND.z1 + 6], [KOND.x1 - 10, 170, KOND.z1 + 6], [KOND.x0 + 20, 110, KOND.z1 + 6], [KOND.x1 - 10, KOND.y0 + 10, KOND.z1 + 6], [KOND.x1 + 4, 45, 200, 8], [KOND.x1 + 4, 45, KAP.z, 8], [KAP.x, 55, KAP.z, 18], [KAP.x, 110, KAP.z, 18], [KAP.x, 300, KAP.z, 8], [KAP.x, 300, EV_IND, 8], [xF, 300, EV_IND], [xF, 330, (EV_IND + EV_UD) / 2], [xF, 345, EV_UD, 4], [40, 345, EV_UD, 9], [40, 230, EV_UD, 9], [40, 230, AKK.z, 9], [AKK.x, 230, AKK.z, 9], [AKK.x, 190, AKK.z, 26], [AKK.x, 110, AKK.z, 26], [AKK.x - 22, 100, AKK.z, 7], [KOMP.x + 55, 100, KOMP.z, 7]])], {
       start: TRYKFARVER.høj, slut: TRYKFARVER.lav, midtVed: 0.5, radius: mm(4), fart: 0.3, antal: 14, opacitet: 0.9,
     });
     gruppe.add(fugtig.gruppe, tør.gruppe, kondens.gruppe, køl.gruppe);
@@ -279,11 +285,11 @@ export const lufttoerrer: Komponent = {
         lt_kondensator: p(60, 200, KOND.z1),
         lt_ventilator: p(VENT.x + VENT.r + 4, VENT.y, VENT.z),
         lt_kapillar: p(KAP.x + 12, 85, KAP.z),
-        lt_bypass: p(25, 318, 60),
-        lt_pressostat: p(KOND.x1 + 9, 66, 111),
+        lt_bypass: p(25, 318, KAP.z),
+        lt_pressostat: p(KOND.x1 + 9, 61, 171),
         lt_fugtig: p(xF, 430, -60),
         lt_toer: p(xF, 400, -100),
-        lt_kondens: p(xDræn, 50, -150),
+        lt_kondens: p(xDræn, 50, -200),
         lt_koelemiddel: p(KAP.x + mod.x * 8, 200, KAP.z + mod.z * 8),
       },
       lagObjekter: { tryk: [fugtig.gruppe, tør.gruppe, kondens.gruppe, køl.gruppe] },
