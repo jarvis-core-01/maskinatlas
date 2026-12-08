@@ -20,7 +20,7 @@ const KONUS = 1 / 10; // konussens hældning på diameteren
 // Antaget: navet, gevindet og bladets form
 const R = D / 2;
 const L_NAV = 135; // navets længde
-const R_NAV = [52, 42]; // navets radius for og agter
+const R_NAV = [52, 46]; // navets radius for og agter
 const R_ROD = 40; // bladets rod (inde i navet)
 const X_ROD = L_NAV / 2; // bladets midte ved roden
 const RAKE = (10 * Math.PI) / 180; // bladene hælder bagud
@@ -28,7 +28,7 @@ const SKÆV = (20 * Math.PI) / 180; // bladspidsen er skævet bagud mod omløbsr
 const D_GEVIND = 24;
 const L_AKSEL = 220; // den viste del af akslen foran navet
 // Typisk bladform: kordens længde i forhold til den største ved r/R, og tykkelsen ved roden og spidsen i forhold til D
-const KORDE: [number, number][] = [[0.14, 0.76], [0.18, 0.76], [0.3, 0.86], [0.4, 0.94], [0.5, 0.98], [0.6, 1], [0.7, 0.98], [0.8, 0.9], [0.9, 0.72], [0.95, 0.52], [1, 0.05]];
+const KORDE: [number, number][] = [[0.14, 0.6], [0.2, 0.68], [0.3, 0.84], [0.4, 0.94], [0.5, 0.98], [0.6, 1], [0.7, 0.98], [0.8, 0.9], [0.9, 0.72], [0.95, 0.52], [1, 0.05]];
 const T_ROD = 0.037;
 const T_SPIDS = 0.003;
 
@@ -111,7 +111,8 @@ export const propel: Komponent = {
       }
       return KORDE[KORDE.length - 1][1];
     };
-    // Største korde, så det udfoldede bladareal giver arealforholdet (fra navets radius ved bladet til spidsen)
+    // Største korde, så det udfoldede bladareal uden for navet giver arealforholdet. Bladet begynder inde i navet
+    // (R_ROD), men arealforholdet regnes for den del, der står uden for navet.
     let integral = 0;
     const xNav = 0.18;
     for (let i = 0; i < 200; i++) {
@@ -120,30 +121,32 @@ export const propel: Komponent = {
       integral += ((korde(xa) + korde(xb)) / 2) * (xb - xa) * R;
     }
     const cMax = (AREAL * Math.PI * R * R) / Z / integral;
+    // Et punkt på bladet (blad nul står opad) i radius r og kordeposition u (−1 forkant, +1 bagkant) på trykside
+    // (side nul) eller sugeside (side et). Retur i mm.
+    const xRod = R_ROD / R;
+    const bladPunkt = (r: number, u: number, side: number): [number, number, number] => {
+      const x = r / R;
+      const c = Math.max(10, cMax * korde(x));
+      const t = D * (T_ROD - ((Math.max(x, xNav) - xNav) * (T_ROD - T_SPIDS)) / (1 - xNav)) + (x < xNav ? D * 0.04 * (xNav - x) : 0);
+      const ℓ = Math.hypot(r, k);
+      const u0 = (x - xRod) / (1 - xRod);
+      const θm = SKÆV * u0 * u0; // bagud = mod større vinkel
+      const xm = X_ROD + (r - R_ROD) * Math.tan(RAKE);
+      const s = (u * c) / 2;
+      const θ = θm + s / ℓ;
+      const τ = side ? Math.max(0.6, t * (1 - u * u)) : 0;
+      return [xm + (k * s) / ℓ - (τ * r) / ℓ, r * Math.cos(θ) - (τ * k * Math.sin(θ)) / ℓ, r * Math.sin(θ) + (τ * k * Math.cos(θ)) / ℓ];
+    };
     const NR = 26;
     const NS = 22;
     const bladGeo = (() => {
       const pos: number[] = [];
       const idx: number[] = [];
-      const xRod = R_ROD / R;
       for (const side of [0, 1]) {
         for (let i = 0; i <= NR; i++) {
           const r = R_ROD + ((R - R_ROD) * i) / NR;
-          const x = r / R;
-          const c = Math.max(10, cMax * korde(x));
-          const t = D * (T_ROD - ((Math.max(x, xNav) - xNav) * (T_ROD - T_SPIDS)) / (1 - xNav)) + (x < xNav ? D * 0.04 * (xNav - x) : 0);
-          const ℓ = Math.hypot(r, k);
-          const u0 = (x - xRod) / (1 - xRod);
-          const θm = SKÆV * u0 * u0; // bagud = mod større vinkel
-          const xm = X_ROD + (r - R_ROD) * Math.tan(RAKE);
           for (let j = 0; j <= NS; j++) {
-            const u = -Math.cos((Math.PI * j) / NS); // −1 ved forkanten, +1 ved bagkanten
-            const s = (u * c) / 2;
-            const θ = θm + s / ℓ;
-            const τ = side ? Math.max(0.6, t * (1 - u * u)) : 0;
-            const px = xm + (k * s) / ℓ - (τ * r) / ℓ;
-            const py = r * Math.cos(θ) - (τ * k * Math.sin(θ)) / ℓ;
-            const pz = r * Math.sin(θ) + (τ * k * Math.cos(θ)) / ℓ;
+            const [px, py, pz] = bladPunkt(r, -Math.cos((Math.PI * j) / NS), side);
             pos.push(mm(px), mm(py), mm(pz));
           }
         }
@@ -175,29 +178,21 @@ export const propel: Komponent = {
     }
 
     // Slipstrømmen: vandet suges ind forfra, trækker sig sammen og roterer med propellen agter for den
-    const strøm = strømbånd(T, [0, 1, 2, 3].map((n) => {
-      const pkt: [number, number, number][] = [];
-      for (let i = 0; i <= 24; i++) {
-        const x = -420 + (1000 * i) / 24;
-        const efter = Math.max(0, x - 60);
-        const r = 0.72 * R * (1 - 0.14 * Math.min(1, Math.max(0, x + 120) / 520));
-        const θ = (n * Math.PI) / 2 + 0.6 - 0.0011 * efter;
-        pkt.push([mm(x), mm(r * Math.cos(θ)), mm(r * Math.sin(θ))]);
-      }
-      return pkt;
-    }), { start: TRYKFARVER.lav, radius: mm(3.5), fart: 0.35, antal: 16, opacitet: 0.85 });
+    const strømPunkt = (n: number, x: number): [number, number, number] => {
+      const r = 0.72 * R * (1 - 0.14 * Math.min(1, Math.max(0, x + 120) / 520));
+      const θ = (n * Math.PI) / 2 + 0.6 - 0.0011 * Math.max(0, x - 60);
+      return [x, r * Math.cos(θ), r * Math.sin(θ)];
+    };
+    const strøm = strømbånd(T, [0, 1, 2, 3].map((n) =>
+      Array.from({ length: 25 }, (_, i) => strømPunkt(n, -420 + (1000 * i) / 24).map(mm) as [number, number, number]),
+    ), { start: TRYKFARVER.lav, radius: mm(3.5), fart: 0.35, antal: 16, opacitet: 0.85 });
     gruppe.add(strøm.gruppe);
 
     const p = (x: number, y: number, z = 0) => new T.Vector3(mm(x), mm(y), mm(z));
-    // Et punkt på blad nummer b (nul står opad ved start) i radius r og kordeposition u
+    // Et punkt lige uden på blad nummer b (nul står opad ved start)
     const påBlad = (r: number, u: number, sugeside: boolean, b = 0) => {
-      const x = r / R;
-      const c = cMax * korde(x);
-      const ℓ = Math.hypot(r, k);
-      const u0 = (x - R_ROD / R) / (1 - R_ROD / R);
-      const θ = SKÆV * u0 * u0 + (u * c) / 2 / ℓ;
-      const xm = X_ROD + (r - R_ROD) * Math.tan(RAKE) + (k * (u * c)) / 2 / ℓ;
-      return p(xm + (sugeside ? -2 : 1), r * Math.cos(θ), r * Math.sin(θ)).applyAxisAngle(new T.Vector3(1, 0, 0), (b * 2 * Math.PI) / Z);
+      const [x, y, z] = bladPunkt(r, u, sugeside ? 1 : 0);
+      return p(x + (sugeside ? -1 : 1), y, z).applyAxisAngle(new T.Vector3(1, 0, 0), (b * 2 * Math.PI) / Z);
     };
     const ankre = {
       pr_blad: påBlad(0.62 * R, 0.1, false),
@@ -207,11 +202,11 @@ export const propel: Komponent = {
       pr_moetrik: p(L_NAV + 22, 0, 18),
       pr_aksel: p(-150, D_AKSEL / 2, 8),
       pr_stigning: påBlad(0.85 * R, 0.5, false, 2),
-      pr_slip: p(380, -0.62 * R, 0),
+      pr_slip: p(...strømPunkt(0, 380)),
       kavitation: påBlad(0.7 * R, -0.3, true, 3),
     };
     const startAnkre = Object.fromEntries(Object.entries(ankre).map(([n, v]) => [n, v.clone()]));
-    const drejAnkre = new Set(['pr_blad', 'pr_kant', 'pr_stigning', 'kavitation']);
+    const drejAnkre = new Set(['pr_blad', 'pr_kant', 'pr_stigning', 'kavitation', 'pr_moetrik']);
 
     return {
       gruppe,
