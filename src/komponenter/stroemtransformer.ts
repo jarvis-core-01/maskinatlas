@@ -15,7 +15,7 @@ const DYBDE = 48; // med sekundærklemmerne
 const KROP_D = 35; // husets dybde
 const VINDUE_Y = 32; // vinduets midte over foden
 const VINDUE_D = 30; // vinduets længde gennem huset
-const TRIN = [30.5, 25.5, 20.5, 12.5, 10.5]; // vinduets bredder (trappeform til skinner og rundleder)
+const TRIN = [30.5, 25.5, 20.5, 10.5]; // vinduets bredder i trappeformen (højderne er de samme i omvendt orden)
 const RUND = 26; // største rundleder
 const SKINNE = [30, 10]; // største skinne
 const FOD_B = 60;
@@ -24,7 +24,7 @@ const FOD_HUL = 47; // hullerne i foden
 
 // Antaget
 const VÆG = 1.6;
-const KERNE = { ri: 18, ry: 24, d: 12 }; // ringkernen om vinduet (halve mål i x/y og z)
+const KERNE = { ri: 18.5, ry: 24, d: 12 }; // ringkernen om vinduet (halve mål i x/y og z)
 
 export const stroemtransformer: Komponent = {
   id: 'stroemtransformer',
@@ -39,7 +39,7 @@ export const stroemtransformer: Komponent = {
     model: 'ASK 31.3, 250/5 A, 5 VA, klasse 1',
     maal: [
       'Bredden, højden og dybden med klemmerne og uden',
-      'Vinduets placering, trappeform og længde og de største skinner og rundledere',
+      'Vinduets placering, trappeform og længde og de største skinner og rundledere (trinene er sat, så den runde leder passer)',
       'Foden med hullerne',
       'Databladets beskrivelse: hus af sort polycarbonat, ultralydsvejset, nikkelbelagte sekundærklemmer med skruer og indbyggede klemmedæksler',
     ],
@@ -58,10 +58,10 @@ export const stroemtransformer: Komponent = {
   ],
   labels: [
     { id: 'st_hus', lag: 'dele', gruppe: 'Strømtransformer', navn: 'Hus', def: 'Huset er støbt i sort polycarbonat og svejset sammen med ultralyd. Vinduet har trin, så både skinner og runde ledere kan sidde fast i midten.' },
-    { id: 'st_kerne', lag: 'dele', gruppe: 'Strømtransformer', navn: 'Ringkerne', def: 'Kernen af lamineret jern samler det magnetfelt, som strømmen i primærlederen danner, og fører det gennem sekundærviklingen.' },
+    { id: 'st_kerne', lag: 'dele', gruppe: 'Strømtransformer', navn: 'Ringkerne', def: 'Kernen af jernblik samler det magnetfelt, som strømmen i primærlederen danner, og fører det gennem sekundærviklingen.' },
     { id: 'st_vikling', lag: 'dele', gruppe: 'Strømtransformer', navn: 'Sekundærvikling', def: 'Mange vindinger af tynd tråd om kernen. Primærlederen gennem vinduet er én vinding, så sekundærstrømmen bliver primærstrømmen divideret med antallet af vindinger.' },
-    { id: 'st_klemme', lag: 'dele', gruppe: 'Strømtransformer', navn: 'Sekundærklemmer', def: 'Måleren tilsluttes klemmerne k og l. Pilen og bogstavet P viser, hvilken vej primærstrømmen skal løbe, så retningen passer, når der måles effekt.' },
-    { id: 'st_fod', lag: 'dele', gruppe: 'Strømtransformer', navn: 'Fod', def: 'Strømtransformeren skrues fast med foden eller sidder fast på skinnen, som går gennem vinduet.' },
+    { id: 'st_klemme', lag: 'dele', gruppe: 'Strømtransformer', navn: 'Sekundærklemmer', def: 'Måleren tilsluttes klemmerne k og l. Klemme k hører til den side af vinduet, der er mærket med P: løber primærstrømmen ind på den side, løber sekundærstrømmen ud ved k. Det har betydning, når der måles effekt.' },
+    { id: 'st_fod', lag: 'dele', gruppe: 'Strømtransformer', navn: 'Fod', def: 'Strømtransformeren skrues fast på underlaget med foden.' },
     { id: 'st_primaer', lag: 'dele', gruppe: 'Strømtransformer', navn: 'Primærleder', def: 'Skinnen eller kablet med den strøm, der skal måles, går lige gennem vinduet og er ikke en del af strømtransformeren.' },
     { id: 'st_forhold', lag: 'tryk', navn: 'Omsætningsforhold', def: 'Sekundærstrømmen er primærstrømmen ganget med forholdet mellem mærkestrømmene. Måleren regner tilbage med det samme forhold.' },
     { id: 'st_aaben', lag: 'tryk', navn: 'Sekundærkredsen må ikke afbrydes', def: 'Sekundærkredsen skal altid være sluttet gennem måleren eller kortsluttet. Afbrydes den, mens der løber strøm i primærlederen, kan der opstå en farlig høj spænding over klemmerne.' },
@@ -87,13 +87,14 @@ export const stroemtransformer: Komponent = {
       return me;
     };
     // Vinduets trappeform om midten: halve bredder for hvert trin (symmetrisk i x og y)
-    const halv = TRIN.map((b) => b / 2); // 15,25 12,75 10,25 6,25 5,25
+    const halv = TRIN.map((b) => b / 2); // 15,25 12,75 10,25 5,25
     const trappe = (u: number): [number, number][] => {
       // Punkter rundt om vinduet med en ekstra afstand u (til husets væg om vinduet), mod uret
       const h = halv.map((v) => v + u);
       const p: [number, number][] = [
-        [h[0], -h[4]], [h[0], h[4]], [h[1], h[4]], [h[1], h[3]], [h[2], h[3]], [h[2], h[2]], [h[3], h[2]], [h[3], h[1]], [h[4], h[1]],
-      ]; // næste kvadrant begynder i (h4, h0)
+        // Bånd: bredden h0 for |y| op til h3, h1 op til h2, h2 op til h1 og h3 op til h0 (rummer en rund leder)
+        [h[0], -h[3]], [h[0], h[3]], [h[1], h[3]], [h[1], h[2]], [h[2], h[2]], [h[2], h[1]], [h[3], h[1]],
+      ]; // næste kvadrant begynder i (h3, h0)
       const alle: [number, number][] = [];
       for (let k = 0; k < 4; k++) {
         const c = Math.cos((k * Math.PI) / 2);
@@ -144,7 +145,8 @@ export const stroemtransformer: Komponent = {
     kasse(-hB, -hB + VÆG, yBund, HØJDE, -hD + VÆG, hD - VÆG, husM);
     kasse(hB - VÆG, hB, yBund, HØJDE, -hD + VÆG, hD - VÆG, husM);
     kasse(-hB + VÆG, hB - VÆG, yBund, yBund + VÆG, -hD + VÆG, hD - VÆG, husM);
-    kasse(-hB + VÆG, hB - VÆG, HØJDE - VÆG, HØJDE, -hD + VÆG, hD - VÆG, husM);
+    // Toppen med åbninger over klemmeskruerne
+    for (const [a, b] of [[-hB + VÆG, -26], [-14, 14], [26, hB - VÆG]]) kasse(a, b, HØJDE - VÆG, HØJDE, -hD + VÆG, hD - VÆG, husM);
     kasse(-hB + VÆG, hB - VÆG, 60, 61.5, -hD + VÆG, hD - VÆG, husM); // skillevæggen under klemmerummet
     // Foden med huller (aflange) til skruerne
     const fod = new T.Shape();
@@ -153,8 +155,7 @@ export const stroemtransformer: Komponent = {
     fod.lineTo(mm(FOD_B / 2), mm(FOD_D / 2));
     fod.lineTo(mm(-FOD_B / 2), mm(FOD_D / 2));
     fod.closePath();
-    for (const s of [1, -1]) fod.holes.push(new T.Path().absarc(mm(-15), mm(s * FOD_HUL / 2), mm(3), 0, 2 * Math.PI, true));
-    for (const s of [1, -1]) fod.holes.push(new T.Path().absarc(mm(15), mm(s * FOD_HUL / 2), mm(3), 0, 2 * Math.PI, true));
+    for (const s of [1, -1]) fod.holes.push(new T.Path().absarc(0, mm(s * FOD_HUL / 2), mm(3), 0, 2 * Math.PI, true));
     const fodGeo = new T.ExtrudeGeometry(fod, { depth: mm(yBund), bevelEnabled: false });
     const fodMesh = new T.Mesh(fodGeo, husM);
     fodMesh.rotation.x = Math.PI / 2; // formens y → verdens −z, dybden → verdens −y
@@ -189,13 +190,13 @@ export const stroemtransformer: Komponent = {
     for (const s of [-1, 1]) {
       const x = s * 20;
       kasse(x - 5, x + 5, 61.5, 68, -6, 6, nikkel);
-      const skrue = new T.Mesh(new T.CylinderGeometry(mm(2.5), mm(2.5), mm(HØJDE + 2 - 64), 16), nikkel);
-      skrue.position.set(mm(x), mm((HØJDE + 2 + 64) / 2), 0);
+      const skrue = new T.Mesh(new T.CylinderGeometry(mm(2.5), mm(2.5), mm(71 - 64), 16), nikkel);
+      skrue.position.set(mm(x), mm((71 + 64) / 2), 0);
       gruppe.add(skrue);
       const hoved = new T.Mesh(new T.CylinderGeometry(mm(4.2), mm(4.2), mm(2.5), 20), nikkel);
-      hoved.position.set(mm(x), mm(HØJDE + 2 + 1.25), 0);
+      hoved.position.set(mm(x), mm(71 + 1.25), 0);
       gruppe.add(hoved);
-      kasse(x - 6, x + 6, HØJDE, HØJDE + 1.5, -DYBDE / 2 + 2, -hD, husM); // klemmedækslet bagud
+      for (const z of [-1, 1]) kasse(x - 6, x + 6, 61.5, HØJDE, z > 0 ? hD : -DYBDE / 2, z > 0 ? DYBDE / 2 : -hD, husM); // klemmedækslerne
       const led = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([
         new T.Vector3(mm(s * (ry + t + 0.1)), mm(VINDUE_Y + 18), mm(-3)), new T.Vector3(mm(s * 22), mm(57), mm(-3)), new T.Vector3(mm(x), mm(61.5), mm(-3)),
       ]), 12, mm(0.6), 6, false), tråd);
@@ -222,8 +223,8 @@ export const stroemtransformer: Komponent = {
         st_hus: p(0, HØJDE - VÆG / 2, 8),
         st_kerne: p(0, VINDUE_Y + (ri + ry) / 2, 0),
         st_vikling: p(0, VINDUE_Y + ry + t / 2 + 0.1, 0),
-        st_klemme: p(-20, HØJDE + 3.5, 0),
-        st_fod: p(-15, yBund / 2, -FOD_D / 2 + 4),
+        st_klemme: p(-20, 73.5, 0),
+        st_fod: p(0, yBund / 2, -FOD_HUL / 2 - 5),
         st_primaer: p(0, VINDUE_Y + SKINNE[1] / 2, 35),
         st_forhold: p(0, VINDUE_Y - (ri + ry) / 2, 0),
         st_aaben: p(-20, 66, 6),
