@@ -29,6 +29,8 @@ const DREJ = { x: 76, y: -30 }; // drejetappen
 const SÆDE = { x: 66, y: -40 }; // hovedventilens sæde (lodret boring)
 const Y_VAND = -14; // kondensatets niveau i middelstilling
 const Z_DÆK = 50; // dækslets halve bredde
+const E_D = E + 1.5; // dækslet begynder efter pakningen
+const X_UDL = 66; // udlufterens akse
 
 export const kondenspotte: Komponent = {
   id: 'kondenspotte',
@@ -49,7 +51,7 @@ export const kondenspotte: Komponent = {
     ],
     antaget: [
       'Svømmerens, armens, drejerammens, ventilsædets og udlufterens størrelser og placering er tegnet efter snittegningens forhold',
-      'Dækslet er vist kasseformet med flad bagvæg i hulrummet, og kanalen fra ventilsædet til udløbet er kun vist et stykke ned i dækslet',
+      'Dækslet er vist kasseformet med flad bagvæg i hulrummet, og kanalen fra ventilsædet til udløbet er kun vist et stykke ned i dækslet; resten ligger skjult',
       'Kondensatet står i en fast højde; svømmeren bevæger sig lidt op og ned i animationen',
       'Flangerne sidder for og bag snittet; den forreste (udløbet) er skåret væk',
     ],
@@ -73,7 +75,7 @@ export const kondenspotte: Komponent = {
     { id: 'kp_saede', lag: 'dele', gruppe: 'Kondenspotte', navn: 'Hovedventil', def: 'Ventilen sidder under vandspejlet, så den altid er dækket af kondensat. Damp kan derfor ikke slippe ud, kun vand.' },
     { id: 'kp_ramme', lag: 'dele', gruppe: 'Kondenspotte', navn: 'Drejeramme og tap', def: 'Armen drejer om en tap i rammen tæt ved ventilen. Svømmerens løftekraft bliver derfor forstærket, så den kan åbne ventilen mod trykket.' },
     { id: 'kp_udlufter', lag: 'dele', gruppe: 'Kondenspotte', navn: 'Termostatisk udlufter', def: 'En kapsel med væske, der fordamper og udvider sig tæt ved dampens temperatur. Ved opstart er der kold luft i anlægget, kapslen er trukket sammen, og luften slipper ud; når dampen kommer, lukker kapslen.' },
-    { id: 'kp_flange', lag: 'dele', gruppe: 'Kondenspotte', navn: 'Flanger', def: 'Potten skal vende, så strømmen går den vej, der er markeret på huset, og så svømmerarmen ligger vandret og kuglen kan gå lodret op og ned.' },
+    { id: 'kp_flange', lag: 'dele', gruppe: 'Kondenspotte', navn: 'Flanger', def: 'Flangerne følger den europæiske flangestandard, så potten boltes direkte ind i rørledningen. Potten skal vende, så strømmen går den vej, der er markeret på huset, og svømmerarmen ligger vandret.' },
     { id: 'kp_kondensat', lag: 'tryk', navn: 'Kondensat ud', def: 'Kondensat er damp, der har afgivet sin fordampningsvarme. Det skal ud af damprørene med det samme, ellers falder varmeoverførslen, og der kan komme vandslag.' },
     { id: 'kp_damp', lag: 'tryk', navn: 'Damp holdes tilbage', def: 'Dampen fylder rummet over vandet. Den kan ikke komme ud, fordi ventilen sidder under vandspejlet, og udlufteren lukker, når den bliver varm.' },
     { id: 'kp_luft', lag: 'tryk', navn: 'Luft ved opstart', def: 'Luft isolerer og sænker temperaturen i varmeflader. Den termostatiske udlufter lukker den ud ved opstart, så anlægget hurtigt bliver varmt.' },
@@ -103,13 +105,28 @@ export const kondenspotte: Komponent = {
     const hul = (a: number, b: number, r: number) => new T.Path().absarc(mm(a), mm(b), mm(r), 0, 2 * Math.PI, true);
 
     // Huset: en gryde om x med rundet bund og en samleflange mod dækslet
+    // Væggen er delt ved rørets akse, hvor indløbet går igennem bagtil
+    const hH = DN / 2; // åbningens halve bredde
     akse.add(drX([
-      [0.01, -D], [28, -D + 3], [44, -D + 11], [R_HUS, -D + 25], [R_HUS, E - 7], [R_HUS + 5, E - 7], [R_HUS + 5, E],
-      [R_KAMMER, E], [R_KAMMER, -D + 25], [40, -D + 15], [26, -D + 8], [0.01, -D + 6],
+      [0.01, -D], [28, -D + 3], [44, -D + 11], [R_HUS, -D + 25], [R_HUS, -hH], [R_KAMMER, -hH], [R_KAMMER, -D + 25], [40, -D + 15], [26, -D + 8], [0.01, -D + 6],
     ], m.hus));
+    akse.add(drX([[R_KAMMER, hH], [R_HUS, hH], [R_HUS, E - 7], [R_HUS + 5, E - 7], [R_HUS + 5, E], [R_KAMMER, E]], m.hus));
+    // Ringen mellem de to stykker, i (−z, y) trukket ud langs x: hel foran, med en åbning bagtil (lokal x > 0)
+    const ring = new T.Shape();
+    const aU = Math.asin(hH / R_HUS);
+    const aI = Math.asin(hH / R_KAMMER);
+    ring.absarc(0, 0, mm(R_HUS), aU, 2 * Math.PI - aU, false);
+    ring.lineTo(mm(Math.sqrt(R_KAMMER ** 2 - hH ** 2)), mm(-hH));
+    ring.absarc(0, 0, mm(R_KAMMER), 2 * Math.PI - aI, aI, true);
+    ring.closePath();
+    const ringGeo = new T.ExtrudeGeometry(ring, { depth: mm(2 * hH), bevelEnabled: false, curveSegments: 48 });
+    ringGeo.translate(0, 0, mm(-hH));
+    akse.add(new T.Mesh(ringGeo, m.hus));
     // Studse og flanger langs z: indløbet bagest (helt), udløbet forrest (skåret væk)
     for (const s of [-1, 1]) {
-      const studs = drej(T, ([[DN / 2, s * (A / 2 - FL_T + 1)], [13, s * (A / 2 - FL_T + 1)], [13, s * (R_HUS - 3)], [DN / 2, s * (R_HUS - 3)]] as [number, number][]).map(([r, z]) => [mm(r), mm(z)] as [number, number]), m.hus);
+      const zInd = s < 0 ? R_KAMMER : R_HUS - 3; // indløbet bagest går ind til kammeret
+      const pkt = ([[DN / 2, s * (A / 2 - FL_T + 1)], [13, s * (A / 2 - FL_T + 1)], [13, s * zInd], [DN / 2, s * zInd]] as [number, number][]).map(([r, z]) => [mm(r), mm(z)] as [number, number]);
+      const studs = drej(T, s < 0 ? pkt.reverse() : pkt, m.hus);
       gruppe.add(studs);
       const fl = new T.Shape().absarc(0, 0, mm(FL_R), 0, 2 * Math.PI, false);
       fl.holes.push(hul(0, 0, DN / 2));
@@ -129,19 +146,19 @@ export const kondenspotte: Komponent = {
     const mørk = m.hus.clone();
     mørk.color.setHex(0x7d838c);
     const dæksel = new T.Group();
-    dæksel.add(side(form([[E, -R_HUS], [C - 9, -R_HUS], [C, -R_HUS + 9], [C, R_HUS - 9], [C - 9, R_HUS], [E, R_HUS], [E, 44], [xB, 44], [xB, -44], [SÆDE.x + 5, -44], [SÆDE.x + 5, -50], [SÆDE.x - 5, -50], [SÆDE.x - 5, -44], [E, -44]]), -24, 6, dækMat));
-    dæksel.add(side(form([[E + 1, -R_HUS + 1], [C - 1, -R_HUS + 1], [C - 1, R_HUS - 1], [E + 1, R_HUS - 1]]), -26, -24, mørk));
-    dæksel.add(side(form([[E, -R_HUS], [C - 9, -R_HUS], [C, -R_HUS + 9], [C, R_HUS - 9], [C - 9, R_HUS], [E, R_HUS]]), -Z_DÆK, -26, dækMat));
+    dæksel.add(side(form([[E_D, -R_HUS], [C - 9, -R_HUS], [C, -R_HUS + 9], [C, R_HUS - 9], [C - 9, R_HUS], [E_D, R_HUS], [E_D, 44], [xB, 44], [xB, -44], [SÆDE.x + 5, -44], [SÆDE.x + 5, -50], [SÆDE.x - 5, -50], [SÆDE.x - 5, -44], [E_D, -44]]), -24, 6, dækMat));
+    dæksel.add(side(form([[E_D + 1, -R_HUS + 1], [C - 1, -R_HUS + 1], [C - 1, R_HUS - 1], [E_D + 1, R_HUS - 1]]), -26, -24, mørk));
+    dæksel.add(side(form([[E_D, -R_HUS], [C - 9, -R_HUS], [C, -R_HUS + 9], [C, R_HUS - 9], [C - 9, R_HUS], [E_D, R_HUS]]), -Z_DÆK, -26, dækMat));
     gruppe.add(dæksel);
-    // Pakning i samlingen og to af boltene (de bageste)
-    akse.add(drX([[R_KAMMER + 0.5, E], [R_HUS + 5, E], [R_HUS + 5, E + 1.5], [R_KAMMER + 0.5, E + 1.5]], m.kul));
+    // Pakning i samlingen og to af boltene (de bageste): skaftet gennem dækslet ind i husets flange, hovedet udenpå
+    akse.add(drX([[R_KAMMER + 0.5, E], [R_HUS + 5, E], [R_HUS + 5, E_D], [R_KAMMER + 0.5, E_D]], m.kul));
     for (const v of [(3 * Math.PI) / 4, (5 * Math.PI) / 4]) {
-      const bolt = new T.Mesh(new T.CylinderGeometry(mm(4), mm(4), mm(24), 12), m.staalSnit);
+      const bolt = new T.Mesh(new T.CylinderGeometry(mm(4), mm(4), mm(C - E + 6), 12), m.staal);
       bolt.rotation.z = Math.PI / 2;
-      bolt.position.set(mm(E + 4), mm(52 * Math.sin(v)), mm(52 * Math.cos(v)));
-      const hoved = new T.Mesh(new T.CylinderGeometry(mm(7), mm(7), mm(6), 6), m.staalSnit);
+      bolt.position.set(mm((C + E - 6) / 2), mm(52 * Math.sin(v)), mm(52 * Math.cos(v)));
+      const hoved = new T.Mesh(new T.CylinderGeometry(mm(7), mm(7), mm(6), 6), m.staal);
       hoved.rotation.z = Math.PI / 2;
-      hoved.position.set(mm(E + 13), mm(52 * Math.sin(v)), mm(52 * Math.cos(v)));
+      hoved.position.set(mm(C + 3), mm(52 * Math.sin(v)), mm(52 * Math.cos(v)));
       gruppe.add(bolt, hoved);
     }
 
@@ -155,13 +172,13 @@ export const kondenspotte: Komponent = {
     vandHus.rotation.y = -Math.PI / 2; // formens (a, b) → verdens (z, y); ekstruderingen går mod −x fra samlingen
     vandHus.position.x = mm(E);
     gruppe.add(vandHus);
-    const vandDæk = new T.Mesh(new T.BoxGeometry(mm(xB - E - 1), mm(Y_VAND + 44 - 0.5), mm(Z_DÆK - 26)), vandMat);
-    vandDæk.position.set(mm((xB + E + 1) / 2), mm((Y_VAND - 44 + 0.5) / 2), mm(-(Z_DÆK - 26) / 2));
+    const vandDæk = new T.Mesh(new T.BoxGeometry(mm(xB - E_D - 1), mm(Y_VAND + 44 - 0.5), mm(Z_DÆK - 26)), vandMat);
+    vandDæk.position.set(mm((xB + E_D + 1) / 2), mm((Y_VAND - 44 + 0.5) / 2), mm(-(Z_DÆK - 26) / 2));
     gruppe.add(vandDæk);
 
     // Mekanismen: drejerammen på dækslets bagvæg, ventilsædet, udlufteren foroven
     gruppe.add(side(form([[DREJ.x - 4, DREJ.y - 6], [xB, DREJ.y - 6], [xB, DREJ.y + 6], [DREJ.x - 4, DREJ.y + 6]]), -14, -6, m.staalSnit)); // ramme
-    const tap = new T.Mesh(new T.CylinderGeometry(mm(2.5), mm(2.5), mm(14), 16), m.staal);
+    const tap = new T.Mesh(new T.CylinderGeometry(mm(2.5), mm(2.5), mm(14), 16), m.staalSnit);
     tap.rotation.x = Math.PI / 2;
     tap.position.set(mm(DREJ.x), mm(DREJ.y), mm(-7));
     gruppe.add(tap);
@@ -174,7 +191,7 @@ export const kondenspotte: Komponent = {
     gruppe.add(sæde);
     // Udlufteren: kapsel i et lille bur under dækslets top, med sæde og boring op i toppen
     const udl = new T.Group();
-    udl.position.x = mm(78);
+    udl.position.x = mm(X_UDL);
     const udlLod = new T.Group();
     udlLod.rotation.x = -Math.PI / 2;
     const dr = (pkt: [number, number][], mat: THREE.Material) => udlLod.add(drej(T, pkt.map(([r, y]) => [mm(r), mm(y)] as [number, number]), mat, { kile: FOR }));
@@ -211,17 +228,21 @@ export const kondenspotte: Komponent = {
     armStang.rotation.z = Math.atan2(kuglePos.y, kuglePos.x);
     arm.add(armStang);
     const keglePos = new T.Vector3(mm(SÆDE.x - DREJ.x), mm(SÆDE.y + 5 - DREJ.y), 0);
-    const kegleStift = new T.Mesh(new T.CylinderGeometry(mm(1.5), mm(1.5), mm(8), 12), m.staalSnit); // op til armen
-    kegleStift.position.set(keglePos.x, keglePos.y + mm(4), mm(-2));
-    const kegle = new T.Mesh(new T.ConeGeometry(mm(4), mm(5), 24), m.staalSnit);
+    // Keglen har sædets vinkel: lukket ligger den an mod fasen (fra radius tre en halv til to), spidsen i boringen
+    const kegleStift = new T.Mesh(new T.CylinderGeometry(mm(1.5), mm(1.5), mm(10.5), 12), m.staalSnit); // op til armen
+    kegleStift.position.set(keglePos.x, keglePos.y + mm(2.75), 0);
+    const kegle = new T.Mesh(new T.ConeGeometry(mm(6), mm(6), 24), m.staalSnit);
     kegle.rotation.z = Math.PI;
-    kegle.position.set(keglePos.x, keglePos.y - mm(2.5), mm(-2));
+    kegle.position.set(keglePos.x, keglePos.y - mm(5.5), 0);
     arm.add(kegleStift, kegle);
     gruppe.add(arm);
 
     // Kondensat og damp ind bagfra, kondensatet ned gennem sædet og ud mod udløbet forrest
     const P = (pkt: number[][]) => pkt.map(([x, y, z]) => [mm(x), mm(y), mm(z)] as [number, number, number]);
-    const kondensat = strømbånd(T, [P([[0, 0, -130], [0, 0, -60], [8, -6, -30], [30, -30, -12], [SÆDE.x - 8, -38, -6], [SÆDE.x, -40, -2], [SÆDE.x, -48, -2], [SÆDE.x - 20, -48, 20], [0, -20, 70], [0, 0, 130]])], { start: TRYKFARVER.midt, slut: TRYKFARVER.lav, radius: mm(2), fart: 0.18, antal: 10, opacitet: 0.9 });
+    const kondensat = strømbånd(T, [
+      P([[0, 0, -130], [0, 0, -60], [0, -2, -44], [12, -20, -40], [30, -36, -26], [50, -40, -12], [SÆDE.x - 6, -39, -3], [SÆDE.x, -39, -0.8], [SÆDE.x, -49.5, -0.8]]),
+      P([[0, 0, R_HUS], [0, 0, 130]]),
+    ], { start: TRYKFARVER.midt, slut: TRYKFARVER.lav, radius: mm(1.2), fart: 0.18, antal: 10, opacitet: 0.9 });
     gruppe.add(kondensat.gruppe);
 
     const stil = (løft: number) => {
@@ -238,11 +259,11 @@ export const kondenspotte: Komponent = {
         kp_svoemmer: p(-6 - R_KUGLE + 0.7, Y_VAND + 6),
         kp_saede: p(SÆDE.x + 4, -44),
         kp_ramme: p(DREJ.x + 6, DREJ.y, -6),
-        kp_udlufter: p(78 + 11.5, 30),
-        kp_flange: p(0, FL_R - 6, -A / 2 + FL_T),
-        kp_kondensat: p(SÆDE.x, -48, -2),
+        kp_udlufter: p(X_UDL + 13.2, 30),
+        kp_flange: p(0, FL_R - 1, -A / 2 + FL_T / 2),
+        kp_kondensat: p(SÆDE.x, -46, -0.8),
         kp_damp: p(10, 30, -Math.sqrt(R_KAMMER ** 2 - 30 ** 2) + 0.5), // på kammerets inderside bagtil
-        kp_luft: p(81, 41),
+        kp_luft: p(X_UDL + 3, 41),
       },
       lagObjekter: { tryk: [kondensat.gruppe] },
       kamera: { position: [0.6, 0.6, 2.5], mål: [0.2, 0, -0.15] },

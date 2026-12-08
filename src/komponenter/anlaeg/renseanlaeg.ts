@@ -20,7 +20,7 @@ const BLÆSER = { x: 1200, y: 800 };
 const TANK = { x0: 1600, x1: 5600, z: 1000, væg: 200, h: 2500, vand: 2200 };
 const KLARING = { x: 7600, r: 1750, væg: 150, h: 2500, vand: 2300 };
 const KEMI = { x: -1550, r: 280, h: 1000, væske: 700 }; // tank med fældningskemikalie
-const DOSER = { x: -950, y: 620 }; // doseringspumpens ventilakse og monteringsplade
+const DOSER = { x: -1080, y: 620 }; // doseringspumpens ventilakse og monteringsplade
 const DEK_X = 11290; // dekanterens nulpunkt (spejlet, så fødeøret vender mod efterklaringstanken)
 const Y_UNDER = -300; // returslamledningen under gulvet
 
@@ -49,7 +49,7 @@ export const renseanlaeg: Anlaeg = {
     { id: 'beluft', lag: 'dele', navn: 'Beluftningstank med beluftere', def: 'Luften fra blæseren kommer ud gennem membranbeluftere i bunden som fine bobler. Boblerne giver ilt til bakterierne og holder slammet svævende.' },
     { id: 'klaring', lag: 'dele', navn: 'Efterklaringstank', def: 'Vandet står roligt, så slamfnuggene synker til bunden. Det klare vand løber over kanten ud, og slammet trækkes ud i bunden.' },
     { id: 'dosering', lag: 'dele', komponent: 'membranpumpe', navn: 'Doseringspumpe', def: 'Doserer fældningskemikalie, fx jernklorid, i indløbet i takt med spildevandet. Pumpen kan styres efter flowet.' },
-    { id: 'kemitank', lag: 'dele', navn: 'Kemikalietank', def: 'Tanken med fældningskemikalie står i en opsamlingsbakke, fordi kemikaliet er ætsende. Pumpen suger fra bunden.' },
+    { id: 'kemitank', lag: 'dele', navn: 'Kemikalietank', def: 'Tanken med fældningskemikalie står i en opsamlingsbakke, fordi kemikaliet er ætsende. Pumpen suger gennem en sugelanse, der går ned til lige over tankens bund.' },
     { id: 'fosforfaeld', lag: 'tryk', begreb: 'fosforfaeld' },
     { id: 'renseproces', lag: 'tryk', begreb: 'renseproces' },
     { id: 'aktivslam', lag: 'tryk', begreb: 'aktivslam' },
@@ -90,9 +90,17 @@ export const renseanlaeg: Anlaeg = {
     gruppe.add(dyk.gruppe);
 
     // Kemikalietanken og doseringspumpen på et stativ til venstre for brønden
-    rund(KEMI.x, [[0.01, 0], [KEMI.r, 0], [KEMI.r, KEMI.h], [KEMI.r - 10, KEMI.h], [KEMI.r - 10, 10], [0.01, 10]], væske(0xe9eef2, 0.55));
-    rund(KEMI.x, [[0.01, 10], [KEMI.r - 12, 10], [KEMI.r - 12, KEMI.væske], [0.01, KEMI.væske]], væske(KEMIKALIE, 0.6));
-    gruppe.add(kasse(KEMI.x - KEMI.r - 60, KEMI.x + KEMI.r + 60, 0, 120, -KEMI.r - 60, KEMI.r + 60, m.fod)); // opsamlingsbakke
+    // Opsamlingsbakken: bund og kant; tanken står på bunden
+    const bx0 = KEMI.x - KEMI.r - 60;
+    const bx1 = KEMI.x + KEMI.r + 60;
+    const bz = KEMI.r + 60;
+    const yB = 15; // bakkens bund
+    gruppe.add(
+      kasse(bx0, bx1, 0, yB, -bz, bz, m.fod), kasse(bx0, bx0 + 15, yB, 120, -bz, bz, m.fod), kasse(bx1 - 15, bx1, yB, 120, -bz, bz, m.fod),
+      kasse(bx0 + 15, bx1 - 15, yB, 120, -bz, -bz + 15, m.fod), kasse(bx0 + 15, bx1 - 15, yB, 120, bz - 15, bz, m.fod),
+    );
+    rund(KEMI.x, ([[0.01, 0], [KEMI.r, 0], [KEMI.r, KEMI.h], [KEMI.r - 10, KEMI.h], [KEMI.r - 10, 10], [0.01, 10]] as [number, number][]).map(([r, y]) => [r, y + yB] as [number, number]), væske(0xe9eef2, 0.55));
+    rund(KEMI.x, ([[0.01, 10], [KEMI.r - 12, 10], [KEMI.r - 12, KEMI.væske], [0.01, KEMI.væske]] as [number, number][]).map(([r, y]) => [r, y + yB] as [number, number]), væske(KEMIKALIE, 0.6));
     const dos = membranpumpe.byg(T);
     iSkala(T, dos, S);
     flyt(dos, new T.Matrix4().makeTranslation(DOSER.x * S, DOSER.y * S, 0));
@@ -170,7 +178,9 @@ export const renseanlaeg: Anlaeg = {
     // Kemikaliet: fra tankens bund til pumpens sugeventil og fra trykventilen op i indløbsrøret
     const ds = dos.tilslutninger!.sug;
     const dt = dos.tilslutninger!.tryk;
-    rør([v(KEMI.x + KEMI.r - 40, 60), v(KEMI.x + KEMI.r + 100, 60), v(DOSER.x, 60), ud(ds, 60), ds.punkt.clone()], KEMIKALIE, 12);
+    // Sugelansen går ned gennem tankens top til lige over bunden; ledningen går over bakkens kant til sugeventilen
+    const yUd = ud(ds, 60).y / S;
+    rør([v(KEMI.x + 120, yB + 40), v(KEMI.x + 120, KEMI.h + yB + 100), v(DOSER.x - 150, KEMI.h + yB + 100), v(DOSER.x - 150, yUd), ud(ds, 60), ds.punkt.clone()], KEMIKALIE, 12);
     rør([dt.punkt.clone(), ud(dt, 60), v(DOSER.x, 1500 - 70)], KEMIKALIE, 12);
     // Fra beluftningstanken over i efterklaringstankens indløbscylinder; klart vand ud over kanten
     rør([v(t.x1 - 300, 2000, -300), v(t.x1 + 300, 2000, -300), v(t.x1 + 300, 2750), v(k.x, 2750), v(k.x, 1900)], SPILDEVAND, 70);

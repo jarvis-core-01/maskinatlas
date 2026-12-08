@@ -70,7 +70,7 @@ export const pressostat: Komponent = {
     { id: 'ps_diff', lag: 'dele', gruppe: 'Måling', navn: 'Differensspindel og -fjeder', def: 'Differensfjederen holder igen, når armen skal tilbage. Med spindlen indstilles, hvor meget trykket skal falde, før kontakten slår tilbage.' },
     { id: 'ps_kontakt', lag: 'dele', gruppe: 'Kontakt', navn: 'Kontaktsystem', def: 'En skiftekontakt med klemmer til kablet. Den bruges til at starte og stoppe en kompressor eller pumpe direkte eller gennem en kontaktor.' },
     { id: 'ps_vippe', lag: 'dele', gruppe: 'Kontakt', navn: 'Vippe', def: 'Vippen giver en springfunktion: kontakten skifter helt og hurtigt i ét spring, så den ikke brænder ved at stå halvt åben.' },
-    { id: 'ps_kabel', lag: 'dele', gruppe: 'Kontakt', navn: 'Kabelindføring', def: 'Kablet føres ind i bunden af huset gennem en forskruning.' },
+    { id: 'ps_kabel', lag: 'dele', gruppe: 'Kontakt', navn: 'Kabelindføring', def: 'Kablet føres ind i bunden af huset gennem et gevindhul, som en kabelforskruning skrues i.' },
     { id: 'ps_hus', lag: 'dele', gruppe: 'Kontakt', navn: 'Hus', def: 'Huset er lille og kan monteres tæt sammen med andre. Låget med skala er taget af her.' },
     { id: 'ps_ud', lag: 'tryk', navn: 'Udkoblingstryk', def: 'Trykket, hvor kontakten åbner, og kompressoren stopper. Det indstilles med områdespindlen.' },
     { id: 'ps_ind', lag: 'tryk', navn: 'Indkoblingstryk', def: 'Trykket, hvor kontakten lukker igen, og kompressoren starter. Det ligger differensen under udkoblingstrykket.' },
@@ -99,31 +99,50 @@ export const pressostat: Komponent = {
     };
 
     // Huset: et rør med rektangulært tværsnit og bagvæg (låget foran er taget af)
+    // Sider og top set forfra (med bundens hjørner); bunden for sig med huller til studsen og kabelindføringen
     const ydre = new T.Shape();
     const rk = 4;
     const x0 = -B / 2;
     const x1 = B / 2;
-    ydre.moveTo(mm(x0 + rk), 0);
-    ydre.lineTo(mm(x1 - rk), 0);
-    ydre.quadraticCurveTo(mm(x1), 0, mm(x1), mm(rk));
-    ydre.lineTo(mm(x1), mm(H - rk));
-    ydre.quadraticCurveTo(mm(x1), mm(H), mm(x1 - rk), mm(H));
-    ydre.lineTo(mm(x0 + rk), mm(H));
-    ydre.quadraticCurveTo(mm(x0), mm(H), mm(x0), mm(H - rk));
-    ydre.lineTo(mm(x0), mm(rk));
-    ydre.quadraticCurveTo(mm(x0), 0, mm(x0 + rk), 0);
-    const indre = new T.Path();
-    indre.moveTo(mm(x0 + VÆG), mm(VÆG));
-    indre.lineTo(mm(x0 + VÆG), mm(H - VÆG));
-    indre.lineTo(mm(x1 - VÆG), mm(H - VÆG));
-    indre.lineTo(mm(x1 - VÆG), mm(VÆG));
-    indre.closePath();
-    ydre.holes.push(indre);
+    const xb = 8; // bundens hjørnestykker
+    ydre.moveTo(mm(x0 + xb), 0);
+    ydre.lineTo(mm(x0 + rk), 0);
+    ydre.quadraticCurveTo(mm(x0), 0, mm(x0), mm(rk));
+    ydre.lineTo(mm(x0), mm(H - rk));
+    ydre.quadraticCurveTo(mm(x0), mm(H), mm(x0 + rk), mm(H));
+    ydre.lineTo(mm(x1 - rk), mm(H));
+    ydre.quadraticCurveTo(mm(x1), mm(H), mm(x1), mm(H - rk));
+    ydre.lineTo(mm(x1), mm(rk));
+    ydre.quadraticCurveTo(mm(x1), 0, mm(x1 - rk), 0);
+    ydre.lineTo(mm(x1 - xb), 0);
+    ydre.lineTo(mm(x1 - xb), mm(VÆG));
+    ydre.lineTo(mm(x1 - VÆG), mm(VÆG));
+    ydre.lineTo(mm(x1 - VÆG), mm(H - VÆG));
+    ydre.lineTo(mm(x0 + VÆG), mm(H - VÆG));
+    ydre.lineTo(mm(x0 + VÆG), mm(VÆG));
+    ydre.lineTo(mm(x0 + xb), mm(VÆG));
+    ydre.closePath();
     const husGeo = new T.ExtrudeGeometry(ydre, { depth: mm(D - VÆG), bevelEnabled: false, curveSegments: 6 });
     husGeo.translate(0, 0, mm(-D / 2 + VÆG));
     gruppe.add(new T.Mesh(husGeo, m.hus));
     gruppe.add(kasse(x0 + 1, x1 - 1, 1, H - 1, -D / 2, -D / 2 + VÆG, m.hus));
-    // Hul i bunden til studsen og forskruningen er ikke vist; de sidder uden på huset
+    // Vandret plade i (x, −z) med huller, trukket op langs y fra y0 til y1
+    const plade = (xa: number, xc: number, za: number, zc: number, y0: number, y1: number, huller: [number, number][], mat: THREE.Material) => {
+      const f = new T.Shape();
+      f.moveTo(mm(xa), mm(-zc));
+      f.lineTo(mm(xc), mm(-zc));
+      f.lineTo(mm(xc), mm(-za));
+      f.lineTo(mm(xa), mm(-za));
+      f.closePath();
+      for (const [x, r] of huller) f.holes.push(new T.Path().absarc(mm(x), 0, mm(r), 0, 2 * Math.PI, true));
+      const g = new T.ExtrudeGeometry(f, { depth: mm(y1 - y0), bevelEnabled: false, curveSegments: 24 });
+      g.translate(0, 0, mm(y0));
+      const gr = new T.Group();
+      gr.rotation.x = -Math.PI / 2; // lokal y → verdens −z, lokal z → verdens y
+      gr.add(new T.Mesh(g, mat));
+      return gr;
+    };
+    gruppe.add(plade(x0 + xb, x1 - xb, -D / 2 + VÆG, D / 2, 0, VÆG, [[X_BÆLG, 2.5], [24, 5]], m.hus));
 
     // Trykstuds med sekskant og boring op til bælgen
     gruppe.add(lodret(X_BÆLG, [[2.5, -STUDS], [NPT, -STUDS], [NPT, -STUDS + 16], [2.5, -STUDS + 16]], m.staalSnit));
@@ -133,7 +152,7 @@ export const pressostat: Komponent = {
     gruppe.add(sek);
     gruppe.add(lodret(X_BÆLG, [[2.5, VÆG], [6, VÆG], [6, 11], [2.5, 11]], m.staalSnit)); // gennemføring over bunden
     // Rammen, bælgen står på
-    gruppe.add(kasse(x0 + VÆG, -4, 9, 11, -14, 8, m.staalSnit));
+    gruppe.add(plade(x0 + VÆG, -4, -14, 8, 9, 11, [[X_BÆLG, 2.5]], m.staalSnit));
 
     // Bælgen: foldet rør; dens top følger armen
     const bælg = new T.Group();
@@ -155,10 +174,13 @@ export const pressostat: Komponent = {
     const arm = new T.Group();
     arm.position.set(mm(X_DREJ), mm(Y_ARM + 1.5), 0);
     const armKrop = kasse(0, 50, -1.5, 1.5, -6, 6, m.staalSnit);
-    const armKant = kasse(0, 50, -1.5, 4, -6, -4.5, m.staalSnit); // armens opbukkede kant (U-profil)
-    arm.add(armKrop, armKant);
+    // Armens opbukkede kant (U-profil), skåret ud om hovedfjederen
+    arm.add(armKrop, kasse(0, 6, -1.5, 4, -6, -4.5, m.staalSnit), kasse(26, 50, -1.5, 4, -6, -4.5, m.staalSnit));
     gruppe.add(arm);
-    gruppe.add(lodret(X_DREJ, [[0.01, Y_ARM - 1], [2, Y_ARM - 1], [2, Y_ARM + 4], [0.01, Y_ARM + 4]], m.staal)); // stift (vist hel)
+    const stift = new T.Mesh(new T.CylinderGeometry(mm(2), mm(2), mm(D / 2 - VÆG + 2), 16), m.staalSnit); // drejestift fra bagvæggen
+    stift.rotation.x = Math.PI / 2;
+    stift.position.set(mm(X_DREJ), mm(Y_ARM + 1.5), mm((-D / 2 + VÆG + 2) / 2));
+    gruppe.add(stift);
     // Hovedfjederen og områdespindlen over bælgen
     const hovedfjeder = new T.Group();
     hovedfjeder.position.y = mm(Y_ARM + 3);
@@ -174,11 +196,13 @@ export const pressostat: Komponent = {
     gruppe.add(lodret(X_BÆLG, [[0.01, H], [5, H], [5, H + 4], [0.01, H + 4]], m.bronze)); // spindlens hoved
     // Differensspindel og -fjeder
     gruppe.add(lodret(X_DIFF, [[0.01, 34], [1.6, 34], [1.6, H - VÆG], [0.01, H - VÆG]], m.staalSnit));
+    const Y_DF0 = Y_ARM + 3.3; // differensfjederen hviler på armen
+    const L_DF = 50 - Y_DF0;
     const diffFjeder = new T.Group();
-    diffFjeder.position.set(mm(X_DIFF), mm(36), 0);
+    diffFjeder.position.set(mm(X_DIFF), mm(Y_DF0), 0);
     const dfLod = new T.Group();
     dfLod.rotation.x = -Math.PI / 2;
-    dfLod.add(fjeder(T, mm(3.6), mm(0.6), 0, mm(14), 7, m.fjeder, FOR));
+    dfLod.add(fjeder(T, mm(3.6), mm(0.6), 0, mm(L_DF), 8, m.fjeder, FOR));
     diffFjeder.add(dfLod);
     gruppe.add(diffFjeder);
     gruppe.add(lodret(X_DIFF, [[1.8, 50], [4.5, 50], [4.5, 52], [1.8, 52]], m.bronze));
@@ -195,8 +219,8 @@ export const pressostat: Komponent = {
     gruppe.add(kasse(35, 37, 25, 30, -7, 5, m.staalSnit)); // kontaktens fæste
     gruppe.add(kontakt);
     const vippe = new T.Group(); // springvippen over kontakten
-    vippe.position.set(mm(16), mm(44), 0);
-    vippe.add(kasse(-1, 1, -1, 9, -4, 4, m.staalSnit));
+    vippe.position.set(mm(19), mm(42), 0);
+    vippe.add(kasse(-1, 1, 0, 10, -4, 4, m.staalSnit));
     gruppe.add(vippe);
     const klemmer: THREE.Vector3[] = [];
     for (const x of [24, 30, 36]) {
@@ -219,18 +243,22 @@ export const pressostat: Komponent = {
     // Trykket stiger og falder; kontakten springer ved udkobling (åbner) og indkobling (lukker)
     let lukket = true;
     const stil = (p: number) => {
-      // p fra 0 (lavt) til 1 (højt); armen løftes en anelse, bælgen følger med
-      const løft = 1.6 * p;
-      arm.rotation.z = Math.atan2(løft, X_BÆLG - X_DREJ) * 0.9;
+      // p fra 0 (lavt) til 1 (højt). Bælgen og armen står stille og flytter sig kun, når kontakten springer
+      if (lukket && p >= 0.85) lukket = false;
+      if (!lukket && p <= 0.15) lukket = true;
+      const løft = lukket ? 0 : 1.6;
+      const vinkel = Math.atan2(løft, X_BÆLG - X_DREJ) * 0.9;
+      arm.rotation.z = vinkel;
+      const yDF = Y_DF0 + (X_DIFF - X_DREJ) * Math.tan(vinkel);
+      diffFjeder.position.y = mm(yDF);
+      diffFjeder.scale.y = (50 - yDF) / L_DF;
       const yTop = Y_ARM - 4 + løft;
       bælg.scale.y = (yTop - 11) / bH;
       stød.position.y = mm(løft);
       hovedfjeder.scale.y = (L_HF - løft) / L_HF;
       hovedfjeder.position.y = mm(Y_ARM + 3 + løft);
-      if (lukket && p >= 0.85) lukket = false;
-      if (!lukket && p <= 0.15) lukket = true;
       kontakt.rotation.z = lukket ? -0.22 : 0.18;
-      vippe.rotation.z = lukket ? 0.5 : -0.5;
+      vippe.rotation.z = lukket ? 0.4 : -0.4;
     };
     stil(0.5);
 
@@ -239,13 +267,13 @@ export const pressostat: Komponent = {
       gruppe,
       ankre: {
         ps_studs: p(X_BÆLG + NPT - 1, -STUDS + 6),
-        ps_baelg: p(X_BÆLG - 11, 16),
+        ps_baelg: p(X_BÆLG - 12, 15.5),
         ps_arm: p(X_DREJ + 30, Y_ARM + 1.5),
         ps_fjeder: p(X_BÆLG + 7.5, 38, -1.1),
         ps_omraade: p(X_BÆLG, H + 4),
         ps_diff: p(X_DIFF, H + 3),
         ps_kontakt: p(38.5, 15),
-        ps_vippe: p(16, 52),
+        ps_vippe: p(19, 44),
         ps_kabel: p(24 + 9, -4),
         ps_hus: p(x0 + 1, H / 2),
         ps_ud: klemmer[1],

@@ -32,7 +32,7 @@ const VINDUE = 0.95; // vinklen, hvor sugestudsen går ind i huset
 export const ejektor: Komponent = {
   id: 'ejektor',
   titel: 'Ejektor',
-  beskrivelse: 'Vandstrålepumpe skåret op: drivvand under tryk sprøjter ud af en dyse med stor fart, trykket falder, og stålen suger væske ind fra siden. I blanderøret og diffusoren bliver farten igen til tryk. Den har ingen bevægelige dele.',
+  beskrivelse: 'Vandstrålepumpe skåret op: drivvand under tryk sprøjter ud af en dyse med stor fart, trykket falder, og strålen suger væske ind fra siden. I blanderøret og diffusoren omsættes farten igen til tryk. Den har ingen bevægelige dele.',
   fag: 'Hydraulik og pneumatik',
   kilde: {
     titel: 'Type P20 Water Jet Suction Pump (technical datasheet)',
@@ -59,9 +59,9 @@ export const ejektor: Komponent = {
     { navn: 'Forskruning med O-ring', label: 'ej_forskruning' },
   ],
   labels: [
-    { id: 'ej_hus', lag: 'dele', gruppe: 'Ejektor', navn: 'Hus', def: 'Et T-stykke af plast. Det tåler aggressive væsker som syre og lud, fordi der ikke er metal eller bevægelige dele i kontakt med væsken.' },
+    { id: 'ej_hus', lag: 'dele', gruppe: 'Ejektor', navn: 'Hus', def: 'Et T-stykke af plast. Det tåler mange aggressive væsker, afhængigt af materialet, fordi der ikke er metal eller bevægelige dele i kontakt med væsken.' },
     { id: 'ej_dyse', lag: 'dele', gruppe: 'Ejektor', navn: 'Dyse', def: 'Dysen gør drivvandet til en stråle med stor fart. Hullets størrelse vælges efter drivtrykket og den mængde, der skal suges; dysen kan skiftes.' },
-    { id: 'ej_sug', lag: 'dele', gruppe: 'Ejektor', navn: 'Sugestuds', def: 'Her suges den væske eller gas ind, der skal flyttes eller blandes. En kontraventil i sugeledningen gør, at den hurtigere suger an.' },
+    { id: 'ej_sug', lag: 'dele', gruppe: 'Ejektor', navn: 'Sugestuds', def: 'Her suges den væske eller gas ind, der skal flyttes eller blandes. En kontraventil i sugeledningen gør, at den suger hurtigere an.' },
     { id: 'ej_blande', lag: 'dele', gruppe: 'Ejektor', navn: 'Blanderør', def: 'I det smalle rør blandes strålen med den sugede væske. Strålen afgiver noget af sin fart til den.' },
     { id: 'ej_diffusor', lag: 'dele', gruppe: 'Ejektor', navn: 'Diffusor', def: 'Røret udvider sig langsomt, så farten falder og trykket stiger igen, før blandingen løber ud.' },
     { id: 'ej_forskruning', lag: 'dele', gruppe: 'Ejektor', navn: 'Forskruninger', def: 'Ejektoren sættes ind mellem to rør med forskruninger og O-ringe, så den kan tages ud uden at skære i røret. Der bør være lige rør før og efter.' },
@@ -97,10 +97,11 @@ export const ejektor: Komponent = {
     vandret.add(drej(T, ([[R_SUG, -R_KAMMER - 2], [R_YDRE, -R_KAMMER - 2], [R_YDRE, -H_SUG + 25], [R_SUG, -H_SUG + 25]] as [number, number][]).map(([r, x]) => [mm(r), mm(x)] as [number, number]), pvc, { kile: FOR_X }));
     vandret.add(drej(T, ([[R_SUG, -H_SUG + 25], [G_R + 3, -H_SUG + 25], [G_R + 3, -H_SUG], [R_SUG, -H_SUG]] as [number, number][]).map(([r, x]) => [mm(r), mm(x)] as [number, number]), pvc, { kile: FOR_X }));
     gruppe.add(vandret);
-    // Forskruningerne i top og bund, hver med en rille til O-ringen mod huset
+    // Forskruningerne i top og bund: en muffe til røret yderst og en rille til O-ringen mod huset
     const r0 = D_RØR / 2 - 3;
-    dr([[r0, 0], [G_R + 3, 0], [G_R + 3, Y_BUND], [18, Y_BUND], [18, Y_BUND - 3], [15, Y_BUND - 3], [15, Y_BUND], [r0, Y_BUND]], pvc);
-    dr([[r0, Y_TOP], [15, Y_TOP], [15, Y_TOP + 3], [18, Y_TOP + 3], [18, Y_TOP], [G_R + 3, Y_TOP], [G_R + 3, L], [r0, L]], pvc);
+    const MUFFE = 18; // muffens dybde (antaget)
+    dr([[D_RØR / 2, 0], [G_R + 3, 0], [G_R + 3, Y_BUND], [18, Y_BUND], [18, Y_BUND - 3], [15, Y_BUND - 3], [15, Y_BUND], [r0, Y_BUND], [r0, MUFFE], [D_RØR / 2, MUFFE]], pvc);
+    dr([[r0, Y_TOP], [15, Y_TOP], [15, Y_TOP + 3], [18, Y_TOP + 3], [18, Y_TOP], [G_R + 3, Y_TOP], [G_R + 3, L], [D_RØR / 2, L], [D_RØR / 2, L - MUFFE], [r0, L - MUFFE]], pvc);
     dr([[15, Y_BUND - 3], [18, Y_BUND - 3], [18, Y_BUND], [15, Y_BUND]], m.gummi);
     dr([[15, Y_TOP], [18, Y_TOP], [18, Y_TOP + 3], [15, Y_TOP + 3]], m.gummi);
 
@@ -111,7 +112,7 @@ export const ejektor: Komponent = {
     // Strømmene: drivvand ind foroven og ud af dysen, sugevæske ind fra siden, blandingen ned og ud
     const P = (pkt: number[][]) => pkt.map(([x, y, z]) => [mm(x), mm(y), mm(z)] as [number, number, number]);
     const driv = strømbånd(T, [P([[0, L + 60, -1], [0, L, -1], [0, Y_TOP - 10, -1], [0, yDyse, -1], [0, Y_SUG - 46, -1], [0, Y_BUND + 20, -1], [0, -60, -1]])], { start: TRYKFARVER.høj, midt: TRYKFARVER.lav, slut: TRYKFARVER.midt, midtVed: 0.45, radius: mm(1.6), fart: 0.5, antal: 14, opacitet: 0.95 });
-    const sug = strømbånd(T, [-1, 1].map((s) => P([[-H_SUG - 60, Y_SUG + s * 4, -2], [-H_SUG, Y_SUG + s * 4, -2], [-R_KAMMER, Y_SUG + s * 3, -2], [-8, Y_SUG - 14, -2], [s * 3, Y_SUG - 36, -2], [s * 5, Y_BUND + 20, -2], [s * 5, -60, -2]])), { start: TRYKFARVER.lav, slut: TRYKFARVER.midt, radius: mm(1.8), fart: 0.25, antal: 10, opacitet: 0.9 });
+    const sug = strømbånd(T, [-1, 1].map((s) => P([[-H_SUG - 60, Y_SUG + s * 4, -2], [-H_SUG, Y_SUG + s * 4, -2], [-R_KAMMER, Y_SUG + s * 3, -2], [-8, Y_SUG - 14, -2], [s * 3, Y_SUG - 36, -1.2], [s * 3.5, Y_BUND + 20, -1.2], [s * 3.5, -60, -1.2]])), { start: TRYKFARVER.lav, slut: TRYKFARVER.midt, radius: mm(1.2), fart: 0.25, antal: 10, opacitet: 0.9 });
     gruppe.add(driv.gruppe, sug.gruppe);
 
     const p = (x: number, y: number, z = 0) => new T.Vector3(mm(x), mm(y), mm(z));
