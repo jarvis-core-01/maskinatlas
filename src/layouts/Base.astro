@@ -59,6 +59,12 @@ const nav = [
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline set:html={temaScript} />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    {/* Cloudflare Web Analytics: tæller sidevisninger uden cookies og uden at gemme noget hos den besøgende (se /om/).
+        Tokenet er offentligt; det står i HTML'en på hver side. Sitet står til "JS Snippet installation" i Cloudflare,
+        fordi den automatiske indsætning ikke virker for sider, som en Worker serverer. Kun i det byggede site. */}
+    {import.meta.env.PROD && (
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "392cb7ea957545b7bd662a812394a937"}'></script>
+    )}
   </head>
   <body>
     <header class="site-header">
