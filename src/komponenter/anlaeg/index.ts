@@ -2,6 +2,7 @@
 import { hydraulikanlaeg } from './hydraulikanlaeg';
 import { pumpeanlaeg } from './pumpeanlaeg';
 import { renseanlaeg } from './renseanlaeg';
+import { trykluftanlaeg } from './trykluftanlaeg';
 import type { Anlaeg } from '../typer';
 
-export const anlaeg: Anlaeg[] = [pumpeanlaeg, hydraulikanlaeg, renseanlaeg];
+export const anlaeg: Anlaeg[] = [pumpeanlaeg, hydraulikanlaeg, renseanlaeg, trykluftanlaeg];

@@ -236,6 +236,10 @@ export const stempelkompressor: Komponent = {
         luft.opdater(t);
       },
       enhedPrMm: mm(1),
+      tilslutninger: {
+        ind: { punkt: u(V / 2, sTop + 20), retning: new T.Vector3(-Math.SQRT1_2, Math.SQRT1_2, 0), dn: 25 },
+        ud: { punkt: væg(-V / 2, S_PLADE + 30, D_HP / 2 + 12), retning: new T.Vector3(1, 0, 0), dn: 15 },
+      },
     };
   },
 };
