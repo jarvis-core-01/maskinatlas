@@ -26,6 +26,8 @@ Du må kopiere, ændre og dele det, også kommercielt, når du
 
 - **Portrætfotoet** `public/img/claus.webp` og CV-oplysningerne i `src/data/profil.ts` er ikke omfattet.
   Alle rettigheder forbeholdes.
+- **Logoet** i `public/favicon.svg`, `public/favicon.ico` og `public/apple-touch-icon.png` er ikke omfattet.
+  Alle rettigheder forbeholdes.
 - **Kode fra andre**, der ligger i repoet (CoolProp i `public/coolprop/`), har sin egen licens. Den står i
   [TREDJEPART.md](TREDJEPART.md).
 
