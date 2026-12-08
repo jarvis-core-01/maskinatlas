@@ -7,6 +7,7 @@ import type * as THREE from 'three';
 import { materialer, strømbånd, TRYKFARVER } from '../dele';
 import { magnetventil } from '../magnetventil';
 import { pneumatikcylinder } from '../pneumatikcylinder';
+import { pressostat } from '../pressostat';
 import { flyt, forbind, iSkala } from '../placering';
 import { reduktionsventil } from '../reduktionsventil';
 import { sikkerhedsventil } from '../sikkerhedsventil';
@@ -20,6 +21,7 @@ const KOMP = { x: -1400, y: 450 }; // kompressorens krumtapaksel
 const RED = { x: 800, y: 1485 }; // reduktionsventilens akse (i højde med beholderens udløb)
 const MV = { x: 1800, y: 950 }; // magnetventilens bund
 const CYL = { x: 1350, y: 520 }; // cylinderens stangskulder og akse
+const PS_X = 560; // pressostatens studs på røret til reduktionsventilen
 
 export const trykluftanlaeg: Anlaeg = {
   id: 'trykluftanlaeg',
@@ -28,13 +30,14 @@ export const trykluftanlaeg: Anlaeg = {
   fag: 'Hydraulik og pneumatik',
   antaget: [
     'Opstillingen, kompressorens fundament, cylinderens stativ og rørføringen er valgt, så alle komponenter kan ses på én gang',
-    'Lufttørrer, filtre, kondensafleder, pressostat og kompressorens motor er ikke tegnet',
+    'Lufttørrer, filtre, kondensafleder og kompressorens motor er ikke tegnet; pressostaten sidder på en lille studs på røret til reduktionsventilen',
     'Sikkerhedsventilen sidder på beholderens studs med en reduktion, som ikke er tegnet; magnetventilen er vist i den stilling, hvor cylinderen kører ud',
   ],
   labels: [
     { id: 'komp', lag: 'dele', komponent: 'stempelkompressor', navn: 'Kompressor', def: 'Kompressoren suger luft ind og presser den op i to trin. Den starter og stopper efter trykket i beholderen.' },
     { id: 'beholder', lag: 'dele', komponent: 'trykluftbeholder', navn: 'Trykluftbeholder', def: 'Beholderen udjævner forbruget, så kompressoren ikke starter og stopper hele tiden. Kondensvandet samles i bunden og skal drænes.' },
     { id: 'sikker', lag: 'dele', komponent: 'sikkerhedsventil', navn: 'Sikkerhedsventil', def: 'Åbner, hvis trykket i beholderen når det højeste tilladte, fx hvis kompressoren ikke stopper.' },
+    { id: 'pressostat', lag: 'dele', komponent: 'pressostat', navn: 'Pressostat', def: 'Måler trykket på røret fra beholderen. Den starter kompressoren, når trykket er faldet til indkoblingstrykket, og stopper den ved udkoblingstrykket.' },
     { id: 'red', lag: 'dele', komponent: 'reduktionsventil', navn: 'Reduktionsventil', def: 'Sænker trykket fra beholderen til det tryk, cylinderen skal bruge, og holder det konstant.' },
     { id: 'mv', lag: 'dele', komponent: 'magnetventil', navn: 'Magnetventil', def: 'Sender trykluft til den ene side af cylinderen og lader den anden side blæse ud. Styringen skifter den med et elektrisk signal.' },
     { id: 'cyl', lag: 'dele', komponent: 'pneumatikcylinder', navn: 'Cylinder', def: 'Omsætter trykluften til en bevægelse frem og tilbage. Kraften er trykket gange stemplets areal.' },
@@ -67,6 +70,10 @@ export const trykluftanlaeg: Anlaeg = {
     const sv = sikkerhedsventil.byg(T);
     forbind(T, sv, 'ind', beh.tilslutninger!.sikker, { lokal: op, verden: op }, S);
     gruppe.add(sv.gruppe);
+    // Pressostaten på en studs oven på røret mellem beholderen og reduktionsventilen
+    const ps = pressostat.byg(T);
+    forbind(T, ps, 'tryk', { punkt: v(PS_X, RED.y + 18), retning: new T.Vector3(0, 1, 0), dn: 8 }, { lokal: new T.Vector3(0, 0, 1), verden: new T.Vector3(0, 0, 1) }, S);
+    gruppe.add(ps.gruppe);
     // Reduktionsventilen i højde med beholderens udløb
     const red = reduktionsventil.byg(T);
     iSkala(T, red, S);
@@ -114,6 +121,7 @@ export const trykluftanlaeg: Anlaeg = {
       komp: komp.ankre.st_lp.clone(),
       beholder: beh.ankre.tb_kappe.clone(),
       sikker: sv.ankre.si_fjeder.clone(),
+      pressostat: ps.ankre.ps_hus.clone(),
       red: red.ankre.rv_fjeder.clone(),
       mv: mv.ankre.mv_pilot.clone(),
       cyl: cyl.ankre.pn_stempel.clone(),
@@ -121,7 +129,7 @@ export const trykluftanlaeg: Anlaeg = {
       trykluftlaek: v(rt.ud.punkt.x / S + 120, 1200),
       normalliter: komp.ankre.normalliter.clone(),
     };
-    const modeller = [komp, beh, sv, red, mv, cyl];
+    const modeller = [komp, beh, sv, ps, red, mv, cyl];
     return {
       gruppe,
       ankre,
