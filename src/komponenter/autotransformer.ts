@@ -22,7 +22,8 @@ const D_AKSEL = 6;
 const L_AKSEL = 20;
 // Antaget
 const KERNE = { ri: 25, ro: 50, y0: 10, y1: 72 };
-const VIK = { ri: 22, ro: D / 2, y0: 6, y1: 76, t: 1.2, rund: 4 };
+const D_TRÅD = 1.1;
+const VIK = { ri: 22, ro: D / 2 - D_TRÅD, y0: 6, y1: 76, t: 1.2, rund: 4 }; // trådene på ydersiden når ud til diameteren
 const N_VIND = 120; // tæt på indersiden, med mellemrum på ydersiden
 const BANE = { ri: 34, ro: 44 };
 const R_BØRSTE = (BANE.ri + BANE.ro) / 2;
@@ -48,6 +49,7 @@ export const autotransformer: Komponent = {
       'Kernens, viklingens, isoleringens og navets indre mål og antallet af vindinger er antaget; kun ydermålene er fra tegningen',
       'Kontaktbanen, børsteholderen og fjederen er tegnet efter den almindelige opbygning af en variotransformer, ikke efter databladet',
       'Armen drejer i en bue med anslag i begge ender',
+      'Bundskiven, navet og klemrækkens beslag, ører og klemmer er tegnet efter billedet med antagne mål',
     ],
     stykliste: 'Billedet, måltegningen og diagrammet',
   },
@@ -135,7 +137,7 @@ export const autotransformer: Komponent = {
     lodret(ringProfil(vikIndre, rundRekt(KERNE.ri, KERNE.ro, KERNE.y0, KERNE.y1, 0.5)), isolering);
     lodret(ringProfil(rundRekt(VIK.ri, VIK.ro, VIK.y0, VIK.y1, VIK.rund), vikIndre), kobber, gruppe, 96);
     // Trådene: radiale på oversiden og lodrette på ydersiden; tætte inderst, med mellemrum yderst
-    const dTråd = 1.1;
+    const dTråd = D_TRÅD;
     const trådTop = new T.InstancedMesh(new T.BoxGeometry(mm(VIK.ro - VIK.rund - 31), mm(dTråd), mm(dTråd)), kobber, N_VIND);
     const trådSide = new T.InstancedMesh(new T.BoxGeometry(mm(dTråd), mm(VIK.y1 - VIK.y0 - 2 * VIK.rund), mm(dTråd)), kobber, N_VIND);
     const m4 = new T.Matrix4();
@@ -178,7 +180,7 @@ export const autotransformer: Komponent = {
     armMøtrik.rotation.x = -Math.PI / 2;
     armMøtrik.add(sekskant(T, mm(5.8), mm(yArm + 5), mm(yArm + 8), stålHel, mm(D_AKSEL / 2)));
     arm.add(armMøtrik);
-    kasse(6, R_BØRSTE - 6, yArm, yArm + 4, -6, 6, sortHel, arm); // selve armen
+    kasse(6, R_BØRSTE - 7, yArm, yArm + 4, -6, 6, sortHel, arm); // selve armen, ind til holderen
     // Børsteholderen af messing med kulbørsten og fjederen
     kasse(R_BØRSTE - 7, R_BØRSTE + 7, yBane + 0.5, yArm + 10, -6, -5, messingHel, arm);
     kasse(R_BØRSTE - 7, R_BØRSTE + 7, yBane + 0.5, yArm + 10, 5, 6, messingHel, arm);
@@ -189,13 +191,13 @@ export const autotransformer: Komponent = {
     const fjederG = new T.Group();
     fjederG.rotation.x = -Math.PI / 2;
     fjederG.position.x = mm(R_BØRSTE);
-    fjederG.add(fjeder(T, mm(3.2), mm(0.45), mm(yBane + 9), mm(yArm + 10), 5, stålHel));
+    fjederG.add(fjeder(T, mm(3.2), mm(0.45), mm(yBane + 9), mm(yArm + 10), 3, stålHel));
     arm.add(fjederG);
 
     // Klemrækken med tre klemmer på siden, hel
     const yK0 = VIK.y1 - 2 - 22;
     const yK1 = VIK.y1 - 2;
-    kasse(-G, -VIK.ro + 1, yK0, yK1, -H_KLEM / 2, H_KLEM / 2, sortHel); // beslaget ind til viklingen
+    kasse(-G, -D / 2, yK0, yK1, -H_KLEM / 2, H_KLEM / 2, sortHel); // beslaget ind til viklingens tråde
     kasse(-A + 3, -G, yK0, yK1, -H_KLEM / 2, H_KLEM / 2, sortHel);
     for (const s of [-1, 1]) {
       kasse(-G - 3, -G, yK0 + 4, yK1 - 4, s > 0 ? H_KLEM / 2 : -HUL_KLEM / 2 - 3.5, s > 0 ? HUL_KLEM / 2 + 3.5 : -H_KLEM / 2, sortHel); // ørerne
@@ -257,7 +259,7 @@ export const autotransformer: Komponent = {
         vt_klemmer: p(-A, yK1 - 4, -13),
         vt_U1: p(-A - 2, (yK0 + yK1) / 2, 13),
         vt_U2: ankerU2,
-        vt_I2: p(-A - 2, yK0 + 4, 0),
+        vt_I2: p(-A - 2, (yK0 + yK1) / 2, 0),
         vt_flux: p(rF * Math.cos(1.7), yF, -rF * Math.sin(1.7)),
       },
       lagObjekter: { effekt: [flux.gruppe] },
