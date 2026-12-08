@@ -210,7 +210,10 @@ export const roegroerskedel: Komponent = {
     const træk2: [number, number][] = Y_2.flatMap((y) => [0, 1, 2, 3, 4].map((k) => [søjle(k), y] as [number, number]));
     const træk3: [number, number][] = Y_3.flatMap((y) => [0, 1, 2, 3, 4, 5].map((k) => [søjle(k), y] as [number, number]).filter(([z]) => inden(z, y)));
 
-    // Kappen: ringe langs x, med en åbning under hver top- og bundstuds (på bagsiden af studsens snit, z < 0)
+    // Kappen, isoleringen og beklædningen: ringe langs x med en åbning under hver top- og bundstuds, på den halvdel
+    // af studsen, der står tilbage (z < 0), og en millimeter forbi snittet, så studsens snitflade ikke flimrer mod
+    // ringens. Åbningerne er firkantede (studsens bredde på langs og på tværs); hjørnerne ved siden af den runde studs
+    // ligger skjult under afdækningen på toppen.
     const vinduer = [
       { x: X_EL, rx: EL.ro, rz: EL.ro, op: true },
       { x: X_WR, rx: NIV.ro, rz: NIV.ro, op: true },
@@ -233,15 +236,19 @@ export const roegroerskedel: Komponent = {
       const yd = Array.from({ length: n + 1 }, (_, i) => til + (l * i) / n);
       return new T.Shape([...yd.map((a) => new T.Vector2(mm(r1 * Math.cos(a)), mm(r1 * Math.sin(a)))), ...yd.reverse().map((a) => new T.Vector2(mm(r0 * Math.cos(a)), mm(r0 * Math.sin(a))))]);
     };
-    const xs = [X_FP, X_BP + T_PLADE, ...vinduer.flatMap((v) => [v.x - v.rx, v.x + v.rx])].sort((a, b) => a - b);
-    for (let i = 0; i < xs.length - 1; i++) {
-      const [a, b] = [xs[i], xs[i + 1]];
-      const v = vinduer.find((w) => w.x - w.rx <= a && b <= w.x + w.rx);
-      const d = v ? Math.asin(v.rz / R_I) : 0;
-      // Formens u = −z: åbningen for z < 0 er u > 0, dvs. vinklerne lige til højre for lodret
-      const f = !v ? ringForm(R_I, R_Y) : v.op ? ringForm(R_I, R_Y, Math.PI / 2 - d, Math.PI / 2) : ringForm(R_I, R_Y, -Math.PI / 2, -Math.PI / 2 + d);
-      opX(f, a, b, stål);
-    }
+    const ringMedÅbninger = (r0: number, r1: number, x0: number, x1: number, mat: THREE.Material) => {
+      const xs = [x0, x1, ...vinduer.flatMap((v) => [v.x - v.rx, v.x + v.rx])].sort((a, b) => a - b);
+      for (let i = 0; i < xs.length - 1; i++) {
+        const [a, b] = [xs[i], xs[i + 1]];
+        const v = vinduer.find((w) => w.x - w.rx <= a && b <= w.x + w.rx);
+        // Formens u = −z: åbningen fra z = −rz til z = +1 er u fra −1 til rz, dvs. vinklerne omkring lodret
+        const d = v ? Math.asin(v.rz / r0) : 0;
+        const e = Math.asin(1 / r0);
+        const f = !v ? ringForm(r0, r1) : v.op ? ringForm(r0, r1, Math.PI / 2 - d, Math.PI / 2 + e) : ringForm(r0, r1, -Math.PI / 2 - e, -Math.PI / 2 + d);
+        opX(f, a, b, mat);
+      }
+    };
+    ringMedÅbninger(R_I, R_Y, X_FP, X_BP + T_PLADE, stål);
     // Rørpladerne
     const forPlade = skive(R_I);
     forPlade.holes.push(hul(Z_FLAMME, Y_FLAMME, R_FLAMME_I), ...[...træk2, ...træk3].map(([z, y]) => hul(z, y, R_RØR)));
@@ -319,8 +326,8 @@ export const roegroerskedel: Komponent = {
     langsX([[R_AGA_I, X_KASSE], [R_AGA_I + 8, X_KASSE], [R_AGA_I + 8, X_AGA_ENDE - 15], [R_AGA_I + 64, X_AGA_ENDE - 15], [R_AGA_I + 64, X_AGA_ENDE], [R_AGA_I, X_AGA_ENDE]], mB.staalSnit, Y_AGA, Z_AGA);
 
     // Isoleringen og beklædningen: rundt om kappen og som skiver foran og bagpå
-    langsX([[R_Y, X_FP], [R_BEKL - 3, X_FP], [R_BEKL - 3, X_BP + T_PLADE], [R_Y, X_BP + T_PLADE]], isolering);
-    langsX([[R_BEKL - 3, 0], [R_BEKL, 0], [R_BEKL, L_BEKL], [R_BEKL - 3, L_BEKL]], bekl);
+    ringMedÅbninger(R_Y, R_BEKL - 3, X_FP, X_BP + T_PLADE, isolering);
+    ringMedÅbninger(R_BEKL - 3, R_BEKL, 0, L_BEKL, bekl);
     const forSkive = () => {
       const f = skive(R_BEKL - 3);
       f.holes.push(polyHul(dYder), hul(Z_FLAMME, Y_FLAMME, R_BNA));
@@ -335,10 +342,32 @@ export const roegroerskedel: Komponent = {
     };
     opX(bagSkive(), X_BP + T_PLADE, L_BEKL - 3, isolering);
     opX(bagSkive(), L_BEKL - 3, L_BEKL, bekl);
-    // Afdækningen på toppen (KAB), som studsene går igennem
-    const yBakke = Math.sqrt((R_BEKL + 1) ** 2 - 250 ** 2);
-    const aBakke = Math.atan2(yBakke, 250);
-    opX(polyForm([[-250, Y_BAKKE], [250, Y_BAKKE], ...bue(0, 0, R_BEKL + 1, aBakke, Math.PI - aBakke, 16)]), 140, X_BP, mørk);
+    // Afdækningen på toppen (KAB): en hul kasse af plade over studsene. Topladen har et hul til den halvdel af hver
+    // studs, der står tilbage efter snittet (z < 0); resten af pladen er ikke skåret og dækker den bortskårne halvdel.
+    const T_KAB = 3;
+    const B_KAB = 250; // halv bredde
+    const yBakke = Math.sqrt((R_BEKL + 1) ** 2 - B_KAB ** 2);
+    const aBakke = Math.atan2(yBakke, B_KAB);
+    const X_KAB0 = 140;
+    const X_KAB1 = X_BP;
+    const endePlade = () => polyForm([[-B_KAB, Y_BAKKE - T_KAB], [B_KAB, Y_BAKKE - T_KAB], ...bue(0, 0, R_BEKL + 1, aBakke, Math.PI - aBakke, 16)]);
+    opX(endePlade(), X_KAB0, X_KAB0 + T_KAB, mørk);
+    opX(endePlade(), X_KAB1 - T_KAB, X_KAB1, mørk);
+    opX(polyForm([[-B_KAB, yBakke], [-B_KAB + T_KAB, Math.sqrt((R_BEKL + 1) ** 2 - (B_KAB - T_KAB) ** 2)], [-B_KAB + T_KAB, Y_BAKKE - T_KAB], [-B_KAB, Y_BAKKE - T_KAB]]), X_KAB0 + T_KAB, X_KAB1 - T_KAB, mørk);
+    // Topladen ligger vandret og er trukket op langs y: formens (s, t) = (x, −z)
+    const top = new T.Shape([new T.Vector2(mm(X_KAB0), mm(-B_KAB)), new T.Vector2(mm(X_KAB1), mm(-B_KAB)), new T.Vector2(mm(X_KAB1), mm(B_KAB)), new T.Vector2(mm(X_KAB0), mm(B_KAB))]);
+    for (const v of vinduer.filter((w) => w.op)) {
+      const pkt = [new T.Vector2(mm(v.x + v.rx), mm(-1)), ...Array.from({ length: 25 }, (_, i) => {
+        const a = (Math.PI * i) / 24;
+        return new T.Vector2(mm(v.x + v.rx * Math.cos(a)), mm(v.rz * Math.sin(a)));
+      }), new T.Vector2(mm(v.x - v.rx), mm(-1))];
+      top.holes.push(new T.Path(pkt));
+    }
+    const topGeo = new T.ExtrudeGeometry(modUret(T, top, 24), { depth: mm(T_KAB), bevelEnabled: false });
+    const topPlade = new T.Mesh(topGeo, mørk);
+    topPlade.rotation.x = -Math.PI / 2; // dybden → y, formens t → −z
+    topPlade.position.y = mm(Y_BAKKE - T_KAB);
+    G.add(topPlade);
 
     // Fodrammen: to sadler og den bageste skinne (den forreste er i den bortskårne halvdel)
     const xRamme = X_RAMME - DØR;
