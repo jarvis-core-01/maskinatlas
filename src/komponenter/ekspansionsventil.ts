@@ -32,7 +32,7 @@ const VINKEL = (25 * Math.PI) / 180; // spindlens hældning
 export const ekspansionsventil: Komponent = {
   id: 'ekspansionsventil',
   titel: 'Ekspansionsventil',
-  beskrivelse: 'Termostatisk ekspansionsventil skåret op: føleren på fordamperens udløb styrer trykket over membranen, og membranen åbner dysen, så der sprøjtes præcis så meget flydende kølemiddel ind i fordamperen, at dampen ud af den er let overhedet.',
+  beskrivelse: 'Termostatisk ekspansionsventil skåret op: føleren på fordamperens udløb styrer trykket over membranen, og membranen åbner for dysen, så der sprøjtes præcis så meget flydende kølemiddel ind i fordamperen, at dampen fra fordamperen er let overhedet.',
   fag: 'Køleteknik',
   kilde: {
     titel: 'Thermostatic expansion valve, type T 2 and TE 2 (data sheet)',
@@ -49,6 +49,7 @@ export const ekspansionsventil: Komponent = {
     antaget: [
       'Husets, elementets, stiftens, fjederens og dysens størrelser er målt på snittet og tegningen med flare × flare',
       'Kanalerne i huset er tegnet efter snittets forhold; trykudligningen er lagt bagpå',
+      'Flare-gevindenes diametre er standardmålene for tommemålene i databladet',
       'Kapillarrøret er kortet af og vist med nogle vindinger over ventilen som på tegningen',
       'Stiftens og keglens bevægelse er gjort større i animationen, så den kan ses',
     ],
@@ -66,13 +67,13 @@ export const ekspansionsventil: Komponent = {
     { navn: 'Tilslutning til ekstern trykudligning', label: 'ev_udligning' },
   ],
   labels: [
-    { id: 'ev_element', lag: 'dele', gruppe: 'Ekspansionsventil', navn: 'Termostatisk element', def: 'Over membranen er der samme tryk som i føleren; under den er fordampertrykket. Bliver dampen ud af fordamperen varmere, stiger trykket over membranen, og den trykker stiften ned.' },
+    { id: 'ev_element', lag: 'dele', gruppe: 'Ekspansionsventil', navn: 'Termostatisk element', def: 'Over membranen er der samme tryk som i føleren; under den er fordampertrykket. Bliver dampen fra fordamperen varmere, stiger trykket over membranen, og den trykker stiften ned.' },
     { id: 'ev_foeler', lag: 'dele', gruppe: 'Ekspansionsventil', navn: 'Føler', def: 'Føleren spændes fast på røret fra fordamperen og er fyldt med et kølemiddel. Dens tryk følger temperaturen på røret og sendes gennem kapillarrøret til elementet.' },
     { id: 'ev_stift', lag: 'dele', gruppe: 'Ekspansionsventil', navn: 'Trykstift', def: 'Stiften fører membranens bevægelse ned gennem huset til keglen i dysen.' },
-    { id: 'ev_fjeder', lag: 'dele', gruppe: 'Ekspansionsventil', navn: 'Overhedningsfjeder', def: 'Fjederen presser membranen op og holder ventilen lukket, til trykket fra føleren er større end fordampertrykket plus fjederkraften. Forskellen svarer til overhedningen.' },
-    { id: 'ev_spindel', lag: 'dele', gruppe: 'Ekspansionsventil', navn: 'Overhedningsspindel', def: 'Med spindlen under hætten spændes fjederen. Strammere fjeder giver større overhedning og mindre indsprøjtning.' },
+    { id: 'ev_fjeder', lag: 'dele', gruppe: 'Ekspansionsventil', navn: 'Overhedningsfjeder', def: 'Fjederen presser membranen op og holder ventilen lukket, til trykket fra føleren er større end fordampertrykket plus fjedertrykket. Den forskel, fjederen skaber, afgør overhedningen.' },
+    { id: 'ev_spindel', lag: 'dele', gruppe: 'Ekspansionsventil', navn: 'Overhedningsspindel', def: 'Med spindlen under hætten spændes fjederen. En strammere fjeder giver større overhedning og mindre indsprøjtning.' },
     { id: 'ev_dyse', lag: 'dele', gruppe: 'Ekspansionsventil', navn: 'Udskiftelig dyse', def: 'Dysen bestemmer ventilens kapacitet og kan skiftes. Keglen trykkes op i sædet af en lille fjeder og åbnes af stiften ovenfra. Et filter i indløbet holder snavs ude.' },
-    { id: 'ev_hus', lag: 'dele', gruppe: 'Ekspansionsventil', navn: 'Ventilhus', def: 'Huset af messing har flare-tilslutninger: flydende kølemiddel ind forneden og en blanding af væske og damp ud til siden.' },
+    { id: 'ev_hus', lag: 'dele', gruppe: 'Ekspansionsventil', navn: 'Ventilhus', def: 'Huset har flare-tilslutninger: flydende kølemiddel ind forneden og en blanding af væske og damp ud til siden.' },
     { id: 'ev_udligning', lag: 'dele', gruppe: 'Ekspansionsventil', navn: 'Ekstern trykudligning', def: 'Et tyndt rør fra fordamperens udløb fører trykket dér ind under membranen. Det bruges, når der er stort tryktab i fordamperen, fx med en fordeler.' },
     { id: 'drovling', lag: 'tryk', begreb: 'drovling' },
     { id: 'ev_overhedning', lag: 'tryk', navn: 'Overhedning', def: 'Forskellen mellem dampens temperatur ud af fordamperen og kogepunktet ved fordampertrykket. Ventilen holder overhedningen lille, så fordamperen udnyttes, uden at der kommer væske med til kompressoren.' },
@@ -148,25 +149,35 @@ export const ekspansionsventil: Komponent = {
     const spAkse = new T.Group();
     spAkse.rotation.y = Math.PI / 2;
     spindelGr.add(spAkse);
-    const drS = (pkt: [number, number][], mat: THREE.Material) => spAkse.add(drej(T, pkt.map(([r, s]) => [mm(r), mm(s)] as [number, number]), mat, { kile: FOR_X }));
-    drS([[3.3, 4], [8.5, 4], [8.5, 22], [3.3, 22]], messing); // bossen
-    drS([[0.01, 1.5], [3.2, 1.5], [3.2, 26], [0.01, 26]], m.staalSnit); // spindlen
-    const hætte = sekskant(T, mm(11.5), mm(20), mm(33), messing, mm(8.6));
-    spAkse.add(hætte);
+    const drS = (pkt: [number, number][], mat: THREE.Material, kile: Kile | null = FOR_X) =>
+      spAkse.add(drej(T, pkt.map(([r, s]) => [mm(r), mm(s)] as [number, number]), mat, kile ? { kile } : {}));
+    // Hættens yderste hjørne ligger i databladets afstand fra ventilens akse
+    const S_ENDE = (X_SPINDEL + SP0[0] - 11.5 * Math.sin(VINKEL)) / Math.cos(VINKEL);
+    drS([[3.3, 4], [8.5, 4], [8.5, S_ENDE - 7], [3.3, S_ENDE - 7]], messing, null); // bossen (skåret som blokken)
+    drS([[0.01, 0.3], [3.2, 0.3], [3.2, S_ENDE - 2], [0.01, S_ENDE - 2]], m.staalSnit); // spindlen: spidsen hviler på fjedersædet
+    spAkse.add(sekskant(T, mm(11.5), mm(S_ENDE - 9), mm(S_ENDE - 1.5), messing, mm(8.6))); // hætten
+    spAkse.add(sekskant(T, mm(11.5), mm(S_ENDE - 1.5), mm(S_ENDE), messing)); // hættens bund
     gruppe.add(spindelGr);
+    // Kilen mellem blokkens side og bossens endeflade over boringen
+    const hjørne: [number, number] = [SP0[0] + 4 * dS[0] - 8.5 * nS[0], SP0[1] + 4 * dS[1] - 8.5 * nS[1]];
+    const nedeHjørne: [number, number] = [SP0[0] + 4 * dS[0] + 8.5 * nS[0], SP0[1] + 4 * dS[1] + 8.5 * nS[1]];
+    const yFlade = hjørne[1] + ((-R_HUS - hjørne[0]) / (nedeHjørne[0] - hjørne[0])) * (nedeHjørne[1] - hjørne[1]);
+    const yTop = hjørne[1] + ((-R_HUS - hjørne[0]) / -dS[0]) * -dS[1];
+    gruppe.add(side(form([[-R_HUS, yFlade], hjørne, [-R_HUS, yTop]]), -9, 2, messing));
     // Trykudligningen bagpå i højde med fjederkammeret
     const udlGr = new T.Group();
     udlGr.position.y = mm(14);
     const udlLod = new T.Group();
     udlLod.rotation.y = Math.PI; // lokal z → verdens −z
     udlGr.add(udlLod);
-    udlLod.add(drej(T, ([[1.6, 7], [R_UDL, 7], [R_UDL, 25], [1.6, 25]] as [number, number][]).map(([r, z]) => [mm(r), mm(z)] as [number, number]), messing));
+    udlLod.add(drej(T, ([[1.6, R_HUS], [R_UDL, R_HUS], [R_UDL, 25], [1.6, 25]] as [number, number][]).map(([r, z]) => [mm(r), mm(z)] as [number, number]), messing));
     gruppe.add(udlGr);
 
     // Elementet: hus forneden med flange, membranen og låget med kuplen, hvor kapillarrøret går ud
     dr([[9.5, Y_HUS1], [R_ELEMENT, Y_HUS1], [R_ELEMENT, Y_MEMBRAN], [R_ELEMENT - 3, Y_MEMBRAN], [R_ELEMENT - 3, Y_HUS1 + 0.6], [9.5, Y_HUS1 + 0.6]], m.staalSnit);
     // Membranen er spændt fast i kanten og bøjer: midten følger trykpladen
-    const membran = dr([[0.01, Y_MEMBRAN], [R_ELEMENT - 0.5, Y_MEMBRAN], [R_ELEMENT - 0.5, Y_MEMBRAN + 0.4], [0.01, Y_MEMBRAN + 0.4]], m.alu);
+    const mR = [0.01, 4, 7, 10, 13, 16, 19, R_ELEMENT - 0.5];
+    const membran = dr([...mR.map((r) => [r, Y_MEMBRAN] as [number, number]), ...[...mR].reverse().map((r) => [r, Y_MEMBRAN + 0.4] as [number, number])], m.alu);
     const mDele = (membran.children as THREE.Mesh[]).map((mesh) => {
       const pos = mesh.geometry.attributes.position as THREE.BufferAttribute;
       return { pos, z0: Float32Array.from({ length: pos.count }, (_, i) => pos.getZ(i)) };
@@ -202,14 +213,14 @@ export const ekspansionsventil: Komponent = {
     kLod.rotation.x = -Math.PI / 2;
     kegle.add(kLod);
     dr([[0.01, Y_SÆDE - 0.6], [2.2, Y_SÆDE - 2.8], [2.2, -10], [0.01, -10]], m.keramik, kLod); // keglen: lukket rører den sædets underkant
-    // Overhedningsfjederen mellem fjedersædet og trykpladen; fjedersædet støttes af spindlen
-    dr([[1.6, 8], [7.2, 8], [7.2, 9], [1.6, 9]], m.staalSnit); // fjedersæde
+    // Overhedningsfjederen mellem fjedersædet og trykpladen; sædet hviler på kammerets bund og spindlens spids
+    dr([[1.6, 6], [7.2, 6], [7.2, 7], [1.6, 7]], m.staalSnit); // fjedersæde
     const ovFjeder = new T.Group();
-    ovFjeder.position.y = mm(9);
+    ovFjeder.position.y = mm(7);
     const ofLod = new T.Group();
     ofLod.rotation.x = -Math.PI / 2;
     ovFjeder.add(ofLod);
-    const L_OF = Y_MEMBRAN - 0.9 - 9;
+    const L_OF = Y_MEMBRAN - 0.9 - 7;
     ofLod.add(fjeder(T, mm(5), mm(0.6), mm(0.6), mm(L_OF - 0.6), 5, m.fjeder, FOR));
     gruppe.add(ovFjeder);
     // Dysen: holderen i boringen med sædet foroven og bunden med hul, lukkefjederen under keglen og filteret
@@ -220,9 +231,9 @@ export const ekspansionsventil: Komponent = {
     const lfLod = new T.Group();
     lfLod.rotation.x = -Math.PI / 2;
     lukFjeder.add(lfLod);
-    lfLod.add(fjeder(T, mm(3), mm(0.4), mm(0.4), mm(5.6), 4, m.fjeder, FOR));
+    lfLod.add(fjeder(T, mm(1.8), mm(0.4), mm(0.4), mm(5.6), 4, m.fjeder, FOR)); // under keglens bund
     gruppe.add(lukFjeder);
-    dr([[2.5, -18.5], [4, -18.5], [4, -27], [0.01, -30], [0.01, -29], [3, -26.5], [3, -18.5]], rødt); // filter (kegle af net)
+    dr([[2.3, -18.5], [3.8, -18.5], [3.8, -27], [0.01, -30], [0.01, -29], [2.8, -26.5], [2.8, -18.5]], rødt); // filter (kegle af net)
 
     // Føleren og kapillarrøret (hele): vindinger over ventilen og videre til føleren til venstre
     const X_FØLER = -80;
@@ -241,9 +252,9 @@ export const ekspansionsventil: Komponent = {
     // Kølemidlet: ind forneden gennem filteret, op om keglen, gennem dysen og ud til højre
     const P = (pkt: number[][]) => pkt.map(([x, y, z]) => [mm(x), mm(y), mm(z)] as [number, number, number]);
     const middel = strømbånd(T, [P([
-      [0, -H_IND - 25, -0.8], [0, -H_IND, -0.8], [0, -24, -0.8], [0, -17, -0.8], [0, -13, -1.4], [0, Y_SÆDE - 4.5, -3.3], [0, Y_SÆDE - 1.4, -1],
+      [0, -H_IND - 25, -0.8], [0, -H_IND, -0.8], [0, -24, -0.8], [0, -17, -0.8], [0, -13, -0.6], [0, Y_SÆDE - 4.5, -3.3], [0, Y_SÆDE - 1.4, -1],
       [0, Y_SÆDE + 0.5, -1], [3, 1, -2], [12, 0, -2], [X_UD, 0, -2], [X_UD + 25, 0, -2],
-    ])], { start: TRYKFARVER.høj, slut: TRYKFARVER.lav, midtVed: 0.5, radius: mm(0.5), fart: 0.2, antal: 12, opacitet: 0.9 });
+    ])], { start: TRYKFARVER.høj, slut: TRYKFARVER.lav, midtVed: 0.5, radius: mm(0.35), fart: 0.2, antal: 12, opacitet: 0.9 });
     gruppe.add(middel.gruppe);
 
     // Stillingen: overhedningen svinger lidt, og keglen åbner tilsvarende (løftet er gjort større)
@@ -254,7 +265,7 @@ export const ekspansionsventil: Komponent = {
       ovFjeder.scale.y = (L_OF - løft) / L_OF;
       lukFjeder.scale.y = (5.6 + 0.4 - løft) / (5.6 + 0.4);
     };
-    stil(0.3);
+    stil(1.4);
 
     const p = (x: number, y: number, z = 0) => new T.Vector3(mm(x), mm(y), mm(z));
     return {
@@ -263,8 +274,8 @@ export const ekspansionsventil: Komponent = {
         ev_element: p(R_ELEMENT - 6, Y_MEMBRAN + 2.8),
         ev_foeler: p(X_FØLER + FØLER_D / 2, -12, -10),
         ev_stift: p(0, 12),
-        ev_fjeder: p(-5, 14.4),
-        ev_spindel: p(SP0[0] + 24 * dS[0], SP0[1] + 24 * dS[1]),
+        ev_fjeder: p(-5, 8.6),
+        ev_spindel: p(SP0[0] + 14 * dS[0], SP0[1] + 14 * dS[1]),
         ev_dyse: p(4.9, -11),
         ev_hus: p(-R_HUS + 1, -14),
         ev_udligning: p(0, 14 + R_UDL, -20),
@@ -275,7 +286,7 @@ export const ekspansionsventil: Komponent = {
       lagObjekter: { tryk: [middel.gruppe] },
       kamera: { position: [-0.2, 0.5, 2.35], mål: [-0.28, 0.0, 0] },
       opdater(t) {
-        stil(0.35 + 0.3 * Math.sin(t * 0.8));
+        stil(1.4 + 1.2 * Math.sin(t * 0.8)); // gjort større end i virkeligheden
         middel.opdater(t);
       },
       enhedPrMm: mm(1),
