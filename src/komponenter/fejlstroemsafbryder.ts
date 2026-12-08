@@ -79,7 +79,7 @@ export const fejlstroemsafbryder: Komponent = {
     { id: 'rc_hus', lag: 'dele', gruppe: 'Fejlstrømsafbryder', navn: 'Hus', def: 'Huset af isolerende kunststof er to moduler bredt og har en pol i hver halvdel. Fronten stikker ud gennem afdækningen i tavlen.' },
     { id: 'rc_klemme', lag: 'dele', gruppe: 'Fejlstrømsafbryder', navn: 'Klemmer', def: 'Fasen og nullen tilsluttes i hver sin klemme foroven og forneden. Nullen skal også gå gennem afbryderen, ellers kan den ikke måle forskellen.' },
     { id: 'rc_kerne', lag: 'dele', gruppe: 'Fejlstrømsafbryder', navn: 'Ringkerne', def: 'Fase og nul går begge gennem ringkernen. Er strømmene lige store, ophæver deres magnetfelter hinanden. Løber noget af strømmen til jord, bliver der et magnetfelt i kernen, og viklingen giver en spænding.' },
-    { id: 'rc_relae', lag: 'dele', gruppe: 'Fejlstrømsafbryder', navn: 'Udløserelæ', def: 'En permanent magnet holder ankeret. Strømmen fra viklingen svækker magnetens felt, så en fjeder trækker ankeret op og slår låsen fri. Relæet bruger kun energien fra fejlstrømmen, så det virker også uden nul.' },
+    { id: 'rc_relae', lag: 'dele', gruppe: 'Fejlstrømsafbryder', navn: 'Udløserelæ', def: 'En permanent magnet holder ankeret. Strømmen fra viklingen svækker magnetens felt, så en fjeder trækker ankeret op og slår låsen fri. Relæet bruger kun energien fra fejlstrømmen og virker derfor uden hjælpespænding, også hvis nullen er afbrudt.' },
     { id: 'rc_kontakt', lag: 'dele', gruppe: 'Fejlstrømsafbryder', navn: 'Kontakter', def: 'Hver pol har en fast og en bevægelig kontakt. Begge poler åbner samtidig, så både fase og nul bliver afbrudt.' },
     { id: 'rc_greb', lag: 'dele', gruppe: 'Fejlstrømsafbryder', navn: 'Greb og mekanisme', def: 'Med grebet slås afbryderen til. Når relæet slår låsen fri, åbner fjedrene kontakterne, og grebet går ned, også hvis det holdes oppe.' },
     { id: 'rc_test', lag: 'dele', gruppe: 'Fejlstrømsafbryder', navn: 'Testknap', def: 'Knappen sender en lille strøm gennem en modstand uden om ringkernen. Det ligner en fejlstrøm, og afbryderen skal slå fra. Den bør prøves jævnligt.' },
@@ -223,7 +223,7 @@ export const fejlstroemsafbryder: Komponent = {
     const anker = new T.Group();
     gruppe.add(anker);
     kasse(35, 44.8, 1.6, 2.6, -4, 4, m.lejeSnit, anker);
-    kasse(38, 39, 2.6, 8, -1, 1, m.staalSnit, anker); // stødstiften op mod låsen
+    kasse(41, 42, 2.6, 8, -1, 1, m.staalSnit, anker); // stødstiften op mod låsen
     const relæFjeder = new T.Group();
     relæFjeder.position.set(mm(44.2), mm(-6), 0);
     relæFjeder.rotation.x = -Math.PI / 2;
@@ -264,12 +264,13 @@ export const fejlstroemsafbryder: Komponent = {
     gruppe.add(knap);
     kasse(48, X_FRONT + 1.5, TEST.y - 2.5, TEST.y + 2.5, TEST.z - 2.5, TEST.z + 2.5, m.plast, knap);
     kasse(46, 48, TEST.y - 0.5, TEST.y + 0.5, -3.5, TEST.z - 2.5, m.staalSnit); // kontaktfjederen ind mod midten
+    kasse(44.5, 48, TEST.y - 0.5, TEST.y + 0.5, -5.5, -3.5, m.staalSnit); // og hen til modstandens ende
     const modstand = new T.Mesh(new T.CylinderGeometry(mm(1.4), mm(1.4), mm(7), 12), m.keramik);
     modstand.rotation.z = Math.PI / 2;
     modstand.position.set(mm(41), mm(TEST.y), mm(-5));
     gruppe.add(modstand);
     const testTråd = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([
-      new T.Vector3(mm(37.5), mm(TEST.y), mm(-5)), new T.Vector3(mm(33), mm(4), mm(-6)), new T.Vector3(mm(30), mm(-30), mm(-6.5)),
+      new T.Vector3(mm(37.5), mm(TEST.y), mm(-5)), new T.Vector3(mm(36), mm(0), mm(-6)), new T.Vector3(mm(36), mm(-20), mm(-6)), new T.Vector3(mm(31), mm(-30), mm(-6.5)),
     ]), 20, mm(0.3), 6, false), kobber);
     testTråd.userData.åben = true;
     gruppe.add(testTråd);
@@ -343,7 +344,7 @@ export const fejlstroemsafbryder: Komponent = {
         const tryk = test ? (f < 0.35 ? 0 : f < 0.42 ? (f - 0.35) / 0.07 : f < 0.62 ? 1 : f < 0.68 ? 1 - (f - 0.62) / 0.06 : 0) : 0;
         const slip = glid(f, 0.5, 0.53) * (1 - glid(f, 0.88, 0.94));
         const s = f < 0.53 ? 0 : f < 0.57 ? (f - 0.53) / 0.04 : f < 0.9 ? 1 : f < 0.96 ? 1 - (f - 0.9) / 0.06 : 0;
-        stil(s, slip, tryk, !test && f > 0.2);
+        stil(s, slip, tryk, !test && f > 0.2 && f < 0.54);
         fase.opdater(t);
         nul.opdater(t);
         fejl.opdater(t);
