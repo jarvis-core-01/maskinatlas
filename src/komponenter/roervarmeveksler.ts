@@ -1,5 +1,5 @@
 // Rørvarmeveksler (oliekøler med rørbundt, tre træk på vandsiden) Bowman FG 120, tegnet efter Bowman's katalog
-// "Hydraulic Oil Coolers" (Issue S21): måltegningen for FG-serien (s. 9), som er tegnet i målestok for FG 120, og
+// "Hydraulic Oil Coolers": måltegningen for FG-serien (s. 9), som er tegnet i målestok for FG 120, og
 // reservedelslisten (s. 16). Rørenes antal og deling, ledepladerne, skillevæggene i dækslerne og O-ringenes placering
 // er ikke vist og er antaget; det står i kilde.antaget.
 // Aksen ligger langs x med midten i x = 0 og aksen i y = 0. Vandet kommer ind i dækslet ved −x, olien ved +x.
@@ -57,8 +57,8 @@ export const roervarmeveksler: Komponent = {
   kilde: {
     titel: 'Hydraulic Oil Coolers (catalogue)',
     udgiver: 'Bowman (EJ Bowman (Birmingham) Ltd)',
-    udgave: 'Issue S21',
-    url: 'https://www.lancingmarine.com/Uploaded/1/Documents/ProductData/Bowman/Hydraulic-Oil-Cooler-Issue-S21.pdf',
+    udgave: 'Bowmans egen udgave uden udgavenummer; FG-tabellerne er de samme som i Issue S21',
+    url: 'https://ej-bowman.com/wp-content/uploads/2018/12/Hydraulic-Oil-Coolers-English.pdf',
     model: 'FG 120, tre træk, normal flow, olietilslutninger og vandtilslutninger 1¼" BSP',
     maal: [
       'Den samlede længde og kappens længde og diameter',

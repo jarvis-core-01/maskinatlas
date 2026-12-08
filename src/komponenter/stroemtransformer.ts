@@ -34,8 +34,8 @@ export const stroemtransformer: Komponent = {
   kilde: {
     titel: 'ASK 31.3 250/5A 5VA Cl.1 (data sheet)',
     udgiver: 'MBS AG (Sulzbach Messwandler)',
-    udgave: 'art. nr. 7053, 2013',
-    url: 'https://asset.conrad.com/media10/add/160267/c1/-/en/000120681DS02/adatlap-120681-mbs-aramvalto-2505a-ask313.pdf',
+    udgave: 'art. nr. 7053; målene er fra udgaven fra 2013, og MBS’ nuværende datablad angiver bredden til 60 mm i stedet for 61 mm',
+    url: 'https://mbs-ag.com/en/produkt/ask-31-3/?print-products=pdf&variation=3553',
     model: 'ASK 31.3, 250/5 A, 5 VA, klasse 1',
     maal: [
       'Bredden, højden og dybden med klemmerne og uden',

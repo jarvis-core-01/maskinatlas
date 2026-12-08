@@ -154,7 +154,7 @@ export const centrifugalpumpe: Komponent = {
     bilag: [
       {
         titel: 'Grundfos data booklet NK, NKE – single stage end-suction pumps according to EN 733, 50 Hz',
-        udgiver: 'Grundfos (forhandlerkopi fra Motralec; Grundfos’ egen server afviste hentning)',
+        udgiver: 'Grundfos (kopi hos forhandleren Motralec; udgaven kunne ikke findes på Grundfos’ egen server)',
         udgave: 'kopien har intet udgavenummer',
         url: 'https://www.motralec.com/public/fichiers/docs/Grundfos_NKE_NK_English.pdf',
         brugtTil: 'Snittegningen med styklisten (model A), materialerne, akseltætningens type og lejernes type',
@@ -257,7 +257,7 @@ export const centrifugalpumpe: Komponent = {
 
 /**
  * Bygger pumpen. Med medVentil sidder drøvleventilen på trykflangen (som på komponentens side); uden den slutter
- * pumpen ved trykflangen, så et anlæg selv kan sætte rør og ventiler på.
+ * pumpen ved trykflangen.
  */
 export function bygPumpe(T: typeof THREE, o: { medVentil: boolean }): Model {
   // Kvartsnit: fjerner det, der ligger både ved verdens z > 0 (lokal x < 0) og y > 0

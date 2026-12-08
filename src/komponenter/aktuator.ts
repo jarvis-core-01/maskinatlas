@@ -48,8 +48,8 @@ export const aktuator: Komponent = {
   kilde: {
     titel: 'PN9000 Series Pneumatic Actuators for use with Spira-trol Control Valves (technical information)',
     udgiver: 'Spirax Sarco',
-    udgave: 'TI-P357-30 CTLS Issue 13',
-    url: 'https://www.ramevalve.com/wp-content/uploads/2021/11/Spirax-Sarco-PN9000.pdf',
+    udgave: 'TI-P357-30 CTLS Issue 13; linket går til Spirax Sarcos egen, nyere udgave, og mål, fjederområde og vandring er de samme i Issue 18',
+    url: 'https://content.spiraxsarco.com/-/media/spiraxsarco/international/documents/en/ti/pn9000-ti-p357-30-en.ashx?rev=7fe2afd4f2664dacab0b27280692bd2d',
     model: 'PN9220E: membranareal i den mellemste størrelse, laveste fjederområde, fjederen skubber spindlen ud',
     maal: [
       'Højden fra ågets fod til membranhusets top og flangens diameter (målskitsen)',

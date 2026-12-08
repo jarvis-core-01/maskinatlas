@@ -1,5 +1,5 @@
 // Slår labels op i begrebsordbogen ved build, så navn, symbol, enhed og definition altid er de samme som på
-// /begreber/. Bruges af både komponentsiderne og anlægssiderne. Et label i et anlæg linker til komponentens side.
+// /begreber/.
 import { begrebById, begrebHref } from '../lib/studie';
 import { prosa } from '../lib/prosa';
 import type { Label } from './typer';
@@ -14,11 +14,7 @@ export function visteLabels(id: string, labels: Label[]): VistLabel[] {
     if (!navn || !def) throw new Error(`${id}: label "${l.id}" mangler navn eller definition`);
     const symbol = l.symbol ?? b?.s;
     const enhed = l.enhed ?? b?.u;
-    const [link, linkTekst] = l.komponent
-      ? [`/komponenter/${l.komponent}/`, 'Se komponenten skåret op →']
-      : b
-        ? [begrebHref(b.id), 'Mere i begrebsordbogen →']
-        : [null, ''];
+    const [link, linkTekst] = b ? [begrebHref(b.id), 'Mere i begrebsordbogen →'] : [null, ''];
     return {
       id: l.id,
       lag: l.lag,

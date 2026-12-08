@@ -24,7 +24,7 @@ const modulListe = Object.keys(moduler) as Modul[];
         return liste.length ? (
           <>
             <h3 class="label">{sem}</h3>
-            <ul class="cards">
+            <ul class="cards to-kolonner">
               {liste.map((f) => {
                 const s = f.semestre.find((x) => x.sem === sem)!;
                 return (

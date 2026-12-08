@@ -63,6 +63,7 @@ const grupper = [...new Set(labels.flatMap((l) => (l.lag === 'dele' && l.gruppe 
               <ul>{kk.bilag.map((b) => <li><a href={b.url}>{b.titel}</a> ({b.udgiver}, {b.udgave}): {b.brugtTil}</li>)}</ul>
             </>
           ) : null}
+          <p class="meta">Producent- og produktnavne er varemærker, der tilhører deres ejere. Maskinjournalen har ingen forbindelse til producenterne.</p>
         </details>
         <p class="meta komp-note">
           Modellen viser begreberne, ikke tallene.{' '}

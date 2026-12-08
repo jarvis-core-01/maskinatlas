@@ -13,8 +13,8 @@ Det gælder:
 - formler, begreber og stoftabeller i `src/data/studie/` og `src/data/begreb-tex.ts`
 - fag og eksamensområder i `src/data/fag.ts`
 - blogindlæg, formelsamlinger og tekster i `src/content/`
-- 3D-modeller i `public/3d/` og de enkelte komponentmodeller i `src/komponenter/` (`centrifugalpumpe.ts`,
-  `tandhjulspumpe.ts` og de næste, der kommer til)
+- komponentmodellerne i `src/komponenter/` (`centrifugalpumpe.ts`, `tandhjulspumpe.ts` og de næste, der kommer
+  til)
 - AI-skills og deres testopgaver i `skills/` og teksterne om dem i `src/data/skills.ts`
 
 Du må kopiere, ændre og dele det, også kommercielt, når du
@@ -26,8 +26,8 @@ Du må kopiere, ændre og dele det, også kommercielt, når du
 
 - **Portrætfotoet** `public/img/claus.webp` og CV-oplysningerne i `src/data/profil.ts` er ikke omfattet.
   Alle rettigheder forbeholdes.
-- **Skrifttyper og biblioteker fra andre**, der er bygget ind i filerne (three.js og skrifttyperne Manrope og
-  IBM Plex Mono i 3D-modellerne), har deres egne licenser. De står i [TREDJEPART.md](TREDJEPART.md).
+- **Kode fra andre**, der ligger i repoet (CoolProp i `public/coolprop/`), har sin egen licens. Den står i
+  [TREDJEPART.md](TREDJEPART.md).
 
 ## Om kilderne
 
@@ -36,5 +36,11 @@ CoolProp (IAPWS-95 for vand). Forklaringer, modeller og tegninger er skrevet og 
 kopieret tekst eller figurer fra lærebøger, undervisningsmateriale eller standarder. Hvor et tal eller eksempel
 stammer fra en lærebog, et datablad (fx Grundfos), en standard (fx ISO 4406-skalaen) eller undervisningen, står
 kilden ved siden af som henvisning. Opgaverne er mine egne besvarelser.
+
+## Varemærker
+
+Producent- og produktnavne (fx Grundfos NK eller Danfoss VF 2) er varemærker, der tilhører deres ejere. De er
+nævnt for at vise, hvilket datablad en model er tegnet efter. Maskinjournalen har ingen forbindelse til
+producenterne, og CC BY-SA-licensen giver ingen ret til deres varemærker.
 
 Finder du noget, der ikke burde være her, så opret et issue, så fjerner jeg det.

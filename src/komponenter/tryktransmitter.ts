@@ -38,8 +38,8 @@ export const tryktransmitter: Komponent = {
   kilde: {
     titel: 'Pressure transmitter for industrial applications, model A-10 (data sheet)',
     udgiver: 'WIKA',
-    udgave: 'PE 81.60, 10/2022',
-    url: 'https://docs.rs-online.com/bd2d/A700000009555390.pdf',
+    udgave: 'PE 81.60, 10/2022; linket går til WIKA’s udgave 02/2026, målene er fra 10/2022',
+    url: 'https://www.wika.com/media/Data-sheets/Pressure/Pressure-sensors/ds_pe8160_en_co.pdf',
     model: 'A-10 med rundt stik M12 x 1 og G ¼ A, måleområde med tør målecelle',
     maal: [
       'Toppens diameter, sekskantens nøglevidde og højden fra tætningsfladen til toppen (målskitsen med rundt stik)',

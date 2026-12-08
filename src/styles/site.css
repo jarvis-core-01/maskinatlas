@@ -209,11 +209,37 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 .materiale-navn { font-weight: 600; }
 .materiale p { margin: .35rem 0 0; color: var(--muted); font-size: .92rem; }
 
-/* Modelkort med skærmbillede */
-.model-kort { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
-.model-kort li { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-.model-kort img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #f4f3ef; border-bottom: 1px solid var(--line); }
-.model-kort li > div { padding: 1rem 1.2rem 1.1rem; }
+/* Komponentkort med et lille billede af modellen til venstre; teksten løber rundt om det, så kortet ikke bliver højere */
+.komp-kort li { display: flow-root; }
+.komp-kort img { float: left; width: 96px; height: 96px; margin: 0 .9rem .4rem 0; border-radius: 8px; background: #f4f3ef; }
+
+/* Forsiden: rækker med modeller, man kan swipe i (pilene til mus står i index.astro) */
+.raekke-hoved { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.4rem 0 .6rem; }
+.raekke-navn { margin: 0; font-size: 1.05rem; }
+.raekke-navn .meta { font-weight: 400; margin-left: .2rem; }
+.raekke-pile { display: flex; gap: .4rem; }
+.raekke-pile[hidden] { display: none; }
+.raekke-pil {
+  width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--line); border-radius: 50%;
+  background: var(--surface); color: var(--heading); font: 600 1.1rem/1 var(--font-sans); cursor: pointer;
+}
+.raekke-pil:hover:not(:disabled) { border-color: var(--accent-dim); }
+.raekke-pil:disabled { color: var(--muted); opacity: .45; cursor: default; }
+.raekke {
+  list-style: none; margin: 0; padding: 0 0 .3rem; display: grid; grid-auto-flow: column; grid-auto-columns: 9.5rem;
+  gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none; /* pilene og det halve kort i kanten viser, at rækken kan rulles */
+}
+.raekke li { scroll-snap-align: start; }
+.raekke a {
+  display: block; height: 100%; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  color: var(--heading); text-decoration: none; transition: border-color .15s ease, background-color .15s ease;
+}
+.raekke a:hover { border-color: var(--accent-dim); background: var(--surface-2); }
+.raekke a:focus-visible { outline-offset: -3px; } /* inden i kortet, så rækkens overflow ikke skærer den af */
+.raekke-billede { display: block; aspect-ratio: 1; background: #f4f3ef; border-bottom: 1px solid var(--line); }
+.raekke-billede img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.raekke-titel { display: block; padding: .55rem .75rem .65rem; font-weight: 600; font-size: .9rem; line-height: 1.25; }
 
 .token-detaljer { margin-top: .8rem; }
 .token-detaljer summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
@@ -361,7 +387,6 @@ h2.formel-navn:target, h2.formel-navn:target + .formel-tex .katex-display { bord
 }
 
 .begreber { margin: 0; }
-@media (min-width: 640px) { .begreber { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
 .begreb { padding: .7rem 0; border-bottom: 1px solid var(--line); }
 .begreb dt { font-weight: 600; color: var(--heading); scroll-margin-top: 5rem; }
 .begreb dt:target { color: var(--accent-text); }
@@ -509,3 +534,21 @@ html:not(.js) .kun-js { display: none; }
 .soeg-404 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 1.5rem 0; }
 .soeg-404 label { width: 100%; font-weight: 600; color: var(--heading); }
 .soeg-404 input { flex: 1 1 14rem; font: inherit; color: var(--heading); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; padding: .4rem .7rem; }
+
+/* /vaerkstedet/: tre spor side om side på brede skærme, under hinanden på smalle. Kortene er ikke links. */
+.spor { display: grid; gap: 2rem 1.25rem; margin: 2rem 0 1.5rem; align-items: start; }
+@media (min-width: 46rem) { .spor { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.spor h2.label { display: flex; align-items: center; gap: .5rem; margin: 0 0 .9rem; }
+.spor-prik { flex: none; width: .55rem; height: .55rem; border-radius: 50%; border: 1.5px solid var(--muted); }
+.spor-vaerksted .spor-prik { background: var(--accent); border-color: var(--accent); }
+.spor-drift .spor-prik { background: var(--muted); }
+.spor .cards { margin: 0; gap: .7rem; }
+.spor .cards li { padding: .85rem 1rem; }
+.spor .cards li:hover { border-color: var(--line); background: var(--surface); }
+.spor .cards h3 { font-size: 1rem; }
+.spor .cards p { font-size: .9rem; line-height: 1.5; }
+.slags { display: inline-block; margin-top: .55rem; padding: .05rem .55rem; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); font-size: .75rem; }
+.leveret { list-style: none; padding: 0; margin: 0; }
+.leveret li { padding: .55rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; line-height: 1.45; color: var(--text); }
+.leveret li:first-child { padding-top: 0; }
+.leveret time { display: block; color: var(--muted); font-size: .78rem; }
