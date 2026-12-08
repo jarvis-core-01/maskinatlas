@@ -8,7 +8,7 @@ import { drej, fjeder, materialer, sekskant, strømbånd, TRYKFARVER, type Kile 
 import type { Komponent, Model } from './typer';
 
 // Fra databladet. Mål i mm.
-const U1 = 100; // indstikslængde (standardlængde)
+const U1 = 160; // indstikslængde (standardlængde; mindst ti gange lommens diameter)
 const N_HALS = 130; // halslængde (standard for form 2G)
 const F1 = 11; // lommens diameter
 const F1_VÆG = 2; // og vægtykkelse
@@ -26,12 +26,12 @@ const SW = 27; // sekskantens nøglevidde
 const H_SEKS = 10;
 const R_HOVED = 36; // hovedets underdel
 const H_HOVED = 34;
-const Y_HOVED = N_HALS; // hovedets underkant
+const Y_HOVED = N_HALS + 6; // hovedhusets underkant: halslængden måles til hovedets studs
 
 export const temperaturfoeler: Komponent = {
   id: 'temperaturfoeler',
   titel: 'Temperaturføler med følerlomme',
-  beskrivelse: 'Modstandstermometer skåret op: et platinelement i spidsen af en udskiftelig målepatron sidder i en lukket følerlomme, der er skruet ind i røret. Elementets modstand stiger med temperaturen, og ledningerne fører den op til klemrækken i hovedet.',
+  beskrivelse: 'Modstandstermometer skåret op: et platinelement i spidsen af en udskiftelig målepatron sidder i en lukket følerlomme, der er skruet ind i røret. Elementets modstand stiger med temperaturen, og ledningerne forbinder elementet med klemmerne i hovedet.',
   fag: 'Anlæg til energiforsyning',
   kilde: {
     titel: 'Resistance thermometer, threaded, model TR10-C (data sheet TE 60.03)',
@@ -47,11 +47,13 @@ export const temperaturfoeler: Komponent = {
       'Delene fra tegningen af komponenterne og målebladet for patronen',
     ],
     antaget: [
-      'Sekskantens størrelse, gevindets længde, halsrørets diameter og hovedets mål er ikke i databladet og er tegnet efter tegningernes forhold',
+      'Sekskantens størrelse, gevindets længde, halsrørets diameter og væg, klempladens tykkelse og hovedets mål og væg er ikke i databladet og er tegnet efter tegningernes forhold',
+      'Den følsomme længde er sat midt i databladets interval',
+      'Hullet til kablet og forskruningen er forenklet',
       'Patronens indre (isolering, ledninger og elementet) er forenklet',
       'Mediet, der strømmer forbi lommen, er vist uden rør',
     ],
-    stykliste: 'Tegningen af komponenterne (tilslutningshoved, klemrække, målepatron, halsrør, lomme) og målebladet for patronen',
+    stykliste: 'Tegningen af komponenterne (tilslutningshoved, klemplade, målepatron, halsrør, lomme) og målebladet for patronen',
   },
   dele: [
     { navn: 'Følerlomme', label: 'tf_lomme' },
@@ -64,17 +66,17 @@ export const temperaturfoeler: Komponent = {
     { navn: 'Kabelforskruning', label: 'tf_kabel' },
   ],
   labels: [
-    { id: 'tf_lomme', lag: 'dele', gruppe: 'Temperaturføler', navn: 'Følerlomme', def: 'Et lukket rør af rustfrit stål, der stikker ind i mediet. Føleren kan skiftes uden at tømme anlægget, og lommen tager trykket og strømningens kræfter.' },
-    { id: 'tf_gevind', lag: 'dele', gruppe: 'Temperaturføler', navn: 'Procestilslutning', def: 'Lommen skrues ind i en muffe på røret eller beholderen med gevind og sekskant.' },
+    { id: 'tf_lomme', lag: 'dele', gruppe: 'Temperaturføler', navn: 'Følerlomme', def: 'Et lukket rør af rustfrit stål, der stikker ind i mediet. Føleren kan skiftes uden at tømme anlægget, og lommen tager trykket og strømningens kraft.' },
+    { id: 'tf_gevind', lag: 'dele', gruppe: 'Temperaturføler', navn: 'Procestilslutning', def: 'Lommen skrues med sekskanten ind i en muffe med indvendigt gevind på røret eller beholderen.' },
     { id: 'tf_hals', lag: 'dele', gruppe: 'Temperaturføler', navn: 'Halsrør', def: 'Halsen holder hovedet væk fra det varme rør og isoleringen, så elektronikken ikke bliver for varm.' },
     { id: 'tf_hoved', lag: 'dele', gruppe: 'Temperaturføler', navn: 'Tilslutningshoved', def: 'Hovedet af aluminium med hængslet låg beskytter klemrækken eller en transmitter mod vand og støv.' },
-    { id: 'tf_patron', lag: 'dele', gruppe: 'Temperaturføler', navn: 'Målepatron', def: 'Et tyndt rør med isolering og ledninger og elementet i spidsen. Fjedrene under klempladen trykker spidsen ned mod lommens bund, så varmen ledes godt.' },
+    { id: 'tf_patron', lag: 'dele', gruppe: 'Temperaturføler', navn: 'Målepatron', def: 'Et tyndt rør med isolering og ledninger og elementet i spidsen. Fjedrene på de to skruer trykker klempladen og dermed spidsen ned mod lommens bund, så varmen ledes godt.' },
     { id: 'tf_element', lag: 'dele', gruppe: 'Temperaturføler', navn: 'Platinelement', def: 'Et lille modstandselement af platin i patronens spids. Det mærker temperaturen over den følsomme længde i bunden af lommen.' },
     { id: 'tf_klemme', lag: 'dele', gruppe: 'Temperaturføler', navn: 'Klemplade', def: 'Ledningerne fra elementet ender i klemmer på en keramisk plade. Kablet til styringen skrues fast her, eller der sidder en transmitter, der laver et strømsignal.' },
     { id: 'tf_kabel', lag: 'dele', gruppe: 'Temperaturføler', navn: 'Kabelforskruning', def: 'Forskruningen tætner om kablet, så hovedet forbliver tæt.' },
     { id: 'tf_modstand', lag: 'tryk', navn: 'Modstandstermometer', def: 'Platinens modstand stiger næsten lineært med temperaturen: et Pt-hundrede har hundrede ohm ved frysepunktet. Med tre eller fire ledninger kan ledningernes egen modstand trækkes fra.' },
     { id: 'tf_respons', lag: 'tryk', navn: 'Responstid', def: 'Varmen skal gennem lommens væg og luften mellem lomme og patron, så føleren reagerer langsommere end uden lomme. En tynd lomme og god kontakt i bunden giver kortere responstid.' },
-    { id: 'tf_medie', lag: 'tryk', navn: 'Mediet', def: 'Lommen skal stikke så langt ind, at hele den følsomme længde ligger i strømmen, ellers måler den for lavt eller for højt på grund af varmeledning gennem lommen.' },
+    { id: 'tf_medie', lag: 'tryk', navn: 'Mediet', def: 'Lommen skal stikke mindst ti gange sin diameter ind i mediet, så hele den følsomme længde ligger i strømmen; ellers måler den for lavt eller for højt på grund af varmeledning gennem lommen.' },
   ],
   byg(T): Model {
     const snit = [new T.Plane(new T.Vector3(0, 0, -1), 0)];
@@ -97,20 +99,20 @@ export const temperaturfoeler: Komponent = {
 
     // Følerlommen: lukket rør med svejset bund, gevind og sekskant, halsrør og tilslutningen til hovedet
     dr([
-      [0.01, -U1], [rF - 1, -U1], [rF, -U1 + 1], [rF, -L_GEVIND], [G_HALV / 2, -L_GEVIND], [G_HALV / 2, 0], [7, 0], [7, Y_HOVED - 14], [M24 / 2, Y_HOVED - 14], [M24 / 2, Y_HOVED + 4], [rI + 0.5, Y_HOVED + 4],
-      [rI + 0.5, H_SEKS], [rI, H_SEKS - 1], [rI, -U1 + 3], [0.01, -U1 + 3],
+      [0.01, -U1], [rF - 1, -U1], [rF, -U1 + 1], [rF, -L_GEVIND], [9.4, -L_GEVIND], [9.4, 0], [rF, 0], [rF, Y_HOVED - 14], [M24 / 2, Y_HOVED - 14], [M24 / 2, Y_HOVED + 4], [rI, Y_HOVED + 4],
+      [rI, -U1 + 3], [0.01, -U1 + 3],
     ], m.staalSnit);
     // Sekskanten om halsen og gevindgangene som ringe
-    const seks = sekskant(T, mm(SW / Math.sqrt(3)), 0, mm(H_SEKS), m.staalSnit, mm(7));
+    const seks = sekskant(T, mm(SW / Math.sqrt(3)), 0, mm(H_SEKS), m.staalSnit, mm(rF));
     seks.rotation.x = -Math.PI / 2;
     gruppe.add(seks);
-    for (let y = -L_GEVIND + 1; y < -0.5; y += 1.8) dr([[G_HALV / 2 - 0.6, y], [G_HALV / 2 + 0.01, y + 0.45], [G_HALV / 2 + 0.01, y + 0.9], [G_HALV / 2 - 0.6, y + 1.35]], m.staalSnit);
+    for (let y = -L_GEVIND + 1; y < -0.5; y += 1.8) dr([[9.3, y], [G_HALV / 2, y + 0.45], [G_HALV / 2, y + 0.9], [9.3, y + 1.35]], m.staalSnit);
 
     // Tilslutningshovedet: underdel med bund og tilslutning, låg med kuppel og kabelforskruning til siden
     const yH0 = Y_HOVED;
     const yH1 = Y_HOVED + H_HOVED;
     const yK = yH0 + 17; // kabelindføringens akse
-    const hK = 4; // hullet i væggen
+    const hK = 5.5; // hullet i væggen
     dr([[M24 / 2 + 0.1, yH0 - 6], [17, yH0 - 6], [17, yH0], [R_HOVED - 4, yH0], [R_HOVED, yH0 + 4], [R_HOVED, yK - hK], [R_HOVED - 3, yK - hK], [R_HOVED - 3, yH0 + 5], [M24 / 2 + 0.1, yH0 + 5]], blå);
     dr([[R_HOVED - 3, yK + hK], [R_HOVED, yK + hK], [R_HOVED, yH1], [R_HOVED - 3, yH1]], blå);
     // Væggen ud for kabelindføringen: en ring med et hul mod +x, trukket op langs y
@@ -135,24 +137,28 @@ export const temperaturfoeler: Komponent = {
     const kabAkse = new T.Group();
     kabAkse.rotation.y = Math.PI / 2;
     kab.add(kabAkse);
-    kabAkse.add(drej(T, ([[hK, R_HOVED], [M20 / 2, R_HOVED], [M20 / 2, R_HOVED + 6], [hK, R_HOVED + 6]] as [number, number][]).map(([r, x]) => [mm(r), mm(x)] as [number, number]), m.plast, { kile: FOR_X }));
-    const møtrik = sekskant(T, mm(13), mm(R_HOVED + 6), mm(R_HOVED + 18), m.plast, mm(hK));
+    const drK = (pkt: [number, number][], mat: THREE.Material, kile: Kile | null = FOR_X) =>
+      kabAkse.add(drej(T, pkt.map(([r, x]) => [mm(r), mm(x)] as [number, number]), mat, kile ? { kile } : {}));
+    drK([[hK, R_HOVED - 3], [11, R_HOVED - 3], [11, R_HOVED + 1], [hK, R_HOVED + 1]], blå, null); // bossen på hovedets væg
+    drK([[hK, R_HOVED + 1], [M20 / 2, R_HOVED + 1], [M20 / 2, R_HOVED + 7], [hK, R_HOVED + 7]], m.plast); // studsen
+    const møtrik = sekskant(T, mm(13), mm(R_HOVED + 7), mm(R_HOVED + 19), m.plast, mm(4.1));
+    drK([[0.01, R_HOVED - 8], [4, R_HOVED - 8], [4, R_HOVED + 45], [0.01, R_HOVED + 45]], m.gummi); // kablet
     kabAkse.add(møtrik);
     gruppe.add(kab);
 
     // Målepatronen: klemplade med klemmer og fjedrende skruer, røret ned til lommens bund og elementet i spidsen
-    const yPlade = yH0 + 8;
+    const yPlade = yH0 + 8; // klempladen hviler på isoleringsskiven, der står på hovedets bund
     // Klempladen: vandret plade i (x, −z) med hul i midten og huller til de to skruer, trukket op langs y
     const plade = new T.Shape().absarc(0, 0, mm(D_PLADE / 2), 0, 2 * Math.PI, false);
     const hul = (x: number, r: number) => new T.Path().absarc(mm(x), 0, mm(r), 0, 2 * Math.PI, true);
-    plade.holes.push(hul(0, 3.2), hul(-D_SKRUER / 2, 1.9), hul(D_SKRUER / 2, 1.9));
+    plade.holes.push(hul(0, D_PATRON / 2), hul(-D_SKRUER / 2, 1.9), hul(D_SKRUER / 2, 1.9));
     const pladeGeo = new T.ExtrudeGeometry(plade, { depth: mm(5), bevelEnabled: false, curveSegments: 32 });
     pladeGeo.translate(0, 0, mm(yPlade));
     const pladeGr = new T.Group();
     pladeGr.rotation.x = -Math.PI / 2;
     pladeGr.add(new T.Mesh(pladeGeo, m.keramik));
     gruppe.add(pladeGr);
-    dr([[3.2, yPlade - 1], [13, yPlade - 1], [13, yPlade], [3.2, yPlade]], m.plast); // isoleringsskive
+    dr([[D_PATRON / 2, yH0 + 5], [13, yH0 + 5], [13, yPlade], [D_PATRON / 2, yPlade]], m.plast); // isoleringsskive
     for (const s of [-1, 1]) {
       // To fjedrende skruer i hovedets bund (i snittet) og tre klemmer på pladen
       const skrue = new T.Group();
@@ -160,8 +166,8 @@ export const temperaturfoeler: Komponent = {
       const sLod = new T.Group();
       sLod.rotation.x = -Math.PI / 2;
       skrue.add(sLod);
-      sLod.add(drej(T, ([[0.01, yH0 + 5], [1.7, yH0 + 5], [1.7, yPlade + 7], [3.2, yPlade + 7], [3.2, yPlade + 9], [0.01, yPlade + 9]] as [number, number][]).map(([r, y]) => [mm(r), mm(y)] as [number, number]), m.staalSnit, { kile: FOR }));
-      sLod.add(fjeder(T, mm(2.5), mm(0.35), mm(yPlade + 5.35), mm(yPlade + 6.65), 2, m.fjeder, FOR)); // fjederen under skruehovedet
+      sLod.add(drej(T, ([[0.01, yH0 + 5], [1.7, yH0 + 5], [1.7, yPlade + 9], [3.2, yPlade + 9], [3.2, yPlade + 11], [0.01, yPlade + 11]] as [number, number][]).map(([r, y]) => [mm(r), mm(y)] as [number, number]), m.staalSnit, { kile: FOR }));
+      sLod.add(fjeder(T, mm(2.5), mm(0.35), mm(yPlade + 5.35), mm(yPlade + 8.65), 2, m.fjeder, FOR)); // fjederen under skruehovedet
       gruppe.add(skrue);
     }
     for (const x of [-9, 0, 9]) {
@@ -169,17 +175,18 @@ export const temperaturfoeler: Komponent = {
       klemme.position.set(mm(x), mm(yPlade + 8), mm(-3.75)); // bag snittet
       gruppe.add(klemme);
     }
-    dr([[D_PATRON / 2 - 0.6, -U1 + 3.5], [D_PATRON / 2, -U1 + 3.5], [D_PATRON / 2, yPlade], [D_PATRON / 2 - 0.6, yPlade]], m.staalSnit); // patronens rør
-    const yEl1 = -U1 + 6 + L_FØLSOM / 2; // elementets top
-    dr([[1.35, -U1 + 4], [D_PATRON / 2 - 0.6, -U1 + 4], [D_PATRON / 2 - 0.6, yPlade], [0.01, yPlade], [0.01, yEl1 + 0.05], [1.35, yEl1 + 0.05]], m.plast); // isolering om elementet
+    dr([[D_PATRON / 2 - 0.6, -U1 + 3.5], [D_PATRON / 2, -U1 + 3.5], [D_PATRON / 2, yPlade + 5], [D_PATRON / 2 - 0.6, yPlade + 5]], m.staalSnit); // patronens rør op gennem pladen
+    const yEl0 = -U1 + 3.6; // elementet fylder den følsomme længde fra spidsen
+    const yEl1 = yEl0 + L_FØLSOM;
+    dr([[1.35, -U1 + 3.5], [D_PATRON / 2 - 0.6, -U1 + 3.5], [D_PATRON / 2 - 0.6, yPlade + 5], [0.01, yPlade + 5], [0.01, yEl1 + 0.05], [1.35, yEl1 + 0.05]], m.plast); // isolering om elementet
     dr([[0.01, -U1 + 3], [D_PATRON / 2, -U1 + 3], [D_PATRON / 2, -U1 + 3.5], [0.01, -U1 + 3.5]], m.staalSnit); // bunden
     const platin = m.bronze.clone();
     platin.color.setHex(0xd8d8d0);
-    dr([[0.01, -U1 + 6], [1.3, -U1 + 6], [1.3, -U1 + 6 + L_FØLSOM / 2], [0.01, -U1 + 6 + L_FØLSOM / 2]], platin); // elementet
+    dr([[0.01, yEl0], [1.3, yEl0], [1.3, yEl1], [0.01, yEl1]], platin); // elementet
 
     // Mediet strømmer forbi lommen (bag den)
     const P = (pkt: number[][]) => pkt.map(([x, y, z]) => [mm(x), mm(y), mm(z)] as [number, number, number]);
-    const medie = strømbånd(T, [-1, 0, 1].map((k) => P([[-90, -60 + k * 15, -9], [-20, -60 + k * 15, -9], [0, -60 + k * 15, -10], [20, -60 + k * 15, -9], [90, -60 + k * 15, -9]])), {
+    const medie = strømbånd(T, [0, 1, 2].map((k) => P([[-90, yEl0 + 6 + k * 14, -9], [-20, yEl0 + 6 + k * 14, -9], [0, yEl0 + 6 + k * 14, -10], [20, yEl0 + 6 + k * 14, -9], [90, yEl0 + 6 + k * 14, -9]])), {
       start: TRYKFARVER.høj, radius: mm(1.6), fart: 0.25, antal: 10, opacitet: 0.85,
     });
     gruppe.add(medie.gruppe);
@@ -189,19 +196,19 @@ export const temperaturfoeler: Komponent = {
       gruppe: yderst,
       ankre: {
         tf_lomme: p(rF - 1, -U1 + 40),
-        tf_gevind: p(G_HALV / 2 - 0.5, -L_GEVIND / 2),
-        tf_hals: p(6, 70),
+        tf_gevind: p(9, -L_GEVIND / 2),
+        tf_hals: p(4.5, 70),
         tf_hoved: p(-(R_HOVED - 1.5), yH0 + 20),
         tf_patron: p(D_PATRON / 2 - 0.3, 40),
-        tf_element: p(0.6, -U1 + 6 + L_FØLSOM / 4),
+        tf_element: p(0.6, yEl0 + L_FØLSOM / 2),
         tf_klemme: p(-14, yPlade + 2.5),
-        tf_kabel: p(R_HOVED + 12, yK + 8),
-        tf_modstand: p(-0.6, -U1 + 20),
-        tf_respons: p(-rF + 0.4, -U1 + 30),
-        tf_medie: p(-60, -60, -9),
+        tf_kabel: p(R_HOVED + 13, yK + 8),
+        tf_modstand: p(-0.6, yEl0 + L_FØLSOM * 0.75),
+        tf_respons: p(-rF + 0.4, yEl0 + 10),
+        tf_medie: p(-60, yEl0 + 20, -9),
       },
       lagObjekter: { tryk: [medie.gruppe] },
-      kamera: { position: [0.38, 0.5, 2.25], mål: [0.2, -0.03, 0] },
+      kamera: { position: [0.22, 0.55, 2.6], mål: [0.06, -0.03, 0] },
       opdater(t) {
         medie.opdater(t);
       },
