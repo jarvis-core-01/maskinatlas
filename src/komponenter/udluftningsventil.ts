@@ -33,12 +33,11 @@ const Y_ØRE = 65.9;
 const Y_VAND = 59.8; // vandstanden, når ventilen lukker
 // Antaget
 const SPIL = 0.27; // fra vippearmen ned til spindlens krave, når ventilen er lukket
-const VIS = 2; // ventilens åbning er tegnet større end i virkeligheden
 
 export const udluftningsventil: Komponent = {
   id: 'udluftningsventil',
   titel: 'Udluftningsventil',
-  beskrivelse: 'Automatisk udluftningsventil med svømmer, skåret i halve. Luft fra anlægget samler sig foroven i huset og trykker vandet ned, så svømmeren synker. Via en vippearm trækker den ventilen op, så luften slipper ud; når vandet stiger igen, løfter svømmeren armen, og fjederen lukker ventilen.',
+  beskrivelse: 'Automatisk udluftningsventil med svømmer, skåret i halve. Luft fra anlægget samler sig foroven i huset og trykker vandet ned, så svømmeren synker. Via en vippearm trykker den ventilspindlen ned, så ventilen åbner og luften slipper ud; når vandet stiger igen, løfter svømmeren armen, og fjederen skubber ventilen op mod sædet.',
   fag: 'Anlæg til energiforsyning',
   kilde: {
     titel: 'Automatic air vents MINICAL – VALCAL, series 5020, 5021, 5022',
@@ -52,7 +51,7 @@ export const udluftningsventil: Komponent = {
       'Svømmer, vippearm, ventilspindel med kegle og fjeder, dæksel med O-ring og afspærring med kontraventil (snittegningen), største arbejdstryk og udblæsningstryk (specifikationerne)',
     ],
     antaget: [
-      'Delene er skaleret fra snittegningen; vippearmens spil og ventilens åbning er antaget, og åbningen er tegnet større',
+      'Delene er skaleret fra snittegningen; vippearmens spil og ventilens åbning er antaget, og hætten er tegnet løsnet, som den skal stå under drift',
       'Hætten er den almindelige, ikke den hygroskopiske på snittegningen, og svømmerens skrå top er tegnet som en kegle',
     ],
     stykliste: 'Materialelisten og snittegningen',
@@ -74,16 +73,16 @@ export const udluftningsventil: Komponent = {
     { id: 'uv_daeksel', lag: 'dele', gruppe: 'Udlufter', navn: 'Dæksel', def: 'Dækslet er skruet på huset og tætner med en O-ring. Ventilen, vippearmen og beslaget sidder i dækslet.' },
     { id: 'uv_svoemmer', lag: 'dele', gruppe: 'Udlufter', navn: 'Svømmer', def: 'Svømmeren af plast flyder i vandet. Når luft trykker vandet ned, synker den, og dens vægt trækker i vippearmen.' },
     { id: 'uv_arm', lag: 'dele', gruppe: 'Udlufter', navn: 'Vippearm', def: 'Armen drejer om et beslag tæt ved ventilen. Den lange arm til svømmeren giver en stor kraft på spindlen, så ventilen kan åbne mod trykket i anlægget.' },
-    { id: 'uv_spindel', lag: 'dele', gruppe: 'Udlufter', navn: 'Ventilspindel', def: 'Spindlen har en kegle, der lukker mod en O-ring. Når vippearmen trykker kraven ned, åbner keglen, og luften slipper ud.' },
-    { id: 'uv_fjeder', lag: 'dele', gruppe: 'Udlufter', navn: 'Fjeder', def: 'Fjederen trækker spindlen op, så ventilen lukker, når svømmeren igen bærer vippearmen.' },
+    { id: 'uv_spindel', lag: 'dele', gruppe: 'Udlufter', navn: 'Ventilspindel', def: 'Spindlen har en skive, der lukker mod en O-ring, og en kegle, der styrer den i hullet. Når vippearmen trykker kraven ned, åbner skiven, og luften slipper ud.' },
+    { id: 'uv_fjeder', lag: 'dele', gruppe: 'Udlufter', navn: 'Fjeder', def: 'Fjederen skubber spindlen op, så ventilen lukker, når svømmeren igen bærer vippearmen.' },
     { id: 'uv_haette', lag: 'dele', gruppe: 'Udlufter', navn: 'Hætte', def: 'Hætten skal løsnes under drift, så luften kan komme ud gennem gevindet. Lukker man den, virker udlufteren ikke.' },
     { id: 'uv_afsp', lag: 'dele', gruppe: 'Afspærring', navn: 'Afspærring', def: 'Afspærringen sidder mellem anlægget og udlufteren. Når udlufteren er skruet i, trykker den kontraventilen ned, så vandet kan komme op.' },
-    { id: 'uv_kontra', lag: 'dele', gruppe: 'Afspærring', navn: 'Kontraventil', def: 'Skrues udlufteren af, trækker fjederen ventilen op mod sædet, og afspærringen lukker, så man kan skifte udlufteren uden at tømme anlægget.' },
-    { id: 'uv_taet', lag: 'dele', gruppe: 'Afspærring', navn: 'Tætninger', def: 'O-ringe af EPDM tætner dæksel, ventil og afspærring, og en tætning af PTFE tætner mod fittingen.' },
+    { id: 'uv_kontra', lag: 'dele', gruppe: 'Afspærring', navn: 'Kontraventil', def: 'Skrues udlufteren af, skubber fjederen skiven op og trækker ventilen op mod sædet, og afspærringen lukker, så man kan skifte udlufteren uden at tømme anlægget.' },
+    { id: 'uv_taet', lag: 'dele', gruppe: 'Afspærring', navn: 'Tætninger', def: 'O-ringe af EPDM tætner dæksel, ventil og afspærring, og afspærringens tætning af PTFE på gevindet tætner mod fittingen.' },
     { id: 'uv_luft', lag: 'tryk', navn: 'Luftlomme', def: 'Luftbobler fra vandet stiger op og samler sig under dækslet. Jo mere luft, jo længere ned står vandet.' },
     { id: 'uv_vand', lag: 'tryk', navn: 'Vand', def: 'Vandet fra anlægget står i huset og bærer svømmeren.' },
-    { id: 'uv_ud', lag: 'tryk', navn: 'Udluftning', def: 'Når ventilen åbner, presser trykket i anlægget luften ud forbi keglen og op gennem tårnet.' },
-    { id: 'uv_pmax', lag: 'effekt', navn: 'Største udblæsningstryk', symbol: 'p', enhed: 'bar', def: 'Over dette tryk kan svømmerens vægt ikke åbne ventilen mod trykket på keglen. Udlufteren holder et højere arbejdstryk, men lukker så bare ikke luften ud.' },
+    { id: 'uv_ud', lag: 'tryk', navn: 'Udluftning', def: 'Luften står under anlæggets tryk, så når ventilen åbner, strømmer den ud forbi skiven og op gennem tårnet til hætten.' },
+    { id: 'uv_pmax', lag: 'effekt', navn: 'Højeste udblæsningstryk', symbol: 'p', enhed: 'bar', def: 'Over dette tryk kan svømmerens vægt ikke åbne ventilen mod trykket på skiven. Udlufteren tåler et højere arbejdstryk, men lukker så ikke luften ud.' },
   ],
   byg(T): Model {
     const mm = (x: number) => x / 13; // 1 enhed = 13 mm
@@ -124,7 +123,7 @@ export const udluftningsventil: Komponent = {
     lodret([[R_HUS_I, Y_TOP], [R_HUS_I, 28.3], [6.5, 28.3], [4.1, 22.0], [4.1, 13.1], [8.6, 13.1], [8.6, 22.3], [7.0, 22.3], [7.0, 24.4], [12.6, 24.4], [12.6, Y_BUND], [18.3, Y_BUND], [20.2, 27.5], [R_HUS, 29.4], [R_HUS, 63.4], [21.7, 63.4], [21.7, Y_TOP]], messing);
     // Dækslet: en plade med hul til ventilen, en kant med gevind, og tårnet til ventilen; hætten foroven
     const plade = new T.Shape(new T.Path().absarc(0, 0, mm(D_DÆKSEL / 2), 0, Math.PI * 2, false).getPoints(64));
-    plade.holes.push(new T.Path().absarc(mm(X_V), 0, mm(2.0), 0, Math.PI * 2, true));
+    plade.holes.push(new T.Path().absarc(mm(X_V), 0, mm(2.5), 0, Math.PI * 2, true));
     const pladeMesh = new T.Mesh(new T.ExtrudeGeometry(plade, { depth: mm(Y_PLADE1 - Y_PLADE0), bevelEnabled: false, curveSegments: 32 }), messing);
     pladeMesh.rotation.x = -Math.PI / 2;
     pladeMesh.position.y = mm(Y_PLADE0);
@@ -134,7 +133,7 @@ export const udluftningsventil: Komponent = {
     lodret([[2.9, Y_PLADE1], [7.0, Y_PLADE1], [7.0, 76.0], [5.6, 76.0], [5.6, 86.0], [2.9, 86.0]], messing, X_V, gruppe, 32); // tårnet
     lodret([[2.6, 67.7], [3.8, 67.7], [3.8, Y_PLADE0], [2.6, Y_PLADE0]], messing, X_V, gruppe, 32); // buret under dækslet
     oRing(1.95, 0.5, Y_SÆDE, X_V);
-    lodret([[0, HØJDE - 3], [5.7, HØJDE - 3], [5.7, 84], [6.6, 84], [6.6, HØJDE], [0, HØJDE]], sort, X_V, gruppe, 32); // hætten, løsnet
+    lodret([[0, HØJDE - 1.5], [6.0, HØJDE - 1.5], [6.0, 85.5], [6.8, 85.5], [6.8, HØJDE + 1.5], [0, HØJDE + 1.5]], sort, X_V, gruppe, 32); // hætten, løsnet en omgang
     // Beslaget med vippearmens drejetap
     kasse(-17.5, -15.2, 62.5, Y_PLADE0, -1.5, 1.5, stål);
     const tap = new T.Mesh(new T.CylinderGeometry(mm(0.6), mm(0.6), mm(4), 12), stål);
@@ -160,11 +159,13 @@ export const udluftningsventil: Komponent = {
     const arm = new T.Group();
     arm.position.set(mm(X_LEJE), mm(Y_LEJE), 0);
     gruppe.add(arm);
-    const armMesh = new T.Mesh(new T.BoxGeometry(mm(armL + 2), mm(1.2), mm(3)), stål);
-    armMesh.position.x = mm(armL / 2);
     const armHæld = new T.Group();
     armHæld.rotation.z = Math.atan2(Y_ØRE - Y_LEJE, X_ØRE - X_LEJE);
-    armHæld.add(armMesh);
+    for (const z of [-1.2, 1.2]) {
+      const ben = new T.Mesh(new T.BoxGeometry(mm(armL + 2), mm(1.2), mm(0.7)), stål); // en gaffel, spindlen går imellem
+      ben.position.set(mm(armL / 2), 0, mm(z));
+      armHæld.add(ben);
+    }
     arm.add(armHæld);
     const svømmer = new T.Group();
     gruppe.add(svømmer);
@@ -179,7 +180,7 @@ export const udluftningsventil: Komponent = {
     lodret([[3.8, 0], [8.3, 0], [8.3, 5.0], [7.4, 5.0], [7.4, 9.1], [8.3, 9.1], [8.3, 13.1], [5.1, 13.1], [5.1, 2.7], [3.8, 2.7]], messing);
     oRing(8.3, 0.9, 7.05, 0, hvid); // tætningen mod fittingen
     oRing(7.8, 0.8, 23.4); // O-ringen mellem husets tap og afspærringen
-    lodret([[0.95, 11.0], [5.0, 11.0], [5.0, 13.1], [0.95, 13.1]], hvid); // ventilskiven, som tappen trykker ned
+    lodret([[0.95, 11.0], [4.4, 11.0], [4.4, 13.1], [0.95, 13.1]], hvid); // ventilskiven, som tappen trykker ned
     lodret([[0, -4.0], [0.95, -2.1], [0.95, 11.0], [0, 11.0]], messing, 0, gruppe, 16);
     lodret([[0, -4.9], [4.1, -4.9], [4.1, -4.0], [0, -4.0]], hvid, 0, gruppe, 32);
     oRing(4.4, 0.9, -5.6);
@@ -196,11 +197,11 @@ export const udluftningsventil: Komponent = {
     const vandBund = lodret([[0, 2.8], [4.0, 2.8], [4.0, 22.0], [6.4, 28.3], [0, 28.3]], vandMat, 0, gruppe, 32);
     gruppe.add(vand);
     const P = (pkt: [number, number, number][]) => pkt.map(([x, y, z]) => [mm(x), mm(y), mm(z)] as [number, number, number]);
-    const ud = strømbånd(T, [P([[-4, 66, -3], [-8, 67.5, -2], [X_V + 2.6, 68.5, -1], [X_V + 1.4, Y_SÆDE + 0.6, -0.6], [X_V + 1.6, 76, -0.6], [X_V + 2.0, 83, -0.6], [X_V + 5.8, 84.5, -1], [X_V + 12, 85.5, -2]])], {
-      start: 0xe8eef2, slut: 0xffffff, radius: mm(0.5), fart: 0.35, antal: 5, opacitet: 0.95,
+    const ud = strømbånd(T, [P([[-4, 66, -3], [-8, 67.5, -2.5], [X_V, 68.2, -2.2], [X_V, Y_SÆDE + 0.8, -1.7], [X_V, 76, -2.72], [X_V, 85, -2.72], [X_V, 88, -4.2], [X_V, 87, -5.8], [X_V, 85, -6.4], [X_V, 83.5, -9]])], {
+      start: 0xe8eef2, slut: 0xffffff, radius: mm(0.15), fart: 0.35, antal: 5, opacitet: 0.95,
     });
-    const ind = strømbånd(T, [P([[0, -14, -1], [0, -7, -5.5], [0, 3, -3], [0, 14, -2], [0, 22, -2], [0, 30, -4]])], {
-      start: TRYKFARVER.lav, slut: TRYKFARVER.lav, radius: mm(0.8), fart: 0.3, antal: 5, opacitet: 0.9,
+    const ind = strømbånd(T, [P([[0, -14, -2], [0, -7, -5.6], [0, -1, -5.2], [0, 3.5, -4.8], [0, 12.6, -4.8], [0, 14.5, -2.6], [0, 22, -2.6], [0, 30, -4]])], {
+      start: TRYKFARVER.lav, slut: TRYKFARVER.lav, radius: mm(0.25), fart: 0.3, antal: 5, opacitet: 0.9,
     });
     const udLag = new T.Group();
     udLag.add(ud.gruppe, ind.gruppe);
@@ -211,6 +212,7 @@ export const udluftningsventil: Komponent = {
     const ankerVand = p(-R_HUS_I + 2, 0, 0);
     const ankerLuft = p(6, 0, 0);
     const ankerSpindel = p(X_V + 1.65, 62.6, 0);
+    const ankerArm = p(4, Y_LEJE, 0);
     const stil = (t: number) => {
       // Luften samler sig, og vandet synker; svømmeren følger med, til vippearmen åbner ventilen, og vandet stiger igen
       const niveau = Y_VAND - 3.6 + 3.6 * Math.cos(0.7 * t);
@@ -219,12 +221,13 @@ export const udluftningsventil: Komponent = {
       const vinkel = Math.asin(Math.min(1, fald / armL));
       arm.rotation.z = -vinkel;
       const vedSpindel = (X_V - X_LEJE) * Math.sin(vinkel);
-      const åbning = Math.max(0, vedSpindel - SPIL) * VIS;
+      const åbning = Math.max(0, vedSpindel - SPIL);
       ventil.position.y = mm(-åbning);
       fjG.scale.z = (80.6 - Y_PLADE1 - åbning) / (80.6 - Y_PLADE1);
       vand.scale.y = mm(niveau - 28.3);
       vand.position.y = mm((niveau + 28.3) / 2);
-      udLag.visible = åbning > 0.05;
+      udLag.visible = åbning > 0.02;
+      ankerArm.y = mm(Y_LEJE + 0.9 + (4 - X_LEJE) * Math.tan(Math.atan2(Y_ØRE - Y_LEJE, X_ØRE - X_LEJE) - vinkel));
       ankerSvømmer.y = mm(Y_SVØM0 + 10 - fald);
       ankerVand.y = mm(niveau - 6);
       ankerLuft.y = mm((niveau + Y_PLADE0) / 2);
@@ -237,13 +240,13 @@ export const udluftningsventil: Komponent = {
         uv_hus: p(-R_HUS, 45, 0),
         uv_daeksel: p(D_DÆKSEL / 2, 66, 0),
         uv_svoemmer: ankerSvømmer,
-        uv_arm: p(4, Y_LEJE + 0.9 + (4 - X_LEJE) * (Y_ØRE - Y_LEJE) / (X_ØRE - X_LEJE), 0),
+        uv_arm: ankerArm,
         uv_spindel: ankerSpindel,
         uv_fjeder: p(X_V - 2.2, 77, 0),
         uv_haette: p(X_V - 6.6, 92, 0),
         uv_afsp: p(-10, 18, 0),
         uv_kontra: p(-5, 12, 0),
-        uv_taet: p(-8.8, 7, 0),
+        uv_taet: p(-9.2, 7, 0),
         uv_luft: ankerLuft,
         uv_vand: ankerVand,
         uv_ud: p(X_V + 2, 80, 0),
