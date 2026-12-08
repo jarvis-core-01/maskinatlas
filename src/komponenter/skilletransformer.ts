@@ -40,7 +40,7 @@ export const skilletransformer: Komponent = {
     model: 'STE 320/4/23',
     maal: [
       'Bredden, højden og fodpladens dybde, hulafstandene og kernestablens tykkelse (måltegningen)',
-      'Primær med udtag på plus og minus fem procent, sekundær, åben type med fjederklemmer, fane til beskyttelseslederen og fodplade med aflange huller (databladet)',
+      'Primær med udtag til at justere spændingen, sekundær, åben type med fjederklemmer, fane til beskyttelseslederen og fodplade med aflange huller (databladet)',
     ],
     antaget: [
       'Kernepladerne er en standard EI-plade, der passer til bredden og højden på tegningen',
@@ -61,7 +61,7 @@ export const skilletransformer: Komponent = {
   ],
   labels: [
     { id: 'tf_kerne', lag: 'dele', gruppe: 'Transformer', navn: 'Jernkerne', def: 'Kernen er stablet af tynde, isolerede blikplader formet som E og I, så hvirvelstrømmene bliver små. Den leder fluxen gennem begge viklinger.' },
-    { id: 'tf_primaer', lag: 'dele', gruppe: 'Transformer', navn: 'Primærvikling', def: 'Viklingen tilsluttes nettet. Udtag på plus og minus fem procent kan udligne en for høj eller for lav netspænding.' },
+    { id: 'tf_primaer', lag: 'dele', gruppe: 'Transformer', navn: 'Primærvikling', def: 'Viklingen tilsluttes nettet. Med udtagene kan man udligne en netspænding, der ligger lidt over eller under den nominelle.' },
     { id: 'tf_sekundaer', lag: 'dele', gruppe: 'Transformer', navn: 'Sekundærvikling', def: 'Viklingen giver styrespændingen. Den har ingen elektrisk forbindelse til primærsiden, kun en magnetisk forbindelse gennem kernen.' },
     { id: 'tf_spole', lag: 'dele', gruppe: 'Transformer', navn: 'Spolekrop', def: 'Spolekroppen holder viklingerne i hvert sit kammer med en skillevæg imellem, så isolationen mellem primær og sekundær er sikker.' },
     { id: 'tf_klemmer', lag: 'dele', gruppe: 'Transformer', navn: 'Fjederklemmer', def: 'Ledningerne sættes i fjederklemmer på spolens top: primær på den ene side og sekundær på den anden.' },

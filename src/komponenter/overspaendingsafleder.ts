@@ -28,9 +28,9 @@ export const overspaendingsafleder: Komponent = {
   fag: 'Elektriske installationer',
   kilde: {
     titel: 'Product Datasheet: DEHNguard modular DG M TNS 275',
-    udgiver: 'DEHN (hentet fra forhandleren Europa Components)',
-    udgave: 'Part No. 952 400',
-    url: 'https://www.europa-plc.com/_uploads/europa/952400.pdf',
+    udgiver: 'DEHN',
+    udgave: 'Part No. 952 400; målene er taget fra en kopi hos forhandleren Europa Components, linket går til DEHNs aktuelle datablad',
+    url: 'https://www.dehn.de/store/d?locale=en&product=952400&type=specification',
     model: 'DG M TNS 275',
     maal: [
       'Bredden for fire moduler, højden, dybden, afsatsen og højden af den forreste del (måltegningen)',

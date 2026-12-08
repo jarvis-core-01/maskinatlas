@@ -65,7 +65,7 @@ export const installationskabel: Komponent = {
   ],
   labels: [
     { id: 'kb_leder', lag: 'dele', gruppe: 'Opbygning', navn: 'Kobberleder', def: 'Massiv, rund kobberleder. Tværsnittet bestemmer, hvor meget strøm lederen må føre, og hvor stort spændingsfaldet bliver.' },
-    { id: 'kb_iso', lag: 'dele', gruppe: 'Opbygning', navn: 'PEX-isolation', def: 'Tværbundet polyethylen isolerer hver leder for sig. Den tåler en ledertemperatur på halvfems grader i drift.' },
+    { id: 'kb_iso', lag: 'dele', gruppe: 'Opbygning', navn: 'PEX-isolation', def: 'Tværbundet polyethylen isolerer hver leder for sig og tåler en højere ledertemperatur end almindelig PVC-isolation.' },
     { id: 'kb_fyld', lag: 'dele', gruppe: 'Opbygning', navn: 'Fyldkappe', def: 'Fyldkappen holder lederne på plads og gør kablet rundt, så det kan tætne i en forskruning.' },
     { id: 'kb_kappe', lag: 'dele', gruppe: 'Opbygning', navn: 'Kappe', def: 'Den yderste kappe er halogenfri og brandhæmmende (HFFR). Den indeholder ikke klor, så der dannes ikke ætsende saltsyre, når den brænder.' },
     { id: 'kb_fase', lag: 'dele', gruppe: 'Ledere', navn: 'Faseledere', def: 'Brun, sort og grå er de tre faser i et trefaset anlæg.' },

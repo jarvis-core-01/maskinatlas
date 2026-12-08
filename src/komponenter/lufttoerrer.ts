@@ -36,7 +36,7 @@ const KAP = { x: 110, z: 110 };
 export const lufttoerrer: Komponent = {
   id: 'lufttoerrer',
   titel: 'Lufttørrer',
-  beskrivelse: 'Køletørrer til trykluft, åbnet i højre side: et lille køleanlæg køler den fugtige luft i en varmeveksler, så vandet fortættes og løber ud gennem en vandudskiller med automatisk dræn. Bagefter varmes den kolde, tørre luft op af den indkommende luft, før den går ud til trykluftnettet.',
+  beskrivelse: 'Køletørrer til trykluft, åbnet i højre side: trykluften køles så langt ned, at det meste af vandet i den fortættes og kan drænes af. Kulden kommer fra et lille køleanlæg, og en varmeveksler genbruger den kolde, tørre luft til at forkøle den luft, der kommer ind, så luften til nettet samtidig bliver lun igen.',
   fag: 'Hydraulik og pneumatik',
   kilde: {
     titel: 'Refrigerated Air Dryer IDFA-E Series',
@@ -83,8 +83,8 @@ export const lufttoerrer: Komponent = {
     { id: 'lt_kapillar', lag: 'dele', gruppe: 'Kølekreds', navn: 'Kapillarrør', def: 'Det lange, tynde rør drøvler kølemidlet, så trykket og temperaturen falder, før det går ind i fordamperen.' },
     { id: 'lt_bypass', lag: 'dele', gruppe: 'Kølekreds', navn: 'Mængdereguleringsventil', def: 'Ved lille luftmængde leder ventilen varm gas fra kompressoren uden om kondensatoren til fordamperen, så fordamperen ikke fryser til.' },
     { id: 'lt_pressostat', lag: 'dele', gruppe: 'Kølekreds', navn: 'Trykafbryder', def: 'Måler trykket efter kondensatoren og starter ventilatoren, når trykket stiger, og stopper den igen, når det falder.' },
-    { id: 'lt_fugtig', lag: 'tryk', navn: 'Fugtig luft', def: 'Den varme, fugtige luft køles først af den udgående luft og så af kølemidlet, før den går ned i vandudskilleren.' },
-    { id: 'lt_toer', lag: 'tryk', navn: 'Tør luft', def: 'Efter vandudskilleren varmes den kolde luft op igen af den indkommende luft, så rørene uden for tørreren ikke dugger.' },
+    { id: 'lt_fugtig', lag: 'tryk', navn: 'Fugtig luft', def: 'Luften fra kompressoren er varm og fugtig. Den afgiver først varme til den tørre luft på vej ud og bliver så kølet ned af kølemidlet, inden vandet skilles fra.' },
+    { id: 'lt_toer', lag: 'tryk', navn: 'Tør luft', def: 'Den tørre luft er kold efter vandudskilleren og tager varme fra luften på vej ind, inden den forlader tørreren. Så dugger rørene i nettet ikke.' },
     { id: 'lt_kondens', lag: 'tryk', navn: 'Kondensvand', def: 'Vandet fra udskilleren løber gennem drænet og ud forneden bagpå.' },
     { id: 'lt_koelemiddel', lag: 'tryk', navn: 'Kølemiddel', def: 'Varm gas under højt tryk fra kompressoren fortættes i kondensatoren, drøvles i kapillarrøret og fordamper ved lavt tryk i varmeveksleren.' },
   ],

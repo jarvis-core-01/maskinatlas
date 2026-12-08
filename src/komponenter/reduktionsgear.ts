@@ -1,8 +1,6 @@
 // Reduktionsgear (vende- og reduktionsgear med lamelkoblinger) ZF 3050, tegnet efter ZF's tekniske datablad
 // (Technical Data Sheet - ZF 3050, 2026): målene A, B1, B2, H1, H2, L, L1 og L2, klokkehuset (SAE 1) og
-// udgangsflangen, og beskrivelsen: tre aksler, en hydraulisk lamelkobling på den indgående aksel og en på bakakslen,
-// indgang og udgang i hver sin ende, hus af aluminium, hærdede og slebne tandhjul og et trykleje på den udgående
-// aksel. Udvekslingen 2,037 er en af bladets standardudvekslinger; den giver drevet og det udgående hjul
+// udgangsflangen, og beskrivelsen af opbygningen (aksler, koblinger, hus, tandhjul og trykleje). Udvekslingen 2,037 er en af bladets standardudvekslinger; den giver drevet og det udgående hjul
 // syvogtyve og femoghalvtreds tænder, så begge drev står præcis A fra den udgående aksel. Husets indre, koblingernes
 // opbygning og tilbehøret er antaget.
 // x går langs akslerne fra klokkehusets flange (motoren mod −x) til udgangsflangen; y er højden fra husets bund; z på
@@ -38,7 +36,7 @@ export const reduktionsgear: Komponent = {
     maal: [
       'Husets højde over og under den udgående aksel, bredden og længderne samt afstanden mellem den indgående og den udgående aksel (målene A, B, H og L)',
       'Klokkehusets flange (SAE 1) og udgangsflangens mål og huller',
-      'Opbygningen efter beskrivelsen: tre aksler, en hydraulisk lamelkobling på den indgående aksel og en på bakakslen, indgang og udgang i hver sin ende og et trykleje på den udgående aksel',
+      'Opbygningen efter beskrivelsen: akslernes antal og placering, de to hydrauliske lamelkoblinger og tryklejet',
       'Udvekslingen er en af bladets standardudvekslinger; tandtallene er valgt, så de giver den',
     ],
     antaget: [
@@ -75,7 +73,7 @@ export const reduktionsgear: Komponent = {
     { id: 'rg_drev', lag: 'dele', gruppe: 'Gear', navn: 'Drev', def: 'Det lille tandhjul på koblingens nav griber i det store hjul. Forholdet mellem tandtallene er gearets udveksling.' },
     { id: 'rg_hjul', lag: 'dele', gruppe: 'Gear', navn: 'Udgående tandhjul', def: 'Det store hjul får begge drev i indgreb og drejer langsommere end motoren med større moment.' },
     { id: 'rg_ud', lag: 'dele', gruppe: 'Udgang og styring', navn: 'Udgående aksel', def: 'Akslen fører momentet til propelakslen gennem udgangsflangen.' },
-    { id: 'rg_tryk', lag: 'dele', gruppe: 'Udgang og styring', navn: 'Trykleje', def: 'Lejet tager propellens tryk både frem og bak, så motoren ikke belastes på langs.' },
+    { id: 'rg_tryk', lag: 'dele', gruppe: 'Udgang og styring', navn: 'Trykleje', def: 'Den udgående aksel bærer et trykleje, så propellens skub, fremad som bagud, går ind i gearkassens hus og ikke videre til motoren.' },
     { id: 'rg_flange', lag: 'dele', gruppe: 'Udgang og styring', navn: 'Udgangsflange', def: 'Propelakslens flange boltes på her.' },
     { id: 'rg_lamel', lag: 'dele', gruppe: 'Udgang og styring', navn: 'Lameller', def: 'Skiftevis stållameller, der følger tromlen, og belagte lameller, der følger drevets nav. Sammenpresset overfører de momentet ved friktion.' },
     { id: 'rg_stempel', lag: 'dele', gruppe: 'Udgang og styring', navn: 'Stempel', def: 'Olietryk bag stemplet presser lamellerne sammen. Uden tryk skubber fjedre stemplet tilbage, og koblingen glider.' },

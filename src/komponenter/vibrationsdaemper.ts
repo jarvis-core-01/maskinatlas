@@ -30,7 +30,7 @@ const N_BOLTE = 8;
 export const vibrationsdaemper: Komponent = {
   id: 'vibrationsdaemper',
   titel: 'Vibrationsdæmper',
-  beskrivelse: 'Viskos torsionssvingningsdæmper til krumtapakslens frie ende, skåret op: en tung inertiring ligger løst i et lukket hus fyldt med silikoneolie. Når akslen svinger, drejer huset frem og tilbage i forhold til ringen, og olien i de smalle spalter bremser bevægelsen og laver svingningsenergien om til varme.',
+  beskrivelse: 'Viskos torsionssvingningsdæmper til krumtapakslens frie ende, skåret op: huset sidder fast på akslen, og indeni ligger en tung inertiring, som kun hænger sammen med huset gennem en tynd film af silikoneolie. Ringen er så tung, at den næsten drejer jævnt, mens huset følger akslens svingninger; oliefilmen tager forskellen og bliver varm.',
   fag: 'Forbrændingsmotorer',
   kilde: {
     titel: 'Geislinger Vdamp Catalog',
@@ -68,7 +68,7 @@ export const vibrationsdaemper: Komponent = {
     { id: 'vd_taet', lag: 'dele', gruppe: 'Dæmper', navn: 'Tætning', def: 'Tætningerne mellem dækslet og huset holder silikoneolien inde.' },
     { id: 'vd_ring', lag: 'dele', gruppe: 'Dæmper', navn: 'Inertiring', def: 'Ringen er en tung stålring, der kun er koblet til huset gennem olien. Den drejer næsten jævnt, mens huset svinger.' },
     { id: 'vd_leje', lag: 'dele', gruppe: 'Dæmper', navn: 'Leje', def: 'Lejet af grafit holder ringen i midten, så spalterne er lige store hele vejen rundt.' },
-    { id: 'vd_olie', lag: 'dele', gruppe: 'Dæmper', navn: 'Silikoneolie', def: 'Olien i spalterne forskydes, når huset og ringen drejer i forhold til hinanden. Det dæmper svingningen og giver varme. Olien prøves jævnligt, fordi den slides.' },
+    { id: 'vd_olie', lag: 'dele', gruppe: 'Dæmper', navn: 'Silikoneolie', def: 'Den seje olie fylder de smalle spalter mellem ring og hus. Hver gang de to dele drejer forskelligt, skal oliens lag glide mod hinanden, og det koster energi, der bliver til varme. Olien prøves jævnligt, fordi den slides.' },
     { id: 'vd_aksel', lag: 'dele', gruppe: 'Montering', navn: 'Krumtapaksel', def: 'Dæmperen sidder på akslens frie ende, hvor torsionssvingningerne er størst.' },
     { id: 'vd_bolt', lag: 'dele', gruppe: 'Montering', navn: 'Bolte', def: 'Boltene spænder husets nav mod akslens flange.' },
     { id: 'vd_skrue', lag: 'dele', gruppe: 'Montering', navn: 'Dækselskruer', def: 'Skruerne holder dækslet mod husets kanter og tætningerne.' },

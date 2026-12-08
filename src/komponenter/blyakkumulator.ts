@@ -36,7 +36,7 @@ const R_POL = 11;
 export const blyakkumulator: Komponent = {
   id: 'blyakkumulator',
   titel: 'Blyakkumulator',
-  beskrivelse: 'Stationært blybatteri af enkeltceller, set gennem de gennemsigtige beholdere: i hver celle står positive rørplader og negative flade plader på skift med separatorer imellem i fortyndet svovlsyre. Hver celle giver omkring to volt, og cellerne er serieforbundet med isolerede kobberforbindere.',
+  beskrivelse: 'Stationært blybatteri af enkeltceller, set gennem de gennemsigtige beholdere: i hver celle står positive rørplader og negative flade plader på skift med separatorer imellem i fortyndet svovlsyre. Cellerne er serieforbundet med isolerede kobberforbindere, så batteriets spænding er summen af cellernes.',
   fag: 'Elektriske installationer',
   kilde: {
     titel: 'PowerSafe OPzS, Battery Range Summary',
@@ -73,7 +73,7 @@ export const blyakkumulator: Komponent = {
     { id: 'ba_elek', lag: 'dele', gruppe: 'Celle', navn: 'Elektrolyt', def: 'Fortyndet svovlsyre. Ved afladning bindes syren i pladerne som blysulfat, så vægtfylden falder; ved opladning stiger den igen.' },
     { id: 'ba_kar', lag: 'dele', gruppe: 'Celle', navn: 'Beholder', def: 'Beholderen er af gennemsigtig plast, så syrestanden og pladerne kan ses. Stregerne viser laveste og højeste syrestand.' },
     { id: 'ba_pol', lag: 'dele', gruppe: 'Celle', navn: 'Polbolt', def: 'Polerne er af bly med indstøbt messing og tætner gennem låget. De er farvemærket, så plus og minus ikke byttes om.' },
-    { id: 'ba_forb', lag: 'dele', gruppe: 'Celle', navn: 'Celleforbinder', def: 'Massive, isolerede kobberforbindere serieforbinder cellerne. Spændingen kan måles over hver celle.' },
+    { id: 'ba_forb', lag: 'dele', gruppe: 'Celle', navn: 'Celleforbinder', def: 'Forbinderne af kobber kobler cellerne i serie. De er isolerede, så værktøj ikke kan kortslutte dem, og hver celle kan stadig måles for sig.' },
     { id: 'ba_prop', lag: 'dele', gruppe: 'Celle', navn: 'Ventilprop', def: 'Gassen fra opladningen slipper ud gennem et flammefang i proppen, så en gnist udenfor ikke kan antænde knaldgassen i cellen.' },
   ],
   byg(T): Model {

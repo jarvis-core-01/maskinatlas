@@ -59,7 +59,7 @@ export const cppropel: Komponent = {
   ],
   labels: [
     { id: 'cp_nav', lag: 'dele', gruppe: 'Propel', navn: 'Nav', def: 'Navet bærer vingerne og rummer servocylinderen og mekanismen, der drejer vingerne. Navkappen agter leder vandet glat af.' },
-    { id: 'cp_vinge', lag: 'dele', gruppe: 'Propel', navn: 'Vinge', def: 'Vingen er boltet på vingelejet. Dens stigning bestemmer, hvor langt propellen ville skrue sig frem på en omgang.' },
+    { id: 'cp_vinge', lag: 'dele', gruppe: 'Propel', navn: 'Vinge', def: 'Vingen er boltet på vingelejet. Stigningen er den vej, propellen i teorien flytter sig pr. omdrejning, og den bestemmes af vingens hældning. Når vingen drejes, ændres stigningen.' },
     { id: 'cp_leje', lag: 'dele', gruppe: 'Propel', navn: 'Vingeleje', def: 'Den runde fod drejer i navet og tager vingens kræfter. Når foden drejer, ændres vingens stigning.' },
     { id: 'cp_krumtap', lag: 'dele', gruppe: 'Propel', navn: 'Krumtap', def: 'Tappen sidder uden for vingelejets midte. Når krydshovedet flytter den på langs, drejer vingelejet.' },
     { id: 'cp_kryds', lag: 'dele', gruppe: 'Propel', navn: 'Krydshoved', def: 'Krydshovedet sidder på stempelstangen og griber om alle vingernes krumtappe, så vingerne drejer lige meget.' },

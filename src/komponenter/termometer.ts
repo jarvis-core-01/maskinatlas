@@ -33,19 +33,19 @@ export const termometer: Komponent = {
   fag: 'Anlæg til energiforsyning',
   kilde: {
     titel: 'Bimetal thermometer, model 52 (data sheet TM 52.01)',
-    udgiver: 'WIKA (hentet fra forhandleren Flowtech)',
-    udgave: 'TM 52.01, Flowtech tech data sheet 10527',
-    url: 'https://punchout.flowtech.co.uk/storage/app/media/TECHSHEETS/TS10527.pdf',
+    udgiver: 'WIKA',
+    udgave: 'Målene er taget fra udgave 09/2013 (forhandleren Flowtechs kopi); linket går til WIKAs nyere udgave',
+    url: 'https://www.wika.com/media/Data-sheets/Temperature/Dial-thermometers/ds_tm5201_en_co.pdf',
     model: 'A52.100 bagmonteret med G ½ B',
     maal: [
-      'Skivens diameter, afstanden fra fronten til tætningsfladen og fra husets bagside til tætningsfladen (tabellen for størrelse hundrede, bagmonteret)',
+      'Skivens diameter, afstanden fra fronten til tætningsfladen og fra husets bagside til tætningsfladen (tabellen for A52.100, bagmonteret)',
       'Gevindlængden, nøglevidden og tætningskravens diameter for G ½ B (tabellen for standardtilslutningen)',
       'Følerrørets diameter og en af standardindstikslængderne',
       'Materialerne: hus, bezelring og følerrør af rustfrit stål, skive af aluminium med sort skala, instrumentglas, justerbar viser og bimetalspiral som måleelement',
     ],
     antaget: [
       'Bimetalspiralens længde og stigning, viserakslen og husets indre er antaget; databladet nævner kun en bimetalspiral',
-      'Skalaen er tegnet fra nul til hundredetyve grader uden tal, med trekanterne ved ti og hundredeti grader',
+      'Skalaen er tegnet uden tal, med de to trekanter nær skalaens ender',
       'Spiralen er tegnet, så den drejer som helhed; i virkeligheden sidder den nederste ende fast i følerrøret, og kun den øverste drejer akslen',
     ],
     stykliste: 'Databladets materialeliste',
@@ -61,7 +61,7 @@ export const termometer: Komponent = {
     { navn: 'Gevind og sekskant', label: 'tm_gevind' },
   ],
   labels: [
-    { id: 'tm_skive', lag: 'dele', gruppe: 'Termometer', navn: 'Skala', def: 'Skiven af aluminium har sort skala. To små trekanter markerer det måleområde, hvor fejlgrænsen gælder.' },
+    { id: 'tm_skive', lag: 'dele', gruppe: 'Termometer', navn: 'Skala', def: 'Skiven af aluminium har sort skala. Mellem de to trekanter overholder visningen termometerets nøjagtighedsklasse; uden for dem gælder klassen ikke.' },
     { id: 'tm_viser', lag: 'dele', gruppe: 'Termometer', navn: 'Viser', def: 'Viseren sidder på akslen fra bimetalspiralen. Den kan justeres, så termometeret kan efterstilles.' },
     { id: 'tm_rude', lag: 'dele', gruppe: 'Termometer', navn: 'Rude', def: 'Instrumentglas foran skiven. Bezelringen holder ruden og lukker huset.' },
     { id: 'tm_hus', lag: 'dele', gruppe: 'Termometer', navn: 'Hus', def: 'Huset og bezelringen er af rustfrit stål. Termometeret er bagmonteret, så følerrøret går lige ud bag skiven.' },
