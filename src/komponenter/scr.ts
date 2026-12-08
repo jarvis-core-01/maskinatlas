@@ -97,8 +97,11 @@ export const scr: Komponent = {
 
     // Injektionskammeret: rør med flanger
     dr([[rR - T, 0], [rR, 0], [rR, yR], [rR - T, yR]], rustfri);
-    for (const y of [0, yR - 20]) dr([[rR, y], [rR + 60, y], [rR + 60, y + 20], [rR, y + 20]], rustfri);
-    dr([[rR - T, yTop - 20], [rR + 60, yTop - 20], [rR + 60, yTop], [rR - T, yTop]], rustfri);
+    // Flangerne ved keglerne dækker keglernes firkantede ender helt ud i hjørnerne
+    const rKF = (rR + 10) * Math.SQRT2 + 2;
+    dr([[rR, 0], [rR + 60, 0], [rR + 60, 20], [rR, 20]], rustfri);
+    dr([[rR, yR - 20], [rKF, yR - 20], [rKF, yR], [rR, yR]], rustfri);
+    dr([[rR - T, yTop - 20], [rKF, yTop - 20], [rKF, yTop], [rR - T, yTop]], rustfri);
     // Keglerne: firkantede overgange fra røret til huset (tynde plader uden snitflade)
     const kegle = (y0: number, y1: number, nedre: number, øvre: number) => {
       const g = new T3.CylinderGeometry(mm(øvre * Math.SQRT2), mm(nedre * Math.SQRT2), mm(y1 - y0), 4, 1, true);
@@ -123,15 +126,17 @@ export const scr: Komponent = {
     for (let i = 0; i < LAG; i++) {
       const y0 = yK0 + mellem * (i + 1) + H_LAG * i;
       yLag.push(y0);
-      const n = Math.floor((L - 2 * T) / MODUL);
+      // Gitteret går jævnt fra væg til væg
+      const n = 2 * Math.round((L - 2 * T) / MODUL / 2); // lige antal, så der står en plade i midten
+      const deling = (L - 2 * T - 6) / n;
       for (let k = 0; k <= n; k++) {
-        const x = -hl + T + k * MODUL;
+        const x = -hl + T + 3 + k * deling;
         kasse(x - 3, x + 3, y0, y0 + H_LAG, -hw + T, hw - T, kat); // vægge på tværs
         kasse(-hl + T, hl - T, y0, y0 + H_LAG, x - 3, x + 3, kat); // vægge på langs
       }
       for (const z of [-hw / 2, hw / 2]) kasse(-hl + T, hl - T, y0 - 30, y0, z - 15, z + 15, rustfri); // bærebjælker
       kasse(-hl - 25, -hl, y0 - 20, y0 + H_LAG + 20, -260, 260, rustfri); // lugen på venstre side
-      for (let b = 0; b < 6; b++) kasse(-hl - 32, -hl - 25, y0 + 10 + b * ((H_LAG - 20) / 5) - 6, y0 + 10 + b * ((H_LAG - 20) / 5) + 6, -240, -228, m.staalSnit);
+      for (const zb of [-234, 234]) for (let b = 0; b < 6; b++) kasse(-hl - 32, -hl - 25, y0 + 10 + b * ((H_LAG - 20) / 5) - 6, y0 + 10 + b * ((H_LAG - 20) / 5) + 6, zb - 6, zb + 6, m.staalSnit);
     }
     // Urinstofinjektoren: lanse ind fra siden med dyse, der sprøjter med strømmen
     const yInj = 700;
@@ -152,11 +157,11 @@ export const scr: Komponent = {
       const g = new T3.Group();
       g.rotation.y = v;
       g.position.y = mm(1200);
-      const vinge = kasse(20, rR - T - 2, -90, 90, -3, 3, rustfri, g);
+      const vinge = kasse(0, rR, -90, 90, -3, 3, rustfri, g); // vingen går fra navet ind i rørvæggen
       vinge.rotation.x = 0.6;
       gruppe.add(g);
     }
-    dr([[0.01, 1110], [22, 1110], [22, 1290], [0.01, 1290]], rustfri); // blanderens nav
+    dr([[0.01, 1110], [60, 1110], [60, 1290], [0.01, 1290]], rustfri); // blanderens nav
     // Doseringsenheden ved siden af røret og ledningen til injektoren
     kasse(rR + 350, rR + 950, 0, 420, -350, -50, m.hus);
     kasse(rR + 350, rR + 950, 420, 430, -350, -50, m.alu);
@@ -179,8 +184,8 @@ export const scr: Komponent = {
       gruppe,
       ankre: {
         scr_reaktor: p(hl - 5, (yK0 + yK1) / 2, 0),
-        scr_lag: p(200, yLag[1] + H_LAG / 2, 0),
-        scr_kegle: p((rR + hl) / 2, (yR + yK0) / 2, 0),
+        scr_lag: p(0, yLag[1] + H_LAG / 2, 0),
+        scr_kegle: p((rR + 10 + hl) / 2, (yR + yK0) / 2, 0),
         scr_luge: p(-hl - 25, yLag[2] + H_LAG / 2, -100),
         scr_kammer: p(-rR + 5, 400, 0),
         scr_injektor: p(rR / 2, yInj, 0),
