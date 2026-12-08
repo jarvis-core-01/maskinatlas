@@ -24,6 +24,8 @@ const R_KRUMTAP = SLAG / 2;
 const L_PLEJL = 82.5;
 const H_KOMPR = 20; // fra stempelbolten til stempeltoppen
 const Y_DÆK = 126; // cylinderens top (topstykkets underside) langs cylinderaksen
+// Kompressionsrummet: spalten over stemplet, forbrændingsrummet og resten af tændrørshullet minus ventilhovederne giver
+// et kompressionsforhold omkring det, Honda opgiver.
 const Y_TAG = 133; // forbrændingsrummets loft
 const X_VENTIL = 15; // ventilerne sidder på linje langs krumtapakslen
 const LØFT = 5;
@@ -101,7 +103,7 @@ export const ottomotor: Komponent = {
     { id: 'ot_stoed', lag: 'dele', gruppe: 'Ventiler og tænding', navn: 'Stødstang', def: 'En ventilløfter følger knasten, og stødstangen fører bevægelsen op til vippearmen i topstykket.' },
     { id: 'ot_knast', lag: 'dele', gruppe: 'Ventiler og tænding', navn: 'Knastaksel', def: 'Knastakslen drives af krumtapakslen via tandhjul og drejer halvt så hurtigt, så hver ventil åbner én gang pr. arbejdscyklus.' },
     { id: 'ot_taend', lag: 'dele', gruppe: 'Ventiler og tænding', navn: 'Tændrør', def: 'Tændrøret giver en gnist lige før stemplet når toppen i kompressionstakten.' },
-    { id: 'ot_spole', lag: 'dele', gruppe: 'Ventiler og tænding', navn: 'Tændspole', def: 'Magneterne i svinghjulet laver strøm i spolen, når de passerer. Transistortændingen afbryder strømmen, og spolen giver den høje spænding til tændrøret.' },
+    { id: 'ot_spole', lag: 'dele', gruppe: 'Ventiler og tænding', navn: 'Tændspole', def: 'Magneterne i svinghjulet laver en spænding i spolen, når de passerer. Transistoren afbryder strømmen i spolens primærvikling, og så giver spolen den høje spænding til tændrøret.' },
     { id: 'ot_karb', lag: 'dele', gruppe: 'Brændstof og luft', navn: 'Karburator', def: 'Luften suges gennem en indsnævring, hvor undertrykket trækker benzin med. Et spjæld styrer, hvor meget blanding motoren får, og dermed effekten.' },
     { id: 'ot_filter', lag: 'dele', gruppe: 'Brændstof og luft', navn: 'Luftfilter', def: 'Filteret renser luften, før den når karburatoren, så støv ikke slider cylinder og stempel.' },
     { id: 'ot_tank', lag: 'dele', gruppe: 'Brændstof og luft', navn: 'Benzintank', def: 'Tanken sidder over motoren, så benzinen løber ned til karburatoren af sig selv.' },
@@ -250,14 +252,14 @@ export const ottomotor: Komponent = {
     const tænd = new T.Group();
     tænd.position.set(0, mm(132), 0);
     cf.add(tænd);
-    tænd.add(drej(T, mmP([[0, 20], [1, 20], [1, 24], [6, 24], [6, 44], [10, 44], [10, 50], [6, 50], [6, 62], [3.5, 62], [3.5, 68], [0, 68]]), keramik, { segmenter: 24 }));
-    const tændGevind = drej(T, mmP([[1.5, 24], [6.05, 24], [6.05, 44], [1.5, 44]]), stål, { segmenter: 24 });
+    tænd.add(drej(T, mmP([[0, 20], [1, 20], [1, 24], [6, 24], [6, 46], [10, 46], [10, 52], [6, 52], [6, 64], [3.5, 64], [3.5, 70], [0, 70]]), keramik, { segmenter: 24 }));
+    const tændGevind = drej(T, mmP([[1.5, 24], [6.05, 24], [6.05, 46], [1.5, 46]]), stål, { segmenter: 24 });
     tænd.add(tændGevind);
 
     // Stemplet med bolt og ringe
     const stempel = new T.Group();
     cf.add(stempel);
-    omY([[30, -28], [33.8, -28], [33.8, H_KOMPR], [0, H_KOMPR], [0, H_KOMPR - 6], [30, H_KOMPR - 6]], alu, stempel, 0, 0, 48);
+    omY([[30, -16], [33.8, -16], [33.8, H_KOMPR], [0, H_KOMPR], [0, H_KOMPR - 6], [30, H_KOMPR - 6]], alu, stempel, 0, 0, 48); // kort skørt, så det går fri af modvægtene
     for (const y of [16, 12.5, 9]) omY([[33.8, y - 1.5], [34, y - 1.5], [34, y], [33.8, y]], sort, stempel, 0, 0, 48);
     omX([[0, -29], [9, -29], [9, 29], [0, 29]], stål, stempel);
 
@@ -272,7 +274,7 @@ export const ottomotor: Komponent = {
     const krumtap = new T.Group();
     krumtap.position.set(0, mm(Y_AKSEL), 0);
     gruppe.add(krumtap);
-    const vægtForm = form([...bue(0, 0, 45, (200 * Math.PI) / 180, (340 * Math.PI) / 180, 14), ...bue(0, R_KRUMTAP, 18, 0, Math.PI, 12)].map(([a, b]) => [a, b] as [number, number]));
+    const vægtForm = form([...bue(0, 0, 42, (200 * Math.PI) / 180, (340 * Math.PI) / 180, 14), ...bue(0, R_KRUMTAP, 18, 0, Math.PI, 12)].map(([a, b]) => [a, b] as [number, number]));
     for (const x0 of [-20, 10]) pladeX(vægtForm, x0, x0 + 10, stål, krumtap);
     omX([[0, -10], [13, -10], [13, 10], [0, 10]], stål, krumtap, R_KRUMTAP, 0);
     omX([[0, -95], [12.5, -95], [12.5, -20], [0, -20]], stål, krumtap);
@@ -281,7 +283,7 @@ export const ottomotor: Komponent = {
     omX([[12.5, 24], [20, 24], [20, 32], [12.5, 32]], messing, krumtap); // krumtapakslens tandhjul
     omX([[12.5, -95], [80, -95], [80, -88], [12.5, -88]], alu, krumtap, 0, 0, 60); // svinghjulet
     for (let i = 0; i < 12; i++) {
-      const vinge = new T.Mesh(new T.BoxGeometry(mm(14), mm(2.5), mm(30)), alu);
+      const vinge = new T.Mesh(new T.BoxGeometry(mm(14), mm(30), mm(2.5)), alu);
       const a = (i * Math.PI) / 6;
       vinge.position.set(mm(-81), mm(62 * Math.cos(a)), mm(62 * Math.sin(a)));
       vinge.rotation.x = a;
@@ -435,8 +437,8 @@ export const ottomotor: Komponent = {
     return {
       gruppe,
       ankre: {
-        ot_hus: p(0, 30, 60),
-        ot_cylinder: pc(0, 100, 55),
+        ot_hus: p(0, 30, 77),
+        ot_cylinder: pc(0, 100, 50),
         ot_stempel: ankerStempel,
         ot_plejl: ankerPlejl,
         ot_krumtap: p(-20, Y_AKSEL - 45, 0),
@@ -447,17 +449,17 @@ export const ottomotor: Komponent = {
         ot_vud: ankerVUd,
         ot_vippe: ankerVippe,
         ot_stoed: ankerStød,
-        ot_knast: pc(0, Y_KNAST + 6, Z_STØD - 6),
+        ot_knast: pc(0, Y_KNAST, Z_STØD - 6),
         ot_taend: pc(0, 132 + 6, 60),
         ot_spole: p(-74, 185, -75),
         ot_karb: p(-70, yInd + 14, zInd),
         ot_filter: p(-55, 300, -170),
         ot_tank: p(0, 323, 60),
-        ot_lyd: p(0, 300, -170),
+        ot_lyd: p(-15, 300, -170),
         ot_starter: p(-140, Y_AKSEL + 92, 0),
         ot_takt: ankerGas,
-        ot_blanding: p(-hx - 20, yInd, zInd),
-        ot_udstoed: p(0, 260, -200),
+        ot_blanding: p(-hx - 20, yInd + 14, zInd),
+        ot_udstoed: p(52, 278, -250),
         ot_gnist: pc(0, 132, 19),
         ot_eps: pc(0, Y_DÆK + 3, -20),
         ot_P: p(X_PTO, Y_AKSEL, 0),
