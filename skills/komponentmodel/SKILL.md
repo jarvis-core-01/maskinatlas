@@ -227,7 +227,19 @@ Start en subagent med en billig model (`model: "haiku"`) og kun det nødvendige.
 
 Ret det, reviewet finder. Er du uenig i et fund, så skriv hvorfor.
 
-### 10. Vis resultatet, og ryd op
+### 10. Tjek ophavsretten før push
+
+Alt på maskinjournalen er under CC BY-SA 4.0 og skal kunne deles (se `CONTRIBUTING.md`). Gør tjekket på præcis det, der skal pushes, i et separat worktree, og gør det igen, hvis der er kommet mere til:
+
+1. **Kildelinket.** `kilde.url` og bilag går til producentens egen kopi. Er det en forhandlers kopi, fordi producenten ikke selv har dokumentet, så skriv det i `udgiver`. Er den linkede udgave nyere end den, målene er taget fra, så skriv det i `udgave`.
+2. **Ordtjek.** Kør ordtjekket på diffen mod kildeteksterne og databladenes tekst. Ingen 7 ord i træk må stå ordret i en kilde. Står 25 % eller mere af en teksts 4-ordsfølger i én kilde, så læs teksten: er den en omskrivning af kilden, så skriv den om med egne ord.
+3. **Oversættelser.** Ordtjekket fanger ikke en oversat tekst. Læs databladets beskrivende tekst, og tjek, at labels og beskrivelse er skrevet med egne ord.
+4. **Tal fra standarder.** Enkelte mål fra en standard (fx en flanges diameter) må bruges til geometrien, med kilden. Rækker af tabelværdier må ikke stå i teksterne.
+5. **Varemærker.** Noten under kilden på komponentsiden (i `src/pages/komponenter/[id].astro`) om, at producent- og produktnavne tilhører deres ejere, skal blive.
+
+Har du ikke kildeteksterne til ordtjekket, så commit uden at pushe, og sig til brugeren, at tjekket mangler.
+
+### 11. Vis resultatet, og ryd op
 
 Svar på dansk og kort. Svaret skal have:
 
@@ -236,7 +248,7 @@ Svar på dansk og kort. Svaret skal have:
 - hvad der er antaget;
 - hvad der er testet, og hvad der ikke er.
 
-Commit og push kun, når brugeren beder om det. Commit-beskeden skrives på dansk. Har du ikke skriveadgang til repoet, så lav en pull request.
+Commit og push kun, når brugeren beder om det, og push først, når tjekket i trin 10 er gjort. Commit-beskeden skrives på dansk. Har du ikke skriveadgang til repoet, så lav en pull request.
 
 Stop preview-serveren:
 
