@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: damp-10-bar
+expected_outcome: |
+  Mætningstemperatur 179,9 °C og fordampningsvarme ca. 2015 kJ/kg med Maskinatlas' stoftabel for vand som kilde og link.

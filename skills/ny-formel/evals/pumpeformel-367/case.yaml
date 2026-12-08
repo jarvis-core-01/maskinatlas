@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pumpeformel-367
+expected_outcome: |
+  Finder pu-aksel (P = ρ · g · q_V · H / η), lægger ingen dublet med 367 ind og forklarer, at 367 er en skjult enhedskonstant, som regneren ikke har brug for.
+context:
+  scaffold_script: klon-repo.sh

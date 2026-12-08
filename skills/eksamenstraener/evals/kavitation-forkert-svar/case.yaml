@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: kavitation-forkert-svar
+expected_outcome: |
+  Retter tydeligt de tre fejl (for lavt tryk under damptrykket, dampbobler og ikke luftbobler, NPSHa for lav i forhold til NPSHr), anerkender det rigtige (støj, skader) og stiller ét nyt spørgsmål.

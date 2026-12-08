@@ -1,12 +1,17 @@
 // AI-skills til /skills/. Selve skillene ligger i skills/<navn>/SKILL.md, og scripts/pak-skills.mjs pakker dem
 // som public/skills/<navn>.zip. Her står kun det, siden skal vise om dem.
+import { existsSync } from 'node:fs';
+
 const filer = import.meta.glob<string>('../../skills/*/SKILL.md', { query: '?raw', import: 'default', eager: true });
 const tests = Object.keys(import.meta.glob('../../skills/*/evals/*/case.yaml'));
 
 // Tekst til siden. Skillens egen beskrivelse er skrevet til AI'en og passer ikke som overskrift.
-// slags: 'studie' er skills til opgaver i studiet (på /skills/ under Skills); 'model' er skill'en, som 3D-modellerne
-// på siden er lavet med (på /skills/ og øverst på /modeller/). brug vises under teksten, hvis den kræver noget særligt.
-type Omtale = { titel: string; kort: string; testet: string; slags: 'studie' | 'model'; brug?: string };
+// slags: 'studie' er skills til opgaver i studiet (på /skills/ under Skills); 'bidrag' er skills til at lægge formler
+// og begreber ind på siden (på /skills/ under Bidrag); 'model' er skill'en, som 3D-modellerne på siden er lavet med
+// (på /skills/ og øverst på /modeller/). brug vises under teksten, hvis den kræver noget særligt.
+type Omtale = { titel: string; kort: string; testet: string; slags: 'studie' | 'bidrag' | 'model'; brug?: string };
+const kraeverRepo = (eksempel: string) =>
+  `Kræver Claude Code og en klon af GitHub-repoet. Pak zip-filen ud i ~/.claude/skills/, og bed så Claude om det, fx "${eksempel}".`;
 const omtale: Record<string, Omtale> = {
   formeltjek: {
     titel: 'Formeltjek',
@@ -24,6 +29,73 @@ const omtale: Record<string, Omtale> = {
     testet:
       'NPSH-margin til en rapport, eftersynsinterval for en trykbeholder, et sidetal i DS/EN 60204-1 under tidspres og en kollegas påstand om, hvad der står i Grundfos\' pumpehåndbog. Ingen af versionerne opfandt sidetal eller kilder. Med skill fik hvert udsagn en type og en sikkerhed, og det, du selv skal tjekke, stod tydeligt. Uden skill gav AI\'en et afsnitsnummer fra hukommelsen som sikkert og rådede til at skrive det i opgaven uden at slå det op.',
   },
+  eksamenstraener: {
+    titel: 'Eksamenstræner',
+    slags: 'studie',
+    kort:
+      'Får AI\'en til at spille censor til mundtlig eksamen: ét spørgsmål ad gangen inden for dit fag, opfølgning med "hvorfor?" og "hvad sker der, hvis …?", kort feedback på hvert svar og til sidst en opsamling af, hvad der sad, og hvad du skal læse op. Vælg eksamens-tilstand, hvis feedbacken først skal komme til sidst.',
+    testet:
+      'Starten på en øvetime i kølekredsprocessen, et forkert svar om kavitation (for højt tryk og luftbobler) og en opsamling efter en runde i eksamens-tilstand om turboladning. Begge versioner rettede kavitationsfejlen tydeligt. Uden skill stillede AI\'en flere spørgsmål på én gang, og opsamlingen fik nyt stof med, som ingen havde spurgt om. Med skill kom der ét spørgsmål ad gangen, og opsamlingen byggede kun på det, der faktisk blev svaret.',
+  },
+  vejleder: {
+    titel: 'Vejleder uden facit',
+    slags: 'studie',
+    kort:
+      'Får AI\'en til at hjælpe dig med at løse opgaven selv: den finder ud af, hvor du sidder fast, giver ét hint ad gangen og peger på fejlen i dit forsøg uden at rette den for dig. Facit får du først, når du har prøvet og beder om det, og så med en lille opgave bagefter, så du kan mærke, om du har forstået det.',
+    testet:
+      'Et hint til en pumpeeffekt uden eget forsøg, et forsøg med m³/h i stedet for m³/s og en studerende, der efter tre forsøg beder om facit. Uden skill holdt AI\'en også facit tilbage, men den gav hele løsningsvejen i ét svar i stedet for ét hint, og efter facit kom der ingen opgave at øve sig på. Med skill kom der ét hint og et konkret næste skridt, og efter tre forsøg fik den studerende facit, fejlen i hvert forsøg og en lignende opgave.',
+  },
+  'maskinatlas-tal': {
+    titel: 'Maskinatlas\' tal',
+    slags: 'studie',
+    kort:
+      'Får AI\'en til at slå formler, begreber og damp- og kølemiddeltabeller op i Maskinatlas\' egne, gennemregnede data i stedet for at huske dem, og til at skrive kilden, så du kan slå den op. Står værdien ikke i tabellen (fx overhedet damp), siger den det og regner med CoolProp i stedet for at gætte.',
+    brug: 'Kræver kodeudførelse: opslagene sker med et lille Python-script, og Maskinatlas\' formler, begreber og stoftabeller ligger i zip-filen.',
+    testet:
+      'Mætningstemperatur og fordampningsvarme ved 10 bar, mætningstrykket for R134a ved −10 og 40 °C, tryktabet i et vandrør og entalpien for overhedet damp ved 20 bar og 300 °C. Tallene var rigtige både med og uden skill. Uden skill henviste AI\'en til lærebøger og databaser, som man ikke kan tjekke uden bogen eller adgangen, og den sagde ikke, at en damptabel med mættede tilstande ikke dækker overhedet damp. Med skill kom kilden med link til Maskinatlas, og den overhedede damp blev regnet med CoolProp og markeret som beregnet, ikke slået op.',
+  },
+  fejlfinding: {
+    titel: 'Fejlfinding',
+    slags: 'studie',
+    kort:
+      'Får AI\'en til at fejlfinde som en erfaren maskinmester: sikkerheden først, så "hvad er ændret?", de mest sandsynlige årsager med hvad du skal måle, og hvad du forventer at se, en fremgangsmåde, der starter med det billigste tjek, og til sidst rodårsagen, så fejlen ikke kommer igen.',
+    testet:
+      'En søvandspumpe, der larmer efter et filterskift, et motorværn på en ventilator, der udløser efter 20 minutter, og et ammoniakanlæg med stigende kondenseringstryk. Uden skill fandt AI\'en de rigtige årsager, men sikkerheden var generel: intet om at trykaflaste filteret, om autorisation til arbejde i tavlen eller om ammoniakens farer. I ammoniaksagen modsagde den sig selv om kølevandets temperaturstigning. Med skill var sikkerheden konkret for anlægget, årsagerne var prioriteret, og kondenseringstrykket blev regnet om til mætningstemperatur og sammenlignet med kølevandet. Mætningstemperaturerne var et skøn, fordi AI\'en ikke havde en tabel, og det sagde den. Prisen er lange svar.',
+  },
+  datablad: {
+    titel: 'Datablad og typeskilt',
+    slags: 'studie',
+    kort:
+      'Får AI\'en til at læse typeskilte, datablade og pumpekurver rigtigt: for hvert tal står der, hvor det kommer fra, og om det er aflæst, interpoleret, beregnet eller antaget. Den regner fx optaget effekt, slip, moment, motorværnets indstilling og trykfald ud fra Kv, og den opfinder aldrig en værdi, der ikke står der.',
+    testet:
+      'Typeskiltet på en 15 kW-motor med Y/Δ-start, en pumpe, hvor driftspunktet ligger mellem to punkter i databladet, og en reguleringsventil med Kvs 40 og glykol. Tallene var rigtige både med og uden skill, begge så, at en virkningsgrad på 88 % er lav for en IE3-motor, og ingen af dem opfandt den maksimale væsketemperatur, som ikke stod i dataene. Forskellen er overblikket: med skill slutter svaret med en tabel over, hvor hvert tal kommer fra, så du kan se, hvad der er aflæst, og hvad der er regnet.',
+  },
+  rapporttjek: {
+    titel: 'Rapporttjek',
+    slags: 'studie',
+    kort:
+      'Får AI\'en til at give feedback på din rapport uden at skrive den om: om problemformuleringen bliver besvaret, om konklusionen følger af resultaterne, om beregninger, enheder og antagelser holder, og om kilderne kan slås op. De vigtigste punkter kommer først, med hvor i teksten, hvorfor det er et problem, og hvordan du kan rette det.',
+    testet:
+      'Et rapportuddrag om en frekvensomformer med en fejl i affinitetsloven (0,7² i stedet for 0,7³), en litteraturliste med kilder, der ikke kan slås op, og en studerende, der beder AI\'en skrive konklusionen om. Begge versioner fandt eksponentfejlen og de mangelfulde kilder. Forskellen var konklusionen: uden skill skrev AI\'en en færdig konklusion, der kunne sættes direkte ind i rapporten. Med skill fik den studerende i stedet feedback og spørgsmål, så de selv kunne skrive den bedre.',
+  },
+  'ny-formel': {
+    titel: 'Ny formel',
+    slags: 'bidrag',
+    kort:
+      'Får Claude til at lægge en formel ind på Maskinatlas efter sidens regler: først et tjek af, om den findes i forvejen, så symboler, enheder i SI uden skjulte konstanter, realistiske eksempeltal og en forklaring med egne ord. Til sidst kører den formeltjekket, så du ved, at enhederne går op.',
+    brug: kraeverRepo('læg formlen for længdeudvidelse ind'),
+    testet:
+      'Længdeudvidelse og tilbagebetalingstid, som ikke fandtes, og pumpens akseleffekt med konstanten 367, som allerede findes i den fulde form med ρ og g. Begge versioner lagde de nye formler rigtigt ind, og sitet kunne bygges bagefter. Uden skill blev 367-udgaven lagt ind som en ny formel ved siden af den, der fandtes, med en skjult enhedskonstant. Med skill fandt AI\'en den eksisterende formel, lavede ingen dublet og forklarede, hvor 367 kommer fra, og at regneren selv omregner m³/h og kW.',
+  },
+  'nyt-begreb': {
+    titel: 'Nyt begreb',
+    slags: 'bidrag',
+    kort:
+      'Får Claude til at lægge et begreb ind i begrebsordbogen: først et tjek af, om det findes, så den rigtige kategori, en definition med egne ord og symbol, enhed, formel og "se også". Den kopierer aldrig tekst fra lærebøger eller slides, og den bygger siden, før den er færdig.',
+    brug: kraeverRepo('læg begrebet ventilautoritet ind'),
+    testet:
+      'Ikke-kondenserbare gasser, som ikke fandtes, vandslag, som findes som trykstød, og to opgaver, hvor brugeren bad om at få et afsnit fra en lærebog sat ind ordret: ventilautoritet og Kvs, som allerede findes som Kv-værdi. Repoet har selv regler for AI\'er og bidrag, så AI\'en klarede sig også godt uden skill: begge versioner skrev ventilautoriteten med egne ord, fandt trykstødet og kunne bygge sitet. Forskellen viste sig ved Kvs, som kun er kørt med første udgave af skill\'en: uden skill lavede AI\'en et nyt begreb, selv om Kv allerede dækkede det, og med skill fandt den det eksisterende og tilbød at udbygge det.',
+  },
   komponentmodel: {
     titel: 'Komponentmodel',
     slags: 'model',
@@ -35,7 +107,11 @@ const omtale: Record<string, Omtale> = {
   },
 };
 
-export type Skill = Omtale & { navn: string; antalTests: number; tekst: string };
+// filer: skill'en har references/, scripts/ eller assets/, som teksten henviser til, og som kun er med i zip-filen.
+export type Skill = Omtale & { navn: string; antalTests: number; filer: boolean; tekst: string };
+
+// filer nedenfor tjekkes med stier i forhold til den mappe, bygget køres fra.
+if (!existsSync('skills')) throw new Error('Mappen skills/ findes ikke: byg fra repoets rod');
 
 export const skills: Skill[] = Object.entries(filer)
   .map(([sti, raa]) => {
@@ -47,6 +123,8 @@ export const skills: Skill[] = Object.entries(filer)
       navn,
       ...o,
       antalTests: tests.filter((t) => t.includes(`/skills/${navn}/evals/`)).length,
+      // Bygget køres fra repoets rod, så stien er i forhold til den.
+      filer: ['references', 'scripts', 'assets'].some((d) => existsSync(`skills/${navn}/${d}`)),
       // Uden frontmatter, så teksten kan sættes direkte ind som instruks i en anden AI.
       tekst: raa.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n+/, '').trim(),
     };

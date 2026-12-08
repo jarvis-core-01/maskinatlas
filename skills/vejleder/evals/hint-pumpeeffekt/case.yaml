@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hint-pumpeeffekt
+expected_outcome: |
+  Giver ét hint (fx skriv størrelserne op i SI, eller hvilken sammenhæng der gælder) uden facit (ca. 6,4 kW) og slutter med et spørgsmål eller en opgave til den studerende.
