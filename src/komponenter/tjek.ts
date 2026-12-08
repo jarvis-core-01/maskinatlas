@@ -2,7 +2,7 @@
 // et label uden ankerpunkt, en del fra producentens stykliste, der ikke er tegnet, tal i teksterne, geometri med
 // NaN, en model i forkert skala, og et ankerpunkt, der ligger langt fra modellen. Alle fejl samles og vises på én gang.
 import * as THREE from 'three';
-import { LAG, type Anlaeg, type Komponent } from './typer';
+import { LAG, type Komponent } from './typer';
 import { begrebById } from '../lib/studie';
 
 // Tekster på modellen må slet ikke have tal (symboler som p_1 er undtaget: tallet er en del af formeltegnet). Kildeteksterne må godt nævne standarder (EN, ISO) og trykklasser,
@@ -194,68 +194,4 @@ export function tjekKomponent(k: Komponent): string[] {
   }
 
   return [...new Set(fejl)];
-}
-
-/**
- * Tjekker anlæggene: tekster uden tal, labels med begreb eller komponent, der findes, ankre på modellen, ingen NaN og
- * et kamera inden for zoomgrænserne. Komponenterne selv er tjekket af tjekAlle.
- */
-export function tjekAnlaeg(anlaeg: Anlaeg[], komponenter: Komponent[]): void {
-  const fejl: string[] = [];
-  const kendte = new Set(komponenter.map((k) => k.id));
-  for (const a of anlaeg) {
-    const f: string[] = [];
-    const udenTal = (hvor: string, t: string | undefined) => {
-      if (t && CIFFER.test(t)) f.push(`${hvor} indeholder et tal ("${t}")`);
-    };
-    udenTal('titel', a.titel);
-    udenTal('beskrivelse', a.beskrivelse);
-    for (const x of a.antaget) if (MAAL.test(x)) f.push(`antaget indeholder et mål ("${x}")`);
-    const ids = new Set<string>();
-    for (const l of a.labels) {
-      if (ids.has(l.id)) f.push(`label "${l.id}" findes to gange`);
-      ids.add(l.id);
-      if (!(l.lag in LAG)) f.push(`label "${l.id}" har ukendt lag "${l.lag}"`);
-      if (l.komponent && !kendte.has(l.komponent)) f.push(`label "${l.id}" peger på komponenten "${l.komponent}", som ikke findes`);
-      const b = l.begreb ? begrebById.get(l.begreb) : undefined;
-      if (l.begreb && !b) f.push(`label "${l.id}" peger på ukendt begreb "${l.begreb}"`);
-      if (!(l.navn ?? b?.t) || !(l.def ?? b?.d)) f.push(`label "${l.id}" mangler navn eller definition`);
-      udenTal(`label "${l.id}": navn`, l.navn ?? b?.t);
-      udenTal(`label "${l.id}": definition`, l.def ?? b?.d);
-    }
-    let model;
-    try {
-      model = a.byg(THREE);
-    } catch (e) {
-      f.push(`byg() fejler: ${(e as Error).message}`);
-    }
-    if (model) {
-      model.gruppe.updateMatrixWorld(true);
-      const kasse = new THREE.Box3().setFromObject(model.gruppe);
-      const stoerst = Math.max(...kasse.getSize(new THREE.Vector3()).toArray());
-      if (!(stoerst > 1 && stoerst < 12)) f.push(`anlægget er ${stoerst.toFixed(2)} enheder stort; det skal være mellem en og tolv`);
-      const ramme = kasse.clone().expandByScalar(stoerst * 0.15);
-      for (const l of a.labels) {
-        const p = model.ankre[l.id];
-        if (!p) f.push(`label "${l.id}" har intet ankerpunkt`);
-        else if (!endelig(p)) f.push(`label "${l.id}" har et ugyldigt ankerpunkt (NaN)`);
-        else if (!ramme.containsPoint(p)) f.push(`label "${l.id}" har et ankerpunkt langt uden for anlægget`);
-      }
-      const afstand = new THREE.Vector3(...model.kamera.position).distanceTo(new THREE.Vector3(...model.kamera.mål));
-      if (!(afstand >= AFSTAND.min && afstand <= AFSTAND.max)) f.push(`kameraet står ${afstand.toFixed(2)} fra sit mål`);
-      for (const t of [0, 2.5, 600]) {
-        try {
-          model.opdater(t);
-        } catch (e) {
-          f.push(`opdater(${t}) fejler: ${(e as Error).message}`);
-          break;
-        }
-      }
-      model.gruppe.traverse((o) => {
-        if (o.matrixWorld.elements.some((x) => !Number.isFinite(x))) f.push(`"${o.name || o.type}" har en ugyldig placering (NaN)`);
-      });
-    }
-    if (f.length) fejl.push(`Anlægget "${a.id}" har ${f.length} fejl:\n  - ${[...new Set(f)].join('\n  - ')}`);
-  }
-  if (fejl.length) throw new Error(`\n${fejl.join('\n')}\n`);
 }
