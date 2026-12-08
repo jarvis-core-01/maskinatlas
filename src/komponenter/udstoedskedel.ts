@@ -26,6 +26,12 @@ const DELING = 75; // rørenes deling (trekantdeling)
 const R_BUNDT = R_KAPPE - VÆG - 45; // rørene ligger inden for denne radius
 const R_FLANGE = 260; // gasflangerne
 const Y_UD = H_ISO - 40; // udløbsflangens underside
+const Y_IND = Y_BUND + 150; // vandindløbet (studsens akse)
+const R_IND = 40;
+const Y_UDV = Y_TOP - 150; // udløbet af vand og damp
+const R_UDV = 50;
+const Y_HH = 950; // håndhullet
+const R_HH = 60;
 
 export const udstoedskedel: Komponent = {
   id: 'udstoedskedel',
@@ -45,7 +51,7 @@ export const udstoedskedel: Komponent = {
       'Flangetilslutninger, højeste gastemperatur og højeste tryk står i bladet som grænser',
     ],
     antaget: [
-      'Bladet har ikke et snit: rørpladerne, røgrørenes antal og deling, kappens vægtykkelse, gaskammeret og tilslutningerne er tegnet efter den almindelige opbygning af en røgrørskedel',
+      'Bladet har ikke et snit: rørpladerne, røgrørenes antal og deling, kappens vægtykkelse, gaskammeret, håndhullet, lugen og tilslutningerne er tegnet efter den almindelige opbygning af en røgrørskedel',
       'Røgrørene er tegnet lige; skrueformen, der giver hvirvel i røggassen, er ikke vist',
       'Isoleringens tykkelse og flangernes størrelse er antaget',
     ],
@@ -59,7 +65,7 @@ export const udstoedskedel: Komponent = {
     { navn: 'Kegle med luge og gasudløb', label: 'uk_kegle' },
     { navn: 'Isolering med beklædning', label: 'uk_iso' },
     { navn: 'Vandindløb og udløb til den fyrede kedel', label: 'uk_vand' },
-    { navn: 'Mandehul', label: 'uk_mandehul' },
+    { navn: 'Håndhul', label: 'uk_haandhul' },
   ],
   labels: [
     { id: 'uk_kappe', lag: 'dele', gruppe: 'Udstødskedel', navn: 'Kappe', def: 'Kappen og rørpladerne danner vandrummet uden om røgrørene. Kedlen har ikke sit eget damprum; dampen skilles fra i den fyrede kedel.' },
@@ -69,7 +75,7 @@ export const udstoedskedel: Komponent = {
     { id: 'uk_kegle', lag: 'dele', gruppe: 'Udstødskedel', navn: 'Kegle med luge', def: 'Keglen samler røggassen til skorstenen. Gennem lugen kan rørpladen og rørene efterses og renses.' },
     { id: 'uk_iso', lag: 'dele', gruppe: 'Udstødskedel', navn: 'Isolering', def: 'Isoleringen holder varmen inde og beskytter mod forbrænding. Den er dækket af plader holdt af bånd.' },
     { id: 'uk_vand', lag: 'dele', gruppe: 'Udstødskedel', navn: 'Vandtilslutninger', def: 'En cirkulationspumpe sender kedelvand fra den fyrede kedel ind forneden, og blandingen af vand og damp går tilbage foroven.' },
-    { id: 'uk_mandehul', lag: 'dele', gruppe: 'Udstødskedel', navn: 'Mandehul', def: 'Gennem hullet i kappen kan vandsiden efterses for kedelsten og tæring.' },
+    { id: 'uk_haandhul', lag: 'dele', gruppe: 'Udstødskedel', navn: 'Håndhul', def: 'Gennem håndhullet i kappen kan vandsiden efterses for kedelsten, slam og tæring. Dækslet er boltet på en studs.' },
     { id: 'uk_gas', lag: 'tryk', navn: 'Røggas', def: 'Røggassen køles fra motorens afgangstemperatur ned mod skorstenen. Køles den for meget, kan der dannes syre, der tærer rørene.' },
     { id: 'uk_cirk', lag: 'tryk', navn: 'Tvangscirkulation', def: 'Vandet pumpes igennem, så der altid er vand nok om rørene. Stopper pumpen, mens motoren kører, kan rørene blive overophedet.' },
   ],
@@ -109,8 +115,29 @@ export const udstoedskedel: Komponent = {
       }
     }
 
+    const mmP = (pkt: [number, number][]) => pkt.map(([a, b]) => [mm(a), mm(b)] as [number, number]);
+    const yK = Y_TOP + T_PLADE;
+    // Åbningerne i kappen, isoleringen og beklædningen: vandstudsene i venstre side og håndhullet i højre side, alle i snittet
+    const huller: { y: number; r: number; side: -1 | 1 }[] = [
+      { y: Y_IND, r: R_IND, side: -1 },
+      { y: Y_UDV, r: R_UDV, side: -1 },
+      { y: Y_HH, r: R_HH, side: 1 },
+    ];
+    // Ring om aksen fra r0 til r1 og y0 til y1, delt i skiver, så kilen i et huls højde også tager hullet med
+    // (lokal vinkel π er venstre side, 0 er højre side; FOR fjerner forsiden)
+    const ring = (r0: number, r1: number, y0: number, y1: number, mat: THREE.Material) => {
+      const ys = [y0, y1, ...huller.flatMap((hl) => [hl.y - hl.r, hl.y + hl.r])].sort((a, b) => a - b);
+      for (let i = 0; i < ys.length - 1; i++) {
+        const [a, b] = [ys[i], ys[i + 1]];
+        const hl = huller.find((h) => h.y - h.r <= a && b <= h.y + h.r);
+        const d = hl ? Math.asin(hl.r / r0) : 0;
+        const kile: Kile = !hl ? FOR : hl.side < 0 ? [Math.PI - d, 2 * Math.PI] : [Math.PI, 2 * Math.PI + d];
+        lod.add(drej(T, mmP([[r0, a], [r1, a], [r1, b], [r0, b]]), mat, { kile }));
+      }
+    };
+
     // Kappen, rørpladerne med huller og røgrørene
-    dr([[R_KAPPE - VÆG, Y_BUND], [R_KAPPE, Y_BUND], [R_KAPPE, Y_TOP + T_PLADE], [R_KAPPE - VÆG, Y_TOP + T_PLADE]], stål);
+    ring(R_KAPPE - VÆG, R_KAPPE, Y_BUND, yK, stål);
     for (const y of [Y_BUND, Y_TOP]) {
       const f = new T.Shape().absarc(0, 0, mm(R_KAPPE - VÆG), 0, 2 * Math.PI, false);
       for (const [x, z] of rør) f.holes.push(new T.Path().absarc(mm(x), mm(-z), mm(R_RØR), 0, 2 * Math.PI, true));
@@ -129,43 +156,46 @@ export const udstoedskedel: Komponent = {
     }
     // Gaskammeret forneden med indløbsflange og keglen foroven med luge og udløbsflange
     dr([[R_FLANGE - VÆG, 0], [R_FLANGE + 60, 0], [R_FLANGE + 60, 25], [R_FLANGE, 25], [R_FLANGE, 120], [R_KAPPE, Y_BUND - 120], [R_KAPPE, Y_BUND], [R_KAPPE - VÆG, Y_BUND], [R_KAPPE - VÆG, Y_BUND - 120 + 4], [R_FLANGE - VÆG, 124]], stål);
-    const yK = Y_TOP + T_PLADE;
     dr([[R_KAPPE - VÆG, yK], [R_KAPPE, yK], [R_KAPPE, yK + 80], [R_FLANGE, Y_UD - 60], [R_FLANGE, Y_UD], [R_FLANGE + 60, Y_UD], [R_FLANGE + 60, H_ISO], [R_FLANGE - VÆG, H_ISO], [R_FLANGE - VÆG, Y_UD - 64], [R_KAPPE - VÆG, yK + 84]], stål);
-    // Lugen i keglen (bagest til venstre, så den ses gennem snittet)
-    const luge = new T.Group();
-    const vL = (5 * Math.PI) / 4;
-    // Keglens radius i lugens højde, og lugen lagt på keglens skrå flade
+    // Lugen i keglen bagest til venstre: en krum plade, der ligger på keglens skrå flade
+    const kY0 = yK + 80; // keglens skrå del udvendig, fra kY0 til kY1
+    const kY1 = Y_UD - 60;
+    const hæld = Math.atan((R_KAPPE - R_FLANGE) / (kY1 - kY0));
+    const rK = (y: number) => R_KAPPE - ((y - kY0) / (kY1 - kY0)) * (R_KAPPE - R_FLANGE);
     const yLuge = yK + 230;
-    const rKegle = R_KAPPE - ((yLuge - (yK + 80)) / (Y_UD - 60 - (yK + 80))) * (R_KAPPE - R_FLANGE);
-    const hæld = Math.atan((R_KAPPE - R_FLANGE) / (Y_UD - 60 - (yK + 80)));
-    const rL = rKegle + 7 * Math.cos(hæld);
-    luge.position.set(mm(rL * Math.cos(vL)), mm(yLuge), mm(rL * Math.sin(vL)));
-    luge.lookAt(new T.Vector3(0, mm(yLuge), 0));
-    const lp = new T.Mesh(new T.BoxGeometry(mm(240), mm(200), mm(14)), stål);
-    lp.rotation.x = hæld;
-    luge.add(lp);
-    gruppe.add(luge);
+    const [ya, yb] = [yLuge - 100 * Math.cos(hæld), yLuge + 100 * Math.cos(hæld)]; // lugen er to hundrede langs fladen
+    const [nr, ny] = [20 * Math.cos(hæld), 20 * Math.sin(hæld)]; // pladetykkelsen langs fladens normal
+    const bue = 240 / rK(yLuge); // lugens bredde som vinkel
+    const vL = (3 * Math.PI) / 4; // lokal vinkel: bagest til venstre
+    const lugeStål = stål.clone();
+    lugeStål.color.setHex(0x5c636b); // mørkere, så lugen skiller sig ud fra keglen
+    lod.add(drej(T, mmP([[rK(ya), ya], [rK(ya) + nr, ya + ny], [rK(yb) + nr, yb + ny], [rK(yb), yb]]), lugeStål, { kile: [vL + bue / 2 - 2 * Math.PI, vL - bue / 2] }));
     // Isoleringen med blå beklædning og bånd uden om kappen
-    dr([[R_KAPPE, Y_BUND - 120], [R_KAPPE + ISO - 2, Y_BUND - 120], [R_KAPPE + ISO - 2, yK + 80], [R_KAPPE, yK + 80]], isolering);
-    dr([[R_KAPPE + ISO - 2, Y_BUND - 120], [R_KAPPE + ISO, Y_BUND - 120], [R_KAPPE + ISO, yK + 80], [R_KAPPE + ISO - 2, yK + 80]], blå);
-    for (const y of [Y_BUND + 200, (Y_BUND + Y_TOP) / 2, Y_TOP - 200]) dr([[R_KAPPE + ISO, y], [R_KAPPE + ISO + 6, y], [R_KAPPE + ISO + 6, y + 30], [R_KAPPE + ISO, y + 30]], m.alu);
-    // Vandtilslutningerne: indløb forneden og udløb foroven på venstre side, og mandehullet bagpå
-    // Studse langs x på venstre side: fra flangen udenfor isoleringen ind gennem kappen (snit fjerner z > 0)
+    ring(R_KAPPE, R_KAPPE + ISO - 2, Y_BUND - 120, yK + 80, isolering);
+    ring(R_KAPPE + ISO - 2, R_KAPPE + ISO, Y_BUND - 120, yK + 80, blå);
+    for (const y of [Y_BUND + 200, (Y_BUND + Y_TOP) / 2, Y_TOP - 300]) dr([[R_KAPPE + ISO, y], [R_KAPPE + ISO + 6, y], [R_KAPPE + ISO + 6, y + 30], [R_KAPPE + ISO, y + 30]], m.alu);
+    // Studse langs x (lokal z → verdens x); kilen fjerner forsiden (z > 0)
+    const KS: Kile = [Math.PI / 2, (3 * Math.PI) / 2];
+    // Vandtilslutningerne i venstre side: fra flangen uden for isoleringen ind gennem kappen til vandrummet
     const studs = (y: number, r: number) => {
       const x0 = -(R_KAPPE + ISO + 80);
       const l = R_KAPPE + ISO + 80 - (R_KAPPE - VÆG);
       const g = new T.Group();
-      g.rotation.y = Math.PI / 2; // lokal z → verdens x
+      g.rotation.y = Math.PI / 2;
       g.position.set(mm(x0), mm(y), 0);
-      g.add(drej(T, ([[r - 8, 0], [r + 40, 0], [r + 40, 20], [r, 20], [r, l], [r - 8, l]] as [number, number][]).map(([u, v]) => [mm(u), mm(v)] as [number, number]), stål, { kile: [Math.PI / 2, (3 * Math.PI) / 2] }));
+      g.add(drej(T, mmP([[r - 8, 0], [r + 40, 0], [r + 40, 20], [r, 20], [r, l], [r - 8, l]]), stål, { kile: KS }));
       gruppe.add(g);
     };
-    studs(Y_BUND + 150, 40); // indløb
-    studs(Y_TOP - 150, 50); // udløb
-    const mh = new T.Group();
-    mh.position.set(0, mm((Y_BUND + Y_TOP) / 2), mm(-R_KAPPE - ISO - 20));
-    mh.add(new T.Mesh(new T.CylinderGeometry(mm(160), mm(160), mm(40), 32), stål).rotateX(Math.PI / 2));
-    gruppe.add(mh);
+    studs(Y_IND, R_IND); // indløb
+    studs(Y_UDV, R_UDV); // udløb
+    // Håndhullet i højre side: studs fra kappens inderside ud gennem isoleringen med et blindt dæksel på flangen
+    const hh = new T.Group();
+    hh.rotation.y = Math.PI / 2;
+    hh.position.set(mm(R_KAPPE - VÆG), mm(Y_HH), 0);
+    const lH = R_KAPPE + ISO + 60 - (R_KAPPE - VÆG); // til flangens yderside
+    hh.add(drej(T, mmP([[R_HH - 8, 0], [R_HH, 0], [R_HH, lH - 20], [R_HH + 40, lH - 20], [R_HH + 40, lH], [R_HH - 8, lH]]), stål, { kile: KS }));
+    hh.add(drej(T, mmP([[0, lH], [R_HH + 40, lH], [R_HH + 40, lH + 20], [0, lH + 20]]), stål, { kile: KS }));
+    gruppe.add(hh);
 
     // Røggassen nedefra op gennem et rør og vandet fra indløbet op uden om rørene til udløbet
     const P = (pkt: number[][]) => pkt.map(([x, y]) => [mm(x), mm(y), mm(6)] as [number, number, number]);
@@ -174,9 +204,11 @@ export const udstoedskedel: Komponent = {
     const gas = strømbånd(T, [P([[0, -400], [0, 100], [xa * 0.5, 300], [xa, Y_BUND - 40], [xa, (Y_BUND + Y_TOP) / 2], [xa, Y_TOP + 60], [xa * 0.5, Y_UD - 300], [0, H_ISO + 400]])], {
       start: TRYKFARVER.høj, midt: 0xd08c40, slut: 0x9aa3ad, radius: mm(14), fart: 0.35, antal: 14, opacitet: 0.9,
     });
-    const xv = -(R_BUNDT + (R_KAPPE - VÆG - R_BUNDT) / 2);
-    const vand = strømbånd(T, [P([[-R_KAPPE - ISO - 80, Y_BUND + 150], [xv, Y_BUND + 150], [xv, Y_BUND + 600], [xv + 10, Y_TOP - 600], [xv, Y_TOP - 150], [-R_KAPPE - ISO - 80, Y_TOP - 150]])], {
-      start: TRYKFARVER.lav, slut: 0xe8eef4, radius: mm(12), fart: 0.3, antal: 12, opacitet: 0.9,
+    // Vandet går midt i spalten mellem de yderste rør og kappen
+    const rMaks = Math.max(...rør.map(([x, z]) => Math.hypot(x, z))) + R_RØR;
+    const xv = -(rMaks + (R_KAPPE - VÆG - rMaks) / 2);
+    const vand = strømbånd(T, [P([[-R_KAPPE - ISO - 80, Y_IND], [xv, Y_IND], [xv, Y_IND + 450], [xv, Y_UDV - 450], [xv, Y_UDV], [-R_KAPPE - ISO - 80, Y_UDV]])], {
+      start: TRYKFARVER.lav, slut: 0xe8eef4, radius: mm(10), fart: 0.3, antal: 12, opacitet: 0.9,
     });
     gruppe.add(gas.gruppe, vand.gruppe);
 
@@ -186,12 +218,12 @@ export const udstoedskedel: Komponent = {
       ankre: {
         uk_kappe: p(R_KAPPE - VÆG / 2, 1300, 0),
         uk_roer: p(xa + R_RØR - 1.5, 1700, 0),
-        uk_plade: p(-200, Y_TOP + T_PLADE / 2, 0),
+        uk_plade: p(-2.5 * DELING, Y_TOP + T_PLADE / 2, 0), // mellem to huller
         uk_kammer: p(R_FLANGE + 60, 200, 0),
-        uk_kegle: p(-(R_KAPPE + R_FLANGE) / 2, yK + 230, 0),
-        uk_iso: p(R_KAPPE + ISO / 2, 1000, 0),
-        uk_vand: p(-R_KAPPE - ISO - 70, Y_BUND + 150, 0),
-        uk_mandehul: p(0, (Y_BUND + Y_TOP) / 2, -R_KAPPE - ISO - 40),
+        uk_kegle: p(-(rK(yLuge) - 6), yLuge, 0),
+        uk_iso: p(R_KAPPE + ISO / 2, 1700, 0),
+        uk_vand: p(-R_KAPPE - ISO - 70, Y_IND + R_IND + 16, 0), // i flangen
+        uk_haandhul: p(R_KAPPE + ISO + 70, Y_HH + R_HH / 2, 0), // i dækslet
         uk_gas: p(xa, 1500, 6),
         uk_cirk: p(xv, 1200, 6),
       },
