@@ -18,7 +18,7 @@ const GRUND_B = 1270; // grundrammens bredde
 const Y_DÆK = 800; // topstykkets underside
 const Y_TOP = 1093; // topstykkets overside
 const Y_DÆKSEL = 1254; // ventildækslets top
-const Y_FORING_BUND = 228;
+const Y_FORING_BUND = 330; // foringen slutter over plejlstangens sving (tegningen viser den lidt lavere)
 const Y_RAMME_BUND = -325;
 const Y_GRUND_BUND = -806;
 const Z_RAMME = [-433, 419]; // motorrammens sider
@@ -81,7 +81,7 @@ export const firetaktsmotor: Komponent = {
     { id: 'ft_grundramme', lag: 'dele', gruppe: 'Ramme og drivværk', navn: 'Grundramme', def: 'Motor og generator står på en fælles grundramme. Under motoren er grundrammen smøreoliebeholder.' },
     { id: 'ft_krumtap', lag: 'dele', gruppe: 'Ramme og drivværk', navn: 'Krumtapaksel', def: 'Krumtapakslen er smedet i ét stykke og hænger i underhængte hovedlejer. Kontravægte modvirker kræfterne fra stempel og plejlstang.' },
     { id: 'ft_plejl', lag: 'dele', gruppe: 'Ramme og drivværk', navn: 'Plejlstang', def: 'Plejlstangen er sænksmedet. Storenden er delt skråt, så stempel og plejlstang kan trækkes op gennem foringen.' },
-    { id: 'ft_stempel', lag: 'dele', gruppe: 'Ramme og drivværk', navn: 'Stempel', def: 'Stemplet er af kugleformet grafitjern med tre kompressionsringe og en olieskraberring. Det køles af olie, der rystes rundt i et rum under kronen.' },
+    { id: 'ft_stempel', lag: 'dele', gruppe: 'Ramme og drivværk', navn: 'Stempel', def: 'Stemplet er af kuglegrafitjern med tre kompressionsringe og en olieskraberring. Det køles af olie, der rystes rundt i et rum under kronen.' },
     { id: 'ft_foring', lag: 'dele', gruppe: 'Ramme og drivværk', navn: 'Cylinderforing', def: 'Foringen spændes fast af topstykket og kan udvide sig nedad, når den bliver varm. Kølevandet løber mellem foringen og rammen.' },
     { id: 'ft_topstykke', lag: 'dele', gruppe: 'Topstykke og ventiler', navn: 'Topstykke', def: 'Topstykket af støbejern har boringer til brændselsventilen, to udstødsventiler, to indsugningsventiler, indikatorventilen og kølevand.' },
     { id: 'ft_ventil', lag: 'dele', gruppe: 'Topstykke og ventiler', navn: 'Udstødsventiler', def: 'Ventilerne åbnes af vippearmen og lukkes af fjedrene. En ventildrejer drejer spindlen lidt, hver gang ventilen åbner, så sædet slides jævnt.' },
@@ -160,15 +160,15 @@ export const firetaktsmotor: Komponent = {
 
     // Motorrammen i to halvdele om krumtaphuset og cylinderboringen (med kølevandsrummet om foringen)
     const [zV, zH] = Z_RAMME;
+    // Med knastakselhuset og kanalen til rullestyret og stødstangen som en udskæring oppefra
     const venstre = poly([
-      [zV, Y_RAMME_BUND], [-Z_KRUMTAPHUS, Y_RAMME_BUND], [-Z_KRUMTAPHUS, Y_FORING_BUND], [-145, Y_FORING_BUND], [-145, 300], [-190, 300],
-      [-190, 760], [-145, 760], [-145, 780], [-162, 780], [-162, Y_DÆK], [zV, Y_DÆK],
+      [zV, Y_RAMME_BUND], [-Z_KRUMTAPHUS, Y_RAMME_BUND], [-Z_KRUMTAPHUS, Y_FORING_BUND], [-145, Y_FORING_BUND], [-145, 380], [-190, 380],
+      [-190, 760], [-145, 760], [-145, 780], [-162, 780], [-162, Y_DÆK], [-232, Y_DÆK], [-232, 520], [-200, 520], [-200, 360], [-330, 360],
+      [-330, 520], [-268, 520], [-268, Y_DÆK], [zV, Y_DÆK],
     ]);
-    // Knastakselhuset og kanalen til rullestyret og stødstangen
-    venstre.holes.push(polyHul([[-330, 360], [-330, 520], [-268, 520], [-268, 790], [-232, 790], [-232, 520], [-200, 520], [-200, 360]]));
     langsX(venstre, -hX, hX, rammeM);
     const højre = poly([
-      [162, Y_DÆK], [162, 780], [145, 780], [145, 760], [190, 760], [190, 300], [145, 300], [145, Y_FORING_BUND], [Z_KRUMTAPHUS, Y_FORING_BUND], [Z_KRUMTAPHUS, Y_RAMME_BUND],
+      [162, Y_DÆK], [162, 780], [145, 780], [145, 760], [190, 760], [190, 380], [145, 380], [145, Y_FORING_BUND], [Z_KRUMTAPHUS, Y_FORING_BUND], [Z_KRUMTAPHUS, Y_RAMME_BUND],
       [zH, Y_RAMME_BUND], [zH, Y_DÆK],
     ]);
     højre.holes.push(polyHul([[LADELUFT.z0, LADELUFT.y0], [LADELUFT.z1, LADELUFT.y0], [LADELUFT.z1, LADELUFT.y1], [LADELUFT.z0, LADELUFT.y1]]));
@@ -228,6 +228,7 @@ export const firetaktsmotor: Komponent = {
     }
 
     // Udstødsventilerne med fjedre, ventilbroen og vippearmen; stødstangen, rullestyret og knastakslen
+    const fjedre: THREE.Group[] = [];
     const ventiler = new T.Group();
     gruppe.add(ventiler);
     const vLodret = new T.Group();
@@ -239,8 +240,12 @@ export const firetaktsmotor: Komponent = {
       // Spindlen drejes om en lodret akse; i den lodrette gruppe er lokal y verdens −z, så den forskydes med −z
       g.position.set(0, mm(-s * VENTIL_Z), 0);
       drejY([[0.01, Y_DÆK], [29, Y_DÆK], [29, Y_DÆK + 8], [12, Y_DÆK + 30], [7, Y_DÆK + 60], [7, 1150], [0.01, 1150]], m.staalSnit, g);
-      const f = fjeder(T, mm(17), mm(3), mm(Y_TOP), mm(1140), 6, m.fjeder);
-      g.add(f);
+      // Fjederen står på topstykket og trykkes sammen, når ventilen åbner
+      const fg = new T.Group();
+      fg.position.set(0, mm(-s * VENTIL_Z), mm(Y_TOP));
+      lodret.add(fg);
+      fg.add(fjeder(T, mm(17), mm(3), 0, mm(1140 - Y_TOP), 6, m.fjeder));
+      fjedre.push(fg);
     }
     kasse(-30, 30, 1150, 1170, -VENTIL_Z - 20, VENTIL_Z + 20, m.staalSnit, ventiler); // ventilbroen
     const vippe = new T.Group();
@@ -255,18 +260,18 @@ export const firetaktsmotor: Komponent = {
     kasse(-40, 40, Y_TOP, VIPPE.y - 18, VIPPE.z - 25, VIPPE.z + 25, topM); // vippearmens bukke
     const stød = new T.Group();
     gruppe.add(stød);
-    const stang = new T.Mesh(new T.CylinderGeometry(mm(8), mm(8), mm(VIPPE.y - 14 - 547), 16), m.staalSnit);
-    stang.position.set(mm(-40), mm((VIPPE.y - 14 + 547) / 2), mm(KNAST.z));
+    const stang = new T.Mesh(new T.CylinderGeometry(mm(8), mm(8), mm(VIPPE.y - 14 - 563), 16), m.staalSnit);
+    stang.position.set(mm(-20), mm((VIPPE.y - 14 + 563) / 2), mm(KNAST.z));
     stød.add(stang);
     const styr = new T.Mesh(new T.CylinderGeometry(mm(16), mm(16), mm(60), 20), m.staalSnit);
-    styr.position.set(mm(-40), mm(517), mm(KNAST.z));
+    styr.position.set(mm(-20), mm(533), mm(KNAST.z));
     stød.add(styr);
     const knast = new T.Group();
     knast.position.set(0, mm(KNAST.y), mm(KNAST.z));
     gruppe.add(knast);
     const knastForm = new T.Shape(); // grundcirkel med en knast (æg-form)
     knastForm.absellipse(0, mm(8), mm(45), mm(53), 0, 2 * Math.PI, false, 0);
-    langsX([knastForm], -60, -20, m.staalSnit, knast);
+    langsX([knastForm], -35, -5, m.staalSnit, knast);
     const kAksel = new T.Mesh(new T.CylinderGeometry(mm(32), mm(32), mm(2 * hX), 24), m.staalSnit);
     kAksel.rotation.z = Math.PI / 2;
     knast.add(kAksel);
@@ -306,7 +311,7 @@ export const firetaktsmotor: Komponent = {
     const plejl = new T.Group();
     gruppe.add(plejl);
     langsX(ring(0, 0, 86, 122), -55, 55, drivM, plejl);
-    langsX(poly([[-75, 110], [75, 110], [48, L_PLEJL - 60], [-48, L_PLEJL - 60]]), -40, 40, drivM, plejl);
+    langsX(poly([[-40, 110], [40, 110], [30, L_PLEJL - 60], [-30, L_PLEJL - 60]]), -40, 40, drivM, plejl);
     langsX(ring(0, L_PLEJL, 47, 72), -40, 40, drivM, plejl);
     const stempel = new T.Group();
     gruppe.add(stempel);
@@ -349,7 +354,7 @@ export const firetaktsmotor: Komponent = {
       ft_topstykke: p(0, 1040, 200),
       ft_ventil: p(0, 0, 0),
       ft_vippearm: p(0, VIPPE.y, -40),
-      ft_stoedstang: p(-40, 900, KNAST.z),
+      ft_stoedstang: p(-20, 900, KNAST.z),
       ft_knast: p(0, KNAST.y, KNAST.z),
       ft_braendstof: p(-110, Y_DÆK + 340, -330),
       ft_turbo: p(0, TURBO.y - TURBO.r + 20, TURBO.z),
@@ -372,9 +377,10 @@ export const firetaktsmotor: Komponent = {
       const ud = løft(grad, 130, 380, 20); // udstødsventilerne
       const ind = løft(grad, 340, 590, 20); // indsugningsventilerne (bag snittet)
       ventiler.position.y = mm(-ud);
-      vippe.rotation.x = -(ud / 100);
+      vippe.rotation.x = ud / 100;
+      for (const f of fjedre) f.scale.z = (1140 - ud - Y_TOP) / (1140 - Y_TOP);
       stød.position.y = mm(ud * 1.5);
-      knast.rotation.x = -α / 2;
+      knast.rotation.x = -(α - (255 * Math.PI) / 180) / 2; // knasten peger op, når udstødsventilerne er mest åbne
       rotor.rotation.x += 0.2;
       // Glød over stemplet de første grader efter top ved forbrænding
       const kraft = grad < 50 ? Math.sin((Math.PI * grad) / 50) : 0;
