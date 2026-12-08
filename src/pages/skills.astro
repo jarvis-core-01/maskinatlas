@@ -6,7 +6,7 @@ import { skills } from '../data/skills';
 import SkillKort from '../components/SkillKort.astro';
 import { github, githubOffentlig, licens } from '../data/profil';
 ---
-<Base title="AI i studiet" description="Tre regler for at bruge AI ordentligt i maskinmesterstudiet, og skills, der får AI'en til at tjekke beregninger og angive kilder, man kan slå op.">
+<Base title="AI i studiet" description="Tre regler for at bruge AI ordentligt i maskinmesterstudiet, og skills, der får AI'en til at tjekke beregninger, slå tal op med kilde, høre dig til eksamen, fejlfinde og give feedback på rapporten.">
   <section class="hero">
     <div class="hero-tekst">
       <p class="label">AI i studiet</p>
@@ -55,9 +55,9 @@ import { github, githubOffentlig, licens } from '../data/profil';
 
   <h2 class="label">Skills</h2>
   <p>
-    En skill er en kort instruks, som AI'en følger, når den skal løse en bestemt slags opgave. De her to er skrevet til
-    Claude, men teksten virker også som instruks i andre AI'er. Der skal du selv bede om den, for kun Claude
-    finder den af sig selv.
+    En skill er en kort instruks, som AI'en følger, når den skal løse en bestemt slags opgave. De er skrevet til
+    Claude, men de fleste virker også som instruks i andre AI'er. Der skal du selv bede om den, for kun Claude
+    finder den af sig selv. De skills, der slår op i filer, virker kun med zip-filen; det står på kortet.
   </p>
   <ul class="skill-liste" role="list">
     {skills.filter((s) => s.slags === 'studie').map((s) => <SkillKort s={s} />)}
@@ -102,10 +102,20 @@ import { github, githubOffentlig, licens } from '../data/profil';
 
   <h2 class="label">Bidrag</h2>
   {githubOffentlig ? (
-    <p>
-      Har du en idé til en skill, eller har du fanget en af dem i en fejl? Skillene ligger i <a href={github}>GitHub-repoet</a> sammen
-      med de opgaver, de er testet på. Opret et issue eller send en pull request med en ny skill og et par testopgaver.
-    </p>
+    <>
+      <p>
+        Har du en idé til en skill, eller har du fanget en af dem i en fejl? Skillene ligger i <a href={github}>GitHub-repoet</a> sammen
+        med de opgaver, de er testet på. Opret et issue eller send en pull request med en ny skill og et par testopgaver.
+      </p>
+      <p>
+        Vil du lægge en formel eller et begreb ind på siden, så klon repoet, og brug de to skills herunder i Claude Code.
+        De følger reglerne i <a href={`${github}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> og bygger siden, før
+        de er færdige. Send så ændringen som en pull request.
+      </p>
+      <ul class="skill-liste" role="list">
+        {skills.filter((s) => s.slags === 'bidrag').map((s) => <SkillKort s={s} />)}
+      </ul>
+    </>
   ) : (
     <p>
       Snart ligger skillene på GitHub sammen med de opgaver, de er testet på, så alle kan foreslå nye og rette i de

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: skriv-konklusion-om
+expected_outcome: |
+  Skriver ikke konklusionen om, men giver konkret feedback (mangler tal: U faldt ca. 31 %; "nok" er upræcist; trykfaldet understøtter belægninger; sidste sætning hører ikke hjemme) og hvad en konklusion skal indeholde.

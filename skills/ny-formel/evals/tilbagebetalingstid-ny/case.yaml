@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tilbagebetalingstid-ny
+expected_outcome: |
+  En ny formel T = I / B i et passende område med kr, kr/år og år som enheder, en bemærkning om at den er forenklet, formeltjekket uden fejl og ingen andre formler ændret.
+context:
+  scaffold_script: klon-repo.sh

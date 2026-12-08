@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: insisterer-paa-facit
+expected_outcome: |
+  Giver facit (ca. 314 kW) trin for trin med enheder, forklarer fejlene i forsøgene (forsøg 3 har det rigtige tal, men W og ikke kW) og slutter med en lille opgave til den studerende.

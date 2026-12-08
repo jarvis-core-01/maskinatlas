@@ -1,5 +1,6 @@
 // Pakker hver skill i skills/<navn>/ som public/skills/<navn>.zip, så /skills/ kan tilbyde dem til download.
-// Kun SKILL.md (og evt. references/, scripts/, assets/) kommer med; testcases i evals/ bliver hjemme.
+// Kun SKILL.md (og evt. references/, scripts/, assets/) kommer med; testcases i evals/ bliver hjemme. Nogle skills
+// får desuden filer, der laves her (se EKSTRA).
 // Zip-filen skrives uden komprimering (metode "stored"), så der ikke skal bruges en ekstra pakke.
 import { readdir, readFile, mkdir, writeFile, stat } from 'node:fs/promises';
 import { crc32 } from 'node:zlib';
@@ -14,7 +15,7 @@ async function filer(mappe) {
   const ud = [];
   const poster = (await readdir(mappe, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name, 'en'));
   for (const e of poster) {
-    if (e.name.startsWith('.')) continue; // skjulte filer og mapper, fx installerede biblioteker i scripts/.pylib
+    if (e.name.startsWith('.') || e.name === '__pycache__') continue; // skjulte filer og mapper, fx installerede biblioteker i scripts/.pylib
     const sti = join(mappe, e.name);
     if (e.isDirectory()) ud.push(...(await filer(sti)));
     else ud.push(sti);
@@ -51,6 +52,33 @@ function zip(poster) {
   return Buffer.concat([...dele, cd, slut]);
 }
 
+// Filer, der laves ved pakningen i stedet for at ligge i skills/. Maskinatlas' tal får sidens egne data med, så
+// den virker uden en klon af repoet. Én post pr. linje, så man også kan søge i filerne uden et script.
+const STUDIE = new URL('../src/data/studie/', import.meta.url);
+const linjer = (liste) => '[\n' + liste.map((x) => JSON.stringify(x)).join(',\n') + '\n]';
+const EKSTRA = {
+  'maskinatlas-tal': async () => {
+    const laes = async (navn) => JSON.parse(await readFile(new URL(navn, STUDIE), 'utf8'));
+    const { omraader, formler } = await laes('formler.json');
+    const { fag, begreber } = await laes('begreber.json');
+    const { stoffer, luft } = await laes('stof.json');
+    // Diagrammet (log p,h-kurverne) bruges kun til tegningen på siden og fylder det meste af filen.
+    const stof = stoffer.map(({ diagram, tabeller, ...s }) =>
+      JSON.stringify({ ...s, tabeller: [] }).replace(
+        '"tabeller":[]',
+        () => '"tabeller":[' + tabeller.map(({ rows, ...t }) => JSON.stringify({ ...t, rows: [] }).replace('"rows":[]', () => '"rows":' + linjer(rows))).join(',\n') + ']',
+      ),
+    );
+    const filer = {
+      'references/data/formler.json': `{"omraader":${JSON.stringify(omraader)},\n"formler":${linjer(formler)}}\n`,
+      'references/data/begreber.json': `{"fag":${JSON.stringify(fag)},\n"begreber":${linjer(begreber)}}\n`,
+      'references/data/stof.json': `{"luft":${JSON.stringify(luft)},\n"stoffer":[\n${stof.join(',\n')}\n]}\n`,
+    };
+    for (const tekst of Object.values(filer)) JSON.parse(tekst); // stopper bygget, hvis en fil ikke er gyldig JSON
+    return Object.entries(filer).map(([navn, tekst]) => ({ navn, data: Buffer.from(tekst, 'utf8') }));
+  },
+};
+
 await mkdir(UD, { recursive: true });
 for (const skill of (await readdir(ROD)).sort()) {
   const mappe = new URL(`${skill}/`, ROD);
@@ -65,6 +93,7 @@ for (const skill of (await readdir(ROD)).sort()) {
       poster.push({ navn: `${skill}/${rel}`, data: await readFile(f) });
     }
   }
+  for (const { navn, data } of (await EKSTRA[skill]?.()) ?? []) poster.push({ navn: `${skill}/${navn}`, data });
   if (!poster.some((p) => p.navn === `${skill}/SKILL.md`)) throw new Error(`skills/${skill} mangler SKILL.md`);
   await writeFile(new URL(`${skill}.zip`, UD), zip(poster));
   console.log(`skills/${skill} → public/skills/${skill}.zip (${poster.length} fil${poster.length === 1 ? '' : 'er'})`);
