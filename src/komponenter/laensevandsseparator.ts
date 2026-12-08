@@ -51,7 +51,7 @@ export const laensevandsseparator: Komponent = {
     antaget: [
       'Tegningen er kun til information og passer bedst til typen til en halv kubikmeter i timen; delene er placeret efter den og skaleret efter højden, bredden og dybden',
       'Beholderens indre (coalescerens form og højde, hvor indløbet munder ud, varmeren og udløbet forneden) og rørføringen mellem delene er antaget',
-      "Rækkefølgen ved olieudløb og skylning, elektroden med tre stave og omløbet om adsorberen er fra RWO's manual til den beslægtede SKIT/S-DEB",
+      "Rækkefølgen ved olieudløb og skylning og elektroden med tre stave er fra RWO's manual til den beslægtede SKIT/S-DEB",
       'Omløbsventilen ved adsorberen og prøveledningen til oliemåleren er ikke tegnet',
     ],
     stykliste: 'Tegningens positionsliste',
@@ -72,7 +72,7 @@ export const laensevandsseparator: Komponent = {
     { navn: 'Styreskab', label: 'ls_styring' },
   ],
   labels: [
-    { id: 'ls_beholder', lag: 'dele', gruppe: 'Første trin', navn: 'Separatorbeholder', def: 'Første trin. Beholderen er fuld af vand under drift, og dækslet er boltet på, så coalesceren kan tages op.' },
+    { id: 'ls_beholder', lag: 'dele', gruppe: 'Første trin', navn: 'Separatorbeholder', def: 'Første trin. Beholderen er fuld af vand under drift. Dækslet er boltet på og tages af, når coalesceren skal skiftes.' },
     { id: 'ls_indloeb', lag: 'dele', gruppe: 'Første trin', navn: 'Indløb', def: 'Lænsevandet kommer ind over coalesceren, hvor den frie olie straks kan stige op.' },
     { id: 'ls_varmer', lag: 'dele', gruppe: 'Første trin', navn: 'Elvarmer', def: 'Varmen gør olien tyndere, så dråberne lettere stiger op. Varmeren slukker, mens der skylles.' },
     { id: 'ls_coalescer', lag: 'dele', gruppe: 'Første trin', navn: 'Coalescer', def: 'Et meget åbent, porøst lag. De små oliedråber hænger fast, løber sammen til store dråber og stiger op, mens vandet fortsætter ned.' },
@@ -80,9 +80,9 @@ export const laensevandsseparator: Komponent = {
     { id: 'ls_elektrode', lag: 'dele', gruppe: 'Første trin', navn: 'Niveauelektrode', def: 'Elektroden har tre stave og mærker, hvor langt olielaget når ned. Når der er olie nok, åbner styringen for olieudløbet.' },
     { id: 'ls_olieud', lag: 'dele', gruppe: 'Første trin', navn: 'Olieudløb', def: 'Pumpen og varmeren stopper, ventilen åbner, og skyllevandets tryk presser olien ud til spildolietanken.' },
     { id: 'ls_skyl', lag: 'dele', gruppe: 'Første trin', navn: 'Skyllevand', def: 'Efter olieudløbet skylles coalesceren baglæns med rent vand, som går ud gennem skylleudløbet på dækslet.' },
-    { id: 'ls_pumpe', lag: 'dele', gruppe: 'Pumpe og andet trin', navn: 'Excenterskruepumpe', def: 'Pumpen står efter første trin og suger vandet igennem. Så slår pumpen ikke olien i små dråber, før den skal skilles fra.' },
+    { id: 'ls_pumpe', lag: 'dele', gruppe: 'Pumpe og andet trin', navn: 'Excenterskruepumpe', def: 'Pumpen står efter første trin og suger vandet igennem. Så knuser pumpen ikke olien til små dråber, før den er skilt fra.' },
     { id: 'ls_adsorber', lag: 'dele', gruppe: 'Pumpe og andet trin', navn: 'Adsorber', def: 'Andet trin. Elementerne binder resten af olien og andre kulbrinter. Er vandet fra første trin rent nok, går det uden om, så elementerne holder længere.' },
-    { id: 'ls_omd', lag: 'dele', gruppe: 'Pumpe og andet trin', navn: 'Oliemåler', def: 'Måleren tager prøver af vandet og måler olien i ppm (milliontedele). Over femten ppm giver den alarm, og vandet ledes tilbage.' },
+    { id: 'ls_omd', lag: 'dele', gruppe: 'Pumpe og andet trin', navn: 'Oliemåler', def: 'Måleren tager prøver af vandet og måler olien i ppm (milliontedele). Over femten ppm giver den alarm, og trevejsventilen sender vandet tilbage.' },
     { id: 'ls_treveje', lag: 'dele', gruppe: 'Pumpe og andet trin', navn: 'Trevejsventil', def: 'Ventilen sender vandet over bord, når det er rent nok, og ellers tilbage til lænsevandstanken.' },
     { id: 'ls_styring', lag: 'dele', gruppe: 'Pumpe og andet trin', navn: 'Styreskab', def: 'Styringen kører pumpen, varmeren og ventilerne efter elektroden og oliemåleren.' },
     { id: 'ls_laensevand', lag: 'tryk', navn: 'Lænsevand', def: 'Pumpen suger lænsevandet ind foroven og ned gennem coalesceren. Trykket i beholderen er lidt under trykket i lænsen.' },
@@ -152,13 +152,13 @@ export const laensevandsseparator: Komponent = {
       }
     }
     // Indmaden: rist under og over coalesceren, coalesceren, olielaget i kuplen
-    lodret([[0, Y_COAL0 - 14], [248, Y_COAL0 - 14], [248, Y_COAL0 - 2], [0, Y_COAL0 - 2]], m.staalSnit);
-    lodret([[0, Y_COAL0], [248, Y_COAL0], [248, Y_COAL1], [0, Y_COAL1]], coalMat);
-    lodret([[0, Y_COAL1 + 2], [248, Y_COAL1 + 2], [248, Y_COAL1 + 12], [0, Y_COAL1 + 12]], m.staalSnit);
+    lodret([[0, Y_COAL0 - 12], [250, Y_COAL0 - 12], [250, Y_COAL0], [0, Y_COAL0]], m.staalSnit);
+    lodret([[0, Y_COAL0], [249, Y_COAL0], [249, Y_COAL1], [0, Y_COAL1]], coalMat);
+    lodret([[0, Y_COAL1], [250, Y_COAL1], [250, Y_COAL1 + 10], [0, Y_COAL1 + 10]], m.staalSnit);
     lodret([[0, Y_OLIE], [206, Y_OLIE], [194, 919], [135, 957], [67, 980], [0, Y_TOP - 8]], olieMat);
     // Elvarmeren hænger fra dækslet ned over coalesceren; elektroden med tre stave hænger i kuplen
     lodret([[0, 600], [12, 600], [12, 990], [0, 990]], m.staal, 84, 0, 24);
-    lodret([[0, 985], [35, 985], [35, 1035], [0, 1035]], skab, 84, 0, 24);
+    lodret([[0, 974], [35, 974], [35, 1035], [0, 1035]], skab, 84, 0, 24);
     for (const [dx, y0] of [[-15, 900], [0, 870], [15, 840]]) lodret([[0, y0], [4, y0], [4, 995], [0, 995]], m.staal, 10 + dx, -35, 12);
     lodret([[0, 992], [25, 992], [25, 1025], [0, 1025]], ventilMat, 10, -35, 24);
 
@@ -194,10 +194,11 @@ export const laensevandsseparator: Komponent = {
     kugle([Q[0], 415, Q[1]], 20, m.staal);
     rør([Q[0], 415, Q[1]], [PUMPE.x - 40 * u.x, 415, PUMPE.z - 40 * u.y], 20, m.staal);
     const zSkyl = 40;
-    rør([240, 120, zSkyl], [590, 120, zSkyl], 18, m.staal);
-    kasse(415, 465, 95, 145, zSkyl - 25, zSkyl + 25, ventilMat);
-    lodret([[0, 145], [12, 145], [12, 175], [0, 175]], m.viser, 440, zSkyl, 16);
-    rør([590, 120, zSkyl], [608, 120, zSkyl], 45, m.staal);
+    const ySkyl = 72; // under trykrøret fra pumpen; går ind i den kuplede bund
+    rør([212, ySkyl, zSkyl], [590, ySkyl, zSkyl], 18, m.staal);
+    kasse(415, 465, ySkyl - 25, ySkyl + 25, zSkyl - 25, zSkyl + 25, ventilMat);
+    lodret([[0, ySkyl + 25], [12, ySkyl + 25], [12, ySkyl + 45], [0, ySkyl + 45]], m.viser, 440, zSkyl, 16);
+    rør([590, ySkyl, zSkyl], [608, ySkyl, zSkyl], 45, m.staal);
 
     // Excenterskruepumpen (14), lodret: motor øverst, lanterne, sugehus, stator og trykhus forneden
     lodret([[0, 35], [30, 35], [30, 120], [0, 120]], m.ramme, PUMPE.x, PUMPE.z, 24);
@@ -230,10 +231,10 @@ export const laensevandsseparator: Komponent = {
     rør([VENTIL3.x + 40, VENTIL3.y, VENTIL3.z], [VENTIL3.x + 110, VENTIL3.y, VENTIL3.z], 30, m.viser);
 
     // Oliemåleren (17) på en stander, og styreskabet (3) hængt på beholderen
-    kasse(150, 174, 35, 604, 220, 244, m.ramme);
+    kasse(150, 174, 35, 610, 220, 270, m.ramme);
     kasse(114, 210, 604, 739, 242, 312, skab);
     kasse(132, 192, 680, 725, 312, 314, skærm);
-    for (const y of [450, 690]) kasse(30, 50, y - 10, y + 10, 250, 294, m.ramme);
+    for (const y of [450, 690]) kasse(30, 50, y - 10, y + 10, 248, 300, m.ramme);
     kasse(-146, 74, 395, 732, 294, Z_FOR - 4, skab);
     kasse(-120, -20, 640, 700, Z_FOR - 4, Z_FOR, skærm);
     kasse(40, 52, 520, 600, Z_FOR - 4, Z_FOR, m.ramme);
@@ -248,7 +249,7 @@ export const laensevandsseparator: Komponent = {
     const olie = strømbånd(T, [P([[-130, Y_COAL1 + 15, 6], [-120, 700, 6], [-100, 860, 6], [-60, 950, 6], [-40, 985, -30], [-40, 1010, -40, 23], [-300, 1010, -40, 23], [X_VENSTRE - 60, 1010, -40, 23]])], {
       start: 0xc0852a, slut: 0x7a4a10, radius: mm(9), fart: 0.2, antal: 8, opacitet: 0.9,
     });
-    const rent = strømbånd(T, [P([[-80, 220, 6], [60, 170, 60], [230 * u.x, 140, 230 * u.y, 28], [Q[0], 140, Q[1], 28], [Q[0], 415, Q[1], 28], [PUMPE.x - 40 * u.x, 415, PUMPE.z - 40 * u.y, 28], [PUMPE.x, 430, PUMPE.z], [PUMPE.x, 150, PUMPE.z], [ADS.x - ADS.r * w.x, 140, ADS.z - ADS.r * w.y, 28], [ADS.x, 220, ADS.z], [ADS.x, 740, ADS.z], [ADS.x + ADS.r * wv.x, 760, ADS.z + ADS.r * wv.y, 28], [VENTIL3.x, 760, VENTIL3.z, 28], [VENTIL3.x, VENTIL3.y, VENTIL3.z, 50], [VENTIL3.x, A + 60, VENTIL3.z, 28]])], {
+    const rent = strømbånd(T, [P([[-80, 220, 6], [60, 170, 60], [230 * u.x, 140, 230 * u.y, 28], [Q[0], 140, Q[1], 28], [Q[0], 415, Q[1], 28], [PUMPE.x - 40 * u.x, 415, PUMPE.z - 40 * u.y, 28], [PUMPE.x, 430, PUMPE.z, 52], [PUMPE.x, 150, PUMPE.z, 50], [ADS.x - ADS.r * w.x, 140, ADS.z - ADS.r * w.y, 28], [ADS.x, 220, ADS.z, 115], [ADS.x, 740, ADS.z, 115], [ADS.x + ADS.r * wv.x, 760, ADS.z + ADS.r * wv.y, 28], [VENTIL3.x, 760, VENTIL3.z, 28], [VENTIL3.x, VENTIL3.y, VENTIL3.z, 50], [VENTIL3.x, A + 60, VENTIL3.z, 28]])], {
       start: TRYKFARVER.lav, midt: TRYKFARVER.midt, midtVed: 0.4, slut: TRYKFARVER.midt, radius: mm(9), fart: 0.3, antal: 12, opacitet: 0.9,
     });
     gruppe.add(lænse.gruppe, olie.gruppe, rent.gruppe);
@@ -264,7 +265,7 @@ export const laensevandsseparator: Komponent = {
         ls_kuppel: p(-100, 935, 0),
         ls_elektrode: p(10, 875, -35),
         ls_olieud: p(-300, 1035, -40),
-        ls_skyl: p(560, 138, zSkyl),
+        ls_skyl: p(560, ySkyl + 18, zSkyl),
         ls_pumpe: p(PUMPE.x, 290, PUMPE.z + 34),
         ls_adsorber: p(ADS.x - 50, 500, ADS.z + 92),
         ls_omd: p(162, 700, 312),
@@ -288,7 +289,7 @@ export const laensevandsseparator: Komponent = {
         tilTank: { punkt: p(VENTIL3.x, VENTIL3.y, Z_BAG), retning: new T.Vector3(0, 0, -1), dn: 40 },
         olie: { punkt: p(X_VENSTRE, 1010, -40), retning: new T.Vector3(-1, 0, 0), dn: 25 },
         skylleUd: { punkt: p(X_VENSTRE, 1010, -110), retning: new T.Vector3(-1, 0, 0), dn: 25 },
-        skyllevand: { punkt: p(608, 120, zSkyl), retning: new T.Vector3(1, 0, 0), dn: 25 },
+        skyllevand: { punkt: p(608, ySkyl, zSkyl), retning: new T.Vector3(1, 0, 0), dn: 25 },
       },
     };
   },
