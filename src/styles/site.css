@@ -361,7 +361,6 @@ h2.formel-navn:target, h2.formel-navn:target + .formel-tex .katex-display { bord
 }
 
 .begreber { margin: 0; }
-@media (min-width: 640px) { .begreber { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
 .begreb { padding: .7rem 0; border-bottom: 1px solid var(--line); }
 .begreb dt { font-weight: 600; color: var(--heading); scroll-margin-top: 5rem; }
 .begreb dt:target { color: var(--accent-text); }
