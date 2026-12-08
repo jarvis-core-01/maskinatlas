@@ -90,7 +90,7 @@ export const motorvaern: Komponent = {
     { id: 'mv_hus', lag: 'dele', gruppe: 'Hus og montage', navn: 'Hus', def: 'Huset af isolerende kunststof har en skillevæg mellem faserne. Fronten med grebet stikker ud gennem afdækningen.' },
     { id: 'mv_skinne', lag: 'dele', gruppe: 'Hus og montage', navn: 'DIN-skinne', def: 'Motorværnet hægtes på skinnen med krogen og holdes af en fjedrende lås.' },
     { id: 'motorvaern', lag: 'tryk', begreb: 'motorvaern', def: 'Motorværnet beskytter motoren mod overbelastning med et bimetal og mod kortslutning med en magnetisk udløser, og det bruges også til at starte og stoppe motoren.' },
-    { id: 'strombegr', lag: 'tryk', begreb: 'strombegr', def: 'Ved en stor kortslutning slår slagstiften broen op på få tusindedele af et sekund, og de to lysbuer bremser strømmen, så spidsstrømmen bliver langt mindre end uden motorværnet.' },
+    { id: 'strombegr', lag: 'tryk', begreb: 'strombegr', def: 'Ved en stor kortslutning slår slagstiften broen op meget hurtigt, og de to lysbuer bremser strømmen, så spidsstrømmen bliver langt mindre end uden motorværnet.' },
   ],
   byg(T): Model {
     const Z_SNIT = POLER[1]; // gennem midterpolens midte
@@ -193,7 +193,7 @@ export const motorvaern: Komponent = {
       kasse(30, 31.5, 20, 42, ...om(3.5), kobber);
       kasse(20, 31.5, 20, 21.5, ...om(3.5), kobber);
       cylY(6, 20, 8, 20, zp, kobber, gruppe, 3.6); // viklingen
-      kasse(14, 20, 6.5, 8, ...om(3), kobber); // spolens bund → den faste kontakts holder
+      kasse(14, 18.5, 6.5, 8, ...om(3), kobber); // spolens bund → den faste kontakts holder (fri af slagstiften)
       kasse(14, 15.5, 2.5, 6.5, ...om(3), kobber);
       kasse(13, 18, 1, 2.5, ...om(2), sølv); // venstre fast kontakt
       const anker = new T.Group();
@@ -240,10 +240,10 @@ export const motorvaern: Komponent = {
     // Mekanismen: kontaktbæreren over alle poler, låsen, udløserstangen, drejegrebet og indstillingshjulet
     const bærer = new T.Group();
     gruppe.add(bærer);
-    kasse(28, 31, -6, -4, POLER[2] - 4, POLER[0] + 4, m.plast, bærer); // trykker broerne ned, når motorværnet er fra
+    kasse(28, 31, 0.5, 2.5, POLER[2] - 4, POLER[0] + 4, m.plast, bærer); // ligger over broerne og trykker dem ned, når motorværnet er fra
     const stang = new T.Group(); // den termiske udløserstang ud for bimetallernes top
     gruppe.add(stang);
-    kasse(34.5, 36.5, -9, -7, POLER[2] - 4, POLER[0] + 4, m.plast, stang);
+    kasse(34.5, 36, -12, -10, POLER[2] - 4, POLER[0] + 4, m.plast, stang);
     const lås = new T.Group();
     lås.position.set(mm(46), mm(-4), 0);
     gruppe.add(lås);
@@ -280,12 +280,14 @@ export const motorvaern: Komponent = {
 
     // Stillingen: s = 0 slået til, s = 1 udløst; slag = ankerets eller bimetallets bevægelse; kort = kortslutning
     const stil = (s: number, slag: number, bøjning: number, kort: boolean) => {
-      for (const b of broer) b.position.y = mm(-2.5 * s);
-      for (const f of brofjedre) f.scale.z = (10 - 2.5 * s) / 10;
+      // Broen trykkes ned af bæreren, når motorværnet er udløst, og af slagstiften allerede før, ved kortslutning
+      const ned = Math.max(2.5 * s, kort ? Math.min(2.5, 1.2 * slag - 0.5) : 0);
+      for (const b of broer) b.position.y = mm(-ned);
+      for (const f of brofjedre) f.scale.z = (10 - ned) / 10;
       for (const a of ankre) a.position.y = mm(-1.2 * slag);
       for (const b of bimetaller) b.rotation.z = -0.06 * bøjning;
-      bærer.position.y = mm(-0.5 * s);
-      stang.position.x = mm(0.8 * bøjning);
+      bærer.position.y = mm(-2.5 * s);
+      stang.position.x = mm(Math.max(0, 1.2 * bøjning - 0.7)); // bimetallets top skubber stangen
       lås.rotation.z = 0.3 * s;
       greb.rotation.x = -Math.PI / 4 * s; // til → udløst
       flag.scale.setScalar(kort && s > 0.5 ? 1 : 1e-4);
@@ -305,7 +307,7 @@ export const motorvaern: Komponent = {
         mv_bimetal: p(33, -22, POLER[1]),
         mv_greb: p(X_GREB, GREB_Y, 0),
         mv_hjul: p(X_FRONT + 1.5, HJUL.y, HJUL.z),
-        mv_skinne: p(-SKINNE_H + 0.5, 0, 25),
+        mv_skinne: p(-SKINNE_H + 0.5, 0, -25),
         motorvaern: p(X_FRONT, 12, 8),
         strombegr: p(40.5, -2.4 + 0.4, POLER[1]),
       },
