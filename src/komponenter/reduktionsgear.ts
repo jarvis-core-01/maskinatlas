@@ -14,8 +14,8 @@ import type { Komponent, Model } from './typer';
 // Fra databladet. Mål i mm.
 const A = 255; // fra den udgående til den indgående aksel
 const H1 = 250; // fra den udgående aksel ned til bunden
-const H2 = 593; // fra den udgående aksel op til toppen
-const L = 668; // fra klokkehuset til udgangsflangens ende
+const H2 = 593; // fra den udgående aksel op til toppen (her oliefilteret)
+const L = 668; // fra husets forkant (klokkehusets bagkant) til udgangsflangens ende
 const L1 = 485; // husets længde forneden
 const L2 = 132; // fra klokkehusets flange til huset forneden
 const L3 = 150; // klokkehusets dybde
@@ -272,8 +272,9 @@ export const reduktionsgear: Komponent = {
     const fod = new T.Mesh(new T.BoxGeometry(mm(110), mm(topInd + 40 - 560), mm(110)), hus); // fra husets skrå top op til filteret
     fod.position.set(mm(480), mm((560 + topInd + 40) / 2), mm(-150));
     gruppe.add(fod);
-    const ventil = new T.Mesh(new T.BoxGeometry(mm(150), mm(65), mm(110)), std(0x5c636b, 0.4, 0.5));
-    ventil.position.set(mm(320), mm(topInd - 10), mm(-60));
+    // Skifteventilen står på toppen over den indgående aksel med undersiden i husets væg
+    const ventil = new T.Mesh(new T.BoxGeometry(mm(150), mm(65), mm(60)), std(0x5c636b, 0.4, 0.5));
+    ventil.position.set(mm(320), mm(topInd - 4 + 32.5), mm(-10));
     gruppe.add(ventil);
 
     // Kraftvejen frem foran snittet
@@ -294,7 +295,7 @@ export const reduktionsgear: Komponent = {
         rg_ind: p(200, yI + 20),
         rg_vende: p(xFor + 55, yI + rVende - 10),
         rg_frem: p(330, yI + 100),
-        rg_bak: new T.Vector3(mm(330), mm(AKSEL.bak[0] + 105), mm(AKSEL.bak[1])),
+        rg_bak: new T.Vector3(mm(330), mm(AKSEL.bak[0]), mm(AKSEL.bak[1] + 105)), // på tromlens side mod kameraet
         rg_drev: p(450, yI - rDrev + 20),
         rg_hjul: p(450, yUd + rHjul - 20),
         rg_ud: p(700, yUd - 30),
@@ -302,8 +303,8 @@ export const reduktionsgear: Komponent = {
         rg_flange: p(xFlange + FL.t / 2, yUd - 95),
         rg_lamel: p(334, yI + 80),
         rg_stempel: p(277, yI + 70),
-        rg_filter: p(480, H1 + H2 - 60, -150 + 48),
-        rg_ventil: p(320, topInd - 10, -5),
+        rg_filter: p(480, H1 + H2 - 75, -150 + 48),
+        rg_ventil: p(320, topInd + 30),
         rg_kraft: p(250, yI, 6),
       },
       lagObjekter: { tryk: [kraft.gruppe] },
