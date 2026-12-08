@@ -458,9 +458,14 @@ html:not(.js) .kun-js { display: none; }
 @media (min-width: 1100px) {
   main:has(> .stofberegner) { max-width: 79rem; }
   main:has(> .stofberegner) > p { max-width: 48rem; }
-  main:has(> .stofberegner) > section > .tabel-ramme { width: fit-content; max-width: 100%; }
+  .stof-tabeller .tabel-ramme { width: fit-content; max-width: 100%; }
   .sb-gitter { grid-template-columns: minmax(20rem, 23rem) 1fr; gap: 2rem; }
   .sb-venstre { grid-template-columns: 1fr; }
+}
+/* Når spalten har sin fulde bredde, står mætningstabellerne (vand har to) side om side med lidt mindre luft i cellerne */
+@media (min-width: 1280px) {
+  .stof-tabeller { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 0 2rem; align-items: start; }
+  .stof-tabeller .stoftabel th, .stof-tabeller .stoftabel td { padding-inline: .5rem; }
 }
 
 .sb-form fieldset { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin: 0; padding: .6rem .8rem .8rem; display: grid; gap: .5rem; }

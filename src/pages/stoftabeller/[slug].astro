@@ -38,19 +38,21 @@ const tsSvg = s.id === 'Water' ? tsDiagram(tsVand as unknown as TsData) : undefi
 
   <Stofberegner id={s.id} Tc={s.Tcrit} svg={svg} tsSvg={tsSvg} />
 
-  {s.tabeller.map((t) => (
-    <section>
-      <h2 class="label">{t.titel}</h2>
-      <div class="tabel-ramme">
-        <table class="stoftabel">
-          <thead><tr>{kolonner(t.by).map(([, l, u]) => <th>{l}<br /><span class="enhed">{u}</span></th>)}</tr></thead>
-          <tbody>
-            {(t.rows as Raekke[]).map((r) => <tr>{kolonner(t.by).map(([k, , , fn, sig]) => <td>{fmtDa(nul(fn(r[k])), sig)}</td>)}</tr>)}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  ))}
+  <div class="stof-tabeller">
+    {s.tabeller.map((t) => (
+      <section>
+        <h2 class="label">{t.titel}</h2>
+        <div class="tabel-ramme">
+          <table class="stoftabel">
+            <thead><tr>{kolonner(t.by).map(([, l, u]) => <th>{l}<br /><span class="enhed">{u}</span></th>)}</tr></thead>
+            <tbody>
+              {(t.rows as Raekke[]).map((r) => <tr>{kolonner(t.by).map(([k, , , fn, sig]) => <td>{fmtDa(nul(fn(r[k])), sig)}</td>)}</tr>)}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+  </div>
   <p class="meta">
     ′ = mættet væske, ″ = mættet damp, r = fordampningsvarme (h″ − h′). Regnet med CoolProp i min formelsamling.
     Absolutte værdier af h og s afhænger af referencetilstanden; forskelle gør ikke.
