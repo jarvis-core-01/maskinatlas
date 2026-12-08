@@ -30,7 +30,7 @@ const VINKEL = (38 * Math.PI) / 180; // sporets vinkel over den mindste diameter
 const L_REM = 1600; // standardlængde
 const RT = 2.47; // remmens top over datumlinjen
 const RB = 7.53; // remmens bund under datumlinjen
-const TOP = 12.7; // remmens topbredde
+const TOP = 12.6; // remmens topbredde, en anelse smallere end sporet, så fladerne ikke falder sammen
 const BØSNING1 = { r: 28.6, l: 25.4, aksel: 14 };
 const BØSNING2 = { r: 42.9, l: 44.5, aksel: 17.5 };
 
@@ -59,7 +59,8 @@ export const remtraek: Komponent = {
     ],
     antaget: [
       'Akselafstanden er valgt, så remmen får en standardlængde; remmens tværsnit er tegnet efter standarden for smalle kileremme',
-      'Spændebøsningernes ydre mål, akslerne, motoren, lejebukken og skinnerne er antaget',
+      'Remmens flanker er tegnet i sporets vinkel',
+      'Spændebøsningernes ydre mål, den lille skives nav og skive, armenes tværsnit, akslerne, motoren, lejebukken og skinnerne er antaget',
     ],
     stykliste: 'Katalogets tabeller og tegninger',
   },
@@ -74,7 +75,7 @@ export const remtraek: Komponent = {
   ],
   labels: [
     { id: 're_lille', lag: 'dele', gruppe: 'Remtræk', navn: 'Lille remskive', def: 'Skiven på motoren driver remmene. Jo mindre den er i forhold til den store skive, jo mere sættes omdrejningstallet ned.' },
-    { id: 're_stor', lag: 'dele', gruppe: 'Remtræk', navn: 'Stor remskive', def: 'Den drevne skive drejer langsommere, men med større moment. De skrå arme gør skiven let og stiv.' },
+    { id: 're_stor', lag: 'dele', gruppe: 'Remtræk', navn: 'Stor remskive', def: 'Den drevne skive drejer langsommere, men med større moment. De skrå arme gør skiven let og mindsker spændingerne i støbegodset.' },
     { id: 're_spor', lag: 'dele', gruppe: 'Remtræk', navn: 'Kilerille', def: 'Remmen bærer på siderne af sporet og ikke i bunden. Kilevirkningen trykker siderne hårdt mod remmen, så friktionen bliver flere gange større end på en flad rem.' },
     { id: 're_rem', lag: 'dele', gruppe: 'Remtræk', navn: 'Kilerem', def: 'Smalle kileremme har trækstrenge, der tager trækket, i en gummikrop med kileformet tværsnit. Flere remme side om side deler kraften.' },
     { id: 're_boesning', lag: 'dele', gruppe: 'Remtræk', navn: 'Spændebøsning', def: 'En konisk bøsning spændes ind i skivens nav med skruer, så skiven sidder fast og centreret på akslen uden pasning.' },
@@ -84,8 +85,8 @@ export const remtraek: Komponent = {
     { id: 're_traek', lag: 'tryk', navn: 'Trækkende part', symbol: 'F_1', enhed: 'N', def: 'Den part, der løber ind på den drivende skive, er strammest. Forskellen mellem de to parters kræfter er den kraft, der overføres.' },
     { id: 're_slap', lag: 'tryk', navn: 'Slap part', symbol: 'F_2', enhed: 'N', def: 'Den part, der løber fra den drivende skive, er slappest. Den må ikke blive helt slap, ellers glider remmen.' },
     { id: 're_i', lag: 'effekt', navn: 'Udveksling', symbol: 'i', def: 'Den store skives diameter delt med den lilles. Omdrejningstallet deles med udvekslingen, og momentet ganges med den, når man ser bort fra tab.' },
-    { id: 're_v', lag: 'effekt', navn: 'Remhastighed', symbol: 'v', enhed: 'm/s', def: 'Remmens hastighed er den samme over begge skiver: datumdiameteren gange pi gange omdrejningstallet.' },
-    { id: 're_beta', lag: 'effekt', navn: 'Omslutningsvinkel', symbol: 'β', def: 'Den del af den lille skive, remmen ligger an på. Jo større vinkel, jo større forhold mellem kræfterne i de to parter kan remmen holde uden at glide.' },
+    { id: 're_v', lag: 'effekt', navn: 'Remhastighed', symbol: 'v', enhed: 'm/s', def: 'Remmens hastighed er den samme over begge skiver: datumdiameteren gange π gange omdrejningstallet.' },
+    { id: 're_beta', lag: 'effekt', navn: 'Omslutningsvinkel', symbol: 'β', def: 'Den vinkel af den lille skive, som remmen ligger an på. Jo større vinkel, jo større forhold mellem kræfterne i de to parter kan remmen holde uden at glide.' },
     { id: 're_P', lag: 'effekt', navn: 'Effekt', symbol: 'P', enhed: 'kW', def: 'Forskellen mellem kræfterne i den trækkende og den slappe part gange remhastigheden.' },
   ],
   byg(T): Model {
@@ -249,8 +250,7 @@ export const remtraek: Komponent = {
     kasse(-110, 110, -130, -112, -380, -100, grå); // skinnerne
     kasse(-120, -100, -145, -112, -380, -100, grå);
     kasse(100, 120, -145, -112, -380, -100, grå);
-    kasse(C - 55, C + 55, -60, 35, -120, -70, grå); // lejebukken
-    omZ([[0, -96], [40, -96], [40, -94], [0, -94]], stål, stor, 32);
+    kasse(C - 55, C + 55, -60, 55, -120, -70, grå); // lejebukken
     kasse(C - 70, C + 70, -145, -60, -125, -65, grå);
     kasse(-150, C + 90, -160, -145, -400, -60, grå); // rammen
 
@@ -287,14 +287,14 @@ export const remtraek: Komponent = {
         re_rem: p(C / 2, r1 + (r2 - r1) / 2 + RT + 4, E / 2),
         re_boesning: p(C + BØSNING2.r - 2, 0, L2 / 2),
         re_motor: p(0, 104, -250),
-        re_leje: p(C, 35, -95),
-        re_skinne: p(110, -121, -150),
+        re_leje: p(C, 55, -95),
+        re_skinne: p(110, -112, -150),
         re_traek: p(C / 2, r1 + (r2 - r1) / 2 + 30, E + 12),
         re_slap: p(C / 2, -(r1 + (r2 - r1) / 2) - 30, E + 12),
         re_i: p(C, r2 + 5, 0),
         re_v: p(C * 0.75, -(r1 + (r2 - r1) * 0.75) - 5, E / 2),
         re_beta: p(-r1 - 4, 0, B / 2),
-        re_P: p(0, 0, 60),
+        re_P: p(0, -40, B / 2),
       },
       lagObjekter: { tryk: [trækPil, slapPil] },
       kamera: { position: [3.0, 3.6, 10.4], mål: [2.5, -0.3, -1.3] },
