@@ -213,17 +213,17 @@ export const totaktsmotor: Komponent = {
       return d;
     };
 
-    // Bundrammen: to kassedragere på langs, tværdrageren med hovedlejet og oliebunden under
+    // Bundrammen: sideplader med flanger foroven og forneden (krumtappen og storenden drejer helt ud til
+    // sidepladerne), tværdrageren med hovedlejet og oliebunden under
     for (const s of [1, -1]) {
-      const z0 = s > 0 ? 880 : -B2 / 2;
-      const z1 = s > 0 ? B2 / 2 : -880;
-      const f = poly([[z0, -C_FUND], [z1, -C_FUND], [z1, Y_BUND_TOP], [z0, Y_BUND_TOP]]);
-      f.holes.push(rektHul(z0 + 25, z1 - 25, -C_FUND + 25, Y_BUND_TOP - 25));
-      langsX(f, -hX, hX, rammeM);
-      const fod = s > 0 ? [B2 / 2, B1 / 2] : [-B1 / 2, -B2 / 2];
-      langsX(poly([[fod[0], -C_FUND], [fod[1], -C_FUND], [fod[1], -C_FUND + 40], [fod[0], -C_FUND + 40]]), -hX, hX, rammeM);
+      const z = (a: number, b: number): [number, number] => (s > 0 ? [a, b] : [-b, -a]);
+      const plade = (z0: number, z1: number, y0: number, y1: number) => langsX(poly([[z0, y0], [z1, y0], [z1, y1], [z0, y1]]), -hX, hX, rammeM);
+      plade(...z(1615, B2 / 2), -C_FUND, Y_BUND_TOP); // sidepladen
+      plade(...z(1480, 1615), Y_BUND_TOP - 30, Y_BUND_TOP); // flangen mod rammeboksen (uden for storendens bane)
+      plade(...z(1005, 1615), -C_FUND, -C_FUND + 30); // bundflangen
+      plade(...z(B2 / 2, B1 / 2), -C_FUND, -C_FUND + 40); // foden
     }
-    const tvær = poly([[-880, -C_FUND], [880, -C_FUND], [880, Y_BUND_TOP], [-880, Y_BUND_TOP]]);
+    const tvær = poly([[-1615, -C_FUND], [1615, -C_FUND], [1615, Y_BUND_TOP], [-1615, Y_BUND_TOP]]);
     tvær.holes.push(new T.Path().absarc(0, 0, mm(345), 0, 2 * Math.PI, true));
     langsX(tvær, -hX, -340, rammeM);
     langsX(ring(0, 0, 326, 344), -hX, -345, m.bronze); // lejeskålene
@@ -242,7 +242,7 @@ export const totaktsmotor: Komponent = {
     top.lineTo(mm(hX), mm(-Z_RAMME_TOP));
     top.lineTo(mm(hX), mm(Z_RAMME_TOP));
     top.lineTo(mm(-hX), mm(Z_RAMME_TOP));
-    top.holes.push(new T.Path().absarc(0, 0, mm(300), 0, 2 * Math.PI, true));
+    top.holes.push(new T.Path().absarc(0, 0, mm(301), 0, 2 * Math.PI, true));
     opY(top, Y_RAMME_TOP - 40, Y_RAMME_TOP, rammeM);
     // Pakdåsen om stempelstangen
     drejY([[112, 3640], [300, 3640], [300, 3890], [112, 3890]], m.staalSnit);
@@ -257,7 +257,7 @@ export const totaktsmotor: Komponent = {
     dæk.lineTo(mm(hX), mm(-Z_CYL));
     dæk.lineTo(mm(hX), mm(Z_CYL));
     dæk.lineTo(mm(-hX), mm(Z_CYL));
-    dæk.holes.push(new T.Path().absarc(0, 0, mm(350), 0, 2 * Math.PI, true));
+    dæk.holes.push(new T.Path().absarc(0, 0, mm(351), 0, 2 * Math.PI, true));
     opY(dæk, Y_CYL_TOP - 40, Y_CYL_TOP, rammeM);
     // Skylleluftreceiveren med stykket over til cylinderrammen
     langsX(ring(SKYLLE.z, SKYLLE.y, SKYLLE.r - 15, SKYLLE.r, 158, 202), -hX, hX, rammeM);
@@ -278,7 +278,7 @@ export const totaktsmotor: Komponent = {
     }
     drejY([[360, Y_CYL_TOP], [R_DÆKSEL, Y_CYL_TOP], [R_DÆKSEL, Y_DÆKSEL], [360, Y_DÆKSEL]], dækselM); // kølekappen
     drejY([[180, Y_DÆKSEL], [R_DÆKSEL, Y_DÆKSEL], [R_DÆKSEL, Y_DÆKSEL_TOP], [180, Y_DÆKSEL_TOP]], dækselM); // dækslet
-    drejY([[165.5, 6800], [180, 6800], [180, 6860], [165.5, 6860]], m.staalSnit); // ventilsædet
+    drejY([[165.5, 6785], [180, 6785], [180, 6845], [165.5, 6845]], m.staalSnit); // ventilsædet (spindlens kant ligger an forneden)
     // Ventilhuset: ring med åbning mod udstødsrøret, massiv top med spindelføringen og luftfjederen
     drejY([[170, Y_DÆKSEL_TOP], [230, Y_DÆKSEL_TOP], [230, 7130], [170, 7130]], udstødM);
     const husRing = new T.Shape();
@@ -348,7 +348,7 @@ export const totaktsmotor: Komponent = {
     langsX(ring(0, R_K, 0.01, 335), -175, 175, drivM, krumtap); // krumtappen
     const plejl = new T.Group();
     gruppe.add(plejl);
-    langsX(ring(0, 0, 336, 470), -165, 165, drivM, plejl);
+    langsX(ring(0, 0, 336, 430), -165, 165, drivM, plejl);
     langsX(poly([[-200, 440], [200, 440], [140, L_PLEJL - 330], [-140, L_PLEJL - 330]]), -110, 110, drivM, plejl);
     // Krydshovedlejet: åbent foroven, hvor stempelstangens fod står på tappen
     langsX(ring(0, L_PLEJL, 232, 360, 45, 135), -330, 330, drivM, plejl);
@@ -394,7 +394,7 @@ export const totaktsmotor: Komponent = {
 
     const p = (x: number, y: number, z: number) => new T.Vector3(mm(x), mm(y), mm(-z));
     const ankre: Record<string, THREE.Vector3> = {
-      tm_bundramme: p(0, -300, -1632),
+      tm_bundramme: p(0, -300, -1630),
       tm_oliebund: p(0, -1680, 0),
       tm_rammeboks: p(0, 2200, -(B2 / 2 - (2200 - Y_BUND_TOP) / (Y_RAMME_TOP - 40 - Y_BUND_TOP) * (B2 / 2 - Z_RAMME_TOP)) + 15),
       tm_foering: p(-300, 2000, -487),
