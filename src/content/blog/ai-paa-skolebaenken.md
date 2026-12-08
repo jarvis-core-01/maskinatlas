@@ -54,7 +54,7 @@ hvert af dem.
    fakta, krav, tommelfingerregler og egne vurderinger, at henvise til kilder, man selv kan slå op, og at sige "det ved
    jeg ikke" i stedet for at finde på et sidetal.
 2. **Tal, du må give din AI.** [Formler](/formler/), [begreber](/begreber/) og [stoftabeller](/stoftabeller/) ligger
-   her under en åben licens og som filer på [GitHub](https://github.com/jarvis-core-01/maskinjournalen). Hver formel
+   her under en åben licens og som filer på [GitHub](https://github.com/jarvis-core-01/maskinatlas). Hver formel
    har et eksempel med tal, og siden bliver ikke bygget, hvis en formel ikke kan regnes med sine egne eksempeltal. Du
    kan give det hele til din AI uden at bryde nogens ophavsret, så den regner med tjekkede tal i stedet for at gætte.
    Det er det, linjen på forsiden betyder: rigtige tal til maskinmestre, for dig og din AI.
@@ -80,5 +80,5 @@ Sådan tror jeg, vi skal bruge AI i uddannelsen. Ikke forbyde den og ikke stole 
 selv, og byg tjekket ind.
 
 Er du studerende eller underviser og ser det anderledes, så hører jeg gerne fra dig. Opret et issue på
-[GitHub](https://github.com/jarvis-core-01/maskinjournalen), eller skriv til mig på
+[GitHub](https://github.com/jarvis-core-01/maskinatlas), eller skriv til mig på
 [LinkedIn](https://www.linkedin.com/in/claus-holgersen-108bb5265/).

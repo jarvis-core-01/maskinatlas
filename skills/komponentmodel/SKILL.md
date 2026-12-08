@@ -1,13 +1,13 @@
 ---
 name: komponentmodel
-description: Byg eller ret en 3D-model af en komponent eller maskindel til maskinatlas.dk (siden /komponenter/ i repoet maskinjournalen). Det kan fx være en pumpe, ventil, motor, kompressor, varmeveksler, gear, leje, akseltætning, kobling, turbine eller separator. Modellen tegnes efter producentens offentlige datablad og snittegning, med alle indre dele, labels for dele og begreber uden tal og væske som strømbånd. Brug den, når brugeren beder om en model, en 3D-tegning eller en komponent til Maskinatlas. Det gælder også, når der bare står "lav en model af en skruekompressor", "læg en kuglehane ind" eller "akseltætningen ser forkert ud", og når en eksisterende komponentmodel skal rettes eller udvides. Brug den i stedet for visualize, når resultatet skal ind på Maskinatlas.
+description: Byg eller ret en 3D-model af en komponent eller maskindel til maskinatlas.dk (siden /komponenter/ i repoet maskinatlas). Det kan fx være en pumpe, ventil, motor, kompressor, varmeveksler, gear, leje, akseltætning, kobling, turbine eller separator. Modellen tegnes efter producentens offentlige datablad og snittegning, med alle indre dele, labels for dele og begreber uden tal og væske som strømbånd. Brug den, når brugeren beder om en model, en 3D-tegning eller en komponent til Maskinatlas. Det gælder også, når der bare står "lav en model af en skruekompressor", "læg en kuglehane ind" eller "akseltætningen ser forkert ud", og når en eksisterende komponentmodel skal rettes eller udvides. Brug den i stedet for visualize, når resultatet skal ind på Maskinatlas.
 ---
 
 # Komponentmodel til Maskinatlas
 
 Brugeren siger, hvad der skal tegnes, og så skal modellen laves færdig uden flere spørgsmål end nødvendigt. Resultatet er:
 
-- én fil `src/komponenter/<id>.ts` i en klon af repoet [maskinjournalen](https://github.com/jarvis-core-01/maskinjournalen);
+- én fil `src/komponenter/<id>.ts` i en klon af repoet [maskinatlas](https://github.com/jarvis-core-01/maskinatlas);
 - en linje i `src/komponenter/index.ts`;
 - eventuelt nye fælles hjælpere i `src/komponenter/dele.ts`.
 
