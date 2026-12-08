@@ -60,6 +60,10 @@ const RETTELSER = {
   'in-Ia': (f) => { f.kilde = 'EN 60898-1 (B, C, D)'; },
   // Samme vending som et automationsprojekt i undervisningsmaterialet
   'rg-Dled': (f) => { f.k = 'D-leddet reagerer på fejlens ændringshastighed – dæmper oversving, men forstærker målestøj.'; },
+  // Næsten samme sætning som i "Mekanisk Fysik og Varmelære"
+  'te-1hs': (f) => { f.k = 'Den tilførte varme Q dækker stigningen i den indre energi ΔU plus det arbejde W, systemet afgiver. Energi forsvinder ikke.'; },
+  // Næsten samme sætning som i "Elektroteknik 1"
+  'ac-trekant': (f) => { f.k = 'P og Q står vinkelret på hinanden som kateter, og S er hypotenusen.'; },
 };
 
 // Begreber, der gengiver en tabel fra DS/HD 60364, bliver i appen.

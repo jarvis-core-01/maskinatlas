@@ -859,7 +859,7 @@
      40
     ]
    },
-   "k": "Tilført varme går til at øge den indre energi og til at udføre arbejde. Energi forsvinder ikke.",
+   "k": "Den tilførte varme Q dækker stigningen i den indre energi ΔU plus det arbejde W, systemet afgiver. Energi forsvinder ikke.",
    "brug": [
     "Beregn varmetilførslen til en lukket beholder ud fra energiændringen.",
     "Vurdér energibalancen i en lukket cylinder under gasekspansion."
@@ -15090,7 +15090,7 @@
      52.7
     ]
    },
-   "k": "P, Q og S hænger sammen som siderne i en retvinklet trekant.",
+   "k": "P og Q står vinkelret på hinanden som kateter, og S er hypotenusen.",
    "brug": [
     "Find Q ud fra målt P og S på et el-anlæg i industrien.",
     "Kontrollér at målt S ikke er mindre end P på en elmåler."
