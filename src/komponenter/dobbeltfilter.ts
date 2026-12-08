@@ -25,7 +25,7 @@ const R_HUS = 63; // husets radius udvendig
 const X_HUS = A / 2 - R_HUS; // husenes akse
 const R_SKÅL = 55; // husets radius indvendig
 const Y_HUS = 15; // husenes bund
-const Y_SKÅL = 64; // skålens bund (over afløbskanalen)
+const Y_SKÅL = 70; // skålens bund (over afløbskanalen og dens loft)
 const Y_DÆK = 275; // dækslets underside
 const Y_UD = 45; // afløbets højde
 const Y_IND = Y_UD + H2; // tilløbets højde
@@ -145,13 +145,14 @@ export const dobbeltfilter: Komponent = {
       const mod = s > 0 ? 180 : 0; // retningen ind mod midten
       const hul = (r: number) => (K / r) * (180 / Math.PI);
       dr([[4, Y_HUS], [R_HUS, Y_HUS], [R_HUS, Y_UD - K], [4, Y_UD - K]], gods); // bunden med hul til aftapningen
-      sektor(cx, 0, 22, R_HUS, mod + hul(40), mod + 360 - hul(40), Y_UD - K, Y_SKÅL, gods); // bund med kanal ind mod midten
+      sektor(cx, 0, 22, R_HUS, mod + hul(40), mod + 360 - hul(40), Y_UD - K, Y_UD + K, gods); // bund med kanal ind mod midten
+      dr([[22, Y_UD + K], [R_HUS, Y_UD + K], [R_HUS, Y_SKÅL], [22, Y_SKÅL]], gods); // kanalens loft; kun kernens boring går igennem
       dr([[R_SKÅL, Y_SKÅL], [R_HUS, Y_SKÅL], [R_HUS, Y_IND - K], [R_SKÅL, Y_IND - K]], gods);
       sektor(cx, 0, R_SKÅL, R_HUS, mod + hul(59), mod + 360 - hul(59), Y_IND - K, Y_IND + K, gods); // væg med åbning til tilløbet
       dr([[R_SKÅL, Y_IND + K], [R_HUS, Y_IND + K], [R_HUS, Y_DÆK], [R_SKÅL, Y_DÆK]], gods);
       // Dækslet: kvadratisk med runde hjørner, fire bolte og udluftningsprop
       const f = new T.Shape();
-      const hd = 70;
+      const hd = R_HUS; // dækslet er lige så bredt som huset
       const rr = 15;
       f.moveTo(mm(cx - hd + rr), mm(-hd));
       f.lineTo(mm(cx + hd - rr), mm(-hd));
@@ -171,7 +172,7 @@ export const dobbeltfilter: Komponent = {
         const b = new T.Group();
         b.position.set(mm(cx + bx * 50), 0, mm(bz * 50));
         b.rotation.x = -Math.PI / 2;
-        b.add(sekskant(T, mm(9), mm(H - 5), mm(H - 5 + 8), m.staalSnit));
+        b.add(sekskant(T, mm(9), mm(H - 5), mm(H), m.staalSnit));
         gruppe.add(b);
       }
       dr([[0.01, H - 5], [12, H - 5], [12, H], [0.01, H]], m.staalSnit); // udluftningsproppen
@@ -180,17 +181,21 @@ export const dobbeltfilter: Komponent = {
       const [e0, e1] = Y_ELEMENT;
       dr([[22, Y_SKÅL], [rY, Y_SKÅL], [rY, e0], [22, e0]], m.staalSnit); // det åbne endedæksel forneden
       dr([[10, e1], [rY, e1], [rY, e1 + 8], [10, e1 + 8]], m.staalSnit); // det lukkede endedæksel med hul til omløbsventilen
-      dr([[rK, e0], [rK + 2, e0], [rK + 2, e1], [rK, e1]], m.staalSnit); // kernen
-      dr([[rY - 1, e0], [rY, e0], [rY, e1], [rY - 1, e1]], m.staalSnit); // yderrøret
+      // Kernen og yderrøret er perforerede: stænger mellem folderne, så olien kan komme igennem
+      for (let i = 0; i < FOLDER; i++) {
+        const v = ((i + 0.5) * 360) / FOLDER;
+        sektor(cx, 0, rK, rK + 2, v - 1.6, v + 1.6, e0, e1, m.staalSnit);
+        sektor(cx, 0, rY - 1, rY, v - 1.6, v + 1.6, e0, e1, m.staalSnit);
+      }
       for (let i = 0; i < FOLDER; i++) {
         const v = (i * 360) / FOLDER;
         sektor(cx, 0, rK + 2, rY - 1, v - 2.5, v + 2.5, e0, e1, medie);
       }
-      dr([[0.01, e1 - 8], [13, e1 - 8], [13, e1 - 5], [0.01, e1 - 5]], m.bronze); // ventilkeglen under hullet
+      dr([[0.01, e1 - 3], [13, e1 - 3], [13, e1], [0.01, e1]], m.bronze); // ventilkeglen trykkes op mod sædet i dækslet
       const vf = new T.Group();
       vf.position.set(mm(cx), mm(e1 - 30), 0);
       vf.rotation.x = -Math.PI / 2;
-      vf.add(fjeder(T, mm(7), mm(1.2), 0, mm(22), 5, m.fjeder));
+      vf.add(fjeder(T, mm(7), mm(1.2), 0, mm(27), 5, m.fjeder));
       gruppe.add(vf);
       kasse(cx - rK, cx + rK, e1 - 33, e1 - 30, -3, 3, m.staalSnit); // fjederens holder tværs i kernen
       const hf = new T.Group();
@@ -289,7 +294,7 @@ export const dobbeltfilter: Komponent = {
     gruppe.add(hå);
     // Tilstopningsindikatoren på omskifterhusets front til venstre for tilløbet
     const ind = new T.Group();
-    ind.position.set(mm(-X_BLOK + 14), mm(Y_IND), mm(Z_FRONT));
+    ind.position.set(mm(-X_BLOK + 7), mm(Y_IND), mm(Z_FRONT));
     ind.rotation.x = Math.PI / 2; // lokal y → verdens z
     const krop = new T.Mesh(new T.CylinderGeometry(mm(12), mm(12), mm(28), 20), m.alu);
     krop.position.y = mm(14);
@@ -319,16 +324,16 @@ export const dobbeltfilter: Komponent = {
       ankre: {
         df_hus: p(xs + R_HUS - 4, 200, 0),
         df_element: p(xs + 37, 180, 0),
-        df_omloeb: p(xs, Y_ELEMENT[1] - 6.5, 0),
+        df_omloeb: p(xs, Y_ELEMENT[1] - 1.5, 0),
         df_omskifter: p(R_PROP - 2, Y_UD + K + 10, 0),
         df_haandtag: p(150 * Math.cos(Math.PI / 5), yH, 150 * Math.sin(Math.PI / 5)),
         df_daeksel: p(-X_HUS, H - 5, 60),
-        df_indikator: p(-X_BLOK + 14, Y_IND + 12, Z_FRONT + 28),
+        df_indikator: p(-X_BLOK + 7, Y_IND + 12, Z_FRONT + 28),
         df_aftap: p(-X_HUS, Y_HUS - 4, 40),
         df_flange: p(-30, Y_UD, Z_FLANGE),
         df_fjeder: p(xs + 22, (Y_ELEMENT[1] + 8 + Y_DÆK) / 2, 0),
         df_dp: p(xs - R_ELEMENT[1] + 8, 105, zf),
-        df_skift: p(0, Y_IND + K + 4, R_PROP),
+        df_skift: p(-20, Y_IND + K + 4, 20),
       },
       lagObjekter: { tryk: [olie.gruppe] },
       kamera: { position: [4.0, 3.2, 4.6], mål: [0, 1.0, 0.1] },
