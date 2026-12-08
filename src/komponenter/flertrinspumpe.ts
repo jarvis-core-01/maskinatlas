@@ -43,7 +43,7 @@ const STAG = 84; // stagboltene står i (±STAG, ±STAG)
 const HOVED = 106; // pumpehovedets halve bredde
 const Y_STAK = Y_LOMME; // det første trins bund
 const Y_STAK_TOP = Y_STAK + ANTAL_TRIN * TRIN;
-const Y_H0 = Y_STAK_TOP + 5; // pumpehovedets underside
+const Y_H0 = Y_STAK_TOP + 8; // pumpehovedets underside (spalte over kamrene)
 const Y_H1 = Y_H0 + 28; // pumpehovedets flange, top
 const Y_KOBLING = 326; // pumpeakslens top og motorakslens bund
 
@@ -68,11 +68,11 @@ export const flertrinspumpe: Komponent = {
       'Delenes opbygning og materialer fra snittegningen og materialelisten',
     ],
     antaget: [
-      'Fodens overside, pumpehovedets og motorstolens højder og form er tegnet efter målskitsens forhold og flyttet ned til tre trin',
+      'Fodens overside, pumpehovedets og motorstolens højder og form er tegnet efter målskitsens forhold og tilpasset en pumpe med tre trin',
       'Kamrenes, kappens og akslens diametre og løbehjulets form er tegnet efter snittegningens forhold; løbehjulets ydre diameter er anslået ud fra løftehøjden pr. trin',
       'Ledeskovlene i kamrene er vist som seks krumme skovle og løbehjulet med syv skovle',
-      'Kanalerne i foden er vist med flad bagvæg; i pumpen er de runde, støbte kanaler',
-      'Bundlejet er vist i en holder med to eger i indløbet',
+      'Kanalerne i foden er vist med flad bagvæg; i pumpen er kanalerne runde og støbte',
+      'Bundlejet er vist i en holder med to eger i indløbet, og mellemvæggene i kamrene bæres af ledeskovlene, der ligger uden for snittet',
       'Klemkassens højde og placering er tegnet efter målskitsen; motoren er vist udefra',
     ],
     stykliste: 'Snittegningen og materialelisten for CR 1s til CR 20 (afsnittet Construction)',
@@ -91,16 +91,16 @@ export const flertrinspumpe: Komponent = {
     { navn: 'Stagbolte', label: 'fr_stag' },
   ],
   labels: [
-    { id: 'fr_fod', lag: 'dele', gruppe: 'Hus', navn: 'Fod', def: 'Foden af støbejern har både indløbet og udløbet. Indløbet fører vandet ind under kamrene og op i det første løbehjul; udløbet tager vandet fra spalten ved kappen. Foden boltes fast til fundamentet.' },
+    { id: 'fr_fod', lag: 'dele', gruppe: 'Hus', navn: 'Fod', def: 'Foden er støbt i jern og rummer både indløbet og udløbet. Indløbet fører vandet ind under kamrene og op i det første løbehjul; udløbet tager vandet fra spalten ved kappen. Foden boltes fast til fundamentet.' },
     { id: 'fr_flange', lag: 'dele', gruppe: 'Hus', navn: 'Flanger på linje', def: 'Indløb og udløb sidder over for hinanden i samme højde (in-line). Pumpen kan derfor sættes direkte ind i et lige rør ligesom en ventil, og der skal ikke bruges rørbøjninger.' },
     { id: 'fr_kappe', lag: 'dele', gruppe: 'Hus', navn: 'Kappe', def: 'Et tyndt rør af rustfrit stål uden om kamrene. Det holder trykket, og spalten mellem kappen og kamrene er vejen ned til udløbet.' },
-    { id: 'fr_stag', lag: 'dele', gruppe: 'Hus', navn: 'Stagbolte', def: 'Fire lange bolte spænder pumpehovedet, kappen og kammerstakken fast mod foden. Når møtrikkerne løsnes, kan pumpehovedet løftes af med kamrene og løbehjulene.' },
+    { id: 'fr_stag', lag: 'dele', gruppe: 'Hus', navn: 'Stagbolte', def: 'Fire lange bolte spænder pumpehovedet, kappen og kammerstakken fast mod foden. Når møtrikkerne løsnes, kan pumpehovedet med motoren løftes af, og derefter kappen og kammerstakken med løbehjulene.' },
     { id: 'fr_oring', lag: 'dele', gruppe: 'Hus', navn: 'O-ringe', def: 'En O-ring i hver ende af kappen tætner mod foden og pumpehovedet. De er af EPDM eller FKM, valgt efter væsken og temperaturen.' },
     { id: 'fr_hoved', lag: 'dele', gruppe: 'Hus', navn: 'Pumpehoved', def: 'Pumpehovedet af støbejern lukker toppen, holder akseltætningen og bærer motoren gennem motorstolen. Under det vender vandet og løber ud i spalten ved kappen.' },
     { id: 'fr_spaed', lag: 'dele', gruppe: 'Hus', navn: 'Spædeskrue', def: 'Pumpen er ikke selvansugende. Før start fyldes den med væske gennem skruen i pumpehovedet, og luften lukkes ud samme sted. Kører pumpen tør, ødelægges akseltætningen og bundlejet.' },
-    { id: 'fr_hjul', lag: 'dele', gruppe: 'Trin', navn: 'Løbehjul', def: 'Løbehjulene er presset af rustfrit stål og sidder over hinanden på akslen. Hvert hjul suger i øjet ved akslen og slynger vandet ud mod kammerets væg, så det får tryk og fart.' },
+    { id: 'fr_hjul', lag: 'dele', gruppe: 'Trin', navn: 'Løbehjul', def: 'Løbehjulene er af rustfrit stål og sidder over hinanden på akslen. Hvert hjul suger i øjet ved akslen og slynger vandet ud mod kammerets væg, så det får tryk og fart.' },
     { id: 'fr_kammer', lag: 'dele', gruppe: 'Trin', navn: 'Kammer', def: 'Hvert kammer har ledeskovle, der tager vandet fra løbehjulets yderkant og fører det ind mod midten igen, til øjet på det næste løbehjul. Undervejs omsættes farten til tryk.' },
-    { id: 'fr_halsring', lag: 'dele', gruppe: 'Trin', navn: 'Halsring', def: 'En ring af PTFE i kammeret om løbehjulets øje. Spalten skal være lille, så vandet ikke løber tilbage fra trykket uden for hjulet til øjet. Er ringene slidte, falder løftehøjden.' },
+    { id: 'fr_halsring', lag: 'dele', gruppe: 'Trin', navn: 'Halsring', def: 'En ring af PTFE i kammeret om løbehjulets øje. Spalten skal være lille, så vandet ikke løber tilbage fra hjulets trykside til øjet. Er ringene slidte, falder løftehøjden.' },
     { id: 'fr_aksel', lag: 'dele', gruppe: 'Trin', navn: 'Aksel', def: 'Akslen af rustfrit stål går fra bundlejet op gennem alle løbehjulene og akseltætningen til koblingen.' },
     { id: 'fr_leje', lag: 'dele', gruppe: 'Trin', navn: 'Bundleje', def: 'En lejering af siliciumkarbid i bunden styrer akslen sideværts. Den smøres af den væske, der pumpes, og må derfor ikke køre tør.' },
     { id: 'fr_taet', lag: 'dele', gruppe: 'Trin', navn: 'Akseltætning', def: 'En patrontætning, hvor glideringene af siliciumkarbid, fjederen og pakningerne sidder samlet og skiftes som én enhed. Den tætter, hvor akslen går ud gennem pumpehovedet.' },
@@ -266,7 +266,7 @@ export const flertrinspumpe: Komponent = {
         for (let i = 0; i < 6; i++) {
           const midtV = -((3 * Math.PI) / 2 + (i * Math.PI) / 3);
           const spænd = (24 * Math.PI) / 180;
-          ledeskovle.add(skovl(28, 55, (s) => midtV - spænd / 2 + spænd * (1 - s) * (1 - s), 2, y0 + 19, y0 + TRIN, m.staalSnit));
+          ledeskovle.add(skovl(28, 55, (s) => midtV - spænd / 2 + spænd * (1 - s * s), 2, y0 + 19, y0 + TRIN, m.staalSnit));
         }
       } else {
         lod.add(dr([[R_AKSEL + 0.2, y0 + 16.5], [R_NAV, y0 + 16.5], [R_NAV, y0 + 22], [R_AKSEL + 0.2, y0 + 22]], m.staalSnit)); // møtrik
@@ -316,7 +316,7 @@ export const flertrinspumpe: Komponent = {
     // Akseltætningen (patron): bøsning på akslen, stillestående og roterende glidering, fjeder, medbringer og dæksel
     lod.add(dr([[R_AKSEL + 0.2, Y_H1 + 22], [10, Y_H1 + 22], [10, Y_H1 + 56], [R_AKSEL + 0.2, Y_H1 + 56]], m.staalSnit));
     lod.add(dr([[10.5, Y_H1 + 28], [16.8, Y_H1 + 28], [16.8, Y_H1 + 33], [10.5, Y_H1 + 33]], m.kul));
-    lod.add(dr([[10.3, Y_H1 + 33], [15.5, Y_H1 + 33], [15.5, Y_H1 + 38], [10.3, Y_H1 + 38]], m.keramik));
+    lod.add(dr([[10.3, Y_H1 + 33], [15.5, Y_H1 + 33], [15.5, Y_H1 + 38], [10.3, Y_H1 + 38]], m.kul));
     lod.add(fjeder(T, mm(13), mm(0.9), mm(Y_H1 + 39), mm(Y_H1 + 47), 4, m.fjeder, FOR));
     lod.add(dr([[10, Y_H1 + 47], [16, Y_H1 + 47], [16, Y_H1 + 50], [10, Y_H1 + 50]], m.staalSnit));
     lod.add(dr([[16.5, Y_H1 + 46], [30, Y_H1 + 46], [30, Y_H1 + 52], [16.5, Y_H1 + 52]], m.staalSnit));
@@ -361,7 +361,7 @@ export const flertrinspumpe: Komponent = {
       const pk: number[][] = [];
       for (let k = 0; k < ANTAL_TRIN; k++) {
         const y0 = Y_STAK + k * TRIN;
-        pk.push([s * 16, y0 + 3, z], [s * 21, y0 + 9, z], [s * 34, y0 + 9.5, z], [s * 47, y0 + 9.5, z], [s * 56, y0 + 11, z]);
+        pk.push([s * 16, y0 + 3, z], [s * 19, y0 + 9, z], [s * 34, y0 + 9.5, z], [s * 47, y0 + 9.5, z], [s * 56, y0 + 11, z]);
         if (k < ANTAL_TRIN - 1) pk.push([s * 60.5, y0 + 16, z], [s * 60.5, y0 + 20, z], [s * 52, y0 + 24.5, z], [s * 36, y0 + 24.5, z], [s * 21, y0 + 26, z]);
       }
       return pk;
@@ -369,14 +369,14 @@ export const flertrinspumpe: Komponent = {
     const højreStrøm = P([
       [-240, 74, -4], [-130, 74, -4], [-50, 73, -4], [-8, 88, -4], [10, 101, -4], [17.5, 108, -4],
       ...gennemTrin(1, -4),
-      [61, Y_STAK_TOP - 13, -4], [61, Y_STAK_TOP - 4, -4], [66, Y_STAK_TOP + 2.5, -4], [70.2, Y_STAK_TOP - 6, -4],
-      [70.2, 150, -4], [70.2, 118, -4], [71, 104, -4], [82, 88, -4], [115, 80, -4], [240, 80, -4],
+      [60, Y_STAK_TOP - 13, -4], [60, Y_STAK_TOP - 4, -4], [66, Y_STAK_TOP + 4, -4], [70.2, Y_STAK_TOP - 6, -4],
+      [70.2, 150, -4], [70.2, 118, -4], [71, 98, -4], [82, 88, -4], [115, 80, -4], [240, 80, -4],
     ]);
     const venstreStrøm = P([
-      [-240, 88, -10], [-130, 88, -10], [-50, 89, -10], [-24, 95, -7], [-17.5, 106, -4],
+      [-240, 88, -10], [-130, 88, -10], [-50, 89, -10], [-26, 92, -7], [-17.5, 106, -4],
       ...gennemTrin(-1, -4),
-      [-61, Y_STAK_TOP - 13, -4], [-61, Y_STAK_TOP - 4, -4], [-50, Y_H0 + 4, -18], [0, Y_H0 + 10, -26], [48, Y_H0 + 5, -20],
-      [64, Y_STAK_TOP + 3, -12], [69.2, Y_STAK_TOP - 7, -12], [69.2, 150, -12], [69.2, 118, -12], [70, 104, -12], [82, 90, -12],
+      [-60, Y_STAK_TOP - 13, -4], [-60, Y_STAK_TOP - 4, -4], [-50, Y_H0 + 4, -18], [0, Y_H0 + 10, -26], [48, Y_H0 + 5, -20],
+      [64, Y_STAK_TOP + 4.5, -12], [69.2, Y_STAK_TOP - 7, -12], [69.2, 150, -12], [69.2, 118, -12], [70, 98, -12], [82, 90, -12],
       [115, 86, -12], [240, 86, -12],
     ]);
     const strøm = strømbånd(T, [højreStrøm, venstreStrøm], { start: TRYKFARVER.lav, midt: TRYKFARVER.midt, slut: TRYKFARVER.høj, radius: mm(3), fart: 0.25, antal: 26, opacitet: 0.9 });
@@ -402,7 +402,7 @@ export const flertrinspumpe: Komponent = {
         fr_stol: p(-46, B1 - 50),
         fr_kobling: p(-20, Y_KOBLING),
         fr_motor: p(0, B1 + 95, D1 / 2),
-        fr_klemkasse: p(-D2, B1 + 120),
+        fr_klemkasse: p(-(D2 + 72) / 2, B1 + 103, 45),
         flow: p(-200, 74, -4),
         loftehojde: p(200, 80, -4),
         seriepar: p(-47, Y_STAK + TRIN + 9.5, -4),
