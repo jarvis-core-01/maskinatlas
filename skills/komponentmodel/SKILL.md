@@ -266,5 +266,6 @@ Stop preview-serveren:
   - Aksler, kiler, møtrikker og kugler vises hele, som på en snittegning.
   - Lyse eller farvede skiver, der svæver foran modellen, betyder, at en del ikke er lukket, eller at et huls sider vender forkert. Det skete i tandhjulspumpen: et spejlet omrids med huller i `ExtrudeGeometry` (three.js retter kun hullernes retning, når den selv vender omridset). Vend et omrids, der går med uret, før det ekstruderes. Find delen ved at skjule dele én ad gangen i nærbilledet. Skjul ikke selve snitfladerne, for så flytter fejlen til næste materiale.
   - Metal ser sort ud i en plan snitflade uden miljøkort. `drej` med kile gør det allerede mat; gør det samme, hvis du laver egne snitflader.
+  - Mørke hulrum (lukkede meshes med et mørkt materiale) må ikke omslutte andre dele. Deres stencil-snitflade tegnes efter delenes egne snitflader og dækker dem, så en kegle eller en glider i et mørkt kammer forsvinder. Lav kamre og boringer som rigtige huller (i `drej`-profilet eller som `holes` i en `ExtrudeGeometry`), og brug kun mørke meshes til kanaler, der ikke har dele indeni. Set i reduktionsventilen og magnetventilen.
 - **Kildetekster** må nævne standarder (EN 1092-1, PN 16), men ikke mål med enhed. tjek.ts stopper "42 mm".
 - **Forhandlerkopier af datablade** kan være en anden udgave. Tjek udgaven i `info` og på bagsiden.
