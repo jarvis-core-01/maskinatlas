@@ -214,6 +214,9 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 .model-kort li { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .model-kort img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #f4f3ef; border-bottom: 1px solid var(--line); }
 .model-kort li > div { padding: 1rem 1.2rem 1.1rem; }
+/* Komponentkort med et lille billede af modellen til venstre; teksten løber rundt om det, så kortet ikke bliver højere */
+.komp-kort li { display: flow-root; }
+.komp-kort img { float: left; width: 96px; height: 96px; margin: 0 .9rem .4rem 0; border-radius: 8px; background: #f4f3ef; }
 
 .token-detaljer { margin-top: .8rem; }
 .token-detaljer summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
