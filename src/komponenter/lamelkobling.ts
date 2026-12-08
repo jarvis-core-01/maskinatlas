@@ -14,7 +14,6 @@ const DA = 330; // største diameter (a)
 const DB = 310; // boltkreds (b)
 const DC = 290; // centrering (c)
 const DD = 110; // boring (d)
-const DE = 8; // oliehullet (e)
 const L = 180; // længde (l)
 const M_NAV = 170; // navets længde (m)
 const N_HUL = 23; // oliehullet fra højre endeflade (n)
@@ -58,6 +57,7 @@ export const lamelkobling: Komponent = {
       'Stemplets virkeretning er tolket ud fra snittegningen: olietrykket kobler ind, og fjedrene kobler ud; flyeret kalder koblingen fjederpåvirket',
       'Antallet af lameller, fjedre, bolte, nødskruer og kølehuller og lamellernes tykkelse og spillerum er antaget',
       'Bølgefjedrene mellem lamellerne og fortandingerne er ikke tegnet',
+      'Akslen og boringerne for tryk- og køleolie i navet er ikke tegnet; olien er vist med strømlinjer foran snittet',
     ],
     stykliste: 'Snittegningen og egenskaberne',
   },
@@ -77,13 +77,13 @@ export const lamelkobling: Komponent = {
     { id: 'lk_lameller', lag: 'dele', gruppe: 'Lamelkobling', navn: 'Lameller', def: 'Ydre lameller af stål og indre lameller med friktionsbelægning sidder skiftevis. Presset sammen overfører de momentet ved friktion. Bølgefjedre mellem dem skiller dem ad, når koblingen er ude, så slæbemomentet bliver lille.' },
     { id: 'lk_stempel', lag: 'dele', gruppe: 'Lamelkobling', navn: 'Stempel', def: 'Olietryk bag stemplet skubber det mod lamelpakken. Når lamellerne slides, går stemplet bare lidt længere frem, så koblingen skal ikke efterstilles.' },
     { id: 'lk_taetning', lag: 'dele', gruppe: 'Lamelkobling', navn: 'Tætningsringe', def: 'O-ringe på stemplets yder- og inderside holder trykolien i kammeret bag stemplet.' },
-    { id: 'lk_cylinder', lag: 'dele', gruppe: 'Lamelkobling', navn: 'Cylinder', def: 'Cylinderen er boltet til navet og danner trykkammeret sammen med stemplet. Olien kommer ind gennem en boring fra akslen.' },
+    { id: 'lk_cylinder', lag: 'dele', gruppe: 'Lamelkobling', navn: 'Cylinder', def: 'Cylinderen sidder fast på navet og danner trykkammeret sammen med stemplet. Olien kommer ind gennem en boring fra akslen.' },
     { id: 'lk_fjedre', lag: 'dele', gruppe: 'Lamelkobling', navn: 'Fjedre', def: 'En ring af skruefjedre skubber stemplet tilbage, når olietrykket fjernes, så lamellerne kan slippe hinanden.' },
-    { id: 'lk_noed', lag: 'dele', gruppe: 'Lamelkobling', navn: 'Nødskruer', def: 'Svigter olietrykket, kan stemplet skrues frem mod lamellerne, så koblingen holdes inde, og skibet stadig kan sejle.' },
+    { id: 'lk_noed', lag: 'dele', gruppe: 'Lamelkobling', navn: 'Nødskruer', def: 'Svigter olietrykket, kan stemplet skrues frem mod lamellerne, så koblingen holdes inde. Skruerne er ekstraudstyr og stikker ud over koblingens længde.' },
     { id: 'lk_trykolie', lag: 'tryk', navn: 'Trykolie', def: 'Trykolien føres gennem akslen og en boring i navet ind i kammeret bag stemplet. Trykket øges jævnt, så koblingen tager fat uden stød.' },
     { id: 'lk_koeleolie', lag: 'tryk', navn: 'Køleolie', def: 'Køleolien kommer ind gennem sporene i navets boring, strømmer ud mellem lamellerne og fører varmen væk ud gennem hullerne i den ydre lamelbærer.' },
     { id: 'lk_M', lag: 'effekt', navn: 'Dynamisk moment', symbol: 'M', enhed: 'Nm', def: 'Det moment, koblingen kan overføre, mens lamellerne glider mod hinanden. Det vokser med olietrykket, antallet af lameller og friktionen.' },
-    { id: 'lk_Q', lag: 'effekt', navn: 'Køleolie', symbol: 'Q', enhed: 'l/min', def: 'Den oliemængde, der skal gennem koblingen for at fjerne varmen, der opstår, når lamellerne glider under ind- og udkobling.' },
+    { id: 'lk_Q', lag: 'effekt', navn: 'Køleoliemængde', symbol: 'Q', enhed: 'l/min', def: 'Den oliemængde, der skal gennem koblingen for at fjerne varmen, der opstår, når lamellerne glider under ind- og udkobling.' },
     { id: 'lk_n', lag: 'effekt', navn: 'Største omdrejningstal', symbol: 'n', enhed: 'omdr./min', def: 'Store koblinger må dreje langsommere, fordi centrifugalkraften i den ydre lamelbærer vokser med diameteren.' },
   ],
   byg(T): Model {
@@ -155,7 +155,7 @@ export const lamelkobling: Komponent = {
     // Navet med flangen, den indre lamelbærer og oliesporene i boringen; cylinderen er boltet på
     const nav = new T.Group();
     gruppe.add(nav);
-    const xNav0 = L - M_NAV - 1; // navet begynder lidt inde fra venstre endeflade
+    const xNav0 = L - M_NAV; // navet begynder inde fra venstre endeflade
     omX([
       [DD / 2, xNav0], [124, xNav0], [R_FLANGE, xNav0 + 6], [R_FLANGE, X_PAKKE], [R_TAND_I, X_PAKKE], [R_TAND_I, 128], [97, 128], [97, X_PAKKE + 1], [R_NAV, X_PAKKE + 1], [R_NAV, L],
       [DD / 2, L], [DD / 2, 94], [DD / 2 + 4, 94], [DD / 2 + 4, 81], [DD / 2, 81], [DD / 2, 51], [DD / 2 + 4, 51], [DD / 2 + 4, 39], [DD / 2, 39],
@@ -190,14 +190,17 @@ export const lamelkobling: Komponent = {
       g.add(oring(T, mm(r), mm(1.4), mm(x + x0), gummi));
       stempel.add(g);
     }
-    // Fjedrene mellem flangen og stemplet
+    // Fjedrene mellem flangen og stemplet; trådens midterlinje holder sig en trådradius fra dem
+    const R_TRÅD = 1.7;
+    const F0 = X_PAKKE + 1 + R_TRÅD;
+    const F1 = 138 - R_TRÅD;
     const fjedre: THREE.Object3D[] = [];
     for (let i = 0; i < N_FJEDRE; i++) {
       const a = (i * 2 * Math.PI) / N_FJEDRE;
       const g = new T.Group();
       g.rotation.y = Math.PI / 2;
-      g.position.set(mm(x0 + X_PAKKE + 1), mm(R_FJEDER * Math.cos(a)), mm(R_FJEDER * Math.sin(a)));
-      g.add(fjeder(T, mm(7.2), mm(1.7), 0, mm(138 - X_PAKKE - 1), 24, fjederMat));
+      g.position.set(mm(x0 + F0), mm(R_FJEDER * Math.cos(a)), mm(R_FJEDER * Math.sin(a)));
+      g.add(fjeder(T, mm(7.2), mm(R_TRÅD), 0, mm(F1 - F0), 24, fjederMat));
       nav.add(g);
       fjedre.push(g);
     }
@@ -226,7 +229,9 @@ export const lamelkobling: Komponent = {
       const dt = Math.max(0, Math.min(0.1, t - sidst));
       sidst = t;
       vYdre += dt * 1.2;
-      fart += (glat * 1.2 - fart) * Math.min(1, dt * 1.6);
+      // Navet tager først fat, når spillerummet er næsten væk
+      const greb = Math.min(1, Math.max(0, (glat - 0.9) / 0.1));
+      fart += (greb * greb * (3 - 2 * greb) * 1.2 - fart) * Math.min(1, dt * 1.6);
       vNav += dt * fart;
       ydre.rotation.x = vYdre;
       nav.rotation.x = vNav;
@@ -234,14 +239,14 @@ export const lamelkobling: Komponent = {
       const spil = SPIL * (1 - glat);
       let x = X_PAKKE;
       for (let i = 0; i < N_PAR; i++) {
+        ydreL[i].position.x = mm(x); // pakken begynder med en ydre lamel mod navets flange
+        x += T_Y + spil;
         indre[i].position.x = mm(x);
         x += T_I + spil;
-        ydreL[i].position.x = mm(x);
-        x += T_Y + spil;
       }
       const dx = -SLAG * glat;
       stempel.position.x = mm(dx);
-      for (const g of fjedre) g.scale.z = (138 + dx - X_PAKKE - 1) / (138 - X_PAKKE - 1);
+      for (const g of fjedre) g.scale.z = (F1 + dx - F0) / (F1 - F0);
       ankerStempel.x = mm(xS + 10 + dx + x0);
     };
     stil(0);
