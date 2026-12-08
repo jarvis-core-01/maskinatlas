@@ -22,8 +22,8 @@ const R_SKINNE = 17;
 const X_TRYK = 434; // trykpladens yderside
 const T_RAMME = 35; // tryk- og stativpladens tykkelse
 const Y_TOP_RAMME = H - 15; // rammens top; manometeret står lidt højere
-const PLADE_Y0 = 410;
-const PLADE_Y1 = 1207;
+const PLADE_Y0 = 360; // pladerne går uden om skinnerne (de hænger på den øverste)
+const PLADE_Y1 = 1250;
 const X_BOLT0 = 247; // spændeboltenes frie ende
 const Y_BOLTE = [1271, 1092, 966, 863, 616, 341];
 const Y_EJEKTOR = 85;
@@ -156,7 +156,7 @@ export const ferskvandsgenerator: Komponent = {
     for (const s of [-1, 1]) opX(firkant(s > 0 ? B_RAMME / 2 - 60 : -B_RAMME / 2, s > 0 ? B_RAMME / 2 : -B_RAMME / 2 + 60, 0, Y_BEN), xStativ, xStativ + T_RAMME, lak);
     // Pladerne (titan) med porthuller
     const xP0 = X_TRYK + T_RAMME + 3;
-    for (let i = 0; i < N_PLADER; i++) opX(firkant(-B_PLADE / 2, B_PLADE / 2, PLADE_Y0, PLADE_Y1), xP0 + i * DELING, xP0 + i * DELING + T_PLADE, titan, portHuller);
+    for (let i = 0; i < N_PLADER; i++) opX(firkant(-B_PLADE / 2, B_PLADE / 2, PLADE_Y0, PLADE_Y1), xP0 + i * DELING, xP0 + i * DELING + T_PLADE, titan, [...portHuller, ...skinneHuller]);
     // Spændeboltene med møtrikker og røde beskyttelsesrør
     const xStativUd = xStativ + T_RAMME;
     for (const y of Y_BOLTE) {
@@ -173,14 +173,17 @@ export const ferskvandsgenerator: Komponent = {
         }
       }
     }
-    // Tilslutningerne på stativpladen: rørstuds og flange ved havvand ind og ud, varmt vand ind og ud og ferskvand ud
+    // Tilslutningerne på stativpladen: rørstuds og flange ved havvand ind og ud, varmt vand ind og ud og ferskvand ud.
+    // Portene sidder tæt, så hver anden studs er længere, og flangerne ikke rører hinanden.
+    const studsL = (y: number) => (y === PORTE.kuldeInd || y === PORTE.varmeUd ? 125 : 55);
     for (const y of [PORTE.kuldeInd, PORTE.kuldeUd, PORTE.varmeInd, PORTE.varmeUd, PORTE.fersk]) {
-      langsX([[R_PORT, xStativUd], [30, xStativUd], [30, xStativUd + 55], [82, xStativUd + 55], [82, xStativUd + 73], [R_PORT, xStativUd + 73]], m.staalSnit, y, Z_PORT);
+      const l = studsL(y);
+      langsX([[R_PORT, xStativUd], [30, xStativUd], [30, xStativUd + l], [82, xStativUd + l], [82, xStativUd + l + 18], [R_PORT, xStativUd + l + 18]], m.staalSnit, y, Z_PORT);
     }
     // Ejektoren under pakken (bronze): udløbsflange, diffusor, hals og sugekammer med drivvandsdysen
     const xHals = 700;
     const xKammer1 = 790;
-    langsX([[38, X_EJEKTOR0], [65, X_EJEKTOR0], [65, X_EJEKTOR0 + 18], [45, X_EJEKTOR0 + 18], [28, xHals], [50, xHals + 2], [50, xKammer1], [12, xKammer1], [12, xKammer1 - 8], [42, xKammer1 - 8], [42, xHals + 8], [14, xHals]], m.bronze, Y_EJEKTOR);
+    langsX([[38, X_EJEKTOR0], [65, X_EJEKTOR0], [65, X_EJEKTOR0 + 18], [45, X_EJEKTOR0 + 18], [28, xHals], [50, xHals + 2], [50, xKammer1], [12, xKammer1], [12, xKammer1 - 8], [42, xKammer1 - 8], [42, xHals + 8], [14, xHals]].map(([r, x]) => [r === 12 ? 13 : r, x] as [number, number]), m.bronze, Y_EJEKTOR); // hullet til dysen har en millimeter luft
     langsX([[4, xHals + 12], [7, xHals + 12], [12, xKammer1 - 8], [12, xKammer1 + 10], [25, xKammer1 + 10], [25, xKammer1 + 50], [4, xKammer1 + 50]], m.bronze, Y_EJEKTOR);
     // Ferskvandspumpen (bronze) med motor (malet) bag pumpen
     const xPumpe = L - 170; // pumpen yderst; rørene går ud til længden
@@ -204,16 +207,16 @@ export const ferskvandsgenerator: Komponent = {
     const xVarme = xP0 + 21 * DELING + T_PLADE + 2.5;
     const xUd = xStativUd + 140;
     const føde = strømbånd(T, [P([[xUd, PORTE.føde], [xStativ - 10, PORTE.føde], [xProces, PORTE.føde], [xProces, 640], [xProces, 820], [xProces, 1040], [xProces - 2, PORTE.fersk + 10], [xProces + 40, PORTE.fersk], [xStativ - 10, PORTE.fersk], [xUd, PORTE.fersk]])], {
-      start: TRYKFARVER.lav, midt: 0xe8eef4, slut: 0x7fd3f0, midtVed: 0.55, radius: mm(7), fart: 0.25, antal: 12, opacitet: 0.9,
+      start: TRYKFARVER.lav, midt: 0xe8eef4, slut: 0x7fd3f0, midtVed: 0.55, radius: mm(5), fart: 0.25, antal: 12, opacitet: 0.9,
     });
     const varme = strømbånd(T, [P([[xUd, PORTE.varmeInd], [xStativ - 10, PORTE.varmeInd], [xVarme, PORTE.varmeInd], [xVarme, PORTE.varmeUd], [xStativ - 10, PORTE.varmeUd], [xUd, PORTE.varmeUd]])], {
-      start: TRYKFARVER.høj, slut: 0xd08c40, radius: mm(7), fart: 0.25, antal: 8, opacitet: 0.9,
+      start: TRYKFARVER.høj, slut: 0xd08c40, radius: mm(5), fart: 0.25, antal: 8, opacitet: 0.9,
     });
     const kulde = strømbånd(T, [P([[xUd, PORTE.kuldeInd], [xStativ - 10, PORTE.kuldeInd], [xVarme, PORTE.kuldeInd], [xVarme, PORTE.kuldeUd], [xStativ - 10, PORTE.kuldeUd], [xUd, PORTE.kuldeUd]])], {
-      start: TRYKFARVER.lav, slut: TRYKFARVER.midt, radius: mm(7), fart: 0.25, antal: 8, opacitet: 0.9,
+      start: TRYKFARVER.lav, slut: TRYKFARVER.midt, radius: mm(5), fart: 0.25, antal: 8, opacitet: 0.9,
     });
     const lage = strømbånd(T, [P([[xProces, PORTE.lage + 10], [xProces + 30, PORTE.lage], [xStativ - 10, PORTE.lage], [xStativUd + 30, PORTE.lage - 20], [xStativUd + 40, 220], [xKammer1 - 20, Y_EJEKTOR + 30], [xHals + 20, Y_EJEKTOR], [600, Y_EJEKTOR], [X_EJEKTOR0, Y_EJEKTOR], [X_EJEKTOR0 - 120, Y_EJEKTOR]])], {
-      start: 0x3a7d6b, slut: 0x9aa3ad, radius: mm(7), fart: 0.25, antal: 10, opacitet: 0.9,
+      start: 0x3a7d6b, slut: 0x9aa3ad, radius: mm(5), fart: 0.25, antal: 10, opacitet: 0.9,
     });
     gruppe.add(føde.gruppe, varme.gruppe, kulde.gruppe, lage.gruppe);
 
@@ -233,7 +236,7 @@ export const ferskvandsgenerator: Komponent = {
         fg_soejle: p(X_SØJLE + B_SØJLE / 2, 700),
         fg_ejektor: p(600, Y_EJEKTOR + 34),
         fg_pumpe: p(xPumpe, yPumpe + 40),
-        fg_tilslut: p(xStativUd + 73, PORTE.kuldeInd + 50, Z_PORT),
+        fg_tilslut: p(xStativUd + 143, PORTE.kuldeInd + 50, Z_PORT),
         fg_foede: p(xProces, 820, 6),
         fg_varme: p(xVarme, 635, 6),
         fg_kulde: p(xVarme, 1120, 6),
@@ -249,10 +252,10 @@ export const ferskvandsgenerator: Komponent = {
       },
       enhedPrMm: mm(1),
       tilslutninger: {
-        havvandInd: { punkt: p(xStativUd + 73, PORTE.kuldeInd, Z_PORT), retning: new T.Vector3(1, 0, 0), dn: 50 },
+        havvandInd: { punkt: p(xStativUd + 143, PORTE.kuldeInd, Z_PORT), retning: new T.Vector3(1, 0, 0), dn: 50 },
         havvandUd: { punkt: p(xStativUd + 73, PORTE.kuldeUd, Z_PORT), retning: new T.Vector3(1, 0, 0), dn: 50 },
         varmtInd: { punkt: p(xStativUd + 73, PORTE.varmeInd, Z_PORT), retning: new T.Vector3(1, 0, 0), dn: 50 },
-        varmtUd: { punkt: p(xStativUd + 73, PORTE.varmeUd, Z_PORT), retning: new T.Vector3(1, 0, 0), dn: 50 },
+        varmtUd: { punkt: p(xStativUd + 143, PORTE.varmeUd, Z_PORT), retning: new T.Vector3(1, 0, 0), dn: 50 },
         ferskvand: { punkt: p(xStativUd + 73, PORTE.fersk, Z_PORT), retning: new T.Vector3(1, 0, 0), dn: 50 },
       },
     };
