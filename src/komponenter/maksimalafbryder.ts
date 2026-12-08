@@ -91,13 +91,13 @@ export const maksimalafbryder: Komponent = {
   labels: [
     { id: 'mc_hus', lag: 'dele', gruppe: 'Hus og betjening', navn: 'Hus', def: 'Huset er støbt i isolerende kunststof. Polerne ligger side om side med skillevægge imellem, så en lysbue ikke kan springe fra pol til pol.' },
     { id: 'mc_greb', lag: 'dele', gruppe: 'Hus og betjening', navn: 'Greb', def: 'Grebet viser stillingen: oppe er til, nede er fra, og i midten er udløst. Efter en udløsning skal grebet først trykkes helt ned, før afbryderen kan slås til igen.' },
-    { id: 'mc_testknap', lag: 'dele', gruppe: 'Hus og betjening', navn: 'Testknap', def: 'Knappen udløser afbryderen mekanisk. Med den kan man prøve, at mekanismen og hjælpekontakterne virker.' },
+    { id: 'mc_testknap', lag: 'dele', gruppe: 'Hus og betjening', navn: 'Testknap', def: 'Knappen udløser afbryderen mekanisk. Med den kan man prøve, at mekanismen virker.' },
     { id: 'mc_klemme', lag: 'dele', gruppe: 'Hus og betjening', navn: 'Klemmer', def: 'Skinner eller kabelsko skrues fast på klemmerne foroven (forsyningen) og forneden (afgangen). Løse klemmer bliver varme; de spændes med det moment, producenten angiver.' },
     { id: 'mc_mekanisme', lag: 'dele', gruppe: 'Hus og betjening', navn: 'Mekanisme', def: 'Fjedre i mekanismen åbner og lukker kontakterne lige hurtigt, uanset hvor hurtigt grebet bevæges. Alle poler kobler samtidig, fordi mekanismen drejer en fælles aksel.' },
     { id: 'mc_brydeenhed', lag: 'dele', gruppe: 'Brydeenhed', navn: 'Brydeenhed', def: 'Hver pol har sin egen lukkede brydeenhed med kontakterne og slukkekamrene. Den holder lysbuen og de varme gasser inde.' },
     { id: 'mc_bro', lag: 'dele', gruppe: 'Brydeenhed', navn: 'Drejekontakt', def: 'En kontaktbro, der drejer om sin midte. Den rører en fast kontakt i hver ende, så strømmen brydes to steder på én gang, når broen drejer.' },
     { id: 'mc_drejelegeme', lag: 'dele', gruppe: 'Brydeenhed', navn: 'Drejelegeme', def: 'Legemet af kunststof holder kontaktbroen og drejes af mekanismen gennem en aksel, der går gennem alle polerne.' },
-    { id: 'mc_kontakt', lag: 'dele', gruppe: 'Brydeenhed', navn: 'Faste kontakter', def: 'Kontakterne sidder på strømskinnerne fra klemmerne. Skinnerne ligger på hver sin side af broen, så strømmen løber modsat i skinne og bro, og kræfterne skubber broen op ved en kortslutning.' },
+    { id: 'mc_kontakt', lag: 'dele', gruppe: 'Brydeenhed', navn: 'Faste kontakter', def: 'Kontakterne sidder på strømskinnerne fra klemmerne, en på hver side af broen. Ved en kortslutning skubber strømmens magnetfelt broen væk fra kontakterne, så de åbner, før mekanismen når at reagere.' },
     { id: 'mc_slukkekammer', lag: 'dele', gruppe: 'Brydeenhed', navn: 'Slukkekamre', def: 'Et kammer med stålplader ved hvert brydested. Lysbuen trækkes ind mellem pladerne, deles i mange små buer og slukkes.' },
     { id: 'mc_reflex', lag: 'dele', gruppe: 'Brydeenhed', navn: 'Reflexstempel', def: 'Ved en stor kortslutning stiger trykket i brydeenheden, og et stempel slår direkte på udløserstangen. Afbryderen udløses så meget hurtigt, uden om udløseenheden.' },
     { id: 'mc_udloeser', lag: 'dele', gruppe: 'Udløseenhed', navn: 'Udløseenhed', def: 'Udløseenheden sidder forneden ved afgangen og kan skiftes. På hjulene indstilles strømmen for overbelastning og for kortslutning.' },
@@ -106,7 +106,7 @@ export const maksimalafbryder: Komponent = {
     { id: 'mc_magnet', lag: 'dele', gruppe: 'Udløseenhed', navn: 'Magnetisk udløser', def: 'Et åg af jern om strømskinnen. Ved kortslutning trækker magnetfeltet ankeret til med det samme, og ankeret drejer udløserstangen.' },
     { id: 'MCCB', lag: 'tryk', begreb: 'MCCB', def: 'Afbryder i støbt hus til større strømme end en automatsikring, typisk til forsyninger og store afgange. Udløseenheden har indstillelige værdier, og den kan bryde store kortslutningsstrømme.' },
     { id: 'mc_dobbeltbrud', lag: 'tryk', navn: 'To brydesteder i serie', def: 'Drejekontakten åbner to steder på én gang. De to lysbuespændinger lægges sammen og bremser strømmen hurtigere end én lysbue.' },
-    { id: 'strombegr', lag: 'tryk', begreb: 'strombegr', def: 'Ved en stor kortslutning skubber strømmens egne kræfter kontakterne op, før mekanismen når at reagere. Strømmen når aldrig sin naturlige spidsværdi, og kabler og skinner efter afbryderen skånes.' },
+    { id: 'strombegr', lag: 'tryk', begreb: 'strombegr', def: 'Ved en stor kortslutning skubber strømmens egne kræfter kontakterne fra hinanden, før mekanismen når at reagere. Spidsstrømmen bliver langt mindre, end kortslutningen ellers ville give, og kabler og skinner efter afbryderen skånes.' },
     { id: 'brydeevne', lag: 'tryk', begreb: 'brydeevne', def: 'Den største kortslutningsstrøm, afbryderen kan bryde sikkert. Den skal mindst være lige så stor som den største kortslutningsstrøm på stedet.' },
   ],
   byg(T): Model {
@@ -187,6 +187,7 @@ export const maksimalafbryder: Komponent = {
     fpGeo.translate(0, 0, mm(Z_HUS - V));
     gruppe.add(new T.Mesh(fpGeo, frontM));
     kasse(KNAP_X - 2.8, KNAP_X + 2.8, KNAP_Y - 2.8, KNAP_Y + 2.8, Z_HUS - 1, Z_FRONT + 1.5, rødM); // testknappen
+    cylZ(1.5, KNAP_X, KNAP_Y, Z_U + 3, Z_HUS - 1, m.plast); // stiften fra knappen ned til udløserstangen
 
     // Klemmerne: strømskinnerne ender i klemmelommerne, hvor skinner eller kabelsko skrues fast
     const skruer = new T.Group();
@@ -218,11 +219,13 @@ export const maksimalafbryder: Komponent = {
       kasse(xp - 4, xp + 4, Y_R + R_B - 6, Y_R + R_B, 33.5, 35, sølv);
       kasse(xp - 7, xp + 7, -38, -2, 20, 25, kobber);
       kasse(xp - 4, xp + 4, Y_R - R_B, Y_R - R_B + 6, 25, 26.5, sølv);
-      // Slukkekamrene: plader på tværs af lysbuens vej, ud for hver kontakt
+      // Slukkekamrene: plader på tværs af lysbuens vej ved hver kontakt; pladerne går ind til broens bane, så buen
+      // løber ind mellem dem (som de V-formede plader i et rigtigt kammer)
       for (let i = 0; i < 6; i++) {
         const z = 15.5 + i * 2.6;
-        kasse(xp - 10, xp + 10, 35, 54, z, z + 1, m.staalSnit);
-        kasse(xp - 10, xp + 10, 2 * Y_R - 54, 2 * Y_R - 35, 2 * Z_R - z - 1, 2 * Z_R - z, m.staalSnit);
+        const y0 = Math.max(28, Y_R + Math.sqrt(22.5 * 22.5 - (z + 0.5 - Z_R) ** 2));
+        kasse(xp - 10, xp + 10, y0, 54, z, z + 1, m.staalSnit);
+        kasse(xp - 10, xp + 10, 2 * Y_R - 54, 2 * Y_R - y0, 2 * Z_R - z - 1, 2 * Z_R - z, m.staalSnit);
       }
       // Strømvejen videre ned gennem udløseenheden til klemmen forneden
       kasse(xp - 7, xp + 7, -43, -38, 20, 52, kobber);
@@ -278,7 +281,7 @@ export const maksimalafbryder: Komponent = {
     gruppe.add(stang);
     cylX(3, -hX + V, hX - V, 0, 0, m.plast, stang);
     kasse(-4, 4, -7, -2, -4, -2, m.plast, stang);
-    const stempel = cylZ(2.4, 0, -30, 50, 59, m.staalSnit);
+    const stempel = cylZ(2.4, 0, -30, 48, 57, m.staalSnit); // spidsen når netop stangen, når den slår
 
     // Udløseenheden: front med indstillingshjul, bimetal foran varmelegemet og et åg med anker om skinnen
     kasse(-hX + V, hX - V, -60, FRONT_Y0, Z_HUS - V, Z_HUS, frontM);
@@ -295,6 +298,7 @@ export const maksimalafbryder: Komponent = {
     kasse(-9.5, 9.5, -45.5, -43.5, 26, 36, m.lejeSnit); // åget
     for (const s of [1, -1]) kasse(s > 0 ? 7.5 : -9.5, s > 0 ? 9.5 : -7.5, -45.5, -37.6, 26, 36, m.lejeSnit);
     const anker = kasse(-9.5, 9.5, -37.5, -36, 26, 36, m.lejeSnit);
+    kasse(-1.5, 1.5, -37.2, -36.2, 36, 57.8, m.plast); // stødstangen fra ankeret til udløserstangens arm
 
     // Lysbuerne ved de to brydesteder (vises, mens kontakterne åbner)
     const lysM = new T.MeshBasicMaterial({ color: 0xfff1c4, transparent: true, opacity: 0.95, depthWrite: false });
@@ -330,7 +334,7 @@ export const maksimalafbryder: Komponent = {
       rotor.rotation.x = φ;
       greb.rotation.x = θ;
       stang.rotation.x = 0.18 * slag;
-      stempel.position.z = mm((50 + 59) / 2 + 2 * slag);
+      stempel.position.z = mm((48 + 57) / 2 + 2 * slag);
       anker.position.y = mm(-0.4 * slag);
       // Leddet fra grebets nederste punkt til koblingsakslen
       const a = new T.Vector2(4 * Math.sin(θ), Z_GP - 4 * Math.cos(θ));
@@ -355,7 +359,7 @@ export const maksimalafbryder: Komponent = {
       gruppe,
       ankre: {
         mc_hus: p(0, 55, Z_HUS - V / 2),
-        mc_greb: p(0, 0, 88),
+        mc_greb: p(0, 0, 87),
         mc_testknap: p(KNAP_X, KNAP_Y, Z_FRONT + 1.5),
         mc_klemme: p(0, 63, 40),
         mc_mekanisme: p(0, 0, Z_GP),
