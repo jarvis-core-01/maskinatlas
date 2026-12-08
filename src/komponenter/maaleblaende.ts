@@ -2,7 +2,7 @@
 // ringbærer med fast blændeplade), til væske, DN 100 PN 16, tegnet efter ABB's datablad "Metering runs / Orifice plate
 // carrier assemblies" (10/14-5.11 EN, 01.2011): beskrivelsen og målene for konstruktion B til væske (s. 6 og 7).
 // Ringbæreren sidder mellem to svejseflanger på røret. Rørets akse er x (strømmen mod +x).
-// Snittet går skråt gennem akslen og det forreste trykudtag (udtagene sidder til væske forneden, en kvart omgang fra
+// Snittet går skråt gennem rørets akse og det forreste trykudtag (udtagene sidder til væske forneden, en kvart omgang fra
 // hinanden): det, der ligger over og foran snittet, er skåret væk, så udtagets boring ind til blænden ses.
 import type * as THREE from 'three';
 import { drej, materialer, sekskant, strømbånd, TRYKFARVER, type Kile } from './dele';
@@ -25,15 +25,16 @@ const FL_C = 20; // flangens tykkelse
 const FL_H = 52; // flangens samlede højde med hals
 const FL_N = 130; // halsens diameter ved flangen
 const FL_LISTE = 158; // tætningslistens diameter
+const LISTE_H = 2; // og højde
 const BOLT = 16;
 
 // Antaget
 const BETA = 0.6; // diameterforholdet d/D
 const D_BLÆNDE = BETA * D_INDRE;
-const E_PLADE = 3; // pladens tykkelse
+const E_PLADE = 4; // pladens tykkelse (databladets plader til denne størrelse)
 const E_KANT = 1.5; // den skarpe kants tykkelse før affasningen
 const PAKNING = 2;
-const B_HUL = 4; // hjørneudtagets boring
+const B_HUL = 3; // hjørneudtagets boring (inden for standardens grænse for denne rørdiameter)
 
 export const maaleblaende: Komponent = {
   id: 'maaleblaende',
@@ -69,12 +70,12 @@ export const maaleblaende: Komponent = {
     { navn: 'Rør', label: 'mb_roer' },
   ],
   labels: [
-    { id: 'mb_plade', lag: 'dele', gruppe: 'Måleblænde', navn: 'Blændeplade', def: 'En tynd plade af rustfrit stål med et centralt hul. Kanten mod strømmen skal være skarp og vinkelret; på bagsiden er den affaset. Hullets størrelse vælges efter det flow, der skal måles.' },
+    { id: 'mb_plade', lag: 'dele', gruppe: 'Måleblænde', navn: 'Blændeplade', def: 'En tynd plade af stål, ofte rustfrit, med et centralt hul. Kanten mod strømmen skal være skarp og vinkelret; på bagsiden er den affaset. Hullets størrelse vælges efter det flow, der skal måles.' },
     { id: 'mb_ring', lag: 'dele', gruppe: 'Måleblænde', navn: 'Ringbærer', def: 'Ringen holder pladen centreret mellem flangerne, og hjørneudtagene er boret i den. Dens ydre diameter passer ind mellem flangeboltene.' },
-    { id: 'mb_udtag', lag: 'dele', gruppe: 'Måleblænde', navn: 'Hjørneudtag', def: 'En boring lige foran pladen og en lige efter fører trykket ud til hver sit rør. Ved væske sidder udtagene forneden, så luftbobler ikke kommer ind i målerørene.' },
+    { id: 'mb_udtag', lag: 'dele', gruppe: 'Måleblænde', navn: 'Hjørneudtag', def: 'En boring lige foran pladen og en lige efter fører trykket ud til hver sit rør. Ved væske sidder udtagene forneden, så luftbobler ikke kommer ind i trykudtagsrørene.' },
     { id: 'mb_flange', lag: 'dele', gruppe: 'Måleblænde', navn: 'Svejseflanger', def: 'Ringbæreren spændes ind mellem to flanger på røret med bolte, der samtidig holder den centreret, så blænden kan tages ud og efterses.' },
     { id: 'mb_pakning', lag: 'dele', gruppe: 'Måleblænde', navn: 'Pakninger', def: 'En pakning på hver side af ringbæreren tætner mod flangernes tætningslister.' },
-    { id: 'mb_roer', lag: 'dele', gruppe: 'Måleblænde', navn: 'Lige rør', def: 'Blænden skal have et lige rør uden bøjninger og ventiler før og efter sig, ellers bliver hastighedsprofilet skævt, og målingen forkert.' },
+    { id: 'mb_roer', lag: 'dele', gruppe: 'Måleblænde', navn: 'Lige rør', def: 'Blænden skal have et lige rør uden bøjninger og ventiler før og efter sig, især foran blænden, ellers bliver hastighedsprofilet skævt, og målingen forkert.' },
     { id: 'flow', lag: 'tryk', begreb: 'flow' },
     { id: 'mb_dp', lag: 'tryk', navn: 'Differenstryk', def: 'Trykforskellen mellem udtaget før og efter pladen. Flowet er proportionalt med kvadratroden af trykforskellen: dobbelt flow giver fire gange så stor trykforskel.' },
     { id: 'mb_vena', lag: 'tryk', navn: 'Indsnævring efter blænden', def: 'Strålen trækker sig sammen lidt efter hullet, hvor farten er størst og trykket lavest, og breder sig så ud igen.' },
@@ -103,8 +104,8 @@ export const maaleblaende: Komponent = {
     const xFl = xRing + PAKNING; // tætningslistens flade
     for (const s of [-1, 1]) {
       const pkt: [number, number][] = [
-        [R, s * xFl], [FL_LISTE / 2, s * xFl], [FL_LISTE / 2, s * (xFl + 3)], [FL_D / 2, s * (xFl + 3)], [FL_D / 2, s * (xFl + 3 + FL_C)],
-        [FL_N / 2, s * (xFl + 3 + FL_C)], [D_YDRE / 2, s * (xFl + FL_H)], [R, s * (xFl + FL_H)],
+        [R, s * xFl], [FL_LISTE / 2, s * xFl], [FL_LISTE / 2, s * (xFl + LISTE_H)], [FL_D / 2, s * (xFl + LISTE_H)], [FL_D / 2, s * (xFl + LISTE_H + FL_C)],
+        [FL_N / 2, s * (xFl + LISTE_H + FL_C)], [D_YDRE / 2, s * (xFl + FL_H)], [R, s * (xFl + FL_H)],
       ];
       drX(s > 0 ? pkt : pkt.reverse(), m.hus);
       const rør: [number, number][] = [[R, s * (xFl + FL_H)], [D_YDRE / 2, s * (xFl + FL_H)], [D_YDRE / 2, s * 170], [R, s * 170]];
@@ -134,6 +135,10 @@ export const maaleblaende: Komponent = {
     for (const f of [form([[-xRing, R], [xUd0, R], [xUd0, D4 / 2], [-xRing, D4 / 2]]), form([[xUd1, R], [xRing, R], [xRing, D4 / 2], [xUd1, D4 / 2]])]) {
       snitPlan.add(new T.Mesh(new T.ExtrudeGeometry(f, { depth: mm(dybde), bevelEnabled: false }), stålHel));
     }
+    // Bag boringens halve dybde er der gods igen, så boringen ses som en rende i snittet
+    const bund = new T.ExtrudeGeometry(form([[xUd0, R], [xUd1, R], [xUd1, D4 / 2], [xUd0, D4 / 2]]), { depth: mm(dybde - B_HUL / 2), bevelEnabled: false });
+    bund.translate(0, 0, mm(B_HUL / 2));
+    snitPlan.add(new T.Mesh(bund, stålHel));
 
     // Trykudtagsrørene med forskruning: plus foran (skåret) og minus bagtil (hel)
     const xPlus = (xUd0 + xUd1) / 2;
@@ -156,8 +161,8 @@ export const maaleblaende: Komponent = {
       const ψ = Math.PI / 8 + (i * Math.PI) / 4;
       const y = (FL_K / 2) * Math.sin(ψ);
       const z = (FL_K / 2) * Math.cos(ψ);
-      if (y + z > -BOLT) continue; // skåret væk (eller rører snittet)
-      const xEnde = xFl + 3 + FL_C;
+      if (y + z > -2 * BOLT) continue; // skåret væk (eller for tæt på snittet med møtrikken)
+      const xEnde = xFl + LISTE_H + FL_C;
       const skaft = new T.Mesh(new T.CylinderGeometry(mm(BOLT / 2), mm(BOLT / 2), mm(2 * xEnde + 2 * 16), 16), m.staal);
       skaft.rotation.z = Math.PI / 2;
       skaft.position.set(0, mm(y), mm(z));
@@ -175,11 +180,11 @@ export const maaleblaende: Komponent = {
     // Strømmen: trækker sig sammen gennem hullet, er smallest lidt efter pladen og breder sig ud igen. Linjerne ligger
     // i snitplanet lige bag snittet
     const iPlan = (x: number, ρ: number): [number, number, number] => {
-      const p = t1.clone().multiplyScalar(ρ).addScaledVector(n, -1.2);
+      const p = t1.clone().multiplyScalar(ρ).addScaledVector(n, -2);
       return [mm(x), mm(p.y), mm(p.z)];
     };
     const linjer = [-1, 0, 1].map((k) => [
-      iPlan(-170, k * 36), iPlan(-60, k * 34), iPlan(-15, k * 26), iPlan(0, k * 22), iPlan(25, k * 18), iPlan(60, k * 20), iPlan(110, k * 30), iPlan(170, k * 36),
+      iPlan(-170, k * 36), iPlan(-60, k * 34), iPlan(-15, k * 30), iPlan(0, k * 27), iPlan(20, k * 25.5), iPlan(43, k * 25), iPlan(80, k * 28), iPlan(120, k * 33), iPlan(170, k * 36),
     ]);
     const væske = strømbånd(T, linjer, { start: TRYKFARVER.høj, midt: TRYKFARVER.lav, slut: TRYKFARVER.midt, midtVed: 0.55, radius: mm(1.8), fart: 0.3, antal: 12, opacitet: 0.9 });
     gruppe.add(væske.gruppe);
@@ -194,12 +199,12 @@ export const maaleblaende: Komponent = {
         mb_plade: p(0, -45),
         mb_ring: p(12, -70),
         mb_udtag: p(xPlus - RØR_D / 2 + RØR_S / 2, D4 / 2 + 50),
-        mb_flange: p(-(xFl + 13), -100),
+        mb_flange: p(-(xFl + LISTE_H + FL_C / 2), -100),
         mb_pakning: p(-xRing - PAKNING / 2, -68),
         mb_roer: p(-120, -(R + D_YDRE / 2) / 2),
         flow: new T.Vector3(...iPlan(-130, 0)),
         mb_dp: p(xUd0 - 1, R + 12),
-        mb_vena: new T.Vector3(...iPlan(25, 18)),
+        mb_vena: new T.Vector3(...iPlan(43, 25)),
         mb_tab: new T.Vector3(...iPlan(130, 33)),
       },
       lagObjekter: { tryk: [væske.gruppe] },
