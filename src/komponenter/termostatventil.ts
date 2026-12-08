@@ -54,6 +54,7 @@ export const termostatventil: Komponent = {
       'Elementets opbygning er tegnet efter det almindelige princip: en fast stang, en voksdåse, der flytter sig, en glider i et bur med vinduer og en returfjeder',
       'Skillevæggen mellem B- og C-kammeret, husets form og samlingen mellem over- og underhus er antaget efter produktbilledet',
       'Kanalerne i huset er vist med flad bagvæg',
+      'Udgaven med manuel tvangsstyring (BM) er vist med PN-flanger; om netop den kombination findes, står ikke i databladet',
       'Gliderens vandring i animationen er kun en del af den fulde vandring, så begge veje er lidt åbne',
     ],
     stykliste: 'Databladets beskrivelse af ventilen (hus, element med voks, tætninger og manuel tvangsstyring)',
@@ -64,16 +65,16 @@ export const termostatventil: Komponent = {
     { navn: 'Manuel tvangsstyring', label: 'tv_manuel' },
   ],
   labels: [
-    { id: 'tv_hus', lag: 'dele', gruppe: 'Ventil', navn: 'Hus', def: 'Overhuset har portene B og C på linje, underhuset har port A. De er boltet sammen om en mellemplade, så elementet kan tages ud ved service.' },
+    { id: 'tv_hus', lag: 'dele', gruppe: 'Ventil', navn: 'Hus', def: 'Overhuset har portene B og C på linje, underhuset har port A. De er boltet sammen med en mellemplade imellem, og elementet, tætningerne og pakningen kan skiftes som et sæt.' },
     { id: 'tv_element', lag: 'dele', gruppe: 'Ventil', navn: 'Voksdåse', def: 'En lukket dåse med voks, der smelter og udvider sig kraftigt i et snævert temperaturområde. Dåsen sidder i vandet fra port A og flytter sig, når voksen udvider sig, fordi stangen står fast.' },
     { id: 'tv_stang', lag: 'dele', gruppe: 'Ventil', navn: 'Fast stang', def: 'Stangen står fast i husets top. Når voksen udvider sig, presses dåsen væk fra stangen, og glideren flytter sig med.' },
-    { id: 'tv_glider', lag: 'dele', gruppe: 'Ventil', navn: 'Glider', def: 'Et rør, der glider i buret og dækker enten vinduerne til B eller vinduerne til C. Imellem fordeles vandet mellem begge veje, så temperaturen styres trinløst.' },
+    { id: 'tv_glider', lag: 'dele', gruppe: 'Ventil', navn: 'Glider', def: 'Et rør, der glider i buret og dækker enten vinduerne til B eller vinduerne til C. I mellemstillinger fordeles vandet mellem B og C, så temperaturen styres trinløst.' },
     { id: 'tv_bur', lag: 'dele', gruppe: 'Ventil', navn: 'Bur med vinduer', def: 'Buret holder elementet. De nederste vinduer fører til omløbet B, de øverste til køleren C. En skillevæg i huset holder de to kamre adskilt.' },
     { id: 'tv_fjeder', lag: 'dele', gruppe: 'Ventil', navn: 'Returfjeder', def: 'Fjederen skubber glideren tilbage, når voksen trækker sig sammen ved lavere temperatur.' },
-    { id: 'tv_manuel', lag: 'dele', gruppe: 'Ventil', navn: 'Manuel tvangsstyring', def: 'Med skruen på toppen kan elementet trykkes over i den varme stilling, så alt vandet går gennem køleren. Den bruges kun i nødstilfælde, fx hvis elementet svigter.' },
+    { id: 'tv_manuel', lag: 'dele', gruppe: 'Ventil', navn: 'Manuel tvangsstyring', def: 'Med skruen på toppen kan elementet trykkes over i den varme stilling, så port A er forbundet med C; ved fordeling går alt vandet så gennem køleren. Den bruges kun i nødstilfælde, fx hvis elementet svigter.' },
     { id: 'tv_a', lag: 'tryk', navn: 'Port A', def: 'Indløbet ved fordeling. Det er porten, hvor temperaturen føles: voksdåsen sidder i vandet herfra.' },
     { id: 'tv_b', lag: 'tryk', navn: 'Port B', def: 'Omløbet uden om køleren. Når vandet er koldt, går det meste denne vej, så motoren hurtigt bliver varm.' },
-    { id: 'tv_c', lag: 'tryk', navn: 'Port C', def: 'Vejen til køleren. Jo varmere vandet er, jo mere sendes gennem køleren. Ved blanding bytter strømmene retning: A bliver udløbet, og vandet fra køleren og omløbet blandes.' },
+    { id: 'tv_c', lag: 'tryk', navn: 'Port C', def: 'Vejen til køleren. Jo varmere vandet er, jo mere sendes gennem køleren. Ved blanding er C den kolde indgang fra køleren, B den varme indgang fra omløbet og A det fælles udløb.' },
   ],
   byg(T): Model {
     const snit = [new T.Plane(new T.Vector3(0, 0, -1), 0)];
@@ -122,9 +123,9 @@ export const termostatventil: Komponent = {
     const mørk = m.hus.clone();
     mørk.color.setHex(0x7d838c);
     const hus = new T.Group();
-    for (const f of [venstre, venstreNed, højre, højreNed]) hus.add(sidePlade(f, -24, 6, m.hus));
-    hus.add(sidePlade(inde, -26, -24, mørk));
-    hus.add(sidePlade(omrids, -W / 2, -26, m.hus));
+    for (const f of [venstre, venstreNed, højre, højreNed]) hus.add(sidePlade(f, -38, 6, m.hus));
+    hus.add(sidePlade(inde, -40, -38, mørk)); // bagvæggen bag buret og fjederen
+    hus.add(sidePlade(omrids, -W / 2, -40, m.hus));
     gruppe.add(hus);
     // Flangerne B og C direkte på husets sider
     for (const s of [-1, 1]) {
@@ -162,7 +163,7 @@ export const termostatventil: Komponent = {
     lod.add(dr([[0.01, -12], [4, -12], [4, J + 4], [0.01, J + 4]], m.staalSnit)); // fast stang
     lod.add(dr([[27, Y_PLADE], [R_GLIDER, Y_PLADE], [R_GLIDER, Y_PLADE + 5], [27, Y_PLADE + 5]], messing)); // kant til fjederen
     lod.add(dr([[4.2, J], [16, J], [16, J + 10], [4.2, J + 10]], m.hus)); // nav til tvangsstyringen
-    lod.add(dr([[0.01, J + 4], [7, J + 4], [7, J + MANUEL - 8], [10, J + MANUEL - 8], [10, J + MANUEL], [0.01, J + MANUEL]], m.staalSnit));
+    lod.add(dr([[0.01, J + 4], [4, J + 4], [4, J + 12], [7, J + 12], [7, J + MANUEL - 8], [10, J + MANUEL - 8], [10, J + MANUEL], [0.01, J + MANUEL]], m.staalSnit));
 
     // Elementets bevægelige dele: voksdåse med nav, eger og glider. y = 0 er gliderens top.
     const bevægelig = new T.Group();
@@ -174,16 +175,24 @@ export const termostatventil: Komponent = {
     lodB.add(drB([[4.3, -5], [14, -5], [14, 0], [4.3, 0]], messing)); // nav
     lodB.add(drB([[0.01, -42], [14, -42], [14, -5], [4.3, -5], [4.3, -18], [11.5, -18], [11.5, -40], [0.01, -40]], m.staalSnit)); // dåsen
     lodB.add(drB([[0.01, -40], [11.5, -40], [11.5, -18], [0.01, -18]], m.olie)); // voks
-    for (const v of [Math.PI / 2, (7 * Math.PI) / 6, (11 * Math.PI) / 6]) {
-      const ege = new T.Mesh(new T.BoxGeometry(mm(R_GLIDER - 16), mm(4), mm(4)), messing);
-      ege.position.set(mm(((R_GLIDER + 13) / 2) * Math.cos(v)), mm(-2.5), mm(-((R_GLIDER + 13) / 2) * Math.sin(v)));
+    // Voksen i boringen under stangen: dens top følger stangens spids (y = −12), så dåsen skubbes væk, når voksen udvider sig
+    const søjle = new T.Group();
+    søjle.position.y = mm(-18);
+    const søjleLod = new T.Group();
+    søjleLod.rotation.x = -Math.PI / 2;
+    søjleLod.add(drej(T, [[0.01, 0], [mm(4.2), 0], [mm(4.2), mm(1)], [0.01, mm(1)]], m.olie, { kile: FOR }));
+    søjle.add(søjleLod);
+    bevægelig.add(søjle);
+    for (const v of [Math.PI / 6, Math.PI / 2, (5 * Math.PI) / 6]) { // alle tre bag snittet, så de kan ses
+      const ege = new T.Mesh(new T.BoxGeometry(mm(R_GLIDER - 14), mm(4), mm(4)), messing);
+      ege.position.set(mm(((R_GLIDER + 14) / 2) * Math.cos(v)), mm(-2.5), mm(-((R_GLIDER + 14) / 2) * Math.sin(v)));
       ege.rotation.y = v;
       bevægelig.add(ege);
     }
     gruppe.add(bevægelig);
     // Returfjederen fra kanten i burets bund op til gliderens underkant; den strækkes med gliderens stilling
     const Y_FJEDER = Y_PLADE + 5;
-    const L0 = -GLIDER_H - Y_FJEDER; // fjederens længde, når gliderens top er i y = 0
+    const L0 = -GLIDER_H - 1.5 - Y_FJEDER; // fjederens længde, når gliderens top er i y = 0 (lidt under gliderens kant)
     const fjederGruppe = new T.Group();
     fjederGruppe.position.y = mm(Y_FJEDER);
     const fjederLod = new T.Group();
@@ -193,7 +202,8 @@ export const termostatventil: Komponent = {
     gruppe.add(fjederGruppe);
     const stil = (yTop: number) => {
       bevægelig.position.y = mm(yTop);
-      fjederGruppe.scale.y = (yTop - GLIDER_H - Y_FJEDER) / L0;
+      fjederGruppe.scale.y = (yTop - GLIDER_H - 1.5 - Y_FJEDER) / L0;
+      søjle.scale.y = -12 - yTop + 18; // fra boringens bund op til stangens spids
     };
     stil(0);
 
@@ -213,8 +223,8 @@ export const termostatventil: Komponent = {
         tv_stang: p(0, 40),
         tv_glider: p(-(R_GLIDER - 1.6), -7),
         tv_bur: p(-(R_BUR - 1.5), 35),
-        tv_fjeder: p(-29.4, -42),
-        tv_manuel: p(0, J + MANUEL),
+        tv_fjeder: p(-29.4, -46.5),
+        tv_manuel: p(0, J + MANUEL - 4),
         tv_a: p(0, -H - 40, -8),
         tv_b: p(-180, 0, -8),
         tv_c: p(180, 0, -14),

@@ -28,7 +28,7 @@ const PORT_H = 67; // aksen → portfladen
 // Antaget
 const R_HUS = 60;
 const PLADE = 13; // plader før og efter tandhjulssættet
-const X_SÆT = L2 - PLADE - L1 + 2; // tandhjulssættets forkant
+const X_SÆT = L2 - PLADE - L1; // tandhjulssættets forkant, så endedækslet starter i L2
 const N = 7; // ruller i ringen; stjernen har en tand mindre
 const R_RULLE_KREDS = 50;
 const R_RULLE = 9.5;
@@ -58,6 +58,8 @@ export const hydraulikmotor: Komponent = {
       'Kontraventilerne og kanalerne fra skiveventilen til kamrene er ikke tegnet',
       'Endedækslet er vist med flad bagvæg i kanalerne og et rundt bagstykke',
       'Tandhjulssættet er vist en ekstra gang over motoren, set fra enden, så stjernen og rullerne kan ses',
+      'Portene er vist på linje langs aksen; i databladet er de også forskudt på tværs',
+      'Drænporten er vist uden boring ind til lejerummet, og strømmen er tegnet gennem skiveventilen, hvor olien i motoren går gennem hullerne'
     ],
     stykliste: 'Tegningen af opbygningen med delene A til F i General Orbital Motors (BC152886483554en-000401)',
     bilag: [
@@ -81,12 +83,12 @@ export const hydraulikmotor: Komponent = {
     { id: 'hm_aksel', lag: 'dele', gruppe: 'Motor', navn: 'Udgående aksel', def: 'Akslen med kile driver maskinen, fx et spil eller et transportbånd. Orbitalmotoren giver et stort moment ved lavt omdrejningstal, så der ofte ikke skal bruges gear.' },
     { id: 'hm_leje', lag: 'dele', gruppe: 'Motor', navn: 'Koniske rullelejer', def: 'To koniske rullelejer bærer akslen. De kan tage store kræfter både på tværs og langs akslen, så motoren kan bære et hjul eller et tandhjul direkte.' },
     { id: 'hm_taet', lag: 'dele', gruppe: 'Motor', navn: 'Akseltætning', def: 'Tætningen tåler trykket i returledningen, så motoren kan køre uden drænledning, når returtrykket er lavt nok.' },
-    { id: 'hm_kardan', lag: 'dele', gruppe: 'Motor', navn: 'Kardanaksel', def: 'Stjernehjulet bevæger sig i en lille cirkel, mens det drejer. Kardanakslen har krumme noter i begge ender, så den kan stå lidt skævt og alligevel overføre momentet til den udgående aksel.' },
-    { id: 'hm_stjerne', lag: 'dele', gruppe: 'Motor', navn: 'Stjernehjul', def: 'Stjernehjulet har en tand mindre end ringen har ruller. Når olien trykker i kamrene på den ene side, ruller stjernen rundt inde i ringen. For hver gang den kører rundt, drejer den kun en lille del af en omgang, og det giver det store moment.' },
+    { id: 'hm_kardan', lag: 'dele', gruppe: 'Motor', navn: 'Kardanaksel', def: 'Stjernehjulet bevæger sig i en lille cirkel, mens det drejer. Kardanakslen har buede tænder i begge ender, så den kan stå lidt skævt og alligevel overføre momentet til den udgående aksel.' },
+    { id: 'hm_stjerne', lag: 'dele', gruppe: 'Motor', navn: 'Stjernehjul', def: 'Stjernehjulet har en tand mindre end ringen har ruller. Olien trykker i kamrene på den ene side, så stjernen ruller rundt inde i ringen. For hvert kredsløb drejer den kun en sjettedel omgang, så akslen drejer langsomt; det store moment kommer af trykket på stjernens store flanker.' },
     { id: 'hm_detalje', lag: 'dele', gruppe: 'Hus', navn: 'Tandhjulssættet i snit', def: 'I snittet ses stjernehjulet fra siden mellem pladerne. Over motoren er det samme sæt vist set fra enden, så man kan se, hvordan stjernen ruller rundt i ringen.' },
     { id: 'hm_ring', lag: 'dele', gruppe: 'Motor', navn: 'Ring med ruller', def: 'Ringen står fast. Rullerne i ringen danner sammen med stjernens tænder lukkede kamre, der skiftevis bliver større og mindre. Rullerne mindsker friktionen og sliddet.' },
     { id: 'hm_ventildrev', lag: 'dele', gruppe: 'Motor', navn: 'Ventildrev', def: 'En kort kardanaksel fra stjernehjulet driver skiveventilen, så den drejer i takt med stjernen.' },
-    { id: 'hm_ventil', lag: 'dele', gruppe: 'Motor', navn: 'Skiveventil', def: 'En drejende skive med huller fører olien fra indløbet til de kamre, der bliver større, og fra de kamre, der bliver mindre, til udløbet. En balanceplade bag skiven holder trykket i ligevægt.' },
+    { id: 'hm_ventil', lag: 'dele', gruppe: 'Motor', navn: 'Skiveventil', def: 'En drejende skive med huller fører olien fra indløbet til de kamre, der bliver større, og fra de kamre, der bliver mindre, til udløbet. En balanceplade udligner de hydrauliske kræfter på ventilen.' },
     { id: 'hm_flange', lag: 'dele', gruppe: 'Hus', navn: 'Monteringsflange', def: 'Motoren boltes på maskinen med fire bolte i flangen og centreres af den runde krave.' },
     { id: 'hm_hus', lag: 'dele', gruppe: 'Hus', navn: 'Lejehus', def: 'Huset holder lejerne og akseltætningen. Her sidder også drænporten.' },
     { id: 'hm_daeksel', lag: 'dele', gruppe: 'Hus', navn: 'Endedæksel med porte', def: 'Olien kommer ind i den ene port og ud af den anden. Byttes der om på portene, kører motoren den anden vej.' },
@@ -198,7 +200,7 @@ export const hydraulikmotor: Komponent = {
     stjerneForm.closePath();
     stjerneForm.holes.push(hul(0, 0, 13)); // noter til kardanakslen
     // Ringen: hul til stjernens største udsving og lommer til rullerne
-    const ringForm = new T.Shape().absarc(0, 0, mm(BREDDE / 2 - 2), 0, 2 * Math.PI, false);
+    const ringForm = new T.Shape().absarc(0, 0, mm(R_HUS), 0, 2 * Math.PI, false);
     const rHul = rMaks + E + 0.5;
     const hulPkt: [number, number][] = [];
     for (let i = 0; i < 420; i++) {
@@ -257,7 +259,7 @@ export const hydraulikmotor: Komponent = {
     const mørk = m.hus.clone();
     mørk.color.setHex(0x7d838c);
     const husBag = m.hus.clone();
-    husBag.clippingPlanes = [new T.Plane(new T.Vector3(0, 0, -1), mm(-20))];
+    husBag.clippingPlanes = [new T.Plane(new T.Vector3(0, 0, -1), mm(-46))];
     const side = (pkt: [number, number][], z0: number, z1: number, mat: THREE.Material) => {
       const g = new T.ExtrudeGeometry(polygon(pkt), { depth: mm(z1 - z0), bevelEnabled: false });
       g.translate(0, 0, mm(z0));
@@ -268,11 +270,11 @@ export const hydraulikmotor: Komponent = {
     // Gods: under og til højre for hulrummet, mellem kanalerne og en smal kant til venstre for kanalen til A.
     // Kanalen til A går ned i hulrummets top; kanalen til B går ind fra hulrummets side.
     const xK = xD0 + 16; // hulrummets bagkant
-    dæksel.add(side([[xD0, -R_HUS], [L - 8, -R_HUS], [L, -R_HUS + 8], [L, R_HUS - 8], [L - 8, R_HUS], [xB + 9, R_HUS], [xB + 9, 10], [xK, 10], [xK, -kv], [xD0, -kv]], -18, 6, m.hus));
-    dæksel.add(side([[xK, 30], [xB - 9, 30], [xB - 9, R_HUS], [xA + 9, R_HUS], [xA + 9, kv], [xK, kv]], -18, 6, m.hus));
-    dæksel.add(side([[xD0, kv], [xA - 9, kv], [xA - 9, R_HUS], [xD0, R_HUS]], -18, 6, m.hus));
-    dæksel.add(side([[xD0 + 1, -R_HUS + 1], [L - 1, -R_HUS + 1], [L - 1, R_HUS - 1], [xD0 + 1, R_HUS - 1]], -20, -18, mørk));
-    dæksel.add(side([[xD0, -R_HUS], [L - 8, -R_HUS], [L, -R_HUS + 8], [L, R_HUS - 8], [L - 8, R_HUS], [xD0, R_HUS]], -26, -20, m.hus));
+    dæksel.add(side([[xD0, -R_HUS], [L - 8, -R_HUS], [L, -R_HUS + 8], [L, R_HUS - 8], [L - 8, R_HUS], [xB + 9, R_HUS], [xB + 9, 10], [xK, 10], [xK, -kv], [xD0, -kv]], -44, 6, m.hus));
+    dæksel.add(side([[xK, 30], [xB - 9, 30], [xB - 9, R_HUS], [xA + 9, R_HUS], [xA + 9, kv], [xK, kv]], -44, 6, m.hus));
+    dæksel.add(side([[xD0, kv], [xA - 9, kv], [xA - 9, R_HUS], [xD0, R_HUS]], -44, 6, m.hus));
+    dæksel.add(side([[xD0 + 1, -R_HUS + 1], [L - 1, -R_HUS + 1], [L - 1, R_HUS - 1], [xD0 + 1, R_HUS - 1]], -46, -44, mørk));
+    dæksel.add(side([[xD0, -R_HUS], [L - 8, -R_HUS], [L, -R_HUS + 8], [L, R_HUS - 8], [L - 8, R_HUS], [xD0, R_HUS]], -52, -46, m.hus));
     akse.add(drX([[0.01, xD0], [R_HUS, xD0], [R_HUS, L - 8], [R_HUS - 8, L], [0.01, L]], husBag, null));
     gruppe.add(dæksel);
     // Portbosse foroven (port A og B), skåret midt igennem
@@ -341,8 +343,8 @@ export const hydraulikmotor: Komponent = {
       }
       aksel.rotation.x = φ;
       skiveGruppe.rotation.x = φ;
-      sætMellem(kardan, new T.Vector3(mm(66), 0, 0), new T.Vector3(mm(xS0 + L1 * 0.6), mm(cy), mm(cz)));
-      sætMellem(ventildrev, new T.Vector3(mm(xS0 + L1 * 0.4), mm(cy), mm(cz)), new T.Vector3(mm(xD0 + 6), 0, 0));
+      sætMellem(kardan, new T.Vector3(mm(66), 0, 0), new T.Vector3(mm(xS0 + L1 * 0.45), mm(cy), mm(cz)));
+      sætMellem(ventildrev, new T.Vector3(mm(xS0 + L1 * 0.55), mm(cy), mm(cz)), new T.Vector3(mm(xD0 + 6), 0, 0));
     };
     stil(0);
 
@@ -358,21 +360,21 @@ export const hydraulikmotor: Komponent = {
     return {
       gruppe,
       ankre: {
-        hm_aksel: p(-L3 + 20, R_AKSEL),
-        hm_leje: p(16, 36),
+        hm_aksel: p(-L3 + 20, 15),
+        hm_leje: p(16, 32),
         hm_taet: p(-7, 25),
-        hm_kardan: p(85, -9),
+        hm_kardan: p(85, -5),
         hm_stjerne: p(DETALJE.x, DETALJE.y - 25),
         hm_ring: p(DETALJE.x, DETALJE.y + 58),
-        hm_detalje: p(xS0 + L1 / 2, -30),
-        hm_ventildrev: p(xS1 + 6, -4.5),
+        hm_detalje: p(xS0 + L1 / 2, -25),
+        hm_ventildrev: p(xS1 + 6, -1.5),
         hm_ventil: p(xD0 + 8, -35),
         hm_flange: p(9, -FLANGE / 2 + 6),
         hm_hus: p(40, R_HUS - 5),
-        hm_daeksel: p(xB + 10.2, PORT_H),
+        hm_daeksel: p(xB + 10.2, PORT_H - 2),
         hydmotor: p(-L3 + 5, R_AKSEL - 1),
         'hyd-tryk': p(xA, 120, -6),
-        hm_kamre: p(xS0 + L1 / 2, 40, -8),
+        hm_kamre: p(DETALJE.x + R_RULLE_KREDS * Math.cos((4 * Math.PI) / N), DETALJE.y + R_RULLE_KREDS * Math.sin((4 * Math.PI) / N)), // på en rulle i detaljen
       },
       lagObjekter: { tryk: [sInd.gruppe, sUd.gruppe] },
       kamera: { position: [0.7, 1.05, 3.0], mål: [0.25, 0.42, 0] },
