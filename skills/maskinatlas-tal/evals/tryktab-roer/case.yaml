@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tryktab-roer
+expected_outcome: |
+  Darcy–Weisbach, Δp ≈ 2,4 kPa, med Maskinatlas' formel st-darcy og link som kilde.

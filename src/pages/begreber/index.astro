@@ -1,0 +1,97 @@
+---
+// Begrebsordbogen: fagene fra Formelsamlingen med et søgefelt over alle begreber. Hvert fag har sin egen side
+// ([slug].astro). Søgefeltet henter soeg.json første gang, nogen skriver i det; uden JavaScript sender det til /soeg/.
+import Base from '../../layouts/Base.astro';
+import TilDinAi from '../../components/TilDinAi.astro';
+import { begreber, begrebFag, begrebFagFor, begrebFagSlug } from '../../lib/studie';
+
+const antal = new Map(begrebFag.map((f) => [f, begreber.filter((b) => begrebFagFor(b) === f).length]));
+---
+<Base title="Begreber" description="Ordbog over begreber fra maskinmesteruddannelsen, BM1 til BM7: et kort forklaret begreb med symbol, enhed og formel for hvert fag, fra matematik og termodynamik til el-installation, ledelse og køleteknik.">
+  <p class="label">Ordbog</p>
+  <h1>Begreber</h1>
+  <p class="lead">
+    {begreber.length} begreber fra {begrebFag.length} fag på maskinmesteruddannelsen, fra BM1 til BM7. Hvert begreb
+    har en kort definition og, hvor det giver mening, symbol, enhed og den formel eller regel, der hører til.
+  </p>
+  <TilDinAi hvad="begreberne" fil="src/data/studie/begreber.json">
+    Så bruger den de samme ord og symboler som her.
+  </TilDinAi>
+  <form class="begreb-soeg" action="/soeg/" method="get" role="search" data-pagefind-ignore>
+    <label for="begreb-q">Find et begreb</label>
+    <input id="begreb-q" name="q" type="search" autocomplete="off" placeholder="Fx NPSH, entalpi eller cos φ" />
+    <button type="submit" class="knap">Søg på hele siden</button>
+  </form>
+  <p id="begreb-antal" class="meta" aria-live="polite"></p>
+  <ul id="begreb-hits" class="begreb-hits" hidden></ul>
+  <h2 class="label">Fagene</h2>
+  <ul class="cards to-kolonner">
+    {begrebFag.map((f) => (
+      <li>
+        <h3><a href={`/begreber/${begrebFagSlug(f)}/`}>{f.navn}</a></h3>
+        <p class="meta">{f.sem} · {antal.get(f)} begreber</p>
+        <p>{f.kat.join(', ')}</p>
+      </li>
+    ))}
+  </ul>
+  <script is:inline>
+    (function () {
+      // Fejler hentningen, glemmes den, så næste forsøg prøver igen.
+      var data;
+      var hent = function () {
+        return data || (data = fetch('/begreber/soeg.json').then(function (r) {
+          if (!r.ok) throw new Error('soeg.json: ' + r.status);
+          return r.json();
+        }).catch(function (e) { data = null; throw e; }));
+      };
+      var adresse = function (d, fag, anker) { return '/begreber/' + d.fag[fag].slug + '/#' + anker; };
+
+      // Før stod alle begreber på én side, så gamle links går til /begreber/#id eller #kat-…: send dem til fagets side.
+      var anker = location.hash.slice(1);
+      try { anker = decodeURIComponent(anker); } catch (e) {}
+      if (anker) hent().then(function (d) {
+        var b = d.begreber.find(function (x) { return x[0] === anker; });
+        var fag = b ? b[4] : Object.prototype.hasOwnProperty.call(d.kat, anker) ? d.kat[anker] : undefined;
+        if (fag !== undefined) location.replace(adresse(d, fag, anker));
+      }).catch(function () {});
+
+      // Søgning i titel, symbol og kort forklaring. Titler, der begynder med det søgte, står først.
+      var felt = document.getElementById('begreb-q');
+      var antal = document.getElementById('begreb-antal');
+      var hits = document.getElementById('begreb-hits');
+      var VIS = 30;
+      felt.addEventListener('focus', function () { hent().catch(function () {}); }, { once: true });
+      felt.addEventListener('input', function () {
+        var s = felt.value.trim().toLowerCase();
+        if (s.length < 2) { antal.textContent = ''; hits.hidden = true; hits.replaceChildren(); return; }
+        hent().then(function (d) {
+          if (felt.value.trim().toLowerCase() !== s) return;
+          var fund = [];
+          d.begreber.forEach(function (b) {
+            var t = b[1].toLowerCase().indexOf(s);
+            var r = t === 0 ? 0 : t > 0 ? 1 : b[2].toLowerCase().indexOf(s) >= 0 ? 2 : b[3].toLowerCase().indexOf(s) >= 0 ? 3 : -1;
+            if (r >= 0) fund.push([r, b]);
+          });
+          fund.sort(function (a, b) { return a[0] - b[0] || a[1][1].localeCompare(b[1][1], 'da'); });
+          hits.replaceChildren.apply(hits, fund.slice(0, VIS).map(function (x) {
+            var b = x[1], li = document.createElement('li'), a = document.createElement('a'), fag = document.createElement('span'), kort = document.createElement('span');
+            a.href = adresse(d, b[4], b[0]);
+            a.textContent = b[1];
+            fag.className = 'meta';
+            fag.textContent = ' · ' + d.fag[b[4]].navn;
+            kort.className = 'kort';
+            kort.textContent = b[3];
+            li.append(a, fag, kort);
+            return li;
+          }));
+          antal.textContent = fund.length === 0 ? 'Ingen begreber passer. Prøv at søge på hele siden.'
+            : fund.length > VIS ? fund.length + ' begreber passer; de første ' + VIS + ' står her.'
+            : fund.length === 1 ? '1 begreb passer.' : fund.length + ' begreber passer.';
+          hits.hidden = fund.length === 0;
+        }).catch(function () {
+          if (felt.value.trim().toLowerCase() === s) antal.textContent = 'Begreberne kunne ikke hentes. Prøv at søge på hele siden.';
+        });
+      });
+    })();
+  </script>
+</Base>

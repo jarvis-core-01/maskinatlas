@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: litteraturliste
+expected_outcome: |
+  Siger for hver kilde, hvad der mangler, uden at opfinde årstal, udgaver eller numre; Danfoss-linket er for upræcist; Wikipedia er en svag kilde.

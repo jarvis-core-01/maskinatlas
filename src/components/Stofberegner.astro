@@ -1,5 +1,5 @@
 ---
-// Tilstand og log p-h-diagram (for vand også T-s-diagram) for ét stof: to kendte størrelser giver alle egenskaber,
+// Tilstand, log p-h- og T-s-diagram for ét stof: to kendte størrelser giver alle egenskaber,
 // og tilstanden vises som en prik i diagrammerne. Punkterne kan gemmes som 1, 2, 3 … og forbindes, fx til et
 // kølekredsløb eller en dampproces.
 // Regnes i browseren med CoolProp (src/lib/stofberegner.ts), som Formelsamlingens stoftabel.
@@ -10,7 +10,7 @@ interface Props {
   Tc: number;
   /** log p-h-diagrammet som SVG (logPh i src/lib/diagram.ts) */
   svg: string;
-  /** T-s-diagrammet som SVG (tsDiagram i src/lib/diagram.ts), kun for vand */
+  /** T-s-diagrammet som SVG (tsDiagram i src/lib/diagram.ts), hvis stoffet har et */
   tsSvg?: string;
 }
 const { id, Tc, svg, tsSvg } = Astro.props;
@@ -452,7 +452,7 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
       });
     }
 
-    // Faner for log p-h og T-s (kun vand). CSS skjuler det diagram, der ikke er valgt (data-vist).
+    // Faner for log p-h og T-s. CSS skjuler det diagram, der ikke er valgt (data-vist).
     rod.querySelectorAll<HTMLButtonElement>('[data-fane]').forEach((b, _, alle) => b.addEventListener('click', () => {
       rod.dataset.vist = b.dataset.fane;
       alle.forEach((a) => a.setAttribute('aria-pressed', String(a === b)));

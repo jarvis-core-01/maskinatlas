@@ -118,7 +118,7 @@ def filer(names):
 cnt = collections.Counter(r["slags"] for r in rows)
 out = []
 w = out.append
-w("# Komponentplan for maskinjournalen\n")
+w("# Komponentplan for Maskinatlas\n")
 w(f"Komponentlisten fra undervisningsmaterialet ({len(rows)} konkrete komponenter) sorteret i fire slags. "
   "Bygget med `tjek_sortering.py` ud fra `sortering.txt`; hvert navn fra listen står præcis ét sted.\n")
 w(f"- **Egen 3D-model:** {len(models)} modeller. {cnt['samme']} andre navne er samme model (anvendelse eller variant).")

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: motorvaern-ventilator
+expected_outcome: |
+  Måling af strømmen i tre faser mod 21 A, både mekaniske og elektriske årsager, motorværnets indstilling tjekkes uden at stille det højere, og el-arbejde kun af kvalificerede.

@@ -19,8 +19,8 @@ const studie = s.slags === 'studie';
     {s.antalTests > 0 && <p class="meta">Én kørsel pr. opgave med og uden skill, med Claude i december 2026. Det er en stikprøve, ikke en garanti.</p>}
   </details>
   <details>
-    <summary>{studie ? 'Vis teksten (til ChatGPT, Copilot og andre)' : 'Vis teksten'}</summary>
-    {!studie && <p class="meta">Teksten henviser til filerne i references/ og scripts/. De er kun med i zip-filen.</p>}
+    <summary>{studie && !s.filer ? 'Vis teksten (til ChatGPT, Copilot og andre)' : 'Vis teksten'}</summary>
+    {s.filer && <p class="meta">Teksten bruger filer, der kun er med i zip-filen. Uden dem mangler den det, den skal slå op i eller køre, så brug zip-filen i Claude.</p>}
     <button type="button" class="kopier" data-kopier={`tekst-${s.navn}`}>Kopiér teksten</button>
     <span class="kopier-status" role="status"></span>
     <pre id={`tekst-${s.navn}`} tabindex="0" aria-label={`Teksten til ${s.titel}`}>{s.tekst}</pre>

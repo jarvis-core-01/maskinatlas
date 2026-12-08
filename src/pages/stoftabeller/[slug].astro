@@ -1,11 +1,11 @@
 ---
-// Én stoftabel: stoffets data, mætningstabel(ler), log p-h-diagram og for vand et T-s-diagram.
+// Én stoftabel: stoffets data, mætningstabel(ler), log p-h- og T-s-diagram.
 import Base from '../../layouts/Base.astro';
 import Stofberegner from '../../components/Stofberegner.astro';
 import stof from '../../data/studie/stof.json';
 import { fmtDa } from '../../lib/formel';
 import { logPh, tsDiagram, type LogPhData, type TsData } from '../../lib/diagram';
-import tsVand from '../../data/ts-vand.json';
+import ts from '../../data/ts.json';
 
 export function getStaticPaths() {
   return stof.stoffer.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -24,8 +24,9 @@ const nul = (v: number) => (Math.abs(v) < 1e-9 ? 0 : v);
 // I tabellen efter tryk står trykket først
 const kolonner = (by: string) => (by === 'p' ? [KOLONNER[1], KOLONNER[0], ...KOLONNER.slice(2)] : KOLONNER);
 const svg = logPh(s.diagram as unknown as LogPhData, s.navn);
-// T-s-diagrammet findes kun for vand (src/data/ts-vand.json fra scripts/ts-diagram.mjs)
-const tsSvg = s.id === 'Water' ? tsDiagram(tsVand as unknown as TsData) : undefined;
+// T-s-diagrammet fra src/data/ts.json (scripts/ts-diagram.mjs); et stof uden data får kun log p-h
+const tsData = (ts.stoffer as Record<string, unknown>)[s.id] as TsData | undefined;
+const tsSvg = tsData ? tsDiagram(tsData, s.navn) : undefined;
 ---
 <Base title={`${s.navn} – stoftabel`} description={`Slå en tilstand op for ${s.navn}, se den som en prik i log p-h-diagrammet${tsSvg ? ' og T-s-diagrammet' : ''}, og brug mætningstabellen.`}>
   <p class="label"><a href="/stoftabeller/">Stoftabeller</a></p>
@@ -38,19 +39,21 @@ const tsSvg = s.id === 'Water' ? tsDiagram(tsVand as unknown as TsData) : undefi
 
   <Stofberegner id={s.id} Tc={s.Tcrit} svg={svg} tsSvg={tsSvg} />
 
-  {s.tabeller.map((t) => (
-    <section>
-      <h2 class="label">{t.titel}</h2>
-      <div class="tabel-ramme">
-        <table class="stoftabel">
-          <thead><tr>{kolonner(t.by).map(([, l, u]) => <th>{l}<br /><span class="enhed">{u}</span></th>)}</tr></thead>
-          <tbody>
-            {(t.rows as Raekke[]).map((r) => <tr>{kolonner(t.by).map(([k, , , fn, sig]) => <td>{fmtDa(nul(fn(r[k])), sig)}</td>)}</tr>)}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  ))}
+  <div class="stof-tabeller">
+    {s.tabeller.map((t) => (
+      <section>
+        <h2 class="label">{t.titel}</h2>
+        <div class="tabel-ramme">
+          <table class="stoftabel">
+            <thead><tr>{kolonner(t.by).map(([, l, u]) => <th>{l}<br /><span class="enhed">{u}</span></th>)}</tr></thead>
+            <tbody>
+              {(t.rows as Raekke[]).map((r) => <tr>{kolonner(t.by).map(([k, , , fn, sig]) => <td>{fmtDa(nul(fn(r[k])), sig)}</td>)}</tr>)}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+  </div>
   <p class="meta">
     ′ = mættet væske, ″ = mættet damp, r = fordampningsvarme (h″ − h′). Regnet med CoolProp i min formelsamling.
     Absolutte værdier af h og s afhænger af referencetilstanden; forskelle gør ikke.

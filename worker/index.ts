@@ -1,7 +1,8 @@
-// Worker foran de statiske filer. Den håndterer kun /api/tokens; alt andet går til dist/ (ASSETS).
+// Worker foran de statiske filer. Den håndterer kun /api/tokens og /api/kontakt; alt andet går til dist/ (ASSETS).
 //
-// GET  /api/tokens  → samlede tal for alle maskiner (offentligt, caches et minut)
-// POST /api/tokens  → en maskine indberetter sine totaler (kræver Authorization: Bearer <TOKENS_SECRET>)
+// GET  /api/tokens   → samlede tal for alle maskiner (offentligt, caches et minut)
+// POST /api/tokens   → en maskine indberetter sine totaler (kræver Authorization: Bearer <TOKENS_SECRET>)
+// POST /api/kontakt  → en besked fra kontaktformularen (/kontakt/) sendes som mail til Claus
 //
 // KV-nøgler: "machine:<navn>" pr. maskine og "total" med summen, som GET læser.
 
@@ -11,10 +12,24 @@ interface KV {
   list(opts: { prefix: string }): Promise<{ keys: { name: string }[] }>;
 }
 
+interface Mail {
+  to: string;
+  from: { email: string; name: string };
+  subject: string;
+  text: string;
+  replyTo?: string;
+}
+
 interface Env {
   ASSETS: { fetch(req: Request): Promise<Response> };
   TOKENS: KV;
   TOKENS_SECRET?: string;
+  /** send_email-bindingen i wrangler.jsonc. */
+  KONTAKT_MAIL?: { send(mail: Mail): Promise<{ messageId: string }> };
+  /** ratelimits-bindingen i wrangler.jsonc: højst et par beskeder i minuttet fra samme IP-adresse. */
+  KONTAKT_GRAENSE?: { limit(opts: { key: string }): Promise<{ success: boolean }> };
+  /** Claus' egen mail, godkendt som modtager i Email Routing. Sættes som hemmelighed, fordi repoet er offentligt. */
+  KONTAKT_TIL?: string;
 }
 
 const FELTER = ['input', 'output', 'cacheWrite', 'cacheRead', 'messages'] as const;
@@ -87,9 +102,89 @@ async function indberet(req: Request, env: Env): Promise<Response> {
   return json({ ok: true, total: total.total });
 }
 
+// Kontaktformularen. Afsenderen er en adresse på domænet, så Email Routing kan sende mailen; svar går til den
+// besøgendes mail (replyTo), hvis den er skrevet. Intet gemmes: beskeden findes kun i Claus' indbakke bagefter.
+const FRA = { email: 'kontakt@maskinatlas.dk', name: 'Maskinatlas' };
+const MAKS = { besked: 5000, navn: 100, mail: 254, side: 200 };
+const MAIL = /^[^\s@<>()[\]",;:\\]+@[^\s@<>()[\]",;:\\]+\.[^\s@<>()[\]",;:\\]+$/;
+// En sti på sitet. Ikke //, som browseren læser som en adresse på et andet site.
+const SIDE = /^\/(?!\/)[\w\-./%]*$/;
+// Kontroltegn (også linjeskift) bliver til mellemrum i felter, der står på én linje, fx emnet.
+const enLinje = (s: string) => s.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
+
+// Fejltekster er hele sætninger, fordi kontaktsiden viser dem direkte.
+async function kontakt(req: Request, env: Env): Promise<Response> {
+  if (!env.KONTAKT_MAIL || !env.KONTAKT_TIL) return json({ error: 'Kontaktformularen er ikke sat op endnu.' }, 503);
+  // Kun formularen på sitet selv. Browsere sætter Origin, så andre sider ikke kan sende beskeder gennem den.
+  const origin = req.headers.get('origin');
+  if (origin && origin !== new URL(req.url).origin) return json({ error: 'Beskeder kan kun sendes fra maskinatlas.dk.' }, 403);
+  if (Number(req.headers.get('content-length') ?? 0) > 20_000) return json({ error: 'Beskeden er for lang.' }, 413);
+  if (env.KONTAKT_GRAENSE) {
+    const { success } = await env.KONTAKT_GRAENSE.limit({ key: req.headers.get('cf-connecting-ip') ?? 'ukendt' });
+    if (!success) return json({ error: 'Der er sendt for mange beskeder lige nu. Prøv igen om et minut.' }, 429);
+  }
+
+  let form: FormData;
+  try {
+    form = await req.formData();
+  } catch {
+    return json({ error: 'Formularen kunne ikke læses.' }, 400);
+  }
+  const felt = (navn: string) => {
+    const v = form.get(navn);
+    return typeof v === 'string' ? v : '';
+  };
+  // Honningkrukken: feltet er skjult for mennesker, så er det udfyldt, er det en robot. Den får samme svar som ved
+  // en sendt besked, så den ikke lærer, at den blev fanget.
+  // Feltet har et intetsigende navn, så browserens autoudfyldning ikke rammer det.
+  if (felt('k_ref')) return json({ ok: true });
+
+  const besked = felt('besked').trim();
+  const navn = enLinje(felt('navn'));
+  const mail = felt('mail').trim();
+  const side = felt('side').trim();
+  if (!besked) return json({ error: 'Skriv en besked.' }, 400);
+  if (besked.length > MAKS.besked) return json({ error: `Beskeden må højst være ${MAKS.besked} tegn.` }, 400);
+  if (navn.length > MAKS.navn) return json({ error: `Navnet må højst være ${MAKS.navn} tegn.` }, 400);
+  if (mail && (mail.length > MAKS.mail || !MAIL.test(mail))) return json({ error: 'Mailadressen ser forkert ud.' }, 400);
+  // Siden, man kom fra (sat af linket i sidefoden). Er den ikke en sti på sitet, kommer den ikke med.
+  const fraSide = side.length <= MAKS.side && SIDE.test(side) ? `https://maskinatlas.dk${side}` : '';
+
+  const tekst = [
+    'Ny besked fra kontaktformularen på maskinatlas.dk.',
+    '',
+    `Navn: ${navn || 'ikke skrevet'}`,
+    `Mail: ${mail || 'ikke skrevet, så du kan ikke svare på beskeden'}`,
+    ...(fraSide ? [`Side: ${fraSide}`] : []),
+    '',
+    '---',
+    '',
+    besked,
+  ].join('\n');
+
+  try {
+    await env.KONTAKT_MAIL.send({
+      to: env.KONTAKT_TIL,
+      from: FRA,
+      subject: `Maskinatlas: besked fra ${navn || 'en besøgende'}`,
+      text: tekst,
+      ...(mail ? { replyTo: mail } : {}),
+    });
+  } catch (e) {
+    // Kun fejlkoden (fx E_RECIPIENT_NOT_ALLOWED) i workerens log: fejlteksten kan indeholde Claus' mailadresse.
+    console.error('kontakt: mailen kunne ikke sendes', (e as { code?: string }).code ?? (e as Error).name);
+    return json({ error: 'Beskeden kunne ikke sendes lige nu. Prøv igen senere.' }, 502);
+  }
+  return json({ ok: true });
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
+    if (url.pathname === '/api/kontakt') {
+      if (req.method === 'POST') return kontakt(req, env);
+      return new Response(null, { status: 405, headers: { allow: 'POST' } });
+    }
     if (url.pathname === '/api/tokens') {
       if (req.method === 'GET' || req.method === 'HEAD') {
         const total = await env.TOKENS.get('total');

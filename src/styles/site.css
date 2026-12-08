@@ -123,6 +123,9 @@ h3.label { margin: 1.75rem 0 .9rem; padding-bottom: .5rem; border-bottom: 1px so
   .js .site-header.menu-aaben nav a[aria-current='page'] { color: var(--heading); border-bottom-color: var(--accent); }
 }
 .site-header nav a { color: var(--muted); text-decoration: none; font-size: .92rem; padding: .2rem 0; border-bottom: 1px solid transparent; }
+/* AI er det, sitet skiller sig ud med, så punktet står med fed og blå skrift. Hold det til ét punkt.
+   Står før :hover og aria-current, så de stadig giver samme farve som på de andre punkter. */
+.site-header nav a.fremhaevet { color: var(--accent-text); font-weight: 700; }
 .site-header nav a:hover { color: var(--heading); }
 /* Temaknap: månen vises i lyst tema, solen i mørkt */
 .tema-knap {
@@ -187,6 +190,9 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
   box-shadow: 0 0 0 6px var(--surface), 0 0 0 7px var(--line);
 }
 .om-mig p { font-size: 1.05rem; }
+/* Sidefodens link "Statistik uden cookies" peger hertil; plads til det klistrede sidehoved.
+   Mindre, kursiv og grå, så den står som en note og ikke som en del af præsentationen. */
+#statistik { scroll-margin-top: 5rem; font-size: .9rem; font-style: italic; color: var(--muted); }
 .hero h1 { overflow-wrap: anywhere; hyphens: manual; text-wrap: balance; }
 /* Forsidens salgslinje: "for dig og din AI" på sin egen linje i accentfarven, så den ikke rives over midt i */
 .hero-linje { display: block; color: var(--accent-text); }
@@ -322,6 +328,25 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 .komp-kilde { margin-top: 1.5rem; font-size: .9rem; }
 .komp-kilde summary { cursor: pointer; color: var(--heading); }
 .komp-kilde ul { padding-left: 1.2rem; margin: .3rem 0 .8rem; }
+/* Formlen på modellen (?formel=id) */
+.komp-formel { margin: 0 0 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.komp-formel h2 { font-size: 1.15rem; margin: .2rem 0 .4rem; }
+.komp-formel .katex-display { margin: .5rem 0 .75rem; padding: .5rem .75rem; }
+.komp-formel-sym { list-style: none; padding: 0; margin: 0 0 .5rem; }
+.komp-formel-sym li { margin: .4rem 0; }
+.komp-formel-sym .komp-chip { font-size: .8rem; padding: .15rem .6rem; margin: .1rem .25rem .1rem 0; }
+.komp-formel p { margin: .4rem 0; }
+.komp-fsym .katex { font-size: 1em; color: inherit; }
+.paa-model { margin: .5rem 0; }
+/* Forklaringerne skrevet ud under modellen (samme tekst som panelet ved klik) og links til samme fag. */
+.komp-tekst { width: 100%; max-width: 48rem; margin: 0 auto; padding: 1rem clamp(1rem, 4vw, 1.5rem) 4rem; }
+.komp-tekst h3 { margin: 2rem 0 .25rem; font-size: 1.2rem; }
+.komp-tekst h4 { margin: 1.5rem 0 0; font-size: .85rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.komp-tekst dt { margin-top: 1rem; font-weight: 600; color: var(--heading); }
+.komp-tekst dd { margin: .2rem 0 0; }
+.komp-tekst dd p { margin: .2rem 0; }
+.komp-andre ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+.komp-andre > p { margin-top: 1.25rem; }
 @media (max-width: 800px) {
   .komp-flade { grid-template-columns: 1fr; }
   .komp-scene { min-height: 65vh; }
@@ -394,7 +419,7 @@ h2.formel-navn:target, h2.formel-navn:target + .formel-tex .katex-display { bord
 .begreb .symbol .katex { font-size: 1.05em; }
 .begreb dd { margin: .2rem 0 0; }
 .begreb dd p { margin: .2rem 0; }
-h3.kat { margin: 2rem 0 .3rem; color: var(--muted); font-size: .95rem; }
+h2.kat { scroll-margin-top: 5rem; }
 .begreb-formel { display: flex; flex-wrap: wrap; gap: 0 2rem; align-items: center; margin: .5rem 0 !important; color: var(--heading); }
 .begreb-formel .bf { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .5rem .25rem .5rem 0; }
 
@@ -432,11 +457,19 @@ html:not(.js) .kun-js { display: none; }
 .sb-gitter { display: grid; gap: 1.5rem; }
 .sb-venstre { display: grid; gap: 1.5rem; align-content: start; }
 @media (min-width: 720px) { .sb-venstre { grid-template-columns: 1fr 1fr; } }
-/* Brede skærme: beregneren til venstre og diagrammet til højre, bredere end tekstspalten */
+/* Brede skærme: hele stofsiden får én bred spalte (76rem), så overskrift, data, beregner og tabeller
+   flugter. Beregneren står til venstre og diagrammet til højre; brødtekst og tabelrammer bliver smalle. */
 @media (min-width: 1100px) {
-  .stofberegner { width: min(76rem, calc(100vw - 3rem)); margin-left: calc(50% - min(38rem, 50vw - 1.5rem)); }
+  main:has(> .stofberegner) { max-width: 79rem; }
+  main:has(> .stofberegner) > p { max-width: 48rem; }
+  .stof-tabeller .tabel-ramme { width: fit-content; max-width: 100%; }
   .sb-gitter { grid-template-columns: minmax(20rem, 23rem) 1fr; gap: 2rem; }
   .sb-venstre { grid-template-columns: 1fr; }
+}
+/* Når spalten har sin fulde bredde, står mætningstabellerne (vand har to) side om side med lidt mindre luft i cellerne */
+@media (min-width: 1280px) {
+  .stof-tabeller { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 0 2rem; align-items: start; }
+  .stof-tabeller .stoftabel th, .stof-tabeller .stoftabel td { padding-inline: .5rem; }
 }
 
 .sb-form fieldset { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin: 0; padding: .6rem .8rem .8rem; display: grid; gap: .5rem; }
@@ -530,10 +563,30 @@ html:not(.js) .kun-js { display: none; }
 .til-ai p { margin: 0; color: var(--muted); }
 .til-ai .label { margin-bottom: .35rem; }
 
-/* 404-siden: en søgeboks, der sender til /soeg/?q= */
-.soeg-404 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 1.5rem 0; }
-.soeg-404 label { width: 100%; font-weight: 600; color: var(--heading); }
-.soeg-404 input { flex: 1 1 14rem; font: inherit; color: var(--heading); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; padding: .4rem .7rem; }
+/* 404-siden og /begreber/: en søgeboks, der sender til /soeg/?q= (på /begreber/ søger den også i begreberne med det samme) */
+:is(.soeg-404, .begreb-soeg) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 1.5rem 0; }
+:is(.soeg-404, .begreb-soeg) label { width: 100%; font-weight: 600; color: var(--heading); }
+:is(.soeg-404, .begreb-soeg) input { flex: 1 1 14rem; font: inherit; color: var(--heading); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; padding: .4rem .7rem; }
+.begreb-soeg { margin-bottom: .5rem; }
+.begreb-hits { list-style: none; padding: 0; margin: 0 0 1rem; }
+.begreb-hits li { padding: .45rem 0; border-bottom: 1px solid var(--line); }
+.begreb-hits a { font-weight: 600; }
+.begreb-hits .kort { display: block; color: var(--muted); font-size: .92rem; }
+
+/* /kontakt/: formularen, der sender en besked til Claus (worker/index.ts, /api/kontakt) */
+.kontakt { display: grid; gap: .35rem; margin: 1.5rem 0 .5rem; }
+/* Skjult efter afsendelse, og uden JavaScript, hvor <noscript> peger på LinkedIn i stedet. */
+.kontakt[hidden], html:not(.js) .kontakt { display: none; }
+.kontakt label { margin-top: .6rem; font-weight: 600; color: var(--heading); }
+.kontakt label .meta { font-weight: 400; }
+.kontakt input, .kontakt textarea { width: 100%; font: inherit; color: var(--heading); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; padding: .45rem .7rem; }
+.kontakt textarea { resize: vertical; min-height: 10rem; }
+.kontakt .knap { justify-self: start; }
+.kontakt .knap[disabled] { opacity: .5; cursor: default; }
+.kontakt-side { margin: 0; }
+/* Honningkrukken: et felt, kun robotter udfylder. Skjult uden display: none, som nogle robotter springer over. */
+.kontakt-honning { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.kontakt-status:empty { display: none; }
 
 /* /vaerkstedet/: tre spor side om side på brede skærme, under hinanden på smalle. Kortene er ikke links. */
 .spor { display: grid; gap: 2rem 1.25rem; margin: 2rem 0 1.5rem; align-items: start; }

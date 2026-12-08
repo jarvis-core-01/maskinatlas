@@ -36,7 +36,6 @@ export const vaerksted: Projekt[] = [
       'Regnere til el-opgaver trin for trin: kabel og sikring, kortslutning og fejlbeskyttelse. Tabelværdierne fra DS/HD 60364 må ikke ligge her, så dem slår du selv op.',
     slags: 'Regner',
   },
-  { titel: 'T-s-diagram for kølemidlerne', tekst: 'Prikker i T-s-diagrammet for kølemidlerne, ikke kun for vand.', slags: 'Stoftabeller' },
   {
     titel: 'Flere komponentmodeller',
     tekst: 'Tegnet efter producentens datablad. {antal} er færdige indtil nu.',
@@ -46,6 +45,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-08', titel: 'Stoftabeller: T-s-diagram for kølemidlerne, ikke kun for vand', href: '/stoftabeller/' },
   { dato: '2026-12-08', titel: '11 nye komponentmodeller, bl.a. separator, styremaskine og udstødskedel', href: '/modeller/' },
   { dato: '2026-12-08', titel: 'Forsiden: rækker med modeller, man kan swipe i', href: '/' },
   { dato: '2026-12-07', titel: 'Stoftabeller: slå en tilstand op og se den som en prik i log p-h-diagrammet', href: '/stoftabeller/' },

@@ -25,7 +25,7 @@ export const kugleleje: Komponent = {
     model: '6310, åbent, bur af stålplade, normal lejeluft (CN)',
     maal: ['Boring, udvendig diameter og bredde'],
     antaget: [
-      'SKF oplyser ikke kuglernes antal og størrelse, løbebanernes form eller ringenes skuldre: de er tegnet med maskinjournalens fælles kugleleje, hvor kuglerne fylder cirka en tredjedel af ringhøjden',
+      'SKF oplyser ikke kuglernes antal og størrelse, løbebanernes form eller ringenes skuldre: de er tegnet med sidens fælles kugleleje, hvor kuglerne fylder cirka en tredjedel af ringhøjden',
       'Buret er tegnet som to tynde ringe på hver side af kuglerne; i virkeligheden er det to pressede plader, der er nittet sammen mellem kuglerne',
     ],
     stykliste: 'Produktsidens beskrivelse (enrækket, bur af stålplade) og lejets standardopbygning',

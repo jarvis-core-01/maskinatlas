@@ -7,12 +7,12 @@ import { fmtDa } from '../../lib/formel';
 const vand = stof.stoffer.filter((s) => s.id === 'Water');
 const koel = stof.stoffer.filter((s) => s.id !== 'Water');
 ---
-<Base title="Stoftabeller" description="Slå tilstande op for vand og kølemidler og se dem som prikker i log p-h-diagrammet, for vand også i T-s-diagrammet. Mætningstabeller og Mollier h,x-diagram for fugtig luft.">
+<Base title="Stoftabeller" description="Slå tilstande op for vand og kølemidler og se dem som prikker i log p-h- og T-s-diagrammet. Mætningstabeller og Mollier h,x-diagram for fugtig luft.">
   <p class="label">Termiske maskiner og anlæg</p>
   <h1>Stoftabeller</h1>
   <p class="lead">
     Slå en tilstand op for vand eller et kølemiddel ud fra to kendte størrelser, og se den som en prik i log
-    p-h-diagrammet (for vand også i T-s-diagrammet), fx alle fire punkter i et kølekredsløb. Med mætningstabeller, regnet med CoolProp, og et Mollier
+    p-h- og T-s-diagrammet, fx alle fire punkter i et kølekredsløb. Med mætningstabeller, regnet med CoolProp, og et Mollier
     h,x-diagram for fugtig luft.
   </p>
   <TilDinAi hvad="tabellerne" fil="src/data/studie/stof.json">

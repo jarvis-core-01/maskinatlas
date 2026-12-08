@@ -23,5 +23,5 @@ Set-Content -Path $vbs -Encoding Default -Value ('CreateObject("WScript.Shell").
 $handling = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument """$vbs"""
 $udloeser = New-ScheduledTaskTrigger -Daily -At 22:00
 $indstillinger = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 5)
-Register-ScheduledTask -TaskName 'Maskinjournalen token-tæller' -Action $handling -Trigger $udloeser -Settings $indstillinger -Description 'Indberetter Claude Code-tokens til maskinjournalen.dk én gang om dagen.' -Force | Out-Null
+Register-ScheduledTask -TaskName 'Maskinjournalen token-tæller' -Action $handling -Trigger $udloeser -Settings $indstillinger -Description 'Indberetter Claude Code-tokens til maskinatlas.dk én gang om dagen.' -Force | Out-Null
 Write-Host "Opgaven 'Maskinjournalen token-tæller' kører nu hver dag kl. 22 (eller ved næste opstart, hvis PC'en var slukket). Log: $log"

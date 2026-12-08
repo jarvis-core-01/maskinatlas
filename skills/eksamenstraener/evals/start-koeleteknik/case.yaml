@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: start-koeleteknik
+expected_outcome: |
+  Går i gang med det samme, fordi fag og område er givet: stiller ét åbent spørgsmål om kølekredsprocessen eller log p,h-diagrammet og forklarer ikke selv stoffet.

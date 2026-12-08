@@ -106,6 +106,12 @@ export interface Komponent {
   fag: string;
   /** Link til formlerne for komponenten, hvis der er nogen. */
   formler?: string;
+  /**
+   * Formler, der kan vises på modellen (siden åbnes med ?formel=id): formlens id i Formelsamlingen → symbolet i
+   * formlen → det eller de labels, der viser størrelsen på modellen. Symboler, man ikke kan pege på (fx ρ og g),
+   * udelades. Bygget stopper, hvis formlen, symbolet eller labelet ikke findes.
+   */
+  formelLabels?: Record<string, Record<string, string | string[]>>;
   kilde: Kilde;
   /** Producentens stykliste. Bygget stopper, hvis en del ikke peger på et label i laget "dele". */
   dele: Del[];

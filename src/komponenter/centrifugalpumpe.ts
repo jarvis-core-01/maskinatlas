@@ -120,6 +120,22 @@ export const centrifugalpumpe: Komponent = {
   beskrivelse: 'Enkelttrins centrifugalpumpe med aksialt indløb og lejebuk, skåret op som på en snittegning: pumpehjul, slidringe, akseltætning, lejer og alle de andre dele, med en drøvleventil på trykstudsen – og hvor tryk, flow og effekt hører til.',
   fag: 'Centrifugalpumper',
   formler: '/formler/pumpe/',
+  // Hvor formlernes størrelser sidder på pumpen. Det, der hører til væsken (ρ), naturen (g) eller anlægget og
+  // databladet (fx NPSH_r), er ikke med. Eulers pumpeligning er udeladt: u_2 og c_2u hører til hjulets udløbskant,
+  // og labelet "hjul" sidder midt på hjulet.
+  formelLabels: {
+    'pu-hyd': { P_h: 'Ph', q_V: 'flow', H: 'H' },
+    'pu-aksel': { P: 'Paksel', q_V: 'flow', H: 'H', eta: 'eta' },
+    'pu-etatot': { eta: 'eta', eta_h: ['hjul', 'spiralhus'], eta_v: 'slidringe', eta_m: ['leje', 'glidering'] },
+    'pu-H': { H: 'H', p_2: 'p2', p_1: 'p1', v_2: 'trykstuds', v_1: 'sugestuds', Delta_z: ['p1', 'p2'] },
+    'pu-npshmaal': { NPSH_a: 'npsh', p_s: 'p1', v_s: 'sugestuds' },
+    'pu-aff1': { q_1: 'flow', q_2: 'flow', n_1: 'n', n_2: 'n' },
+    'pu-aff2': { H_1: 'H', H_2: 'H', n_1: 'n', n_2: 'n' },
+    'pu-aff3': { P_1: 'Paksel', P_2: 'Paksel', n_1: 'n', n_2: 'n' },
+    'pu-hjul': { H_1: 'H', H_2: 'H', D_1: 'hjul', D_2: 'hjul' },
+    'pu-nq': { n: 'n', q_V: 'flow', H: 'H' },
+    'pu-droevl': { q_V: 'flow', Delta_H: 'droevling', eta: 'eta' },
+  },
   kilde: {
     titel: 'Data booklet NB, NBG, NK, NKG – according to EN 733 or ISO 2858, 60 Hz',
     udgiver: 'Grundfos',
@@ -224,7 +240,7 @@ export const centrifugalpumpe: Komponent = {
     { id: 'propper', lag: 'dele', gruppe: PUMPE, navn: 'Propper', def: 'Proppen i toppen af spiralhuset bruges til at fylde pumpen og lukke luft ud, proppen i bunden til at tømme den. Proppen på trykflangen kan skiftes ud med et manometer.' },
     {
       id: 'p1', lag: 'tryk', navn: 'Sugetryk', symbol: 'p_1', enhed: 'bar (Pa)',
-      def: 'Trykket ved pumpens indløb, målt med et manometer eller vakuummeter i sugeflangens måletilslutning. Falder det for langt, kommer man ned mod damptrykket, og pumpen kan kavitere.',
+      def: 'Trykket ved pumpens indløb, målt med et manometer eller vakuummeter i sugeflangens måletilslutning. Instrumentet viser overtryk eller undertryk; skal trykket bruges som absolut tryk (fx til NPSH), lægges atmosfærens tryk til. Falder det for langt, kommer man ned mod damptrykket, og pumpen kan kavitere.',
     },
     {
       id: 'p2', lag: 'tryk', navn: 'Afgangstryk', symbol: 'p_2', enhed: 'bar (Pa)',

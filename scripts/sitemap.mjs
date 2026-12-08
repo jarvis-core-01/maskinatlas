@@ -5,7 +5,7 @@ import { readdir, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SITE = 'https://maskinjournalen.dk';
+const SITE = 'https://maskinatlas.dk';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const UDEN = ['pagefind', '_astro', 'soeg'];
 

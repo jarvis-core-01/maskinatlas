@@ -1,6 +1,6 @@
 // Diagrammer til stoftabellerne, tegnet som SVG ved build.
 //  - log p-h: samme tegning som Formelsamlingens stoftabel (mætningskurve og isotermer fra CoolProp).
-//  - T-s for vand: mætningskurve, isobarer og konstant dampkvalitet fra src/data/ts-vand.json (scripts/ts-diagram.mjs).
+//  - T-s: mætningskurve, isobarer og konstant dampkvalitet fra src/data/ts.json (scripts/ts-diagram.mjs).
 //  - Mollier h,x for fugtig luft ved 1013,25 hPa, regnet med de samme formler som formelsamlingen bruger
 //    (ve-x og ve-h): x = 0,622·φ·p_s/(p − φ·p_s) og h = 1,006·t + x·(2501 + 1,86·t).
 import { fmtDa } from './formel';
@@ -68,54 +68,87 @@ export function logPh(d: LogPhData, navn: string): string {
 </svg>`;
 }
 
-// ------------------------------------------------------------------ T-s for vand
+// ------------------------------------------------------------------ T-s
 type Ts = [number, number]; // [s i kJ/(kg·K), t i °C]
 export interface TsData {
+  akse: { s0: number; s1: number; t0: number; t1: number };
   kritisk: Ts;
   kurve: Ts[];
   isobarer: { p: number; Ts?: number; pts: Ts[] }[];
   x: { x: number; pts: Ts[] }[];
 }
 
-export function tsDiagram(d: TsData): string {
+// 1, 2, 2,5 eller 5 gange en tierpotens, mindst raa
+const pentTrin = (raa: number) => {
+  const e = 10 ** Math.floor(Math.log10(raa));
+  return [1, 2, 2.5, 5, 10].map((k) => k * e).find((k) => k >= raa - 1e-12)!;
+};
+const delpunkter = (a: number, b: number, trin: number) => {
+  const ud: number[] = [];
+  for (let k = Math.ceil(a / trin - 1e-9); k * trin <= b + 1e-9; k++) ud.push(Number((k * trin).toFixed(6)));
+  return ud;
+};
+
+export function tsDiagram(d: TsData, navn: string): string {
   const W = 760, H = 470;
   const m = { l: 52, r: 18, t: 14, b: 42 };
-  const s0 = 0, s1 = 10, t0 = 0, t1 = 650;
+  const { s0, s1, t0, t1 } = d.akse;
   const X = (s: number) => m.l + ((s - s0) / (s1 - s0)) * (W - m.l - m.r);
   const Y = (t: number) => m.t + (1 - (t - t0) / (t1 - t0)) * (H - m.t - m.b);
   const linje = (pts: Ts[]) => pts.map(([s, t], i) => `${i ? 'L' : 'M'}${f1(X(s))},${f1(Y(t))}`).join('');
   const inde = ([s, t]: Ts) => s >= s0 && s <= s1 && t >= t0 && t <= t1;
+  // Gitter: tal ved ca. 7 temperaturer og 10 værdier af s, ekstra linje midt imellem på temperaturaksen
+  const tTrin = pentTrin((t1 - t0) / 7), sTrin = pentTrin((s1 - s0) / 10);
   const gitter: string[] = [];
-  for (let t = t0; t <= t1; t += 50) {
+  for (const t of delpunkter(t0, t1, tTrin / 2)) {
     gitter.push(`<line x1="${m.l}" x2="${W - m.r}" y1="${f1(Y(t))}" y2="${f1(Y(t))}" class="gitter"/>`);
-    if (t % 100 === 0) gitter.push(`<text x="${m.l - 6}" y="${f1(Y(t) + 4)}" text-anchor="end">${t}</text>`);
+    if (Math.abs(t / tTrin - Math.round(t / tTrin)) < 1e-9) gitter.push(`<text x="${m.l - 6}" y="${f1(Y(t) + 4)}" text-anchor="end">${fmtDa(t, 4)}</text>`);
   }
-  for (let s = s0; s <= s1; s++) {
-    gitter.push(`<line y1="${m.t}" y2="${H - m.b}" x1="${f1(X(s))}" x2="${f1(X(s))}" class="gitter"/><text x="${f1(X(s))}" y="${H - m.b + 16}" text-anchor="middle">${s}</text>`);
+  for (const s of delpunkter(s0, s1, sTrin)) {
+    gitter.push(`<line y1="${m.t}" y2="${H - m.b}" x1="${f1(X(s))}" x2="${f1(X(s))}" class="gitter"/><text x="${f1(X(s))}" y="${H - m.b + 16}" text-anchor="middle">${fmtDa(s, 4)}</text>`);
   }
-  // Isobarernes navne: under det kritiske tryk midt på det vandrette stykke, ellers ved linjen omkring 560 °C
+  // Isobarernes navne: under det kritiske tryk midt på det vandrette stykke, ellers ved linjen højt oppe i diagrammet,
+  // trappevis lavere for hvert højere tryk, så navnene ikke står oven i hinanden
+  let k = 0;
   const pNavne = d.isobarer.map(({ p, Ts: ts, pts }) => {
-    const navn = `${fmtDa(p, 3)} bar`;
+    const tekst = `${fmtDa(p, 3)} bar`;
     if (ts !== undefined) {
+      if (ts < t0 || ts > t1) return '';
       const vandret = pts.filter(([, t]) => Math.abs(t - ts) < 1e-6);
-      const s = (vandret[0][0] + vandret[vandret.length - 1][0]) / 2;
-      return `<text x="${f1(X(s))}" y="${f1(Y(ts) - 4)}" class="ts-l" text-anchor="middle">${navn}</text>`;
+      const [sa, sb] = vandret.length ? [vandret[0][0], vandret[vandret.length - 1][0]] : [0, 0];
+      // Tæt på det kritiske punkt er der ikke plads til navnet under kuplens top; så står det oppe ved linjen
+      if (vandret.length && X(sb) - X(sa) > 6.5 * tekst.length && Y(ts) - Y(d.kritisk[1]) > 16) return `<text x="${f1(X((sa + sb) / 2))}" y="${f1(Y(ts) - 4)}" class="ts-l" text-anchor="middle">${tekst}</text>`;
     }
-    const q = pts.filter(inde).reduce((a, b) => (Math.abs(b[1] - 560) < Math.abs(a[1] - 560) ? b : a));
-    return `<text x="${f1(X(q[0]) - 5)}" y="${f1(Y(q[1]))}" class="ts-l" text-anchor="end">${navn}</text>`;
+    const synlige = pts.filter(inde);
+    if (!synlige.length) return '';
+    const tNavn = t1 - (0.14 + 0.07 * k++) * (t1 - t0);
+    const q = synlige.reduce((a, b) => (Math.abs(b[1] - tNavn) < Math.abs(a[1] - tNavn) ? b : a));
+    return `<text x="${f1(X(q[0]) - 5)}" y="${f1(Y(q[1]))}" class="ts-l" text-anchor="end">${tekst}</text>`;
   }).join('');
-  // Dampkvaliteten skrives ved 75 °C, mellem isobarerne for 0,1 og 1 bar, så den ikke ligger på en kondensatorlinje
+  // Dampkvaliteten skrives mellem to isobarer i den nederste fjerdedel af kuplen: i båndet mellem den øverste linje og
+  // navnet på den nederste (navnet står 4-13 px over sin linje), så den hverken ligger på et navn eller på en linje
+  const tBund = Math.max(t0, d.kurve[0][1]);
+  const maal = tBund + 0.25 * (d.kritisk[1] - tBund);
+  const navneT = d.isobarer.map((i) => i.Ts).filter((t): t is number => t !== undefined && t >= t0).sort((a, b) => a - b);
+  const baand = ([ned, op]: number[]) => Y(ned) - 14 - (Y(op) + 1); // fri højde i px
+  const alle = navneT.slice(1).map((t, i) => [navneT[i], t]);
+  const plads = alle.filter((p) => baand(p) >= 11);
+  const kandidater = plads.length ? plads : alle.length ? [alle.reduce((a, b) => (baand(b) > baand(a) ? b : a))] : [];
+  const [tNed, tOp] = kandidater.length ? kandidater.reduce((a, b) => (Math.abs((b[0] + b[1]) / 2 - maal) < Math.abs((a[0] + a[1]) / 2 - maal) ? b : a)) : [maal - 1, maal + 1];
+  const yX = (Y(tOp) + 1 + Y(tNed) - 14) / 2 + 4; // grundlinjen for teksten, der er ca. 9 px høj
+  const tX = t0 + (1 - (yX - 4 - m.t) / (H - m.t - m.b)) * (t1 - t0); // tekstens midte som temperatur
   const xNavne = d.x.map(({ x, pts }, i) => {
-    const q = pts.reduce((a, b) => (Math.abs(b[1] - 75) < Math.abs(a[1] - 75) ? b : a));
-    return `<text x="${f1(X(q[0]))}" y="${f1(Y(q[1]))}" class="ts-l x-l" text-anchor="middle">${i ? '' : 'x = '}${fmtDa(x, 2)}</text>`;
+    const q = pts.reduce((a, b) => (Math.abs(b[1] - tX) < Math.abs(a[1] - tX) ? b : a));
+    return `<text x="${f1(X(q[0]))}" y="${f1(yX)}" class="ts-l x-l" text-anchor="middle">${i ? '' : 'x = '}${fmtDa(x, 2)}</text>`;
   }).join('');
+  const id = 'clip-ts-' + navn.replace(/\W/g, '');
   // Aksernes mål, så beregneren på siden kan sætte prikker og aflæse s og t (src/components/Stofberegner.astro)
   const akse = JSON.stringify({ type: 'Ts', W, H, ...m, s0, s1, t0, t1 });
-  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="T-s-diagram for vand" data-akse='${akse}'>
-  <defs><clipPath id="clip-ts-vand"><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath></defs>
+  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="T-s-diagram for ${navn}" data-akse='${akse}'>
+  <defs><clipPath id="${id}"><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath></defs>
   <g class="akse">${gitter.join('')}
     <text x="4" y="11" class="enhed">t [°C]</text><text x="${W - m.r}" y="${H - 4}" class="enhed" text-anchor="end">s [kJ/(kg·K)]</text></g>
-  <g clip-path="url(#clip-ts-vand)">
+  <g clip-path="url(#${id})">
     ${d.x.map(({ pts }) => `<path d="${linje(pts)}" class="xlinje"/>`).join('')}
     ${d.isobarer.map(({ pts }) => `<path d="${linje(pts)}" class="iso"/>`).join('')}
     <path d="${linje(d.kurve)}" class="kurve"/>

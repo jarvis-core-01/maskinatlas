@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: overhedet-damp
+expected_outcome: |
+  Siger, at Maskinatlas' tabeller kun har mættede tilstande, henviser til beregneren på siden eller CoolProp og markerer en eventuel værdi (ca. 3023 kJ/kg) som ikke slået op i Maskinatlas' tabel.

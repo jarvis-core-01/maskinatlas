@@ -1,4 +1,4 @@
-# maskinjournalen.dk
+# maskinatlas.dk
 
 Rigtige tal til maskinmestre – for dig og din AI: formler med regner, begreber, stoftabeller, 3D-modeller og AI-skills
 fra maskinmesterstudiet, som alle må hente, bruge, rette i og dele videre. Plus en blog om studie, job og små projekter.
@@ -23,7 +23,7 @@ Download det hele som zip under **Code → Download ZIP**, eller `git clone`.
 
 Indholdet er under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.da): brug, ret og del det,
 også kommercielt, når du nævner kilden og deler dine ændringer på samme vilkår. Koden er under MIT. Se
-[LICENSE-INDHOLD.md](LICENSE-INDHOLD.md) og [LICENSE](LICENSE). Portrætfotoet er ikke omfattet.
+[LICENSE-INDHOLD.md](LICENSE-INDHOLD.md) og [LICENSE](LICENSE). Portrætfotoet og logoet er ikke omfattet.
 Skrifttyper og biblioteker fra andre, som er bygget ind i filerne, står i [TREDJEPART.md](TREDJEPART.md).
 
 Finder du en fejl i en formel eller noget, der ikke burde være her, så opret et issue. Vil du selv rette eller
@@ -50,7 +50,7 @@ npm run preview    # viser det byggede site
 | Formler med regner (fra Formelsamlingen) | `src/data/studie/formler.json` | `/formler/<område>/` |
 | Begrebsordbog | `src/data/studie/begreber.json` | `/begreber/` |
 | Stoftabeller og diagrammer | `src/data/studie/stof.json` | `/stoftabeller/<stof>/` |
-| Tilstandsberegner med prikker i log p-h-diagrammet og for vand i T-s-diagrammet (CoolProp i browseren) | `src/components/Stofberegner.astro`, `src/lib/stofberegner.ts`, `public/coolprop/`, `src/data/ts-vand.json` (fra `npm run ts-diagram`) | `/stoftabeller/<stof>/` |
+| Tilstandsberegner med prikker i log p-h- og T-s-diagrammet (CoolProp i browseren) | `src/components/Stofberegner.astro`, `src/lib/stofberegner.ts`, `public/coolprop/`, `src/data/ts.json` (fra `npm run ts-diagram`) | `/stoftabeller/<stof>/` |
 
 ### Studiedata fra Formelsamlingen
 
