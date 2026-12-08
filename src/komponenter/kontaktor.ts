@@ -107,7 +107,8 @@ export const kontaktor: Komponent = {
     const m = materialer(T, { x: snit, z: snit, kryds: true });
     const gruppe = new T.Group();
     const kasse = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, mat: THREE.Material, mål: THREE.Object3D = gruppe) => {
-      const g = new T.BoxGeometry(mm(x1 - x0), mm(y1 - y0), mm(z1 - z0));
+      // Rækkefølgen af grænserne er ligegyldig; en negativ størrelse ville vende fladerne
+      const g = new T.BoxGeometry(mm(Math.abs(x1 - x0)), mm(Math.abs(y1 - y0)), mm(Math.abs(z1 - z0)));
       g.translate(mm((x0 + x1) / 2), mm((y0 + y1) / 2), mm((z0 + z1) / 2));
       const me = new T.Mesh(g, mat);
       mål.add(me);
@@ -281,7 +282,7 @@ export const kontaktor: Komponent = {
     kasse(X_TVÆR, X_TVÆR + 2, -5, 5, -20.6, 20.6, hvid, bærer); // tværstykket foran broerne
     for (const zp of POLER) {
       for (const t of [1, -1]) kasse(xA + 5, X_TVÆR + 2, -14, 14, zp + t * 3.4, zp + t * 4.4, hvid, bærer); // vangerne
-      kasse(X_TVÆR, X_TAP, TAP_Y[0], TAP_Y[1], zp - 3.5, zp + 3.5, hvid, bærer); // tappen ud gennem fronten
+      kasse(X_TVÆR + 2, X_TAP, TAP_Y[0], TAP_Y[1], zp - 3.5, zp + 3.5, hvid, bærer); // tappen ud gennem fronten (foran skinnerne)
     }
     // Knaster på vangerne, der løfter broerne af: bag hovedbroerne, foran hjælpekontaktens bro
     for (const zp of POLER) {
@@ -357,7 +358,7 @@ export const kontaktor: Komponent = {
       ko_baerer: p(X_TVÆR + 1, 3, Z_SNIT),
       ko_bro: p(B0 + 0.75, -4, Z_SNIT),
       ko_fast: p(X_FAST + 2, 8.25, Z_SNIT),
-      ko_hjaelp: p(X_TAP, (TAP_Y[0] + TAP_Y[1]) / 2, POLER[3]),
+      ko_hjaelp: p(X_FRONT, Y_KL[0], POLER[3]), // hjælpekontaktens klemme; selve kontakten ligger skjult bag de andre poler
       ko_klemme: p(X_FRONT, Y_KL[0], POLER[1]),
       ko_hus: p(X_FRONT, -29, -12),
       ko_spoleklemme: p(BLOK.x1 + 1.2, Y_SPOLE, -Z_SPOLE),
@@ -384,7 +385,6 @@ export const kontaktor: Komponent = {
       ankre.ko_anker.x = mm(xA + 2.5 - s);
       ankre.ko_baerer.x = mm(X_TVÆR + 1 - s);
       ankre.ko_bro.x = mm(B0 + 0.75 - b);
-      ankre.ko_hjaelp.x = mm(X_TAP - s);
     };
     stil(0, false);
 
