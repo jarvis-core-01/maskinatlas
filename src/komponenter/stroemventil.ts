@@ -145,10 +145,11 @@ export const stroemventil: Komponent = {
       });
       return g;
     };
-    const kanalA: [number, number][] = [[A_X, -0.2], [A_X, 5], [-14, 11], [-19, 20], [-19.5, 40], [-16.5, Y_STRUBE - 1], [-R_BOR + 0.5, Y_STRUBE]];
-    const kanalB: [number, number][] = [[R_BOR - 0.5, Y_KANT], [16, Y_KANT], [19, 25], [17.5, 13], [B_X + 1, 5], [B_X, -0.2]];
+    const kanalA: [number, number][] = [[A_X, 3], [A_X, 5], [-14, 11], [-19, 20], [-19.5, 40], [-16.5, Y_STRUBE - 1], [-R_BOR, Y_STRUBE]];
+    const kanalB: [number, number][] = [[R_BOR, Y_KANT], [16, Y_KANT], [19, 25], [17.5, 13], [B_X + 1, 5], [B_X, 3]];
     const kanaler = new T.Group();
-    kanaler.add(kanal(kanalA, PORT_D / 2), kanal(kanalB, PORT_D / 2), kanal([[-15.5, 12], [-9, 14.5], [-3, Y_BUND + 0.5]], 0.8));
+    // Kanalerne er smallere end portene, så de passer ind ved strubestedet og styrekanten
+    kanaler.add(kanal(kanalA, 2.5), kanal(kanalB, 2.5), kanal([[-15.5, 12], [-9, 14.5], [-3, Y_BUND + 0.5]], 0.8));
     for (const z of [PT_Z, -PT_Z]) {
       const b = new T.Mesh(new T.CylinderGeometry(mm(PORT_D / 2), mm(PORT_D / 2), mm(6), 20), mørk);
       b.position.set(mm(PT_X), mm(2.9), mm(z));
@@ -166,17 +167,18 @@ export const stroemventil: Komponent = {
 
     // Trykvægten (4) i bunden af boringen, fjederen (6) over den og strubebøsningen (3) med strubestedet (5)
     const trykvægt = dr([[0.01, Y_BUND + 1], [R_BOR - 0.1, Y_BUND + 1], [R_BOR - 0.1, Y_KANT - 3], [7, Y_KANT - 3], [7, Y_BUND + 9], [0.01, Y_BUND + 9]], m.staalSnit);
-    const fj = fjeder(T, mm(5), mm(0.9), mm(Y_BUND + 9), mm(38), 5, m.fjeder, FOR);
+    const fj = fjeder(T, mm(5.5), mm(0.9), mm(Y_BUND + 9.9), mm(37), 5, m.fjeder, FOR);
+    const tallerken = dr([[3, 37], [8.5, 37], [8.5, 38], [3, 38]], m.staalSnit);
     const bøsning = new T.Group();
     bøsning.add(dr([[7, 38], [R_BOR - 0.1, 38], [R_BOR - 0.1, Y_STRUBE - 2.5], [7, Y_STRUBE - 2.5]], m.staalSnit));
     bøsning.add(dr([[7, Y_STRUBE + 2.5], [R_BOR - 0.1, Y_STRUBE + 2.5], [R_BOR - 0.1, HUS_H], [13, HUS_H], [13, HUS_H + 3], [7, HUS_H + 3]], m.staalSnit));
     const stamme = dr([[0.01, Y_STRUBE + 3], [3, Y_STRUBE + 3], [3, HUS_H + 14], [0.01, HUS_H + 14]], m.staal);
-    const møtrik = sekskant(T, mm(5.5), mm(56), mm(62), m.staal, mm(3));
+    const møtrik = sekskant(T, mm(5.5), mm(56), mm(62), m.staalSnit, mm(3));
     // Drejeknappen (2) på en holder over huset
     const knap = new T.Group();
     knap.add(dr([[3, HUS_H], [23, HUS_H], [23, HUS_H + 8], [3, HUS_H + 8]], m.hus));
     knap.add(dr([[3, HUS_H + 8], [17, HUS_H + 8], [16, HUS_H + 13], [KNAP_D / 2, HUS_H + 18], [KNAP_D / 2, KNAP_H - 3], [KNAP_D / 2 - 3, KNAP_H], [3, KNAP_H]], m.kul));
-    lod.add(trykvægt, fj, bøsning, stamme, møtrik, knap);
+    lod.add(trykvægt, fj, tallerken, bøsning, stamme, møtrik, knap);
     gruppe.add(hus, kanaler, ringe);
 
     // Olien: ind i A, op til struben, ned gennem bøsningen og fjederrummet, ud ved trykvægtens styrekant og ned til B

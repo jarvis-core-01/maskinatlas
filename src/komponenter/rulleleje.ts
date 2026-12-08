@@ -1,5 +1,5 @@
 // Enrækket cylinderrulleleje SKF NU 310 ECP (samme boring, udvendige diameter og bredde som kuglelejet 6310), tegnet
-// efter SKF's produktside: boring, udvendig diameter, bredde, bæretal, burets materiale og kanterne på ringene (NU:
+// efter SKF's produktside: boring, udvendig diameter, bredde, burets materiale og kanterne på ringene (NU:
 // to kanter på yderringen, ingen på inderringen). Løbebanernes diameter og rullernes antal og størrelse oplyser SKF
 // ikke på siden; de er antaget og står i kilde.antaget.
 // Lejets akse ligger langs z. Den øverste del mod beskueren er skåret væk (en kile), så ringenes tværsnit og rullerne
@@ -46,9 +46,9 @@ export const rulleleje: Komponent = {
   ],
   labels: [
     { id: 'rl_inder', lag: 'dele', navn: 'Inderring', def: 'Inderringen har ingen kanter, så rullerne kan glide på den. Akslen kan derfor udvide sig på langs, når den bliver varm, uden at lejet bliver klemt. Lejet er derfor et godt løst leje.' },
-    { id: 'rl_yder', lag: 'dele', navn: 'Yderring med kanter', def: 'Yderringen har en kant i hver side, der fører rullerne. Yderringen, rullerne og buret kan tages ud for sig, så ringene kan monteres hver for sig.' },
+    { id: 'rl_yder', lag: 'dele', navn: 'Yderring med kanter', def: 'Yderringen har en kant i hver side, der fører rullerne. Yderringen med rullerne og buret kan trækkes af inderringen, så ringene kan monteres hver for sig.' },
     { id: 'rl_ruller', lag: 'dele', navn: 'Cylinderruller', def: 'Rullerne berører banerne langs en linje og ikke i et punkt som en kugle. Derfor kan lejet bære en langt større radial kraft end et kugleleje af samme størrelse, men næsten ingen aksial kraft.' },
-    { id: 'rl_bur', lag: 'dele', navn: 'Bur', def: 'Buret af glasfiberforstærket kunststof holder rullerne lige langt fra hinanden og parallelle med akslen. Det tåler ikke høje temperaturer i lang tid.' },
+    { id: 'rl_bur', lag: 'dele', navn: 'Bur', def: 'Buret af kunststof holder rullerne lige langt fra hinanden og parallelle med akslen. Det tåler ikke høje temperaturer i lang tid.' },
     { id: 'rl_bane', lag: 'dele', navn: 'Løbebaner', def: 'Fladerne på ringene, som rullerne løber på. Er lejet skævt monteret, bærer kun den ene ende af rullerne, og banerne skaller af ved kanten.' },
     { id: 'lejefrekvens', lag: 'effekt', begreb: 'lejefrekvens' },
     { id: 'vibration', lag: 'effekt', begreb: 'vibration' },

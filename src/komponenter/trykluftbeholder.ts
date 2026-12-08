@@ -15,6 +15,7 @@ const H3 = 1285; // instrumentstuds (E')
 const H4 = 1485; // udløb (C) og instrumentstuds (E)
 const STUDS_D = 60.3; // indløb, udløb, afløb og sikkerhedsventil: 2"
 const E_D = 17.2; // instrumentstuds 3/8"
+const E2_D = 26.9; // instrumentstuds 3/4"
 
 // Antaget
 const R = DE / 2;
@@ -123,22 +124,23 @@ export const trykluftbeholder: Komponent = {
     studs(v(0, H - 5), new T.Vector3(0, 1, 0), STUDS_D);
     studs(v(0, Y_B0 + 5), new T.Vector3(0, -1, 0), STUDS_D, 30);
     studs(v(0, H4, -R), new T.Vector3(0, 0, -1), E_D, 35);
-    studs(v(0, H3, -R), new T.Vector3(0, 0, -1), E_D * 1.4, 35);
+    studs(v(0, H3, -R), new T.Vector3(0, 0, -1), E2_D, 35);
     gruppe.add(studse);
     // Manometer på instrumentstudsen og en hane i afløbet
     const mano = manometer(T, m, v(0, H4, -R - 35), new T.Vector3(0, 0, -1), new T.Vector3(1, 0, 0), 0.6);
     gruppe.add(mano.gruppe);
     const hane = new T.Mesh(new T.BoxGeometry(mm(40), mm(30), mm(30)), m.staal);
-    hane.position.copy(v(0, Y_B0 - 45));
+    hane.position.copy(v(0, Y_B0 - 40)); // lige under afløbsstudsens ende
     const håndtag = new T.Mesh(new T.BoxGeometry(mm(70), mm(6), mm(12)), m.viser);
-    håndtag.position.copy(v(30, Y_B0 - 28));
+    håndtag.position.copy(v(30, Y_B0 - 23));
     gruppe.add(hane, håndtag);
 
     // Tre ben af vinkelstål under den nederste bund
     for (let i = 0; i < 3; i++) {
       const w = Math.PI / 2 + (i * 2 * Math.PI) / 3;
-      const ben = new T.Mesh(new T.BoxGeometry(mm(50), mm(Y_C0 + 40), mm(50)), m.fod);
-      ben.position.set(mm((R - 30) * Math.cos(w)), mm((Y_C0 + 40) / 2), mm(-(R - 30) * Math.sin(w)));
+      const yBen = 255; // benet ender under bunden, der dér ligger cirka i denne højde
+      const ben = new T.Mesh(new T.BoxGeometry(mm(50), mm(yBen), mm(50)), m.fod);
+      ben.position.set(mm((R - 30) * Math.cos(w)), mm(yBen / 2), mm(-(R - 30) * Math.sin(w)));
       const fod = new T.Mesh(new T.BoxGeometry(mm(110), mm(8), mm(110)), m.fod);
       fod.position.set(ben.position.x, mm(4), ben.position.z);
       gruppe.add(ben, fod);

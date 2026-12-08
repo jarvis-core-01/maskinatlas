@@ -112,8 +112,9 @@ export const reduktionsventil: Komponent = {
         hulrum.add(cyl);
       });
     };
-    kanal([[-LH / 2 - 1, 0], [-22, 0], [-16, -10], [-8, -18]], G / 2 - 3);
-    kanal([[10, 4], [24, 1], [LH / 2 + 1, 0]], G / 2 - 3);
+    // Kanalerne slutter ved kammerets væg, så de ikke dækker delene i kamrene
+    kanal([[-LH / 2 + 1, 0], [-22, 0], [-17, -9], [-14.5, -15]], 8);
+    kanal([[18.5, 4], [24, 1], [LH / 2 - 1, 0]], 8);
     gruppe.add(hulrum);
     // De indre dele lægges efter hulrummene, så deres snitflader tegnes oven på de mørke hulrum
     const indre = new T.Group();

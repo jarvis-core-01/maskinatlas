@@ -143,7 +143,7 @@ export const renseanlaeg: Anlaeg = {
     rør([dp.punkt.clone(), ud(dp, 120), v(450, dp.punkt.y / S + 150), v(450, 2700), v(t.x0 + 500, 2700), v(t.x0 + 500, 2350)], SPILDEVAND, 50);
     // Luften fra blæseren ned under stativet, over tankvæggen og ned til fordelerrøret ved bunden
     const bu = bl.tilslutninger!.ud;
-    rør([bu.punkt.clone(), ud(bu, 150), v(BLÆSER.x + 250, 450), v(t.x0 - 150, 450), v(t.x0 - 150, 2900), v(t.x0 + 350, 2900), v(t.x0 + 350, yBel, zBel), v(t.x0 + 400, yBel, zBel)], LUFT, 55);
+    rør([bu.punkt.clone(), ud(bu, 150), v(BLÆSER.x + 200, 450), v(t.x0 - 150, 450), v(t.x0 - 150, 2900), v(t.x0 + 350, 2900), v(t.x0 + 350, yBel, zBel), v(t.x0 + 400, yBel, zBel)], LUFT, 55);
     rør([v(BLÆSER.x, 1500), ud(bl.tilslutninger!.ind, 120), bl.tilslutninger!.ind.punkt.clone()], LUFT, 50, false);
     // Boblerne fra belufterne op gennem vandet
     const bobler = strømbånd(T, xBel.map((x, i) => [v(x, yBel + 80, zBel), v(x + 40, 900, zBel + 60), v(x - 30, 1600, zBel - 40), v(x + 20, t.vand, zBel + 30)].map((p) => p.toArray() as [number, number, number])), { start: LUFT, radius: 45 * S, fart: 0.5, antal: 10, opacitet: 0.7 });
@@ -168,7 +168,7 @@ export const renseanlaeg: Anlaeg = {
       aktivslam: v(3600, 1600, -300),
       efterklaring: v(k.x - 700, 1500),
       slamalder: v(5000, Y_UNDER),
-      h2s: v(-200, b.vand + 300),
+      h2s: v(-(b.r - b.væg), b.vand + 300),
     };
     const modeller = [dyk, bl, dek];
     return {

@@ -30,7 +30,8 @@ const D = 42; // akselendens diameter
 const E = 110; // akselendens længde
 const ES = 80; // kilens længde
 const F = 12; // kilens bredde
-const G = 37; // akslens underkant → kilens top
+const G = 37; // akslens underkant → bunden af kilesporet
+const GD = 8; // kilens højde
 const LEJE_D = { d: 45, D: 100, B: 25 }; // 6309 C3 i drivenden
 const LEJE_N = { d: 45, D: 85, B: 19 }; // 6209 Z-C3 i den anden ende
 
@@ -131,7 +132,8 @@ export const asynkronmotor: Komponent = {
     const fødder = new T.Group();
     const xF0 = -C + (BB - B) / 2; // forreste fod, ydre kant
     for (const s of [-1, 1]) {
-      fødder.add(kasse(-C - B - (BB - B) / 2, xF0, -H, -H + HA, (s * A) / 2 - AA / 2, (s * A) / 2 + AA / 2, m.hus));
+      // Foden går fra lidt inden for hullet ud til den samlede bredde AB
+      fødder.add(kasse(-C - B - (BB - B) / 2, xF0, -H, -H + HA, s > 0 ? A / 2 - (AB - A) / 2 : -AB / 2, s > 0 ? AB / 2 : -A / 2 + (AB - A) / 2, m.hus));
       fødder.add(kasse(-C - B - (BB - B) / 2, xF0, -H + HA, -R_RAMME + 45, s * 105 - 22, s * 105 + 22, m.hus));
     }
     const mørk = new T.MeshStandardMaterial({ color: 0x1b1f26, roughness: 0.9 });
@@ -156,11 +158,11 @@ export const asynkronmotor: Komponent = {
     for (const [x0, x1] of [[X_PAKKE0 - 16, X_PAKKE0], [X_PAKKE1, X_PAKKE1 + 16]]) dr([[55, x0], [rR - 2, x0], [rR - 2, x1], [55, x1]], m.alu);
     // Akslen med akselenden og kilen
     dr([[0.01, X_RAMME0 - 46], [20, X_RAMME0 - 46], [20, X_RAMME0], [LEJE_N.d / 2, X_RAMME0], [LEJE_N.d / 2, X_PAKKE0 - 20], [30, X_PAKKE0 - 20], [30, X_PAKKE1 + 20], [LEJE_D.d / 2, X_PAKKE1 + 20], [LEJE_D.d / 2, -4], [D / 2, -4], [D / 2, E], [0.01, E]], m.staal);
-    const kile = kasse(E - 5 - ES, E - 5, G - D / 2 - 8, G - D / 2, -F / 2, F / 2, m.staal);
+    const kile = kasse(E - 5 - ES, E - 5, G - D / 2, G - D / 2 + GD, -F / 2, F / 2, m.staalSnit);
     gruppe.add(kile);
     // Endeskjolde med lejer og tætning i drivenden
     dr([[LEJE_D.D / 2, -40], [R_RAMME + 5, -40], [R_RAMME + 5, -28], [R_STATOR + 8, -28], [R_STATOR + 8, -8], [62, -8], [62, 0], [LEJE_D.D / 2, 0]], m.hus);
-    dr([[D / 2 + 1, 0], [LEJE_D.D / 2 - 6, 0], [LEJE_D.D / 2 - 6, 6], [D / 2 + 1, 6]], m.gummi);
+    dr([[D / 2 + 0.5, -6], [LEJE_D.D / 2, -6], [LEJE_D.D / 2, 2], [D / 2 + 0.5, 2]], m.gummi);
     dr([[LEJE_N.D / 2, X_RAMME0], [R_RAMME + 5, X_RAMME0], [R_RAMME + 5, X_RAMME0 + 20], [R_STATOR + 8, X_RAMME0 + 20], [R_STATOR + 8, X_RAMME0 + 8], [LEJE_N.D / 2 + 10, X_RAMME0 + 8], [LEJE_N.D / 2 + 10, X_RAMME0 + 30], [LEJE_N.D / 2, X_RAMME0 + 30]], m.hus);
     a.add(kugleleje(T, m, { d: mm(LEJE_D.d), D: mm(LEJE_D.D), B: mm(LEJE_D.B), zMidt: mm(-4 - LEJE_D.B / 2 - 2), kile: KILE }).gruppe);
     a.add(kugleleje(T, m, { d: mm(LEJE_N.d), D: mm(LEJE_N.D), B: mm(LEJE_N.B), zMidt: mm(X_RAMME0 + 15), kile: KILE }).gruppe);
@@ -186,8 +188,8 @@ export const asynkronmotor: Komponent = {
 
     // Klemkassen på siden bag aksen (hel), med to forskruninger i bunden
     const klemkasse = new T.Group();
-    const zK0 = -(AD - HK);
-    const zK1 = -AD;
+    const zK0 = AD - HK; // klemkassen sidder på forsiden; den øverste halvdel er skåret væk med kvarten
+    const zK1 = AD;
     const xKl = -C - B / 2;
     klemkasse.add(kasse(xKl - LL / 2, xKl + LL / 2, -HB, -HB + LM, zK1, zK0, m.hus));
     for (const dx of [-40, 40]) {
@@ -207,13 +209,13 @@ export const asynkronmotor: Komponent = {
         am_luft: p(-200, R_BORING),
         am_aksel: p(E - 20, D / 2),
         am_leje: p(-4 - LEJE_D.B / 2 - 2, (LEJE_D.d + LEJE_D.D) / 4),
-        am_ramme: p(-300, AC / 2, -40),
+        am_ramme: p(-300, Math.sqrt((AC / 2) ** 2 - 40 ** 2), -40),
         am_skjold: p(-20, R_STATOR),
         am_ventilator: p(xK + 14, 80),
-        am_kappe: p(xK + 30, R_RAMME + 12, -60),
-        am_klemkasse: p(xKl, -HB + LM, zK0 - HK / 2),
+        am_kappe: p(xK + 30, Math.sqrt((R_RAMME + 12) ** 2 - 60 ** 2), -60),
+        am_klemkasse: p(xKl, -HB / 2, zK1),
         am_fod: p(xF0 - 20, -H + HA, A / 2),
-        fuldlast: p(xKl, -HB + LM / 2, zK1),
+        fuldlast: p(xKl - LL / 2, -HB / 2, (zK0 + zK1) / 2),
         effekt: p(E, 0),
         am_slip: p(-250, R_BORING - 2),
       },

@@ -86,18 +86,17 @@ export const sikkerhedsventil: Komponent = {
     // Huset: indløbsstuds med gevind, sekskant, dysen op til sædet, kammeret og toppen mod fjederhuset
     // Kilen er lidt større på udløbssiden (+x), så huset er åbent ind til udløbet
     const åbning = Math.asin((G1 / 2 - 1.5) / 15.5);
-    const husPkt: [number, number][] = [
-      [rD, -h1], [rG, -h1], [rG, 0], [17, 0], [17, Y_HUS1], [21, Y_HUS1], [21, Y_HUS1 + 5], [13, Y_HUS1 + 5], [13, Y_HUS1 - 4], [14, Y_HUS1 - 4],
-      [14, 14], [rD + 3, 14], [rD + 2, Y_SÆDE], [rD, Y_SÆDE],
-    ];
-    lod.add(drej(T, husPkt.map(([r, y]) => [mm(r), mm(y)] as [number, number]), m.bronze, { kile: [Math.PI, 2 * Math.PI + åbning] }));
+    // Indløbsstudsen og dysen skæres som resten; kun kammerets væg har den større kile ud mod udløbet
+    dr([[rD, -h1], [rG, -h1], [rG, 0], [17, 0], [17, 14], [rD + 3, 14], [rD + 2, Y_SÆDE], [rD, Y_SÆDE]], m.bronze);
+    const væg: [number, number][] = [[14, 14], [17, 14], [17, Y_HUS1], [21, Y_HUS1], [21, Y_HUS1 + 5], [13, Y_HUS1 + 5], [13, Y_HUS1 - 4], [14, Y_HUS1 - 4]];
+    lod.add(drej(T, væg.map(([r, y]) => [mm(r), mm(y)] as [number, number]), m.bronze, { kile: [Math.PI, 2 * Math.PI + åbning] }));
     const sw1 = sekskant(T, mm(SW1 / 2 / Math.cos(Math.PI / 6)), mm(0), mm(10), m.bronze, mm(rG));
     lod.add(sw1);
     // Udløbet i siden: en studs med indvendigt gevind og en sekskant
     const ud = new T.Group();
     ud.rotation.y = Math.PI / 2; // lokal z → verdens x
     ud.position.y = mm(h);
-    ud.add(drej(T, ([[G1 / 2 - 1.5, 10], [18, 10], [18, L], [G1 / 2 - 1.5, L]] as [number, number][]).map(([r, x]) => [mm(r), mm(x)] as [number, number]), m.bronze, { kile: [Math.PI / 2, (3 * Math.PI) / 2] }));
+    ud.add(drej(T, ([[G1 / 2 - 1.5, 10], [SW2 / 2 - 0.5, 10], [SW2 / 2 - 0.5, L], [G1 / 2 - 1.5, L]] as [number, number][]).map(([r, x]) => [mm(r), mm(x)] as [number, number]), m.bronze, { kile: [Math.PI / 2, (3 * Math.PI) / 2] }));
     const sw2 = sekskant(T, mm(SW2 / 2 / Math.cos(Math.PI / 6)), mm(L - 12), mm(L), m.bronze, mm(G1 / 2 - 1.5));
     sw2.rotation.y = Math.PI / 2;
     sw2.position.y = mm(h);
@@ -114,7 +113,7 @@ export const sikkerhedsventil: Komponent = {
     dr([[17, Y_HUS1 + 5], [19.5, Y_HUS1 + 5], [19.5, 133], [8, 133], [8, 130], [17, 130]], m.bronze);
     dr([[3.2, Y_FJ1 + 3], [7.8, Y_FJ1 + 3], [7.8, 140], [3.2, 140]], m.staalSnit);
     lod.add(sekskant(T, mm(10), mm(133), mm(139), m.staal, mm(7.8)));
-    dr([[11, 139], [14, 139], [14, Y_TOP], [0.01, Y_TOP], [0.01, Y_TOP - 3], [11, Y_TOP - 3]], m.bronze);
+    dr([[11, 133], [14, 133], [14, Y_TOP], [0.01, Y_TOP], [0.01, Y_TOP - 3], [11, Y_TOP - 3]], m.bronze);
     gruppe.add(sw2);
 
     // Luften: op gennem dysen, ud under den løftede kegle og ud gennem sideudløbet
@@ -129,7 +128,7 @@ export const sikkerhedsventil: Komponent = {
         si_hus: p(-15.5, 40),
         si_saede: p(-rD - 1, Y_SÆDE - 4),
         si_kegle: p(-8, yK + 8),
-        si_fjeder: p(-R_FJ, (Y_FJ0 + Y_FJ1) / 2),
+        si_fjeder: p(-R_FJ, Y_FJ0 + 1.8 + ((Y_FJ1 - Y_FJ0 - 3.6) * 4.5) / 8), // hvor en vinding går gennem snittet
         si_stil: p(-7.8, 125),
         si_haette: p(-14, Y_TOP - 10),
         si_ind: p(-rG, -h1 / 2),

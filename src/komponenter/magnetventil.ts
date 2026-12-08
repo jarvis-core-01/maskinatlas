@@ -70,10 +70,6 @@ export const magnetventil: Komponent = {
     const mm = (x: number) => x / 75; // 1 enhed = 75 mm
     const FOR: Kile = [Math.PI / 2, (3 * Math.PI) / 2]; // med akse langs x: fjerner z > 0
     const gruppe = new T.Group();
-    const a = new T.Group();
-    a.rotation.y = Math.PI / 2;
-    a.position.y = mm(Y_A);
-    gruppe.add(a);
     const mørk = new T.MeshStandardMaterial({ color: 0x1b1f26, roughness: 0.9, clippingPlanes: snit, side: T.DoubleSide });
     const kasse = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, mat: THREE.Material) => {
       const g = new T.BoxGeometry(mm(x1 - x0), mm(y1 - y0), mm(z1 - z0));
@@ -139,22 +135,23 @@ export const magnetventil: Komponent = {
     }
     // Pilotstemplet i højre ende og returfjederen i venstre ende
     drI([[0.01, xG1], [R_BOR - 0.2, xG1], [R_BOR - 0.2, xG1 + 3], [0.01, xG1 + 3]], m.alu);
-    indre.add(fjeder(T, mm(2.6), mm(0.5), mm(-xH + 1), mm(xG0), 6, m.fjeder, FOR));
+    indre.add(fjeder(T, mm(2.6), mm(0.5), mm(-xH + 1), mm(xG0), 4, m.fjeder, FOR));
 
     // Pilotventilen med spole og stik i højre ende, endedækslet med nødbetjening i venstre ende
     const pilot = new T.Group();
     pilot.add(kasse(xH, L1 / 2 - 4, 2, H1 - 2, -z + 0.5, z - 0.5, m.plast));
-    pilot.add(kasse(xH + 3, L1 / 2 - 6, 8, H1 - 6, -z + 2, z - 2, m.kul));
+    pilot.add(kasse(xH + 1, L1 / 2 - 1, 8, H1 - 6, -z + 2, z - 2, m.kul));
     pilot.add(kasse(L1 / 2 - 10, L1 / 2, H1 - 8, H1 + 4, -z + 1, z - 1, m.plast));
     const knap = new T.Mesh(new T.CylinderGeometry(mm(2.5), mm(2.5), mm(3), 16), m.viser);
-    knap.position.set(mm(xH + 5), mm(H1 + 1.2), 0);
+    knap.rotation.z = Math.PI / 2; // på pilotventilens endeflade
+    knap.position.set(mm(L1 / 2 + 1.5), mm(12), 0);
     pilot.add(knap);
-    gruppe.add(pilot, kasse(-L1 / 2 + 6, -xH, 3, H1 - 3, -z + 0.5, z - 0.5, m.plast));
+    gruppe.add(pilot, kasse(-L1 / 2, -xH, 3, H1 - 3, -z + 0.5, z - 0.5, m.plast));
 
     // Luften: fra 1 op i boringen og ud til 4 (højt tryk); fra 2 ned gennem boringen til udblæsningen 3 (lavt tryk)
     const P = (pkt: number[][]) => pkt.map(([x, y]) => [mm(x), mm(y), 0] as [number, number, number]);
-    const ind = strømbånd(T, [P([[0, -25], [0, Y_A - 2], [3, Y_A], [L10 / 2 - 2, Y_A], [L10 / 2, Y_A + 2], [L10 / 2, H1 + 25]])], { start: TRYKFARVER.høj, radius: mm(1.6), fart: 0.4, antal: 14, opacitet: 0.9 });
-    const ud = strømbånd(T, [P([[-L10 / 2, H1 + 25], [-L10 / 2, Y_A + 2], [-L10 / 2 - 2, Y_A], [-L9 + 2, Y_A], [-L9, Y_A - 2], [-L9, -25]])], { start: TRYKFARVER.lav, radius: mm(1.6), fart: 0.4, antal: 14, opacitet: 0.9 });
+    const ind = strømbånd(T, [P([[0, -25], [0, Y_A - 4], [2, Y_A + 3.1], [L10 / 2 - 2, Y_A + 3.1], [L10 / 2, Y_A + 5], [L10 / 2, H1 + 25]])], { start: TRYKFARVER.høj, radius: mm(1.6), fart: 0.4, antal: 14, opacitet: 0.9 });
+    const ud = strømbånd(T, [P([[-L10 / 2, H1 + 25], [-L10 / 2, Y_A + 5], [-L10 / 2 - 2, Y_A + 3.1], [-L9 + 2, Y_A + 3.1], [-L9, Y_A - 4], [-L9, -25]])], { start: TRYKFARVER.lav, radius: mm(1.6), fart: 0.4, antal: 14, opacitet: 0.9 });
     gruppe.add(ind.gruppe, ud.gruppe);
 
     const p = (x: number, y: number, zz = 0) => new T.Vector3(mm(x), mm(y), mm(zz));
@@ -165,7 +162,7 @@ export const magnetventil: Komponent = {
         mv_glider: p(-L9 - 4.5, Y_A + R_BOR - 0.2),
         mv_pilot: p(L1 / 2 - 8, H1 - 12),
         mv_fjeder: p(-xH + 3, Y_A + 2.6),
-        mv_noed: p(xH + 5, H1 + 2.7),
+        mv_noed: p(L1 / 2 + 3, 12),
         mv_porte: p(0, 0),
         mv_funktion: p(L10 / 2, H1 + 12),
         mv_udbl: p(-L9, -12),
