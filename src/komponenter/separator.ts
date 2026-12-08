@@ -23,6 +23,7 @@ const Y_HUS = 432; // tilslutningshusets top
 const Y_TILSLUTNING = 392; // tilløb og udløb
 const R_TRAGT = [33, 48]; // tragtens rør og top
 const Y_TRAGT = 674; // hvor tragten begynder at udvide sig
+const Y_TRAGT_RØR = 499; // tragtrørets bund over adapteren
 
 // Antaget: skålen, pladestakken og drevet (skaleret efter principsnittet)
 const Y_SKÅL = 211; // skålens bund
@@ -36,6 +37,7 @@ const STIGNING = 4.2; // pladernes afstand lodret
 const PLADER = 6;
 const X_AFLØB = -66; // vandafløbet fra renden
 const Y_AFLØB = 40; // vandudløbets højde
+const Y_UD = 371; // udløbet for den rensede olie (lidt under tilløbet)
 
 export const separator: Komponent = {
   id: 'separator',
@@ -58,7 +60,7 @@ export const separator: Komponent = {
       'Principsnittet har ingen mål: skålen, pladestakken, fordeleren, niveauringen og skrællerskiven er skaleret efter hættens diameter og tilslutningernes højde',
       'Olien føres op i stakken gennem fordelingshuller inden for grænsen mellem olie og vand, så vandudløbet kan ligge i bunden som på principsnittet',
       'Pladestakken er tegnet med færre og tykkere plader end i virkeligheden, så de kan ses',
-      'Tilslutningerne vender til siderne som på principsnittet, ikke fremad som på målskitsen',
+      'Tilslutningerne vender til siderne som på principsnittet, ikke fremad som på målskitsen; udløbet sidder lidt under tilløbet, så kanalerne i huset ikke krydser',
       'Motoren, lejerne, frekvensomformeren, vandrenden og vandudløbets rør er tegnet efter den almindelige opbygning',
       'Vingerne under fordeleren og ribberne om dens hals og over vandudløbet er antaget; de holder delene sammen og viser, at skålen drejer',
     ],
@@ -110,11 +112,11 @@ export const separator: Komponent = {
     gruppe.add(lod);
     const dr = (pkt: [number, number][], mat: THREE.Material) => lod.add(drej(T, pkt.map(([r, y]) => [mm(r), mm(y)] as [number, number]), mat, { kile: FOR }));
     // Rør langs x i højden y fra x0 til x1
-    const rørX = (ri: number, ro: number, x0: number, x1: number, y: number, mat: THREE.Material) => {
+    const rørX = (ri: number, ro: number, x0: number, x1: number, y: number, mat: THREE.Material, kile: Kile = FOR_X) => {
       const g = new T.Group();
       g.rotation.y = Math.PI / 2; // lokal z → verdens x
       g.position.set(mm(x0), mm(y), 0);
-      g.add(drej(T, ([[ri, 0], [ro, 0], [ro, x1 - x0], [ri, x1 - x0]] as [number, number][]).map(([r, s]) => [mm(r), mm(s)] as [number, number]), mat, { kile: FOR_X }));
+      g.add(drej(T, ([[ri, 0], [ro, 0], [ro, x1 - x0], [ri, x1 - x0]] as [number, number][]).map(([r, s]) => [mm(r), mm(s)] as [number, number]), mat, { kile }));
       gruppe.add(g);
     };
     const kasse = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, mat: THREE.Material) => {
@@ -183,17 +185,26 @@ export const separator: Komponent = {
       return me;
     };
     opY(form(trekant(20)), 0, 10, ramme);
-    opY(form(trekant(20), trekant(15)), 10, Y_FLANGE, ramme);
+    // Væggen har et hak, hvor afløbsrøret går ud gennem rammens flade side
+    const hak: [number, number][] = [[-115, -8], ...trekant(20), [-115, 8], [-110, 8], ...trekant(15).reverse(), [-110, -8]];
+    opY(form(trekant(20), trekant(15)), 10, Y_AFLØB - 8, ramme);
+    opY(form(hak), Y_AFLØB - 8, Y_AFLØB + 8, ramme);
+    opY(form(trekant(20), trekant(15)), Y_AFLØB + 8, Y_FLANGE, ramme);
     opY(form(trekant(20), 75), Y_FLANGE, Y_PLADE, ramme);
     opY(form(trekant(18), 75), Y_PLADE, Y_HÆTTE, ramme);
     // Vandrenden under skålen med motorens dæksel; vandet løber ned gennem et rør og ud i rammens flade side
-    dr([[14, 196], [14, 200], [48, 164], [71, 164], [71, Y_HÆTTE], [75, Y_HÆTTE], [75, 160], [44, 160]], ramme);
+    dr([[14, 196], [14, 200], [48, 164], [48, 160], [44, 160]], ramme);
+    lod.add(drej(T, ([[48, 160], [71, 160], [71, 164], [48, 164]] as [number, number][]).map(([r, y]) => [mm(r), mm(y)] as [number, number]), ramme, { kile: [Math.PI - 0.15, 2 * Math.PI] }));
+    dr([[71, 160], [75, 160], [75, Y_HÆTTE], [71, Y_HÆTTE]], ramme);
     const afløb = new T.Group();
     afløb.rotation.x = -Math.PI / 2;
     afløb.position.x = mm(X_AFLØB);
-    afløb.add(drej(T, ([[6, Y_AFLØB], [8, Y_AFLØB], [8, 160], [6, 160]] as [number, number][]).map(([r, y]) => [mm(r), mm(y)] as [number, number]), ramme, { kile: FOR }));
+    afløb.add(drej(T, ([[6, Y_AFLØB + 8], [8, Y_AFLØB + 8], [8, 164], [6, 164]] as [number, number][]).map(([r, y]) => [mm(r), mm(y)] as [number, number]), ramme, { kile: FOR }));
     gruppe.add(afløb);
+    // Det vandrette rør; under det lodrette rør er kun den nederste kvart med, så de to boringer mødes
     rørX(6, 8, -140, X_AFLØB - 8, Y_AFLØB, ramme);
+    rørX(6, 8, X_AFLØB - 8, X_AFLØB + 8, Y_AFLØB, ramme, [0, (3 * Math.PI) / 2]);
+    rørX(0.01, 8, X_AFLØB + 8, X_AFLØB + 10, Y_AFLØB, ramme);
 
     // Motoren: lejeskjolde, hus, stator med viklinger, rotor og aksel med to kuglelejer
     dr([[21, 10], [56, 10], [56, 16], [26, 16], [26, 28], [21, 28]], m.lejeSnit);
@@ -216,8 +227,9 @@ export const separator: Komponent = {
     kasse(68.5, 70, 30, 100, -20, 20, print);
 
     // Hætten: en cylinder forneden og en kuppel op til tilslutningshuset
-    const kuppel = (a: number, b: number, rTop: number, op: boolean) => {
+    const kuppel = (a: number, yTop: number, rTop: number, op: boolean) => {
       const θ = Math.acos(rTop / a);
+      const b = (yTop - 255) / Math.sin(θ); // så kuplen når yTop ved rTop
       const pkt: [number, number][] = [];
       for (let i = 0; i <= 16; i++) {
         const v = op ? (θ * i) / 16 : θ * (1 - i / 16);
@@ -225,20 +237,30 @@ export const separator: Komponent = {
       }
       return pkt;
     };
-    dr([[R_HÆTTE - 4, Y_HÆTTE], [R_HÆTTE, Y_HÆTTE], ...kuppel(R_HÆTTE, Y_HÆTTE_TOP - 255, 36, true), ...kuppel(R_HÆTTE - 4, Y_HÆTTE_TOP - 4 - 255, 36, false)], hætte);
+    dr([[R_HÆTTE - 4, Y_HÆTTE], [R_HÆTTE, Y_HÆTTE], ...kuppel(R_HÆTTE, Y_HÆTTE_TOP, 36, true), ...kuppel(R_HÆTTE - 4, Y_HÆTTE_TOP - 4, 36, false)], hætte);
     // Tilslutningshuset med tilløb (−x) og udløb (+x), adapteren og tragten til vand
     const hus = m.hus.clone();
     hus.color.setHex(0x9aa2ad);
-    kasse(-34, 34, Y_HÆTTE_TOP - 1, Y_HUS, -22, 22, hus);
+    // Huset har kanaler: tilløbet ind fra siden og ned i indløbsrøret (vandet fra tragten samme vej), og et
+    // kammer, hvor den rensede olie fra ringrummet om indløbsrøret samles og går ud i den anden side
+    const h0 = Y_HÆTTE_TOP;
+    const yA: [number, number] = [Y_TILSLUTNING - 6, Y_TILSLUTNING + 6];
+    const yD: [number, number] = [Y_UD - 6, Y_UD + 6];
+    for (const [x0, x1, ya, yb] of [
+      [-34, -13, h0, yA[0]], [-13, -8, yD[1], yA[0]], [8, 34, yD[1], yA[0]], [13, 34, h0, yD[0]],
+      [6, 34, yA[0], yA[1]], [-34, -9, yA[1], Y_HUS], [9, 34, yA[1], Y_HUS],
+    ]) kasse(x0, x1, ya, yb, -18, 18, hus);
+    for (const z of [-1, 1]) kasse(-34, 34, h0, Y_HUS, z < 0 ? -22 : 18, z < 0 ? -18 : 22, hus);
     rørX(6, 9, -52, -34, Y_TILSLUTNING, m.staalSnit);
-    rørX(6, 9, 34, 52, Y_TILSLUTNING, m.staalSnit);
-    dr([[9, Y_HUS], [12, Y_HUS], [12, H_TILSLUTNING + 39], [9, H_TILSLUTNING + 39]], m.staalSnit);
-    const yT = H_TILSLUTNING + 39;
+    rørX(6, 9, 34, 52, Y_UD, m.staalSnit);
+    const yT = Y_TRAGT_RØR;
+    dr([[9, Y_HUS], [12, Y_HUS], [12, yT], [9, yT]], m.staalSnit);
+    dr([[12, Y_HUS], [17, Y_HUS], [17, H_TILSLUTNING], [12, H_TILSLUTNING]], m.staalSnit); // forskruningen under tragten
     dr([[9, yT], [12, yT], [R_TRAGT[0], yT + 13], [R_TRAGT[0], Y_TRAGT], [R_TRAGT[1], H_TRAGT], [R_TRAGT[1] - 3, H_TRAGT], [R_TRAGT[0] - 3, Y_TRAGT + 2], [R_TRAGT[0] - 3, yT + 15], [9, yT + 3]], m.plast);
 
     // De stillestående rør i midten: indløbsrøret, udløbsrøret uden om det og skrællerskiven (to skiver med en kanal)
-    dr([[6, 240], [8, 240], [8, Y_HÆTTE_TOP - 1], [6, Y_HÆTTE_TOP - 1]], m.staalSnit);
-    dr([[10, 319], [13, 319], [13, Y_HÆTTE_TOP - 1], [10, Y_HÆTTE_TOP - 1]], m.staalSnit);
+    dr([[6, 240], [8, 240], [8, yA[0]], [6, yA[0]]], m.staalSnit);
+    dr([[10, 316], [13, 316], [13, yD[0]], [10, yD[0]]], m.staalSnit);
     dr([[8, 311], [24, 311], [27, 313], [27, 314], [8, 314]], m.staalSnit);
     dr([[13, 316], [27, 316], [27, 317], [24, 319], [13, 319]], m.staalSnit);
 
@@ -272,7 +294,7 @@ export const separator: Komponent = {
     gruppe.add(rot);
     const vinge = new T.Shape();
     const vPkt: [number, number][] = [
-      [12, yRing + 2], [64, yRing + 2], [64, yKonus(64) - 4.5], [27, yKonus(27) - 4.5], [27, yRing + 6.5], [12, yRing + 6.5],
+      [12, yRing + 2], [64, yRing + 2], [64, yKonus(64) - 4], [27, yKonus(27) - 4], [27, yRing + 6.5], [12, yRing + 6.5],
     ];
     vPkt.forEach(([r, y], i) => (i ? vinge.lineTo(mm(r), mm(y)) : vinge.moveTo(mm(r), mm(y))));
     vinge.closePath();
@@ -305,14 +327,15 @@ export const separator: Komponent = {
     const rM = (R_HUL[0] + R_HUL[1]) / 2;
     const gab = (k: number, r: number) => yP(Y_PLADER - 2.5 - 3 - (k - 1) * STIGNING, r) + 1.5; // midt i gabet over plade k
     const olie = strømbånd(T, [P([
-      [-52, Y_TILSLUTNING], [-30, Y_TILSLUTNING], [-12, 388], [-3, 375], [-3, 330], [-3, 260], [-3, 244], [2, 232],
+      [-52, Y_TILSLUTNING], [-30, Y_TILSLUTNING], [-12, Y_TILSLUTNING], [-3, Y_TILSLUTNING - 4], [-3, 375], [-3, 330], [-3, 260], [-3, 244], [2, 232],
       [12, yRing + 4], [24, yRing + 4.5], [40, yRing + 4.5], [52, yRing + 6], [rM, yKonus(rM) - 6], [rM, gab(3, rM)],
       [50, gab(3, 50)], [40, gab(3, 40)], [31, gab(3, 31)], [28, gab(3, 28) + 4], [28, 300], [27.5, 308], [25, 315],
-      [18, 315], [11, 315], [9, 320], [9, 350], [12, 372], [25, 390], [52, Y_TILSLUTNING],
+      [18, 315], [11, 315], [9, 320], [9, 350], [9, yD[0] - 2], [14, Y_UD], [25, Y_UD], [52, Y_UD],
     ])], { start: 0x7a5a30, midt: 0xa07c3e, slut: TRYKFARVER.høj, radius: mm(2), fart: 0.3, antal: 18, opacitet: 0.9 });
     const vand = strømbånd(T, [P([
       [-rM, gab(4, rM)], [-62, gab(4, 62)], [-R_PLADE[1], gab(4, R_PLADE[1])], [-74, gab(4, R_PLADE[1]) - 2],
-      [-76, y0 + 26], [-70, y0 + 17], [-65, yRing + 1], [-55, y0 + 8], [-40, y0 + 8], [-33, y0 + 4], [-33, y0 - 10],
+      [-76, y0 + 26], [-70, y0 + 17], [-65, yRing + 1.5], [-63, y0 + 9], [-55, y0 + 8], [-40, y0 + 8], [-34, y0 + 7],
+      [-33, y0 + 4], [-33, y0 - 10],
       [-33, 183], [-45, 170], [-60, 167], [X_AFLØB, 160], [X_AFLØB, 100], [X_AFLØB, Y_AFLØB + 8], [X_AFLØB - 10, Y_AFLØB],
       [-100, Y_AFLØB], [-140, Y_AFLØB],
     ])], { start: TRYKFARVER.lav, radius: mm(2), fart: 0.3, antal: 14, opacitet: 0.9 });
@@ -350,7 +373,7 @@ export const separator: Komponent = {
       enhedPrMm: mm(1),
       tilslutninger: {
         ind: { punkt: p(-52, Y_TILSLUTNING, 0), retning: new T.Vector3(-1, 0, 0), dn: 15 },
-        ud: { punkt: p(52, Y_TILSLUTNING, 0), retning: new T.Vector3(1, 0, 0), dn: 15 },
+        ud: { punkt: p(52, Y_UD, 0), retning: new T.Vector3(1, 0, 0), dn: 15 },
         vand: { punkt: p(-140, Y_AFLØB, 0), retning: new T.Vector3(-1, 0, 0), dn: 15 },
       },
     };
