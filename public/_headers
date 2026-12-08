@@ -1,0 +1,4 @@
+# Cloudflare: ekstra svarhoveder for de statiske filer.
+# CoolProp ligger i en mappe med versionsnummeret, så filerne ændres aldrig og må gemmes længe i browseren.
+/coolprop/*
+  Cache-Control: public, max-age=31536000, immutable

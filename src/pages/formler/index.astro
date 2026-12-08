@@ -27,7 +27,7 @@ const antal = (id: string) => formler.filter((f) => f.o === id).length;
   {grupper.map((g) => (
     <section>
       <h2 class="label">{g}</h2>
-      <ul class="cards">
+      <ul class="cards to-kolonner">
         {omraader.filter((o) => o.gruppe === g).map((o) => (
           <li>
             <h3><a href={`/formler/${o.id}/`}>{o.navn}</a></h3>
