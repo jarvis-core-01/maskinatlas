@@ -4,7 +4,8 @@
 // forhold til målskitsen. Mekanismen er forenklet; det står i kilde.antaget.
 // x går på tværs (polerne ved x = −90, 0 og 90), y op fra bunden og z fra bagpladen (klemmerne stikker ud bagtil mod
 // −z) mod fronten. Den højre halvdel (x > 0) er skåret væk gennem midterpolen. Animationen viser en udkobling ved
-// kortslutning: kontakterne åbner, lysbuen løber op i lysbuekammeret, fjedrene spændes igen, og afbryderen lukker.
+// kortslutning: hovedkontakten slipper først, lysbuen opstår på lysbuekontakten og løber op i kammeret; fjedrene
+// spændes igen, og afbryderen lukkes med knappen.
 import type * as THREE from 'three';
 import { fjeder, materialer, strømbånd, TRYKFARVER } from './dele';
 import type { Komponent, Model } from './typer';
@@ -28,7 +29,7 @@ const KLEMKASSE = { z0: 148, z1: 209, y0: H_KROP, y1: HØJDE };
 const PIVOT = { z: 75, y: 133 }; // den bevægelige kontakts drejepunkt
 const AKSEL = { z: 136, y: 198 }; // hovedakslen fra mekanismen til alle poler
 const FJEDER = { z0: 109, z1: 181, y: 47 };
-const TRAFO = { z0: 2, z1: 53, y0: 104, y1: 146 };
+const TRAFO = { z0: 5, z1: 53, y0: 104, y1: 146 };
 const Y_HK0 = 219; // de faste hovedkontakters underkant
 
 // Antaget
@@ -39,7 +40,7 @@ const ÅBEN = 0.28; // den bevægelige kontakts vinkel, når afbryderen er åben
 export const effektafbryder: Komponent = {
   id: 'effektafbryder',
   titel: 'Effektafbryder (ACB)',
-  beskrivelse: 'Luftafbryder skåret op gennem midterpolen: strømmen går fra den øverste klemme gennem de faste og den bevægelige kontakt til den nederste klemme. Ved udkobling løber lysbuen op i lysbuekammeret, og fjedrene i mekanismen lukker afbryderen igen på et øjeblik.',
+  beskrivelse: 'Luftafbryder skåret op gennem midterpolen: strømmen går fra den øverste klemme gennem de faste og den bevægelige kontakt til den nederste klemme. Ved udkobling løber lysbuen op i lysbuekammeret; lukkefjedrene spændes igen, så afbryderen kan lukkes på et øjeblik med et tryk på knappen.',
   fag: 'Elektriske installationer',
   kilde: {
     titel: 'SACE Emax – Low voltage air circuit-breakers (technical catalogue)',
@@ -168,15 +169,21 @@ export const effektafbryder: Komponent = {
 
     // De bevægelige kontakter: en arm pr. pol, der drejer om sin fod ved den nederste klemme
     const arme: THREE.Group[] = [];
+    const spidser: THREE.Group[] = [];
     for (const xp of [-POL, 0, POL]) {
       const arm = new T.Group();
       arm.position.set(0, mm(PIVOT.y), mm(PIVOT.z));
       gruppe.add(arm);
       arme.push(arm);
       const top = Y_KLEMME_Ø - PIVOT.y; // armens krop op til klemmens underside
-      kasse(xp - 20, xp + 20, -6, top, -6, 6, kobber, arm); // armen
+      kasse(xp - 20, xp + 20, -4, top, -6, 6, kobber, arm); // armen
       kasse(xp - 20, xp + 20, Y_HK0 - PIVOT.y, Y_HK0 + 14 - PIVOT.y, -8, -6, sølv, arm); // bevægelig hovedkontakt
-      kasse(xp - 12, xp + 12, top, top + 16, -18, 6, kobber, arm); // bevægelig lysbuekontakt mod hornet
+      // Den bevægelige lysbuekontakt sidder på et fjedrende led og følger hornet lidt endnu, når armen begynder at åbne
+      const spids = new T.Group();
+      spids.position.set(0, mm(top), 0);
+      arm.add(spids);
+      spidser.push(spids);
+      kasse(xp - 12, xp + 12, 0, 16, -19, 5, kobber, spids);
       cylX(6, xp - 22, xp + 22, 0, 0, m.staalSnit, arm); // drejetappen
     }
     // Fleksible bånd fra armens fod til den nederste klemme
@@ -189,7 +196,7 @@ export const effektafbryder: Komponent = {
     }
 
     // Mekanismen: sideplader, hovedakslen med en krumtap pr. pol og led til armene, kurveskiven og lukkefjedrene
-    for (const xs of [-40, 40]) kasse(xs - 1.5, xs + 1.5, 20, 240, 162, Z_STEL - 4, stelM);
+    for (const xs of [-40, 40]) kasse(xs - 1.5, xs + 1.5, VÆG, 240, 162, Z_STEL - 4, stelM);
     const aksel = new T.Group();
     aksel.position.set(0, mm(AKSEL.y), mm(AKSEL.z));
     gruppe.add(aksel);
@@ -202,10 +209,19 @@ export const effektafbryder: Komponent = {
       gruppe.add(led);
       krumtappe.push(led);
     }
-    const skive = new T.Mesh(new T.CylinderGeometry(mm(32), mm(32), mm(8), 32), m.staalSnit);
-    skive.rotation.z = Math.PI / 2;
-    skive.position.set(mm(-10), mm(150), mm(195));
+    const skive = new T.Group(); // kurveskiven på sin egen aksel mellem sidepladerne
+    skive.position.set(0, mm(150), mm(195));
     gruppe.add(skive);
+    const skiveForm = new T.Shape();
+    skiveForm.absarc(0, 0, mm(32), 0.4, 2 * Math.PI - 0.4, false);
+    skiveForm.lineTo(mm(42), 0);
+    skiveForm.closePath();
+    const skiveGeo = new T.ExtrudeGeometry(skiveForm, { depth: mm(8), bevelEnabled: false });
+    const skiveMesh = new T.Mesh(skiveGeo, m.staalSnit);
+    skiveMesh.rotation.y = Math.PI / 2;
+    skiveMesh.position.x = mm(-14);
+    skive.add(skiveMesh);
+    cylX(6, -38.5, 38.5, 0, 0, m.staalSnit, skive);
     const fjedre = new T.Group();
     fjedre.position.set(0, mm(FJEDER.y), mm(FJEDER.z0));
     gruppe.add(fjedre);
@@ -214,11 +230,13 @@ export const effektafbryder: Komponent = {
       f.position.x = mm(xs);
       fjedre.add(f);
     }
-    kasse(-30, 30, FJEDER.y - 14, FJEDER.y + 14, FJEDER.z0 - 6, FJEDER.z0, m.staalSnit); // fjedrenes faste ende
+    kasse(-30, 30, VÆG, FJEDER.y + 14, FJEDER.z0 - 6, FJEDER.z0, m.staalSnit); // fjedrenes faste ende på bundpladen
 
     // Beskyttelsesenheden og klemkassen foroven, frontpladen med knapper og spændegreb
     kasse(-70, 70, UDLØSER.y0, UDLØSER.y1, UDLØSER.z0, UDLØSER.z1, enhedM);
+    kasse(-hX, hX, KAMMER.y1, H_KROP, 140, Z_STEL, stelM); // toppladen foran lysbuekammeret
     kasse(-55, 55, KLEMKASSE.y0, KLEMKASSE.y1, KLEMKASSE.z0, KLEMKASSE.z1, frontM);
+    for (const s of [1, -1]) kasse(s > 0 ? FRONT_B / 2 : -hX + VÆG, s > 0 ? hX - VÆG : -FRONT_B / 2, VÆG, H_KROP, Z_STEL - 4, Z_STEL, stelM); // stellets forkant
     kasse(-FRONT_B / 2, FRONT_B / 2, 10, UDLØSER.y0, Z_STEL, Z_FRONT, frontM);
     kasse(-FRONT_B / 2, FRONT_B / 2, UDLØSER.y0, UDLØSER.y1 + 4, UDLØSER.z1, Z_FRONT, frontM);
     const knap = (x: number, y: number, mt: THREE.Material) => {
@@ -249,15 +267,29 @@ export const effektafbryder: Komponent = {
     gruppe.add(strøm.gruppe);
 
     // Stillingen: s = 0 lukket, s = 1 åben; spænd = fjedrene spændt; b = lysbuens styrke
+    const LED_L = Math.hypot(PIVOT.z + 0 - (AKSEL.z - 24), PIVOT.y + 60 - AKSEL.y); // leddets længde (lukket)
     const stil = (s: number, spænd: number, b: number) => {
       const φ = ÅBEN * s; // armene drejer toppen frem mod mekanismen
       for (const a of arme) a.rotation.x = φ;
-      aksel.rotation.x = 0.5 * s;
-      // Leddene fra krumtappenes ende til armene
-      const kz = AKSEL.z - 24 * Math.cos(0.5 * s);
-      const ky = AKSEL.y + 24 * Math.sin(0.5 * s);
+      for (const sp of spidser) sp.rotation.x = -Math.min(φ, 0.05);
+      // Leddene: krumtappens vinkel findes, så leddet har samme længde i alle stillinger
       const az = PIVOT.z + 60 * Math.sin(φ);
       const ay = PIVOT.y + 60 * Math.cos(φ);
+      const krum = (v: number) => [AKSEL.z - 24 * Math.cos(v), AKSEL.y + 24 * Math.sin(v)];
+      let v = 0;
+      let bedst = Infinity;
+      for (let i = 0; i <= 200; i++) {
+        const w = -0.6 + (1.6 * i) / 200;
+        const [qz, qy] = krum(w);
+        const fejl = Math.abs(Math.hypot(az - qz, ay - qy) - LED_L);
+        if (fejl < bedst) {
+          bedst = fejl;
+          v = w;
+        }
+      }
+      aksel.rotation.x = v;
+      skive.rotation.x = 1.2 * s;
+      const [kz, ky] = krum(v);
       const dz = az - kz;
       const dy = ay - ky;
       for (const l of krumtappe) {
@@ -302,7 +334,7 @@ export const effektafbryder: Komponent = {
         ac_klemkasse: p(0, KLEMKASSE.y1, (KLEMKASSE.z0 + KLEMKASSE.z1) / 2),
         ac_dobbelt: p(0, Y_KLEMME_Ø + 20, 53),
         selektivitet: p(0, UDLØSER.y0 + 10, Z_FRONT),
-        brydeevne: p(0, KAMMER.y1 - 10, (KAMMER.z0 + KAMMER.z1) / 2),
+        brydeevne: p(0, KAMMER.y1 - 10, KAMMER.z0 + 6 + 5 * 8.6 + 0.75),
       },
       lagObjekter: { tryk: [strøm.gruppe] },
       kamera: { position: [3.0, 1.45, 1.75], mål: [-0.1, 0.8, 0.45] },
