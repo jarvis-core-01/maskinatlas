@@ -31,10 +31,9 @@ const MAKS = 78 * GRADER;
 // Antaget
 const HOVED = { b: 31, y1: 102, d: 31, t: 3 };
 const T_VÆG = 3;
-const SNAP = 2.5; // kontaktbroernes spring, lig stødstangens vandring ved tvangsbrydningen
+const SNAP = 1.8; // kontaktbroernes spring, lig stødstangens vandring ved tvangsbrydningen
 const S_MAKS = (SNAP * MAKS) / TVANG; // stødstangens vandring ved største udsving
-const R_KNAST = 6;
-const UDSVING = 55 * GRADER; // armen drejes til lidt forbi tvangsbrydningen
+const R_KNAST = 4.6; // knastens mindste radius; den største er under hovedets top i alle armens stillinger
 
 export const endestopkontakt: Komponent = {
   id: 'endestopkontakt',
@@ -49,8 +48,8 @@ export const endestopkontakt: Komponent = {
     model: 'LS43M41B11',
     maal: [
       'Husets bredde, højde og dybde, monteringshullernes placering og størrelse, kabelindføringen og hovedets aksel, armens længde og rullens diameter, bredde og placering (måltegningen)',
-      'Hus af zinklegering med fire monteringshuller, låg og kabelindføring i bunden, rullearm med rulle, kontaktblok med en slutte- og en brydekontakt med springfunktion og elektrisk adskilte kontakter, tvangsbrydning og skrueklemmer (beskrivelsen, billedet og de tekniske data)',
-      'Armens vinkler, hvor kontakterne skifter på vej ud og på vej tilbage, hvor tvangsbrydningen sker, og største udsving; mindste moment og moment til tvangsbrydning (funktionsdiagrammet)',
+      'Hus af zinklegering med fire monteringshuller, låg og kabelindføring i bunden, rullearm med rulle, kontaktblok med en slutte- og en brydekontakt med springfunktion og elektrisk adskilte kontakter, tvangsbrydning, skrueklemmer, tæthedsgrad og brydestrøm ved veksel- og jævnstrøm (beskrivelsen, billedet og de tekniske data)',
+      'Armens vinkler, hvor kontakterne skifter på vej ud og på vej tilbage, hvor tvangsbrydningen sker, og største udsving (funktionsdiagrammet); mindste moment og moment til tvangsbrydning (tabellen over diagrammet)',
     ],
     antaget: [
       'Hovedets knast, stødstangen, returfjederen og kontaktblokkens indre (kontaktbroer, springfjedre og faste kontakter) er tegnet efter den almindelige opbygning; kataloget viser dem ikke',
@@ -70,15 +69,15 @@ export const endestopkontakt: Komponent = {
     { navn: 'Hus af zinklegering', label: 'es_hus' },
   ],
   labels: [
-    { id: 'es_rulle', lag: 'dele', gruppe: 'Endestopkontakt', navn: 'Rulle', def: 'Rullen løber mod den del, der skal registreres, fx en knast på en vogn, så armen drejes uden at slides.' },
+    { id: 'es_rulle', lag: 'dele', gruppe: 'Endestopkontakt', navn: 'Rulle', def: 'Rullen løber mod den del, der skal registreres, fx en knast på en vogn, så armen drejes med mindst muligt slid.' },
     { id: 'es_arm', lag: 'dele', gruppe: 'Endestopkontakt', navn: 'Rullearm', def: 'Armen omsætter den bevægelse, der skubber til rullen, til en drejning af akslen i hovedet.' },
     { id: 'es_hoved', lag: 'dele', gruppe: 'Endestopkontakt', navn: 'Hoved', def: 'I hovedet sidder en knast på akslen. Den trykker stødstangen ned, når armen drejes, og en returfjeder om akslen drejer armen tilbage.' },
     { id: 'es_stang', lag: 'dele', gruppe: 'Endestopkontakt', navn: 'Stødstang', def: 'Stangen fører knastens bevægelse ned i kontaktblokken. Ved tvangsbrydning skubber den selv kontaktbroen væk, så brydekontakten åbner, også hvis kontakterne er svejset sammen.' },
-    { id: 'es_blok', lag: 'dele', gruppe: 'Endestopkontakt', navn: 'Kontaktblok', def: 'To springfjedre holder broerne i den ene eller den anden stilling. Når stødstangen har presset dem forbi midten, springer broerne om på én gang, uanset hvor langsomt armen drejes.' },
-    { id: 'es_bro', lag: 'dele', gruppe: 'Endestopkontakt', navn: 'Kontaktbroer', def: 'Den øverste bro er brydekontakten og den nederste sluttekontakten. Hver bro bryder strømmen to steder, og de to kontakter er elektrisk adskilt fra hinanden.' },
+    { id: 'es_blok', lag: 'dele', gruppe: 'Endestopkontakt', navn: 'Kontaktblok', def: 'To springfjedre holder broerne i den ene eller den anden stilling. Ved skiftevinklen springer broerne om på én gang, uanset hvor langsomt armen drejes. Det kaldes springfunktion, og det giver en hurtig brydning med kort lysbue.' },
+    { id: 'es_bro', lag: 'dele', gruppe: 'Endestopkontakt', navn: 'Kontaktbroer', def: 'Den øverste bro er brydekontakten og den nederste sluttekontakten. Hver bro bryder strømmen to steder (dobbeltbrydning), og de to kontakter er elektrisk adskilt fra hinanden.' },
     { id: 'es_klemmer', lag: 'dele', gruppe: 'Endestopkontakt', navn: 'Klemmer', def: 'Ledningerne skrues fast under skiver på kontaktblokkens forside. Kablet kommer ind gennem en forskruning i bunden af huset.' },
     { id: 'es_hus', lag: 'dele', gruppe: 'Endestopkontakt', navn: 'Hus', def: 'Huset af zinklegering skrues fast med fire skruer gennem hjørnerne. Det lukkes med et låg, som er taget af her, og er så tæt mod støv og kraftige vandstråler.' },
-    { id: 'es_vinkel', lag: 'effekt', navn: 'Armens vinkel', symbol: 'φ', enhed: '°', def: 'Kontakterne skifter ved en bestemt vinkel på vej ud og ved en mindre vinkel på vej tilbage. Forskellen gør, at kontakten ikke klaprer, når armen står og ryster ved skiftepunktet.' },
+    { id: 'es_vinkel', lag: 'effekt', navn: 'Armens vinkel', symbol: 'φ', enhed: '°', def: 'Kontakterne skifter ved en bestemt vinkel på vej ud og ved en mindre vinkel på vej tilbage. Forskellen kaldes hysterese; den gør, at kontakten ikke klaprer, når armen står og ryster ved skiftepunktet.' },
     { id: 'es_M', lag: 'effekt', navn: 'Moment på armen', symbol: 'M', enhed: 'N·m', def: 'Det mindste moment, der skal til for at dreje armen til skiftepunktet, og et større moment for at nå tvangsbrydningen.' },
     { id: 'es_I', lag: 'effekt', navn: 'Brydestrøm', symbol: 'I', enhed: 'A', def: 'Den strøm, kontakterne må bryde i en styrestrømskreds. Den falder, jo højere spændingen er, og er meget mindre ved jævnstrøm, fordi lysbuen ikke slukker af sig selv.' },
   ],
@@ -167,11 +166,12 @@ export const endestopkontakt: Komponent = {
     const knastPkt: [number, number][] = [];
     for (let i = 0; i < 72; i++) {
       const a = -Math.PI + (i / 72) * 2 * Math.PI;
-      const r = R_KNAST + S_MAKS * Math.min(Math.abs(a), MAKS) / MAKS;
+      // Over armens største udsving falder knasten igen, så den kan være i hovedet
+      const r = Math.abs(a) <= MAKS ? R_KNAST + (S_MAKS * Math.abs(a)) / MAKS : R_KNAST + (S_MAKS * (Math.PI - Math.abs(a))) / (Math.PI - MAKS);
       knastPkt.push([r * Math.sin(a), -r * Math.cos(a)]);
     }
     pladeZ(form(knastPkt), 10, 20, stål, drejer);
-    const retur = fjeder(T, mm(6.5), mm(0.7), mm(21), mm(27), 4, stål);
+    const retur = fjeder(T, mm(6), mm(0.7), mm(21), mm(27), 4, stål);
     drejer.add(retur);
     drejer.add(drej(T, [[mm(4), mm(HOVED.d)], [mm(9), mm(HOVED.d)], [mm(9), mm(54)], [mm(4), mm(54)]], armMat, { segmenter: 32 })); // armens nav
     drejer.add(sekskant(T, mm(4.6), mm(54), mm(Z_NAV1), stålHel, mm(4)));
@@ -189,7 +189,7 @@ export const endestopkontakt: Komponent = {
     const stang = new T.Group();
     gruppe.add(stang);
     const yStangTop = Y_AKSEL - R_KNAST;
-    const yStangBund = 58.5;
+    const yStangBund = 56 + SNAP; // stangen når bæreren netop ved tvangsbrydningen
     const stangG = new T.Group();
     stangG.rotation.x = -Math.PI / 2;
     stangG.position.z = mm(Z_KABEL);
@@ -209,7 +209,7 @@ export const endestopkontakt: Komponent = {
     const yBroN = 30;
     kasse(-3, 3, 22, 56, 9, 18, bærer, bro);
     for (const y of [yBroØ, yBroN]) {
-      kasse(-11, 11, y - 0.75, y + 0.75, 10, 17, kobber, bro);
+      for (const s of [-1, 1]) kasse(s > 0 ? 3 : -11, s > 0 ? 11 : -3, y - 0.75, y + 0.75, 10, 17, kobber, bro); // broen sidder i bæreren
       for (const s of [-1, 1]) kasse(s > 0 ? 8.5 : -11, s > 0 ? 11 : -8.5, y + (y === yBroØ ? 0.75 : -1.25), y + (y === yBroØ ? 1.25 : -0.75), 11, 16, sølv, bro);
     }
     // Faste kontakter: over den øverste bro (brydekontakten) og under den nederste (sluttekontakten), ført frem til klemmerne
@@ -218,6 +218,11 @@ export const endestopkontakt: Komponent = {
       const x1 = s > 0 ? 12 : -8;
       kasse(x0, x1, yBroØ + 1.25, yBroØ + 2.75, 10, BL.z1 - BL.t, messing);
       kasse(x0, x1, yBroN - 1.25 - SNAP - 1.5, yBroN - 1.25 - SNAP, 10, BL.z1 - BL.t, messing);
+      // Benene ned eller op til klemmerne og gennem forvæggen
+      kasse(x0, x1, yBroØ + 1.25, 58, BL.z1 - BL.t - 1.5, BL.z1 - BL.t, messing);
+      kasse(x0, x1, 54, 58, BL.z1 - BL.t, BL.z1, messing);
+      kasse(x0, x1, 20, yBroN - 1.25 - SNAP, BL.z1 - BL.t - 1.5, BL.z1 - BL.t, messing);
+      kasse(x0, x1, 20, 24, BL.z1 - BL.t, BL.z1, messing);
     }
     // Klemmerne på blokkens forside
     for (const s of [-1, 1]) for (const y of [56, 22]) {
@@ -252,7 +257,7 @@ export const endestopkontakt: Komponent = {
     let skiftet = false;
     const stil = (t: number) => {
       // Armen drejes ud og tilbage; broerne springer ved SKIFT_UD på vej ud og ved SKIFT_IND på vej tilbage
-      const v = UDSVING * (0.5 - 0.5 * Math.cos(0.6 * t));
+      const v = MAKS * (0.5 - 0.5 * Math.cos(0.6 * t));
       drejer.rotation.z = v;
       const s = (S_MAKS * Math.min(v, MAKS)) / MAKS;
       stang.position.y = -mm(s);
@@ -294,7 +299,7 @@ export const endestopkontakt: Komponent = {
         es_hus: p(B / 2, 30, 8),
         es_vinkel: p(0, Y_AKSEL + 10, Z_NAV1),
         es_M: p(-9, Y_AKSEL, 54),
-        es_I: p(-9, 22, BL.z1 + 2),
+        es_I: p(10, 25, 15),
       },
       kamera: { position: [5.0, 7.4, 11.6], mål: [0, 3.3, 1.2] },
       opdater(t) {
