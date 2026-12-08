@@ -41,6 +41,7 @@ import { stroemtransformer } from './stroemtransformer';
 import { kontaktor } from './kontaktor';
 import { separator } from './separator';
 import { propel } from './propel';
+import { aktuator } from './aktuator';
 import { pneumatikcylinder } from './pneumatikcylinder';
 import { retningsventil } from './retningsventil';
 import { reduktionsventil } from './reduktionsventil';
@@ -58,4 +59,4 @@ import { trykbegraensningsventil } from './trykbegraensningsventil';
 import { trykluftbeholder } from './trykluftbeholder';
 import type { Komponent } from './typer';
 
-export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe, saedeventil, kontraventil, smudsfanger, flowmaaler, trykbegraensningsventil, retningsventil, hydraulikcylinder, akkumulator, returfilter, aksialstempelpumpe, kugleleje, spjaeldventil, pneumatikcylinder, skruekompressor, dykpumpe, kapselblaeser, dekanter, stroemventil, rulleleje, asynkronmotor, trykluftbeholder, sikkerhedsventil, reduktionsventil, magnetventil, stempelkompressor, kugleventil, pladevarmeveksler, flertrinspumpe, vaadloeberpumpe, reguleringsventil, ekspansionsbeholder, termostatventil, hydraulikmotor, pressostat, membranpumpe, kondenspotte, ejektor, skruepumpe, vingepumpe, ekspansionsventil, temperaturfoeler, maaleblaende, smeltesikring, automatsikring, roervarmeveksler, maksimalafbryder, totaktsmotor, fejlstroemsafbryder, effektafbryder, firetaktsmotor, motorvaern, stroemtransformer, kontaktor, separator, propel];
+export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe, saedeventil, kontraventil, smudsfanger, flowmaaler, trykbegraensningsventil, retningsventil, hydraulikcylinder, akkumulator, returfilter, aksialstempelpumpe, kugleleje, spjaeldventil, pneumatikcylinder, skruekompressor, dykpumpe, kapselblaeser, dekanter, stroemventil, rulleleje, asynkronmotor, trykluftbeholder, sikkerhedsventil, reduktionsventil, magnetventil, stempelkompressor, kugleventil, pladevarmeveksler, flertrinspumpe, vaadloeberpumpe, reguleringsventil, ekspansionsbeholder, termostatventil, hydraulikmotor, pressostat, membranpumpe, kondenspotte, ejektor, skruepumpe, vingepumpe, ekspansionsventil, temperaturfoeler, maaleblaende, smeltesikring, automatsikring, roervarmeveksler, maksimalafbryder, totaktsmotor, fejlstroemsafbryder, effektafbryder, firetaktsmotor, motorvaern, stroemtransformer, kontaktor, separator, propel, aktuator];
