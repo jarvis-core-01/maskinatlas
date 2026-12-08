@@ -632,7 +632,7 @@
    "t": "Spændingsfaktor",
    "s": "c",
    "kort": "tillæg for spændingsvariation",
-   "d": "Faktor, der tager højde for spændingsvariationer i nettet. Lavspænding: c_max = 1,05 (tolerance +6 %) eller 1,10 (+10 %) ved største kortslutningsstrøm, c_min = 0,95 ved mindste.",
+   "d": "Faktor, der tager højde for, at spændingen i nettet varierer. Den største kortslutningsstrøm regnes med c_max, den mindste med c_min. I et lavspændingsnet med ±10 % tolerance som det danske 400 V-net er c_max = 1,1 og c_min = 0,9; over 1 kV er c_max = 1,1 og c_min = 1,0. Ældre udgaver af standarden og ældre lærebøger bruger c_min = 0,95 i lavspændingsnet.",
    "se": [
     "Ik",
     "Ik3",

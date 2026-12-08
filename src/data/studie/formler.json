@@ -16239,9 +16239,9 @@
      "kA"
     ],
     "c": [
-     "Spændingsfaktor (maks 1,05–1,1, min 0,95)",
+     "Spændingsfaktor (c_max = 1,1 ved største strøm i et 400 V-net)",
      "",
-     1.05
+     1.1
     ],
     "U_n": [
      "Nominel hovedspænding",
@@ -16254,7 +16254,7 @@
      15
     ]
    },
-   "k": "Den største strøm ved kortslutning – afgør brydeevnen på afbrydere (IEC 60909).",
+   "k": "Den største strøm ved kortslutning – afgør brydeevnen på afbrydere (IEC 60909-0). Regnes den mindste strøm med samme formel, bruges c_min = 0,9.",
    "brug": [
     "Find den største fejlstrøm ved hovedtavlen for valg af afbryder.",
     "Kontrollér brydeevnen på en hovedafbryder i en industritavle."
@@ -16312,7 +16312,7 @@
      "m"
     ],
     "c": [
-     "Faktor for net/temperatur (≈ 0,8)",
+     "Andel af U_0 ved kablets start under fejlen (≈ 0,8)",
      "",
      0.8
     ],
@@ -16342,7 +16342,7 @@
      2.5
     ]
    },
-   "k": "Forenklet: faktoren 0,8 dækker for impedansen før kablet. Bruges til hurtig kontrol.",
+   "k": "Forenklet (den konventionelle metode): man regner med, at spændingen ved kablets start falder til ca. 80 % af U_0 under fejlen, fordi nettet og transformeren før kablet også har impedans. Bruges til hurtig kontrol. Faktoren er ikke spændingsfaktoren c fra IEC 60909.",
    "brug": [
     "Find længste tilladte kabellængde til en gruppe i en lejlighed.",
     "Kontrollér hurtigt en kabelrute til en pumpe på et skib."
@@ -16622,7 +16622,7 @@
      "mohm"
     ],
     "c": [
-     "Spændingsfaktor",
+     "Spændingsfaktor for nettet over 1 kV (c_max = 1,1)",
      "",
      1.1
     ],
@@ -16637,7 +16637,7 @@
      250
     ]
    },
-   "k": "Det overliggende net er ikke uendeligt stærkt. Forsyningen oplyser S_k″.",
+   "k": "Det overliggende net er ikke uendeligt stærkt. Forsyningen oplyser S_k″. Til den største kortslutningsstrøm bruges c_max = 1,1 og den største S_k″, til den mindste c_min = 1,0 og den mindste S_k″.",
    "brug": [
     "Beregn nettets bidrag ud fra forsyningens oplyste S_k″ i tavleprojekt.",
     "Find nettets andel før valg af afbryder til et industrianlæg."
