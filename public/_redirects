@@ -2,6 +2,16 @@
 # Første regel, der passer, gælder.
 /visualiseringer/affinitetslove/ /formler/centrifugalpumper/ 301
 /modeller/affinitetslove/ /formler/centrifugalpumper/ 301
-/visualiseringer/* /modeller/:splat 301
+/visualiseringer/* /modeller/ 301
 # Anlæggene (komponenterne sat sammen) er fjernet 2026-12-08; koden ligger i git-historikken.
 /anlaeg/* /komponenter/ 301
+# Modellerne i flere trin og deres fuldskærmsvisning i /3d/ er fjernet 2026-12-08; de ligger i git-historikken.
+# Hver side står for sig: /modeller/* ville også ramme /modeller/ selv.
+/modeller/centrifugalpumpe/ /modeller/ 301
+/modeller/pumpekurver/ /modeller/ 301
+/modeller/installation-og-drift/ /modeller/ 301
+/modeller/lejer-og-akseltaetning/ /modeller/ 301
+/modeller/drift-og-fejlfinding/ /modeller/ 301
+/modeller/hydraulik-opbygning/ /modeller/ 301
+/modeller/hydraulik-noegleverdier/ /modeller/ 301
+/3d/* /modeller/ 301

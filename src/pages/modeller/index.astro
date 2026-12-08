@@ -1,19 +1,18 @@
 ---
-// Oversigten over alt i 3D: komponenterne (src/komponenter/) og 3D-modellerne (src/data/modeller.ts).
+// Oversigten over komponenterne i 3D (src/komponenter/).
 // Skill'en, komponenterne er lavet med, står til sidst; den står også på /skills/.
 import Base from '../../layouts/Base.astro';
-import { modeller, modelBillede } from '../../data/modeller';
 import { komponenter } from '../../komponenter';
 import { skills } from '../../data/skills';
 import SkillKort from '../../components/SkillKort.astro';
 import KomponentKort from '../../components/KomponentKort.astro';
 ---
-<Base title="Modeller" description="Komponenter tegnet efter producentens datablad og 3D-modeller af pumper, lejer, akseltætninger og hydraulik, der kører direkte i browseren.">
+<Base title="Modeller" description="Komponenter i 3D, tegnet efter producentens datablad: pumper, ventiler, motorer og meget mere, der kører direkte i browseren.">
   <p class="label">Termiske maskiner og anlæg</p>
   <h1>Modeller</h1>
   <p class="lead">
-    Komponenter tegnet efter producentens datablad og 3D-modeller, der forklarer et emne trin for trin. Det hele kører
-    direkte i browseren, så du kan dreje, zoome og se, hvordan det hænger sammen.
+    Komponenter i 3D, tegnet efter producentens datablad. Det hele kører direkte i browseren, så du kan dreje, zoome
+    og se, hvordan det hænger sammen.
   </p>
   <h2 class="label">Komponenter</h2>
   <p>
@@ -22,20 +21,6 @@ import KomponentKort from '../../components/KomponentKort.astro';
   </p>
   <ul class="cards to-kolonner komp-kort">
     {komponenter.map((k) => <KomponentKort k={k} />)}
-  </ul>
-  <h2 class="label">Modeller i flere trin</h2>
-  <p>Forklaringer i flere trin, med tal og skydere, du kan skrue på.</p>
-  <ul class="cards model-kort">
-    {modeller.map((m) => (
-      <li>
-        <img src={modelBillede(m.slug)} alt="" width="960" height="540" loading="lazy" decoding="async" />
-        <div>
-          <h3><a href={`/modeller/${m.slug}/`}>{m.title}</a></h3>
-          <p>{m.description}</p>
-          <p class="meta">{m.fag}</p>
-        </div>
-      </li>
-    ))}
   </ul>
   <h2 class="label">Lav selv en model</h2>
   <p>

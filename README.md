@@ -14,7 +14,6 @@ Alt ligger som almindelige filer i repoet, så du kan bruge det uden siden:
 | Begreber med definition og formel | `src/data/studie/begreber.json` (LaTeX i `src/data/begreb-tex.ts`) |
 | Stoftabeller (vand, kølemidler, fugtig luft) | `src/data/studie/stof.json` |
 | Fag og eksamensområder | `src/data/fag.ts` |
-| 3D-modeller (selvstændige HTML-filer, åbn dem direkte i browseren) | `public/3d/<navn>/index.html` |
 | Komponentmodeller, tegnet efter producentens datablad | `src/komponenter/<navn>.ts` |
 | AI-skills | `skills/<navn>/SKILL.md` |
 
@@ -45,7 +44,6 @@ npm run preview    # viser det byggede site
 |---|---|---|
 | Blogindlæg (markdown, KaTeX med `$…$`) | `src/content/blog/*.md` | `/blog/<fil>/` |
 | Formelsamlinger (markdown, KaTeX) | `src/content/formler/*.md` | `/formler/<fil>/` |
-| 3D-modeller (færdige HTML-filer fra Visualize) | `public/3d/<navn>/index.html` + en linje i `src/data/modeller.ts` | `/modeller/<navn>/` |
 | Komponentmodeller (three.js, tegnet efter datablad med skill'en `komponentmodel`) | `src/komponenter/<navn>.ts` + en linje i `src/komponenter/index.ts` | `/komponenter/<navn>/` |
 | Fag (TM og Elektroteknik) med eksamensområder | `src/data/fag.ts` | `/fag/<fag>/` |
 | Formler med regner (fra Formelsamlingen) | `src/data/studie/formler.json` | `/formler/<område>/` |

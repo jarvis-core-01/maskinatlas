@@ -5,7 +5,6 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import TokenTaeller from '../components/TokenTaeller.astro';
-import { modeller, modelBillede } from '../data/modeller';
 import { komponenter } from '../komponenter';
 import { fag } from '../data/fag';
 import { formler, begreber } from '../lib/studie';
@@ -21,7 +20,7 @@ const fmt = new Intl.DateTimeFormat('da-DK', { dateStyle: 'long' });
 const tal = new Intl.NumberFormat('da-DK');
 const FUGTIG_LUFT = 1; // fugtig luft har sin egen side ved siden af stofferne i stof.json
 // Modellerne vises i rækker, man kan swipe i: komponenterne delt efter fagets modul (TM er mekaniske, El er
-// elektriske) og modellerne i flere trin.
+// elektriske).
 const modul = (navn: string) => {
   const f = fag.find((x) => x.navn === navn);
   if (!f) throw new Error(`Forsiden: komponent med ukendt fag "${navn}"`);
@@ -32,9 +31,8 @@ const kompKort = (modulNavn: 'TM' | 'El') =>
     .filter((k) => modul(k.fag) === modulNavn)
     .map((k) => ({ href: `/komponenter/${k.id}/`, titel: k.titel, billede: komponentBillede(k.id) }));
 const raekker = [
-  { navn: 'Mekaniske komponenter', slags: 'komp', kort: kompKort('TM') },
-  { navn: 'Elektriske komponenter', slags: 'komp', kort: kompKort('El') },
-  { navn: 'Modeller i flere trin', slags: 'model', kort: modeller.map((m) => ({ href: `/modeller/${m.slug}/`, titel: m.title, billede: modelBillede(m.slug) })) },
+  { navn: 'Mekaniske komponenter', kort: kompKort('TM') },
+  { navn: 'Elektriske komponenter', kort: kompKort('El') },
 ];
 
 // Samme rækkefølge som menuen (Base.astro).
@@ -43,7 +41,7 @@ const materiale = [
   { href: '/formler/', tal: formler.length, navn: 'formler', tekst: 'Med forklaring, enheder og en regner, der finder den variabel, du mangler.' },
   { href: '/begreber/', tal: begreber.length, navn: 'begreber', tekst: 'Kort forklaret, med symbol, enhed og formel.' },
   { href: '/stoftabeller/', tal: stof.stoffer.length + FUGTIG_LUFT, navn: 'stoftabeller', tekst: 'Vand, kølemidler og fugtig luft, med log p-h- og Mollier-diagram.' },
-  { href: '/modeller/', tal: modeller.length + komponenter.length, navn: 'modeller', tekst: 'Pumper, lejer, akseltætninger og hydraulik, som du kan dreje og skrue på.' },
+  { href: '/modeller/', tal: komponenter.length, navn: 'modeller', tekst: 'Komponenter i 3D, tegnet efter producentens datablad, som du kan dreje og zoome i.' },
   { href: '/skills/', tal: skills.length, navn: 'AI-skills', tekst: "Får AI'en til at tjekke beregninger og angive kilder, du kan slå op." },
 ];
 ---
@@ -110,14 +108,12 @@ const materiale = [
           <button type="button" class="raekke-pil" data-retning="1" aria-label={`Frem i ${r.navn.toLowerCase()}`}>›</button>
         </div>
       </div>
-      <ul class={`raekke raekke-${r.slags}`} aria-label={r.navn}>
+      <ul class="raekke" aria-label={r.navn}>
         {r.kort.map((k) => (
           <li>
             <a href={k.href}>
               <span class="raekke-billede">
-                {k.billede && (r.slags === 'model'
-                  ? <img src={k.billede} alt="" width="960" height="540" loading="lazy" decoding="async" />
-                  : <img src={k.billede} alt="" width="256" height="256" loading="lazy" decoding="async" />)}
+                {k.billede && <img src={k.billede} alt="" width="256" height="256" loading="lazy" decoding="async" />}
               </span>
               <span class="raekke-titel">{k.titel}</span>
             </a>

@@ -209,11 +209,6 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 .materiale-navn { font-weight: 600; }
 .materiale p { margin: .35rem 0 0; color: var(--muted); font-size: .92rem; }
 
-/* Modelkort med skærmbillede */
-.model-kort { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
-.model-kort li { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-.model-kort img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #f4f3ef; border-bottom: 1px solid var(--line); }
-.model-kort li > div { padding: 1rem 1.2rem 1.1rem; }
 /* Komponentkort med et lille billede af modellen til venstre; teksten løber rundt om det, så kortet ikke bliver højere */
 .komp-kort li { display: flow-root; }
 .komp-kort img { float: left; width: 96px; height: 96px; margin: 0 .9rem .4rem 0; border-radius: 8px; background: #f4f3ef; }
@@ -235,7 +230,6 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
   gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
   scrollbar-width: none; /* pilene og det halve kort i kanten viser, at rækken kan rulles */
 }
-.raekke.raekke-model { grid-auto-columns: 15rem; }
 .raekke li { scroll-snap-align: start; }
 .raekke a {
   display: block; height: 100%; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
@@ -244,7 +238,6 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 .raekke a:hover { border-color: var(--accent-dim); background: var(--surface-2); }
 .raekke a:focus-visible { outline-offset: -3px; } /* inden i kortet, så rækkens overflow ikke skærer den af */
 .raekke-billede { display: block; aspect-ratio: 1; background: #f4f3ef; border-bottom: 1px solid var(--line); }
-.raekke-model .raekke-billede { aspect-ratio: 16 / 9; }
 .raekke-billede img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .raekke-titel { display: block; padding: .55rem .75rem .65rem; font-weight: 600; font-size: .9rem; line-height: 1.25; }
 

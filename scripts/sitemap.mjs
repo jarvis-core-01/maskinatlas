@@ -1,13 +1,13 @@
 // Skriver dist/sitemap.xml ud fra de byggede sider (kører efter astro build i npm run build).
-// Alle dist/**/index.html kommer med, undtagen de fuldskærms-3D-modeller i /3d/ (de vises på /modeller/<navn>/),
-// Pagefinds filer og søgesiden, som er tom uden en søgning. 404-siden hedder 404.html og kommer derfor ikke med.
+// Alle dist/**/index.html kommer med, undtagen Pagefinds filer og søgesiden, som er tom uden en søgning.
+// 404-siden hedder 404.html og kommer derfor ikke med.
 import { readdir, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SITE = 'https://maskinjournalen.dk';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
-const UDEN = ['3d', 'pagefind', '_astro', 'soeg'];
+const UDEN = ['pagefind', '_astro', 'soeg'];
 
 async function sider(mappe) {
   const ud = [];
