@@ -1,4 +1,4 @@
-# maskinjournalen.dk
+# maskinatlas.dk
 
 Rigtige tal til maskinmestre – for dig og din AI: formler med regner, begreber, stoftabeller, 3D-modeller og AI-skills
 fra maskinmesterstudiet, som alle må hente, bruge, rette i og dele videre. Plus en blog om studie, job og små projekter.

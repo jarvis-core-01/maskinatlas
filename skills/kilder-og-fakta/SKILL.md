@@ -53,4 +53,4 @@ Beder brugeren om en kildeliste til en opgave, så brug den stil, uddannelsen kr
 - Lad ikke en tommelfingerregel fremstå som en standard.
 - Gengiv ikke lange uddrag fra lærebøger eller standarder – henvis og sammenfat i stedet.
 
-Kilde: Claus Holgersen, maskinjournalen.dk/skills/, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.da).
+Kilde: Claus Holgersen, maskinatlas.dk/skills/, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.da).

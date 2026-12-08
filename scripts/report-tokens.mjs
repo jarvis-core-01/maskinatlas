@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Indberetter denne maskines Claude Code-tokens til https://maskinjournalen.dk/api/tokens.
+// Indberetter denne maskines Claude Code-tokens til https://maskinatlas.dk/api/tokens.
 //
 // Tallene kommer fra Claude Codes lokale transcripts (~/.claude/projects/**/*.jsonl). De slettes efter
 // ca. 30 dage, så hver besked gemmes i en lokal ledger (%USERPROFILE%\.maskinjournalen\ledger.json),
@@ -13,7 +13,7 @@ import { readdirSync, readFileSync, writeFileSync, renameSync, mkdirSync, exists
 import { join } from 'node:path';
 import { homedir, hostname } from 'node:os';
 
-const URL_API = process.env.MASKINJOURNALEN_API ?? 'https://maskinjournalen.dk/api/tokens';
+const URL_API = process.env.MASKINJOURNALEN_API ?? 'https://maskinatlas.dk/api/tokens';
 const mappe = join(homedir(), '.maskinjournalen');
 const ledgerSti = join(mappe, 'ledger.json');
 const hemmelighedSti = join(mappe, 'secret.txt');

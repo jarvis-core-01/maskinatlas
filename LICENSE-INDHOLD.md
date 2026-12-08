@@ -19,7 +19,7 @@ Det gælder:
 
 Du må kopiere, ændre og dele det, også kommercielt, når du
 
-1. nævner kilden: "Claus Holgersen, maskinjournalen.dk, CC BY-SA 4.0", gerne med et link, og
+1. nævner kilden: "Claus Holgersen, maskinatlas.dk, CC BY-SA 4.0", gerne med et link, og
 2. deler dine egne ændrede versioner under samme licens.
 
 ## Undtagelser
@@ -40,7 +40,7 @@ kilden ved siden af som henvisning. Opgaverne er mine egne besvarelser.
 ## Varemærker
 
 Producent- og produktnavne (fx Grundfos NK eller Danfoss VF 2) er varemærker, der tilhører deres ejere. De er
-nævnt for at vise, hvilket datablad en model er tegnet efter. Maskinjournalen har ingen forbindelse til
+nævnt for at vise, hvilket datablad en model er tegnet efter. Maskinatlas har ingen forbindelse til
 producenterne, og CC BY-SA-licensen giver ingen ret til deres varemærker.
 
 Finder du noget, der ikke burde være her, så opret et issue, så fjerner jeg det.

@@ -16,7 +16,7 @@
     // KV-lageret "maskinjournalen-tokens" med tallene til token-tælleren.
     { "binding": "TOKENS", "id": "3f6867571183499bbc579eadbec36240" }
   ],
-  // Kontaktformularen (/kontakt/) sender mails gennem Email Routing på maskinjournalen.dk. Modtageren er Claus'
+  // Kontaktformularen (/kontakt/) sender mails gennem Email Routing på maskinatlas.dk. Modtageren er Claus'
   // godkendte adresse i hemmeligheden KONTAKT_TIL; den står ikke her, fordi repoet er offentligt.
   "send_email": [{ "name": "KONTAKT_MAIL" }],
   // Højst 3 beskeder i minuttet fra samme IP-adresse. namespace_id skal bare være unik i Cloudflare-kontoen.

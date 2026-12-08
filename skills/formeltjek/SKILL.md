@@ -77,4 +77,4 @@ Hvis det tydeligvis er en skole- eller eksamensopgave, så forklar fejlen, så b
 - Opfind ikke tabelværdier (λ, ζ, NPSHr, materialeværdier). Mangler en værdi, så sig, hvor den findes (datablad, Moody-diagram, tabel i lærebogen), eller regn med en tydeligt markeret antagelse.
 - Hvis du er usikker på, om en formel gælder i situationen, så sig det, i stedet for at afgøre det med falsk sikkerhed.
 
-Kilde: Claus Holgersen, maskinjournalen.dk/skills/, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.da).
+Kilde: Claus Holgersen, maskinatlas.dk/skills/, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.da).

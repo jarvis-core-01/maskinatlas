@@ -1,9 +1,9 @@
 ---
 name: komponentmodel
-description: Byg eller ret en 3D-model af en komponent eller maskindel til maskinjournalen.dk (siden /komponenter/ i repoet maskinjournalen). Det kan fx være en pumpe, ventil, motor, kompressor, varmeveksler, gear, leje, akseltætning, kobling, turbine eller separator. Modellen tegnes efter producentens offentlige datablad og snittegning, med alle indre dele, labels for dele og begreber uden tal og væske som strømbånd. Brug den, når brugeren beder om en model, en 3D-tegning eller en komponent til maskinjournalen. Det gælder også, når der bare står "lav en model af en skruekompressor", "læg en kuglehane ind" eller "akseltætningen ser forkert ud", og når en eksisterende komponentmodel skal rettes eller udvides. Brug den i stedet for visualize, når resultatet skal ind på maskinjournalen.
+description: Byg eller ret en 3D-model af en komponent eller maskindel til maskinatlas.dk (siden /komponenter/ i repoet maskinjournalen). Det kan fx være en pumpe, ventil, motor, kompressor, varmeveksler, gear, leje, akseltætning, kobling, turbine eller separator. Modellen tegnes efter producentens offentlige datablad og snittegning, med alle indre dele, labels for dele og begreber uden tal og væske som strømbånd. Brug den, når brugeren beder om en model, en 3D-tegning eller en komponent til Maskinatlas. Det gælder også, når der bare står "lav en model af en skruekompressor", "læg en kuglehane ind" eller "akseltætningen ser forkert ud", og når en eksisterende komponentmodel skal rettes eller udvides. Brug den i stedet for visualize, når resultatet skal ind på Maskinatlas.
 ---
 
-# Komponentmodel til maskinjournalen
+# Komponentmodel til Maskinatlas
 
 Brugeren siger, hvad der skal tegnes, og så skal modellen laves færdig uden flere spørgsmål end nødvendigt. Resultatet er:
 
@@ -229,7 +229,7 @@ Ret det, reviewet finder. Er du uenig i et fund, så skriv hvorfor.
 
 ### 10. Tjek ophavsretten før push
 
-Alt på maskinjournalen er under CC BY-SA 4.0 og skal kunne deles (se `CONTRIBUTING.md`). Gør tjekket på præcis det, der skal pushes, i et separat worktree, og gør det igen, hvis der er kommet mere til:
+Alt på Maskinatlas er under CC BY-SA 4.0 og skal kunne deles (se `CONTRIBUTING.md`). Gør tjekket på præcis det, der skal pushes, i et separat worktree, og gør det igen, hvis der er kommet mere til:
 
 1. **Kildelinket.** `kilde.url` og bilag går til producentens egen kopi. Er det en forhandlers kopi, fordi producenten ikke selv har dokumentet, så skriv det i `udgiver`. Er den linkede udgave nyere end den, målene er taget fra, så skriv det i `udgave`.
 2. **Ordtjek.** Kør ordtjekket på diffen mod kildeteksterne og databladenes tekst. Ingen 7 ord i træk må stå ordret i en kilde. Står 25 % eller mere af en teksts 4-ordsfølger i én kilde, så læs teksten: er den en omskrivning af kilden, så skriv den om med egne ord.

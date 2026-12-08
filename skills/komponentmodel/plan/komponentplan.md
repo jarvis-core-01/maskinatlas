@@ -1,4 +1,4 @@
-# Komponentplan for maskinjournalen
+# Komponentplan for Maskinatlas
 
 Komponentlisten fra undervisningsmaterialet (650 konkrete komponenter) sorteret i fire slags. Bygget med `tjek_sortering.py` ud fra `sortering.txt`; hvert navn fra listen står præcis ét sted.
 

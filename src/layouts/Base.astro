@@ -16,7 +16,7 @@ interface Props {
   fejlside?: boolean;
 }
 const { title, description = 'Rigtige tal til maskinmestre – for dig og din AI: formler, begreber, stoftabeller, 3D-modeller og AI-skills fra maskinmesterstudiet, som alle må hente og bruge.', wide = false, soegbar = true, fejlside = false } = Astro.props;
-const fullTitle = title === 'Maskinjournalen' ? title : `${title} · Maskinjournalen`;
+const fullTitle = title === 'Maskinatlas' ? title : `${title} · Maskinatlas`;
 const path = Astro.url.pathname;
 const kanonisk = new URL(path, Astro.site);
 // Billedet, LinkedIn, Messenger og andre viser, når et link deles (Open Graph). Lavet ud fra forsidens overskrift.
@@ -47,7 +47,7 @@ const nav = [
     <link rel="license" href={licens} />
     <title>{fullTitle}</title>
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Maskinjournalen" />
+    <meta property="og:site_name" content="Maskinatlas" />
     <meta property="og:locale" content="da_DK" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -55,7 +55,7 @@ const nav = [
     <meta property="og:image" content={delingsbillede} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Maskinjournalen: Rigtige tal til maskinmestre, for dig og din AI" />
+    <meta property="og:image:alt" content="Maskinatlas: Rigtige tal til maskinmestre, for dig og din AI" />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline set:html={temaScript} />
     <script is:inline>document.documentElement.classList.add('js');</script>
@@ -63,12 +63,12 @@ const nav = [
         Tokenet er offentligt; det står i HTML'en på hver side. Sitet står til "JS Snippet installation" i Cloudflare,
         fordi den automatiske indsætning ikke virker for sider, som en Worker serverer. Kun i det byggede site. */}
     {import.meta.env.PROD && (
-      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "392cb7ea957545b7bd662a812394a937"}'></script>
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15e8d56866ff490ca9c2b55aff1f3d85"}'></script>
     )}
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">Maskinjournalen</a>
+      <a class="brand" href="/">Maskinatlas</a>
       <div class="header-knapper">
         <button class="tema-knap" type="button" aria-label="Lyst tema" aria-pressed="false" title="Skift mellem lyst og mørkt tema">
           <svg class="ikon-maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
@@ -88,7 +88,7 @@ const nav = [
       <slot />
     </main>
     <footer class="site-footer">
-      Claus Holgersen · maskinjournalen.dk · <a href={kontakt}>Kontakt</a>{githubOffentlig && <> · <a href={github}>GitHub</a></>} · <a href="/om/#statistik">Statistik uden cookies</a><br />
+      Claus Holgersen · maskinatlas.dk · <a href={kontakt}>Kontakt</a>{githubOffentlig && <> · <a href={github}>GitHub</a></>} · <a href="/om/#statistik">Statistik uden cookies</a><br />
       Indholdet må bruges og deles under <a href={licens} rel="license">CC BY-SA 4.0</a> (undtagen portrætfotoet),
       koden under MIT-licensen.
     </footer>

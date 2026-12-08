@@ -104,7 +104,7 @@ async function indberet(req: Request, env: Env): Promise<Response> {
 
 // Kontaktformularen. Afsenderen er en adresse på domænet, så Email Routing kan sende mailen; svar går til den
 // besøgendes mail (replyTo), hvis den er skrevet. Intet gemmes: beskeden findes kun i Claus' indbakke bagefter.
-const FRA = { email: 'kontakt@maskinjournalen.dk', name: 'Maskinjournalen' };
+const FRA = { email: 'kontakt@maskinatlas.dk', name: 'Maskinatlas' };
 const MAKS = { besked: 5000, navn: 100, mail: 254, side: 200 };
 const MAIL = /^[^\s@<>()[\]",;:\\]+@[^\s@<>()[\]",;:\\]+\.[^\s@<>()[\]",;:\\]+$/;
 // En sti på sitet. Ikke //, som browseren læser som en adresse på et andet site.
@@ -117,7 +117,7 @@ async function kontakt(req: Request, env: Env): Promise<Response> {
   if (!env.KONTAKT_MAIL || !env.KONTAKT_TIL) return json({ error: 'Kontaktformularen er ikke sat op endnu.' }, 503);
   // Kun formularen på sitet selv. Browsere sætter Origin, så andre sider ikke kan sende beskeder gennem den.
   const origin = req.headers.get('origin');
-  if (origin && origin !== new URL(req.url).origin) return json({ error: 'Beskeder kan kun sendes fra maskinjournalen.dk.' }, 403);
+  if (origin && origin !== new URL(req.url).origin) return json({ error: 'Beskeder kan kun sendes fra maskinatlas.dk.' }, 403);
   if (Number(req.headers.get('content-length') ?? 0) > 20_000) return json({ error: 'Beskeden er for lang.' }, 413);
   if (env.KONTAKT_GRAENSE) {
     const { success } = await env.KONTAKT_GRAENSE.limit({ key: req.headers.get('cf-connecting-ip') ?? 'ukendt' });
@@ -148,10 +148,10 @@ async function kontakt(req: Request, env: Env): Promise<Response> {
   if (navn.length > MAKS.navn) return json({ error: `Navnet må højst være ${MAKS.navn} tegn.` }, 400);
   if (mail && (mail.length > MAKS.mail || !MAIL.test(mail))) return json({ error: 'Mailadressen ser forkert ud.' }, 400);
   // Siden, man kom fra (sat af linket i sidefoden). Er den ikke en sti på sitet, kommer den ikke med.
-  const fraSide = side.length <= MAKS.side && SIDE.test(side) ? `https://maskinjournalen.dk${side}` : '';
+  const fraSide = side.length <= MAKS.side && SIDE.test(side) ? `https://maskinatlas.dk${side}` : '';
 
   const tekst = [
-    'Ny besked fra kontaktformularen på maskinjournalen.dk.',
+    'Ny besked fra kontaktformularen på maskinatlas.dk.',
     '',
     `Navn: ${navn || 'ikke skrevet'}`,
     `Mail: ${mail || 'ikke skrevet, så du kan ikke svare på beskeden'}`,
@@ -166,7 +166,7 @@ async function kontakt(req: Request, env: Env): Promise<Response> {
     await env.KONTAKT_MAIL.send({
       to: env.KONTAKT_TIL,
       from: FRA,
-      subject: `Maskinjournalen: besked fra ${navn || 'en besøgende'}`,
+      subject: `Maskinatlas: besked fra ${navn || 'en besøgende'}`,
       text: tekst,
       ...(mail ? { replyTo: mail } : {}),
     });

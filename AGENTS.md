@@ -1,6 +1,6 @@
 # Til AI-agenter
 
-Repoet bag maskinjournalen.dk: formler, begreber, stoftabeller, 3D-modeller og AI-skills fra maskinmesterstudiet,
+Repoet bag maskinatlas.dk: formler, begreber, stoftabeller, 3D-modeller og AI-skills fra maskinmesterstudiet,
 bygget med Astro. Indholdet er under CC BY-SA 4.0, koden under MIT.
 
 ## Regler

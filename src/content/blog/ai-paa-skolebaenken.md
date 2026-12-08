@@ -1,6 +1,6 @@
 ---
 title: AI på skolebænken
-description: Fire udfordringer, som AI giver uddannelserne, og hvordan Maskinjournalen prøver at gøre dem mindre. Set fra stolen som maskinmesterstuderende.
+description: Fire udfordringer, som AI giver uddannelserne, og hvordan Maskinatlas prøver at gøre dem mindre. Set fra stolen som maskinmesterstuderende.
 date: 2026-12-08
 draft: false
 ---
@@ -45,9 +45,9 @@ I klassen bruger nogle AI til alt, mens andre har opgivet den, fordi den finder 
 vi skal passe på. Men der er langt fra "pas på" til en fast måde at arbejde på, hvor man kan se, hvad der er tjekket,
 og hvad der ikke er.
 
-## Mit bud: Maskinjournalen
+## Mit bud: Maskinatlas
 
-Maskinjournalen løser ikke de fire problemer. Men den er bygget til at gøre dem mindre, og her er, hvad den gør ved
+Maskinatlas løser ikke de fire problemer. Men det er bygget til at gøre dem mindre, og her er, hvad det gør ved
 hvert af dem.
 
 1. **En AI, der viser, hvor sikker den er.** Skill'en [Kilder og fakta](/skills/) får AI'en til at skelne mellem
@@ -66,7 +66,7 @@ hvert af dem.
 
 ## Hvad siden ikke løser
 
-Maskinjournalen afgør ikke, hvordan skolerne skal holde eksamen, når en AI kan skrive opgaven. Det er skolernes
+Maskinatlas afgør ikke, hvordan skolerne skal holde eksamen, når en AI kan skrive opgaven. Det er skolernes
 opgave, og den er svær. Siden erstatter heller ikke lærebogen eller underviseren. Det er én studerendes materiale, og
 fejl kan snige sig ind. Derfor er det hele åbent: finder du en fejl, kan du se den, rette den og dele rettelsen.
 

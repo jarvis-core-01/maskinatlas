@@ -1,4 +1,4 @@
-# Bidrag til Maskinjournalen
+# Bidrag til Maskinatlas
 
 Tak, fordi du vil hjælpe. En fejl i en formel, et bedre eksempel, en ny komponent eller en ny skill er alt sammen
 velkomment.
@@ -72,7 +72,7 @@ Dansk, korte sætninger og decimalkomma. Fagene skrives med samme navn som i `sr
 ## AI må gerne hjælpe
 
 Du må gerne bruge AI til dit bidrag, men du står selv inde for det, du sender: tjek tallene, kend kilden, og læg ikke
-andres materiale ind i AI'en. Se de tre regler på [maskinjournalen.dk/skills/](https://maskinjournalen.dk/skills/).
+andres materiale ind i AI'en. Se de tre regler på [maskinatlas.dk/skills/](https://maskinatlas.dk/skills/).
 
 ## Licens på dit bidrag
 
