@@ -218,6 +218,10 @@ export const begrebTex: Record<string, { f: string; tex: string }> = {
     f: "MTBF = t_drift / n_f   ·   λ_f = 1 / MTBF",
     tex: String.raw`\mathrm{MTBF} = \frac{t_{\mathrm{drift}}}{n_{\mathrm{f}}} \qquad \lambda_{\mathrm{f}} = \frac{1}{\mathrm{MTBF}}`,
   },
+  "mttr": {
+    f: "MTTR = t_rep / n_f",
+    tex: String.raw`\mathrm{MTTR} = \frac{t_{\mathrm{rep}}}{n_{\mathrm{f}}}`,
+  },
   "tilgaengelighed": {
     f: "A = MTBF / (MTBF + MTTR)",
     tex: String.raw`A = \frac{\mathrm{MTBF}}{\mathrm{MTBF} + \mathrm{MTTR}}`,

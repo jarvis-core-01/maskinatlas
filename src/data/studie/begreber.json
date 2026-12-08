@@ -1172,7 +1172,7 @@
   {
    "id": "energitab",
    "kat": "Motor og drift",
-   "t": "Energitab i kabler",
+   "t": "Ledningstab (energitab i kabler)",
    "kort": "varme der går tabt i lederen",
    "d": "Strømmen opvarmer lederens modstand. Tabet vokser med strømmen i anden, så et større tværsnit kan betale sig ved lang driftstid.",
    "f": "P_tab = 3 · I² · R   ·   E = P_tab · t",
@@ -1918,12 +1918,13 @@
   {
    "id": "styremaskine",
    "kat": "Styremaskine",
-   "t": "Styremaskinetest (SOLAS)",
-   "kort": "35° til 30° modsat side på 28 s",
-   "d": "SOLAS kræver, at hovedstyremaskinen kan dreje roret fra 35° til den ene side til 30° til den anden side på højst 28 s. Tiden måles og sammenlignes gennem skibets levetid – en stigende tid er tegn på slid eller lækage.",
-   "u": "s",
+   "t": "Styremaskine",
+   "kort": "hydraulisk drev af roret",
+   "d": "Styremaskinen drejer roret hydraulisk. I en ram-type skubber hydrauliske stempler til et kryds (rorkvadrant) på rorstammen; i en drejevingemaskine (rotary vane) drejer olien vinger i et hus på rorstammen direkte. Der skal være to uafhængige pumpesystemer, så roret kan bruges, hvis det ene svigter. SOLAS kræver, at hovedstyremaskinen kan lægge roret over fra 35° i den ene side til 30° i den anden side på højst 28 s. Tiden måles og sammenlignes gennem skibets levetid – en stigende tid er tegn på slid eller lækage.",
    "se": [
-    "lakage"
+    "lakage",
+    "hydpumpe",
+    "akkumulator"
    ]
   },
   {
@@ -1953,9 +1954,9 @@
   {
    "id": "trykluftlaek",
    "kat": "Pneumatik",
-   "t": "Lækage i trykluftanlæg",
-   "kort": "stigende driftstimer på kompressoren",
-   "d": "Lækager er det største tab i trykluftanlæg. Tegn: kompressoren kører flere timer eller oftere. Findes med lækagesøgespray eller ultralyd – start ved koblinger, samlinger og slanger i bevægelse. Mængden kan måles med beholdermetoden.",
+   "t": "Lækagetab i trykluftanlæg",
+   "kort": "luft, der siver ud og koster energi",
+   "d": "Utætheder er typisk den største energisluger i et trykluftanlæg. De viser sig ved, at kompressoren kører flere timer eller starter oftere end før. De findes med lækagesøgespray eller en ultralydsdetektor, og typiske steder er lynkoblinger, gevindsamlinger og slanger på maskiner, der flytter sig. Den samlede lækage kan måles med beholdermetoden: trykfaldet i beholderen over en kendt tid, mens kompressoren står, og forbrugerne er lukket.",
    "f": "q_L = V · (p_1 − p_2) / (p_a · t)",
    "se": [
     "normalliter",
@@ -2375,15 +2376,33 @@
   {
    "id": "mtbf",
    "kat": "Strategi og pålidelighed",
-   "t": "MTBF, MTTR og MWT",
+   "t": "MTBF",
    "s": "MTBF",
-   "kort": "drifts-, reparations- og ventetid",
-   "d": "MTBF (mean time between failures) er den gennemsnitlige driftstid mellem fejl – høj MTBF = høj pålidelighed. MTTR (mean time to repair) er tiden til fejlfinding og reparation. MWT (mean waiting time) er ventetid på dele og folk. Kendes fejlen på forhånd, falder MTTR og MWT.",
+   "kort": "gennemsnitlig driftstid mellem fejl",
+   "d": "Den gennemsnitlige driftstid mellem to fejl (mean time between failures) for udstyr, der repareres og sættes i drift igen. Jo højere MTBF, jo mere pålideligt er udstyret, og den omvendte værdi er fejlraten.",
    "f": "MTBF = t_drift / n_f   ·   λ_f = 1 / MTBF",
    "u": "h",
    "se": [
+    "mttr",
     "tilgaengelighed",
-    "paalidelighed"
+    "paalidelighed",
+    "mttf"
+   ]
+  },
+  {
+   "id": "mttr",
+   "kat": "Strategi og pålidelighed",
+   "t": "MTTR og MWT",
+   "s": "MTTR",
+   "kort": "reparations- og ventetid",
+   "d": "MTTR (mean time to repair) er den gennemsnitlige tid, det tager at finde fejlen, reparere og afprøve, til udstyret kører igen. MWT (mean waiting time) er tiden, der går med at vente på reservedele, værktøj eller folk, før arbejdet kan begynde. Begge bliver kortere, når fejlen er kendt på forhånd, og delene ligger klar.",
+   "f": "MTTR = t_rep / n_f",
+   "u": "h",
+   "se": [
+    "mtbf",
+    "tilgaengelighed",
+    "nedetid",
+    "vedligeholdsevne"
    ]
   },
   {
@@ -2397,6 +2416,7 @@
    "u": "%",
    "se": [
     "mtbf",
+    "mttr",
     "oee"
    ]
   },
@@ -2447,7 +2467,8 @@
    "u": "h, kr",
    "se": [
     "tilgaengelighed",
-    "mtbf"
+    "mtbf",
+    "mttr"
    ]
   },
   {
@@ -2601,17 +2622,31 @@
    "d": "En spole med vekselstrøm inducerer hvirvelstrømme i et elektrisk ledende materiale. En revne eller korrosion ændrer strømmene og dermed spolens impedans. Meget følsom for overfladefejl, fx i varmevekslerrør.",
    "se": [
     "nde",
-    "penetrant"
+    "penetrant",
+    "magnetpulver"
    ]
   },
   {
    "id": "penetrant",
    "kat": "Tilstandskontrol (NDE)",
-   "t": "Væskepenetrant og magnetpulver",
+   "t": "Væskepenetrant",
    "kort": "synliggør revner i overfladen",
-   "d": "Penetrant: rengør, påfør indtrængningsvæske (vent indtrængningstiden – længere under 15 °C), fjern overskud, påfør fremkalder – revner og porer tegner sig. Magnetpulver: emnet magnetiseres, og jernpulver samles ved revner i og lige under overfladen (kun magnetiske materialer).",
+   "d": "Gør revner og porer, der går ud til overfladen, synlige. Emnet rengøres, indtrængningsvæsken påføres og får lov at virke i indtrængningstiden, som er længere under 15 °C, overskuddet fjernes, og en fremkalder trækker væsken op af fejlene, så de tegner sig. Kan bruges på de fleste materialer, der ikke er porøse, også ikke-magnetiske.",
    "se": [
     "nde",
+    "magnetpulver",
+    "hvirvelstrom"
+   ]
+  },
+  {
+   "id": "magnetpulver",
+   "kat": "Tilstandskontrol (NDE)",
+   "t": "Magnetpulverprøvning",
+   "kort": "revner i magnetiske materialer",
+   "d": "Emnet magnetiseres, og der påføres fint jernpulver, tørt eller i en væske. Hvor en revne i eller lige under overfladen bryder feltet, slipper en del af det ud, og pulveret samles langs revnen. Metoden virker kun på ferromagnetiske materialer som almindeligt stål, ikke på aluminium eller austenitisk rustfrit stål, og revner ses bedst, når de ligger på tværs af feltet.",
+   "se": [
+    "nde",
+    "penetrant",
     "hvirvelstrom"
    ]
   },
@@ -11490,18 +11525,6 @@
    ]
   },
   {
-   "id": "styremaskine-typer",
-   "kat": "Styremaskine",
-   "t": "Styremaskine (ram-type og drejevinge)",
-   "kort": "hydraulisk drev af roret",
-   "d": "En ram-type styremaskine har hydrauliske stempler, der skubber til et kryds (rorkvadrant) på rorstammen. En drejevingemaskine (rotary vane) har vinger i et hus på rorstammen, som olien drejer direkte. Der skal være to uafhængige pumpesystemer, så roret kan bruges, hvis det ene svigter.",
-   "se": [
-    "styremaskine",
-    "hydpumpe",
-    "akkumulator"
-   ]
-  },
-  {
    "id": "kraftmoment",
    "kat": "Statik og styrke",
    "t": "Kraftmoment og kraftpar",
@@ -11878,7 +11901,7 @@
    "kort": "hvor let udstyret er at vedligeholde",
    "d": "Udstyrets evne til at blive vedligeholdt og repareret hurtigt med de ressourcer, der er til rådighed. Den afhænger af konstruktionen, adgangen, standardiserede reservedele og dokumentation. God vedligeholdsevne giver kort MTTR.",
    "se": [
-    "mtbf",
+    "mttr",
     "tilgaengelighed"
    ]
   },

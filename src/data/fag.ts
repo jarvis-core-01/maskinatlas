@@ -165,12 +165,12 @@ const tm: FagData[] = [
       {
         titel: 'Dynamiske NDE-metoder og vedligeholdsstrategi',
         formler: ['vd-acc', 'vd-vfa', 'vd-crest', 'dy-rms', 'vd-1x', 'vd-bpfo', 'vd-bpfi', 'vd-bsf', 'vd-ftf', 'vd-gmf', 'vd-bpf', 'dy-centri', 'dy-ubalance', 'dy-egen', 'dy-kritisk', 'vd-interval', 'vd-mtbf', 'vd-tilg', 'vd-oee'],
-        begreber: ['vibration', 'frekvensanalyse', 'envelope', 'lejefrekvens', 'crest', 'ubalance', 'opretning', 'resonans', 'vedligehold', 'tilstandsbaseret', 'pf', 'mtbf', 'tilgaengelighed', 'oee'],
+        begreber: ['vibration', 'frekvensanalyse', 'envelope', 'lejefrekvens', 'crest', 'ubalance', 'opretning', 'resonans', 'vedligehold', 'tilstandsbaseret', 'pf', 'mtbf', 'mttr', 'tilgaengelighed', 'oee'],
       },
       {
         titel: 'Statiske NDE-metoder og vedligeholdsstrategi',
         formler: ['vd-termo', 'vd-termolast', 'vd-ultralyd', 'vd-visk', 'vd-R', 'vd-rpn', 'vd-risiko', 'vd-nedetid'],
-        begreber: ['nde', 'termografi', 'ultralyd', 'hvirvelstrom', 'penetrant', 'endoskopi', 'korrigerende', 'forebyggende', 'paalidelighed', 'fmea', 'nedetid'],
+        begreber: ['nde', 'termografi', 'ultralyd', 'hvirvelstrom', 'penetrant', 'magnetpulver', 'endoskopi', 'korrigerende', 'forebyggende', 'paalidelighed', 'fmea', 'nedetid'],
       },
     ],
   },
