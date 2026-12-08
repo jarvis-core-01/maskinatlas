@@ -88,7 +88,7 @@ export const roegroerskedel: Komponent = {
   fag: 'Anlæg til energiforsyning',
   kilde: {
     titel: 'Vitomax 200-HS, Typ M73A (Datenblatt)',
-    udgiver: 'Viessmann',
+    udgiver: 'Viessmann (hentet fra den slovakiske forhandler Atria; databladet er ikke fundet på Viessmanns egne sider)',
     udgave: '5811 534, 8/2011',
     url: 'https://atria.sk/user/documents/navody-cenniky/Viesmann/prospekty/vitomax%20200-hs.pdf',
     model: 'Vitomax 200-HS størrelse 1 (den mindste), tilladt driftstryk 10 bar',
