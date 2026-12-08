@@ -55,7 +55,7 @@ export const skivebremse: Komponent = {
     ],
     antaget: [
       'Fjedrene, stemplet og husets indre er antaget; tegningen viser kun det ydre. Stempelhovedet og stangen er valgt, så ringarealet mellem dem er katalogets stempelareal',
-      'Bremsen er tegnet lodret under skiven; på tegningen hælder den femten grader',
+      'Bremsen er tegnet lodret under skiven; på tegningen hælder den lidt',
       'Skivens diameter og tykkelse er valgt; luftspalten er tegnet større end i virkeligheden, så den kan ses',
     ],
     stykliste: 'Tegningen og katalogets tekniske data',

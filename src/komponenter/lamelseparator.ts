@@ -1,8 +1,8 @@
 // Lamelseparator GAP LC60 Lamella Clarifier, tegnet efter GAP Groups tekniske datablad (EPSS001): de to måltegninger
 // (længde, bredde, højde, den bredere top med renderne, tanken, udløbskammeret med skrå bund, den runde slamtragt,
 // stellet, indløb med bøjning, udløb, slamudtag og prøveudtag) og tabellerne (driftsvandstand, bundfældningsareal,
-// slamkapacitet, porte, dobbelt overløbsrende med justerbart savtakket overløb, løftepunkter). Princippet (vandet stiger
-// mellem skrå plader, slammet glider ned i tragten, det klarede vand løber over i render) er fra Sulzers brochure.
+// slamkapacitet, porte, dobbelt overløbsrende med justerbart savtakket overløb, løftepunkter). Hvordan en lamelseparator
+// virker, er fra Sulzers brochure.
 // Pladerne, indløbskammeret og målene inde i tanken er antaget; pladerne er tegnet færre og med større afstand end i
 // virkeligheden. Tragtens keglevolumen er af samme størrelse som slamkapaciteten.
 // x er langs anlægget (indløbet i −x), y er op, z er på tværs. Anlægget er skåret i halve langs midten (z > 0 er væk).
@@ -40,7 +40,7 @@ const X_MIDT = 1330; // anlægget centreres om denne x
 export const lamelseparator: Komponent = {
   id: 'lamelseparator',
   titel: 'Lamelseparator',
-  beskrivelse: 'Lamelseparator (lamelklaringsanlæg), skåret i halve langs midten: det urensede vand ledes ned under en pakke skrå plader og stiger op mellem dem. Partiklerne synker ned på pladerne og glider ned i slamtragten, mens det klarede vand løber over et savtakket overløb til renderne og ud.',
+  beskrivelse: 'Lamelseparator (lamelklaringsanlæg), skåret i halve langs midten: en pakke skrå plader giver et stort bundfældningsareal i en lille tank. Partiklerne lægger sig på pladerne og samles i slamtragten nederst, og det rensede vand tages af foroven over et savtakket overløb.',
   fag: 'Miljøteknik og renseanlæg',
   kilde: {
     titel: 'Technical Datasheet, LC60 Lamella Clarifier',
@@ -64,7 +64,7 @@ export const lamelseparator: Komponent = {
         udgiver: 'Sulzer',
         udgave: 'E10800 en 6.2026',
         url: 'https://www.sulzer.com/-/media/files/products/screening_sedimentation_and_filtration_solutions/brochures/lamella_settler_e10800.pdf',
-        brugtTil: 'Princippet: vandet stiger mellem de skrå plader, slammet glider ned i tragten og fortykkes, og det klarede vand løber fra pladernes top til render og udløb',
+        brugtTil: 'Hvordan en lamelseparator virker: vandets vej gennem pladepakken og slamudtaget',
       },
     ],
   },
@@ -83,9 +83,9 @@ export const lamelseparator: Komponent = {
     { id: 'ls_tank', lag: 'dele', gruppe: 'Vand', navn: 'Tank', def: 'Tanken bærer pladepakken. Et skot ved indløbet leder vandet ned under pladerne, så det ikke løber direkte til overløbet.' },
     { id: 'ls_indloeb', lag: 'dele', gruppe: 'Vand', navn: 'Indløb', def: 'Det urensede vand kommer ind i indløbskammeret i tankens ende, ofte efter at der er tilsat fældningsmiddel.' },
     { id: 'ls_plader', lag: 'dele', gruppe: 'Vand', navn: 'Lamelplader', def: 'De skrå plader giver et stort bundfældningsareal på lidt plads: en partikel skal kun synke et kort stykke, før den rammer en plade, og så glider den ned.' },
-    { id: 'ls_rende', lag: 'dele', gruppe: 'Vand', navn: 'Overløbsrender', def: 'Det klarede vand løber over de savtakkede kanter til en rende i hver side. Kanten kan justeres, så små forskelle i niveau udlignes, og vandet løber jævnt over hele længden.' },
+    { id: 'ls_rende', lag: 'dele', gruppe: 'Vand', navn: 'Overløbsrender', def: 'Det klarede vand løber over de savtakkede kanter til en rende i hver side. Overløbskanterne er justerbare, så de kan stilles i samme højde hele vejen, og vandet fordeler sig ens.' },
     { id: 'ls_udloeb', lag: 'dele', gruppe: 'Vand', navn: 'Udløb', def: 'Renderne løber til udløbskammeret i enden, og derfra går det klarede vand ud.' },
-    { id: 'ls_tragt', lag: 'dele', gruppe: 'Slam og stel', navn: 'Slamtragt', def: 'Slammet glider ned i den kegleformede tragt og bliver tykkere, før det tømmes.' },
+    { id: 'ls_tragt', lag: 'dele', gruppe: 'Slam og stel', navn: 'Slamtragt', def: 'Den kegleformede bund samler slammet, så det kan tappes af som et tykkere slam.' },
     { id: 'ls_slam', lag: 'dele', gruppe: 'Slam og stel', navn: 'Slamudtag', def: 'I bunden af tragten tages slammet ud, fx med en slampumpe.' },
     { id: 'ls_proeve', lag: 'dele', gruppe: 'Slam og stel', navn: 'Prøveudtag', def: 'Prøvehaner i forskellige højder, så man kan se, hvor højt slammet står, og hvor tykt det er.' },
     { id: 'ls_stel', lag: 'dele', gruppe: 'Slam og stel', navn: 'Stel', def: 'Stellet bærer tank og tragt og har løftepunkter, så anlægget kan flyttes som én enhed.' },

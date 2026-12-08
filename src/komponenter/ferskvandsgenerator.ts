@@ -88,7 +88,7 @@ export const ferskvandsgenerator: Komponent = {
     { id: 'fg_tryk', lag: 'dele', gruppe: 'Pladeveksler', navn: 'Trykplade', def: 'Trykpladen hænger på bæreskinnen og trækkes ind mod pladerne af spændeboltene.' },
     { id: 'fg_plader', lag: 'dele', gruppe: 'Pladeveksler', navn: 'Plader', def: 'Pladerne er af titan, som tåler havvand. Hver anden kanal fører havvand og damp, hver anden varmt kølevand eller kølende havvand. Pakningerne er ikke limet.' },
     { id: 'fg_fordamp', lag: 'dele', gruppe: 'Pladeveksler', navn: 'Fordamperdel', def: 'Nederst varmer motorens kølevand havvandet, så en del af det koger. Det sker ved lav temperatur, fordi der er vakuum.' },
-    { id: 'fg_separ', lag: 'dele', gruppe: 'Pladeveksler', navn: 'Separatordel', def: 'I midten rammer dråber af saltvand pladernes riller og falder tilbage, så kun ren damp går videre op.' },
+    { id: 'fg_separ', lag: 'dele', gruppe: 'Pladeveksler', navn: 'Separatordel', def: 'Pladepakkens midterste del er dråbefang: dampen skal skifte retning mellem rillerne, og de saltholdige dråber, den river med sig, bliver hængende og løber tilbage.' },
     { id: 'fg_kond', lag: 'dele', gruppe: 'Pladeveksler', navn: 'Kondensatordel', def: 'Øverst køler havvand dampen, så den fortættes til ferskvand.' },
     { id: 'fg_skinne', lag: 'dele', gruppe: 'Pladeveksler', navn: 'Bæreskinner', def: 'Pladerne og trykpladen hænger i den øverste skinne og styres af den nederste.' },
     { id: 'fg_bolte', lag: 'dele', gruppe: 'Pladeveksler', navn: 'Spændebolte', def: 'Spændeboltene holder pakken samlet. Plastrørene beskytter gevindet.' },
@@ -98,7 +98,7 @@ export const ferskvandsgenerator: Komponent = {
     { id: 'fg_tilslut', lag: 'dele', gruppe: 'Udstyr', navn: 'Tilslutninger', def: 'Havvand ind og ud, varmt kølevand ind og ud, og ferskvand ud sidder som flanger på stativpladen.' },
     { id: 'fg_foede', lag: 'tryk', navn: 'Havvand, damp og ferskvand', def: 'Havvandet koger i fordamperen, dampen stiger op gennem separatoren og fortættes til ferskvand i kondensatoren.' },
     { id: 'fg_varme', lag: 'tryk', navn: 'Varmt kølevand', def: 'Motorens varme kølevand afgiver varme i fordamperen og går lidt koldere tilbage til motoren.' },
-    { id: 'fg_kulde', lag: 'tryk', navn: 'Kølende havvand', def: 'Havvand køler kondensatoren og bruges bagefter som drivvand og fødevand.' },
+    { id: 'fg_kulde', lag: 'tryk', navn: 'Kølende havvand', def: 'Havvandet optager varmen fra dampen i kondensatoren og er derefter forvarmet; en del driver ejektoren, og en del bliver fødevand til fordampningen.' },
     { id: 'fg_lage', lag: 'tryk', navn: 'Saltlage og luft', def: 'Det, der ikke koger, samles som saltlage og suges ud af ejektoren sammen med luft.' },
   ],
   byg(T): Model {

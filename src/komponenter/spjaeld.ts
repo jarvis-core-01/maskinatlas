@@ -72,7 +72,7 @@ export const spjaeld: Komponent = {
     { id: 'spj_stop', lag: 'dele', gruppe: 'Spjæld', navn: 'Anslag', def: 'Vinkelprofiler med tætning foroven og forneden, som det øverste og nederste blad lukker imod.' },
     { id: 'spj_aksel', lag: 'dele', gruppe: 'Spjæld', navn: 'Bladaksel', def: 'Hvert blad sidder på en aksel. Et hak i akselenden viser, hvordan bladet står.' },
     { id: 'spj_led', lag: 'dele', gruppe: 'Spjæld', navn: 'Stangsystem', def: 'Udenfor rammen sidder en arm på hver aksel. En koblingsstang forbinder armene på de blade, der drejer samme vej.' },
-    { id: 'spj_tvaer', lag: 'dele', gruppe: 'Spjæld', navn: 'Tværled', def: 'Tværleddet forbinder drivbladets arm med nabobladets, så de to grupper af blade drejer hver sin vej. Bladene lukker derfor med forskellig fart, og det gør spjældet tættere.' },
+    { id: 'spj_tvaer', lag: 'dele', gruppe: 'Spjæld', navn: 'Tværled', def: 'Tværleddet kobler drivbladets arm til nabobladets, så naboblade drejer hver sin vej, når drivakslen drejes (modløbende blade).' },
     { id: 'spj_motor', lag: 'dele', gruppe: 'Spjæld', navn: 'Spjældmotor', def: 'Motoren på drivakslen åbner og lukker spjældet, eller stiller det i en mellemstilling, når luftmængden skal reguleres.' },
     { id: 'spj_luft', lag: 'tryk', navn: 'Luftstrøm', def: 'Luften strømmer mellem bladene. Jo mere spjældet er åbent, jo mindre er trykfaldet, og jo mere luft kommer der igennem.' },
   ],
