@@ -1,11 +1,15 @@
 // Slår labels op i begrebsordbogen ved build, så navn, symbol, enhed og definition altid er de samme som på
-// /begreber/.
-import { begrebById, begrebHref } from '../lib/studie';
+// /begreber/. Hvert label får også de formler, det indgår i (fra komponentens formelLabels).
+import { begrebById, begrebHref, formelById } from '../lib/studie';
 import { prosa } from '../lib/prosa';
-import type { Label } from './typer';
+import type { Komponent, Label } from './typer';
 import type { VistLabel } from './viser';
 
-export function visteLabels(id: string, labels: Label[]): VistLabel[] {
+export function visteLabels(id: string, labels: Label[], formelLabels: Komponent['formelLabels'] = {}): VistLabel[] {
+  const formlerFor = (lid: string) =>
+    Object.entries(formelLabels)
+      .filter(([, symboler]) => Object.values(symboler).flat().includes(lid))
+      .map(([fid]) => ({ id: fid, navn: prosa(formelById.get(fid)!.n) }));
   return labels.map((l) => {
     const b = l.begreb ? begrebById.get(l.begreb) : undefined;
     if (l.begreb && !b) throw new Error(`${id}: label "${l.id}" peger på ukendt begreb "${l.begreb}"`);
@@ -25,6 +29,7 @@ export function visteLabels(id: string, labels: Label[]): VistLabel[] {
       def: prosa(def),
       link,
       linkTekst,
+      formler: formlerFor(l.id),
     };
   });
 }

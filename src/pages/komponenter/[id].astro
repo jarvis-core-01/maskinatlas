@@ -1,12 +1,15 @@
 ---
 // Én side pr. komponent. Labels slås op i begrebsordbogen her ved build, så navn, symbol, enhed og definition
 // altid er de samme som på /begreber/. Før siderne bygges, tjekker tjek.ts alle komponenter og stopper bygget ved fejl.
+import katex from 'katex';
 import Base from '../../layouts/Base.astro';
 import { komponenter } from '../../komponenter';
 import { LAG, type Lag } from '../../komponenter/typer';
-import type { VistLabel } from '../../komponenter/viser';
+import type { VistFormel, VistLabel } from '../../komponenter/viser';
 import type { Komponent } from '../../komponenter/typer';
-import { omraader } from '../../lib/studie';
+import { omraader, formelById, formelHref } from '../../lib/studie';
+import { formelTex, nameTex } from '../../lib/formel';
+import { prosa } from '../../lib/prosa';
 import { fagHref } from '../../data/fag';
 import { tjekAlle } from '../../komponenter/tjek';
 import { visteLabels } from '../../komponenter/visteLabels';
@@ -18,7 +21,29 @@ export function getStaticPaths() {
 }
 const { k } = Astro.props as { k: Komponent };
 
-const labels: VistLabel[] = visteLabels(k.id, k.labels);
+const labels: VistLabel[] = visteLabels(k.id, k.labels, k.formelLabels);
+// Formler på modellen (?formel=id): en boks pr. formel, der er skjult, til siden åbnes med formlens id. Symbolerne i
+// boksen står ud for de labels, de sidder ved; de andre står under "Ikke vist på modellen".
+const tex = (s: string, display = false) => katex.renderToString(s, { displayMode: display, throwOnError: true, strict: 'ignore' });
+const labelNavn = new Map(labels.map((l) => [l.id, l.navn]));
+const formelBokse = Object.entries(k.formelLabels ?? {}).map(([fid, symboler]) => {
+  const f = formelById.get(fid)!;
+  const rækker = Object.entries(f.v).map(([s, [navn]]) => ({ tex: tex(nameTex(s)), navn: prosa(navn), labels: [symboler[s] ?? []].flat() }));
+  // label-id → formlens symboler for den størrelse, fx "q₁, q₂", til teksten på labelet
+  const paaLabel: Record<string, string> = {};
+  for (const [s, ls] of Object.entries(symboler)) {
+    for (const l of [ls].flat()) paaLabel[l] = paaLabel[l] ? `${paaLabel[l]}, ${tex(nameTex(s))}` : tex(nameTex(s));
+  }
+  return {
+    id: fid,
+    navn: prosa(f.n),
+    tex: tex(formelTex(f.eq), true),
+    href: formelHref(fid),
+    med: rækker.filter((r) => r.labels.length > 0),
+    uden: rækker.filter((r) => r.labels.length === 0),
+    vist: { symboler: paaLabel } satisfies VistFormel,
+  };
+});
 const kk = k.kilde;
 if (k.formler && !omraader.some((o) => `/formler/${o.id}/` === k.formler)) throw new Error(`${k.id}: ukendt formelside ${k.formler}`);
 const lag = Object.entries(LAG) as [Lag, string][];
@@ -39,7 +64,7 @@ const tekstLag = lag
 const andre = komponenter.filter((x) => x.fag === k.fag && x.id !== k.id);
 ---
 <Base title={k.titel} description={k.beskrivelse} wide>
-  <div class="komp" data-id={k.id} data-labels={JSON.stringify(labels)}>
+  <div class="komp" data-id={k.id} data-labels={JSON.stringify(labels)} data-formler={JSON.stringify(Object.fromEntries(formelBokse.map((b) => [b.id, b.vist])))}>
     <div class="model-bar">
       <h1>{k.titel}</h1>
       <div class="komp-knapper" role="group" aria-label="Vis begreber">
@@ -60,8 +85,34 @@ const andre = komponenter.filter((x) => x.fag === k.fag && x.id !== k.id);
         <div class="komp-labels"></div>
       </div>
       <aside class="komp-side">
+        {formelBokse.map((b) => (
+          <section class="komp-formel" data-formel={b.id} aria-labelledby={`formel-${b.id}`} hidden data-pagefind-ignore>
+            <p class="label">Formlen på modellen</p>
+            <h2 id={`formel-${b.id}`} set:html={b.navn} />
+            <div set:html={b.tex} />
+            <ul class="komp-formel-sym">
+              {b.med.map((r) => (
+                <li>
+                  <span set:html={r.tex} /> <Fragment set:html={r.navn} />:{' '}
+                  {r.labels.map((l) => <button type="button" class="komp-chip" data-vis-label={l} set:html={labelNavn.get(l)} />)}
+                </li>
+              ))}
+            </ul>
+            {b.uden.length > 0 && (
+              <p class="meta">Ikke vist på modellen: {b.uden.map((r, i) => <>{i > 0 && ', '}<span set:html={r.tex} /> (<Fragment set:html={r.navn} />)</>)}.</p>
+            )}
+            <p><a href={b.href}>Regn med formlen →</a></p>
+            <p><a href={`/komponenter/${k.id}/`}>Vis hele modellen igen</a></p>
+          </section>
+        ))}
         <p class="meta">{k.beskrivelse}</p>
         <div class="komp-panel" aria-live="polite"></div>
+        {formelBokse.length > 0 && (
+          <details class="komp-kilde komp-formelliste" data-pagefind-ignore>
+            <summary>Se en formel på modellen ({formelBokse.length})</summary>
+            <ul>{formelBokse.map((b) => <li><a href={`?formel=${b.id}`} set:html={b.navn} /></li>)}</ul>
+          </details>
+        )}
         <details class="komp-kilde">
           <summary>Tegnet efter datablad: {kk.udgiver} {kk.model.split(' (')[0].split(',')[0]}</summary>
           <p><a href={kk.url}>{kk.titel}</a> ({kk.udgiver}, {kk.udgave}). Model: {kk.model}.</p>
@@ -102,6 +153,9 @@ const andre = komponenter.filter((x) => x.fag === k.fag && x.id !== k.id);
                       {l.enhed && <p class="komp-enhed">Enhed: <Fragment set:html={l.enhed} /></p>}
                       <p set:html={l.def} />
                       {l.link && <p><a href={l.link}>{l.linkTekst}</a></p>}
+                      {l.formler.length > 0 && (
+                        <p class="meta" data-pagefind-ignore>Indgår i formlerne: {l.formler.map((f, i) => <>{i > 0 && ', '}<a href={`?formel=${f.id}`} set:html={f.navn} /></>)}</p>
+                      )}
                     </dd>
                   </>
                 ))}
@@ -125,8 +179,13 @@ const andre = komponenter.filter((x) => x.fag === k.fag && x.id !== k.id);
 
 <script>
   import { komponenter } from '../../komponenter';
-  import { start, type VistLabel } from '../../komponenter/viser';
+  import { start, type VistFormel, type VistLabel } from '../../komponenter/viser';
   const rod = document.querySelector<HTMLElement>('.komp')!;
   const k = komponenter.find((x) => x.id === rod.dataset.id)!;
-  start(rod, k, JSON.parse(rod.dataset.labels!) as VistLabel[]);
+  // ?formel=id viser én formel på modellen; et ukendt id viser bare modellen som normalt.
+  const fid = new URLSearchParams(location.search).get('formel');
+  const formler = JSON.parse(rod.dataset.formler!) as Record<string, VistFormel>;
+  const formel = fid && Object.hasOwn(formler, fid) ? formler[fid] : null;
+  if (formel) rod.querySelector<HTMLElement>(`.komp-formel[data-formel="${CSS.escape(fid!)}"]`)!.hidden = false;
+  start(rod, k, JSON.parse(rod.dataset.labels!) as VistLabel[], formel);
 </script>

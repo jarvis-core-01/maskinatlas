@@ -17,11 +17,18 @@ export interface VistLabel {
   link: string | null;
   /** Teksten på linket til begrebsordbogen. */
   linkTekst: string;
+  /** De formler, labelet indgår i (navnet er HTML). */
+  formler: { id: string; navn: string }[];
+}
+
+/** En formel, der vises på modellen: label-id → formlens symbol(er) for den størrelse, som HTML. */
+export interface VistFormel {
+  symboler: Record<string, string>;
 }
 
 const STREG = 12; // px fra ankerpunkt til label (som i site.css)
 
-export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>, labels: VistLabel[]) {
+export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>, labels: VistLabel[], formel: VistFormel | null = null) {
   const lærred = rod.querySelector<HTMLCanvasElement>('.komp-laerred')!;
   const lagDiv = rod.querySelector<HTMLElement>('.komp-labels')!;
   const panel = rod.querySelector<HTMLElement>('.komp-panel')!;
@@ -69,7 +76,10 @@ export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>
     k.type = 'button';
     k.className = 'komp-label';
     k.dataset.lag = l.lag;
-    k.innerHTML = l.symbolHtml ? `<span class="komp-sym">${l.symbolHtml}</span> ${l.navn}` : l.navn;
+    // Vises en formel, står formlens eget symbol på labelet, så man kan se, hvor hver størrelse sidder.
+    const fsym = formel?.symboler[l.id];
+    k.innerHTML = fsym ? `<span class="komp-fsym">${fsym}</span> ${l.navn}`
+      : l.symbolHtml ? `<span class="komp-sym">${l.symbolHtml}</span> ${l.navn}` : l.navn;
     k.addEventListener('click', () => vælg(l.id));
     lagDiv.appendChild(k);
     knapper.set(l.id, k);
@@ -88,22 +98,24 @@ export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>
       <h2>${l.navn}${l.symbolHtml ? ` <span class="komp-sym">(${l.symbolHtml})</span>` : ''}</h2>
       ${l.enhed ? `<p class="komp-enhed">Enhed: ${l.enhed}</p>` : ''}
       <p>${l.def}</p>
-      ${l.link ? `<p><a href="${l.link}">${l.linkTekst}</a></p>` : ''}`;
+      ${l.link ? `<p><a href="${l.link}">${l.linkTekst}</a></p>` : ''}
+      ${l.formler.length ? `<p class="meta">Indgår i formlerne: ${l.formler.map((f) => `<a href="?formel=${f.id}">${f.navn}</a>`).join(', ')}</p>` : ''}`;
   }
   vælg(null);
 
-  // Lag
-  const aktive = new Set<Lag>(['dele']);
+  // Lag. Vises en formel, er det kun formlens labels, der står på modellen, og de lag, de ligger i, er slået til.
+  const iFormel = formel ? new Set(Object.keys(formel.symboler)) : null;
+  const aktive = new Set<Lag>(iFormel ? labels.filter((l) => iFormel.has(l.id)).map((l) => l.lag) : ['dele']);
   // Dele-gruppe: kun én vises ad gangen, og siden starter på den første gruppe; '' er "Alle dele".
   // Uden grupper vises alle dele som før.
   let gruppe = gruppeKnapper.find((k) => k.dataset.gruppe)?.dataset.gruppe ?? '';
   function visLag() {
     for (const k of lagKnapper) k.setAttribute('aria-pressed', String(aktive.has(k.dataset.lag as Lag)));
     for (const k of gruppeKnapper) k.setAttribute('aria-pressed', String(k.dataset.gruppe === gruppe));
-    if (gruppeRække) gruppeRække.hidden = !aktive.has('dele');
+    if (gruppeRække) gruppeRække.hidden = iFormel !== null || !aktive.has('dele');
     for (const [lid, k] of knapper) {
       const l = labels.find((x) => x.id === lid)!;
-      k.hidden = !aktive.has(l.lag) || (l.lag === 'dele' && gruppe !== '' && l.gruppe !== gruppe);
+      k.hidden = !aktive.has(l.lag) || (iFormel ? !iFormel.has(lid) : l.lag === 'dele' && gruppe !== '' && l.gruppe !== gruppe);
       if (k.hidden && valgt === lid) vælg(null);
     }
     for (const [lag, objekter] of Object.entries(model.lagObjekter ?? {})) {
@@ -122,6 +134,16 @@ export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>
     k.addEventListener('click', () => {
       gruppe = k.dataset.gruppe ?? '';
       visLag();
+    });
+  }
+  // Knapperne i formlens boks peger på et label: slå dets lag til, hvis det er slået fra, og vælg det.
+  for (const k of rod.querySelectorAll<HTMLButtonElement>('[data-vis-label]')) {
+    k.addEventListener('click', () => {
+      const l = labels.find((x) => x.id === k.dataset.visLabel);
+      if (!l) return;
+      aktive.add(l.lag);
+      visLag();
+      vælg(l.id);
     });
   }
   visLag();

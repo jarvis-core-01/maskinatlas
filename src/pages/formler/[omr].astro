@@ -7,6 +7,7 @@ import { omraader, formler, fagForOmraade } from '../../lib/studie';
 import { prosa } from '../../lib/prosa';
 import { formelTex, nameTex, ulbl, standardMaal, regn, enhederGaarOp, type Formel } from '../../lib/formel';
 import { mathcadXml } from '../../lib/mathcad';
+import { komponenter } from '../../komponenter';
 
 export function getStaticPaths() {
   return omraader.map((o) => ({ params: { omr: o.id }, props: { o } }));
@@ -45,6 +46,7 @@ const regnData = Object.fromEntries(liste.map((f: Formel) => [f.id, { eq: f.eq, 
 
   {liste.map((f) => {
     const maal = standardMaal(f);
+    const paaModel = komponenter.filter((k) => k.formelLabels?.[f.id]);
     return (
       <article class="formel">
         <h2 class="formel-navn" id={f.id}>{f.n}{f.top && <span class="maerke">Bruges ofte</span>}</h2>
@@ -70,6 +72,11 @@ const regnData = Object.fromEntries(liste.map((f: Formel) => [f.id, { eq: f.eq, 
           </>
         )}
         {f.kilde && <p class="meta">Bemærk: <Fragment set:html={prosa(f.kilde)} /></p>}
+        {paaModel.length > 0 && (
+          <p class="paa-model" data-pagefind-ignore>
+            Se formlen på modellen: {paaModel.map((k, i) => <>{i > 0 && ', '}<a href={`/komponenter/${k.id}/?formel=${f.id}`}>{k.titel} →</a></>)}
+          </p>
+        )}
         <details class="regner" data-id={f.id} data-pagefind-ignore>
           <summary>Regn med formlen</summary>
           <form class="regner-form" autocomplete="off">

@@ -3,7 +3,7 @@
 // NaN, en model i forkert skala, og et ankerpunkt, der ligger langt fra modellen. Alle fejl samles og vises på én gang.
 import * as THREE from 'three';
 import { LAG, type Komponent } from './typer';
-import { begrebById } from '../lib/studie';
+import { begrebById, formelById } from '../lib/studie';
 
 // Tekster på modellen må slet ikke have tal (symboler som p_1 er undtaget: tallet er en del af formeltegnet). Kildeteksterne må godt nævne standarder (EN, ISO) og trykklasser,
 // men ikke de mål, der er taget fra databladet: dem skal der stå en beskrivelse af, og tallet står i koden.
@@ -72,6 +72,20 @@ export function tjekKomponent(k: Komponent): string[] {
   }
   // Mange labels i én gruppe stables op over modellen (viseren løfter overlappende labels)
   for (const [g, n] of iGruppe) if (n > 8) fejl.push(`gruppen "${g}" har mere end otte labels: del den i to`);
+
+  // Formler på modellen: formlen, symbolerne og labelene skal findes
+  for (const [fid, symboler] of Object.entries(k.formelLabels ?? {})) {
+    const f = formelById.get(fid);
+    if (!f) {
+      fejl.push(`formelLabels: formlen "${fid}" findes ikke i Formelsamlingen`);
+      continue;
+    }
+    if (!Object.keys(symboler).length) fejl.push(`formelLabels: formlen "${fid}" har ingen symboler`);
+    for (const [s, ls] of Object.entries(symboler)) {
+      if (!(s in f.v)) fejl.push(`formelLabels: "${fid}" har ikke symbolet "${s}" (formlen har ${Object.keys(f.v).join(', ')})`);
+      for (const l of [ls].flat()) if (!ids.has(l)) fejl.push(`formelLabels: "${fid}" symbol "${s}" peger på label "${l}", som ikke findes`);
+    }
+  }
 
   // Kilde
   const kk = k.kilde;

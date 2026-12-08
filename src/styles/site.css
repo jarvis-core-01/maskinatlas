@@ -324,6 +324,16 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 .komp-kilde { margin-top: 1.5rem; font-size: .9rem; }
 .komp-kilde summary { cursor: pointer; color: var(--heading); }
 .komp-kilde ul { padding-left: 1.2rem; margin: .3rem 0 .8rem; }
+/* Formlen på modellen (?formel=id) */
+.komp-formel { margin: 0 0 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.komp-formel h2 { font-size: 1.15rem; margin: .2rem 0 .4rem; }
+.komp-formel .katex-display { margin: .5rem 0 .75rem; padding: .5rem .75rem; }
+.komp-formel-sym { list-style: none; padding: 0; margin: 0 0 .5rem; }
+.komp-formel-sym li { margin: .4rem 0; }
+.komp-formel-sym .komp-chip { font-size: .8rem; padding: .15rem .6rem; margin: .1rem .25rem .1rem 0; }
+.komp-formel p { margin: .4rem 0; }
+.komp-fsym .katex { font-size: 1em; color: inherit; }
+.paa-model { margin: .5rem 0; }
 /* Forklaringerne skrevet ud under modellen (samme tekst som panelet ved klik) og links til samme fag. */
 .komp-tekst { width: 100%; max-width: 48rem; margin: 0 auto; padding: 1rem clamp(1rem, 4vw, 1.5rem) 4rem; }
 .komp-tekst h3 { margin: 2rem 0 .25rem; font-size: 1.2rem; }
