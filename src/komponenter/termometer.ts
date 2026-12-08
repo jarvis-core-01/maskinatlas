@@ -45,7 +45,8 @@ export const termometer: Komponent = {
     ],
     antaget: [
       'Bimetalspiralens længde og stigning, viserakslen og husets indre er antaget; databladet nævner kun en bimetalspiral',
-      'Skalaen er tegnet fra nul til hundredetyve grader uden tal',
+      'Skalaen er tegnet fra nul til hundredetyve grader uden tal, med trekanterne ved ti og hundredeti grader',
+      'Spiralen er tegnet, så den drejer som helhed; i virkeligheden sidder den nederste ende fast i følerrøret, og kun den øverste drejer akslen',
     ],
     stykliste: 'Databladets materialeliste',
   },
@@ -63,10 +64,10 @@ export const termometer: Komponent = {
     { id: 'tm_skive', lag: 'dele', gruppe: 'Termometer', navn: 'Skala', def: 'Skiven af aluminium har sort skala. To små trekanter markerer det måleområde, hvor fejlgrænsen gælder.' },
     { id: 'tm_viser', lag: 'dele', gruppe: 'Termometer', navn: 'Viser', def: 'Viseren sidder på akslen fra bimetalspiralen. Den kan justeres, så termometeret kan efterstilles.' },
     { id: 'tm_rude', lag: 'dele', gruppe: 'Termometer', navn: 'Rude', def: 'Instrumentglas foran skiven. Bezelringen holder ruden og lukker huset.' },
-    { id: 'tm_hus', lag: 'dele', gruppe: 'Termometer', navn: 'Hus', def: 'Huset og bezelringen er af rustfrit stål. Her er bagmonteret, så følerrøret går lige ud bag skiven.' },
+    { id: 'tm_hus', lag: 'dele', gruppe: 'Termometer', navn: 'Hus', def: 'Huset og bezelringen er af rustfrit stål. Termometeret er bagmonteret, så følerrøret går lige ud bag skiven.' },
     { id: 'tm_spiral', lag: 'dele', gruppe: 'Termometer', navn: 'Bimetalspiral', def: 'To metaller, der udvider sig forskelligt, er valset sammen og viklet til en spiral. Når temperaturen stiger, udvider det ene sig mest, og spiralen drejer sig.' },
     { id: 'tm_aksel', lag: 'dele', gruppe: 'Termometer', navn: 'Viseraksel', def: 'Den tynde aksel fører spiralens drejning op gennem følerrøret til viseren.' },
-    { id: 'tm_roer', lag: 'dele', gruppe: 'Termometer', navn: 'Følerrør', def: 'Røret stikkes ned i mediet, gerne i en lomme. Kun den nederste del, hvor spiralen sidder, måler temperaturen.' },
+    { id: 'tm_roer', lag: 'dele', gruppe: 'Termometer', navn: 'Følerrør', def: 'Røret stikkes ned i mediet, gerne i en termolomme. Kun den nederste del, hvor spiralen sidder, måler temperaturen.' },
     { id: 'tm_gevind', lag: 'dele', gruppe: 'Termometer', navn: 'Tilslutning', def: 'Gevindet skrues i med en nøgle på sekskanten, og kraven tætner mod procesrøret eller lommen.' },
   ],
   byg(T): Model {
@@ -95,8 +96,8 @@ export const termometer: Komponent = {
     const zSpids = zTæt - L1;
 
     // Huset (en flad kop), bezelringen med ruden, skiven med skala og den justerbare viser
-    omZ([[0, zBag], [R - 3, zBag], [R, zBag + 3], [R, -5], [R - 1.5, -5], [R - 1.5, zBag + 1.5], [0, zBag + 1.5]], rustfriSnit);
-    omZ([[R - 4, -5.5], [R + 0.5, -5.5], [R + 0.5, 0], [R - 4, 0], [R - 4, -1.5], [R - 0.8, -1.5], [R - 0.8, -4], [R - 4, -4]], rustfriSnit);
+    omZ([[0, zBag], [R - 3.5, zBag], [R - 0.5, zBag + 3], [R - 0.5, -5], [R - 2, -5], [R - 2, zBag + 1.5], [0, zBag + 1.5]], rustfriSnit);
+    omZ([[R - 4, -5.5], [R, -5.5], [R, 0], [R - 4, 0], [R - 4, -1.5], [R - 0.8, -1.5], [R - 0.8, -4], [R - 4, -4]], rustfriSnit);
     omZ([[0, -3], [R - 1, -3], [R - 1, -1.5], [0, -1.5]], glas);
     omZ([[0, -9], [R - 2, -9], [R - 2, -8], [0, -8]], skiveMat);
     for (let i = 0; i <= 24; i++) {
@@ -110,16 +111,16 @@ export const termometer: Komponent = {
     }
     for (const v of [SKALA_FRA - SKALA_SPÆND * (10 / T_MAKS), SKALA_FRA - SKALA_SPÆND * (110 / T_MAKS)]) {
       const tri = new T.Mesh(new T.ConeGeometry(mm(1.6), mm(3), 3), sort);
-      const r = R - 16;
+      const r = R - 14;
       tri.position.set(mm(r * Math.cos(v)), mm(r * Math.sin(v)), mm(-7.8));
-      tri.rotation.z = v + Math.PI / 2;
+      tri.rotation.z = v - Math.PI / 2; // spidsen peger ud mod skalaen
       gruppe.add(tri);
     }
     const viser = new T.Group();
     viser.position.z = mm(-6);
     gruppe.add(viser);
-    const nål = new T.Mesh(new T.BoxGeometry(mm(1.6), mm(R - 10), mm(0.6)), sort);
-    nål.position.y = mm((R - 10) / 2 - 6);
+    const nål = new T.Mesh(new T.BoxGeometry(mm(1.6), mm(R - 6), mm(0.6)), sort);
+    nål.position.y = mm((R - 6) / 2 - 6);
     viser.add(nål);
     omZ([[0, -1], [4, -1], [4, 1], [0, 1]], sort, viser);
 
@@ -128,9 +129,9 @@ export const termometer: Komponent = {
     const sek = sekskant(T, mm(SW / Math.sqrt(3)), mm(zTæt + 2), mm(zBag - 4), rustfriSnit, mm(1.2));
     gruppe.add(sek);
     omZ([[1.2, zTæt], [D_KRAVE / 2, zTæt], [D_KRAVE / 2, zTæt + 2], [1.2, zTæt + 2]], rustfriSnit);
-    const gev: [number, number][] = [[D_ROER / 2, zTæt - GEVIND_L], [R_GEVIND - 0.9, zTæt - GEVIND_L]];
+    const gev: [number, number][] = [[D_ROER / 2 - 0.05, zTæt - GEVIND_L], [R_GEVIND - 0.9, zTæt - GEVIND_L]];
     for (let z = zTæt - GEVIND_L + 0.9; z < zTæt - 0.9; z += 1.81) gev.push([R_GEVIND, z], [R_GEVIND - 0.9, z + 0.9]);
-    gev.push([R_GEVIND - 0.9, zTæt], [D_ROER / 2, zTæt]);
+    gev.push([R_GEVIND - 0.9, zTæt], [D_ROER / 2 - 0.05, zTæt]);
     omZ(gev, rustfriSnit);
     omZ([[D_ROER / 2 - T_ROER, zTæt + 1], [D_ROER / 2, zTæt + 1], [D_ROER / 2, zSpids + 2], [D_ROER / 2 - 1.2, zSpids], [0, zSpids], [0, zSpids + T_ROER], [D_ROER / 2 - T_ROER, zSpids + 2]], rustfriSnit);
 
@@ -145,6 +146,7 @@ export const termometer: Komponent = {
       pkt.push(new T.Vector3(mm(2.4 * Math.cos(v)), mm(2.4 * Math.sin(v)), mm(zSpids + 3 + t * L_SPIRAL)));
     }
     spiral.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pkt), vindinger * 24, mm(0.45), 6), bimetal));
+    omZ([[0, zSpids + 1], [3.3, zSpids + 1], [3.3, zSpids + 3.5], [0, zSpids + 3.5]], rustfri); // spiralens faste ende i spidsen
     const aksel = new T.Group();
     gruppe.add(aksel);
     omZ([[0, zSpids + 3 + L_SPIRAL - 2], [0.6, zSpids + 3 + L_SPIRAL - 2], [0.6, -6], [0, -6]], rustfri, aksel);
@@ -158,9 +160,9 @@ export const termometer: Komponent = {
         tm_viser: p(0, 0, -5),
         tm_rude: p(-30, 30, -1.5),
         tm_hus: p(0, -R + 0.5, zBag + 8),
-        tm_spiral: p(2.8, 0, zSpids + 3 + L_SPIRAL / 2),
+        tm_spiral: p(0, 0, zSpids + 3 + L_SPIRAL / 2),
         tm_aksel: p(0.6, 0, zBag + 6),
-        tm_roer: p(D_ROER / 2, 0, zSpids + 12),
+        tm_roer: p(0, -D_ROER / 2, zSpids + 12),
         tm_gevind: p(0, -R_GEVIND, zTæt - GEVIND_L / 2),
       },
       kamera: { position: [9.0, 4.0, 5.2], mål: [0, 0, -2.5] },
