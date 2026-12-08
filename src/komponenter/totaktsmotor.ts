@@ -8,7 +8,7 @@
 // på tegningen). Halvdelen x > 0 er skåret væk gennem cylinderens midte.
 // Krumtapakslen drejer langsomt; udstødsventilen åbner, og stemplet afdækker skylleportene omkring bunden af slaget.
 import type * as THREE from 'three';
-import { drej, materialer, strømbånd, TRYKFARVER } from './dele';
+import { drej, materialer, modUret, strømbånd, TRYKFARVER } from './dele';
 import type { Komponent, Model } from './typer';
 
 // Fra motorprogrammet (S50ME-C9.7). Mål i mm.
@@ -150,7 +150,7 @@ export const totaktsmotor: Komponent = {
 
     // Form i (z, y) trukket langs x: formens x er verdens −z, formens y er verdens y
     const langsX = (f: THREE.Shape | THREE.Shape[], x0: number, x1: number, mt: THREE.Material, mål: THREE.Object3D = gruppe, seg = 48) => {
-      const g = new T.ExtrudeGeometry(f, { depth: mm(x1 - x0), bevelEnabled: false, curveSegments: seg });
+      const g = new T.ExtrudeGeometry([f].flat().map((s) => modUret(T, s, seg)), { depth: mm(x1 - x0), bevelEnabled: false, curveSegments: seg });
       const me = new T.Mesh(g, mt);
       me.rotation.y = Math.PI / 2;
       me.position.x = mm(x0);
