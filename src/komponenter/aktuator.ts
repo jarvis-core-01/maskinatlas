@@ -38,6 +38,7 @@ const VÆG = 3;
 const R_HJ = 14; // hjørneradius på husene
 const N_FJ = 6; // antal ydre fjedre
 const BEN_D = 12; // benenes halve dybde
+const Y_STUDS = 205; // luftstudsens højde på underhuset
 
 export const aktuator: Komponent = {
   id: 'aktuator',
@@ -133,7 +134,8 @@ export const aktuator: Komponent = {
     dr([[21.7, Y_KNOP], [R_KNOP, Y_KNOP], [R_KNOP, Y_HUS_BUND], [21.7, Y_HUS_BUND]], åg);
     for (const s of [1, -1]) {
       const f = new T.Shape();
-      const pkt: [number, number][] = [[R_BEN[0], Y_FOD], [R_BEN[1], Y_FOD], [R_BEN[1], 160], [R_KNOP, Y_HUS_BUND - 0.01]];
+      // Benets øverste del går ind i toppen, så de hænger sammen
+      const pkt: [number, number][] = [[R_BEN[0], Y_FOD], [R_BEN[1], Y_FOD], [R_BEN[1], 160], [R_KNOP, Y_HUS_BUND], [42, Y_HUS_BUND], [42, Y_KNOP], [R_BEN[0], Y_KNOP]];
       const ordnet = s > 0 ? pkt : pkt.map(([x, y]) => [-x, y] as [number, number]).reverse();
       ordnet.forEach(([x, y], i) => (i ? f.lineTo(mm(x), mm(y)) : f.moveTo(mm(x), mm(y))));
       f.closePath();
@@ -143,20 +145,24 @@ export const aktuator: Komponent = {
     }
     // Bøsningen i ågets top med to tætninger
     dr([[R_SPINDEL + 0.3, Y_KNOP], [21.7, Y_KNOP], [21.7, Y_HUS_BUND + VÆG], [R_SPINDEL + 0.3, Y_HUS_BUND + VÆG], [R_SPINDEL + 0.3, 166], [12, 166], [12, 158], [R_SPINDEL + 0.3, 158]], m.bronze);
-    dr([[R_SPINDEL + 0.3, 158], [12, 158], [12, 166], [R_SPINDEL + 0.3, 166]], m.gummi);
+    dr([[R_SPINDEL, 158], [12, 158], [12, 166], [R_SPINDEL, 166]], m.gummi); // tætningen ligger an mod spindlen
 
     // Membranhusene: nedre med flange, øvre med flange og prop i toppen
     const yIndB = Y_HUS_BUND + VÆG;
+    // Det nedre hus i tre dele; ud for luftstudsen er væggen skåret lidt længere tilbage, så hullet ses
+    const yStuds: [number, number] = [Y_STUDS - 7, Y_STUDS + 7];
     dr([
-      [21.7, Y_HUS_BUND], ...bue(R_HUS - R_HJ, Y_HUS_BUND + R_HJ, R_HJ, -Math.PI / 2, 0), [R_HUS, Y_FL[0]], [G / 2, Y_FL[0]], [G / 2, Y_FL[0] + 3.5],
-      [R_HUS - VÆG, Y_FL[0] + 3.5], ...bue(R_HUS - R_HJ, Y_HUS_BUND + R_HJ, R_HJ - VÆG, 0, -Math.PI / 2), [21.7, yIndB],
+      [21.7, Y_HUS_BUND], ...bue(R_HUS - R_HJ, Y_HUS_BUND + R_HJ, R_HJ, -Math.PI / 2, 0), [R_HUS, yStuds[0]],
+      [R_HUS - VÆG, yStuds[0]], ...bue(R_HUS - R_HJ, Y_HUS_BUND + R_HJ, R_HJ - VÆG, 0, -Math.PI / 2), [21.7, yIndB],
     ], blå);
+    lod.add(drej(T, ([[R_HUS - VÆG, yStuds[0]], [R_HUS, yStuds[0]], [R_HUS, yStuds[1]], [R_HUS - VÆG, yStuds[1]]] as [number, number][]).map(([r, y]) => [mm(r), mm(y)] as [number, number]), blå, { kile: [Math.PI - 0.06, 2 * Math.PI] }));
+    dr([[R_HUS - VÆG, yStuds[1]], [R_HUS, yStuds[1]], [R_HUS, Y_FL[0]], [G / 2, Y_FL[0]], [G / 2, Y_FL[0] + 3.5], [R_HUS - VÆG, Y_FL[0] + 3.5]], blå);
     const yTop = F;
     dr([
       [6, yTop], ...bue(R_HUS - R_HJ, yTop - R_HJ, R_HJ, Math.PI / 2, 0), [R_HUS, Y_FL[1]], [G / 2, Y_FL[1]], [G / 2, Y_FL[1] - 3.5],
       [R_HUS - VÆG, Y_FL[1] - 3.5], ...bue(R_HUS - R_HJ, yTop - R_HJ, R_HJ - VÆG, 0, Math.PI / 2), [6, yTop - VÆG],
     ], blå);
-    dr([[3, yTop], [6, yTop], [6, yTop + 10], [8, yTop + 10], [8, yTop + 14], [3, yTop + 14]], m.bronze); // udluftningsproppen
+    dr([[3, yTop - VÆG], [6, yTop - VÆG], [6, yTop + 10], [8, yTop + 10], [8, yTop + 14], [3, yTop + 14]], m.bronze); // udluftningsproppen i hullet i toppen
     // Membranens klemte kant mellem flangerne
     dr([[R_PLADE, Y_FL[0] + 3.5], [G / 2 - 12, Y_FL[0] + 3.5], [G / 2 - 12, Y_FL[1] - 3.5], [R_PLADE, Y_FL[1] - 3.5]], m.gummi);
     // Flangeboltene og løfteøjerne
@@ -171,14 +177,14 @@ export const aktuator: Komponent = {
     }
     for (const s of [1, -1]) {
       const øje = new T.Mesh(new T.TorusGeometry(mm(12), mm(4), 12, 32), m.staalSnit);
-      øje.position.set(mm(s * 143), mm(Y_FL[1] + 22), 0);
+      øje.position.set(mm(s * 143), mm(Y_FL[1] + 23), 0);
       gruppe.add(øje);
       kasse(s * 143 - 6, s * 143 + 6, Y_FL[1], Y_FL[1] + 7, -6, 6, m.staalSnit);
     }
     // Luftstudsen på underhuset (mod −x)
     const studs = new T.Group();
     studs.rotation.y = Math.PI / 2;
-    studs.position.set(mm(-R_HUS - 16), mm(205), 0);
+    studs.position.set(mm(-R_HUS - 16), mm(Y_STUDS), 0);
     studs.add(drej(T, ([[3.5, 0], [7, 0], [7, 16], [3.5, 16]] as [number, number][]).map(([r, s]) => [mm(r), mm(s)] as [number, number]), m.staalSnit, { kile: [Math.PI / 2, (3 * Math.PI) / 2] }));
     gruppe.add(studs);
 
@@ -198,6 +204,7 @@ export const aktuator: Komponent = {
     lodS.add(sekskant(T, mm(12.7), mm(97), mm(105), m.staalSnit, mm(R_SPINDEL))); // konnektoren
     kasse(-27, 27, Y_KOBLING[0], Y_KOBLING[1], -10, 10, sølv, stamme); // klemmen
     dr([[0.01, Y_KOBLING[1]], [6, Y_KOBLING[1]], [6, 92], [0.01, 92]], m.staalSnit, lodS); // adapteren mellem konnektor og klemme
+    dr([[6, 86], [10, 86], [10, 89], [6, 89]], m.staalSnit, lodS); // kraven
     kasse(-46, -27, 76, 78, -2, 2, m.staalSnit, stamme); // viseren
     dr([[0.01, 40], [6, 40], [6, Y_KOBLING[0]], [0.01, Y_KOBLING[0]]], m.staalSnit, lodS); // ventilspindlen
     // Skalaen på venstre bens inderside
@@ -211,27 +218,28 @@ export const aktuator: Komponent = {
     dr([[R_PLADE, -lSkørt], [R_PLADE + 1.5, -lSkørt], [R_PLADE + 1.5, 0], [R_PLADE, 0]], m.gummi, skørt);
 
     // Fjedrene: en krans og en midterfjeder fra pladens overside til husets loft
-    const yFjBund = yP + VÆG;
+    // Trådens midte ligger en halv trådtykkelse over sædet og under loftet, så tråden hviler på fladerne
     const yLoft = yTop - VÆG;
-    const lFj = yLoft - yFjBund;
-    const fjedre: THREE.Group[] = [];
-    const nyFjeder = (x: number, z: number, r: number, t: number, n: number) => {
+    const fjedre: { g: THREE.Group; bund: number; l: number }[] = [];
+    const nyFjeder = (x: number, z: number, r: number, t: number, n: number, sæde: number) => {
+      const bund = sæde + t / 2;
+      const l = yLoft - t / 2 - bund;
       const g = new T.Group();
-      g.position.set(mm(x), mm(yFjBund), mm(z));
+      g.position.set(mm(x), mm(bund), mm(z));
       g.rotation.x = -Math.PI / 2;
-      g.add(fjeder(T, mm(r), mm(t / 2), 0, mm(lFj), n, m.fjeder));
+      g.add(fjeder(T, mm(r), mm(t / 2), 0, mm(l), n, m.fjeder));
       gruppe.add(g);
-      fjedre.push(g);
+      fjedre.push({ g, bund, l });
     };
     for (let i = 0; i < N_FJ; i++) {
       const v = (i * 2 * Math.PI) / N_FJ;
-      nyFjeder(R_FJ * Math.cos(v), R_FJ * Math.sin(v), D_FJ / 2, T_FJ, 8);
+      nyFjeder(R_FJ * Math.cos(v), R_FJ * Math.sin(v), D_FJ / 2, T_FJ, 8, yP + VÆG);
     }
-    nyFjeder(0, 0, 22, 7, 7);
+    nyFjeder(0, 0, 22, 7, 7, yP + 6);
 
     // Styreluften ind under membranen
     const P = (pkt: number[][]) => pkt.map(([x, y]) => [mm(x), mm(y), mm(1.5)] as [number, number, number]);
-    const luft = strømbånd(T, [P([[-R_HUS - 20, 205], [-R_HUS + 2, 205], [-112, 195], [-90, yIndB + 6], [-55, yIndB + 6], [-30, yIndB + 6]])], {
+    const luft = strømbånd(T, [P([[-R_HUS - 20, Y_STUDS], [-R_HUS + 2, Y_STUDS], [-112, 195], [-90, yIndB + 6], [-55, yIndB + 6], [-30, yIndB + 6]])], {
       start: TRYKFARVER.høj, radius: mm(2.2), fart: 0.4, antal: 12, opacitet: 0.9,
     });
     gruppe.add(luft.gruppe);
@@ -242,17 +250,17 @@ export const aktuator: Komponent = {
       ak_hus: p(-R_HUS + 1.5, 270, 0),
       ak_membran: p(R_PLADE + 0.8, 225, 0),
       ak_plade: p(60, yP + 1.5, 0),
-      ak_fjeder: p(-R_FJ - D_FJ / 2, 250, 0),
+      ak_fjeder: p(-R_FJ - D_FJ / 2, yLoft - T_FJ / 2, 0),
       ak_spindel: p(0, 130, 0),
       ak_kobling: p(15, (Y_KOBLING[0] + Y_KOBLING[1]) / 2, 0),
       ak_skala: p(-R_BEN[0] + 3, 85, 0),
-      ak_ude: p(0, yTop + 12, 0),
-      ak_luft: p(-R_HUS - 10, 211, 0),
-      ak_flange: p(143, Y_FL[1] + 22, 0),
+      ak_ude: p(5, yTop + 12, 0),
+      ak_luft: p(-R_HUS - 10, Y_STUDS + 6, 0),
+      ak_flange: p(143 + 12, Y_FL[1] + 23, 0),
       ak_tryk: p(-70, yIndB + 6, 1.5),
-      ak_sikker: p(R_FJ + D_FJ / 2, 280, 0),
+      ak_sikker: p(R_FJ + D_FJ / 2, yLoft - T_FJ / 2, 0),
     };
-    const flyt = ['ak_plade', 'ak_kobling'] as const;
+    const flyt = ['ak_plade', 'ak_kobling', 'ak_spindel'] as const;
     const start = Object.fromEntries(flyt.map((n) => [n, ankre[n].y]));
 
     // s = spindlens løft i mm (nul uden luft); trykket i bar
@@ -260,8 +268,8 @@ export const aktuator: Komponent = {
       stamme.position.y = mm(s);
       skørt.scale.z = (lSkørt - s) / lSkørt;
       for (const f of fjedre) {
-        f.position.y = mm(yFjBund + s);
-        f.scale.z = (lFj - s) / lFj;
+        f.g.position.y = mm(f.bund + s);
+        f.g.scale.z = (f.l - s) / f.l;
       }
       for (const n of flyt) ankre[n].y = start[n] + mm(s);
       luft.gruppe.scale.setScalar(tryk > 0.02 ? 1 : 1e-4);
@@ -283,7 +291,7 @@ export const aktuator: Komponent = {
       },
       enhedPrMm: mm(1),
       tilslutninger: {
-        luft: { punkt: p(-R_HUS - 16, 205, 0), retning: new T.Vector3(-1, 0, 0), dn: 8 },
+        luft: { punkt: p(-R_HUS - 16, Y_STUDS, 0), retning: new T.Vector3(-1, 0, 0), dn: 8 },
         ventil: { punkt: p(0, 0, 0), retning: new T.Vector3(0, -1, 0), dn: 2 * R_FOD },
       },
     };
