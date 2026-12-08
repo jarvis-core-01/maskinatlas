@@ -131,7 +131,7 @@ export const styremaskine: Komponent = {
     for (const [a, b] of [[60 + hul, 120 - hul], [120 + hul, 360 + 60 - hul]]) sektor(R_STATOR, R_HUS, a, b, yPort[0], yPort[1], hus, gruppe);
     dr([[R_NAV + 2, yL], [R_HUS, yL], [R_HUS, Y_DÆKSEL], [R_NAV + 2, Y_DÆKSEL]], hus);
     // Statorvingerne ved ±90° (fast i huset), med tætningen ind mod navet
-    for (const φ of [90, 270]) sektor(R_NAV + 6, R_STATOR, φ - V_STATOR / 2, φ + V_STATOR / 2, yB, yL, hus, gruppe);
+    for (const φ of [90, 270]) sektor(R_NAV + 4, R_STATOR, φ - V_STATOR / 2, φ + V_STATOR / 2, yB, yL, hus, gruppe);
     // Rorbæreren: en bronzering på bundens afsats under navet
     const bronze = m.bronze;
     dr([[rBor + 5, yB - 20], [R_NAV + 2, yB - 20], [R_NAV + 2, yB - 8], [rBor + 5, yB - 8]], bronze);
@@ -146,8 +146,11 @@ export const styremaskine: Komponent = {
     }
     for (const s of [1, -1]) {
       const øje = new T.Mesh(new T.TorusGeometry(mm(22), mm(7), 12, 32), m.staalSnit);
-      øje.position.set(mm(s * 200), mm(Y_DÆKSEL + 27), mm(-150));
+      øje.position.set(mm(s * 200), mm(Y_DÆKSEL + 31), mm(-150));
       gruppe.add(øje);
+      const fod = new T.Mesh(new T.CylinderGeometry(mm(9), mm(9), mm(4), 16), m.staalSnit); // øjebolten skruet i dækslet
+      fod.position.set(mm(s * 200), mm(Y_DÆKSEL + 2), mm(-150));
+      gruppe.add(fod);
     }
     // Olietilslutningerne ud for kamrene ved 60° og 120° (flanger på husets side)
     for (const φ of [60, 120]) {
@@ -164,14 +167,14 @@ export const styremaskine: Komponent = {
     gruppe.add(rotor);
     const lodR = lodGruppe(rotor);
     dr([[rBor, yB - 8], [R_NAV, yB - 8], [R_NAV, Y_DÆKSEL], [rBor, Y_DÆKSEL]], rotorMat, lodR);
-    dr([[rBor, Y_DÆKSEL], [200, Y_DÆKSEL + 4], [200, H], [rBor, H]], rotorMat, lodR); // klemringen
+    dr([[rBor, Y_DÆKSEL], [200, Y_DÆKSEL], [200, H], [rBor, H]], rotorMat, lodR); // klemringen
     dr([[0.01, -300], [rBor, -300], [rBor, H + 60], [0.01, H + 60]], stammeMat, lodR);
     const tæt = m.gummi;
     for (const φ of [0, 180]) {
       sektor(R_NAV, R_STATOR - 6, φ - V_ROTOR / 2, φ + V_ROTOR / 2, yB + 2, yL - 2, rotorMat, rotor);
       sektor(R_STATOR - 6, R_STATOR - 1, φ - V_ROTOR / 2 + 3, φ + V_ROTOR / 2 - 3, yB + 2, yL - 2, tæt, rotor);
     }
-    for (const φ of [90, 270]) sektor(R_NAV + 2, R_NAV + 6, φ - V_STATOR / 2 + 3, φ + V_STATOR / 2 - 3, yB, yL, tæt, gruppe);
+    for (const φ of [90, 270]) sektor(R_NAV, R_NAV + 4, φ - V_STATOR / 2 + 3, φ + V_STATOR / 2 - 3, yB, yL, tæt, gruppe); // ligger an mod navet
     const rød = m.plast.clone();
     rød.color.setHex(0xd2453b);
     const viser = new T.Mesh(new T.BoxGeometry(mm(180), mm(12), mm(16)), rød);
@@ -204,9 +207,9 @@ export const styremaskine: Komponent = {
       sm_port: p(R_HUS + 52, 60, Y_SNIT),
       sm_viser: p(250, 0, H + 40),
       sm_moment: p(230, 20, yf),
-      sm_kammer: p(250, 135, yf),
+      sm_kammer: p(250, 118, yf),
     };
-    const drejer = ['sm_rotorvinge', 'sm_taetning', 'sm_viser', 'sm_moment'] as const;
+    const drejer = ['sm_rotorvinge', 'sm_taetning', 'sm_viser', 'sm_moment', 'sm_rotor', 'sm_stamme', 'sm_klemring'] as const;
     const start = Object.fromEntries(drejer.map((n) => [n, ankre[n].clone()]));
     const stil = (θ: number, retning: number) => {
       rotor.rotation.y = -(θ * Math.PI) / 180; // +θ = mod større φ
