@@ -43,7 +43,7 @@ export const uddannelse: Punkt[] = [
   {
     titel: 'Maskinmester (Bachelor in Technology Management and Marine Engineering)',
     sted: 'Fredericia Maskinmesterskole',
-    periode: 'jan. 2023 – jun. 2027',
+    periode: 'jan. 2023 – nu',
   },
   { titel: 'Brandmand', sted: 'Trekantområdets Brandvæsen', periode: 'aug. 2024 – dec. 2024' },
   { titel: 'Gymnasieeksamen (HF)', sted: 'HF & VUC Fyn', periode: 'aug. 2019 – jun. 2021' },
