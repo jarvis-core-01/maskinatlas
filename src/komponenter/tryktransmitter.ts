@@ -131,7 +131,7 @@ export const tryktransmitter: Komponent = {
       g.translate(mm((x0 + x1) / 2), mm((y0 + y1) / 2), mm((z0 + z1) / 2));
       gruppe.add(new T.Mesh(g, mat));
     };
-    kasse(-3, 3, Y_PRINT + 1.6, Y_PRINT + 2.6, -3, 3, sort); // forstærkeren
+    kasse(-3, 3, Y_PRINT + 1.6, Y_PRINT + 2.6, -7, -3.2, sort); // forstærkeren (ved siden af stikkets ben)
     kasse(5, 8, Y_PRINT + 1.6, Y_PRINT + 3, -2, 1, sort);
     kasse(-8, -5.5, Y_PRINT + 1.6, Y_PRINT + 4, -1.5, 1, m.alu);
     for (const x of [-2.5, 2.5]) kasse(x - 0.15, x + 0.15, Y_MEMBRAN + T_MEMBRAN + 0.15, Y_PRINT, -0.15, 0.15, guld); // trådene til målebroen
@@ -146,20 +146,20 @@ export const tryktransmitter: Komponent = {
     // Trykket op gennem kanalen til membranen og signalet fra målebroen over printet til stikket
     const P = (pkt: number[][]) => pkt.map(([x, y]) => [mm(x), mm(y), mm(0.4)] as [number, number, number]);
     const tryk = strømbånd(T, [P([[0, -10], [0, -3], [0, 8], [0, 18], [0, Y_MEMBRAN - 0.3]])], { start: TRYKFARVER.høj, radius: mm(0.6), fart: 0.25, antal: 10, opacitet: 0.9 });
-    const signal = strømbånd(T, [P([[2.5, Y_MEMBRAN + 0.8], [2.5, Y_PRINT - 0.5], [1.5, Y_PRINT + 3], [-2, Y_PRINT + 6], [-2.5, Y_STIK[1]], [-2.5, Y_STIK[3] + 3]])], { start: TRYKFARVER.midt, radius: mm(0.45), fart: 0.4, antal: 10, opacitet: 0.9 });
+    const signal = strømbånd(T, [P([[3.2, Y_MEMBRAN + 0.8], [3.2, Y_PRINT - 0.5], [1.5, Y_PRINT + 3], [-2, Y_PRINT + 6], [-2.5, Y_STIK[1]], [-2.5, Y_STIK[3] + 3]])], { start: TRYKFARVER.midt, radius: mm(0.45), fart: 0.4, antal: 10, opacitet: 0.9 });
     gruppe.add(tryk.gruppe, signal.gruppe);
 
     const p = (x: number, y: number, z = 0) => new T.Vector3(mm(x), mm(y), mm(z));
     return {
       gruppe,
       ankre: {
-        tt_tilslutning: p(-rG, 5, 0),
+        tt_tilslutning: p(-rG + 0.5, 5, 0),
         tt_taetning: p(-7, (L_GEVIND_FRI + L_GEVIND) / 2, 0),
-        tt_sekskant: p(-SW / 2, (L_GEVIND + Y_SEKSKANT) / 2, 0),
+        tt_sekskant: p(-SW / 2 + 0.5, (L_GEVIND + Y_SEKSKANT) / 2, 0),
         tt_celle: p(-R_CELLE + 1, Y_MEMBRAN - 1.5, 0),
         tt_film: p(-3, Y_MEMBRAN + T_MEMBRAN + 0.1, 0),
         tt_elektronik: p(-9, Y_PRINT + 0.8, 0),
-        tt_stik: p(-D_STIK / 2, (Y_STIK[1] + Y_STIK[2]) / 2, 0),
+        tt_stik: p(-D_STIK / 2 + 0.5, (Y_STIK[1] + Y_STIK[2]) / 2, 0),
         tt_hus: p(rKrop - 0.5, (Y_SEKSKANT + Y_TOP) / 2, 0),
         tt_tryk: p(0, 4, 0.4),
         tt_signal: p(-2.4, Y_STIK[1] + 3, 0.4),
