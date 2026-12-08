@@ -324,6 +324,15 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 .komp-kilde { margin-top: 1.5rem; font-size: .9rem; }
 .komp-kilde summary { cursor: pointer; color: var(--heading); }
 .komp-kilde ul { padding-left: 1.2rem; margin: .3rem 0 .8rem; }
+/* Forklaringerne skrevet ud under modellen (samme tekst som panelet ved klik) og links til samme fag. */
+.komp-tekst { width: 100%; max-width: 48rem; margin: 0 auto; padding: 1rem clamp(1rem, 4vw, 1.5rem) 4rem; }
+.komp-tekst h3 { margin: 2rem 0 .25rem; font-size: 1.2rem; }
+.komp-tekst h4 { margin: 1.5rem 0 0; font-size: .85rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.komp-tekst dt { margin-top: 1rem; font-weight: 600; color: var(--heading); }
+.komp-tekst dd { margin: .2rem 0 0; }
+.komp-tekst dd p { margin: .2rem 0; }
+.komp-andre ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+.komp-andre > p { margin-top: 1.25rem; }
 @media (max-width: 800px) {
   .komp-flade { grid-template-columns: 1fr; }
   .komp-scene { min-height: 65vh; }

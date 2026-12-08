@@ -24,6 +24,19 @@ if (k.formler && !omraader.some((o) => `/formler/${o.id}/` === k.formler)) throw
 const lag = Object.entries(LAG) as [Lag, string][];
 // Grupperne i laget "dele" i den rækkefølge, de første gang optræder (se Label.gruppe i typer.ts).
 const grupper = [...new Set(labels.flatMap((l) => (l.lag === 'dele' && l.gruppe ? [l.gruppe] : [])))];
+// Teksten under modellen: de samme forklaringer som panelet viser ved klik, men skrevet ud i HTML'en, så de kan
+// læses uden at klikke (også af søgemaskiner og sidens egen søgning). Dele-laget deles op i grupperne, hvis der er nogen
+// (tjek.ts sikrer, at enten alle dele har en gruppe, eller ingen har).
+const tekstLag = lag
+  .map(([id, navn]) => {
+    const ls = labels.filter((l) => l.lag === id);
+    const afsnit = id === 'dele' && grupper.length > 0
+      ? grupper.map((g) => ({ gruppe: g as string | null, labels: ls.filter((l) => l.gruppe === g) }))
+      : [{ gruppe: null, labels: ls }];
+    return { id, navn, afsnit };
+  })
+  .filter((t) => t.afsnit.some((a) => a.labels.length > 0));
+const andre = komponenter.filter((x) => x.fag === k.fag && x.id !== k.id);
 ---
 <Base title={k.titel} description={k.beskrivelse} wide>
   <div class="komp" data-id={k.id} data-labels={JSON.stringify(labels)}>
@@ -73,6 +86,40 @@ const grupper = [...new Set(labels.flatMap((l) => (l.lag === 'dele' && l.gruppe 
         <p class="meta">Træk for at dreje, rul for at zoome, højreklik og træk for at flytte.</p>
       </aside>
     </div>
+    <section class="komp-tekst">
+      <h2>{k.titel} forklaret</h2>
+      {tekstLag.map((t) => (
+        <>
+          <h3>{t.navn}</h3>
+          {t.afsnit.filter((a) => a.labels.length > 0).map((a) => (
+            <>
+              {a.gruppe && <h4>{a.gruppe}</h4>}
+              <dl>
+                {a.labels.map((l) => (
+                  <>
+                    <dt><Fragment set:html={l.navn} />{l.symbolHtml && <> <span class="komp-sym">(<Fragment set:html={l.symbolHtml} />)</span></>}</dt>
+                    <dd>
+                      {l.enhed && <p class="komp-enhed">Enhed: <Fragment set:html={l.enhed} /></p>}
+                      <p set:html={l.def} />
+                      {l.link && <p><a href={l.link}>{l.linkTekst}</a></p>}
+                    </dd>
+                  </>
+                ))}
+              </dl>
+            </>
+          ))}
+        </>
+      ))}
+      <nav class="komp-andre" aria-label={`Andre komponenter i ${k.fag}`}>
+        {andre.length > 0 && (
+          <>
+            <h2>Andre komponenter i {k.fag}</h2>
+            <ul>{andre.map((x) => <li><a href={`/komponenter/${x.id}/`}>{x.titel}</a></li>)}</ul>
+          </>
+        )}
+        <p><a href="/komponenter/">Alle komponenter →</a></p>
+      </nav>
+    </section>
   </div>
 </Base>
 
