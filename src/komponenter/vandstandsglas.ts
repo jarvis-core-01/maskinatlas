@@ -27,11 +27,11 @@ const B_SPALTE = 14; // spalten fra boringen op til glasset
 const T_TÆT = 1.5;
 const T_MELLEM = 1.5;
 const T_DÆK = 20;
-const B_DÆK = 75;
+const B_DÆK = 84; // bredt nok til, at boltehullerne har en kant uden om
 const B_SYN = 17; // åbningen i dækslet
 const R_BOLT = 6; // U-bolte M12
 const Z_BOLT = 31;
-const X_BUE = -34; // U-boltens bund
+const X_BUE = -28; // U-boltens bund ligger an mod husets bagside
 const Y_BOLTE = [-91.5, -30.5, 30.5, 91.5];
 // Hanerne (antaget efter tegningen)
 const Y_HANE = I / 2;
@@ -193,7 +193,9 @@ export const vandstandsglas: Komponent = {
 
     // Tætningen (3), glasset (5) med prismer, mellemlægget (4) og dækslet (2)
     const bg = B_GLAS / 2;
-    opX(firkant(-bg, bg, -L_GLAS / 2, L_GLAS / 2), X_SÆDE, X_SÆDE + T_TÆT, grafit, [firkant(-B_SPALTE / 2, B_SPALTE / 2, -L_GLAS / 2 + 6, L_GLAS / 2 - 6)]);
+    // Tætningen er en ramme om spalten; prismerne findes kun inden for rammens åbning
+    const yTæt = L_GLAS / 2 - 6;
+    opX(firkant(-bg, bg, -L_GLAS / 2, L_GLAS / 2), X_SÆDE, X_SÆDE + T_TÆT, grafit, [firkant(-B_SPALTE / 2, B_SPALTE / 2, -yTæt, yTæt)]);
     const xG0 = X_SÆDE + T_TÆT;
     const xG1 = xG0 + T_GLAS;
     const prismer: [number, number][] = [];
@@ -203,8 +205,11 @@ export const vandstandsglas: Komponent = {
       if (i < 4) prismer.push([xG0 - 1.5, z - 1.5]);
     }
     const glasSnit: [number, number][] = [[xG1, -bg], [xG1, bg], [xG0, bg], ...prismer, [xG0, -bg]];
-    opY(glasSnit, -L_GLAS / 2, Y_VAND, glasMørk);
-    opY(glasSnit, Y_VAND, L_GLAS / 2, glasLys);
+    const glasEnde: [number, number][] = [[xG1, -bg], [xG1, bg], [xG0, bg], [xG0, -bg]]; // flad bund over tætningen
+    opY(glasEnde, -L_GLAS / 2, -yTæt, glasMørk);
+    opY(glasSnit, -yTæt, Y_VAND, glasMørk);
+    opY(glasSnit, Y_VAND, yTæt, glasLys);
+    opY(glasEnde, yTæt, L_GLAS / 2, glasLys);
     const xM1 = xG1 + T_MELLEM;
     opX(firkant(-bg, bg, -L_GLAS / 2, L_GLAS / 2), xG1, xM1, mellemlæg, [stadion(B_SYN, V)]);
     const xD1 = xM1 + T_DÆK;
@@ -299,20 +304,11 @@ export const vandstandsglas: Komponent = {
       g.add(drej(T, mmP([[0, z0], [14, z0], [14, z1], [0, z1]]), stål, { segmenter: 32 }));
       gruppe.add(g);
     };
-    aftap(-18, -4);
-    const aSeg = (h: boolean): [number, number][] => {
-      const v = Math.asin(4 / 14);
-      return Array.from({ length: 17 }, (_, i) => {
-        const w = h ? -Math.PI / 2 + v + ((Math.PI - 2 * v) * i) / 16 : Math.PI / 2 + v + ((Math.PI - 2 * v) * i) / 16;
-        return [14 * Math.cos(w), yA + 14 * Math.sin(w)] as [number, number];
-      });
-    };
-    opZ(aSeg(true), -4, 4, stål);
-    opZ(aSeg(false), -4, 4, stål);
+    aftap(-18, 4); // lukket: kükkens boring står på tværs, så snittet er massivt
     const yAfløb = yA - Math.sqrt(14 * 14 - 8 * 8);
     langsY([[4, yA - 40], [8, yA - 40], [8, yAfløb], [4, yAfløb]], stål);
     const aGreb = new T.Mesh(new T.BoxGeometry(mm(70), mm(14), mm(5)), m.viser);
-    aGreb.position.set(mm(35), mm(yA), mm(-23));
+    aGreb.position.set(mm(35), mm(yA), mm(-20.5)); // mod kükhusets bagside
     gruppe.add(aGreb);
 
     // Vandet i husets boring og spalte op til vandstanden
@@ -320,7 +316,7 @@ export const vandstandsglas: Komponent = {
     const vandSnit: [number, number][] = [...Array.from({ length: 25 }, (_, i) => {
       const v = -a - ((2 * Math.PI - 2 * a) * i) / 24;
       return [(R_BORING - 0.3) * Math.cos(v), (R_BORING - 0.3) * Math.sin(v)] as [number, number];
-    }), [X_SÆDE + T_TÆT - 0.3, B_SPALTE / 2 - 0.3], [X_SÆDE + T_TÆT - 0.3, -B_SPALTE / 2 + 0.3]];
+    }), [X_SÆDE - 0.1, B_SPALTE / 2 - 0.3], [X_SÆDE - 0.1, -B_SPALTE / 2 + 0.3]];
     const vandForm = new T.Shape(vandSnit.map(([x, z]) => V2(x, -z)));
     const vandMesh = new T.Mesh(new T.ExtrudeGeometry(vandForm, { depth: mm(Y_VAND + L_GLAS / 2), bevelEnabled: false }), vandMat);
     vandMesh.rotation.x = -Math.PI / 2;
@@ -352,7 +348,7 @@ export const vandstandsglas: Komponent = {
         vg_vandhane: p(X_KUKKE, -Y_HANE - (R_KANAL + R_KUKKE) / 2),
         vg_flange: p(X_FLANGE + T_FLANGE / 2, Y_HANE + 35),
         vg_omloeber: p(-17, Y_HANE - HH - 6.5),
-        vg_greb: p(X_KUKKE + 80, Y_HANE, -31),
+        vg_greb: p(X_KUKKE + 102, Y_HANE, -31),
         vg_udluft: p(0, Y_HANE + HH + 5),
         vg_aftap: p(-9, yA),
         vg_vand: p(5, Y_VAND, -3),
