@@ -123,6 +123,9 @@ h3.label { margin: 1.75rem 0 .9rem; padding-bottom: .5rem; border-bottom: 1px so
   .js .site-header.menu-aaben nav a[aria-current='page'] { color: var(--heading); border-bottom-color: var(--accent); }
 }
 .site-header nav a { color: var(--muted); text-decoration: none; font-size: .92rem; padding: .2rem 0; border-bottom: 1px solid transparent; }
+/* AI er det, sitet skiller sig ud med, så punktet står med fed og blå skrift. Hold det til ét punkt.
+   Står før :hover og aria-current, så de stadig giver samme farve som på de andre punkter. */
+.site-header nav a.fremhaevet { color: var(--accent-text); font-weight: 700; }
 .site-header nav a:hover { color: var(--heading); }
 /* Temaknap: månen vises i lyst tema, solen i mørkt */
 .tema-knap {
