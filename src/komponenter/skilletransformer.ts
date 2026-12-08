@@ -30,7 +30,7 @@ const Y0 = T_FOD; // kernens underside
 export const skilletransformer: Komponent = {
   id: 'skilletransformer',
   titel: 'Skilletransformer',
-  beskrivelse: 'Enfaset styre- og skilletransformer, skåret op i det forreste hjørne: en primærvikling og en sekundærvikling i hvert sit kammer på samme spolekrop om midterbenet af en kerne af stablede blikplader. Sekundærsiden er galvanisk adskilt fra nettet.',
+  beskrivelse: 'Enfaset styre- og skilletransformer, skåret op i det forreste hjørne: en primærvikling og en sekundærvikling i hvert sit kammer på samme spolekrop om midterbenet i en kerne af stablede blikplader. Sekundærsiden er galvanisk adskilt fra nettet.',
   fag: 'Elektriske maskiner',
   kilde: {
     titel: 'Control- and safety isolating- resp. isolating transformer STE 320/4/23',
@@ -45,7 +45,8 @@ export const skilletransformer: Komponent = {
     antaget: [
       'Kernepladerne er en standard EI-plade, der passer til bredden og højden på tegningen',
       'Spolens to kamre, viklingernes lag og klemmernes antal og placering er antaget efter billedet',
-      'Fluxen er tegnet som én løkke i snittet gennem midterbenet og det højre yderben; den anden løkke gennem det venstre yderben er spejlvendt',
+      'Kun fluxløkken gennem midterbenet og det højre yderben er tegnet (i snittet); løkken gennem det venstre yderben er magen til',
+      'Pladernes antal, klemmernes, fodpladens og fanens mål og hullernes størrelse er antaget',
     ],
     stykliste: 'Databladets tekniske data og billede',
   },
@@ -60,11 +61,11 @@ export const skilletransformer: Komponent = {
   ],
   labels: [
     { id: 'tf_kerne', lag: 'dele', gruppe: 'Transformer', navn: 'Jernkerne', def: 'Kernen er stablet af tynde, isolerede blikplader formet som E og I, så hvirvelstrømmene bliver små. Den leder fluxen gennem begge viklinger.' },
-    { id: 'tf_primaer', lag: 'dele', gruppe: 'Transformer', navn: 'Primærvikling', def: 'Viklingen sluttes til nettet. Udtag på plus og minus fem procent kan rette en for høj eller for lav netspænding.' },
-    { id: 'tf_sekundaer', lag: 'dele', gruppe: 'Transformer', navn: 'Sekundærvikling', def: 'Viklingen giver styrespændingen. Den har ingen elektrisk forbindelse til primærsiden, kun den magnetiske gennem kernen.' },
+    { id: 'tf_primaer', lag: 'dele', gruppe: 'Transformer', navn: 'Primærvikling', def: 'Viklingen tilsluttes nettet. Udtag på plus og minus fem procent kan udligne en for høj eller for lav netspænding.' },
+    { id: 'tf_sekundaer', lag: 'dele', gruppe: 'Transformer', navn: 'Sekundærvikling', def: 'Viklingen giver styrespændingen. Den har ingen elektrisk forbindelse til primærsiden, kun en magnetisk forbindelse gennem kernen.' },
     { id: 'tf_spole', lag: 'dele', gruppe: 'Transformer', navn: 'Spolekrop', def: 'Spolekroppen holder viklingerne i hvert sit kammer med en skillevæg imellem, så isolationen mellem primær og sekundær er sikker.' },
     { id: 'tf_klemmer', lag: 'dele', gruppe: 'Transformer', navn: 'Fjederklemmer', def: 'Ledningerne sættes i fjederklemmer på spolens top: primær på den ene side og sekundær på den anden.' },
-    { id: 'tf_pe', lag: 'dele', gruppe: 'Transformer', navn: 'PE-fane', def: 'Fanen forbinder kernen og fodpladen med beskyttelseslederen.' },
+    { id: 'tf_pe', lag: 'dele', gruppe: 'Transformer', navn: 'PE-fane', def: 'Fanen forbinder kernen med beskyttelseslederen.' },
     { id: 'tf_fod', lag: 'dele', gruppe: 'Transformer', navn: 'Fodplade', def: 'Fodpladen med aflange huller skrues fast i tavlen.' },
     { id: 'tf_flux', lag: 'effekt', navn: 'Magnetisk flux', def: 'Vekselstrømmen i primærviklingen giver en flux, der skifter retning. Den går gennem midterbenet og tilbage gennem de to yderben og inducerer spændingen i sekundærviklingen.' },
   ],
@@ -142,11 +143,11 @@ export const skilletransformer: Komponent = {
     const yTop = Y0 + H_KERNE;
     const klemme = (x: number, z: number) => {
       kasse(x - 3.4, x + 3.4, yS1, H, z - 7, z + 7, orange); // står på spolens flange
-      kasse(x - 1.5, x + 1.5, H - 3, H + 0.2, z - 3, z + 3, grå);
+      kasse(x - 1.5, x + 1.5, H - 3, H, z - 3, z + 3, grå);
     };
     for (let i = 0; i < 4; i++) klemme(-hb + 22 + i * 7.2, sz / 2 - 7);
     for (let i = 0; i < 2; i++) klemme(-6 + i * 12, -sz / 2 + 7);
-    kasse(-hb + 3, -hb + 5, yTop, yTop + 12, STAK / 2 - 2, STAK / 2 + 4, fod);
+    kasse(-hb + 3, -hb + 3.8, yTop, yTop + 12, STAK / 2 - 8, STAK / 2 - 1.7, fod); // fanen 6,3 x 0,8
 
     // Fodpladen med opbukkede sider om kernen og aflange huller
     kasse(-hb, hb, 0, T_FOD, -D_FOD / 2, D_FOD / 2, fod);
@@ -172,7 +173,7 @@ export const skilletransformer: Komponent = {
         tf_sekundaer: p(sx / 2 - 6, (yMidt + yS1) / 2, 0),
         tf_spole: p(0, yMidt, (sz - 2) / 2),
         tf_klemmer: p(-hb + 22, H, sz / 2 - 7),
-        tf_pe: p(-hb + 4, yTop + 12, STAK / 2 + 1),
+        tf_pe: p(-hb + 3.4, yTop + 12, STAK / 2 - 5),
         tf_fod: p(hb - 6, T_FOD, D_FOD / 2 - 6),
         tf_flux: p(xm, yt - 20, zF),
       },
