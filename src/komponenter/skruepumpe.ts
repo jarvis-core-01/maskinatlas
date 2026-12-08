@@ -24,16 +24,17 @@ const D3 = 125; // monteringsflangens hulkreds
 const D4 = 160; // monteringsflangens ydre diameter
 const D5 = 11; // monteringsflangens huller, fire stk.
 const DK = 19; // akselenden
-const T_KILE = 21.5; // akselendens diameter med pasfeder (t)
+const T_KILE = 21.5; // akselens underside → pasfederens overside (t)
 const U_KILE = 6; // pasfederens bredde (u)
 const DN = 50;
 const S = 165; // sug- og trykflangens ydre diameter (PN 16)
 const S1 = 125; // hulkreds
-const S2 = 18; // huller, fire stk. (S3)
+const S2 = 18; // huller (S3 er antallet: fire)
 const S4 = 20; // flangens tykkelse
 const S5 = 3; // tætningslisten
 const S6 = 102; // tætningslistens diameter
 const STØRRELSE = 38; // drivspindlens yderdiameter (størrelsesbetegnelsen)
+const STIGNING = 76; // den største af de to stigninger for størrelsen
 
 // Antaget
 const d = (STØRRELSE * 3) / 5; // løbespindlernes yderdiameter = akseafstanden
@@ -42,7 +43,7 @@ const R_DRIV_BUND = d / 2;
 const R_LØB = d / 2;
 const R_LØB_BUND = d / 6;
 const A = d; // akseafstand
-const STIGNING = 2 * STØRRELSE;
+const H_FEDER = 6; // pasfederens højde efter standarden for pasfedre
 const X_FL = L - L1; // flangernes akse
 const X_FLADE = L - L6; // monteringsflangens anlægsflade
 const X_SPIND0 = 40; // spindlernes gevind
@@ -55,7 +56,7 @@ const Z_BAG = 37; // kanalernes dybde bag snittet
 export const skruepumpe: Komponent = {
   id: 'skruepumpe',
   titel: 'Skruepumpe',
-  beskrivelse: 'Trespindlet skruepumpe skåret op: drivspindlen og to løbespindler griber i hinanden og danner lukkede kamre, der flytter olien jævnt fra sugesiden til tryksiden uden pulsationer. Den bruges til smøreolie, brændselsolie og hydraulikolie.',
+  beskrivelse: 'Trespindlet skruepumpe skåret op: drivspindlen og to løbespindler griber i hinanden og danner lukkede kamre, der flytter olien jævnt fra sugesiden til tryksiden næsten uden pulsationer. Den bruges til smøreolie, brændselsolie og hydraulikolie.',
   fag: 'Hydraulik og pneumatik',
   kilde: {
     titel: 'L3NG – Schraubenspindelpumpen / Screw pumps (katalog)',
@@ -66,14 +67,17 @@ export const skruepumpe: Komponent = {
     maal: [
       'Længden fra endedækslet til akselenden og flangernes placering (L, l1 og b1)',
       'Monteringsflangens centrering, hulkreds, huller, ydre diameter og tykkelse og akselendens længde fra flangen',
-      'Akselendens diameter, pasfederens bredde, højde og længde',
+      'Akselendens diameter, pasfederens bredde og længde og målet over pasfederen',
+      'Drivspindlens yderdiameter og stigningen fra tabellen over størrelser og stigninger',
       'Sug- og trykflangernes størrelse, ydre diameter, hulkreds, huller, tykkelse og tætningsliste',
       'Delene, deres rækkefølge langs akslen og spindlernes placering fra snittegningerne og delelisten',
     ],
     antaget: [
-      'Drivspindlens yderdiameter er sat til størrelsesbetegnelsen; løbespindlerne følger de klassiske proportioner, og stigningen og gevindprofilet er antaget',
+      'Af de to stigninger for størrelsen er den største valgt; løbespindlerne følger de klassiske proportioner, og gevindprofilet er antaget',
+      'Pasfederens højde følger standarden for pasfedre',
       'Husets ydre form og kanalerne fra sugeflangen over spindlerne til kammeret ved endedækslet og fra trykkammeret ned til trykflangen er tegnet efter snittegningens forhold, med flad bagvæg',
-      'Dækslerne, gleitringtætningen, lejet og læbetætningen er tegnet efter snittegningens forhold; lejet er sat til et rillekugleleje, der passer til akslen',
+      'Dækslerne, glideringstætningen, lejet og læbetætningen er tegnet efter snittegningens forhold; lejet er sat til et rillekugleleje, der passer til akslen',
+      'Kammeret ved tætningen er vist uden aflastningsboringen til sugesiden',
       'Spindlerne er vist hele, også den løbespindel, der ligger i den afskårne forside',
     ],
     stykliste: 'Snittegningerne og delelisten for L3NG 20–70 (Schnittzeichnung / Sectional drawing)',
@@ -81,24 +85,24 @@ export const skruepumpe: Komponent = {
   dele: [
     { navn: 'Pumpehus', label: 'sp_hus' },
     { navn: 'Endedæksel med pakning', label: 'sp_endedaeksel' },
-    { navn: 'Sug- og trykflange', label: 'sp_flanger' },
+    { navn: 'Sug- og trykflanger', label: 'sp_flanger' },
     { navn: 'Drivspindel', label: 'sp_driv' },
     { navn: 'Løbespindler', label: 'sp_loeb' },
     { navn: 'Dæksel på drivsiden med monteringsflange og cylinderskruer', label: 'sp_drivdaeksel' },
-    { navn: 'Gleitringtætning', label: 'sp_taet' },
+    { navn: 'Glideringstætning', label: 'sp_taet' },
     { navn: 'Rillekugleleje', label: 'sp_leje' },
     { navn: 'Læbetætning', label: 'sp_laebe' },
     { navn: 'Pasfeder', label: 'sp_driv' },
   ],
   labels: [
     { id: 'sp_hus', lag: 'dele', gruppe: 'Pumpe', navn: 'Pumpehus', def: 'Huset har boringerne til de tre spindler. Fra sugeflangen løber olien i en kanal over spindlerne til kammeret ved endedækslet, og fra trykkammeret ved drivsiden går en kanal ned til trykflangen.' },
-    { id: 'sp_driv', lag: 'dele', gruppe: 'Pumpe', navn: 'Drivspindel', def: 'Motoren driver den midterste spindel. Den har to gevindgange og driver løbespindlerne gennem olien, ikke gennem tandhjul. Bag gevindet sidder et stempel, der tager en del af aksialkraften fra trykket.' },
+    { id: 'sp_driv', lag: 'dele', gruppe: 'Pumpe', navn: 'Drivspindel', def: 'Motoren driver den midterste spindel. Den har to gevindgange og driver løbespindlerne gennem olien, ikke gennem tandhjul. Bag gevindet sidder et aflastningsstempel, der tager en del af aksialkraften fra trykket.' },
     { id: 'sp_loeb', lag: 'dele', gruppe: 'Pumpe', navn: 'Løbespindler', def: 'De to løbespindler ligger på hver side af drivspindlen, har modsat gevind og drejer den modsatte vej. Trykket i kamrene drejer dem med, og de tætner kamrene mod drivspindlen og husets boringer.' },
     { id: 'sp_endedaeksel', lag: 'dele', gruppe: 'Pumpe', navn: 'Endedæksel', def: 'Dækslet lukker sugekammeret for enden af spindlerne og er tætnet med en flad pakning. På udgaven med overstrømsventil sidder ventilen her.' },
-    { id: 'sp_flanger', lag: 'dele', gruppe: 'Pumpe', navn: 'Sug- og trykflanger', def: 'Sugeflangen og trykflangen sidder over for hinanden på samme akse. Pilen på huset viser strømningsretningen, og pumpen kan monteres i alle stillinger.' },
-    { id: 'sp_drivdaeksel', lag: 'dele', gruppe: 'Drivside', navn: 'Dæksel og monteringsflange', def: 'Dækslet på drivsiden er skruet på huset og rummer tætningen og lejet. Med flangen og centreringen boltes pumpen på motorens lanterne, så akslerne flugter.' },
-    { id: 'sp_taet', lag: 'dele', gruppe: 'Drivside', navn: 'Gleitringtætning', def: 'En roterende ring af kul løber mod en fast ring af keramik og holder olien inde, hvor akslen går ud. Den smøres af olien, så pumpen må ikke køre tør.' },
-    { id: 'sp_leje', lag: 'dele', gruppe: 'Drivside', navn: 'Kugleleje', def: 'Et rillekugleleje uden for pumperummet bærer drivspindlen. Spindlerne selv glider i husets boringer på en oliefilm.' },
+    { id: 'sp_flanger', lag: 'dele', gruppe: 'Pumpe', navn: 'Sug- og trykflanger', def: 'Sugeflangen og trykflangen sidder over for hinanden på samme akse. Strømningsretningen afhænger af omdrejningsretningen, og pumpen kan monteres i alle stillinger.' },
+    { id: 'sp_drivdaeksel', lag: 'dele', gruppe: 'Drivside', navn: 'Dæksel og monteringsflange', def: 'Dækslet på drivsiden er skruet på huset og rummer tætningen og lejet. Med flangen og centreringen boltes pumpen på motorlanternen, så akslerne flugter.' },
+    { id: 'sp_taet', lag: 'dele', gruppe: 'Drivside', navn: 'Glideringstætning', def: 'En roterende ring af kul løber mod en fast ring af keramik og holder olien inde, hvor akslen går ud. Den smøres af olien, så pumpen må ikke køre tør.' },
+    { id: 'sp_leje', lag: 'dele', gruppe: 'Drivside', navn: 'Rillekugleleje', def: 'Et rillekugleleje uden for pumperummet bærer drivspindlen. Spindlerne selv glider i husets boringer på en oliefilm.' },
     { id: 'sp_laebe', lag: 'dele', gruppe: 'Drivside', navn: 'Læbetætning', def: 'En læbetætning yderst i dækslet holder snavs og vand ude fra lejet.' },
     { id: 'flow', lag: 'tryk', begreb: 'flow' },
     { id: 'viskositet', lag: 'tryk', begreb: 'viskositet', def: 'Oliens indre friktion. Skruepumpen klarer både tynd og meget tyktflydende olie, men jo højere viskositeten er, jo lavere omdrejningstal skal den køre med, så olien kan nå at fylde kamrene på sugesiden.' },
@@ -238,9 +242,11 @@ export const skruepumpe: Komponent = {
       hoved.position.set(mm(xD0 + 12.5 + 3.5), mm(s * 48), mm(-48));
       gruppe.add(hoved);
     }
-    // Gleitringtætningen: fjeder, roterende kulring og fast keramikring; læbetætningen yderst; kuglelejet
-    akse.add(drX([[13, 253], [18, 253], [18, 260], [13, 260]], m.fjeder));
-    akse.add(drX([[12.2, 260], [19, 260], [19, 266], [12.2, 266]], m.kul));
+    // Glideringstætningen: medbringerring på akslen, fjeder, roterende kulring og fast keramikring; læbetætningen
+    // yderst; kuglelejet
+    akse.add(drX([[12, 251], [17, 251], [17, 253], [12, 253]], m.staalSnit));
+    akse.add(drX([[12, 253], [18, 253], [18, 260], [12, 260]], m.fjeder));
+    akse.add(drX([[12, 260], [19, 260], [19, 266], [12, 266]], m.kul));
     akse.add(drX([[12.8, 266], [21, 266], [21, 272], [12.8, 272]], m.keramik));
     akse.add(drX([[DK / 2 + 0.1, 303], [14.5, 303], [14.5, 309], [DK / 2 + 0.1, 309]], m.gummi));
     akse.add(kugleleje(T, m, { d: mm(20), D: mm(47), B: mm(14), zMidt: mm((xLeje0 + xLeje1) / 2), kile: FOR_X }).gruppe);
@@ -275,6 +281,7 @@ export const skruepumpe: Komponent = {
           for (const jj of [j - 1, j, j + 1]) ρ[(jj + nP) % nP] = Math.min(ρ[(jj + nP) % nP], r);
         }
       }
+      for (let i = 0; i < nP / 2; i++) ρ[i] = ρ[i + nP / 2] = Math.min(ρ[i], ρ[i + nP / 2]); // den anden halve omgang
       return ρ.map((r, i) => {
         const α = (i / nP) * 2 * Math.PI;
         const rr = Math.max(R_LØB_BUND, r - 0.25);
@@ -323,8 +330,8 @@ export const skruepumpe: Komponent = {
       [16, xT1], [16, xH1], [12, xH1], [12, xLeje0], [10, xLeje0], [10, xLeje1], [DK / 2, xLeje1], [DK / 2, L], [0.01, L],
     ] as [number, number][]).map(([r, x]) => [mm(r), mm(x)] as [number, number]), m.roterendeHel));
     driv.add(drivAksel);
-    const feder = new T.Mesh(new T.BoxGeometry(mm(L5), mm(T_KILE - DK / 2 - 4), mm(U_KILE)), m.roterendeHel);
-    feder.position.set(mm(L - 2 - L5 / 2), mm(4 + (T_KILE - DK / 2 - 4) / 2), 0);
+    const feder = new T.Mesh(new T.BoxGeometry(mm(L5), mm(H_FEDER), mm(U_KILE)), m.roterendeHel);
+    feder.position.set(mm(L - 2 - L5 / 2), mm(T_KILE - DK / 2 - H_FEDER / 2), 0);
     driv.add(feder);
     gruppe.add(driv);
     // Løbespindlerne bag og foran drivspindlen (β = 0 og π, hvor u er verdens −z)
@@ -343,8 +350,8 @@ export const skruepumpe: Komponent = {
     const yKm = (yK0 + yK1) / 2;
     const olie = strømbånd(T, [P([
       [X_FL, B1 + 80, -4], [X_FL, B1, -4], [X_FL, H_HUS - 2, -4], [X_FL - 12, yKm + 2, -4], [90, yKm, -4], [X_SPIND0 + 5, yKm, -4],
-      [26, 26, -4], [26, 8, -4], [X_SPIND0 + 2, 15, -8], [110, 15, -8], [X_SPIND1 - 2, 15, -8], [186, 8, -4], [189, -20, -4],
-      [186, -34, -4], [168, -yKm, -4], [X_FL + 8, -yK1 - 3, -4], [X_FL, -H_HUS + 2, -4], [X_FL, -B1, -4], [X_FL, -B1 - 80, -4],
+      [26, 26, -4], [26, 8, -4], [X_SPIND0 + 2, 15, -8], [110, 15, -8], [X_SPIND1 - 2, 15, -8], [186, 17, -18], [189, -20, -20],
+      [186, -34, -8], [168, -yKm, -4], [X_FL + 8, -yK1 - 3, -4], [X_FL, -H_HUS + 2, -4], [X_FL, -B1, -4], [X_FL, -B1 - 80, -4],
     ])], { start: TRYKFARVER.lav, midt: TRYKFARVER.midt, slut: TRYKFARVER.høj, midtVed: 0.5, radius: mm(3), fart: 0.25, antal: 16, opacitet: 0.9 });
     gruppe.add(olie.gruppe);
 
@@ -363,15 +370,15 @@ export const skruepumpe: Komponent = {
         sp_laebe: p(306, 12),
         flow: p(X_FL, B1 + 40, -4),
         viskositet: p(90, yKm, -4),
-        sp_kamre: p(110, 15, -8),
+        sp_kamre: p(110, yB + 0.1),
         sp_selvsug: p(26, 18, -4),
       },
       lagObjekter: { tryk: [olie.gruppe] },
       kamera: { position: [1.22, 1.22, 2.05], mål: [0.78, -0.02, 0] },
       opdater(t) {
         const φ = t * 2;
-        driv.rotation.x = φ;
-        for (const g of løbere) g.rotation.x = -φ;
+        driv.rotation.x = -φ; // højregevind: kamrene vandrer mod +x, fra sugekammeret til trykkammeret
+        for (const g of løbere) g.rotation.x = φ;
         olie.opdater(t);
       },
       enhedPrMm: mm(1),
