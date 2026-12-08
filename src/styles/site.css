@@ -218,6 +218,36 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 .komp-kort li { display: flow-root; }
 .komp-kort img { float: left; width: 96px; height: 96px; margin: 0 .9rem .4rem 0; border-radius: 8px; background: #f4f3ef; }
 
+/* Forsiden: rækker med modeller, man kan swipe i (pilene til mus står i index.astro) */
+.raekke-hoved { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.4rem 0 .6rem; }
+.raekke-navn { margin: 0; font-size: 1.05rem; }
+.raekke-navn .meta { font-weight: 400; margin-left: .2rem; }
+.raekke-pile { display: flex; gap: .4rem; }
+.raekke-pile[hidden] { display: none; }
+.raekke-pil {
+  width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--line); border-radius: 50%;
+  background: var(--surface); color: var(--heading); font: 600 1.1rem/1 var(--font-sans); cursor: pointer;
+}
+.raekke-pil:hover:not(:disabled) { border-color: var(--accent-dim); }
+.raekke-pil:disabled { color: var(--muted); opacity: .45; cursor: default; }
+.raekke {
+  list-style: none; margin: 0; padding: 0 0 .3rem; display: grid; grid-auto-flow: column; grid-auto-columns: 9.5rem;
+  gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none; /* pilene og det halve kort i kanten viser, at rækken kan rulles */
+}
+.raekke.raekke-model { grid-auto-columns: 15rem; }
+.raekke li { scroll-snap-align: start; }
+.raekke a {
+  display: block; height: 100%; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  color: var(--heading); text-decoration: none; transition: border-color .15s ease, background-color .15s ease;
+}
+.raekke a:hover { border-color: var(--accent-dim); background: var(--surface-2); }
+.raekke a:focus-visible { outline-offset: -3px; } /* inden i kortet, så rækkens overflow ikke skærer den af */
+.raekke-billede { display: block; aspect-ratio: 1; background: #f4f3ef; border-bottom: 1px solid var(--line); }
+.raekke-model .raekke-billede { aspect-ratio: 16 / 9; }
+.raekke-billede img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.raekke-titel { display: block; padding: .55rem .75rem .65rem; font-weight: 600; font-size: .9rem; line-height: 1.25; }
+
 .token-detaljer { margin-top: .8rem; }
 .token-detaljer summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
 .token-detaljer[open] summary { margin-bottom: .5rem; }

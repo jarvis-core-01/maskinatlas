@@ -12,6 +12,7 @@ import { formler, begreber } from '../lib/studie';
 import { skills } from '../data/skills';
 import stof from '../data/studie/stof.json';
 import { github, githubOffentlig, licens } from '../data/profil';
+import { komponentBillede } from '../lib/komponentBillede';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -19,13 +20,22 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 const fmt = new Intl.DateTimeFormat('da-DK', { dateStyle: 'long' });
 const tal = new Intl.NumberFormat('da-DK');
 const FUGTIG_LUFT = 1; // fugtig luft har sin egen side ved siden af stofferne i stof.json
-// Forsiden viser et udvalg af modellerne (to rækker), resten ligger under /modeller/.
-const FORSIDE_MODELLER = ['centrifugalpumpe', 'pumpekurver', 'lejer-og-akseltaetning', 'hydraulik-opbygning'];
-const udvalgte = FORSIDE_MODELLER.map((slug) => {
-  const m = modeller.find((x) => x.slug === slug);
-  if (!m) throw new Error(`Forsiden: ukendt model ${slug} i FORSIDE_MODELLER`);
-  return m;
-});
+// Modellerne vises i rækker, man kan swipe i: komponenterne delt efter fagets modul (TM er mekaniske, El er
+// elektriske) og modellerne i flere trin.
+const modul = (navn: string) => {
+  const f = fag.find((x) => x.navn === navn);
+  if (!f) throw new Error(`Forsiden: komponent med ukendt fag "${navn}"`);
+  return f.modul;
+};
+const kompKort = (modulNavn: 'TM' | 'El') =>
+  komponenter
+    .filter((k) => modul(k.fag) === modulNavn)
+    .map((k) => ({ href: `/komponenter/${k.id}/`, titel: k.titel, billede: komponentBillede(k.id) }));
+const raekker = [
+  { navn: 'Mekaniske komponenter', slags: 'komp', kort: kompKort('TM') },
+  { navn: 'Elektriske komponenter', slags: 'komp', kort: kompKort('El') },
+  { navn: 'Modeller i flere trin', slags: 'model', kort: modeller.map((m) => ({ href: `/modeller/${m.slug}/`, titel: m.title, billede: modelBillede(m.slug) })) },
+];
 
 // Samme rækkefølge som menuen (Base.astro).
 const materiale = [
@@ -91,21 +101,31 @@ const materiale = [
   </div>
 
   <h2 class="label">Modeller</h2>
-  <ul class="cards model-kort">
-    {udvalgte.map((m) => (
-      <li>
-        <img src={modelBillede(m.slug)} alt="" width="960" height="540" loading="lazy" decoding="async" />
-        <div>
-          <h3><a href={`/modeller/${m.slug}/`}>{m.title}</a></h3>
-          <p>{m.description}</p>
+  {raekker.map((r) => (
+    <div class="raekke-blok">
+      <div class="raekke-hoved">
+        <h3 class="raekke-navn">{r.navn} <span class="meta">{r.kort.length}</span></h3>
+        <div class="raekke-pile" hidden>
+          <button type="button" class="raekke-pil" data-retning="-1" aria-label={`Tilbage i ${r.navn.toLowerCase()}`}>‹</button>
+          <button type="button" class="raekke-pil" data-retning="1" aria-label={`Frem i ${r.navn.toLowerCase()}`}>›</button>
         </div>
-      </li>
-    ))}
-  </ul>
-  <p class="meta">
-    Og komponenterne, tegnet efter producentens datablad:{' '}
-    {komponenter.map((k, i) => <>{i > 0 && ', '}<a href={`/komponenter/${k.id}/`}>{k.titel.toLowerCase()}</a></>)}.
-  </p>
+      </div>
+      <ul class={`raekke raekke-${r.slags}`} aria-label={r.navn}>
+        {r.kort.map((k) => (
+          <li>
+            <a href={k.href}>
+              <span class="raekke-billede">
+                {k.billede && (r.slags === 'model'
+                  ? <img src={k.billede} alt="" width="960" height="540" loading="lazy" decoding="async" />
+                  : <img src={k.billede} alt="" width="256" height="256" loading="lazy" decoding="async" />)}
+              </span>
+              <span class="raekke-titel">{k.titel}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
   <p class="meta"><a href="/modeller/">Alle modeller →</a></p>
 
   {posts.length > 0 && (
@@ -126,3 +146,28 @@ const materiale = [
 
   <TokenTaeller />
 </Base>
+
+<script>
+  // Pile til rækkerne, så man også kan bladre med en mus. På en touchskærm swiper man bare.
+  const glat = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  document.querySelectorAll<HTMLElement>('.raekke-blok').forEach((blok) => {
+    const raekke = blok.querySelector<HTMLElement>('.raekke')!;
+    const pile = blok.querySelector<HTMLElement>('.raekke-pile')!;
+    const [tilbage, frem] = [...pile.querySelectorAll<HTMLButtonElement>('.raekke-pil')];
+    const opdater = () => {
+      const fokus = document.activeElement;
+      tilbage.disabled = raekke.scrollLeft <= 1;
+      frem.disabled = raekke.scrollLeft + raekke.clientWidth >= raekke.scrollWidth - 1;
+      pile.hidden = raekke.scrollWidth <= raekke.clientWidth + 1;
+      // En knap, der bliver slået fra, mister fokus; send det til den anden pil, så tastaturet ikke ryger til toppen.
+      if (fokus === frem && frem.disabled) tilbage.focus();
+      if (fokus === tilbage && tilbage.disabled) frem.focus();
+    };
+    for (const pil of [tilbage, frem]) {
+      pil.addEventListener('click', () => raekke.scrollBy({ left: Number(pil.dataset.retning) * raekke.clientWidth * 0.85, behavior: glat }));
+    }
+    raekke.addEventListener('scroll', opdater, { passive: true });
+    new ResizeObserver(opdater).observe(raekke);
+    opdater();
+  });
+</script>
