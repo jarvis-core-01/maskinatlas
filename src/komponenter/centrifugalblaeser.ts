@@ -17,6 +17,7 @@ const H_FLANGE = 120;
 const Y_TOP = 247.5 - 107.5; // husets top over akslen
 const ÅBNING_B = 94;
 const ÅBNING_H = 92;
+const Y_ÅBNING = 91; // åbningens midte over akslen (sidebilledet); åbningen går op til kanalens loft
 const HUL_B = 115; // hullernes afstand på langs af akslen
 const HUL_H = 105;
 const R_HUL = 6.3 / 2;
@@ -151,7 +152,7 @@ export const centrifugalblaeser: Komponent = {
       }
       return (a + b) / 2;
     };
-    const yBund = Y_TOP - H_FLANGE + (H_FLANGE - ÅBNING_H) / 2; // udløbskanalens bund (åbningens underkant)
+    const yBund = Y_ÅBNING - ÅBNING_H / 2; // udløbskanalens bund (åbningens underkant)
     const xKanal = X_FLANGE + T_FLANGE;
     const gYder = vedHøjde(0, yBund - VÆG);
     const gTunge = vedHøjde(VÆG, yBund);
@@ -169,9 +170,9 @@ export const centrifugalblaeser: Komponent = {
     opZ(omrids, bi, D_HUS / 2, hus, [cirkelHul(0, 0, R_PLADE - 4)]);
     opZ(omrids, -D_HUS / 2, -bi, hus, [cirkelHul(0, 0, R_INDLØB)]);
     // Udløbsflangen med åbning og fire huller
-    const yMidt = Y_TOP - H_FLANGE / 2;
+    const yMidt = Y_TOP - H_FLANGE / 2; // flangens midte; hullerne sidder symmetrisk i flangen
     opX(firkant(-B_FLANGE / 2, B_FLANGE / 2, Y_TOP - H_FLANGE, Y_TOP), X_FLANGE, xKanal, hus, [
-      firkant(-ÅBNING_B / 2, ÅBNING_B / 2, yMidt - ÅBNING_H / 2, yMidt + ÅBNING_H / 2),
+      firkant(-ÅBNING_B / 2, ÅBNING_B / 2, Y_ÅBNING - ÅBNING_H / 2, Y_ÅBNING + ÅBNING_H / 2),
       ...[-1, 1].flatMap((sz) => [-1, 1].map((sy) => cirkel((sz * HUL_B) / 2, yMidt + (sy * HUL_H) / 2, R_HUL))),
     ]);
     // Indløbskraven og motorpladen
@@ -193,8 +194,8 @@ export const centrifugalblaeser: Komponent = {
     const FREM = (18 * Math.PI) / 180;
     const skovl = (v: number): [number, number][] => {
       const p1 = [R_SKOVL_I * Math.cos(v), R_SKOVL_I * Math.sin(v)];
-      const c = [(R_HJUL - 2) * Math.cos(v), (R_HJUL - 2) * Math.sin(v)];
-      const p2 = [R_HJUL * Math.cos(v + FREM), R_HJUL * Math.sin(v + FREM)];
+      const c = [(R_HJUL - 2.6) * Math.cos(v), (R_HJUL - 2.6) * Math.sin(v)];
+      const p2 = [(R_HJUL - 0.6) * Math.cos(v + FREM), (R_HJUL - 0.6) * Math.sin(v + FREM)]; // pladetykkelsen holder sig inden for hjulet
       const midt: [number, number][] = [];
       const n: [number, number][] = [];
       for (let i = 0; i <= 8; i++) {
@@ -213,7 +214,7 @@ export const centrifugalblaeser: Komponent = {
 
     // Luften: ind gennem indløbet bagfra, ud mellem skovlene foroven, rundt i spiralen og ud af udløbet
     const P = (p: number[][]) => p.map(([x, y, z]) => [mm(x), mm(y), mm(z)] as [number, number, number]);
-    const luft = strømbånd(T, [P([[24, 42, -240], [24, 42, -70], [24, 42, -20], [26, 45, 6], [34, 94, 6], [0, 118, 6], [-45, 108, 6], [-85, yMidt + 4, 6], [X_FLANGE, yMidt + 4, 6], [X_FLANGE - 160, yMidt + 4, 6]])], {
+    const luft = strømbånd(T, [P([[24, 42, -240], [24, 42, -70], [24, 42, -20], [26, 45, 6], [34, 94, 6], [0, 118, 6], [-45, 108, 6], [-85, Y_ÅBNING, 6], [X_FLANGE, Y_ÅBNING, 6], [X_FLANGE - 160, Y_ÅBNING, 6]])], {
       start: TRYKFARVER.lav, slut: TRYKFARVER.høj, radius: mm(5), fart: 0.45, antal: 12, opacitet: 0.9,
     });
     gruppe.add(luft.gruppe);
@@ -221,13 +222,26 @@ export const centrifugalblaeser: Komponent = {
     const p = (x: number, y: number, z = 0) => new T.Vector3(mm(x), mm(y), mm(z));
     const rHusMidt = rSpiral(420) - VÆG / 2;
     const skovlAnker = p(0, 63, 0);
+    // Vinklen fra skovlens rod til dens midterlinje ved radius r (labelet sidder midt på skovlen)
+    const midtVinkel = (r: number) => {
+      const [rc, r2] = [R_HJUL - 2.6, R_HJUL - 0.6];
+      let v = 0;
+      for (let i = 0; i <= 200; i++) {
+        const t = i / 200;
+        const x = (1 - t) ** 2 * R_SKOVL_I + 2 * (1 - t) * t * rc + t ** 2 * r2 * Math.cos(FREM);
+        const y = t ** 2 * r2 * Math.sin(FREM);
+        if (Math.hypot(x, y) <= r) v = Math.atan2(y, x);
+      }
+      return v;
+    };
+    const dV = midtVinkel(63);
     return {
       gruppe,
       ankre: {
         cb_hus: p(...pkt(60, rHusMidt), 0),
         cb_tunge: p(xKanal + 12, yBund - VÆG / 2, 0),
-        cb_udloeb: p(X_FLANGE + T_FLANGE / 2, Y_TOP - 7, 0),
-        cb_indloeb: p(24, 42, -bi), // i indløbsåbningen, hvor luften kommer ind (husvæggen omkring ses ikke forfra)
+        cb_udloeb: p(X_FLANGE + T_FLANGE / 2, (Y_TOP - H_FLANGE + yBund) / 2, 0), // flangen under åbningen
+        cb_indloeb: p(40, 45, -D_HUS / 2 - 2), // på indløbskraven
         cb_hjul: p(55, 0, 41),
         cb_skovl: skovlAnker,
         cb_rotor: p(38, 0, 20),
@@ -244,14 +258,14 @@ export const centrifugalblaeser: Komponent = {
         luft.opdater(t);
         // Skovlens label følger den skovl, der står nærmest lodret foroven (midt på skovlen)
         const trin = (2 * Math.PI) / N_SKOVLE;
-        const k = Math.round((Math.PI / 2 - V0 - v - FREM / 2) / trin);
-        const a = V0 + v + k * trin + FREM / 2;
+        const k = Math.round((Math.PI / 2 - V0 - v - dV) / trin);
+        const a = V0 + v + k * trin + dV;
         skovlAnker.set(mm(63 * Math.cos(a)), mm(63 * Math.sin(a)), 0);
       },
       enhedPrMm: mm(1),
       tilslutninger: {
         ind: { punkt: p(0, 0, -D_HUS / 2 - 4), retning: new T.Vector3(0, 0, -1), dn: 2 * R_INDLØB },
-        ud: { punkt: p(X_FLANGE, yMidt), retning: new T.Vector3(-1, 0, 0), dn: ÅBNING_B },
+        ud: { punkt: p(X_FLANGE, Y_ÅBNING), retning: new T.Vector3(-1, 0, 0), dn: ÅBNING_B },
       },
     };
   },
