@@ -42,9 +42,9 @@ const R_L_PINION = 10.4;
 const B = { x: 0, z: -8 }; // kuglehovedet
 const R_B_GEAR = 29;
 const ARB = { x: 38, z: -8 }; // arbejdsstemplet
-const AKK = [{ x: 14, z: -42 }, { x: 38, z: -42 }];
+const AKK = [{ x: 11, z: -42 }, { x: 38, z: -42 }];
 const KS = { x: 0, z: 44 }; // det lille kompensationsstempel
-const KL = { x: 28, z: 40 }; // det store kompensationsstempel
+const KL = { x: 36, z: 40 }; // det store kompensationsstempel
 const Y_SV = 150; // den svømmende arm
 const ARM = 30; // udgangsakslens arm til arbejdsstemplet
 const STATIKARM = 14;
@@ -103,7 +103,7 @@ export const regulator: Komponent = {
     { id: 'ug_statik', lag: 'dele', gruppe: 'Regulering', navn: 'Statikarm', def: 'Armen fra udgangsakslen ændrer fjederens forspænding lidt, når akslen drejer. Så falder farten en smule med lasten, og flere generatorer kan dele lasten.' },
     { id: 'ug_hastighed', lag: 'dele', gruppe: 'Regulering', navn: 'Hastighedsindstilling', def: 'Knappen skruer fjederens øverste ende op eller ned og ændrer det omdrejningstal, regulatoren holder. Med flere generatorer i parallel ændrer den i stedet lasten.' },
     { id: 'ug_pumpe', lag: 'dele', gruppe: 'Olie og kompensation', navn: 'Oliepumpe', def: 'Tandhjulspumpen tager olie fra regulatorens egen sump. Fire kontraventiler gør, at den pumper samme vej, uanset hvilken vej motoren drejer.' },
-    { id: 'ug_akku', lag: 'dele', gruppe: 'Olie og kompensation', navn: 'Akkumulatorer', def: 'To fjederbelastede stempler gemmer trykolie. Over omkring otte bar åbner de en aflastningsport til sumpen.' },
+    { id: 'ug_akku', lag: 'dele', gruppe: 'Olie og kompensation', navn: 'Akkumulatorer', def: 'To fjederbelastede stempler gemmer trykolie. Ved omkring otte bar åbner de en aflastningsport til sumpen.' },
     { id: 'ug_kstor', lag: 'dele', gruppe: 'Olie og kompensation', navn: 'Stort kompensationsstempel', def: 'Det store stempel følger udgangsakslen gennem kompensationsarmen. Når arbejdsstemplet går op, går det store stempel ned og presser olie under det lille.' },
     { id: 'ug_klille', lag: 'dele', gruppe: 'Olie og kompensation', navn: 'Lille kompensationsstempel', def: 'Det lille stempel løfter pilotventilen gennem den svømmende arm og lukker styreporten, før motoren når den nye fart. Det giver en midlertidig statik.' },
     { id: 'ug_naale', lag: 'dele', gruppe: 'Olie og kompensation', navn: 'Nåleventil', def: 'Ventilen lader olien mellem kompensationsstemplerne og sumpen sive langsomt, så det lille stempel glider tilbage, og farten kommer tilbage til den indstillede.' },
@@ -183,8 +183,8 @@ export const regulator: Komponent = {
       };
     };
     // Tandhjul: en skive med tænder langs kanten
-    const tandhjul = (r: number, y0: number, y1: number, tænder: number, mat: THREE.Material, far: THREE.Object3D) => {
-      lodret([[0, y0], [r - 2, y0], [r - 2, y1], [0, y1]], mat, 0, 0, far, 32);
+    const tandhjul = (r: number, y0: number, y1: number, tænder: number, mat: THREE.Material, far: THREE.Object3D, hul = 0) => {
+      lodret([[hul, y0], [r - 2, y0], [r - 2, y1], [hul, y1]], mat, 0, 0, far, 32);
       for (let i = 0; i < tænder; i++) {
         const v = (i * 2 * Math.PI) / tænder;
         const t = new T.Mesh(new T.BoxGeometry(mm(4), mm(y1 - y0), mm(2.6)), mat);
@@ -207,17 +207,17 @@ export const regulator: Komponent = {
     lodret([[0, -24], [D_DREVFL / 2, -24], [D_DREVFL / 2, -14], [0, -14]], lakHel, 0, 0, gruppe, 48);
     // Bosserne til udgangsakslen i siderne, og pumpehuset forneden (skåret med huset)
     for (const s of [-1, 1]) langsX([[0, s > 0 ? h - 2 : -h - 8], [16, s > 0 ? h - 2 : -h - 8], [16, s > 0 ? h + 8 : -h + 2], [0, s > 0 ? h + 8 : -h + 2]], lakHel, Y_UD, Z_UD);
-    kasse(-40, 22, T_FL, 36, -22, 46, lak);
+    kasse(-40, 22, T_FL, 58, -22, 46, lak);
     // Forsiden: navneplade, fire skiver med knapper (statik, hastighed, lastbegrænsning, hastighedsviser),
     // nåleventilen og kompensationsviseren forneden og oliestandsglasset i højre side
     kasse(-46, 46, 140, 268, h, h + 1.5, skive);
-    const knapper = [[-28, 232], [28, 232], [-28, 170], [28, 170]];
+    const knapper = [[-28, 217], [28, 217], [-28, 160], [28, 160]];
     for (const [x, y] of knapper) {
       langsZ([[0, h + 1.5], [17, h + 1.5], [17, h + 3], [0, h + 3]], skive, x, y);
       langsZ([[0, h + 3], [8, h + 3], [8, h + 13], [6, h + 15], [0, h + 15]], mørk, x, y);
       kasse(x - 1, x + 1, y + 6, y + 16, h + 3, h + 4, hel(0xd2453b));
     }
-    kasse(6, 26, 64, 86, KS.z - 6, h, stål); // nåleventilens blok med kanalerne til kompensationscylindrene
+    kasse(6, 26, 64, 86, h - VÆG, h, stål); // nåleventilens blok med kanalerne til kompensationscylindrene
     langsZ([[0, h], [7, h], [7, h + 6], [0, h + 6]], stål, 16, 75);
     langsZ([[0, h + 6], [4, h + 6], [4, h + 16], [0, h + 16]], messing, 16, 75);
     langsZ([[0, h], [6, h], [6, h + 4], [0, h + 4]], mørk, -28, 75);
@@ -247,7 +247,7 @@ export const regulator: Komponent = {
     const kugle = new T.Group();
     kugle.position.set(mm(B.x), 0, mm(B.z));
     gruppe.add(kugle);
-    tandhjul(R_B_GEAR, 172, 178, 24, messing, kugle);
+    tandhjul(R_B_GEAR, 172, 178, 25, messing, kugle, 3.5);
     lodret([[3, 178], [16, 178], [16, 194], [3, 194]], messing, 0, 0, kugle);
     const vægte: THREE.Group[] = [];
     for (const s of [-1, 1]) {
@@ -262,18 +262,24 @@ export const regulator: Komponent = {
     gruppe.add(stang);
     lodret([[0, Y_SV], [2.5, Y_SV], [2.5, 214], [9, 214], [9, 218], [0, 218]], stål, B.x, B.z, stang);
     const fjederG = new T.Group();
-    fjederG.position.set(mm(B.x), mm(252), mm(B.z));
+    fjederG.position.set(mm(B.x), mm(246), mm(B.z));
     fjederG.rotation.x = Math.PI / 2; // z → −y
-    fjederG.add(fjeder(T, mm(8), mm(1.2), 0, mm(34), 7, hel(0x8c96a3, { metalness: 0.7 })));
+    fjederG.add(fjeder(T, mm(8), mm(1.2), 0, mm(28), 6, hel(0x8c96a3, { metalness: 0.7 })));
     gruppe.add(fjederG);
+    // Fjederproppen sættes af hastighedsindstillingen; skruen gennem den med fjedersædet flyttes af statikarmen
     kasse(B.x - 11, B.x + 11, 252, 266, B.z - 11, B.z + 11, messing);
-    lodret([[0, 266], [3, 266], [3, Y_STATIK - 3], [0, Y_STATIK - 3]], stål, B.x, B.z, gruppe, 16);
-    // Hastighedsindstillingens aksel fra knappen bag til fjederproppen
-    langsZ([[0, B.z + 11], [3, B.z + 11], [3, h + 3], [0, h + 3]], stål, 14, 259);
-    langsZ([[0, B.z + 11], [5, B.z + 11], [5, B.z + 19], [0, B.z + 19]], messing, 14, 259);
+    const skrue = new T.Group();
+    gruppe.add(skrue);
+    lodret([[0, 246], [9, 246], [9, 249], [3, 249], [3, Y_STATIK - 3], [0, Y_STATIK - 3]], stål, B.x, B.z, skrue, 24);
+    // Hastighedsindstillingen: akslen fra knappen med et drev, der går i en tandstang på fjederproppen
+    const [xKnap, yKnap] = [28, 217];
+    langsZ([[0, 0], [3, 0], [3, h + 3], [0, h + 3]], stål, xKnap, yKnap);
+    langsZ([[0, 0], [6, 0], [6, 6], [0, 6]], messing, xKnap, yKnap);
+    kasse(19, 22, 205, 266, 0, 6, messing);
+    kasse(B.x + 11, 22, 255, 265, -2, 3, messing);
 
-    // Statikarmen øverst: fra leddet til udgangsakslen over et glidende omdrejningspunkt til fjederproppens skrue
-    kasse(-2, 2, Y_STATIK - 3, Y_STATIK + 3, Z_UD - STATIKARM - 3, B.z + 4, stål);
+    // Statikarmen øverst: fra leddet til udgangsakslen over et omdrejningspunkt til skruen; den vipper med akslen
+    const statikArm = bjælke(4, 6, stål);
     kasse(-4, 4, Y_STATIK + 3, Y_HUS, -24, -16, stål);
 
     // Udgangsakslen med arm til arbejdsstemplet og arm til statikken; den drejer om sin akse
@@ -290,7 +296,7 @@ export const regulator: Komponent = {
     lodret([[0, T_FL], [15, T_FL], [15, 165], [6.2, 165], [6.2, 160], [13.2, 160], [13.2, T_FL + 4], [0, T_FL + 4]], snitX(0x6f7987, ARB.x), ARB.x, ARB.z);
     const arb = new T.Group();
     gruppe.add(arb);
-    lodret([[0, 112], [13, 112], [13, 124], [6, 124], [6, 230], [0, 230]], stål, ARB.x, ARB.z, arb);
+    lodret([[0, 112], [13, 112], [13, 124], [6, 124], [6, 236], [0, 236]], stål, ARB.x, ARB.z, arb);
 
     // Akkumulatorerne: to cylindre med fjeder og stempel, skåret gennem aksen
     for (const a of AKK) {
@@ -305,11 +311,11 @@ export const regulator: Komponent = {
 
     // Kompensationen: stort og lille stempel i hver sin cylinder, kompensationsarmen over et omdrejningspunkt og
     // den svømmende arm til pilotventilen og hastighedsstangen
-    lodret([[0, 36], [15, 36], [15, 152], [12.2, 152], [12.2, 40], [0, 40]], snitX(0x6f7987, KL.x), KL.x, KL.z);
-    lodret([[0, 36], [10, 36], [10, 142], [8.2, 142], [8.2, 40], [0, 40]], snitX(0x6f7987, KS.x), KS.x, KS.z);
+    lodret([[0, 58], [15, 58], [15, 152], [3.4, 152], [3.4, 149], [12.2, 149], [12.2, 62], [0, 62]], snitX(0x6f7987, KL.x), KL.x, KL.z);
+    lodret([[0, 58], [10, 58], [10, 142], [2.9, 142], [2.9, 139], [8.2, 139], [8.2, 62], [0, 62]], snitX(0x6f7987, KS.x), KS.x, KS.z);
     const kStor = new T.Group();
     gruppe.add(kStor);
-    lodret([[0, 104], [12, 104], [12, 114], [3, 114], [3, 164], [0, 164]], stål, KL.x, KL.z, kStor);
+    lodret([[0, 104], [12, 104], [12, 114], [3, 114], [3, 162], [0, 162]], stål, KL.x, KL.z, kStor);
     const kLille = new T.Group();
     gruppe.add(kLille);
     lodret([[0, 112], [8, 112], [8, 120], [2.5, 120], [2.5, Y_SV], [0, Y_SV]], stål, KS.x, KS.z, kLille);
@@ -341,7 +347,9 @@ export const regulator: Komponent = {
       const last = Math.sin(OMEGA * t);
       const fart = -last; // afvigelse fra den indstillede fart
       const s = 8 * Math.sin(OMEGA * t - 0.8); // arbejdsstemplet
-      const lille = 5 * Math.sin(OMEGA * t + 0.1); // det lille kompensationsstempel (ledet af nåleventilen)
+      // Det lille kompensationsstempel: arealforholdet giver et større slag end det store stempels, og nåleventilen
+      // lader det glide tilbage, så det fører foran arbejdsstemplet
+      const lille = 11 * Math.sin(OMEGA * t + 0.1);
       const yB = Y_SV + 3 * fart;
       const yS = Y_SV + lille;
       const yP = yB + (yS - yB) * ((P.z - B.z) / (KS.z - B.z));
@@ -353,22 +361,34 @@ export const regulator: Komponent = {
       vægte[0].rotation.z = -0.12 * fart;
       vægte[1].rotation.z = 0.12 * fart;
       stang.position.y = mm(yB - Y_SV);
-      fjederG.scale.z = (252 - (218 + yB - Y_SV)) / 34;
       pilot.position.y = mm(yP - Y_SV);
       arb.position.y = mm(s);
       udgang.rotation.x = -vinkel;
-      kStor.position.y = mm(-s);
       kLille.position.y = mm(lille);
-      // Statikleddet fra armen bag udgangsakslen op til statikarmen
-      const yLed = Y_UD - STATIKARM * Math.sin(vinkel);
-      statikLed([0, yLed, Z_UD - STATIKARM * Math.cos(vinkel)], [0, Y_STATIK, Z_UD - STATIKARM]);
+      // Statikken: leddet fra armen bag udgangsakslen vipper statikarmen om sit omdrejningspunkt (z = −20), og skruen
+      // med fjedersædet går den modsatte vej. Mere brændstof giver mindre forspænding og lidt lavere fart.
+      const zBag = Z_UD - STATIKARM;
+      const Δ = -STATIKARM * Math.sin(vinkel);
+      const k = Δ / (zBag - -20);
+      const yArm = (z: number) => Y_STATIK + k * (z + 20);
+      statikLed([0, Y_UD + Δ, Z_UD - STATIKARM * Math.cos(vinkel)], [0, Y_STATIK + Δ, zBag]);
+      statikArm([0, yArm(zBag - 3), zBag - 3], [0, yArm(B.z + 4), B.z + 4]);
+      const sæde = 246 + yArm(B.z) - Y_STATIK;
+      skrue.position.y = mm(sæde - 246);
+      fjederG.position.y = mm(sæde);
+      fjederG.scale.z = (sæde - (218 + yB - Y_SV)) / 28;
       // Kompensationsarmen fra tappen på udgangsakslens arm gennem omdrejningspunktet til det store stempels stang
       const yTap = Y_UD + ARM * Math.sin(vinkel);
-      kompArm([KL.x, yTap, Z_UD + ARM * Math.cos(vinkel)], [KL.x, 164 - s, KL.z]);
-      svømArm([0, yB, B.z - 4], [0, yS, KS.z + 4]);
+      const zTap = Z_UD + ARM * Math.cos(vinkel);
+      const yStor = 200 + ((200 - yTap) * (KL.z - 16)) / (16 - zTap);
+      kStor.position.y = mm(yStor - 162);
+      kompArm([KL.x, yTap, zTap], [KL.x, yStor, KL.z]);
+      // Den svømmende arm: en ret linje fra hastighedsstangen over pilotventilen til det lille stempels stang
+      const ud = 4 / (KS.z - B.z);
+      svømArm([0, yB - (yS - yB) * ud, B.z - 4], [0, yS + (yS - yB) * ud, KS.z + 4]);
       ankerPilot.y = mm(94 + yP - Y_SV);
       ankerStempel.y = mm(118 + s);
-      ankerKStor.y = mm(109 - s);
+      ankerKStor.y = mm(109 + yStor - 162);
       ankerKLille.y = mm(116 + lille);
       ankerSvøm.y = mm(yB + (yS - yB) * ((4 - B.z) / (KS.z - B.z)));
     };
@@ -384,14 +404,14 @@ export const regulator: Komponent = {
         ug_stempel: ankerStempel,
         ug_aksel: p(X_UD - 10, Y_UD + D_UD / 2, Z_UD),
         ug_statik: p(0, Y_STATIK + 3, -34),
-        ug_hastighed: p(28, 232, h + 15),
+        ug_hastighed: p(28, 217, h + 15),
         ug_pumpe: p(0, 49, 14),
         ug_akku: p(AKK[1].x, 100, AKK[1].z),
         ug_kstor: ankerKStor,
         ug_klille: ankerKLille,
         ug_naale: p(16, 75, h + 16),
         ug_svoem: ankerSvøm,
-        ug_last: p(-28, 170, h + 15),
+        ug_last: p(-28, 160, h + 15),
         ug_drev: p(L.x + 10, 172, L.z),
         ug_trykolie: p(AKK[0].x + 3, 46, AKK[0].z),
         ug_styreolie: p(16, 58, 0),
@@ -402,10 +422,6 @@ export const regulator: Komponent = {
         opdaterLed(t);
         tryk.opdater(t);
         styr.opdater(t);
-      },
-      enhedPrMm: mm(1),
-      tilslutninger: {
-        drivaksel: { punkt: p(0, Y_DREV_NED), retning: new T.Vector3(0, -1, 0), dn: D_DREV },
       },
     };
   },
