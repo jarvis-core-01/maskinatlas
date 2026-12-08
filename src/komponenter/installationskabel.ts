@@ -15,7 +15,7 @@ const D_KABEL = 10.6; // diameter (ca.)
 // Afledt og antaget
 const R_LEDER = D_LEDER / 2;
 const R_KERNE = R_LEDER + T_ISO; // en isoleret leder
-const R_KREDS = R_KERNE / Math.sin(Math.PI / 5); // fem kerner rundt om midten
+const R_KREDS = R_KERNE / Math.sin(Math.PI / 5) + 0.05; // fem kerner rundt om midten, med en tynd bro af fyld imellem
 const R_YDER = D_KABEL / 2;
 const R_INDER = R_YDER - T_KAPPE; // kappens inderside = fyldkappens yderside
 const X_KAPPE = 14; // afisoleringen: kappen, fyldkappen, isolationen og lederne slutter her
@@ -67,10 +67,10 @@ export const installationskabel: Komponent = {
     { id: 'kb_leder', lag: 'dele', gruppe: 'Opbygning', navn: 'Kobberleder', def: 'Massiv, rund kobberleder. Tværsnittet bestemmer, hvor meget strøm lederen må føre, og hvor stort spændingsfaldet bliver.' },
     { id: 'kb_iso', lag: 'dele', gruppe: 'Opbygning', navn: 'PEX-isolation', def: 'Tværbundet polyethylen isolerer hver leder for sig. Den tåler en ledertemperatur på halvfems grader i drift.' },
     { id: 'kb_fyld', lag: 'dele', gruppe: 'Opbygning', navn: 'Fyldkappe', def: 'Fyldkappen holder lederne på plads og gør kablet rundt, så det kan tætne i en forskruning.' },
-    { id: 'kb_kappe', lag: 'dele', gruppe: 'Opbygning', navn: 'Kappe', def: 'Den yderste kappe er halogenfri og brandhæmmende (HFFR). Ved brand udvikler den ikke ætsende gasser med klor.' },
+    { id: 'kb_kappe', lag: 'dele', gruppe: 'Opbygning', navn: 'Kappe', def: 'Den yderste kappe er halogenfri og brandhæmmende (HFFR). Den indeholder ikke klor, så der dannes ikke ætsende saltsyre, når den brænder.' },
     { id: 'kb_fase', lag: 'dele', gruppe: 'Ledere', navn: 'Faseledere', def: 'Brun, sort og grå er de tre faser i et trefaset anlæg.' },
-    { id: 'kb_nul', lag: 'dele', gruppe: 'Ledere', navn: 'Nulleder', def: 'Den blå leder er nul (N). Den fører strømmen tilbage fra enfasede forbrugere.' },
-    { id: 'kb_pe', lag: 'dele', gruppe: 'Ledere', navn: 'Beskyttelsesleder', def: 'Den grøn-gule leder er beskyttelsesleder (PE). Den leder fejlstrøm væk, så sikringen eller fejlstrømsafbryderen slår fra.' },
+    { id: 'kb_nul', lag: 'dele', gruppe: 'Ledere', navn: 'Nulleder', def: 'Den blå leder er nul (N). Den fører strømmen tilbage fra enfasede forbrugere og den strøm, der bliver til overs, når faserne er ulige belastet.' },
+    { id: 'kb_pe', lag: 'dele', gruppe: 'Ledere', navn: 'Beskyttelsesleder', def: 'Den grøn-gule leder er beskyttelsesleder (PE). Ved en fejl leder den strømmen fra et metalhus tilbage, så sikringen eller fejlstrømsafbryderen slår fra.' },
   ],
   byg(T): Model {
     const mm = (x: number) => x / 5; // 1 enhed = 5 mm
