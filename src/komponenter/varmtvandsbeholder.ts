@@ -27,11 +27,11 @@ const R_B = 190; // beholderens indre radius
 const T_B = 3;
 const K = 67; // endernes indre højde (halvellipse); giver volumenet sammen med cylinderen
 const Y_B0 = 75; // beholderens yderste bund over kappens bund
-const D_SPIRAL = 17.2; // rør til spiralens tilslutning på en tredjedel tomme
+const D_SPIRAL = 17.2; // rørets yderdiameter, antaget efter spiralens tilslutning på tre ottendedele tomme
 const R_SPIRAL = 115; // spiralens middelradius
 const STIGNING = 20.5;
 const VINDINGER = 25.5; // så begge ender vender mod tilslutningerne
-const Y_SPIRAL1 = 760; // spiralens top
+const Y_SPIRAL1 = 700; // spiralens top; spiralen sidder i den nederste del som på snittegningen
 const T_KAPPE = 1.5;
 
 export const varmtvandsbeholder: Komponent = {
@@ -54,6 +54,7 @@ export const varmtvandsbeholder: Komponent = {
       'Beholderens diameter, godstykkelse og endernes form er antaget og afstemt efter volumenet',
       'Spiralens rør, diameter, stigning og antal vindinger er antaget efter hedefladen og snittegningen',
       'Flangens, anodens, dykrørets og rørenes mål, isoleringens tykkelse og beslaget er antaget',
+      'Kappens tykkelse, lågen, propperne, muffen, nylonbøsningen og pladen over indløbet er tegnet med antagne mål; tilslutningerne er tegnet som rør gennem bunden',
     ],
     stykliste: 'Måltegningen, snittegningen og teksten',
   },
@@ -69,13 +70,13 @@ export const varmtvandsbeholder: Komponent = {
   ],
   labels: [
     { id: 'vv_beholder', lag: 'dele', gruppe: 'Varmtvandsbeholder', navn: 'Beholder', def: 'Beholderen af stål er emaljeret indvendig, så brugsvandet ikke tærer den. Den holder vandværkets tryk. Foroven sidder en muffe, hvor man kan tilslutte en cirkulationsledning.' },
-    { id: 'vv_spiral', lag: 'dele', gruppe: 'Varmtvandsbeholder', navn: 'Varmespiral', def: 'Fjernvarmevandet løber ind foroven i spiralen og ud forneden og afgiver varmen til brugsvandet omkring den. Spiralen tåler et højere tryk end beholderen, fordi den sidder på fjernvarmenettet.' },
+    { id: 'vv_spiral', lag: 'dele', gruppe: 'Varmtvandsbeholder', navn: 'Varmespiral', def: 'Fjernvarmevandet løber ind foroven i spiralen og ud forneden og afgiver varmen til brugsvandet omkring den. Spiralen tåler et højere tryk end beholderen.' },
     { id: 'vv_varmt', lag: 'dele', gruppe: 'Varmtvandsbeholder', navn: 'Varmtvandsrør', def: 'Det varme vand tages øverst i beholderen gennem et plastrør, fordi det varmeste vand lægger sig øverst. Røret beskytter samtidig emaljen ved tilslutningen.' },
-    { id: 'vv_koldt', lag: 'dele', gruppe: 'Varmtvandsbeholder', navn: 'Koldtvandstilgang', def: 'Det kolde vand kommer ind i bunden gennem en bøsning af nylon, der beskytter emaljen. Det blandes kun lidt op med det varme vand foroven.' },
+    { id: 'vv_koldt', lag: 'dele', gruppe: 'Varmtvandsbeholder', navn: 'Koldtvandstilgang', def: 'Det kolde vand kommer ind i bunden gennem en bøsning af nylon, der beskytter emaljen.' },
     { id: 'vv_flange', lag: 'dele', gruppe: 'Varmtvandsbeholder', navn: 'Bundflange', def: 'Gennem flangen i bunden kan beholderen afkalkes og efterses, når lågen i kappen er taget af. I flangen sidder anoden og dykrøret.' },
     { id: 'vv_anode', lag: 'dele', gruppe: 'Varmtvandsbeholder', navn: 'Magnesiumanode', def: 'Anoden tæres i stedet for stålet, hvor emaljen har små fejl. Man måler anodestrømmen for at se, om der er nok anode tilbage.' },
     { id: 'vv_dykroer', lag: 'dele', gruppe: 'Varmtvandsbeholder', navn: 'Dykrør', def: 'Føleren til termostatventilen sidder øverst i dykrøret. Ventilen åbner for fjernvarmevandet, når brugsvandet er blevet for koldt.' },
-    { id: 'vv_isolering', lag: 'dele', gruppe: 'Varmtvandsbeholder', navn: 'Isolering', def: 'Isoleringen hele vejen rundt holder varmetabet nede, og en kappe af lakeret stål dækker den. Beholderen hænger på væggen i et beslag, og alle rør går ned gennem bunden.' },
+    { id: 'vv_isolering', lag: 'dele', gruppe: 'Varmtvandsbeholder', navn: 'Isolering', def: 'Isoleringen hele vejen rundt holder varmetabet nede, og en kappe dækker den. Beholderen hænger på væggen i et beslag, og rørene til spiralen og brugsvandet går ned gennem bunden.' },
     { id: 'vv_fv', lag: 'tryk', navn: 'Fjernvarmevand', def: 'Fjernvarmevandet løber ind foroven i spiralen og afkøles på vej ned, mens brugsvandet varmes. Jo koldere det løber tilbage til værket, jo bedre er varmen udnyttet.' },
     { id: 'vv_bv', lag: 'tryk', navn: 'Brugsvand', def: 'Når der tappes varmt vand, skubber det kolde vand, der kommer ind i bunden, det varme vand ud foroven gennem varmtvandsrøret.' },
     { id: 'vv_V', lag: 'effekt', navn: 'Volumen', symbol: 'V', enhed: 'l', def: 'Den mængde brugsvand, beholderen rummer. Når den er tappet, skal spiralen varme den op igen.' },
@@ -224,14 +225,16 @@ export const varmtvandsbeholder: Komponent = {
     const rørHuller = [hul(xA, zAD, 12), hul(xD, zAD, 12), hul(xB, zBC, 17), hul(xC, zBC, 17), hul(0, 0, 95)];
     pladeY(dPlan(B / 2 - T_KAPPE), rørHuller, 0, T_KAPPE, kappe);
     lodret([[0, -T_KAPPE], [97, -T_KAPPE], [97, 0], [0, 0]], kappe, 0, 0, 48); // lågen
-    // Isoleringen fylder rummet mellem kappe og beholder; den tegnes uden snitflade, så rørene ses igennem den
-    const isoProfil: [number, number][] = [[0, T_KAPPE + 0.5], [B / 2 - T_KAPPE - 0.5, T_KAPPE + 0.5], [B / 2 - T_KAPPE - 0.5, H - T_KAPPE - 0.5], [0, H - T_KAPPE - 0.5]];
+    // Isoleringen fylder rummet mellem kappe og beholder, undtagen rummet over lågen ind til flangen; den tegnes uden
+    // snitflade, så rørene ses igennem den
+    const R_LÅGE = 97;
+    const isoProfil: [number, number][] = [[R_LÅGE, T_KAPPE + 0.5], [B / 2 - T_KAPPE - 0.5, T_KAPPE + 0.5], [B / 2 - T_KAPPE - 0.5, H - T_KAPPE - 0.5], [0, H - T_KAPPE - 0.5]];
     for (let i = 0; i <= 16; i++) {
       const r = (R_Y + 0.5) * Math.sin((i / 16) * (Math.PI / 2));
       isoProfil.push([r, top(r, R_Y + 0.5, K_Y + 0.5)]);
     }
     for (let i = 16; i >= 0; i--) {
-      const r = (R_Y + 0.5) * Math.sin((i / 16) * (Math.PI / 2));
+      const r = R_LÅGE + (R_Y + 0.5 - R_LÅGE) * Math.sin((i / 16) * (Math.PI / 2));
       isoProfil.push([r, bund(r, R_Y + 0.5, K_Y + 0.5)]);
     }
     const iso = lodret(isoProfil, pur, 0, 0, 96);
@@ -258,7 +261,7 @@ export const varmtvandsbeholder: Komponent = {
     const kold = 0x2f6fe0;
     const P = (pkt: THREE.Vector3[]) => pkt.map((p) => [p.x, p.y, p.z] as [number, number, number]);
     const fvPkt = [v(xA, -STUDS - 30, zAD), v(xA, Y_SPIRAL1 - 30, zAD), v(xA + 10, Y_SPIRAL1, zAD), ...spiralPkt.filter((_, i) => i % 4 === 0), v(xD - 10, ySpiral0, zAD), v(xD, ySpiral0 - 30, zAD), v(xD, -STUDS - 30, zAD)];
-    const fv = strømbånd(T, [P(fvPkt)], { start: varm, midt: 0xe0a52b, slut: kold, radius: mm(5), fart: 0.25, antal: 30, opacitet: 0.9 });
+    const fv = strømbånd(T, [P(fvPkt)], { start: varm, slut: kold, radius: mm(5), fart: 0.25, antal: 30, opacitet: 0.9 });
     const yInd = yInde(Math.hypot(xC, zBC));
     // Koldt vand ind i bunden og ud under pladen; varmt vand ind i røret foroven og ned til tilslutningen
     const kv = strømbånd(T, [P([v(xC, -STUDS - 30, zBC), v(xC, yInd + 22, zBC), v(xC + 25, yInd + 28, zBC + 25), v(xC + 70, yInd + 34, zBC + 60)])], {
