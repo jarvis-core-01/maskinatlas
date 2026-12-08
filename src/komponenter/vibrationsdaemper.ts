@@ -17,7 +17,7 @@ const R_RING_I = 155;
 const R_RING_Y = 245;
 const B_RING = 55;
 // Antaget
-const T_BAG = 7; // husets bagvæg
+const T_BAG = 7.5; // husets bagvæg (så de to aksiale spalter er lige store)
 const T_YDER = 4; // husets ydervæg
 const R_NAV = 153; // navet går ud til ringrummet
 const SPALTE = 1;
@@ -91,6 +91,7 @@ export const vibrationsdaemper: Komponent = {
     const zRum1 = zFor - T_DÆKSEL; // ringrummets top (dækslets underside)
     const zRing0 = zRum0 + SPALTE;
     const zRing1 = zRing0 + B_RING;
+    const zc = (zRing0 + zRing1) / 2; // ringens midte; lejet sidder midt på
 
     // Huset: bagvæg, ydervæg og nav i ét stykke
     dr([[RE, zBag], [R, zBag], [R, zKant], [R - T_YDER, zKant], [R - T_YDER, zRum0], [R_NAV, zRum0], [R_NAV, zKant], [RE, zKant]], m.staal);
@@ -100,12 +101,12 @@ export const vibrationsdaemper: Komponent = {
     dr([[R_DÆKSEL_I, zRum1], [R, zRum1], [R, zFor], [R_DÆKSEL_I, zFor]], m.staal);
     // Inertiringen, lejet og olien i spalterne
     dr([[R_RING_I, zRing0], [R_RING_Y, zRing0], [R_RING_Y, zRing1], [R_RING_I, zRing1]], m.leje);
-    dr([[R_NAV, -15], [R_RING_I, -15], [R_RING_I, 15], [R_NAV, 15]], grafit);
+    dr([[R_NAV, zc - 15], [R_RING_I, zc - 15], [R_RING_I, zc + 15], [R_NAV, zc + 15]], grafit);
     const rY = R - T_YDER;
     dr([[R_NAV, zRum0], [rY, zRum0], [rY, zRing0], [R_NAV, zRing0]], silikone);
     dr([[R_NAV, zRing1], [rY, zRing1], [rY, zRum1], [R_NAV, zRum1]], silikone);
     dr([[R_RING_Y, zRing0], [rY, zRing0], [rY, zRing1], [R_RING_Y, zRing1]], silikone);
-    for (const [z0, z1] of [[zRing0, -15], [15, zRing1]]) dr([[R_NAV, z0], [R_RING_I, z0], [R_RING_I, z1], [R_NAV, z1]], silikone);
+    for (const [z0, z1] of [[zRing0, zc - 15], [zc + 15, zRing1]]) dr([[R_NAV, z0], [R_RING_I, z0], [R_RING_I, z1], [R_NAV, z1]], silikone);
     // Krumtapakslens ende med flange og en tap, der centrerer dæmperen i boringen
     dr([[0, -150], [100, -150], [100, zBag - 27], [160, zBag - 27], [160, zBag], [RE - 1, zBag], [RE - 1, -10], [0, -10]], m.staal);
     // Boltene i navet og skruerne i dækslets to kanter (kun uden for den bortskårne kile)
@@ -138,8 +139,8 @@ export const vibrationsdaemper: Komponent = {
         vd_hus: p(200, (zBag + zRum0) / 2),
         vd_daeksel: p(200, (zRum1 + zFor) / 2),
         vd_taet: p(R - T_YDER / 2, (zKant + zRum1) / 2),
-        vd_ring: p((R_RING_I + R_RING_Y) / 2, 0),
-        vd_leje: p((R_NAV + R_RING_I) / 2, 0),
+        vd_ring: p((R_RING_I + R_RING_Y) / 2, zc),
+        vd_leje: p((R_NAV + R_RING_I) / 2, zc),
         vd_olie: p(200, (zRing1 + zRum1) / 2),
         vd_aksel: p(60, -100),
         vd_bolt: new T.Vector3(mm(R_BOLT), 0, mm(zKant + 6)),
