@@ -51,7 +51,7 @@ export const blyakkumulator: Komponent = {
     ],
     antaget: [
       'Pladernes højde og tykkelse, rørenes antal, separatorernes tykkelse, bundklodserne og syrestanden er antaget',
-      'At der er en negativ plade mere end der er positive, er den almindelige opbygning',
+      'At der er en negativ plade mere end der er positive, er den typiske opbygning',
       'Polernes placering og tre celler i række er valgt til modellen',
     ],
     stykliste: 'Bladets afsnit om opbygningen',
@@ -68,7 +68,7 @@ export const blyakkumulator: Komponent = {
   ],
   labels: [
     { id: 'ba_pos', lag: 'dele', gruppe: 'Celle', navn: 'Positiv rørplade', def: 'Den positive plade er en række rør fyldt med blydioxid omkring støbte blystænger. Rørene holder på massen, så pladen tåler mange op- og afladninger.' },
-    { id: 'ba_neg', lag: 'dele', gruppe: 'Celle', navn: 'Negativ plade', def: 'Den negative plade er et pastet gitter med svampet bly. Der er en negativ plade mere, end der er positive, så begge yderplader er negative.' },
+    { id: 'ba_neg', lag: 'dele', gruppe: 'Celle', navn: 'Negativ plade', def: 'Den negative plade er en pastet, flad plade med svampet bly. Der er en negativ plade mere, end der er positive, så begge yderplader er negative.' },
     { id: 'ba_sep', lag: 'dele', gruppe: 'Celle', navn: 'Separator', def: 'Den mikroporøse separator holder pladerne fra hinanden, men lader syren og ionerne passere.' },
     { id: 'ba_elek', lag: 'dele', gruppe: 'Celle', navn: 'Elektrolyt', def: 'Fortyndet svovlsyre. Ved afladning bindes syren i pladerne som blysulfat, så vægtfylden falder; ved opladning stiger den igen.' },
     { id: 'ba_kar', lag: 'dele', gruppe: 'Celle', navn: 'Beholder', def: 'Beholderen er af gennemsigtig plast, så syrestanden og pladerne kan ses. Stregerne viser laveste og højeste syrestand.' },
@@ -92,6 +92,7 @@ export const blyakkumulator: Komponent = {
     const kobber = mat(0xc87533, { metalness: 0.7, roughness: 0.3 });
     const rød = mat(0xc0392b, { roughness: 0.6 });
     const sort = mat(0x1d1f22, { roughness: 0.6 });
+    const isolering = mat(0x3b4048, { roughness: 0.7 }); // celleforbindernes isolering
     const gruppe = new T.Group();
 
     const kasse = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, m: THREE.Material, far: THREE.Object3D) => {
@@ -153,7 +154,7 @@ export const blyakkumulator: Komponent = {
       // Syren op til midt mellem stregerne
       kasse(-hl + VÆG + 0.5, hl - VÆG - 0.5, VÆG + 0.5, (Y_MIN + Y_MAKS) / 2, -hb + VÆG + 0.5, hb - VÆG - 0.5, syre, celle);
       // Bundklodserne, som pladerne står på
-      for (const z of [-60, 0, 60]) kasse(-hl + VÆG, hl - VÆG, VÆG, Y_PLADE0 - 2, z - 6, z + 6, sepMat, celle);
+      for (const z of [-60, 0, 60]) kasse(-hl + VÆG, hl - VÆG, VÆG, Y_PLADE0, z - 6, z + 6, sepMat, celle);
       // Pladerne og separatorerne
       for (const p of stak) {
         if (p.type === 'sep') {
@@ -180,8 +181,8 @@ export const blyakkumulator: Komponent = {
       // Skinnerne, der samler fanerne, og polbolte gennem låget med farvede ringe
       const xs = stak.filter((p) => p.type === 'pos').map((p) => p.x);
       const xn = stak.filter((p) => p.type === 'neg').map((p) => p.x);
-      kasse(Math.min(...xs) - 3, Math.max(...xs) + 3, Y_PLADE1 + 14, Y_PLADE1 + 26, Z_POL - 10, Z_POL + 10, bly, celle);
-      kasse(Math.min(...xn) - 3, Math.max(...xn) + 3, Y_PLADE1 + 14, Y_PLADE1 + 26, -Z_POL - 10, -Z_POL + 10, bly, celle);
+      kasse(Math.min(...xs) - 3, Math.max(...xs) + 3, Y_PLADE1 + 14, Y_PLADE1 + 26, Z_POL - 12, Z_POL + 12, bly, celle);
+      kasse(Math.min(...xn) - 3, Math.max(...xn) + 3, Y_PLADE1 + 14, Y_PLADE1 + 26, -Z_POL - 12, -Z_POL + 12, bly, celle);
       for (const [z, ring] of [[Z_POL, rød], [-Z_POL, sort]] as const) {
         lodret([[0, Y_PLADE1 + 20], [R_POL, Y_PLADE1 + 20], [R_POL, H - 6], [7, H - 6], [7, H], [0, H]], bly, 0, z, celle);
         lodret([[R_POL, Y_LÅG + T_LÅG], [R_POL + 6, Y_LÅG + T_LÅG], [R_POL + 6, Y_LÅG + T_LÅG + 3], [R_POL, Y_LÅG + T_LÅG + 3]], ring, 0, z, celle);
@@ -194,12 +195,12 @@ export const blyakkumulator: Komponent = {
         const pos = stak.find((p) => p.type === 'pos')!;
         const neg = stak[0];
         const sep = stak[1];
-        ankerPunkter.ba_pos = s(new T.Vector3(mm(pos.x), mm(200), mm(B_PLADE / 2)));
+        ankerPunkter.ba_pos = s(new T.Vector3(mm(pos.x), mm(200), mm(B_PLADE / 2 - 3)));
         ankerPunkter.ba_neg = s(new T.Vector3(mm(neg.x), mm(150), mm(B_PLADE / 2)));
         ankerPunkter.ba_sep = s(new T.Vector3(mm(sep.x), mm(250), mm(B_PLADE / 2 - 2)));
-        ankerPunkter.ba_elek = s(new T.Vector3(mm(0), mm(Y_MIN + 5), mm(hb - VÆG)));
+        ankerPunkter.ba_elek = s(new T.Vector3(mm(0), mm(Y_MIN + 5), mm(hb - 13)));
         ankerPunkter.ba_kar = s(new T.Vector3(mm(hl), mm(90), mm(hb - 40)));
-        ankerPunkter.ba_pol = s(new T.Vector3(mm(0), mm(H - 6), mm(Z_POL + R_POL)));
+        ankerPunkter.ba_pol = s(new T.Vector3(mm(0), mm(391), mm(Z_POL + R_POL)));
         ankerPunkter.ba_prop = s(new T.Vector3(mm(0), mm(H - 2), mm(0)));
       }
     }
@@ -211,7 +212,7 @@ export const blyakkumulator: Komponent = {
       const x0 = (c - (N_CELLER - 1) / 2) * (L + MELLEM);
       const x1 = x0 + L + MELLEM;
       kasse(x0 - 14, x1 + 14, H - 8, H - 2, z - 15, z + 15, kobber, gruppe);
-      kasse(x0 + 8, x1 - 8, H - 10, H + 2, z - 17, z + 17, c % 2 === 0 ? rød : sort, gruppe);
+      kasse(x0 + 8, x1 - 8, H - 10, H + 2, z - 17, z + 17, isolering, gruppe);
     }
     // Kablerne til batteriets plus og minus
     const xEnde = ((N_CELLER - 1) / 2) * (L + MELLEM);
