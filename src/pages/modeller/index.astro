@@ -6,12 +6,7 @@ import { modeller, modelBillede } from '../../data/modeller';
 import { komponenter } from '../../komponenter';
 import { skills } from '../../data/skills';
 import SkillKort from '../../components/SkillKort.astro';
-import { existsSync } from 'node:fs';
-
-// Billederne laves med scripts/komponent-billeder.mjs. En ny komponent uden billede vises bare uden.
-// Stien er fra repoets rod (bygget køres derfra); mangler mappen helt, stopper bygget i stedet for at miste alle billeder.
-if (!existsSync('public/img/komponenter')) throw new Error('Fandt ikke public/img/komponenter: kør bygget fra repoets rod');
-const komponentBillede = (id: string) => (existsSync(`public/img/komponenter/${id}.webp`) ? `/img/komponenter/${id}.webp` : null);
+import KomponentKort from '../../components/KomponentKort.astro';
 ---
 <Base title="Modeller" description="Komponenter tegnet efter producentens datablad og 3D-modeller af pumper, lejer, akseltætninger og hydraulik, der kører direkte i browseren.">
   <p class="label">Termiske maskiner og anlæg</p>
@@ -26,19 +21,7 @@ const komponentBillede = (id: string) => (existsSync(`public/img/komponenter/${i
     lagt på modellen.
   </p>
   <ul class="cards to-kolonner komp-kort">
-    {komponenter.map((k) => {
-      const billede = komponentBillede(k.id);
-      return (
-        <li>
-          {billede && <img src={billede} alt="" width="96" height="96" loading="lazy" decoding="async" />}
-          <div>
-            <h3><a href={`/komponenter/${k.id}/`}>{k.titel}</a></h3>
-            <p>{k.beskrivelse}</p>
-            <p class="meta">{k.fag}</p>
-          </div>
-        </li>
-      );
-    })}
+    {komponenter.map((k) => <KomponentKort k={k} />)}
   </ul>
   <h2 class="label">Modeller i flere trin</h2>
   <p>Forklaringer i flere trin, med tal og skydere, du kan skrue på.</p>

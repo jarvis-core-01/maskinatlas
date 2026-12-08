@@ -1,0 +1,22 @@
+---
+// Kort til én komponent i en liste (<ul class="cards komp-kort">), med et lille billede af modellen.
+// Billederne laves med scripts/komponent-billeder.mjs. En ny komponent uden billede vises bare uden.
+import { existsSync } from 'node:fs';
+import type { Komponent } from '../komponenter/typer';
+
+interface Props {
+  k: Komponent;
+}
+const { k } = Astro.props;
+// Stien er fra repoets rod (bygget køres derfra); mangler mappen helt, stopper bygget i stedet for at miste alle billeder.
+if (!existsSync('public/img/komponenter')) throw new Error('Fandt ikke public/img/komponenter: kør bygget fra repoets rod');
+const billede = existsSync(`public/img/komponenter/${k.id}.webp`) ? `/img/komponenter/${k.id}.webp` : null;
+---
+<li>
+  {billede && <img src={billede} alt="" width="96" height="96" loading="lazy" decoding="async" />}
+  <div>
+    <h3><a href={`/komponenter/${k.id}/`}>{k.titel}</a></h3>
+    <p>{k.beskrivelse}</p>
+    <p class="meta">{k.fag}</p>
+  </div>
+</li>
