@@ -16,17 +16,17 @@ const D_SVØMMER = 28.5;
 const D_STANG = 7.9;
 const NV_SEKSKANT = 12.7; // nøglevidde
 const D_GEVIND = 10.3; // rørgevindets udvendige diameter
-const L1 = 33; // aktiveringsniveauet over stangens ende, aflæst på tegningen
-// Skaleret fra tegningen
+const L1 = 33; // aktiveringsniveauet over stangens ende, aflæst på tegningen (kataloget måler det fra monteringen)
+// Skaleret fra tegningen med den samlede længde (referencemålet under sekskanten bliver lidt kortere)
 const Y_SEKS0 = 48; // sekskantens underside
 const Y_SEKS1 = 53.5;
 const H_SVØMMER = 31.2;
 const Y_CLIPS1 = 6.7; // clipsens overside; svømmeren hviler her
 // Antaget
-const DYBGANG = 22; // svømmeren flyder med denne dybgang i vand (lettere end den mindste massefylde)
+const DYBGANG = 22; // svømmerens dybgang i vand; dens middelmassefylde er under væskens mindste
 const Y_MAGNET = 10.6; // magnetens midte over svømmerens underside
-const Y_REED = 24.6; // reedkontaktens midte
-const ZONE = 3; // kontakten er sluttet, når magneten er så tæt på
+const Y_REED = 25.1; // reedkontaktens midte
+const ZONE = 3.5; // kontakten er sluttet, når magneten er så tæt på
 const T_TANK = 6;
 
 export const niveauafbryder: Komponent = {
@@ -43,12 +43,12 @@ export const niveauafbryder: Komponent = {
     maal: [
       'Rørgevind og sekskant, stangens og svømmerens diameter, længden under sekskanten og den samlede længde (måltegningen)',
       'Aktiveringsniveauet, svømmeren og holdeclipsen med varenumre og ledningerne med teflonkappe (måltegningen)',
-      'Stang og svømmer af PTFE, mindste massefylde for væsken, og at kontakten skifter fra sluttende til brydende, når svømmeren vendes (tabellen)',
+      'Stang, skruestykke, svømmer og de andre våde dele af PTFE, mindste massefylde for væsken, og at kontakten skifter fra sluttende til brydende, når svømmeren vendes (tabellen)',
     ],
     antaget: [
       'Svømmerens indre, magnetens størrelse og plads og reedkontaktens plads er antaget, så kontakten skifter ved aktiveringsniveauet',
       'Svømmerens vandring og højde, sekskanten og clipsen er skaleret fra tegningen',
-      'Tanktoppen og væsken er tegnet for at vise, hvor afbryderen sidder',
+      'Tanktoppen og væsken er tegnet for at vise, hvor afbryderen sidder; væsken er vand, og i en lettere væske ligger svømmeren dybere',
     ],
     stykliste: 'Måltegningens varenumre og katalogets princip',
     bilag: [
@@ -71,16 +71,16 @@ export const niveauafbryder: Komponent = {
     { navn: 'Ledninger', label: 'nv_ledning' },
   ],
   labels: [
-    { id: 'nv_skrue', lag: 'dele', gruppe: 'Niveauafbryder', navn: 'Skruestykke', def: 'Skruestykket med sekskant og rørgevind skrues op i en muffe i tanktoppen, så stangen hænger ned i tanken.' },
+    { id: 'nv_skrue', lag: 'dele', gruppe: 'Niveauafbryder', navn: 'Skruestykke', def: 'Skruestykket med sekskant og rørgevind skrues indefra op i et gevindhul i tanktoppen, så stangen hænger ned i tanken.' },
     { id: 'nv_stang', lag: 'dele', gruppe: 'Niveauafbryder', navn: 'Stang', def: 'Den hule stang står stille. Inde i den sidder reedkontakten, og ledningerne går op gennem den.' },
-    { id: 'nv_reed', lag: 'dele', gruppe: 'Niveauafbryder', navn: 'Reedkontakt', def: 'To fjedrende tunger af magnetisk materiale i et lukket glasrør. Når magnetfeltet fra svømmeren ligger langs dem, trækker de mod hinanden og slutter kredsen.' },
+    { id: 'nv_reed', lag: 'dele', gruppe: 'Niveauafbryder', navn: 'Reedkontakt', def: 'To fjedrende tunger af magnetisk materiale i et lukket glasrør. Når magnetfeltet fra svømmeren ligger langs dem, trækker de mod hinanden og slutter kredsløbet.' },
     { id: 'nv_svoemmer', lag: 'dele', gruppe: 'Niveauafbryder', navn: 'Svømmer', def: 'Den hule svømmer er lettere end væsken, så den følger væskestanden op og ned ad stangen.' },
-    { id: 'nv_magnet', lag: 'dele', gruppe: 'Niveauafbryder', navn: 'Permanent magnet', def: 'En ringmagnet inde i svømmeren. Vendes svømmeren om på stangen, skifter kontakten fra sluttende til brydende.' },
+    { id: 'nv_magnet', lag: 'dele', gruppe: 'Niveauafbryder', navn: 'Permanent magnet', def: 'En ringmagnet inde i svømmeren. Vendes svømmeren om på stangen, skifter kontakten ved samme væskestand fra sluttende til brydende.' },
     { id: 'nv_clips', lag: 'dele', gruppe: 'Niveauafbryder', navn: 'Holdeclips', def: 'Clipsen nederst på stangen holder svømmeren på stangen. Den kan tages af, så svømmeren kan vendes.' },
     { id: 'nv_ledning', lag: 'dele', gruppe: 'Niveauafbryder', navn: 'Ledninger', def: 'To ledninger med teflonkappe fører kontakten ud til styringen, fx en alarm eller en pumpe.' },
     { id: 'nv_tank', lag: 'dele', gruppe: 'Niveauafbryder', navn: 'Tanktop', def: 'Afbryderen sidder i et gevindhul i toppen af tanken og hænger lodret ned i væsken.' },
-    { id: 'nv_vaeske', lag: 'tryk', navn: 'Væskestand', def: 'Når væsken når over svømmerens dybgang, løfter den svømmeren. Svømmeren flyder kun, hvis væsken er tung nok.' },
-    { id: 'nv_L1', lag: 'effekt', navn: 'Aktiveringsniveau', symbol: 'L_1', enhed: 'mm', def: 'Væskestanden, hvor kontakten skifter, målt fra monteringen. Producenten oplyser den for en væske med samme massefylde som vand; i en lettere væske synker svømmeren dybere, og kontakten skifter højere oppe.' },
+    { id: 'nv_vaeske', lag: 'tryk', navn: 'Væskestand', def: 'Når væsken står så højt, at den løfter svømmeren fra clipsen, følger svømmeren væskestanden. Svømmeren flyder kun, hvis væskens massefylde er høj nok.' },
+    { id: 'nv_L1', lag: 'effekt', navn: 'Aktiveringsniveau', symbol: 'L_1', enhed: 'mm', def: 'Væskestanden, hvor kontakten skifter, målt fra monteringen. Producenten oplyser den for vand; i en lettere væske synker svømmeren dybere, og kontakten skifter højere oppe.' },
     { id: 'nv_felt', lag: 'effekt', navn: 'Magnetfelt', def: 'Feltet fra ringmagneten går gennem stangen. Når svømmeren er løftet så højt, at feltet ligger langs reedkontakten, slutter den.' },
   ],
   byg(T): Model {
@@ -109,7 +109,7 @@ export const niveauafbryder: Komponent = {
 
     // Stangen: et hult rør med en endeprop forneden og et spor til clipsen; skruestykket med sekskant og rørgevind
     const rS = D_STANG / 2;
-    lodret([[3.2, 2.7], [rS, 2.7], [rS, Y_SEKS0], [3.2, Y_SEKS0]], ptfe); // røret
+    lodret([[3.2, 2.7], [rS - 0.4, 2.7], [rS - 0.4, Y_CLIPS1], [rS, Y_CLIPS1], [rS, Y_SEKS0], [3.2, Y_SEKS0]], ptfe); // røret med sporet til clipsen
     lodret([[0, 0], [5.2, 0], [5.2, 2.7], [0, 2.7]], ptfe); // endeproppen
     const seks = new T.Group();
     seks.rotation.x = -Math.PI / 2;
@@ -121,7 +121,7 @@ export const niveauafbryder: Komponent = {
     lodret(gevind, ptfe);
     lodret([[0, L_TOTAL - 6], [3.2, L_TOTAL - 6], [3.2, L_TOTAL], [0, L_TOTAL]], sort); // støbemassen om ledningerne
     // Holdeclipsen i sporet over endeproppen
-    lodret([[rS - 0.6, 2.7], [10.3, 2.7], [10.3, Y_CLIPS1], [rS - 0.6, Y_CLIPS1]], ptfe);
+    lodret([[rS - 0.4, 2.7], [10.3, 2.7], [10.3, Y_CLIPS1], [rS - 0.4, Y_CLIPS1]], ptfe);
 
     // Reedkontakten: glasrøret og to tunger, der overlapper på midten; ledningerne går op gennem stangen
     const xR = -0.7; // lidt bag snittet, så tungerne ses hele
@@ -168,7 +168,7 @@ export const niveauafbryder: Komponent = {
 
     // Tanktoppen med gevindhullet, og væsken i tanken
     const top = new T.Shape([new T.Vector2(mm(-30), mm(-30)), new T.Vector2(mm(30), mm(-30)), new T.Vector2(mm(30), mm(30)), new T.Vector2(mm(-30), mm(30))]);
-    top.holes.push(new T.Path().absarc(0, 0, mm(D_GEVIND / 2), 0, Math.PI * 2, true));
+    top.holes.push(new T.Path().absarc(0, 0, mm(D_GEVIND / 2 + 0.15), 0, Math.PI * 2, true));
     const tank = new T.Mesh(new T.ExtrudeGeometry(top, { depth: mm(T_TANK), bevelEnabled: false, curveSegments: 32 }), tankMat);
     tank.rotation.x = -Math.PI / 2; // formens (a, b) = (x, −z); dybden op langs y
     tank.position.y = mm(Y_SEKS1);
@@ -186,7 +186,7 @@ export const niveauafbryder: Komponent = {
     const ankerSvømmer = p(0, 0, rU);
     const ankerMagnet = p(0, 0, 8.8);
     const ankerVæske = p(0, 0, -27);
-    const ankerFelt = p(-0.5, 0, -6.6 - 11);
+    const ankerFelt = p(-0.5, 0, -6.6 - 6.8);
     const stil = (t: number) => {
       // Væskestanden stiger og falder; svømmeren hviler på clipsen, indtil væsken løfter den, og stopper ved sekskanten
       const niveau = L1 - 11 * Math.cos(0.45 * t);
@@ -207,7 +207,7 @@ export const niveauafbryder: Komponent = {
     return {
       gruppe,
       ankre: {
-        nv_skrue: p(0, (Y_SEKS0 + Y_SEKS1) / 2, NV_SEKSKANT / 2),
+        nv_skrue: p(0, (Y_SEKS0 + Y_SEKS1) / 2, NV_SEKSKANT / 2 / Math.cos(Math.PI / 6)), // et hjørne i snittet
         nv_stang: p(0, Y_SEKS0 - 4, rS),
         nv_reed: p(xR, Y_REED + 5, 0),
         nv_svoemmer: ankerSvømmer,
