@@ -4,7 +4,7 @@
 // slamkapacitet, porte, dobbelt overløbsrende med justerbart savtakket overløb, løftepunkter). Princippet (vandet stiger
 // mellem skrå plader, slammet glider ned i tragten, det klarede vand løber over i render) er fra Sulzers brochure.
 // Pladerne, indløbskammeret og målene inde i tanken er antaget; pladerne er tegnet færre og med større afstand end i
-// virkeligheden. Tragtens keglevolumen passer med slamkapaciteten.
+// virkeligheden. Tragtens keglevolumen er af samme størrelse som slamkapaciteten.
 // x er langs anlægget (indløbet i −x), y er op, z er på tværs. Anlægget er skåret i halve langs midten (z > 0 er væk).
 import type * as THREE from 'three';
 import { drej, strømbånd, TRYKFARVER } from './dele';
@@ -83,11 +83,11 @@ export const lamelseparator: Komponent = {
     { id: 'ls_tank', lag: 'dele', gruppe: 'Vand', navn: 'Tank', def: 'Tanken bærer pladepakken. Et skot ved indløbet leder vandet ned under pladerne, så det ikke løber direkte til overløbet.' },
     { id: 'ls_indloeb', lag: 'dele', gruppe: 'Vand', navn: 'Indløb', def: 'Det urensede vand kommer ind i indløbskammeret i tankens ende, ofte efter at der er tilsat fældningsmiddel.' },
     { id: 'ls_plader', lag: 'dele', gruppe: 'Vand', navn: 'Lamelplader', def: 'De skrå plader giver et stort bundfældningsareal på lidt plads: en partikel skal kun synke et kort stykke, før den rammer en plade, og så glider den ned.' },
-    { id: 'ls_rende', lag: 'dele', gruppe: 'Vand', navn: 'Overløbsrender', def: 'Det klarede vand løber over de savtakkede kanter til en rende i hver side. Takkerne fordeler strømmen jævnt, og kanten kan justeres, hvis tanken ikke står helt plant.' },
+    { id: 'ls_rende', lag: 'dele', gruppe: 'Vand', navn: 'Overløbsrender', def: 'Det klarede vand løber over de savtakkede kanter til en rende i hver side. Kanten kan justeres, så små forskelle i niveau udlignes, og vandet løber jævnt over hele længden.' },
     { id: 'ls_udloeb', lag: 'dele', gruppe: 'Vand', navn: 'Udløb', def: 'Renderne løber til udløbskammeret i enden, og derfra går det klarede vand ud.' },
     { id: 'ls_tragt', lag: 'dele', gruppe: 'Slam og stel', navn: 'Slamtragt', def: 'Slammet glider ned i den kegleformede tragt og bliver tykkere, før det tømmes.' },
     { id: 'ls_slam', lag: 'dele', gruppe: 'Slam og stel', navn: 'Slamudtag', def: 'I bunden af tragten tages slammet ud, fx med en slampumpe.' },
-    { id: 'ls_proeve', lag: 'dele', gruppe: 'Slam og stel', navn: 'Prøveudtag', def: 'Prøvehaner i forskellige højder, så man kan se, hvor højt slammet står, og hvor rent vandet er.' },
+    { id: 'ls_proeve', lag: 'dele', gruppe: 'Slam og stel', navn: 'Prøveudtag', def: 'Prøvehaner i forskellige højder, så man kan se, hvor højt slammet står, og hvor tykt det er.' },
     { id: 'ls_stel', lag: 'dele', gruppe: 'Slam og stel', navn: 'Stel', def: 'Stellet bærer tank og tragt og har løftepunkter, så anlægget kan flyttes som én enhed.' },
     { id: 'ls_vand', lag: 'tryk', navn: 'Vandets vej', def: 'Vandet går ned under pladerne og op mellem dem. Jo langsommere det stiger, jo flere partikler når at synke ned på pladerne.' },
     { id: 'ls_slamvej', lag: 'tryk', navn: 'Slammets vej', def: 'Slammet glider ned ad pladerne mod vandstrømmen og samles i tragten.' },
@@ -171,7 +171,7 @@ export const lamelseparator: Komponent = {
     const bb = B / 2;
     // Tanken: endevæggen med indløbshullet, sidevæggene med det savtakkede overløb, bunden med hullet til tragten
     // og væggen mod udløbskammeret
-    pladeX(form([[-bt, Y_TANK0], [bt, Y_TANK0], [bt, Y_RENDE], [bb, Y_RENDE], [bb, H], [-bb, H], [-bb, Y_RENDE], [-bt, Y_RENDE]], [cirkel(0, Y_IND, D_IND / 2 + 2)]), 0, v, hvid);
+    pladeX(form([[-bt, Y_TANK0], [bt, Y_TANK0], [bt, Y_RENDE], [bb, Y_RENDE], [bb, H], [-bb, H], [-bb, Y_RENDE], [-bt, Y_RENDE]], [cirkel(0, Y_IND, D_IND / 2 + 0.5)]), 0, v, hvid);
     const tak: [number, number][] = [[0, Y_TANK0], [X_TANK, Y_TANK0]];
     for (let x = X_TANK; x > 0; x -= 100) tak.push([x, Y_KAM], [x - 50, Y_KAM - 40]);
     tak.push([0, Y_KAM]);
@@ -189,12 +189,12 @@ export const lamelseparator: Komponent = {
     pladeZ(yderside, bb - v, bb, hvid);
     for (const s of [-1, 1]) kasse(v, X_TANK, Y_RENDE - v, Y_RENDE, s > 0 ? bt + v : -bb + v, s > 0 ? bb - v : -bt - v, hvid);
     kasse(L - v, L, Y_RENDE, H, -bb, bb, hvid);
-    pladeY(form([[X_TANK, -bb], [2400, -bb], [2400, bb], [X_TANK, bb]], [cirkel(2250, 0, D_IND / 2 + 2)]), Y_UDLØB - v, Y_UDLØB, hvid);
+    pladeY(form([[X_TANK, -bb], [2400, -bb], [2400, bb], [X_TANK, bb]], [cirkel(2250, 0, D_IND / 2 + 0.5)]), Y_UDLØB - v, Y_UDLØB, hvid);
     const skrå = new T.Mesh(new T.BoxGeometry(mm(Math.hypot(L - 2400, Y_RENDE - Y_UDLØB)), mm(v), mm(B)), hvid);
     skrå.rotation.z = Math.atan2(Y_RENDE - Y_UDLØB, L - 2400);
     skrå.position.set(mm((L + 2400) / 2), mm((Y_RENDE + Y_UDLØB) / 2), 0);
     a.add(skrå);
-    lodret([[D_IND / 2 - 5, 1640], [D_IND / 2, 1640], [D_IND / 2, Y_UDLØB - v], [D_IND / 2 - 5, Y_UDLØB - v]], rør, 2250, 0);
+    lodret([[D_IND / 2 - 5, 1640], [D_IND / 2, 1640], [D_IND / 2, Y_UDLØB], [D_IND / 2 - 5, Y_UDLØB]], rør, 2250, 0);
     lodret([[D_IND / 2 - 5, 1620], [140, 1620], [140, 1640], [D_IND / 2 - 5, 1640]], rør, 2250, 0);
 
     // Indløbet: et rør ud af endevæggen med en bøjning ned og en flange
@@ -210,7 +210,7 @@ export const lamelseparator: Komponent = {
     const ly = L_PLADE * Math.sin(VINKEL);
     const xBund = (i: number) => X_PLADE0 + i * DELING;
     for (let i = 0; i < N_PLADER; i++) {
-      const me = new T.Mesh(new T.BoxGeometry(mm(L_PLADE), mm(10), mm(B_TANK - 20)), pladeMat);
+      const me = new T.Mesh(new T.BoxGeometry(mm(L_PLADE), mm(10), mm(B_TANK - 8)), pladeMat);
       me.rotation.z = VINKEL;
       me.position.set(mm(xBund(i) + lx / 2), mm(Y_PLADE1 - ly / 2), 0);
       a.add(me);
@@ -229,7 +229,7 @@ export const lamelseparator: Komponent = {
     langsZ([[rS - 5, -580], [110, -580], [110, -560], [rS - 5, -560]], rør, xT, 230);
     const rKegle = (y: number) => rS + (rT - rS) * (y - Y_SPIDS) / (Y_TANK0 - Y_SPIDS);
     const prøver = [900, 570].map((y) => {
-      const z = -rKegle(y);
+      const z = -Math.sqrt(rKegle(y) ** 2 - 200 ** 2); // keglens flade ud for hanen
       langsZ([[0, z - 90], [12, z - 90], [12, z + 10], [0, z + 10]], rør, xT - 200, y);
       kasse(xT - 230, xT - 170, y - 20, y + 20, z - 80, z - 50, rød); // hanen
       return p(xT - 200, y + 20, z - 65);
@@ -256,7 +256,7 @@ export const lamelseparator: Komponent = {
 
     // Vandets vej (tre spalter) og slammets vej
     const P = (pkt: [number, number, number][]) => pkt.map(([x, y, z]) => [mm(x - X_MIDT), mm(y), mm(z)] as [number, number, number]);
-    const ind: [number, number, number][] = [[-130, 2140, -30], [-130, Y_IND, -30], [0, Y_IND, -30], [150, 2150, -40], [150, 1620, -40], [X_SKOT + 60, 1520, -60]];
+    const ind: [number, number, number][] = [[-130, 2140, -30], [-130, Y_IND, -30], [0, Y_IND, -30], [150, 2150, -40], [150, 1620, -40], [230, 1515, -50], [X_SKOT + 60, 1505, -60]];
     const vej = (i: number) => {
       const x0 = xBund(i) + DELING / 2;
       const x1 = x0 + lx;
@@ -267,7 +267,10 @@ export const lamelseparator: Komponent = {
     });
     const nS = 6;
     const xS = xBund(nS);
-    const slam = strømbånd(T, [P([[xS + lx * 0.95 - 10, Y_PLADE1 - ly * 0.05 + 7, -300], [xS + lx * 0.5 - 10, Y_PLADE1 - ly * 0.5 + 7, -300], [xS + 10, Y_PLADE1 - ly + 7, -300], [xT - 300, 1250, -200], [xT - 100, 700, -60], [xT, 330, -30], [xT, 230, -120], [xT, 230, -620]])], {
+    const nx = -Math.sin(VINKEL) * 26;
+    const ny = Math.cos(VINKEL) * 26;
+    const påPlade = (f: number): [number, number, number] => [xS + lx * f + nx, Y_PLADE1 - ly + ly * f + ny, -300];
+    const slam = strømbånd(T, [P([påPlade(0.95), påPlade(0.5), påPlade(0.05), [xT - 300, 1250, -200], [xT - 100, 700, -60], [xT, 330, -30], [xT, 230, -120], [xT, 230, -620]])], {
       start: 0x7a5a32, slut: 0x5a3d1e, radius: mm(16), fart: 0.12, antal: 5, opacitet: 0.95,
     });
     gruppe.add(vand.gruppe, slam.gruppe);
@@ -290,8 +293,8 @@ export const lamelseparator: Komponent = {
         ls_tank: p(1700, 1800, -bt),
         ls_indloeb: p(-130, Y_IND + D_IND / 2, 0),
         ls_plader: p(xBund(iP) + lx / 2, Y_PLADE1 - ly / 2, 0),
-        ls_rende: p(1200, Y_KAM, -bt - v),
-        ls_udloeb: p(2250, 1620, 0),
+        ls_rende: p(1200, 2200, -(bt + bb) / 2),
+        ls_udloeb: p(2250, 1620, -110),
         ls_tragt: p(xT - rKegle(1000), 1000, 0),
         ls_slam: p(xT, 230 + 110, -580),
         ls_proeve: prøver[0],
@@ -308,6 +311,11 @@ export const lamelseparator: Komponent = {
         slam.opdater(t);
       },
       enhedPrMm: mm(1),
+      tilslutninger: {
+        indløb: { punkt: p(-130, 2110, 0), retning: new T.Vector3(0, -1, 0), dn: 150 },
+        udløb: { punkt: p(2250, 1620, 0), retning: new T.Vector3(0, -1, 0), dn: 150 },
+        slam: { punkt: p(xT, 230, -580), retning: new T.Vector3(0, 0, -1), dn: 100 },
+      },
     };
   },
 };
