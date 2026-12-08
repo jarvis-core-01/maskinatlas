@@ -38,7 +38,7 @@ const RAD_RETUR = 0x2f6fe0;
 export const fjernvarmeanlaeg: Anlaeg = {
   id: 'fjernvarmeanlaeg',
   titel: 'Fjernvarmeunit',
-  beskrivelse: 'En fjernvarmeunit med indirekte tilslutning skåret op: fjernvarmevandet afgiver varme til husets radiatorvand i en pladevarmeveksler, en reguleringsventil styrer, hvor meget fjernvarme der tages, og en cirkulationspumpe og en ekspansionsbeholder holder radiatorkredsen i gang.',
+  beskrivelse: 'En fjernvarmeunit med indirekte tilslutning skåret op: fjernvarmevandet afgiver varme til husets radiatorvand i en pladevarmeveksler, en reguleringsventil styrer, hvor meget fjernvarme der tages, en cirkulationspumpe holder radiatorvandet i gang, og en ekspansionsbeholder holder trykket.',
   fag: 'Anlæg til energiforsyning',
   antaget: [
     'Opstillingen og rørføringen er valgt, så alle komponenter kan ses på én gang; fjernvarmerørene er ført bagud bag radiatorsiden',
@@ -63,7 +63,6 @@ export const fjernvarmeanlaeg: Anlaeg = {
     const fri = (x: number, y: number, z: number, retning: THREE.Vector3): Tilslutning => ({ punkt: v(x, y, z), retning, dn: 50 });
     const gruppe = new T.Group();
     const højre = new T.Vector3(1, 0, 0);
-    const venstre = new T.Vector3(-1, 0, 0);
     const flyttet = (md: Model, x: number, y: number, z: number, før = new T.Matrix4()) => {
       iSkala(T, md, S);
       flyt(md, new T.Matrix4().makeTranslation(x * S, y * S, z * S).multiply(før));
@@ -110,9 +109,9 @@ export const fjernvarmeanlaeg: Anlaeg = {
     // Radiatorernes retur: ind fra radiatorerne → ned gennem pumpen → ind i vekslerens nederste forreste port
     ledning(fri(X_ENDE, Y_RAD_RETUR, Z_RAD, højre), ut.ind, [v(PUMPE.x, Y_RAD_RETUR, Z_RAD)], RAD_RETUR, 38);
     ledning(ut.ud, pt.S3, [v(PUMPE.x, Y_RETUR, Z_RAD)], RAD_RETUR, 38);
-    // Ekspansionsbeholderen til returen over pumpen
-    const tee = fri(PUMPE.x - 38, 900, Z_RAD, venstre);
-    ledning(et.vand, tee, [v(-650, 175, Z_RAD), v(-650, 900, Z_RAD)], RAD_RETUR, 13);
+    // Ekspansionsbeholderen til returen over pumpen; røret går foran pumpens motor og styreboks
+    const tee = fri(PUMPE.x, 900, Z_RAD + 38, new T.Vector3(0, 0, 1));
+    ledning(et.vand, tee, [v(-660, 175, 230), v(-660, 900, 230), v(PUMPE.x, 900, 230)], RAD_RETUR, 13);
 
     const ankre: Record<string, THREE.Vector3> = {
       veksler: pv.ankre.pv_plader.clone(),
@@ -124,7 +123,7 @@ export const fjernvarmeanlaeg: Anlaeg = {
       radiator: v(X_ENDE + 150, Y_RAD_FREM, Z_RAD),
       afkoeling: v(X_ENDE + 150, Y_RETUR, Z_FJV),
       drovling: rv.ankre.drovling.clone(),
-      frekvens: pumpe.ankre.frekvens.clone(),
+      frekvens: v(PUMPE.x - 272, PUMPE.y, Z_RAD + 73), // styreboksens runde forside (pumpen er vendt om)
     };
     const modeller = [pv, kv, rv, pumpe, eksp];
     return {

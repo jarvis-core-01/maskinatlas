@@ -20,6 +20,7 @@ const H2 = 312; // rørets akse → styreboksens ende (H2)
 const L5 = 204; // styreboksens højde (L5)
 const B2 = 164; // akse → styreboksens yderkant til siden (B2)
 const B4 = 73; // akse → styreboksens runde side (B4)
+const B6 = 133; // akse → husets side (B6 = B7)
 
 // Antaget (efter snittegningens og målskitsens forhold)
 const R_PORT = DN / 2;
@@ -51,6 +52,7 @@ export const vaadloeberpumpe: Komponent = {
       'Husets udstrækning bagud og frem fra rørets akse (H4 og H6)',
       'Afstanden fra rørets akse til styreboksens ende (H2)',
       'Styreboksens højde og udstrækning til siderne (L5, B2 og B4)',
+      'Husets udstrækning til siderne (B6 og B7)',
       'Delenes opbygning og materialer fra snittegningen og materialelisten',
     ],
     antaget: [
@@ -59,6 +61,7 @@ export const vaadloeberpumpe: Komponent = {
       'Flangernes huller er tegnet runde på den største hulkreds; i pumpen er de aflange, så flangen passer til to hulkredse',
       'Føleren er vist som en lille boks på husets forside med et kabel til styreboksen',
       'Løbehjulet er vist med syv skovle',
+      'Strømmen rundt i spiralhuset under løbehjulet er tegnet bag snittet, inde i godset, hvor den ikke kan ses',
     ],
     stykliste: 'Snittegningen og materialelisten for den klemmetilsluttede udgave (afsnittet Construction)',
   },
@@ -76,15 +79,15 @@ export const vaadloeberpumpe: Komponent = {
   ],
   labels: [
     { id: 'vl_hus', lag: 'dele', gruppe: 'Pumpe', navn: 'Pumpehus', def: 'Huset af støbejern fører vandet fra indløbet ind i løbehjulets øje og samler det igen i spiralhuset, der fører det op til udløbet. Det er lakeret mod korrosion.' },
-    { id: 'vl_flange', lag: 'dele', gruppe: 'Pumpe', navn: 'Flanger på linje', def: 'Indløb og udløb sidder over for hinanden, så pumpen sættes direkte ind i røret. Pilen på huset viser strømretningen.' },
+    { id: 'vl_flange', lag: 'dele', gruppe: 'Pumpe', navn: 'Flanger på linje', def: 'Indløb og udløb sidder over for hinanden, så pumpen sættes direkte ind i røret. Huset er mærket med strømretningen.' },
     { id: 'vl_hjul', lag: 'dele', gruppe: 'Pumpe', navn: 'Løbehjul', def: 'Løbehjulet er af plast (PES) og sidder på motorens aksel. Det suger i øjet og slynger vandet ud i spiralhuset.' },
-    { id: 'vl_halsring', lag: 'dele', gruppe: 'Pumpe', navn: 'Halsring', def: 'En ring af rustfrit stål om løbehjulets øje. Den lille spalte holder tryksiden adskilt fra sugesiden, så vandet ikke løber rundt i pumpen.' },
+    { id: 'vl_halsring', lag: 'dele', gruppe: 'Pumpe', navn: 'Halsring', def: 'En ring af rustfrit stål om løbehjulets øje. Den lille spalte begrænser, hvor meget vand der løber tilbage fra tryksiden til sugesiden.' },
     { id: 'vl_lejeplade', lag: 'dele', gruppe: 'Pumpe', navn: 'Lejeplade', def: 'En plade af rustfrit stål mellem pumpehuset og motoren. Den lukker rummet om løbehjulet og holder det forreste leje og aksiallejet.' },
     { id: 'vl_foeler', lag: 'dele', gruppe: 'Pumpe', navn: 'Tryk- og temperaturføler', def: 'En føler i en kanal mellem indløb og udløb måler differenstrykket over pumpen og vandets temperatur. Styringen bruger målingen til at regulere pumpen og viser driften på displayet.' },
     { id: 'vl_kappe', lag: 'dele', gruppe: 'Motor', navn: 'Rotorkappe', def: 'Et tyndvægget rør af plast (PPS) mellem rotoren og statoren. Rotoren kører i vandet inde i kappen, statoren sidder tørt udenfor. Derfor er der ingen akseltætning, der kan lække.' },
     { id: 'vl_rotor', lag: 'dele', gruppe: 'Motor', navn: 'Rotor med magneter', def: 'Motoren er en permanentmagnetmotor: rotoren har magneter i stedet for kortslutningsstænger. Den har derfor højere virkningsgrad end en almindelig asynkronmotor.' },
     { id: 'vl_stator', lag: 'dele', gruppe: 'Motor', navn: 'Stator', def: 'Viklingerne laver det roterende magnetfelt gennem kappen. Frekvensomformeren i styreboksen bestemmer, hvor hurtigt feltet drejer, og dermed pumpens omdrejningstal.' },
-    { id: 'vl_statorhus', lag: 'dele', gruppe: 'Motor', navn: 'Statorhus', def: 'Huset af aluminium med køleribber sidder på pumpehuset. Pumpen har kun to pakninger mod vandet: O-ringe af EPDM ved lejepladen.' },
+    { id: 'vl_statorhus', lag: 'dele', gruppe: 'Motor', navn: 'Statorhus', def: 'Huset af aluminium med køleribber sidder på pumpehuset. Pumpen har kun to pakninger mod vandet, O-ringe af EPDM.' },
     { id: 'vl_leje', lag: 'dele', gruppe: 'Motor', navn: 'Lejer', def: 'Akslen kører i lejeringe af keramik, og et aksialleje af kul mod keramik tager kraften fra løbehjulet. Lejerne smøres af det vand, der pumpes, så pumpen må ikke køre tør.' },
     { id: 'vl_aksel', lag: 'dele', gruppe: 'Motor', navn: 'Aksel', def: 'Akslen af rustfrit stål bærer rotoren og løbehjulet. Den går ikke ud gennem kappen, så der er intet at tætne.' },
     { id: 'vl_styreboks', lag: 'dele', gruppe: 'Motor', navn: 'Styreboks', def: 'Styreboksen af plast rummer frekvensomformeren og styringen. På displayet vælges reguleringsformen, og pumpen viser sin drift.' },
@@ -162,7 +165,7 @@ export const vaadloeberpumpe: Komponent = {
     for (const f of [bag, forNed, forOp]) hus.add(sidePlade(f, -24, 6, m.hus));
     hus.add(sidePlade(inde, -24, -22, mørk));
     hus.add(sidePlade(omrids, -70, -24, m.hus));
-    hus.add(drX([[0.01, -30], [125, -30], [125, 50], [0.01, 50]], husBag, null));
+    hus.add(drX([[0.01, -30], [B6, -30], [B6, 50], [0.01, 50]], husBag, null));
     gruppe.add(hus);
     // Studse og flanger op og ned (drejet om rørets akse)
     for (const s of [-1, 1]) {
@@ -179,7 +182,7 @@ export const vaadloeberpumpe: Komponent = {
       gruppe.add(flange);
     }
     // Halsringen i husets øje
-    akse.add(drX([[20.6, -9], [23, -9], [23, -4], [20.6, -4]], m.staalSnit));
+    akse.add(drX([[20.6, -9], [22, -9], [22, -4], [20.6, -4]], m.staalSnit));
 
     // Løbehjulet: forreste skive med krave i øjet, bageste skive med nav; skovlene drejer
     akse.add(drX([[R_ØJE, -6], [R_ØJE + 2, -6], [R_ØJE + 2, 4.5], [R_HJUL, 4.5], [R_HJUL, 6], [R_ØJE, 6]], m.roterende));
@@ -195,7 +198,7 @@ export const vaadloeberpumpe: Komponent = {
     gruppe.add(skovlAkse);
 
     // Lejepladen (rustfri plade som en kegle), lejerne, akslen, rotorkappen og rotoren
-    akse.add(drX([[60, 54], [62, 54], [62, 58], [21, 68], [18, 68], [18, 65], [58, 56], [60, 56]], m.staalSnit));
+    akse.add(drX([[60, 54], [62, 54], [62, 58], [19.5, 68], [16.6, 68], [16.6, 65], [58, 56], [60, 56]], m.staalSnit));
     akse.add(oring(T, mm(60), mm(1.6), mm(51.5), m.gummi, FOR_X));
     akse.add(drX([[9.2, 66], [R_KAPPE - 1.6, 66], [R_KAPPE - 1.6, 86], [9.2, 86]], m.staalSnit)); // forreste lejeholder
     akse.add(drX([[R_AKSEL + 0.2, 68], [9.2, 68], [9.2, 84], [R_AKSEL + 0.2, 84]], m.keramik)); // forreste lejering

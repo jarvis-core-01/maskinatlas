@@ -55,7 +55,7 @@ export const ekspansionsbeholder: Komponent = {
     { navn: 'Vandtilslutning', label: 'eb_tilslutning' },
   ],
   labels: [
-    { id: 'eb_beholder', lag: 'dele', gruppe: 'Beholder', navn: 'Beholder', def: 'To skaller af stål er samlet i kanten om midten. Beholderen er belagt med epoxy og lavet efter DIN EN, der gælder for membranekspansionsbeholdere.' },
+    { id: 'eb_beholder', lag: 'dele', gruppe: 'Beholder', navn: 'Beholder', def: 'To skaller af stål er samlet i kanten om midten. Beholderen er belagt med epoxy og bygget efter den europæiske standard for membranekspansionsbeholdere.' },
     { id: 'eb_membran', lag: 'dele', gruppe: 'Beholder', navn: 'Membran', def: 'Membranen af gummi (SBR) er spændt fast i kanten mellem de to skaller. Den holder vandet og gassen adskilt og bøjer op og ned, når vandmængden i beholderen ændres. Den kan ikke skiftes.' },
     { id: 'eb_gas', lag: 'dele', gruppe: 'Beholder', navn: 'Gasside', def: 'Over membranen er der kvælstof under tryk. Gassen virker som en fjeder: den trykkes sammen, når der kommer vand ind, og skubber vandet ud igen, når anlægget køler af.' },
     { id: 'eb_vand', lag: 'dele', gruppe: 'Beholder', navn: 'Vandside', def: 'Under membranen står anlæggets vand. Mængden vokser, når vandet varmes op, og falder, når det køler af.' },

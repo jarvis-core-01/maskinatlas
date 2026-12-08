@@ -15,7 +15,7 @@ const H1 = 213; // rørets akse → aktuatorens top (H1)
 const K = 110; // flangens hulkreds (k)
 const D2 = 19; // flangens huller (d2), fire huller (n)
 const DN = 40;
-const SLAG = 10; // vandring for DN 15–50
+const SLAG = 15; // vandring for DN 32–50
 const AKT_L = 147; // aktuatorens længde
 const AKT_B = 82.5; // og bredde
 const AKT_H = 159.5; // og højde fra koblingsmøtrikken til toppen
@@ -24,7 +24,7 @@ const AKT_H = 159.5; // og højde fra koblingsmøtrikken til toppen
 const R_PORT = DN / 2;
 const FLANGE_T = 16;
 const Y_AKT = H1 - AKT_H; // aktuatorens underkant
-const Y_ÅBEN = 9.5; // sædets top, når ventilen er helt åben (lukket: + SLAG)
+const Y_ÅBEN = 6.5; // sædets top, når ventilen er helt åben (lukket: + SLAG, mod keglens skrå flade)
 const R_SÆDE = 24.4; // sædets yderside, der glider i skillevæggen
 
 export const reguleringsventil: Komponent = {
@@ -41,7 +41,7 @@ export const reguleringsventil: Komponent = {
     maal: [
       'Afstanden mellem flangerne, flangens radius, hulkreds og huller (L, H, k, d2 og n for DN 40)',
       'Højden fra rørets akse til aktuatorens top med AMV 435 (H1)',
-      'Vandringen for DN 15 til DN 50',
+      'Vandringen for DN 32 til DN 50',
       'Aktuatorens længde, bredde og højde (databladet for AMV 435)',
       'Delenes opbygning fra snittegningen og materialerne fra materialetabellen',
     ],
@@ -51,6 +51,7 @@ export const reguleringsventil: Komponent = {
       'Indsatsen er vist i samme materiale som huset, og pakdåsen i messing',
       'Aktuatorens hus er vist som en afrundet kasse; koblingsmøtrikken og åget er tegnet efter målskitsen',
       'Sædet bevæger sig kun mellem helt og cirka to tredjedele åben i animationen',
+      'Strømmen, der løber bag om keglen, er tegnet inde i godset bag snittet, hvor den ikke kan ses',
     ],
     stykliste: 'Snittegningen og dellisten for VF 2 DN 15 til DN 80 (afsnittet Design)',
     bilag: [
@@ -73,7 +74,7 @@ export const reguleringsventil: Komponent = {
   ],
   labels: [
     { id: 'rg_hus', lag: 'dele', gruppe: 'Ventil', navn: 'Ventilhus', def: 'Huset af støbejern har en skillevæg, der deler det i et nedre kammer ved indløbet og et øvre kammer ved udløbet. Vandet skal gennem sædet for at komme fra det ene til det andet.' },
-    { id: 'rg_flange', lag: 'dele', gruppe: 'Ventil', navn: 'Flanger', def: 'Flangerne boltes direkte i røret. Ventilen skal monteres med pilen på huset i strømmens retning.' },
+    { id: 'rg_flange', lag: 'dele', gruppe: 'Ventil', navn: 'Flanger', def: 'Flangerne boltes direkte i røret. Huset er mærket med strømretningen, og ventilen skal monteres efter den.' },
     { id: 'rg_indsats', lag: 'dele', gruppe: 'Ventil', navn: 'Ventilindsats', def: 'Indsatsen lukker toppen af huset og bærer keglen og pakdåsen. Aktuatoren spændes fast på den.' },
     { id: 'rg_kegle', lag: 'dele', gruppe: 'Ventil', navn: 'Ventilkegle', def: 'Keglen af messing sidder fast i indsatsen. Det bevægelige sæde løftes op mod den for at lukke. Spalten er formet, så ventilen får en ligeprocentkarakteristik: hver lille vandring ændrer flowet med samme procentdel.' },
     { id: 'rg_saede', lag: 'dele', gruppe: 'Ventil', navn: 'Bevægeligt sæde', def: 'Et rør, der glider op og ned i skillevæggen og lukker mod keglen. Det er trykaflastet: vandet trykker på begge ender af røret, så aktuatoren kun skal flytte det og ikke holde imod trykket.' },
@@ -83,7 +84,7 @@ export const reguleringsventil: Komponent = {
     { id: 'rg_kobling', lag: 'dele', gruppe: 'Aktuator', navn: 'Koblingsmøtrik', def: 'Aktuatoren spændes på ventilen med en møtrik. Den kan drejes hele vejen rundt, så den passer ind, hvor der er plads.' },
     { id: 'rg_aag', lag: 'dele', gruppe: 'Aktuator', navn: 'Åg og spindelkobling', def: 'Under aktuatorens hus kobles aktuatorens spindel til ventilens spindel.' },
     { id: 'rg_aktuator', lag: 'dele', gruppe: 'Aktuator', navn: 'Aktuator', def: 'En lille motor driver spindlen op og ned gennem et gear. Den styres med et trepunktssignal: ét signal kører op, et andet kører ned, og uden signal står den stille.' },
-    { id: 'rg_haand', lag: 'dele', gruppe: 'Aktuator', navn: 'Manuel betjening', def: 'Med knappen på aktuatorens hus kan ventilen stilles i hånden, fx hvis strømmen er væk.' },
+    { id: 'rg_haand', lag: 'dele', gruppe: 'Aktuator', navn: 'Manuel betjening', def: 'Når styresignalet er koblet fra, kan ventilen stilles i hånden med knappen på aktuatorens hus, fx ved idriftsætning eller hvis strømmen er væk.' },
     { id: 'flow', lag: 'tryk', begreb: 'flow' },
     { id: 'drovling', lag: 'tryk', begreb: 'drovling' },
     { id: 'rg_kvs', lag: 'tryk', navn: 'kvs-værdi', def: 'Det flow i kubikmeter i timen, der går gennem den helt åbne ventil, når trykfaldet over den er en bar. Den bruges til at vælge ventilens størrelse.' },
@@ -156,7 +157,7 @@ export const reguleringsventil: Komponent = {
     }
 
     // Indsatsen i toppen med den faste kegle under og pakdåsen med pakning over
-    lod.add(drL([[4.5, 28], [22, 28], [22, 36], [30, 36], [30, 48], [37, 48], [37, 54], [12, 54], [12, 60], [4.5, 60]], m.hus));
+    lod.add(drL([[4.5, 28], [22, 28], [22, 36], [30, 36], [30, 48], [37, 48], [37, Y_AKT], [12, Y_AKT], [12, 60], [4.5, 60]], m.hus));
     lod.add(drL([[4.5, 18], [19, 18], [23.5, 22.5], [23.5, 28], [4.5, 28]], m.bronze));
     lod.add(drL([[4.5, 60], [12, 60], [12, 64], [14, 64], [14, 80], [4.5, 80], [4.5, 76], [8, 76], [8, 66], [4.5, 66]], m.bronze));
     lod.add(drL([[4.1, 66], [8, 66], [8, 76], [4.1, 76]], m.gummi));
