@@ -6,7 +6,7 @@
 // turboladeren og ladeluftreceiveren mod +z (til venstre set fra +x som på tegningen), knastakslen mod −z. Halvdelen
 // x > 0 er skåret væk gennem cylinderens midte og de to udstødsventiler.
 import type * as THREE from 'three';
-import { drej, fjeder, materialer, strømbånd, TRYKFARVER } from './dele';
+import { drej, fjeder, materialer, modUret, strømbånd, TRYKFARVER } from './dele';
 import type { Komponent, Model } from './typer';
 
 // Fra projektguiden (L23/30H). Mål i mm.
@@ -110,7 +110,7 @@ export const firetaktsmotor: Komponent = {
 
     // Form i (z, y) trukket langs x: formens x er verdens −z, formens y er verdens y
     const langsX = (f: THREE.Shape | THREE.Shape[], x0: number, x1: number, mt: THREE.Material, mål: THREE.Object3D = gruppe) => {
-      const g = new T.ExtrudeGeometry(f, { depth: mm(x1 - x0), bevelEnabled: false, curveSegments: 40 });
+      const g = new T.ExtrudeGeometry([f].flat().map((s) => modUret(T, s, 40)), { depth: mm(x1 - x0), bevelEnabled: false, curveSegments: 40 });
       const me = new T.Mesh(g, mt);
       me.rotation.y = Math.PI / 2;
       me.position.x = mm(x0);

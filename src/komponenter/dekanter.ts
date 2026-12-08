@@ -6,7 +6,7 @@
 // Aksen ligger langs x. x = 0 er tromlens endevæg ved væskeudløbet; konussen og faststofudløbet er mod +x, og
 // gearet sidder mod −x. Forsiden (z > 0) er skåret væk. Sneglen drejer; tromlen er rund og står stille på tegningen.
 import type * as THREE from 'three';
-import { drej, materialer, strømbånd, TRYKFARVER, type Kile } from './dele';
+import { drej, materialer, modUret, strømbånd, TRYKFARVER, type Kile } from './dele';
 import type { Komponent, Model } from './typer';
 
 // Fra produktbladet og det tekniske ark (Aldec 20). Mål i mm.
@@ -206,7 +206,7 @@ export const dekanter: Komponent = {
     const skive = (pkt: [number, number][], huller: [number, number][][], x0: number, x1: number, mat: THREE.Material) => {
       const f = new T.Shape(pkt.map(([z, y]) => new T.Vector2(mm(z), mm(y))));
       for (const h of huller) f.holes.push(new T.Path(h.map(([z, y]) => new T.Vector2(mm(z), mm(y)))));
-      const s = new T.Mesh(new T.ExtrudeGeometry(f, { depth: mm(x1 - x0), bevelEnabled: false, curveSegments: 24 }), mat);
+      const s = new T.Mesh(new T.ExtrudeGeometry(modUret(T, f, 24), { depth: mm(x1 - x0), bevelEnabled: false, curveSegments: 24 }), mat);
       s.rotation.y = Math.PI / 2;
       s.position.x = mm(x0);
       return s;

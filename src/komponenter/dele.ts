@@ -39,6 +39,19 @@ export function materialer(T: typeof THREE, snit: { x?: THREE.Plane[]; z?: THREE
 }
 export type Materialer = ReturnType<typeof materialer>;
 
+/**
+ * Form med huller klar til ExtrudeGeometry. ExtrudeGeometry vender kun hullerne, når den ydre kontur går mod uret;
+ * går konturen med uret, og hullerne også gør det, vender hullernes sider forkert, og snitfladen fylder hullet ud.
+ * Returnerer formen med den ydre kontur mod uret (som punkter med samme antal segmenter, som ExtrudeGeometry bruger).
+ */
+export function modUret(T: typeof THREE, f: THREE.Shape, segmenter: number): THREE.Shape {
+  const { shape, holes } = f.extractPoints(segmenter);
+  if (!holes.length || !T.ShapeUtils.isClockWise(shape)) return f;
+  const ny = new T.Shape([...shape].reverse());
+  ny.holes = holes.map((h) => new T.Path(h));
+  return ny;
+}
+
 /** Cylinder (eller rør, hvis indre radius er sat) langs z-aksen fra z0 til z1. */
 export function cylZ(T: typeof THREE, r: number, z0: number, z1: number, mat: THREE.Material, indre = 0, segmenter = 48) {
   let geo: THREE.BufferGeometry;
