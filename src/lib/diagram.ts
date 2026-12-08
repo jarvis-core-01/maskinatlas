@@ -1,5 +1,6 @@
 // Diagrammer til stoftabellerne, tegnet som SVG ved build.
 //  - log p-h: samme tegning som Formelsamlingens stoftabel (mætningskurve og isotermer fra CoolProp).
+//  - T-s for vand: mætningskurve, isobarer og konstant dampkvalitet fra src/data/ts-vand.json (scripts/ts-diagram.mjs).
 //  - Mollier h,x for fugtig luft ved 1013,25 hPa, regnet med de samme formler som formelsamlingen bruger
 //    (ve-x og ve-h): x = 0,622·φ·p_s/(p − φ·p_s) og h = 1,006·t + x·(2501 + 1,86·t).
 import { fmtDa } from './formel';
@@ -49,7 +50,9 @@ export function logPh(d: LogPhData, navn: string): string {
     return `<text x="${f1(X(q[0]) + 5)}" y="${f1(Y(q[1]) + 4)}" class="iso-l" text-anchor="start">${lbl}</text>`;
   }).join('');
   const id = 'clip-' + navn.replace(/\W/g, '');
-  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="log p-h-diagram for ${navn}">
+  // Aksernes mål, så beregneren på siden kan sætte prikker og aflæse h og p (src/components/Stofberegner.astro)
+  const akse = JSON.stringify({ type: 'ph', W, H, ...m, h0, h1, lp0, lp1 });
+  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="log p-h-diagram for ${navn}" data-akse='${akse}'>
   <defs><clipPath id="${id}"><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath></defs>
   <g class="akse">${yt.map((p) => `<line x1="${m.l}" x2="${W - m.r}" y1="${f1(Y(p))}" y2="${f1(Y(p))}" class="gitter"/><text x="${m.l - 6}" y="${f1(Y(p) + 4)}" text-anchor="end">${fmtDa(p / 1e5, 3)}</text>`).join('')}
     ${xt.map((h) => `<line y1="${m.t}" y2="${H - m.b}" x1="${f1(X(h))}" x2="${f1(X(h))}" class="gitter"/><text x="${f1(X(h))}" y="${H - m.b + 16}" text-anchor="middle">${fmtDa(h / 1e3, 4)}</text>`).join('')}
@@ -59,7 +62,68 @@ export function logPh(d: LogPhData, navn: string): string {
     <path d="${path(d.dome)}" class="kurve"/>
     <circle cx="${f1(X(dome[ci][0]))}" cy="${f1(Y(dome[ci][1]))}" r="3.5" class="kritisk"/>
     ${isoLabels}
+    <g class="proces"></g><g class="punkter"></g>
   </g>
+  <line class="sigte" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" visibility="hidden"/><line class="sigte" x1="${m.l}" x2="${W - m.r}" y1="0" y2="0" visibility="hidden"/>
+</svg>`;
+}
+
+// ------------------------------------------------------------------ T-s for vand
+type Ts = [number, number]; // [s i kJ/(kg·K), t i °C]
+export interface TsData {
+  kritisk: Ts;
+  kurve: Ts[];
+  isobarer: { p: number; Ts?: number; pts: Ts[] }[];
+  x: { x: number; pts: Ts[] }[];
+}
+
+export function tsDiagram(d: TsData): string {
+  const W = 760, H = 470;
+  const m = { l: 52, r: 18, t: 14, b: 42 };
+  const s0 = 0, s1 = 10, t0 = 0, t1 = 650;
+  const X = (s: number) => m.l + ((s - s0) / (s1 - s0)) * (W - m.l - m.r);
+  const Y = (t: number) => m.t + (1 - (t - t0) / (t1 - t0)) * (H - m.t - m.b);
+  const linje = (pts: Ts[]) => pts.map(([s, t], i) => `${i ? 'L' : 'M'}${f1(X(s))},${f1(Y(t))}`).join('');
+  const inde = ([s, t]: Ts) => s >= s0 && s <= s1 && t >= t0 && t <= t1;
+  const gitter: string[] = [];
+  for (let t = t0; t <= t1; t += 50) {
+    gitter.push(`<line x1="${m.l}" x2="${W - m.r}" y1="${f1(Y(t))}" y2="${f1(Y(t))}" class="gitter"/>`);
+    if (t % 100 === 0) gitter.push(`<text x="${m.l - 6}" y="${f1(Y(t) + 4)}" text-anchor="end">${t}</text>`);
+  }
+  for (let s = s0; s <= s1; s++) {
+    gitter.push(`<line y1="${m.t}" y2="${H - m.b}" x1="${f1(X(s))}" x2="${f1(X(s))}" class="gitter"/><text x="${f1(X(s))}" y="${H - m.b + 16}" text-anchor="middle">${s}</text>`);
+  }
+  // Isobarernes navne: under det kritiske tryk midt på det vandrette stykke, ellers ved linjen omkring 560 °C
+  const pNavne = d.isobarer.map(({ p, Ts: ts, pts }) => {
+    const navn = `${fmtDa(p, 3)} bar`;
+    if (ts !== undefined) {
+      const vandret = pts.filter(([, t]) => Math.abs(t - ts) < 1e-6);
+      const s = (vandret[0][0] + vandret[vandret.length - 1][0]) / 2;
+      return `<text x="${f1(X(s))}" y="${f1(Y(ts) - 4)}" class="ts-l" text-anchor="middle">${navn}</text>`;
+    }
+    const q = pts.filter(inde).reduce((a, b) => (Math.abs(b[1] - 560) < Math.abs(a[1] - 560) ? b : a));
+    return `<text x="${f1(X(q[0]) - 5)}" y="${f1(Y(q[1]))}" class="ts-l" text-anchor="end">${navn}</text>`;
+  }).join('');
+  // Dampkvaliteten skrives ved 75 °C, mellem isobarerne for 0,1 og 1 bar, så den ikke ligger på en kondensatorlinje
+  const xNavne = d.x.map(({ x, pts }, i) => {
+    const q = pts.reduce((a, b) => (Math.abs(b[1] - 75) < Math.abs(a[1] - 75) ? b : a));
+    return `<text x="${f1(X(q[0]))}" y="${f1(Y(q[1]))}" class="ts-l x-l" text-anchor="middle">${i ? '' : 'x = '}${fmtDa(x, 2)}</text>`;
+  }).join('');
+  // Aksernes mål, så beregneren på siden kan sætte prikker og aflæse s og t (src/components/Stofberegner.astro)
+  const akse = JSON.stringify({ type: 'Ts', W, H, ...m, s0, s1, t0, t1 });
+  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="T-s-diagram for vand" data-akse='${akse}'>
+  <defs><clipPath id="clip-ts-vand"><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath></defs>
+  <g class="akse">${gitter.join('')}
+    <text x="4" y="11" class="enhed">t [°C]</text><text x="${W - m.r}" y="${H - 4}" class="enhed" text-anchor="end">s [kJ/(kg·K)]</text></g>
+  <g clip-path="url(#clip-ts-vand)">
+    ${d.x.map(({ pts }) => `<path d="${linje(pts)}" class="xlinje"/>`).join('')}
+    ${d.isobarer.map(({ pts }) => `<path d="${linje(pts)}" class="iso"/>`).join('')}
+    <path d="${linje(d.kurve)}" class="kurve"/>
+    <circle cx="${f1(X(d.kritisk[0]))}" cy="${f1(Y(d.kritisk[1]))}" r="3.5" class="kritisk"/>
+    ${xNavne}${pNavne}
+    <g class="proces"></g><g class="punkter"></g>
+  </g>
+  <line class="sigte" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" visibility="hidden"/><line class="sigte" x1="${m.l}" x2="${W - m.r}" y1="0" y2="0" visibility="hidden"/>
 </svg>`;
 }
 

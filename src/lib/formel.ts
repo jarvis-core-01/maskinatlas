@@ -2,6 +2,7 @@
 // ekstra enheder, omregning til SI, LaTeX ud fra ligningen og løseren. Bruges både ved build (LaTeX, kontrol)
 // og i browseren (regneren på formelsiderne), så tallene regnes præcis som i appen.
 import { create, all, type MathNode, type EvalFunction } from 'mathjs';
+import { fmtNum, fmtDa } from './tal.ts'; // med .ts, fordi scripts/tjek-formler.mjs kører filen direkte i Node
 
 export interface Formel {
   id: string;
@@ -36,18 +37,8 @@ for (const [n, d] of [
 }
 
 // ------------------------------------------------------------------ tal
-export function fmtNum(x: number, sig = 4): string {
-  if (!isFinite(x)) return String(x);
-  if (x === 0) return '0';
-  const ax = Math.abs(x);
-  if (ax >= 1e7 || ax < 1e-4) {
-    const [m, e] = x.toExponential(sig - 1).split('e');
-    return `${m.replace(/\.?0+$/, '')}·10^${Number(e)}`;
-  }
-  if (ax >= 10 ** sig) return String(Math.round(x));
-  return String(Number(x.toPrecision(sig)));
-}
-export const fmtDa = (x: number, sig = 4) => fmtNum(x, sig).replace('.', ',');
+// fmtNum og fmtDa ligger i tal.ts, så stoftabellernes beregner kan bruge dem uden mathjs.
+export { fmtNum, fmtDa };
 
 export function parseNum(txt: unknown): number {
   if (typeof txt === 'number') return txt;

@@ -51,6 +51,7 @@ npm run preview    # viser det byggede site
 | Formler med regner (fra Formelsamlingen) | `src/data/studie/formler.json` | `/formler/<område>/` |
 | Begrebsordbog | `src/data/studie/begreber.json` | `/begreber/` |
 | Stoftabeller og diagrammer | `src/data/studie/stof.json` | `/stoftabeller/<stof>/` |
+| Tilstandsberegner med prikker i log p-h-diagrammet og for vand i T-s-diagrammet (CoolProp i browseren) | `src/components/Stofberegner.astro`, `src/lib/stofberegner.ts`, `public/coolprop/`, `src/data/ts-vand.json` (fra `npm run ts-diagram`) | `/stoftabeller/<stof>/` |
 
 ### Studiedata fra Formelsamlingen
 
@@ -74,7 +75,7 @@ formel-, begreb- og stof-id'er; et ukendt id stopper bygget. Et område uden ind
 
 `npm run build` bygger søgeindekset med Pagefind efter Astro (`dist/pagefind/`). Alt i `<main>` på sider med
 `Base.astro` kommer med; søgesiden selv (`/soeg/`) gør ikke. Søgningen virker derfor kun i det byggede site, ikke i
-`npm run dev`.
+`npm run dev`. `pagefind.yml` holder formlernes LaTeX-kode og mærker som "Bruges ofte" ude af indekset.
 
 ## Forside og token-tæller
 

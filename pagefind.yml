@@ -1,0 +1,13 @@
+# Søgeindekset (Pagefind). npm run build kører pagefind efter astro build og læser denne fil.
+site: dist
+exclude_selectors:
+  # KaTeX skriver hver formel to gange: som tegn (.katex-html) og som MathML med den rå LaTeX-kode
+  # (.katex-mathml). Kun tegnene skal i indekset, ellers viser søgeresultaterne fx "\mathrm{NPSH}_{\mathrm{a}}".
+  - ".katex-mathml"
+  # Hele formler bliver til en lang stribe tegn uden brøkstreger og giver ulæselige uddrag. Formlens navn,
+  # forklaring og variabler bliver stadig fundet. .katex-display er formlerne på egen linje ($$…$$) i noterne.
+  - ".katex-display"
+  - ".formel-tex"
+  - ".begreb-formel"
+  # Mærkerne "Bruges ofte" og "Under opbygning" klistrer sig ellers på overskriften i søgeresultatet.
+  - ".maerke"
