@@ -84,20 +84,18 @@ export const reduktionsventil: Komponent = {
     const mørk = new T.MeshStandardMaterial({ color: 0x1b1f26, roughness: 0.9, clippingPlanes: snit, side: T.DoubleSide });
 
     // Huset: en krop om den lodrette akse og to studse langs røret (massive; kamrene er mørke hulrum)
-    dr([[0.01, -h], [R_KROP - 4, -h], [R_KROP, -h + 4], [R_KROP, Y_FLANGE - 4], [30, Y_FLANGE - 2], [30, Y_FLANGE], [0.01, Y_FLANGE]], m.bronze);
-    drV([[0.01, -LH / 2], [16, -LH / 2], [16, LH / 2], [0.01, LH / 2]], m.bronze);
+    // Kamrene er en del af husets profil: kammeret under sædet, sædets boring og kammeret over sædet
+    dr([
+      [0.01, -h], [R_KROP - 4, -h], [R_KROP, -h + 4], [R_KROP, Y_FLANGE - 4], [30, Y_FLANGE - 2], [30, Y_FLANGE], [18, Y_FLANGE],
+      [18, Y_SÆDE + 1.5], [6.5, Y_SÆDE + 1.5], [6.5, Y_SÆDE - 3.5], [14, Y_SÆDE - 3.5], [14, -h + 5], [0.01, -h + 5],
+    ], m.bronze);
+    for (const s of [-1, 1]) drV([[0.01, s < 0 ? -LH / 2 : R_KROP - 4], [16, s < 0 ? -LH / 2 : R_KROP - 4], [16, s < 0 ? -(R_KROP - 4) : LH / 2], [0.01, s < 0 ? -(R_KROP - 4) : LH / 2]], m.bronze);
     for (const s of [-1, 1]) {
       const sk = sekskant(T, mm(SW2 / 2 / Math.cos(Math.PI / 6)), mm(s < 0 ? -LH / 2 : LH / 2 - 10), mm(s < 0 ? -LH / 2 + 10 : LH / 2), m.bronze);
       vandret.add(sk);
     }
     // Hulrum: kammeret under sædet, sædets boring, kammeret over sædet og kanalerne til ind- og udløb
     const hulrum = new T.Group();
-    const lodretHul = (r: number, y0: number, y1: number) => {
-      const c = new T.Mesh(new T.CylinderGeometry(mm(r), mm(r), mm(y1 - y0), 32), mørk);
-      c.position.y = mm((y0 + y1) / 2);
-      return c;
-    };
-    hulrum.add(lodretHul(14, -h + 5, Y_SÆDE - 3), lodretHul(6.5, Y_SÆDE - 3.5, Y_SÆDE + 1.5), lodretHul(18, Y_SÆDE + 1, Y_FLANGE + 0.5));
     const kanal = (pkt: [number, number][], r: number) => {
       const c = new T.CatmullRomCurve3(pkt.map(([x, y]) => new T.Vector3(mm(x), mm(y), 0)), false, 'catmullrom', 0.3);
       const p = c.getSpacedPoints(24);
