@@ -19,7 +19,7 @@ import SkillKort from '../../components/SkillKort.astro';
     Én komponent ad gangen, tegnet efter producentens datablad, med alle dele og med begreber, enheder og definitioner
     lagt på modellen.
   </p>
-  <ul class="cards">
+  <ul class="cards to-kolonner">
     {komponenter.map((k) => (
       <li>
         <h3><a href={`/komponenter/${k.id}/`}>{k.titel}</a></h3>
