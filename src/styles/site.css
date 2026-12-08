@@ -535,6 +535,21 @@ html:not(.js) .kun-js { display: none; }
 .soeg-404 label { width: 100%; font-weight: 600; color: var(--heading); }
 .soeg-404 input { flex: 1 1 14rem; font: inherit; color: var(--heading); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; padding: .4rem .7rem; }
 
+/* /kontakt/: formularen, der sender en besked til Claus (worker/index.ts, /api/kontakt) */
+.kontakt { display: grid; gap: .35rem; margin: 1.5rem 0 .5rem; }
+/* Skjult efter afsendelse, og uden JavaScript, hvor <noscript> peger på LinkedIn i stedet. */
+.kontakt[hidden], html:not(.js) .kontakt { display: none; }
+.kontakt label { margin-top: .6rem; font-weight: 600; color: var(--heading); }
+.kontakt label .meta { font-weight: 400; }
+.kontakt input, .kontakt textarea { width: 100%; font: inherit; color: var(--heading); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; padding: .45rem .7rem; }
+.kontakt textarea { resize: vertical; min-height: 10rem; }
+.kontakt .knap { justify-self: start; }
+.kontakt .knap[disabled] { opacity: .5; cursor: default; }
+.kontakt-side { margin: 0; }
+/* Honningkrukken: et felt, kun robotter udfylder. Skjult uden display: none, som nogle robotter springer over. */
+.kontakt-honning { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.kontakt-status:empty { display: none; }
+
 /* /vaerkstedet/: tre spor side om side på brede skærme, under hinanden på smalle. Kortene er ikke links. */
 .spor { display: grid; gap: 2rem 1.25rem; margin: 2rem 0 1.5rem; align-items: start; }
 @media (min-width: 46rem) { .spor { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

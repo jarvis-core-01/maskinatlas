@@ -21,6 +21,8 @@ const path = Astro.url.pathname;
 const kanonisk = new URL(path, Astro.site);
 // Billedet, LinkedIn, Messenger og andre viser, når et link deles (Open Graph). Lavet ud fra forsidens overskrift.
 const delingsbillede = new URL('/img/deling.png', Astro.site);
+// Linket til kontaktformularen i sidefoden tager siden med, så en rettelse viser, hvilken side den handler om.
+const kontakt = fejlside || path === '/' || path.startsWith('/kontakt') ? '/kontakt/' : `/kontakt/?side=${encodeURIComponent(path)}`;
 const nav = [
   { href: '/fag/', label: 'Fag' },
   { href: '/formler/', label: 'Formler' },
@@ -80,7 +82,7 @@ const nav = [
       <slot />
     </main>
     <footer class="site-footer">
-      Claus Holgersen · maskinjournalen.dk{githubOffentlig && <> · <a href={github}>GitHub</a></>}<br />
+      Claus Holgersen · maskinjournalen.dk · <a href={kontakt}>Kontakt</a>{githubOffentlig && <> · <a href={github}>GitHub</a></>}<br />
       Indholdet må bruges og deles under <a href={licens} rel="license">CC BY-SA 4.0</a> (undtagen portrætfotoet),
       koden under MIT-licensen.
     </footer>

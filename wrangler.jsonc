@@ -15,6 +15,11 @@
   "kv_namespaces": [
     // KV-lageret "maskinjournalen-tokens" med tallene til token-tælleren.
     { "binding": "TOKENS", "id": "3f6867571183499bbc579eadbec36240" }
-  ]
-  // Hemmeligheden TOKENS_SECRET sættes med scripts/setup-token-secret.ps1, ikke her.
+  ],
+  // Kontaktformularen (/kontakt/) sender mails gennem Email Routing på maskinjournalen.dk. Modtageren er Claus'
+  // godkendte adresse i hemmeligheden KONTAKT_TIL; den står ikke her, fordi repoet er offentligt.
+  "send_email": [{ "name": "KONTAKT_MAIL" }],
+  // Højst 3 beskeder i minuttet fra samme IP-adresse. namespace_id skal bare være unik i Cloudflare-kontoen.
+  "ratelimits": [{ "name": "KONTAKT_GRAENSE", "namespace_id": "5201", "simple": { "limit": 3, "period": 60 } }]
+  // Hemmelighederne TOKENS_SECRET (scripts/setup-token-secret.ps1) og KONTAKT_TIL sættes i Cloudflare, ikke her.
 }
