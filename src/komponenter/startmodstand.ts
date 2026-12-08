@@ -4,7 +4,8 @@
 // endeplader med udslag, perforeret dæksel, der kan tages af) og teksten og tabellen (tre glatviklede, justerbare
 // modstande i en ventileret kasse til væggen, stillet fra fabrikken til omtrent syv tiendedele spænding og halvt
 // startmoment, modstand og strøm for typen).
-// Rørene ligger langs x; y er op fra bunden. Dækslet er gennemsigtigt, så rørene ses; intet er skåret.
+// Rørene ligger langs x; y er op fra bunden, som kassen ligger på billedet (på væggen vender bunden ind mod væggen).
+// Dækslet er gennemsigtigt, så rørene ses; intet er skåret.
 import type * as THREE from 'three';
 import { drej, fjeder, sekskant, strømbånd } from './dele';
 import type { Komponent, Model } from './typer';
@@ -22,6 +23,7 @@ const D_UDSLAG = 0.875 * TOMME;
 // Antaget efter billedet og tegningen
 const R_RØR = 19;
 const R_HUL = 8;
+const R_BOLT = 7.5;
 const L_RØR = 260;
 const Z_RØR = [-76, 0, 76];
 const Y_RØR = 60;
@@ -48,6 +50,7 @@ export const startmodstand: Komponent = {
       'Rørenes diameter og længde, trådens vindinger, båndenes placering og boltene er antaget efter billedet og tegningen',
       'Dækslet er tegnet gennemsigtigt, så rørene ses',
       'Målene er regnet om fra tommer',
+      'Rørenes placering, pladetykkelsen, fødderne, udslagenes placering, keramikken, afstandsbøsningerne, boltene, møtrikkerne og båndenes ører og skruer er antaget',
     ],
     stykliste: 'Måltegningen, billedet og teksten',
   },
@@ -62,16 +65,16 @@ export const startmodstand: Komponent = {
   ],
   labels: [
     { id: 'sm_roer', lag: 'dele', gruppe: 'Startmodstand', navn: 'Modstandsrør', def: 'Et rør af keramik bærer modstandstråden. Det tåler varmen, der udvikles, mens startstrømmen går igennem.' },
-    { id: 'sm_traad', lag: 'dele', gruppe: 'Startmodstand', navn: 'Modstandstråd', def: 'Tråden af en modstandslegering er viklet glat i ét lag rundt om røret, så strømmen kan tages fra et hvilket som helst sted på den.' },
+    { id: 'sm_traad', lag: 'dele', gruppe: 'Startmodstand', navn: 'Modstandstråd', def: 'Tråden af en modstandslegering er viklet tæt i ét lag rundt om røret, så strømmen kan tages fra et hvilket som helst sted på den.' },
     { id: 'sm_baand', lag: 'dele', gruppe: 'Startmodstand', navn: 'Justerbart bånd', def: 'Båndet kan flyttes langs røret. Det bestemmer, hvor meget af tråden der er med i kredsen, og dermed modstanden og startmomentet.' },
     { id: 'sm_ende', lag: 'dele', gruppe: 'Startmodstand', navn: 'Endebånd', def: 'Ved rørets ender er tråden ført til et bånd med en fane, hvor ledningen skrues fast.' },
     { id: 'sm_bolt', lag: 'dele', gruppe: 'Startmodstand', navn: 'Bolt', def: 'En bolt gennem røret holder det fast mellem de to endeplader.' },
     { id: 'sm_kasse', lag: 'dele', gruppe: 'Startmodstand', navn: 'Kasse', def: 'Kassen skrues på væggen med fødderne. Endepladerne har udslag til kabler i begge ender.' },
     { id: 'sm_daeksel', lag: 'dele', gruppe: 'Startmodstand', navn: 'Dæksel', def: 'Det perforerede dæksel beskytter mod berøring og lader luften køle rørene. Det tages af, når båndene skal stilles.' },
-    { id: 'sm_I', lag: 'effekt', navn: 'Strøm', symbol: 'I', enhed: 'A', def: 'Den strøm, modstanden tåler hele tiden. Under start går strømmen gennem tråden fra endebåndet hen til båndet og videre til motoren.' },
+    { id: 'sm_I', lag: 'effekt', navn: 'Strøm', symbol: 'I', enhed: 'A', def: 'Den strøm, modstanden kan bære uafbrudt. Under start går strømmen gennem tråden fra endebåndet hen til båndet.' },
     { id: 'sm_R', lag: 'effekt', navn: 'Modstand', symbol: 'R', enhed: 'Ω', def: 'Modstanden i hver fase. Den ligger i serie med motoren under start og tager en del af netspændingen.' },
     { id: 'sm_U', lag: 'effekt', navn: 'Motorspænding', symbol: 'U', enhed: 'V', def: 'Fra fabrikken er modstanden stillet, så motoren får omtrent syv tiendedele af netspændingen ved start.' },
-    { id: 'sm_M', lag: 'effekt', navn: 'Startmoment', symbol: 'M', enhed: 'Nm', def: 'Momentet følger kvadratet på spændingen, så syv tiendedele af spændingen giver omtrent halvdelen af det fulde startmoment.' },
+    { id: 'sm_M', lag: 'effekt', navn: 'Startmoment', symbol: 'M', enhed: 'Nm', def: 'Momentet er proportionalt med kvadratet på spændingen, så syv tiendedele af spændingen giver omtrent halvdelen af det fulde startmoment.' },
   ],
   byg(T): Model {
     const mm = (x: number) => x / 60; // 1 enhed = 60 mm
@@ -116,7 +119,10 @@ export const startmodstand: Komponent = {
     }
     for (const s of [-1, 1]) {
       const plade = new T.Shape([new T.Vector2(mm(-B / 2), 0), new T.Vector2(mm(B / 2), 0), new T.Vector2(mm(B / 2), mm(H)), new T.Vector2(mm(-B / 2), mm(H))]);
-      for (const z of Z_RØR) plade.holes.push(new T.Path().absarc(mm(-z), mm(H - 26), mm(D_UDSLAG / 2), 0, Math.PI * 2, true));
+      for (const z of Z_RØR) {
+        plade.holes.push(new T.Path().absarc(mm(-z), mm(H - 26), mm(D_UDSLAG / 2), 0, Math.PI * 2, true)); // udslagene
+        plade.holes.push(new T.Path().absarc(mm(-z), mm(Y_RØR), mm(R_BOLT + 0.3), 0, Math.PI * 2, true)); // boltene
+      }
       const me = new T.Mesh(new T.ExtrudeGeometry(plade, { depth: mm(T_PLADE), bevelEnabled: false, curveSegments: 24 }), galv);
       me.rotation.y = Math.PI / 2;
       me.position.x = mm(s > 0 ? L / 2 - T_PLADE : -L / 2);
@@ -131,18 +137,19 @@ export const startmodstand: Komponent = {
       const vikling = new T.Group();
       vikling.rotation.y = Math.PI / 2;
       vikling.position.set(0, mm(Y_RØR), mm(z));
-      vikling.add(fjeder(T, mm(R_RØR + 0.35), mm(0.35), mm(-(xR1 - 9)), mm(xR1 - 9), 95, tråd));
+      vikling.add(fjeder(T, mm(R_RØR + 0.35), mm(0.35), mm(-(xR1 - 9)), mm(xR1 - 9), 160, tråd));
       gruppe.add(vikling);
       for (const xe of [xR0 + 3, xR1 - 9]) {
         langsX([[R_RØR, xe], [R_RØR + 1.6, xe], [R_RØR + 1.6, xe + 6], [R_RØR, xe + 6]], messing, Y_RØR, z, 32);
         kasse(xe, xe + 6, Y_RØR + R_RØR + 1, Y_RØR + R_RØR + 12, z - 4, z + 4, messing); // fanen
       }
-      langsX([[0, -L / 2 - 7], [5, -L / 2 - 7], [5, L / 2 + 7], [0, L / 2 + 7]], stål, Y_RØR, z, 16); // bolten gennem endepladerne
+      langsX([[0, -L / 2 - 7], [R_BOLT, -L / 2 - 7], [R_BOLT, L / 2 + 7], [0, L / 2 + 7]], stål, Y_RØR, z, 16); // bolten gennem røret og endepladerne
+      for (const s of [-1, 1]) langsX(s > 0 ? [[R_HUL, xR1], [12, xR1], [12, L / 2 - T_PLADE], [R_HUL, L / 2 - T_PLADE]] : [[R_HUL, -L / 2 + T_PLADE], [12, -L / 2 + T_PLADE], [12, xR0], [R_HUL, xR0]], stål, Y_RØR, z, 24); // afstandsbøsningerne
       for (const s of [-1, 1]) {
         const møtrik = new T.Group();
         møtrik.rotation.y = Math.PI / 2;
         møtrik.position.set(mm(s > 0 ? L / 2 : -L / 2 - 6), mm(Y_RØR), mm(z));
-        møtrik.add(sekskant(T, mm(8), 0, mm(6), stål, mm(5)));
+        møtrik.add(sekskant(T, mm(13), 0, mm(6), stål, mm(R_BOLT)));
         gruppe.add(møtrik);
       }
       langsX([[R_RØR + 0.7, X_BÅND - 4], [R_RØR + 2.6, X_BÅND - 4], [R_RØR + 2.6, X_BÅND + 4], [R_RØR + 0.7, X_BÅND + 4]], messing, Y_RØR, z, 32);
@@ -166,7 +173,7 @@ export const startmodstand: Komponent = {
     return {
       gruppe,
       ankre: {
-        sm_roer: p(-60, Y_RØR - R_RØR, Z_RØR[2] + R_RØR * 0.7),
+        sm_roer: p(-60, Y_RØR - R_RØR * 0.7, Z_RØR[2] + R_RØR * 0.7),
         sm_traad: p(-20, Y_RØR + R_RØR, Z_RØR[2]),
         sm_baand: p(X_BÅND, Y_RØR + R_RØR + 10, Z_RØR[2]),
         sm_ende: p(xR1 - 6, Y_RØR + R_RØR + 12, Z_RØR[2]),
@@ -176,7 +183,7 @@ export const startmodstand: Komponent = {
         sm_I: p(-40, Y_RØR + R_RØR + 2, Z_RØR[1]),
         sm_R: p(-90, Y_RØR + R_RØR, Z_RØR[0]),
         sm_U: p(X_BÅND, Y_RØR + R_RØR + 10, Z_RØR[1]),
-        sm_M: p(L / 2, H, 0),
+        sm_M: p(X_BÅND, Y_RØR + R_RØR + 10, Z_RØR[0]),
       },
       lagObjekter: { effekt: [strøm.gruppe] },
       kamera: { position: [6.0, 7.6, 9.6], mål: [0, 0.6, 0] },
