@@ -52,6 +52,7 @@ export const oliebraender: Komponent = {
     antaget: [
       'Husets indre med ventilatorhjulet, motorens og pumpens placering på hver sin side af huset og akslens højde er antaget',
       'Godstykkelserne, turbulatorens og dysens størrelse, styreboksens og pumpens form og portenes placering er antaget',
+      'Røret fra pumpen til oliestrengen inde i huset er ikke vist; olien er vist fra oliestrengen',
       'Flammen er vist som en kegle foran brænderen',
     ],
     stykliste: 'Delelisten i vejledningen (burner components, et til tyve) og tegningerne af skuffen',
@@ -155,7 +156,12 @@ export const oliebraender: Komponent = {
 
     // Huset: en skal med bagvæg, forvæg (med hul til lufttuben), sider (med hul til akslen), top og bund
     const zH = B / 2;
-    kasse(X_HUS0, X_HUS0 + VÆG, 0, A, -zH, zH, hus);
+    // Bagvæggen med luftindtaget (åbningen, som spjældet lukker)
+    const [zI0, zI1, yI0, yI1] = [-100, 20, 110, 180];
+    kasse(X_HUS0, X_HUS0 + VÆG, 0, yI0, -zH, zH, hus);
+    kasse(X_HUS0, X_HUS0 + VÆG, yI1, A, -zH, zH, hus);
+    kasse(X_HUS0, X_HUS0 + VÆG, yI0, yI1, -zH, zI0, hus);
+    kasse(X_HUS0, X_HUS0 + VÆG, yI0, yI1, zI1, zH, hus);
     opX(firkant(-zH, zH, 0, A), X_HUS1 - VÆG, X_HUS1, hus, [[0, Y_TUBE, D / 2 + 1]]);
     for (const [z0, z1] of [[-zH, -zH + VÆG], [zH - VÆG, zH]]) opZ(firkant(X_HUS0 + VÆG, X_HUS1 - VÆG, 0, A), z0, z1, hus, [[X_AKSEL, Y_AKSEL, 9]]);
     kasse(X_HUS0 + VÆG, X_HUS1 - VÆG, A - VÆG, A, -zH + VÆG, zH - VÆG, hus);
@@ -185,7 +191,7 @@ export const oliebraender: Komponent = {
     // Kondensatoren på husets side under motoren (lavt, uden for snittet)
     const kond = new T.Mesh(new T.CylinderGeometry(mm(16), mm(16), mm(55), 24), std(0x2b2f34, 0.1, 0.6));
     kond.rotation.z = Math.PI / 2;
-    kond.position.set(mm(-212), mm(30), mm(zH + 25));
+    kond.position.set(mm(-212), mm(30), mm(zH + 16));
     gruppe.add(kond);
     // Oliepumpen på −z-siden med trykregulering, porte og magnetventilens spole
     const zP0 = -zH - 85;
@@ -204,8 +210,14 @@ export const oliebraender: Komponent = {
     port(X_AKSEL - 48, Y_AKSEL, zP0 + 30, 'x', 16, 5, messing); // vakuummeter
     port(X_AKSEL, Y_AKSEL + 58, zP0 + 40, 'y', 40, 17, std(0x2b2f34, 0.1, 0.6)); // spolen
     // Luftspjældet og det hydrauliske stempel bag på huset
-    kasse(X_HUS0 - 6, X_HUS0, 20, 90, -zH + 30, -40, std(0x6c737c, 0.4, 0.5));
-    port(X_HUS0 - 20, 55, -20, 'z', 50, 9, messing);
+    const spjæld = new T.Group(); // hængslet i indtagets overkant, åbnet ind i huset
+    spjæld.position.set(mm(X_HUS0 + VÆG), mm(yI1), mm((zI0 + zI1) / 2));
+    spjæld.rotation.z = (50 * Math.PI) / 180;
+    const flap = new T.Mesh(new T.BoxGeometry(mm(2), mm(yI1 - yI0), mm(zI1 - zI0)), std(0x6c737c, 0.4, 0.5));
+    flap.position.set(mm(1), mm(-(yI1 - yI0) / 2), 0);
+    spjæld.add(flap);
+    gruppe.add(spjæld);
+    port(X_HUS0 - 7.5, (yI0 + yI1) / 2, zI0 - 18, 'x', 15, 9, messing); // det hydrauliske stempel på bagvæggen
     // Styreboksen med sokkel og resetknap på toppen
     kasse(-220, -90, A, A + 8, -62, 62, std(0x2b2f34, 0.1, 0.6));
     kasse(-215, -95, A + 8, A + 62, -55, 55, std(0x3d4248, 0.1, 0.6));
@@ -214,13 +226,13 @@ export const oliebraender: Komponent = {
     // Lufttuben med endekegle, den justerbare krave og flangen med pakning
     tube([[D / 2 - 1.5, X_HUS1], [D / 2, X_HUS1], [D / 2, E - 22], [D / 2 - 1.5, E - 22]], m.staalSnit);
     tube([[D / 2 - 1.5, E - 22], [D / 2, E - 22], [D / 2 - 6, E], [D / 2 - 7.5, E]], m.staalSnit);
-    tube([[D / 2, -T_FLANGE - 14], [D / 2 + 7, -T_FLANGE - 14], [D / 2 + 7, -T_FLANGE - 2], [D / 2, -T_FLANGE - 2]], m.staalSnit);
+    tube([[D / 2, -T_FLANGE - 12], [D / 2 + 7, -T_FLANGE - 12], [D / 2 + 7, -T_FLANGE], [D / 2, -T_FLANGE]], m.staalSnit); // kraven ligger an mod flangen
     opX(firkant(-FL_B / 2, FL_B / 2, Y_TUBE - FL_H / 2, Y_TUBE + FL_H / 2), -T_FLANGE, 0, hus, [[0, Y_TUBE, D / 2 + 1]]);
     opX(firkant(-FL_B / 2 + 10, FL_B / 2 - 10, Y_TUBE - FL_H / 2 + 10, Y_TUBE + FL_H / 2 - 10), 0, 2, m.pakning, [[0, Y_TUBE, D / 2 + 1]]);
     // Skuffen: oliestreng, dyseholder, dyse, turbulator og to tændelektroder med keramiske isolatorer
     const xDyse = E - 15; // dysens spids
     const yStreng = Y_TUBE - 14;
-    tube([[0, -110], [3, -110], [3, xDyse - 30], [0, xDyse - 30]], m.staalSnit, yStreng);
+    tube([[0, -96], [3, -96], [3, xDyse - 30], [0, xDyse - 30]], m.staalSnit, yStreng); // begynder uden for ventilatorhjulet
     tube([[3, xDyse - 30], [9, xDyse - 30], [9, xDyse - 12], [3, xDyse - 12]], messing);
     const hex = new T.Group();
     hex.rotation.y = Math.PI / 2;
@@ -228,7 +240,21 @@ export const oliebraender: Komponent = {
     hex.add(sekskant(T, mm(8), mm(xDyse - 12), mm(xDyse - 3), messing));
     gruppe.add(hex);
     tube([[0, xDyse - 3], [5, xDyse - 3], [2, xDyse], [0, xDyse]], messing);
-    tube([[9, xDyse - 5], [D / 2 - 6, xDyse - 5], [D / 2 - 6, xDyse - 1], [9, xDyse - 1]], m.staalSnit);
+    // Turbulatoren: en skive med et nøglehul, så elektroderne går igennem foroven, på en bøsning om dyseholderen
+    tube([[9, xDyse - 17], [11, xDyse - 17], [11, xDyse - 5], [9, xDyse - 5]], m.staalSnit);
+    {
+      const f = new T.Shape().absarc(0, mm(Y_TUBE), mm(D / 2 - 6), 0, 2 * Math.PI, false);
+      const a = Math.asin(6 / 9);
+      const hul = Array.from({ length: 25 }, (_, i) => {
+        const v = Math.PI / 2 + a + ((2 * Math.PI - 2 * a) * i) / 24;
+        return V2(9 * Math.cos(v), Y_TUBE + 9 * Math.sin(v));
+      });
+      f.holes.push(new T.Path([...hul, V2(6, Y_TUBE + 30), V2(-6, Y_TUBE + 30)]));
+      const me = ekstruder(f, 4, m.staalSnit);
+      me.rotation.y = Math.PI / 2;
+      me.position.x = mm(xDyse - 5);
+      gruppe.add(me);
+    }
     // Dyseholderen bæres af en plade fra oliestrengen
     kasse(xDyse - 28, xDyse - 14, yStreng, Y_TUBE - 5, -2, 2, messing);
     // Elektroderne løber over dyseholderen og bøjer ned, så spidserne står over og foran dysen
@@ -246,6 +272,7 @@ export const oliebraender: Komponent = {
       stang([xDyse - 2, yEl, z], [xDyse + EL_FOR, Y_TUBE + EL_OVER, z], 1.2, m.staalSnit);
       tube([[0, 25], [4, 25], [4, 80], [0, 80]], m.keramik, yEl, z);
     }
+    kasse(60, 66, yStreng, yEl, -4, 4, messing); // holderen fra oliestrengen op til elektroderne
 
     // Flammen foran brænderen og strømmene: luft ind ved spjældet, gennem hjulet og tuben; olie fra pumpen til dysen
     const flamme = new T.Mesh(new T.ConeGeometry(mm(85), mm(330), 32, 1, true), new T.MeshBasicMaterial({ color: 0xff8a2a, transparent: true, opacity: 0.35, depthWrite: false, side: T.DoubleSide }));
@@ -254,10 +281,10 @@ export const oliebraender: Komponent = {
     flamme.position.set(mm(xDyse + 170), mm(Y_TUBE), 0);
     gruppe.add(flamme);
     const P = (pkt: number[][]) => pkt.map(([x, y, z]) => [mm(x), mm(y), mm(z)] as [number, number, number]);
-    const luft = strømbånd(T, [P([[X_HUS0 - 90, 55, -40], [X_HUS0, 55, -40], [X_AKSEL - 40, 70, -10], [X_AKSEL, Y_AKSEL + 45, 6], [X_AKSEL + 55, 150, 6], [X_HUS1 - 15, Y_TUBE + 28, 6], [10, Y_TUBE + 32, 6], [xDyse - 8, Y_TUBE + 30, 6], [E, Y_TUBE + 20, 6], [E + 80, Y_TUBE + 14, 6]])], {
+    const luft = strømbånd(T, [P([[X_HUS0 - 90, 145, 6], [X_HUS0, 145, 6], [X_HUS0 + 40, 140, 6], [X_AKSEL, Y_AKSEL + 45, 6], [X_AKSEL + 55, 150, 6], [X_HUS1 - 15, Y_TUBE + 28, 6], [10, Y_TUBE + 32, 6], [xDyse - 8, Y_TUBE + 30, 6], [E, Y_TUBE + 20, 6], [E + 80, Y_TUBE + 14, 6]])], {
       start: TRYKFARVER.lav, slut: TRYKFARVER.midt, radius: mm(5), fart: 0.5, antal: 12, opacitet: 0.9,
     });
-    const olie = strømbånd(T, [P([[X_AKSEL, Y_AKSEL + 20, -zH - 40], [X_AKSEL + 30, yStreng, -40], [-60, yStreng, 6], [xDyse - 32, yStreng, 6], [xDyse - 20, Y_TUBE - 4, 6], [xDyse, Y_TUBE, 6], [xDyse + 30, Y_TUBE, 6]])], {
+    const olie = strømbånd(T, [P([[-96, yStreng, 6], [-60, yStreng, 6], [xDyse - 32, yStreng, 6], [xDyse - 20, Y_TUBE - 4, 6], [xDyse, Y_TUBE, 6]])], {
       start: TRYKFARVER.midt, slut: TRYKFARVER.høj, radius: mm(3), fart: 0.4, antal: 8, opacitet: 0.9,
     });
     gruppe.add(luft.gruppe, olie.gruppe);
@@ -278,10 +305,10 @@ export const oliebraender: Komponent = {
         ob_hus: p(X_HUS0 + VÆG / 2, 200),
         ob_hjul: hjulAnker,
         ob_motor: p(X_AKSEL + 48, Y_AKSEL, zM0 + 55),
-        ob_kond: p(-212, 30, zH + 41),
+        ob_kond: p(-212, 30, zH + 32),
         ob_pumpe: p(X_AKSEL + 40, Y_AKSEL, zP0 + 40),
         ob_spole: p(X_AKSEL, Y_AKSEL + 78, zP0 + 40),
-        ob_spjaeld: p(X_HUS0 - 6, 55, -80),
+        ob_spjaeld: p(X_HUS0 + VÆG + 1 + 35 * Math.sin((50 * Math.PI) / 180), 180 - 35 * Math.cos((50 * Math.PI) / 180), -60),
         ob_styring: p(-150, A + 35, 0),
         ob_luft: p(10, Y_TUBE + 32, 6),
         ob_olie: p(-60, yStreng, 6),
