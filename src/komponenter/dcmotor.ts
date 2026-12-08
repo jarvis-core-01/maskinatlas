@@ -165,7 +165,12 @@ export const dcmotor: Komponent = {
       langsX(polygon(drejPkt(krop, v)), X_STATOR[0], X_STATOR[1], blik);
       // Viklingen: to sider langs polkroppen og to ender uden for blikpakken
       for (const s of [1, -1]) {
-        const side: [number, number][] = [[R_ÅG, s * (bKrop / 2)], [R_ÅG, s * (bKrop / 2 + viklB)], [R_ÅG - viklT, s * (bKrop / 2 + viklB)], [R_ÅG - viklT, s * (bKrop / 2)]];
+        // Den ydre kant følger ågets runde boring, så viklingens hjørner ikke går ind i blikket
+        const ydre: [number, number][] = [0, 1, 2, 3, 4].map((k) => {
+          const t = bKrop / 2 + (viklB * k) / 4;
+          return [Math.sqrt(R_ÅG * R_ÅG - t * t) - 0.5, s * t] as [number, number];
+        });
+        const side: [number, number][] = [...ydre, [R_ÅG - viklT, s * (bKrop / 2 + viklB)], [R_ÅG - viklT, s * (bKrop / 2)]];
         langsX(polygon(drejPkt(s > 0 ? side : [...side].reverse(), v)), X_STATOR[0] - 22, X_STATOR[1] + 22, kobber);
       }
       for (const [x0, x1] of [[X_STATOR[0] - 22, X_STATOR[0]], [X_STATOR[1], X_STATOR[1] + 22]]) {
@@ -242,19 +247,19 @@ export const dcmotor: Komponent = {
       f.absarc(0, 0, mm(R_KOMM - 12), w1, w0, true);
       langsX(f, X_KOMM[0], X_KOMM[1], kobber, rot);
     }
-    const kile = new T.Group();
+    const kile = new T.Group(); // står stille ligesom den runde aksel på tegningen
     kasse(10, 10 + L_KILE, D_AKSEL / 2 - 4, D_AKSEL / 2 + 6, -B_KILE / 2, B_KILE / 2, m.staalSnit, kile);
     motor.add(kile);
 
     // Børstebroen: ring af glasfiber på N-skjoldet, fire arme med børsteholdere og kulbørster ud for hovedpolerne
     const xB = (X_KOMM[0] + X_KOMM[1]) / 2;
-    dr([[140, L_TOT - 60], [152, L_TOT - 60], [152, L_TOT - 45], [140, L_TOT - 45]], glasfiber);
+    dr([[140, L_TOT - 50], [152, L_TOT - 50], [152, L_TOT - 19], [140, L_TOT - 19]], glasfiber); // ringen sidder på N-skjoldet
     for (let i = 0; i < 4; i++) {
       const v = Math.PI / 4 + (i * Math.PI) / 2;
-      langsX(polygon(drejPkt([[R_KOMM + 2, -7], [R_KOMM + 2, 7], [R_KOMM + 22, 7], [R_KOMM + 22, -7]], v)), xB - 20, xB + 20, kul); // børsten
+      langsX(polygon(drejPkt([[R_KOMM, -7], [R_KOMM, 7], [R_KOMM + 22, 7], [R_KOMM + 22, -7]], v)), xB - 20, xB + 20, kul); // børsten
       langsX(polygon(drejPkt([[R_KOMM + 8, -11], [R_KOMM + 8, -7], [R_KOMM + 34, -7], [R_KOMM + 34, 7], [R_KOMM + 8, 7], [R_KOMM + 8, 11], [R_KOMM + 38, 11], [R_KOMM + 38, -11]], v)), xB - 24, xB + 24, m.staalSnit); // holderen
-      langsX(polygon(drejPkt([[R_KOMM + 22, -3], [R_KOMM + 22, 3], [R_KOMM + 30, 3], [R_KOMM + 30, -3]], v)), xB - 14, xB + 14, m.fjeder); // tryktungen
-      langsX(polygon(drejPkt([[R_KOMM + 38, -5], [R_KOMM + 38, 5], [140, 5], [140, -5]], v)), xB - 6, L_TOT - 52, glasfiber); // armen ud til ringen
+      langsX(polygon(drejPkt([[R_KOMM + 22, -3], [R_KOMM + 22, 3], [R_KOMM + 34, 3], [R_KOMM + 34, -3]], v)), xB - 14, xB + 14, m.fjeder); // tryktungen
+      langsX(polygon(drejPkt([[R_KOMM + 38, -5], [R_KOMM + 38, 5], [140, 5], [140, -5]], v)), xB - 6, L_TOT - 35, glasfiber); // armen ud til ringen
     }
 
     // Fødder og klemkasse
@@ -280,8 +285,8 @@ export const dcmotor: Komponent = {
     const vB = Math.PI / 4; // børsten bagest foroven
     const pB = (r: number, x: number, v: number) => [mm(x), mm(Y_A + r * Math.cos(v)), mm(-r * Math.sin(v))] as [number, number, number];
     const ind = strømbånd(T, [[
-      [mm(xK + 60), mm(Y_A + h + 40), mm(-60)], [mm(xK + 60), mm(Y_A + h - 30), mm(-60)], [mm(400), mm(Y_A + 150), mm(-110)],
-      [mm(xB), mm(Y_A + 140), mm(-110)], pB(R_KOMM + 30, xB, vB), pB(R_KOMM + 5, xB, vB),
+      [mm(xK + 60), mm(Y_A + h + 40), mm(-60)], [mm(xK + 60), mm(Y_A + h - 30), mm(-60)], pB(130, 400, 0.28),
+      pB(130, xB, 0.28), pB(R_KOMM + 30, xB, vB), pB(R_KOMM + 5, xB, vB),
     ]], { start: TRYKFARVER.høj, radius: mm(5), fart: 0.4, antal: 12, opacitet: 0.9 });
     const vF = Math.PI / 4; // hovedpolen bagest foroven
     const felt = strømbånd(T, [[
@@ -299,22 +304,21 @@ export const dcmotor: Komponent = {
         dc_hovedpol: pv(R_ANKER + 8, 500, Math.PI / 4),
         dc_vendepol: pv(R_ANKER + 10, 500, Math.PI / 2),
         dc_anker: p(500, Y_A + R_ANKER - 8, 0),
-        dc_kommutator: p(xB, Y_A + R_KOMM - 4, 0),
+        dc_kommutator: pv(79, xB, 0.08),
         dc_boerster: pv(R_KOMM + 14, xB, vB),
-        dc_bro: pv(146, L_TOT - 52, Math.PI / 2),
+        dc_bro: pv(146, L_TOT - 35, Math.PI / 2),
         dc_aksel: p(50, Y_A + D_AKSEL / 2 + 6, 0),
         dc_lejer: p(L_TAP + 50, Y_A + 58, 0),
         dc_klemkasse: p(xK + 100, Y_KLEMKASSE, -60),
         dc_luft: p(L_TAP + 125, Y_A, -h - 1),
         dc_fod: p(X_FOD[0], 5, -B_FOD / 2 + 10),
-        dc_ankerstroem: p(xB, Y_A + 140, -110),
+        dc_ankerstroem: pv(130, xB, 0.28),
         dc_feltstroem: pv(R_ÅG - 8, 500, vF + 0.33),
       },
       lagObjekter: { tryk: [ind.gruppe, felt.gruppe] },
       kamera: { position: [6.2, 3.4, 4.6], mål: [1.9, 0.75, 0] },
       opdater(t) {
         rot.rotation.z = -t * 2;
-        kile.rotation.x = -t * 2;
         for (const l of lejer) l.drejBur(-t * 2 * 0.4);
         ind.opdater(t);
         felt.opdater(t);
