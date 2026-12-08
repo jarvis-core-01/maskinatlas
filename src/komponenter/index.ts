@@ -21,10 +21,11 @@ import { sikkerhedsventil } from './sikkerhedsventil';
 import { skruekompressor } from './skruekompressor';
 import { smudsfanger } from './smudsfanger';
 import { spjaeldventil } from './spjaeldventil';
+import { stempelkompressor } from './stempelkompressor';
 import { stroemventil } from './stroemventil';
 import { tandhjulspumpe } from './tandhjulspumpe';
 import { trykbegraensningsventil } from './trykbegraensningsventil';
 import { trykluftbeholder } from './trykluftbeholder';
 import type { Komponent } from './typer';
 
-export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe, saedeventil, kontraventil, smudsfanger, flowmaaler, trykbegraensningsventil, retningsventil, hydraulikcylinder, akkumulator, returfilter, aksialstempelpumpe, kugleleje, spjaeldventil, pneumatikcylinder, skruekompressor, dykpumpe, kapselblaeser, dekanter, stroemventil, rulleleje, asynkronmotor, trykluftbeholder, sikkerhedsventil, reduktionsventil, magnetventil];
+export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe, saedeventil, kontraventil, smudsfanger, flowmaaler, trykbegraensningsventil, retningsventil, hydraulikcylinder, akkumulator, returfilter, aksialstempelpumpe, kugleleje, spjaeldventil, pneumatikcylinder, skruekompressor, dykpumpe, kapselblaeser, dekanter, stroemventil, rulleleje, asynkronmotor, trykluftbeholder, sikkerhedsventil, reduktionsventil, magnetventil, stempelkompressor];
