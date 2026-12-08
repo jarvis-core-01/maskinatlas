@@ -20,6 +20,7 @@ import { ekspansionsbeholder } from './ekspansionsbeholder';
 import { termostatventil } from './termostatventil';
 import { hydraulikmotor } from './hydraulikmotor';
 import { pressostat } from './pressostat';
+import { membranpumpe } from './membranpumpe';
 import { pneumatikcylinder } from './pneumatikcylinder';
 import { retningsventil } from './retningsventil';
 import { reduktionsventil } from './reduktionsventil';
@@ -37,4 +38,4 @@ import { trykbegraensningsventil } from './trykbegraensningsventil';
 import { trykluftbeholder } from './trykluftbeholder';
 import type { Komponent } from './typer';
 
-export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe, saedeventil, kontraventil, smudsfanger, flowmaaler, trykbegraensningsventil, retningsventil, hydraulikcylinder, akkumulator, returfilter, aksialstempelpumpe, kugleleje, spjaeldventil, pneumatikcylinder, skruekompressor, dykpumpe, kapselblaeser, dekanter, stroemventil, rulleleje, asynkronmotor, trykluftbeholder, sikkerhedsventil, reduktionsventil, magnetventil, stempelkompressor, kugleventil, pladevarmeveksler, flertrinspumpe, vaadloeberpumpe, reguleringsventil, ekspansionsbeholder, termostatventil, hydraulikmotor, pressostat];
+export const komponenter: Komponent[] = [centrifugalpumpe, tandhjulspumpe, saedeventil, kontraventil, smudsfanger, flowmaaler, trykbegraensningsventil, retningsventil, hydraulikcylinder, akkumulator, returfilter, aksialstempelpumpe, kugleleje, spjaeldventil, pneumatikcylinder, skruekompressor, dykpumpe, kapselblaeser, dekanter, stroemventil, rulleleje, asynkronmotor, trykluftbeholder, sikkerhedsventil, reduktionsventil, magnetventil, stempelkompressor, kugleventil, pladevarmeveksler, flertrinspumpe, vaadloeberpumpe, reguleringsventil, ekspansionsbeholder, termostatventil, hydraulikmotor, pressostat, membranpumpe];
