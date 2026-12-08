@@ -25,7 +25,7 @@ const DN = 32; // tilslutningerne er 1¼" BSP
 // fødderne, skruerne i endebilledet og aftapningsproppernes placering
 const STUDS_L = 16; // vandstudsens længde uden for dækslet
 const DÆKSEL_L = (A - KAPPE_L) / 2 - STUDS_L; // 38
-const OLIESTUDS_X = 28; // oliestudsens halve længde langs aksen
+const OLIESTUDS_X = 32; // oliestudsens halve længde langs aksen
 const OLIESTUDS_Z = 32; // og på tværs
 const FOD_R = 9;
 const SKRUE_Y = 47;
@@ -73,6 +73,8 @@ export const roervarmeveksler: Komponent = {
       'Skillevæggene i dækslerne er lagt, så hver gruppe har omtrent en tredjedel af rørene',
       'O-ringen er tegnet i en fas mellem rørpladen, kappen og dækslet',
       'Aftapningsproppen for olie er flyttet fra siden til bunden af kappen, og proppen for vand er lagt midt i dækslet, så begge ses i snittet',
+      'Dækslerne og kappens flanger er tegnet kvadratiske',
+      'Materialerne (aluminium i kappen, støbejern i dækslerne) er udledt af endelserne i reservedelsnumrene',
     ],
     stykliste: 'Reservedelslisten i kataloget (endedæksler, skruer, rørbundt, kappe og O-ringe) og måltegningen (aftapningspropperne)',
   },
@@ -100,7 +102,7 @@ export const roervarmeveksler: Komponent = {
     { id: 'rv_baffel', lag: 'dele', gruppe: 'Rørbundt', navn: 'Ledeplader', def: 'Halvmåneformede plader på rørene tvinger olien til at løbe frem og tilbage på tværs af rørene. Det giver bedre varmeovergang, men også et større tryktab på oliesiden.' },
     { id: 'rv_modstroem', lag: 'tryk', navn: 'Modstrøm', def: 'Vandet går ind i den ende, hvor olien går ud. Så møder den koldeste olie det koldeste vand, og olien kan køles længere ned end med medstrøm.' },
     { id: 'rv_tretraek', lag: 'tryk', navn: 'Tre træk på vandsiden', def: 'Vandet løber først gennem den nederste tredjedel af rørene, vender i dækslet, løber tilbage gennem midten og vender igen, før det løber gennem den øverste tredjedel og ud.' },
-    { id: 'rv_kappeside', lag: 'tryk', navn: 'Olie i kappen, vand i rørene', def: 'Olien er sej og afgiver varmen dårligst, så den løber uden på rørene, hvor ledepladerne giver hvirvler. Vandet kan snavse til, og rørene er lette at rense indvendigt.' },
+    { id: 'rv_kappeside', lag: 'tryk', navn: 'Olie i kappen, vand i rørene', def: 'Olien er sej og har det laveste varmeovergangstal. På kappesiden kan ledepladerne give den fart og hvirvler. Vandet kan snavse til, og rørene er lette at rense indvendigt.' },
     { id: 'rv_olietryk', lag: 'tryk', navn: 'Højest tryk på oliesiden', def: 'Oliesiden tåler et højere tryk end vandsiden. Bliver et rør utæt, er det bedre, at olie presses ud i vandet, end at vand kommer ind i hydraulikolien.' },
     { id: 'rv_belaegning', lag: 'effekt', navn: 'Belægninger', def: 'Kalk, slam og begroning i rørene isolerer, så køleren køler dårligere. Stiger olietemperaturen, mens vandmængden er den samme, skal rørene renses.' },
   ],
@@ -171,7 +173,7 @@ export const roervarmeveksler: Komponent = {
     const RI = RY - VÆG;
     const xEnde = KAPPE_L / 2;
     const xPlade = xEnde - PLADE_T;
-    const OLIE_R = 20; // tilslutningens boring
+    const GEVIND_R = 20; // boringen til tilslutningernes rørgevind (olie og vand)
     const PROP_R = 6.6; // ¼" BSP
     const kappeStk = (top: number, bund: number) => {
       // Ring med en slids foroven (halv bredde top) og/eller forneden (bund); slidsen er lige bred inde og ude.
@@ -199,13 +201,13 @@ export const roervarmeveksler: Komponent = {
       return [stykke(-kant(RY, bund), Math.PI + kant(RY, bund), Math.PI + kant(RI, bund), -kant(RI, bund))];
     };
     const xO = B / 2;
-    const snitX = [-xPlade, -xO - OLIE_R, -xO + OLIE_R, PROP_OLIE_X - PROP_R, xO - OLIE_R, PROP_OLIE_X + PROP_R, xO + OLIE_R, xPlade];
+    const snitX = [-xPlade, -xO - GEVIND_R, -xO + GEVIND_R, PROP_OLIE_X - PROP_R, xO - GEVIND_R, PROP_OLIE_X + PROP_R, xO + GEVIND_R, xPlade];
     const kappe = new T.Group();
     for (let i = 0; i < snitX.length - 1; i++) {
       const x0 = snitX[i];
       const x1 = snitX[i + 1];
       const xm = (x0 + x1) / 2;
-      const top = Math.abs(Math.abs(xm) - xO) < OLIE_R ? OLIE_R : 0;
+      const top = Math.abs(Math.abs(xm) - xO) < GEVIND_R ? GEVIND_R : 0;
       const bund = Math.abs(xm - PROP_OLIE_X) < PROP_R ? PROP_R : 0;
       kappe.add(langsX(kappeStk(top, bund), x0, x1, m.alu, 48));
     }
@@ -233,7 +235,7 @@ export const roervarmeveksler: Komponent = {
       f.absarc(mm(x0 + r), mm(OLIESTUDS_Z - r), mm(r), Math.PI / 2, Math.PI, false);
       f.lineTo(mm(x0), mm(-OLIESTUDS_Z + r));
       f.absarc(mm(x0 + r), mm(-OLIESTUDS_Z + r), mm(r), Math.PI, (3 * Math.PI) / 2, false);
-      f.holes.push(new T.Path().absarc(mm(s * xO), 0, mm(OLIE_R), 0, 2 * Math.PI, true));
+      f.holes.push(new T.Path().absarc(mm(s * xO), 0, mm(GEVIND_R), 0, 2 * Math.PI, true));
       kappe.add(opY(f, RY - 4, OLIE_H, m.alu));
     }
     // Fødder (de bageste; de forreste er skåret væk)
@@ -252,7 +254,8 @@ export const roervarmeveksler: Komponent = {
       for (const r of rør) f.holes.push(hul(RØR_HUL, r.y, r.z, 12));
       bundt.add(langsX(f, s > 0 ? xPlade : -xEnde, s > 0 ? xEnde : -xPlade, m.bronze, 64));
       // Kanten med fasen, som O-ringen ligger i
-      akse.add(dr(s > 0 ? [[KAMMER_R, xPlade], [RI + 2, xPlade], [RI + 2, xEnde - 6], [KAMMER_R, xEnde]] : [[KAMMER_R, -xEnde], [RI + 2, -xEnde + 6], [RI + 2, -xPlade], [KAMMER_R, -xPlade]], m.bronze));
+      const rk = RI + 1.9; // lige inden for udboringen i kappen
+      akse.add(dr(s > 0 ? [[KAMMER_R, xPlade], [rk, xPlade], [rk, xEnde - 6], [KAMMER_R, xEnde]] : [[KAMMER_R, -xEnde], [rk, -xEnde + 6], [rk, -xPlade], [KAMMER_R, -xPlade]], m.bronze));
       // O-ringen i fasen mellem rørpladen, kappen og dækslet
       const rIn = 6 * (2 - Math.SQRT2) / 2; // indskrevne cirkels radius i fasen
       akse.add(oring(T, mm(RI + 2 - rIn), mm(rIn - 0.08), mm(s * (xEnde - rIn)), m.gummi));
@@ -311,7 +314,7 @@ export const roervarmeveksler: Komponent = {
       skille.position.set(mm(s * (xD0 + xD1) / 2), mm(sy), 0);
       dæksler.add(skille);
       const studs = new T.Shape().absarc(mm(0), mm(vy), mm(29), 0, 2 * Math.PI, false);
-      studs.holes.push(hul(OLIE_R, vy));
+      studs.holes.push(hul(GEVIND_R, vy));
       dæksler.add(langsX(studs, ...fra(xD2, A / 2), m.hus));
       // Skruerne (cylinderhoveder; de forreste er skåret væk)
       for (const y of [SKRUE_Y, -SKRUE_Y]) {
@@ -331,8 +334,8 @@ export const roervarmeveksler: Komponent = {
     hovedV.position.set(mm(xD2), mm(PROP_VAND_Y), 0);
     propV.add(skaftV, hovedV);
     const propO = new T.Group();
-    const skaftO = new T.Mesh(new T.CylinderGeometry(mm(PROP_R), mm(PROP_R), mm(VÆG + 2), 24), m.staalSnit);
-    skaftO.position.set(mm(PROP_OLIE_X), mm(-RY + (VÆG + 2) / 2), 0);
+    const skaftO = new T.Mesh(new T.CylinderGeometry(mm(PROP_R), mm(PROP_R), mm(VÆG), 24), m.staalSnit);
+    skaftO.position.set(mm(PROP_OLIE_X), mm(-RY + VÆG / 2), 0);
     const hovedO = sekskant(T, mm(8.5), 0, mm(6), m.staalSnit);
     hovedO.rotation.x = Math.PI / 2;
     hovedO.position.set(mm(PROP_OLIE_X), mm(-RY), 0);
@@ -377,7 +380,7 @@ export const roervarmeveksler: Komponent = {
         rv_tretraek: p(-xEnde - 13, 8),
         rv_kappeside: p(120, 5),
         rv_olietryk: p(xO, OLIE_H + 25),
-        rv_belaegning: p(-150, -yR),
+        rv_belaegning: p(-120, -yR),
       },
       lagObjekter: { tryk: [sV.gruppe, sO.gruppe] },
       kamera: { position: [-1.2, 0.72, 2.45], mål: [-0.16, -0.05, 0] },
