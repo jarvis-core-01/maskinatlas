@@ -13,6 +13,7 @@ import type { Komponent, Model } from './typer';
 // Fra datahæftet. Mål i mm.
 const L1 = 324;
 const L2 = 125;
+const W1 = 289; // samlet bredde = beholderens diameter
 const W2 = 137;
 const W3 = 100;
 const H1 = 75; // akselhøjde
@@ -25,10 +26,10 @@ const BÅND = 1.0; // trykbånd, bar
 const V_TANK = 18; // liter
 // Antaget
 const X_UD = 150; // pumpens afgang og femvejsstykket
-const R_TANK = 140;
+const R_TANK = W1 / 2;
 const Y_TANK0 = 257; // beholderens bundtilslutning
 const Y_CYL0 = 300; // cylinderdelen begynder
-const Y_CYL1 = 480;
+const Y_CYL1 = 500;
 const TRIN = 4;
 const P0 = P_IND - 0.2; // forladetryk i luftpuden
 
@@ -45,12 +46,13 @@ export const hydrofor: Komponent = {
     model: 'CMB PT 3-37 med lodret beholder',
     maal: [
       'Samlet længde, fodafstande, fodbredde, akselhøjde, afgangens højde, samlet højde, bolthuller, indløb og afgang (målskitsen og tabellen)',
-      'Pumpe, trykbeholder og pressostat samlet på én enhed, indkoblingstryk, trykbånd, beholderens størrelse og højeste antal starter pr. time (beskrivelsen og driftsdata)',
+      'Pumpe, trykbeholder og pressostat samlet på én enhed, indkoblingstryk, trykbånd, beholderens størrelse og højeste antal starter pr. time, enfasemotor med indbygget motorbeskyttelse (beskrivelsen, motoren og driftsdata)',
       'Rustfri pumpekappe, løbehjul og aksel, ledeskovle af plast, akseltætning af kul og keramik og membran af butyl (listen over våde dele)',
     ],
     antaget: [
       'Pumpens trin, motoren, femvejsstykket, pressostaten og manometeret er tegnet efter princippet',
-      'Beholderens diameter er taget fra den samlede bredde; membranen er tegnet som en flade, der følger vandmængden, og forladetrykket er sat lidt under indkoblingstrykket',
+      'Beholderens diameter er taget fra den samlede bredde og dens højde, så den rummer sin størrelse; membranen er tegnet som en flade, der følger vandmængden, og forladetrykket er sat lidt under indkoblingstrykket',
+      'Femvejsstykkets og afgangshovedets afgreninger er tegnet uden boringer gennem væggen, og cyklussen i animationen går langt hurtigere end i virkeligheden',
     ],
     stykliste: 'Beskrivelsen, listen over våde dele og målskitsen',
   },
@@ -82,7 +84,7 @@ export const hydrofor: Komponent = {
     { id: 'hf_pind', lag: 'effekt', navn: 'Indkoblingstryk', symbol: 'p_ind', enhed: 'bar', def: 'Trykket, hvor pressostaten starter pumpen.' },
     { id: 'hf_pud', lag: 'effekt', navn: 'Udkoblingstryk', symbol: 'p_ud', enhed: 'bar', def: 'Trykket, hvor pressostaten stopper pumpen igen; forskellen til indkoblingstrykket er trykbåndet.' },
     { id: 'hf_p0', lag: 'effekt', navn: 'Forladetryk', symbol: 'p_0', enhed: 'bar', def: 'Lufttrykket i den tomme beholder. Det skal ligge lidt under indkoblingstrykket, ellers bliver der ikke vand i beholderen, når pumpen starter.' },
-    { id: 'hf_start', lag: 'effekt', navn: 'Starter pr. time', symbol: 'z', enhed: 'pr. time', def: 'Jo større beholder og trykbånd, jo mere vand kan tappes mellem starterne, og jo færre starter. Pumpen må højst starte et bestemt antal gange i timen.' },
+    { id: 'hf_start', lag: 'effekt', navn: 'Starter pr. time', symbol: 'n_st', enhed: 'pr. time', def: 'Jo større beholder og trykbånd, jo mere vand kan tappes mellem starterne, og jo færre starter. Pumpen må højst starte et bestemt antal gange i timen.' },
   ],
   byg(T): Model {
     const mm = (x: number) => x / 78; // 1 enhed = 78 mm
@@ -133,7 +135,7 @@ export const hydrofor: Komponent = {
     gruppe.add(aksel);
     // Fødderne med bolthuller
     for (const xc of [X_UD - 40, X_UD - 40 + L2]) {
-      kasse(xc - 18, xc + 18, 0, 8, -W2 / 2, W2 / 2, blik);
+      kasse(xc - 18, xc + 18, 0, xc < X_UD ? 8 : 4, -W2 / 2, W2 / 2, blik);
       if (xc < X_UD) kasse(xc - 10, xc + 10, 8, H1 - 57, -20, 20, blik); // under pumpedelen
       for (const zb of [-W3 / 2, W3 / 2]) {
         const hul = new T.Mesh(new T.CylinderGeometry(mm(D_BOLT / 2), mm(D_BOLT / 2), mm(8.4), 16), butyl);
@@ -142,7 +144,7 @@ export const hydrofor: Komponent = {
       }
     }
     // Indløbsstuds, endedæksel, rustfri kappe og afgangshoved
-    omX([[D_IND / 2 - 3, -30], [D_IND / 2, -30], [D_IND / 2, 4], [D_IND / 2 - 3, 4]], rustfri, aksel);
+    omX([[D_IND / 2, -8], [26, -8], [26, 2], [D_IND / 2, 2]], rustfri, aksel); // indløbets gevindboss (Rp, indvendigt gevind)
     omX([[D_IND / 2 - 3, 0], [58, 0], [58, 18], [D_IND / 2 - 3, 18]], rustfri, aksel);
     omX([[55, 18], [57, 18], [57, 138], [55, 138]], rustfri, aksel);
     omX([[56, 138], [62, 138], [62, 164], [56, 164]], rustfri, aksel); // afgangshovedets kappe
@@ -169,11 +171,11 @@ export const hydrofor: Komponent = {
       omX([[12, x0 + 14], [54, x0 + 14], [54, x0 + 16], [12, x0 + 16]], plast, aksel); // ledeskovlens returvæg
     }
     // Akseltætningen
-    omX([[6, 150], [13, 150], [13, 154], [6, 154]], kul, aksel);
-    omX([[6.2, 154], [14, 154], [14, 158], [6.2, 158]], keramik, aksel);
+    omX([[6, 156], [13, 156], [13, 160], [6, 160]], kul, aksel);
+    omX([[6.2, 160], [14, 160], [14, 164], [6.2, 164]], keramik, aksel); // sædet i bagvæggen
     // Motoren: hus med køleribber, stator med viklinger, rotor, blæser og kappe, klemkasse
     omX([[62, 168], [68, 168], [68, 292], [62, 292]], motorMat, aksel);
-    for (let x = 178; x < 286; x += 9) omX([[68, x], [73, x], [73, x + 3], [68, x + 3]], motorMat, aksel);
+    for (let x = 178; x < 286; x += 9) omX([[68, x], [71, x], [71, x + 3], [68, x + 3]], motorMat, aksel);
     omX([[40, 185], [61, 185], [61, 270], [40, 270]], blik, aksel);
     omX([[30, 178], [61, 178], [61, 185], [30, 185]], kobber, aksel);
     omX([[30, 270], [61, 270], [61, 277], [30, 277]], kobber, aksel);
@@ -189,23 +191,29 @@ export const hydrofor: Komponent = {
     gruppe.add(afgang);
     const afgangRør = drej(T, mmP([[12, 18], [D_IND / 2, 18], [D_IND / 2, 80], [12, 80]]), messing, { segmenter: 32 });
     afgang.add(afgangRør); // langs +z
-    kasse(X_UD - 30, X_UD + 30, 215, 265, 24, 70, mat(0x4b4f55, { metalness: 0.2 })); // pressostaten
-    kasse(X_UD - 4, X_UD + 4, 235, 239, 18, 26, messing); // dens trykledning
-    const kontakt0 = kasse(X_UD - 18, X_UD - 6, 247, 252, 30, 40, kobber);
-    const kontakt1 = kasse(X_UD + 6, X_UD + 18, 247, 252, 30, 40, kobber);
+    // Pressostaten på siden af femvejsstykket: et hus med en trykdåse og to kontakter, der slutter, når trykket er lavt
+    const pr = mat(0x4b4f55, { metalness: 0.2 });
+    const PX0 = X_UD + 26;
+    const PX1 = X_UD + 76;
+    for (const [x0, x1, y0, y1] of [[PX0, PX1, 202, 205], [PX0, PX1, 247, 250], [PX0, PX0 + 3, 205, 247], [PX1 - 3, PX1, 205, 247]] as const) kasse(x0, x1, y0, y1, -22, 22, pr);
+    kasse(PX0, PX1, 202, 250, 19, 22, pr); // bagvæggen
+    kasse(X_UD + 18, PX0, 210, 216, -5, 5, messing); // trykledningen
+    lodret([[0, 206], [12, 206], [12, 214], [0, 214]], messing, PX0 + 16); // trykdåsen
+    const kontakt0 = kasse(PX0 + 8, PX0 + 22, 236, 240, -6, 6, kobber);
+    const kontakt1 = kasse(PX0 + 28, PX0 + 42, 236, 240, -6, 6, kobber);
     // Manometeret mod indløbssiden
     const mano = new T.Group();
     mano.position.set(mm(X_UD - 60), mm(225), mm(12));
     gruppe.add(mano);
-    kasse(X_UD - 60, X_UD - 22, 221, 229, 6, 18, messing);
+    kasse(X_UD - 60, X_UD - 12, 221, 229, 6, 18, messing);
     const skive = new T.Mesh(new T.CylinderGeometry(mm(30), mm(30), mm(14), 40), mat(0x30343a));
     skive.rotation.z = Math.PI / 2;
     mano.add(skive);
-    const tavle = new T.Mesh(new T.CircleGeometry(mm(27), 40), new T.MeshStandardMaterial({ color: 0xf6f4ee, side: T.DoubleSide }));
+    const tavle = new T.Mesh(new T.CircleGeometry(mm(27), 40), new T.MeshStandardMaterial({ color: 0xf6f4ee, side: T.DoubleSide, clippingPlanes: snit }));
     tavle.rotation.y = -Math.PI / 2;
     tavle.position.x = mm(-7.2);
     mano.add(tavle);
-    const viser = new T.Mesh(new T.BoxGeometry(mm(0.8), mm(22), mm(2)), new T.MeshStandardMaterial({ color: 0xc0282d }));
+    const viser = new T.Mesh(new T.BoxGeometry(mm(0.8), mm(22), mm(2)), new T.MeshStandardMaterial({ color: 0xc0282d, clippingPlanes: snit }));
     viser.geometry.translate(0, mm(9), 0);
     const viserG = new T.Group();
     viserG.position.x = mm(-7.6);
@@ -236,7 +244,11 @@ export const hydrofor: Komponent = {
 
     // Vand i beholderen og strømmene (laget "tryk")
     const vandMat = new T.MeshStandardMaterial({ color: 0x3f8fd8, transparent: true, opacity: 0.3, depthWrite: false, side: T.DoubleSide, clippingPlanes: snit });
-    const vandBund = lodret([[0, Y_TANK0 + 2] as [number, number]].concat(skal.slice(0, 13).map(([r, y]) => [Math.max(r - 2.5, 0), y + 2] as [number, number])).concat([[0, Y_CYL0]]), vandMat, X_UD, 0, gruppe, 48);
+    // Vandet i bunddomen skaleres i højden omkring bunden, når der er mindre vand end domen rummer
+    const vandBund = new T.Group();
+    vandBund.position.y = mm(Y_TANK0);
+    gruppe.add(vandBund);
+    lodret([[0, 2] as [number, number]].concat(skal.slice(0, 13).map(([r, y]) => [Math.max(r - 2.5, 0), y - Y_TANK0 + 2] as [number, number])).concat([[0, Y_CYL0 - Y_TANK0]]), vandMat, X_UD, 0, vandBund, 48);
     const vandCyl = new T.Mesh(new T.CylinderGeometry(mm(R_TANK - 2.5), mm(R_TANK - 2.5), 1, 48), vandMat);
     vandCyl.position.x = mm(X_UD);
     gruppe.add(vandCyl);
@@ -248,7 +260,7 @@ export const hydrofor: Komponent = {
     const pumpeStrøm = strømbånd(T, [P([[-60, H1, 4], [-5, H1, 4], [24, H1 + 10, 4], [32, H1 + 30, 4], [46, H1 + 45, 4], [52, H1 + 12, 4], [60, H1 + 30, 4], [74, H1 + 45, 4], [80, H1 + 12, 4], [88, H1 + 30, 4], [102, H1 + 45, 4], [108, H1 + 12, 4], [116, H1 + 30, 4], [130, H1 + 48, 4], [X_UD, H1 + 62, 4], [X_UD, 200, 4], [X_UD, 240, 4], [X_UD, 275, 4]])], {
       start: TRYKFARVER.lav, slut: TRYKFARVER.høj, radius: mm(3), fart: 0.5, antal: 8, opacitet: 0.9,
     });
-    const udStrøm = strømbånd(T, [P([[X_UD - 3, 270, 3], [X_UD - 3, 215, 3], [X_UD, H2, 10], [X_UD, H2, 60], [X_UD, H2, 110]])], {
+    const udStrøm = strømbånd(T, [P([[X_UD - 3, 270, 3], [X_UD - 3, 215, 3], [X_UD, H2, 10], [X_UD, H2, 50], [X_UD, H2, 80]])], {
       start: TRYKFARVER.høj, slut: TRYKFARVER.midt, radius: mm(3), fart: 0.4, antal: 5, opacitet: 0.9,
     });
     const pumpeLag = new T.Group();
@@ -275,12 +287,19 @@ export const hydrofor: Komponent = {
       // Boyles lov for luftpuden: Vluft = Vtank · (p0 + 1) / (p + 1)
       const vLuft = V_TANK * (P0 + 1) / (pr + 1);
       const vVand = (V_TANK - vLuft) * 1e6; // mm³
-      const yVand = Math.max(Y_CYL0, Y_CYL0 + (vVand - VBUND) / A);
-      vandCyl.scale.y = mm(yVand - Y_CYL0) || 1e-4;
+      const iDomen = vVand < VBUND;
+      const andel = iDomen ? Math.sqrt(vVand / VBUND) : 1; // i en kuppel vokser rumfanget omtrent med højden i anden
+      const yVand = iDomen ? Y_TANK0 + andel * (Y_CYL0 - Y_TANK0) : Y_CYL0 + (vVand - VBUND) / A;
+      vandBund.scale.y = andel;
+      vandCyl.visible = !iDomen;
+      vandCyl.scale.y = mm(Math.max(yVand - Y_CYL0, 0.5));
       vandCyl.position.y = mm((Y_CYL0 + yVand) / 2);
       luft.scale.y = mm(Y_CYL1 - yVand);
       luft.position.y = mm((Y_CYL1 + yVand) / 2);
       membran.position.y = mm(yVand);
+      const rDome = iDomen ? Math.sqrt(Math.max(0, 1 - (1 - andel) ** 2)) : 1; // membranen er smallere nede i domen
+      membran.scale.set(rDome, 1, rDome);
+      membran.position.x = mm(X_UD) * (1 - rDome);
       // Pumpen drejer kun, når den kører
       const dt = Math.max(0, Math.min(0.1, t - sidst));
       sidst = t;
@@ -288,8 +307,8 @@ export const hydrofor: Komponent = {
       rotor.rotation.x = vinkel;
       pumpeLag.visible = kører;
       // Pressostatens kontakter er sluttede, mens pumpen kører; manometerets viser følger trykket (op til seks bar)
-      kontakt0.position.x = mm(X_UD - 12 + (kører ? 2 : -2));
-      kontakt1.position.x = mm(X_UD + 12 + (kører ? -2 : 2));
+      kontakt0.position.x = mm(PX0 + 15 + (kører ? 3 : 0));
+      kontakt1.position.x = mm(PX0 + 35 + (kører ? -3 : 0));
       viserG.rotation.x = -(-0.75 * Math.PI + (pr / 6) * 1.5 * Math.PI);
       ankerMembran.y = mm(yVand + 2);
       ankerLuft.y = mm((yVand + Y_CYL1) / 2);
@@ -299,21 +318,21 @@ export const hydrofor: Komponent = {
       gruppe,
       ankre: {
         hf_pumpe: p(80, H1 + 57, 0),
-        hf_hjul: p(22 + trinL + 5, H1 + 36, 0),
+        hf_hjul: p(22 + trinL + 5, H1 + 34, 0),
         hf_lede: p(22 + 2 * trinL + 14, H1 + 54, 0),
         hf_taet: p(152, H1 + 13, 0),
-        hf_motor: p(230, H1 + 73, 0),
+        hf_motor: p(180, H1 + 68, 0),
         hf_tank: p(X_UD + R_TANK, 420, 0),
         hf_membran: ankerMembran,
-        hf_pressostat: p(X_UD + 30, 255, 47),
+        hf_pressostat: p(PX1, 240, 0),
         hf_mano: p(X_UD - 67, 245, 12),
         hf_fem: p(X_UD + 22, 160, 0),
-        hf_vand: p(X_UD, H2, 100),
+        hf_vand: p(X_UD, H2 + 16, 60),
         hf_luft: ankerLuft,
-        hf_pind: p(X_UD - 67, 210, 12),
-        hf_pud: p(X_UD - 67, 238, 20),
+        hf_pind: p(PX0 + 15, 236, 0),
+        hf_pud: p(PX0 + 35, 240, 0),
         hf_p0: p(X_UD, H3, 0),
-        hf_start: p(X_UD + 30, 220, 70),
+        hf_start: p(PX1, 210, 0),
       },
       lagObjekter: { tryk: [vandBund, vandCyl, luft, pumpeLag, udStrøm.gruppe] },
       kamera: { position: [-3.8, 5.6, -12.2], mål: [2.1, 3.8, 0] },
@@ -324,7 +343,7 @@ export const hydrofor: Komponent = {
       },
       enhedPrMm: mm(1),
       tilslutninger: {
-        indløb: { punkt: p(-30, H1, 0), retning: new T.Vector3(-1, 0, 0), dn: 25 },
+        indløb: { punkt: p(-8, H1, 0), retning: new T.Vector3(-1, 0, 0), dn: 25 },
         afgang: { punkt: p(X_UD, H2, 80), retning: new T.Vector3(0, 0, 1), dn: 25 },
       },
     };
