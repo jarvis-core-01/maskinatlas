@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { komponenter } from '../../komponenter';
-import { anlaeg } from '../../komponenter/anlaeg';
 import KomponentKort from '../../components/KomponentKort.astro';
 ---
 <Base title="Komponenter" description="3D-modeller af enkelte maskinkomponenter, tegnet efter producentens datablad, med begreber, enheder og definitioner lagt på.">
@@ -13,16 +12,5 @@ import KomponentKort from '../../components/KomponentKort.astro';
   </p>
   <ul class="cards to-kolonner komp-kort">
     {komponenter.map((k) => <KomponentKort k={k} />)}
-  </ul>
-  <h2>Anlæg</h2>
-  <p>Komponenterne sat sammen flange mod flange, så man kan følge væsken gennem hele anlægget.</p>
-  <ul class="cards to-kolonner">
-    {anlaeg.map((a) => (
-      <li>
-        <h3><a href={`/anlaeg/${a.id}/`}>{a.titel}</a></h3>
-        <p>{a.beskrivelse}</p>
-        <p class="meta">{a.fag}</p>
-      </li>
-    ))}
   </ul>
 </Base>

@@ -3,3 +3,5 @@
 /visualiseringer/affinitetslove/ /formler/centrifugalpumper/ 301
 /modeller/affinitetslove/ /formler/centrifugalpumper/ 301
 /visualiseringer/* /modeller/:splat 301
+# Anlæggene (komponenterne sat sammen) er fjernet 2026-12-08; koden ligger i git-historikken.
+/anlaeg/* /komponenter/ 301
