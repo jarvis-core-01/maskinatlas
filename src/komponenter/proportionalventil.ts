@@ -17,7 +17,7 @@ const L_FOR = 227; // forstyreventilens længde over magneterne
 const B_FOR = 48; // forstyreventilens bredde
 const H_ALT = 180; // samlet højde
 // Antaget efter snittegningen
-const X_HUS: [number, number] = [81, 186];
+const X_HUS: [number, number] = [81, 186]; // dækslets længde og husets længde fra måltegningen
 const R_BOR = 11;
 const KAMRE = { T: 95, A: 115, P: 133.5, B: 152, T1: 172 };
 const Y_FOR = 113; // styrespolens akse
@@ -42,8 +42,8 @@ export const proportionalventil: Komponent = {
       'Fjederen centrerer hovedspolen, og styreolien i trykkammeret flytter den i forhold til signalet: P til A og B til T eller P til B og A til T (funktionsbeskrivelsen)',
     ],
     antaget: [
-      'Boringens, kamrenes og kanalernes mål og placering, spolernes styrekanter og fjederens mål er antaget efter snittegningen',
-      'Forstyreventilen og magneterne er forenklede, magneterne er tegnet runde, og styrekanternes progressive noter er ikke tegnet',
+      'Boringens, kamrenes og kanalernes mål og placering, forstyreventilens akse, spolernes styrekanter og fjederpakken med skiver og skuldre er antaget efter snittegningen',
+      'Forstyreventilen og magneterne er forenklede: magneterne er tegnet runde, styrespolens kanter og styreoliens tilførsel er ikke tegnet, og styrekanternes progressive noter mangler',
       'Huset er vist med flade snitflader, så boringen og kanalerne står som spor i snittet',
     ],
     stykliste: 'Snittegningen og måltegningen i databladet',
@@ -62,13 +62,13 @@ export const proportionalventil: Komponent = {
   ],
   labels: [
     { id: 'pr_hus', lag: 'dele', gruppe: 'Hovedventil', navn: 'Ventilhus', def: 'Huset har boringen til hovedspolen med et kammer for hver port og kanaler, der fører styreolien fra forstyreventilen ud til spolens ender.' },
-    { id: 'pr_hovedspole', lag: 'dele', gruppe: 'Hovedventil', navn: 'Hovedspole', def: 'Spolens bunde dækker kamrene for A og B i midterstillingen. Flyttes spolen, åbner kanterne fra P til den ene port og fra den anden port til tanken, og åbningen vokser med slaget.' },
+    { id: 'pr_hovedspole', lag: 'dele', gruppe: 'Hovedventil', navn: 'Hovedspole', def: 'Spolens kolber dækker kamrene for A og B i midterstillingen. Flyttes spolen, åbner styrekanterne fra P til den ene port og fra den anden port til tanken, og åbningen vokser med slaget.' },
     { id: 'pr_fjeder', lag: 'dele', gruppe: 'Hovedventil', navn: 'Trykfjeder', def: 'Fjederen holder hovedspolen i midten, når magneterne er uden strøm, og fører den tilbage, når styretrykket falder.' },
     { id: 'pr_trykkammer', lag: 'dele', gruppe: 'Hovedventil', navn: 'Trykkammer', def: 'Styreolien i kammeret ved spolens ende skubber hovedspolen mod fjederen.' },
     { id: 'pr_porte', lag: 'dele', gruppe: 'Hovedventil', navn: 'Porte', def: 'P er tryk fra pumpen, A og B går til cylinderen eller motoren, og T går til tanken. Fladen har et standardiseret hulmønster.' },
     { id: 'pr_forstyreventil', lag: 'dele', gruppe: 'Forstyring', navn: 'Forstyreventil', def: 'En lille proportionalventil oven på hovedventilen. Den styrer styreolien til hovedspolens ender.' },
-    { id: 'pr_styrespole', lag: 'dele', gruppe: 'Forstyring', navn: 'Styrespole', def: 'Den lille spole i forstyreventilen. Magneten flytter den, og den lukker styreolie ind til det ene kammer.' },
-    { id: 'pr_magnet', lag: 'dele', gruppe: 'Forstyring', navn: 'Proportionalmagnet', def: 'Magnetens kraft er proportional med strømmen. Derfor står styrespolen og dermed hovedspolen i en stilling, der svarer til signalet.' },
+    { id: 'pr_styrespole', lag: 'dele', gruppe: 'Forstyring', navn: 'Styrespole', def: 'Den lille spole i forstyreventilen. Magneten flytter den, så den lukker styreolie ind til det ene kammer, mens det andet får forbindelse til tanken.' },
+    { id: 'pr_magnet', lag: 'dele', gruppe: 'Forstyring', navn: 'Proportionalmagnet', def: 'Magnetens kraft vokser med strømmen, så styrespolen og dermed hovedspolen står i en stilling, der svarer til signalet.' },
     { id: 'pr_noedbetjening', lag: 'dele', gruppe: 'Forstyring', navn: 'Nødbetjening', def: 'Med nødbetjeningen kan styrespolen skubbes uden strøm, fx ved fejlfinding. Bruges den ved et uheld, kan maskinen bevæge sig uventet.' },
     { id: 'pr_stik', lag: 'dele', gruppe: 'Forstyring', navn: 'Stik', def: 'Magneterne får strøm gennem stikket fra en forstærker uden for ventilen.' },
     { id: 'pr_trykolie', lag: 'tryk', navn: 'Trykolie', def: 'Olien fra pumpen kommer ind i P og går ud i A eller B alt efter, hvilken vej hovedspolen er flyttet.' },
@@ -133,8 +133,8 @@ export const proportionalventil: Komponent = {
     for (const [k0, k1] of kamre) hak.push([k0, yb1], [k0, yb1 + 6], [k1, yb1 + 6], [k1, yb1]);
     hak.push([xb, yb1]);
     // Kanalerne fra forstyreventilen til spolens ender: to skrå boringer
-    const kV = { top: [117.5, 122.5], ende: [49, 55] };
-    const kH = { top: [142.5, 147.5], ende: [49, 55] };
+    const kV = { top: [110.5, 115.5], ende: [49, 55] };
+    const kH = { top: [130.5, 135.5], ende: [49, 55] };
     plade([...hak, [xb, kH.ende[0]], [kH.top[0], H_HOVED], [kV.top[1], H_HOVED], [xa, kV.ende[0]]], -R_BOR, 0, hus);
     plade([[xa, kV.ende[1]], [kV.top[0], H_HOVED], [xa, H_HOVED]], -R_BOR, 0, hus);
     plade([[xb, kH.ende[1]], [xb, H_HOVED], [kH.top[1], H_HOVED]], -R_BOR, 0, hus);
@@ -143,7 +143,9 @@ export const proportionalventil: Komponent = {
     kasse(xa, xb, 0, H_HOVED, -35, -R_BOR, husMørk); // bagdelen
     // Dækslerne: fjederkammeret til venstre og trykkammeret til højre
     const hovedAkse = xAkse(Y_AKSE);
-    dr(hovedAkse, [[6, 0], [6, 30], [xa, 30], [xa, 18], [16, 18], [16, 0]], hus);
+    dr(hovedAkse, [[6, 4], [6, 30], [xa, 30], [xa, 18], [10, 18], [10, 4]], hus);
+    dr(hovedAkse, [[18, 14], [18, 18], [20, 18], [20, 14]], hus); // skulderen for venstre skive
+    dr(hovedAkse, [[76, 14], [76, 18], [78, 18], [78, 14]], hus); // skulderen for højre skive
     dr(hovedAkse, [[0, 0], [0, 12], [6, 12], [6, 0]], husMørk);
     dr(hovedAkse, [[xb, 20], [xb, 30], [240, 30], [240, 0], [226, 0], [226, 12], [200, 12], [200, 20]], hus);
     dr(hovedAkse, [[240, 0], [240, 14], [L_HOVED, 14], [L_HOVED, 0]], husMørk);
@@ -152,6 +154,7 @@ export const proportionalventil: Komponent = {
     hovedAkse.add(spole);
     dr(spole, [[76, 0], [76, 5], [84, 5], [84, 10.8], [92, 10.8], [92, 6], [109, 6], [109, 10.8], [121, 10.8], [121, 6], [146, 6], [146, 10.8], [158, 10.8], [158, 6], [178, 6], [178, 10.8], [190, 10.8], [190, 5], [196, 5], [196, 0]], stål);
     dr(spole, [[16, 0], [16, 3], [76, 3], [76, 0]], stål); // fjederstangen
+    dr(spole, [[16, 0], [16, 6], [19.5, 6], [19.5, 0]], stål); // møtrikken, der trækker venstre skive med
     const skiveV = new T.Group();
     const skiveH = new T.Group();
     hovedAkse.add(skiveV, skiveH);
@@ -162,7 +165,7 @@ export const proportionalventil: Komponent = {
     hovedAkse.add(fjederG);
 
     // Forstyreventilen ovenpå: snitplader om styrespolens boring og en bagdel
-    const [fa, fb] = [103, 163];
+    const [fa, fb] = [103, 2 * MIDT - 103];
     plade([[fa, Y_FOR + 4], [fb, Y_FOR + 4], [fb, 140], [fa, 140]], -4, 0, forHus);
     plade([[fa, H_HOVED], [kV.top[0], H_HOVED], [kV.top[0], Y_FOR - 4], [fa, Y_FOR - 4]], -4, 0, forHus);
     plade([[kV.top[1], H_HOVED], [kH.top[0], H_HOVED], [kH.top[0], Y_FOR - 4], [kV.top[1], Y_FOR - 4]], -4, 0, forHus);
@@ -171,7 +174,7 @@ export const proportionalventil: Komponent = {
     const forAkse = xAkse(Y_FOR);
     const styrespole = new T.Group();
     forAkse.add(styrespole);
-    dr(styrespole, [[106, 0], [106, 3.9], [112, 3.9], [112, 2.5], [128, 2.5], [128, 3.9], [138, 3.9], [138, 2.5], [154, 2.5], [154, 3.9], [160, 3.9], [160, 0]], stål);
+    dr(styrespole, [[106, 0], [106, 3.9], [112, 3.9], [112, 2.5], [118, 2.5], [118, 3.9], [128, 3.9], [128, 2.5], [134, 2.5], [134, 3.9], [140, 3.9], [140, 0]], stål);
     // Magneterne: "b" til venstre og "a" til højre, hver med hus, spole, anker, trykstift og nødbetjening
     const xV = MIDT - L_FOR / 2;
     const ankre_: THREE.Group[] = [];
@@ -192,8 +195,8 @@ export const proportionalventil: Komponent = {
       ankre_.push(anker);
       ring(xV, 30, 0, 10, husMørk);
       const yStik = Y_FOR + 21;
-      const stik = new T.Mesh(new T.BoxGeometry(mm(30), mm(H_ALT - 4 - yStik), mm(30)), stikMat);
-      stik.position.set(mm(x(62)), mm((yStik + H_ALT - 4) / 2), 0);
+      const stik = new T.Mesh(new T.BoxGeometry(mm(30), mm(H_ALT - yStik), mm(30)), stikMat);
+      stik.position.set(mm(x(62)), mm((yStik + H_ALT) / 2), 0);
       g.add(stik);
     }
 
@@ -210,8 +213,8 @@ export const proportionalventil: Komponent = {
     const bt = bånd([[kB, -45], [kB, 10], [kB, yS], [(kB + kT1) / 2, yS], [kT1, yS], [kT1, 10], [kT1, -45]], TRYKFARVER.midt, TRYKFARVER.lav);
     const pb = bånd([[kP, -45], [kP, 10], [kP, yS], [(kP + kB) / 2, yS], [kB, yS], [kB, 10], [kB, -45]], TRYKFARVER.høj, TRYKFARVER.midt);
     const at = bånd([[kA, -45], [kA, 10], [kA, yS], [(kA + kT) / 2, yS], [kT, yS], [kT, 10], [kT, -45]], TRYKFARVER.midt, TRYKFARVER.lav);
-    const styreH = bånd([[145, Y_FOR], [145, 95], [145, H_HOVED], [166, 70], [xb, 52], [195, 45], [210, Y_AKSE]], TRYKFARVER.høj, TRYKFARVER.midt);
-    const styreV = bånd([[120, Y_FOR], [120, 95], [120, H_HOVED], [100, 70], [xa, 52], [70, 45], [50, Y_AKSE]], TRYKFARVER.høj, TRYKFARVER.midt);
+    const styreH = bånd([[133, Y_FOR], [133, 95], [133, H_HOVED], [160, 70], [xb, 52], [195, 45], [210, Y_AKSE]], TRYKFARVER.høj, TRYKFARVER.midt);
+    const styreV = bånd([[113, Y_FOR], [113, 95], [113, H_HOVED], [95, 70], [xa, 52], [70, 45], [50, Y_AKSE]], TRYKFARVER.høj, TRYKFARVER.midt);
     const strømLag = new T.Group();
     for (const b of [pa, bt, pb, at, styreH, styreV]) strømLag.add(b.gruppe);
     g.add(strømLag);
@@ -245,7 +248,7 @@ export const proportionalventil: Komponent = {
     return {
       gruppe,
       ankre: {
-        pr_hus: p(90, 72),
+        pr_hus: p(88, 78),
         pr_hovedspole: p(kA, Y_AKSE + 10),
         pr_fjeder: p(48, Y_AKSE + 12),
         pr_trykkammer: p(213, Y_AKSE + 12),
@@ -257,10 +260,10 @@ export const proportionalventil: Komponent = {
         pr_stik: p(62, Y_FOR + 50),
         pr_trykolie: p(kP, -40, 3),
         pr_returolie: p(kT1, -40, 3),
-        pr_styreolie: p(166, 70, 3),
+        pr_styreolie: p(160, 70, 3),
         pr_signal: p(2 * MIDT - 62, Y_FOR + 58),
         pr_flow: p(kA, -28, 3),
-        pr_hysterese: p(MIDT, 150),
+        pr_hysterese: p(MIDT, 140),
       },
       lagObjekter: { tryk: [strømLag] },
       kamera: { position: [3.0, 3.8, 10.8], mål: [0, 2.1, 0] },
