@@ -22,6 +22,7 @@ const R_BOR = 20;
 const KILE_B = 12;
 const KILE_T1 = 5; // notdybden i akslen
 const KILE_T2 = 3.3; // notdybden i navet
+const KILE_H = 8; // pasfederens højde
 const N_KLO = 4; // kløer på hvert nav
 const β = (12 * Math.PI) / 180; // kløens halve vinkelbredde
 const γ = Math.PI / 8 - β; // stjernetandens halve vinkelbredde; de ligger an mod hinanden
@@ -69,12 +70,12 @@ export const elastiskkobling: Komponent = {
     { id: 'ek_kloer', lag: 'dele', gruppe: 'Kobling', navn: 'Kløer', def: 'Kløerne fra de to nav sidder skiftevis rundt om. Momentet går fra kløerne på det ene nav gennem stjernens tænder til kløerne på det andet.' },
     { id: 'ek_stjerne', lag: 'dele', gruppe: 'Kobling', navn: 'Elastomerstjerne', def: 'Stjernen af polyuretan sidder i spænd mellem kløerne, så koblingen er uden slør. Den giver lidt efter, når momentet ændrer sig, og dæmper stød og svingninger.' },
     { id: 'ek_midterring', lag: 'dele', gruppe: 'Kobling', navn: 'Midterring', def: 'Tænderne holdes inderst af en ring, så de ikke bøjes ind eller ud ved store hastigheder og accelerationer.' },
-    { id: 'ek_spalte', lag: 'dele', gruppe: 'Kobling', navn: 'Spalte', def: 'Mellem stjernen og navene er der en lille spalte. Overholdes afstanden, kan koblingen optage forskydninger, og akslerne er elektrisk isoleret fra hinanden.' },
+    { id: 'ek_spalte', lag: 'dele', gruppe: 'Kobling', navn: 'Spalte', def: 'Mellem stjernen og navene er der en lille spalte. Overholdes spalten, er akslerne elektrisk isoleret fra hinanden, og overholdes afstanden mellem navene, kan koblingen optage forskydninger.' },
     { id: 'ek_aksel', lag: 'dele', gruppe: 'Kobling', navn: 'Aksler', def: 'Akslerne stikkes ind i navene til den anbefalede dybde, så de ikke når ind til stjernen.' },
     { id: 'ek_pasfeder', lag: 'dele', gruppe: 'Kobling', navn: 'Pasfeder', def: 'En pasfeder i noten i aksel og nav overfører momentet. En pinolskrue over den holder navet fast på akslen.' },
     { id: 'ek_moment', lag: 'effekt', navn: 'Drejningsmoment', symbol: 'T_KN', enhed: 'Nm', def: 'Det moment, koblingen kan overføre hele tiden. Det afhænger af størrelsen og stjernens hårdhed.' },
     { id: 'ek_forskydning', lag: 'effekt', navn: 'Forskydning', symbol: 'ΔK', enhed: 'mm', def: 'Koblingen tåler, at akslerne er lidt forskudt på langs, på tværs og i vinkel. Jo hårdere stjerne, jo mindre forskydning på tværs tåles.' },
-    { id: 'ek_daempning', lag: 'effekt', navn: 'Dæmpning', def: 'Stjernen er torsionselastisk: den trykkes lidt sammen under moment og tager toppen af stød og drejningssvingninger.' },
+    { id: 'ek_daempning', lag: 'effekt', navn: 'Dæmpning', def: 'Stjernen er torsionselastisk: den giver lidt efter under moment og tager toppen af stød og drejningssvingninger. Kataloget angiver dens stivhed og dæmpning.' },
     { id: 'ek_haardhed', lag: 'effekt', navn: 'Hårdhed', enhed: 'Shore', def: 'Stjernen fås i flere hårdheder. En blødere stjerne dæmper mere, en hårdere er stivere og kan overføre større moment.' },
   ],
   byg(T): Model {
@@ -108,8 +109,8 @@ export const elastiskkobling: Komponent = {
     };
     const yt = R_BOR - KILE_T1;
     const akselForm = new T.Shape([...bue(R_BOR, Math.PI / 2 + φn, Math.PI / 2 - φn + 2 * Math.PI, 72), new T.Vector2(mm(KILE_B / 2), mm(yt)), new T.Vector2(mm(-KILE_B / 2), mm(yt))]);
-    const kileForm = new T.Shape([new T.Vector2(mm(-KILE_B / 2), mm(yt)), new T.Vector2(mm(KILE_B / 2), mm(yt)), new T.Vector2(mm(KILE_B / 2), mm(R_BOR + KILE_T2)), new T.Vector2(mm(-KILE_B / 2), mm(R_BOR + KILE_T2))]);
-    const kloForm = (φ: number) => new T.Shape([...bue(DH_I / 2 + 0.5, φ - β, φ + β, 8), ...bue(DH / 2, φ + β, φ - β, 12)]);
+    const kileForm = new T.Shape([new T.Vector2(mm(-KILE_B / 2), mm(yt)), new T.Vector2(mm(KILE_B / 2), mm(yt)), new T.Vector2(mm(KILE_B / 2), mm(yt + KILE_H)), new T.Vector2(mm(-KILE_B / 2), mm(yt + KILE_H))]);
+    const kloForm = (φ: number) => new T.Shape([...bue(DH_I / 2, φ - β, φ + β, 8), ...bue(DH / 2, φ + β, φ - β, 12)]);
 
     // De to halvdele: nav med kløer, aksel og pasfeder. Under moment drejer de en smule i forhold til hinanden.
     const xk = E / 2; // kløernes fod
