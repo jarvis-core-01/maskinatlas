@@ -1,0 +1,255 @@
+// Pitotrør (prandtlrør) Dwyer serie 160, model 160-12, tegnet efter Dwyers katalogside for serie 160 og bulletin H-11
+// "Series 160 Stainless Steel Pitot Tubes, Specifications - Installation and Operating Instructions" (rev. 8): tegningen
+// (rørets diameter, spidsbenets længde, de otte statiske huller, deres diameter og afstand fra spidsen, totaltrykhullet,
+// tilslutningernes diameter og placering), modeltabellen (indstikslængde) og bulletinens tekst (kanalens mindste
+// diameter, lige stykker før og efter, traversering, omregning til hastighed med rettelse for densitet, koefficient på
+// en). Inderrøret, bøjningen og spidsens form er antaget; kanalen og differenstrykmåleren er tegnet for at vise målingen.
+// x er kanalens akse med strømmen mod +x, y er op med y = 0 i kanalens akse, og forsiden (z > 0) er skåret væk.
+import type * as THREE from 'three';
+import { drej, strømbånd, TRYKFARVER, type Kile } from './dele';
+import type { Komponent, Model } from './typer';
+
+const TOMME = 25.4;
+// Fra tegningen og modeltabellen (160-12). Mål i mm.
+const D_RØR = (5 / 16) * TOMME; // rørets diameter
+const L_BEN = 5 * TOMME; // spidsbenet fra skaftets akse til spidsen
+const X_STATISK = (2 + 41 / 64) * TOMME; // de statiske huller fra spidsen
+const D_STATISK = 0.04 * TOMME;
+const N_STATISK = 8;
+const D_TOTAL = (1 / 8) * TOMME; // totaltrykhullet i spidsen
+const D_TILSLUTNING = (1 / 4) * TOMME;
+const A_STATISK = (2 + 5 / 8) * TOMME; // den statiske tilslutning fra enden
+const L_INDSTIK = (12 + 5 / 8) * TOMME;
+// Fra bulletinen: kanalens diameter mindst tredive gange rørets
+const R_KANAL = 150;
+// Antaget
+const R_BØJ = 20;
+const R_YD = D_RØR / 2;
+const R_IND = D_TOTAL / 2; // inderrøret har samme diameter som hullet
+const T_VÆG = 0.5;
+const Y_TOP = L_INDSTIK + 52; // skaftets ende med tilslutningerne
+const X_SPIDS = -L_BEN;
+
+export const pitotroer: Komponent = {
+  id: 'pitotroer',
+  titel: 'Pitotrør',
+  beskrivelse: 'Pitotrør stukket ind i en luftkanal med spidsen mod strømmen, skåret op på langs. Hullet i spidsen måler totaltrykket, hvor luften bremses helt op, og en ring af små huller på siden måler det statiske tryk. De to tryk føres op gennem hvert sit rør i det dobbelte rør til en differenstrykmåler, der viser det dynamiske tryk. Af det findes lufthastigheden.',
+  fag: 'Centrifugalpumper',
+  kilde: {
+    titel: 'Series 160 Stainless Steel Pitot Tube (katalogside) og Specifications - Installation and Operating Instructions (Bulletin H-11)',
+    udgiver: 'Dwyer Instruments (kopi hos Tecnológico de Costa Rica)',
+    udgave: 'Katalogside 204 og Bulletin H-11, Rev. 8',
+    url: 'https://www.tec.ac.cr/sites/default/files/media/doc/pitot_dwyer_160.pdf',
+    model: '160-12',
+    maal: [
+      'Rørets diameter, spidsbenets længde, de statiske hullers antal, diameter og afstand fra spidsen, totaltrykhullets diameter og tilslutningernes diameter og placering (katalogsidens tegning)',
+      'Indstikslængden for modellen (modeltabellen)',
+      'Kanalens mindste diameter i forhold til rørets, de lige stykker før og efter røret, traversering og omregning til hastighed med rettelse for densitet (bulletinen)',
+      'Rustfrit stål, dybdemærker på skaftet, koefficient på en og den statiske tilslutning parallelt med røret (katalogsiden)',
+    ],
+    antaget: [
+      'Inderrørets mål, bøjningens radius og spidsens form er antaget efter tegningen',
+      'Kanalen og differenstrykmåleren er tegnet for at vise målingen; kanalens størrelse følger bulletinens krav, resten er antaget',
+      'Strømmen er vist forenklet',
+    ],
+    stykliste: 'Katalogsidens tegning og bulletinen',
+    bilag: [
+      {
+        titel: 'Series 160 Stainless Steel Pitot Tubes, Specifications - Installation and Operating Instructions',
+        udgiver: 'Dwyer Instruments',
+        udgave: 'Bulletin H-11, Rev. 8',
+        url: 'https://assets.dwyeromega.com/manuals-do/160_Instruction_Manual.pdf',
+        brugtTil: 'Bulletinens tekst fra producentens egen kopi',
+      },
+    ],
+  },
+  dele: [
+    { navn: 'Spids med totaltrykhul', label: 'pt_spids' },
+    { navn: 'Statiske trykhuller', label: 'pt_huller' },
+    { navn: 'Inderrør til totaltryk', label: 'pt_inderroer' },
+    { navn: 'Yderrør til statisk tryk', label: 'pt_yderroer' },
+    { navn: 'Tilslutninger', label: 'pt_tilslutning' },
+    { navn: 'Dybdemærker', label: 'pt_maerker' },
+    { navn: 'Luftkanal', label: 'pt_kanal' },
+    { navn: 'Differenstrykmåler', label: 'pt_maaler' },
+  ],
+  labels: [
+    { id: 'pt_spids', lag: 'dele', gruppe: 'Pitotrør', navn: 'Spids', def: 'Spidsen peger mod strømmen. Luften bremses helt op ved hullet i spidsen, så her måles totaltrykket.' },
+    { id: 'pt_huller', lag: 'dele', gruppe: 'Pitotrør', navn: 'Statiske huller', def: 'Otte små huller rundt om røret et stykke bag spidsen. Luften strømmer forbi dem, så de måler det statiske tryk.' },
+    { id: 'pt_inderroer', lag: 'dele', gruppe: 'Pitotrør', navn: 'Inderrør', def: 'Det inderste rør fører totaltrykket fra spidsen op til tilslutningen i skaftets ende.' },
+    { id: 'pt_yderroer', lag: 'dele', gruppe: 'Pitotrør', navn: 'Yderrør', def: 'Rummet mellem inder- og yderrøret fører det statiske tryk op til tilslutningen på siden. Røret er af rustfrit stål.' },
+    { id: 'pt_tilslutning', lag: 'dele', gruppe: 'Pitotrør', navn: 'Tilslutninger', def: 'Totaltrykket tages ud i enden og det statiske tryk fra siden, og de forbindes til hver sin side af måleren.' },
+    { id: 'pt_maerker', lag: 'dele', gruppe: 'Pitotrør', navn: 'Dybdemærker', def: 'Mærkerne på skaftet viser, hvor langt røret er stukket ind, når kanalen måles igennem punkt for punkt.' },
+    { id: 'pt_kanal', lag: 'dele', gruppe: 'Pitotrør', navn: 'Kanal', def: 'Røret stikkes ind gennem kanalens side med spidsen mod strømmen. Kanalen skal være meget større end røret og lige et godt stykke før og efter.' },
+    { id: 'pt_maaler', lag: 'dele', gruppe: 'Pitotrør', navn: 'Differenstrykmåler', def: 'Måleren viser forskellen mellem totaltryk og statisk tryk, altså det dynamiske tryk. Her er det vist som en U-rørsmanometer.' },
+    { id: 'pt_totaltryk', lag: 'tryk', navn: 'Totaltryk', symbol: 'p_t', enhed: 'Pa', def: 'Summen af det statiske og det dynamiske tryk. Det måles, hvor luften bremses helt op.' },
+    { id: 'pt_statisk', lag: 'tryk', navn: 'Statisk tryk', symbol: 'p_s', enhed: 'Pa', def: 'Trykket i luften, som virker lige meget i alle retninger, også på kanalens vægge.' },
+    { id: 'pt_dynamisk', lag: 'tryk', navn: 'Dynamisk tryk', symbol: 'p_d', enhed: 'Pa', def: 'Forskellen mellem totaltryk og statisk tryk. Det vokser med kvadratet på hastigheden.' },
+    { id: 'pt_hastighed', lag: 'effekt', navn: 'Lufthastighed', symbol: 'v', enhed: 'm/s', def: 'Hastigheden findes af det dynamiske tryk og luftens densitet. Røret har koefficienten en, så der skal ikke rettes for det.' },
+    { id: 'pt_densitet', lag: 'effekt', navn: 'Densitet', symbol: 'ρ', enhed: 'kg/m³', def: 'Luftens densitet afhænger af temperaturen og barometerstanden, og den skal rettes for dem.' },
+    { id: 'pt_traversering', lag: 'effekt', navn: 'Traversering', def: 'For at finde middelhastigheden måles i flere punkter hen over kanalen, og hastighederne midles.' },
+  ],
+  byg(T): Model {
+    const mm = (x: number) => x / 66; // 1 enhed = 66 mm
+    const snit = [new T.Plane(new T.Vector3(0, 0, -1), 0)];
+    const std = (farve: number, metal = 0.5, ru = 0.4, klip = true, ekstra: THREE.MeshStandardMaterialParameters = {}) =>
+      new T.MeshStandardMaterial({ color: farve, metalness: metal, roughness: ru, side: T.DoubleSide, clippingPlanes: klip ? snit : [], ...ekstra });
+    const rustfri = std(0xc8ced6, 0.7, 0.3);
+    const inder = std(0xa9b1ba, 0.6, 0.35);
+    const mørk = std(0x30343a, 0.3, 0.6);
+    const kanalMat = std(0x9aa6b2, 0.3, 0.6);
+    const glas = std(0xd9ecf7, 0.1, 0.1, false, { transparent: true, opacity: 0.4 });
+    const væske = std(0x2f6fe0, 0.1, 0.3, false);
+    const slange = std(0x3a3f45, 0.1, 0.7, false);
+    const gruppe = new T.Group();
+    const XKILE: Kile = [Math.PI / 2, (3 * Math.PI) / 2];
+    const YKILE: Kile = [Math.PI, 2 * Math.PI];
+    const xAkse = (y: number) => {
+      const a = new T.Group();
+      a.rotation.y = Math.PI / 2;
+      a.position.y = mm(y);
+      gruppe.add(a);
+      return a;
+    };
+    const yAkse = (x: number) => {
+      const a = new T.Group();
+      a.rotation.x = -Math.PI / 2;
+      a.position.x = mm(x);
+      gruppe.add(a);
+      return a;
+    };
+    const dr = (far: THREE.Object3D, pkt: [number, number][], mat: THREE.Material, kile: Kile) =>
+      far.add(drej(T, pkt.map(([a, r]) => [mm(r), mm(a)] as [number, number]), mat, { kile, segmenter: 48 }));
+    const ring = (far: THREE.Object3D, a0: number, a1: number, r0: number, r1: number, mat: THREE.Material, kile: Kile) =>
+      dr(far, [[a0, r0], [a0, r1], [a1, r1], [a1, r0]], mat, kile);
+
+    // Kanalen (halvdelen bagved)
+    const kanal = xAkse(0);
+    ring(kanal, -300, 250, R_KANAL, R_KANAL + 6, kanalMat, XKILE);
+    // Spidsbenet: yderrøret med den afrundede spids og inderrøret; skaftet op gennem kanalvæggen
+    const ben = xAkse(0);
+    const xn = X_SPIDS + 12; // hvor spidsen begynder at runde af
+    dr(ben, [[xn, R_YD - T_VÆG], [xn, R_YD], [-R_BØJ, R_YD], [-R_BØJ, R_YD - T_VÆG]], rustfri, XKILE);
+    const næse: [number, number][] = [];
+    for (let i = 0; i <= 10; i++) {
+      const f = i / 10;
+      næse.push([xn - 12 * Math.sin((f * Math.PI) / 2), R_IND + (R_YD - R_IND) * Math.cos((f * Math.PI) / 2)]);
+    }
+    dr(ben, [...næse, [X_SPIDS, R_IND - T_VÆG / 2], [xn, R_IND - T_VÆG / 2]], rustfri, XKILE);
+    ring(ben, X_SPIDS + 0.5, -R_BØJ, R_IND - T_VÆG / 2, R_IND, inder, XKILE);
+    // De otte statiske huller som mørke prikker i yderrøret
+    const xh = X_SPIDS + X_STATISK;
+    for (let k = 0; k < N_STATISK; k++) {
+      const φ = (2 * Math.PI * k) / N_STATISK;
+      const z = R_YD * Math.sin(φ);
+      if (z > 0.01) continue; // de forreste er skåret væk
+      const hul = new T.Mesh(new T.CylinderGeometry(mm(D_STATISK / 2), mm(D_STATISK / 2), mm(T_VÆG + 0.2), 8), mørk);
+      hul.position.set(mm(xh), mm(R_YD * Math.cos(φ)), mm(z));
+      hul.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(0, Math.cos(φ), Math.sin(φ)));
+      gruppe.add(hul);
+    }
+    // Bøjningen (ydre og indre rør)
+    for (const [r, mat] of [[R_YD, rustfri], [R_IND, inder]] as [number, THREE.Material][]) {
+      const bøj = new T.Mesh(new T.TorusGeometry(mm(R_BØJ), mm(r), 10, 16, Math.PI / 2), mat);
+      bøj.rotation.z = Math.PI;
+      bøj.position.set(mm(-R_BØJ), mm(R_BØJ), 0);
+      bøj.userData.åben = true;
+      gruppe.add(bøj);
+    }
+    const skaft = yAkse(0);
+    ring(skaft, R_BØJ, Y_TOP, R_YD - T_VÆG, R_YD, rustfri, YKILE);
+    ring(skaft, R_BØJ, Y_TOP + 13, R_IND - T_VÆG / 2, R_IND, inder, YKILE);
+    ring(skaft, Y_TOP, Y_TOP + 13, R_IND, D_TILSLUTNING / 2, rustfri, YKILE); // totaltrykstilslutningen
+    ring(skaft, Y_TOP - 1, Y_TOP, R_IND, R_YD, rustfri, YKILE); // endeprop om inderrøret
+    for (let y = R_KANAL + 20; y < Y_TOP - 30; y += TOMME) ring(skaft, y, y + 1.2, R_YD, R_YD + 0.15, mørk, YKILE);
+    // Den statiske tilslutning på siden
+    const yS = Y_TOP - A_STATISK;
+    const sideTilsl = xAkse(yS);
+    ring(sideTilsl, R_YD - 0.5, R_YD + 18, D_TILSLUTNING / 2 - T_VÆG, D_TILSLUTNING / 2, rustfri, XKILE);
+
+    // Differenstrykmåleren: U-rør med væske, forbundet med slanger
+    const xV = 130;
+    const xH = 175;
+    const yBund = 120;
+    const yGlas = 330;
+    const Δh = 40;
+    const yNiveau = 220;
+    for (const x of [xV, xH]) {
+      const rør = new T.Mesh(new T.CylinderGeometry(mm(6), mm(6), mm(yGlas - yBund), 16, 1, true), glas);
+      rør.position.set(mm(x), mm((yGlas + yBund) / 2), mm(-40));
+      gruppe.add(rør);
+    }
+    const bue = new T.Mesh(new T.TorusGeometry(mm((xH - xV) / 2), mm(6), 10, 20, Math.PI), glas);
+    bue.rotation.z = Math.PI;
+    bue.position.set(mm((xV + xH) / 2), mm(yBund), mm(-40));
+    gruppe.add(bue);
+    const søjle = (x: number, yTop: number) => {
+      const me = new T.Mesh(new T.CylinderGeometry(mm(5), mm(5), mm(yTop - yBund), 14), væske);
+      me.position.set(mm(x), mm((yTop + yBund) / 2), mm(-40));
+      gruppe.add(me);
+    };
+    søjle(xV, yNiveau - Δh / 2); // totaltrykket presser væsken ned på venstre side
+    søjle(xH, yNiveau + Δh / 2);
+    const bundVæske = new T.Mesh(new T.TorusGeometry(mm((xH - xV) / 2), mm(5), 10, 20, Math.PI), væske);
+    bundVæske.rotation.z = Math.PI;
+    bundVæske.position.copy(bue.position);
+    gruppe.add(bundVæske);
+    const P3 = (pkt: number[][]) => pkt.map(([x, y, z]) => new T.Vector3(mm(x), mm(y), mm(z)));
+    for (const vej of [
+      [[0, Y_TOP + 13, 0], [0, Y_TOP + 45, -10], [60, Y_TOP + 50, -30], [xV, yGlas + 30, -40], [xV, yGlas, -40]],
+      [[R_YD + 18, yS, 0], [60, yS + 5, -15], [xH - 10, yS + 20, -35], [xH, yGlas + 20, -40], [xH, yGlas, -40]],
+    ]) {
+      gruppe.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(P3(vej)), 40, mm(3.5), 8, false), slange));
+    }
+
+    // Strømmene (laget "tryk"): luften i kanalen, opbremsningen ved spidsen og trykkene op gennem rørene
+    const P = (pkt: number[][]) => pkt.map(([x, y, z]) => [mm(x), mm(y), mm(z)] as [number, number, number]);
+    const luft = strømbånd(
+      T,
+      [
+        P([[-300, 0, 6], [-200, 0, 6], [X_SPIDS - 25, 0, 6], [X_SPIDS - 2, 0, 6]]),
+        ...[14, -14, 30, -30].map((y) => P([[-300, y, 6], [X_SPIDS - 30, y, 6], [X_SPIDS + 5, y * 1.15 + Math.sign(y) * 3, 6], [X_SPIDS + 60, y * 1.05, 6], [0, y, 6], [240, y, 6]])),
+        ...[70, -70, 115, -115].map((y) => P([[-300, y, 6], [240, y, 6]])),
+      ],
+      { start: TRYKFARVER.lav, midt: TRYKFARVER.midt, slut: TRYKFARVER.lav, radius: mm(2.5), fart: 0.3, antal: 9, opacitet: 0.75 },
+    );
+    const total = strømbånd(T, [P([[X_SPIDS + 1, 0, 1], [-R_BØJ - 5, 0, 1], [-R_BØJ * 0.3, R_BØJ * 0.7, 1], [0, R_BØJ + 5, 1], [0, Y_TOP, 1], [0, Y_TOP + 13, 1]])], {
+      start: TRYKFARVER.høj, slut: TRYKFARVER.høj, radius: mm(0.9), fart: 0.2, antal: 6, opacitet: 0.95,
+    });
+    const statisk = strømbånd(T, [P([[xh, R_YD, 1], [xh + 4, (R_YD + R_IND) / 2, 1], [-R_BØJ - 5, (R_YD + R_IND) / 2, 1], [-R_BØJ * 0.25, R_BØJ * 0.65, 1], [(R_YD + R_IND) / 2, R_BØJ + 5, 1], [(R_YD + R_IND) / 2, yS, 1], [R_YD + 18, yS, 1]])], {
+      start: TRYKFARVER.midt, slut: TRYKFARVER.lav, radius: mm(0.9), fart: 0.2, antal: 6, opacitet: 0.95,
+    });
+    const strømLag = new T.Group();
+    strømLag.add(luft.gruppe, total.gruppe, statisk.gruppe);
+    gruppe.add(strømLag);
+
+    const p = (x: number, y: number, z = 0) => new T.Vector3(mm(x), mm(y), mm(z));
+    return {
+      gruppe,
+      ankre: {
+        pt_spids: p(X_SPIDS, 0),
+        pt_huller: p(xh, R_YD, -1),
+        pt_inderroer: p(0, 200, 0),
+        pt_yderroer: p(-60, -R_YD),
+        pt_tilslutning: p(R_YD + 18, yS),
+        pt_maerker: p(0, R_KANAL + 20 + 3 * TOMME, -R_YD),
+        pt_kanal: p(-200, R_KANAL + 6, 0),
+        pt_maaler: p(xH, yGlas, -40),
+        pt_totaltryk: p(0, Y_TOP + 13, 1),
+        pt_statisk: p(-60, (R_YD + R_IND) / 2, 1),
+        pt_dynamisk: p((xV + xH) / 2, yNiveau, -40),
+        pt_hastighed: p(-200, 70, 6),
+        pt_densitet: p(-200, -115, 6),
+        pt_traversering: p(0, R_KANAL + 20, -R_YD),
+      },
+      lagObjekter: { tryk: [strømLag] },
+      kamera: { position: [1.4, 2.4, 13.2], mål: [-0.3, 1.0, 0] },
+      opdater(t) {
+        luft.opdater(t);
+        total.opdater(t);
+        statisk.opdater(t);
+      },
+      enhedPrMm: mm(1),
+    };
+  },
+};
