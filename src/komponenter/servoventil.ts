@@ -68,7 +68,8 @@ export const servoventil: Komponent = {
       'Lukket midterstilling med fire veje, tør momentmotor, intern eller ekstern forstyring og viklinger i serie eller parallelt (tekniske data)',
     ],
     antaget: [
-      'Boringen, rillerne, kanalerne, spolens kolber, dyserne og momentmotorens indre mål er antaget efter snittegningen, og forstyringskanalerne er lagt ind i snittet',
+      'Boringen, rillerne, kanalerne, spolens kolber, dyserne, momentmotorens indre mål og filterdækslets placering er antaget efter tegningerne, og forstyringskanalerne er lagt ind i snittet',
+      'Porten X og de forreste skruer ligger uden for snittet og er ikke tegnet',
       'Portene P og T ligger uden for snittet: forsyningen fra P går bag snittet og returen til T foran det',
       'Magneten er ikke tegnet, som på producentens snittegning, og spolens og prelpladens udsving er vist større end i virkeligheden',
       'Dækslets og stikkets form er forenklet',
@@ -89,7 +90,6 @@ export const servoventil: Komponent = {
     { navn: 'Bøjerør', label: 'sv_boejeroer' },
     { navn: 'Prelplade', label: 'sv_prelplade' },
     { navn: 'Dyser', label: 'sv_dyser' },
-    { navn: 'Stik', label: 'sv_stik' },
   ],
   labels: [
     { id: 'sv_hus', lag: 'dele', gruppe: 'Hovedtrin', navn: 'Ventilhus', def: 'Huset har boringen til bøsningen med en rille for hver port, kanalerne til forstyringen og et filter for forstyringsolien.' },
@@ -99,16 +99,15 @@ export const servoventil: Komponent = {
     { id: 'sv_endekamre', lag: 'dele', gruppe: 'Hovedtrin', navn: 'Endekamre', def: 'Kamrene ved spolens ender får trykket bag hver sin dyse. Forskellen mellem de to tryk skubber spolen.' },
     { id: 'sv_porte', lag: 'dele', gruppe: 'Hovedtrin', navn: 'Porte', def: 'P er tryk fra pumpen, A og B går til cylinderen eller motoren, og T går til tanken. X bruges, når forstyringen skal have olie udefra. Hulmønstret følger en ISO-standard.' },
     { id: 'sv_indloebsdyser', lag: 'dele', gruppe: 'Hovedtrin', navn: 'Indløbsdyser', def: 'Forstyringsolien kommer fra P gennem et filter og en fast dyse til hver side. Trykket bag den faste dyse afhænger af, hvor tæt prelpladen er på dysen ved den.' },
-    { id: 'sv_viklinger', lag: 'dele', gruppe: 'Momentmotor', navn: 'Viklinger', def: 'To viklinger om ankeret, en på hver side af bøjerøret. Strømmen i dem magnetiserer ankeret, så det drejer en smule mellem polskoene.' },
+    { id: 'sv_viklinger', lag: 'dele', gruppe: 'Momentmotor', navn: 'Viklinger', def: 'To viklinger om ankeret, en på hver side af bøjerøret. Strømmen i dem magnetiserer ankeret, så det drejer en smule mellem polskoene. De får strøm gennem et stik på siden af dækslet og kan kobles i serie, parallelt eller hver for sig.' },
     { id: 'sv_anker', lag: 'dele', gruppe: 'Momentmotor', navn: 'Anker', def: 'Ankeret sidder i luftspalterne mellem polskoene og bæres af bøjerøret. Det drejer sammen med prelpladen.' },
     { id: 'sv_polsko', lag: 'dele', gruppe: 'Momentmotor', navn: 'Polsko', def: 'Den øverste og den nederste polsko fører magnetens felt gennem luftspalterne ved ankerets ender. Magneten selv er ikke tegnet.' },
     { id: 'sv_boejeroer', lag: 'dele', gruppe: 'Momentmotor', navn: 'Bøjerør', def: 'Et tyndt rør, som ankeret og prelpladen drejer om. Det adskiller den tørre momentmotor fra olien.' },
     { id: 'sv_prelplade', lag: 'dele', gruppe: 'Momentmotor', navn: 'Prelplade', def: 'Prelpladen går ned mellem de to dyser. Drejer den mod den ene dyse, stiger trykket bag den dyse og falder bag den anden.' },
-    { id: 'sv_dyser', lag: 'dele', gruppe: 'Momentmotor', navn: 'Dyser', def: 'To dyser står over for hinanden med prelpladen imellem. Olien fra dem løber ned gennem hullet til fjederen og videre til tanken.' },
-    { id: 'sv_stik', lag: 'dele', gruppe: 'Momentmotor', navn: 'Stik', def: 'Momentmotoren får strøm gennem stikket på siden. Viklingerne kan kobles i serie, parallelt eller hver for sig.' },
+    { id: 'sv_dyser', lag: 'dele', gruppe: 'Momentmotor', navn: 'Dyser', def: 'To dyser står over for hinanden med prelpladen imellem. Jo tættere prelpladen er på en dyse, jo mere struper den, og olien fra dyserne løber til tanken.' },
     { id: 'sv_trykolie', lag: 'tryk', navn: 'Trykolie', def: 'Olien fra pumpen kommer ind i P og går gennem åbningen ved spolens kolbe ud i A eller B.' },
     { id: 'sv_returolie', lag: 'tryk', navn: 'Returolie', def: 'Olien fra den anden side af cylinderen kommer tilbage i B eller A og går gennem spolens midte til tanken.' },
-    { id: 'sv_styreolie', lag: 'tryk', navn: 'Styreolie', def: 'En lille strøm fra P gennem indløbsdyserne og ud af dyserne. Trykket mellem de to dyser på hver side virker på spolens ende.' },
+    { id: 'sv_styreolie', lag: 'tryk', navn: 'Styreolie', def: 'En lille strøm fra P gennem indløbsdyserne og ud af dyserne. Trykket mellem indløbsdysen og dysen på hver side virker på spolens ende.' },
     { id: 'sv_signal', lag: 'effekt', navn: 'Styrestrøm', symbol: 'I', enhed: 'mA', def: 'Strømmen i viklingerne bestemmer, hvor langt spolen flytter sig, og dermed åbningen.' },
     { id: 'sv_flow', lag: 'effekt', navn: 'Volumenstrøm', symbol: 'q_V', enhed: 'l/min', def: 'Ved fast trykfald over kanterne vokser strømmen med spolens udsving. Ved et andet trykfald følger den kvadratroden af trykfaldet.' },
     { id: 'sv_respons', lag: 'effekt', navn: 'Responstid', symbol: 't', enhed: 'ms', def: 'Tiden, ventilen bruger på at flytte spolen fra midten til fuldt udsving. Databladet giver den for hver størrelse, og de største ventiler er langsomst.' },
@@ -198,7 +197,8 @@ export const servoventil: Komponent = {
     // Spolen (flytter sig langs x) og kuglen på fjederens ende, der sidder i hullet midt i spolen
     const spG = new T.Group();
     spAkse.add(spG);
-    dr(spG, [[-L_SP, 0], [-L_SP, R_SP], [X_PV + W, R_SP], [X_PV + W, R_HALS], [X_A - W, R_HALS], [X_A - W, R_SP], [X_A + W, R_SP], [X_A + W, R_HALS], [X_B - W, R_HALS], [X_B - W, R_SP], [X_B + W, R_SP], [X_B + W, R_HALS], [X_PH - W, R_HALS], [X_PH - W, R_SP], [L_SP, R_SP], [L_SP, 0]], stål);
+    const rk = R_SP - 0.1; // kolberne lidt mindre end bøsningens boring
+    dr(spG, [[-L_SP, 0], [-L_SP, rk], [X_PV - W, rk], [X_PV - W, R_HALS], [X_A - W, R_HALS], [X_A - W, rk], [X_A + W, rk], [X_A + W, R_HALS], [X_B - W, R_HALS], [X_B - W, rk], [X_B + W, rk], [X_B + W, R_HALS], [X_PH + W, R_HALS], [X_PH + W, rk], [L_SP, rk], [L_SP, 0]], stål);
     const kugle = new T.Mesh(new T.SphereGeometry(mm(1), 16, 12), stål);
     gruppe.add(kugle);
 
@@ -255,10 +255,14 @@ export const servoventil: Komponent = {
     const yh = Y_SP - 2.7;
     const fraP = [[0, -22, Z_P], [0, -1, Z_P]];
     const tilT = [[0, yr], [0, 5, 6], [0, -1, Z_T], [0, -22, Z_T]];
-    const pA = bånd([...fraP, [X_PV, 4, -7], [X_PV, yr + 0.5], [X_PV, yh], [X_A, yh], [X_A, yr], [X_A, -22]], TRYKFARVER.høj, TRYKFARVER.midt);
-    const bT = bånd([[X_B, -22], [X_B, yr], [X_B, yh], [1, yh], ...tilT], TRYKFARVER.midt, TRYKFARVER.lav);
-    const pB = bånd([...fraP, [X_PH, 4, -7], [X_PH, yr + 0.5], [X_PH, yh], [X_B, yh], [X_B, yr], [X_B, -22]], TRYKFARVER.høj, TRYKFARVER.midt);
-    const aT = bånd([[X_A, -22], [X_A, yr], [X_A, yh], [-1, yh], ...tilT], TRYKFARVER.midt, TRYKFARVER.lav);
+    const aV = X_A - W + 0.5; // A-vinduets yderste del, som åbner mod P, når spolen går mod +x
+    const aI = X_A + W - 0.5; // og den inderste, som åbner mod midten, når den går mod -x
+    const bI = X_B - W + 0.5;
+    const bY = X_B + W - 0.5;
+    const pA = bånd([...fraP, [X_PV, 4, -7], [X_PV, yr + 0.5], [X_PV, yh], [aV, yh], [aV, yr], [X_A, yr - 2], [X_A, -22]], TRYKFARVER.høj, TRYKFARVER.midt);
+    const bT = bånd([[X_B, -22], [X_B, yr - 2], [bI, yr], [bI, yh], [1, yh], ...tilT], TRYKFARVER.midt, TRYKFARVER.lav);
+    const pB = bånd([...fraP, [X_PH, 4, -7], [X_PH, yr + 0.5], [X_PH, yh], [bY, yh], [bY, yr], [X_B, yr - 2], [X_B, -22]], TRYKFARVER.høj, TRYKFARVER.midt);
+    const aT = bånd([[X_A, -22], [X_A, yr - 2], [aI, yr], [aI, yh], [-1, yh], ...tilT], TRYKFARVER.midt, TRYKFARVER.lav);
     const styre = [1, -1].map((s) =>
       bånd([...fraP, [s * X_ORIFICE, 24, -6], [s * X_ORIFICE, 29.5], [s * X_ORIFICE, 33], [s * 9, 33], [s * 9, Y_DYSE], [s * (X_DYSE + 0.2), Y_DYSE], [s * 1.0, Y_SPIDS + 0.5], [s * 1.0, yr2 + 2], [s * 1.0, Y_SP + 3]], TRYKFARVER.høj, TRYKFARVER.lav, TRYKFARVER.midt, 0.7),
     );
@@ -310,7 +314,6 @@ export const servoventil: Komponent = {
         sv_boejeroer: p(2.5, 50),
         sv_prelplade: p(0.6, Y_SPIDS + 3),
         sv_dyser: p(6, Y_DYSE + 1.6),
-        sv_stik: p(0, Y_STIK + 10, -40),
         sv_trykolie: p(X_PH, yh, zb),
         sv_returolie: p(0, -12, Z_T),
         sv_styreolie: p(-20, 33, zb),
