@@ -30,7 +30,7 @@ const Y_LAGE = 230;
 export const ionbytter: Komponent = {
   id: 'ionbytter',
   titel: 'Ionbytter',
-  beskrivelse: 'Blødgøringsanlæg med ionbytter til fødevand og brugsvand, skåret op. Det hårde vand løber ned gennem harpiksen, der bytter calcium og magnesium ud med natrium, og det bløde vand går op gennem stigrøret. Når harpiksen er brugt op, skyller styreventilen den baglæns, trækker saltlage igennem, skyller den ren og fylder saltbeholderen igen. Afspilningen viser trinene efter hinanden.',
+  beskrivelse: 'Blødgøringsanlæg med ionbytter til kedelfødevand og brugsvand, skåret op. Det hårde vand løber ned gennem harpiksen, der bytter calcium og magnesium ud med natrium, og det bløde vand går op gennem stigrøret. Når harpiksen er brugt op, skyller styreventilen den baglæns, trækker saltlage igennem, skyller den ren og fylder saltbeholderen igen. Afspilningen viser trinene efter hinanden.',
   fag: 'Anlæg til energiforsyning',
   kilde: {
     titel: '5600SXT Softener System, Operation Manual (VT-11-01, VT-17-01, VT-23-01)',
@@ -45,9 +45,9 @@ export const ionbytter: Komponent = {
       'Regenereringens trin med strømningsvejene og kapacitet, saltforbrug, driftstryk og temperatur (strømningsdiagrammerne og ydelsesdatabladet)',
     ],
     antaget: [
-      'Tankens højde er sat til højden til ventilens anlæg i tabellen; harpikslagets højde er regnet ud fra harpiksmængden og tankens diameter',
+      'Tankens højde er sat til højden til ventilens anlæg i tabellen, ikke til tankens navn; harpikslagets højde er regnet ud fra harpiksmængden og tankens diameter, og lejets løft under returskyllet er antaget',
       'Styreventilens og styringens form er tegnet efter tegningerne uden indvendige mål; stemplet, tætningerne og injektoren er ikke tegnet indeni',
-      'Fordeleren, saltbrønden, saltbunken og lagens niveau er antaget; slangerne er tegnet gennemsigtige, så strømmen kan ses, og trinene er forkortet i afspilningen',
+      'Godstykkelserne, bypassens og portenes mål, fordeleren, saltbrønden, saltbunken, lagens niveau og gulvafløbet er antaget; slangerne er tegnet gennemsigtige, så strømmen kan ses, og trinene er forkortet i afspilningen',
     ],
     stykliste: 'Styklisterne for styreventilen, anlægget og saltbeholderen i manualen',
   },
@@ -62,7 +62,7 @@ export const ionbytter: Komponent = {
     { navn: 'Saltslange og afløbsslange', label: 'io_slanger' },
   ],
   labels: [
-    { id: 'io_tank', lag: 'dele', gruppe: 'Anlæg', navn: 'Harpikstank', def: 'Tanken af komposit rummer harpiksen. Den må ikke vendes eller lægges ned, for så kan kuglerne komme op i ventilen.' },
+    { id: 'io_tank', lag: 'dele', gruppe: 'Anlæg', navn: 'Harpikstank', def: 'Tanken rummer harpiksen. Den må ikke vendes eller lægges ned, for så kan kuglerne komme op i ventilen.' },
     { id: 'io_harpiks', lag: 'dele', gruppe: 'Anlæg', navn: 'Ionbytterharpiks', def: 'Små plastkugler, der bærer natriumioner. Calcium og magnesium i det hårde vand bytter plads med natrium og bliver siddende, så vandet bliver blødt.' },
     { id: 'io_stigroer', lag: 'dele', gruppe: 'Anlæg', navn: 'Stigrør', def: 'Røret går fra ventilen ned til fordeleren i bunden. Under drift løber det bløde vand op gennem det; ved returskyllet går vandet den anden vej.' },
     { id: 'io_ventil', lag: 'dele', gruppe: 'Anlæg', navn: 'Styreventil', def: 'Et stempel i ventilen styrer, hvor vandet løber i hvert trin. Injektoren suger saltlage, og flowbegrænserne holder mængden til afløbet og saltbeholderen fast.' },
@@ -194,9 +194,9 @@ export const ionbytter: Komponent = {
     kasse(-40, 40, Y_V + 95, Y_V + 130, 65, 66, std(0x8fb3c8, 0.1, 0.2, false, { emissive: 0x1d3a4a })); // displayet
     kasse(-60, 60, Y_V + 10, Y_V + 55, -110, -45, grå); // bypassen bag på ventilen
     for (const x of [-35, 35]) {
-      const port = new T.Mesh(new T.CylinderGeometry(mm(17), mm(17), mm(60), 20), grå);
+      const port = new T.Mesh(new T.CylinderGeometry(mm(17), mm(17), mm(x > 0 ? 30 : 60), 20), grå);
       port.rotation.x = Math.PI / 2;
-      port.position.set(mm(x), mm(Y_V + 32), mm(-140));
+      port.position.set(mm(x), mm(Y_V + 32), mm(x > 0 ? -155 : -140)); // udløbet går gennem vandmåleren
       gruppe.add(port);
     }
     const måler = new T.Mesh(new T.CylinderGeometry(mm(20), mm(20), mm(30), 20), mørk);
@@ -221,7 +221,7 @@ export const ionbytter: Komponent = {
     kasse(bx0 + GODS, bx1 - GODS, GODS, SALT.h, bz1 - GODS, bz1, saltBeh);
     kasse(bx0, bx1, SALT.h, SALT.h + 15, bz0, bz1, saltBeh); // låget
     omY([[BRØND.r - 3, GODS], [BRØND.r, GODS], [BRØND.r, SALT.h - 5], [BRØND.r - 3, SALT.h - 5]], pvc, gruppe, BRØND.x, BRØND.z);
-    omY([[0.01, 20], [14, 20], [14, 80], [0.01, 80]], std(0x6d737b, 0.3, 0.5), gruppe, BRØND.x, BRØND.z); // saltventilen med luftstoppet
+    omY([[0.01, GODS], [14, GODS], [14, 65], [0.01, 65]], std(0x6d737b, 0.3, 0.5), gruppe, BRØND.x, BRØND.z); // saltventilen med luftstoppet i bunden af brønden
     const saltForm = new T.Shape();
     saltForm.moveTo(mm(bx0 + GODS), mm(GODS));
     saltForm.lineTo(mm(BRØND.x - BRØND.r - 10), mm(GODS));
@@ -236,6 +236,7 @@ export const ionbytter: Komponent = {
     // Slangerne (gennemsigtige): afløbsslangen fra ventilen til gulvafløbet og saltslangen til saltbrønden
     const afløbsSlange = [[-100, Y_V + 40, 0], [-170, Y_V + 30, 0], [-250, Y_V - 150, 0], [-260, 400, 0], [-260, 40, 0]];
     slange(afløbsSlange, 8);
+    omY([[18, 0], [25, 0], [25, 90], [18, 90]], grå, gruppe, -260, 0); // gulvafløbets standrør
     const saltSlange = [[100, Y_V + 30, 0], [170, Y_V + 20, 0], [BRØND.x - 60, SALT.h + 160, BRØND.z / 2], [BRØND.x, SALT.h + 40, BRØND.z], [BRØND.x, SALT.h - 10, BRØND.z]];
     slange(saltSlange, 6);
 
@@ -253,7 +254,7 @@ export const ionbytter: Komponent = {
     };
     const drift = bånd([[...ind, ...nedHarpiks, ...opStig, ...ud]], TRYKFARVER.midt, 0x7fd6ff);
     const returskyl = bånd([[...ind, [0, B_TANK - 10, 3], [0, 600, 3], [0, 50, 3], [-45, 130, 3], [-75, 600, 3], [-60, B_TANK - 40, 3], ...tilAfløb]], TRYKFARVER.midt, 0x9b7b5a);
-    const lageBånd = bånd([opBrønd, [...nedHarpiks, ...opStig, ...tilAfløb]], 0x8fc8f0, 0x9b7b5a);
+    const lageBånd = bånd([opBrønd, [...ind, ...nedHarpiks, ...opStig, ...tilAfløb]], 0x8fc8f0, 0x9b7b5a); // injektoren drives af indløbsvandet
     const skyl = bånd([[...ind, ...nedHarpiks, ...opStig, ...tilAfløb]], TRYKFARVER.midt, 0x7fd6ff);
     const påfyld = bånd([[...ind, [100, Y_V + 30, 0], [170, Y_V + 20, 0], [BRØND.x - 60, SALT.h + 160, BRØND.z / 2], [BRØND.x, SALT.h + 40, BRØND.z], [BRØND.x, 80, BRØND.z], [BRØND.x - 80, 60, BRØND.z + 40]]], TRYKFARVER.midt, 0x8fc8f0);
     const trin = [
@@ -292,11 +293,11 @@ export const ionbytter: Komponent = {
         io_slanger: p(-250, Y_V - 150, 0),
         io_drift: p(-70, 800, 3),
         io_returskyl: p(0, 700, 3),
-        io_lage: p(BRØND.x, 500, BRØND.z),
+        io_lage: p(BRØND.x, 120, BRØND.z),
         io_skyl: p(-260, 300, 0),
         io_paafyld: p(BRØND.x - 60, SALT.h + 160, BRØND.z / 2),
         io_kapacitet: p(40, Y_HARPIKS, 1),
-        io_haardhed: p(-35, Y_V + 32, -260),
+        io_haardhed: p(-35, Y_V + 49, -170),
       },
       lagObjekter: { tryk: [strømLag] },
       kamera: { position: [3.8, 7.6, 12.8], mål: [0.9, 4.0, 0] },
