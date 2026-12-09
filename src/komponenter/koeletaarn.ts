@@ -5,7 +5,8 @@
 // snittegningen (kappe og bassin af glasfiberarmeret plast, luftindtag af PVC-gitter, fyld af prægede PVC-plader,
 // sprinklerhoved på aksel af rustfrit stål, ventilator af aluminium med direkte træk, stige). Højderne inde i tårnet og
 // kappens form er antaget efter snittegningen.
-// Tårnets akse er y, y = 0 er fundamentet. Kvarteret mod beskueren (x > 0 og z > 0) er skåret væk.
+// Tårnets akse er y, y = 0 er fundamentet. Kvarteret mod beskueren (x > 0 og z > 0) er skåret væk; sprinkleren,
+// ventilatoren og motoren er vist hele, så man ser dem dreje.
 import type * as THREE from 'three';
 import { drej, strømbånd, type Kile } from './dele';
 import type { Komponent, Model } from './typer';
@@ -48,7 +49,7 @@ export const koeletaarn: Komponent = {
     ],
     antaget: [
       'Højderne for bassin, vandstand, luftindtag, fyld, sprinklerrør og ventilator og kappens form er antaget efter snittegningen',
-      'Antallet af vinger, sprinklerrør og stolper, motorens størrelse, fødderne og placeringen af påfylder, overløb og bundaftapning er antaget',
+      'Antallet af vinger, sprinklerrør og stolper, motorens størrelse, fødderne og placeringen af indløb, udløb, påfylder, overløb og bundaftapning er antaget',
       'Vandfilmen på fyldet er ikke vist; dråberne er vist i det bortskårne kvarter',
     ],
     stykliste: 'Beskrivelsen og snittegningen i brochuren',
@@ -82,7 +83,7 @@ export const koeletaarn: Komponent = {
     { id: 'kt_koldt', lag: 'tryk', navn: 'Koldt vand', def: 'Det afkølede vand samles i bassinet og løber ud til anlægget igen.' },
     { id: 'kt_luft', lag: 'tryk', navn: 'Luft', def: 'Luften suges ind forneden og strømmer op mod det faldende vand, altså modstrøm. Den blæses varm og fugtig ud foroven.' },
     { id: 'kt_fordamp', lag: 'effekt', navn: 'Fordampning', def: 'En lille del af vandet fordamper, og fordampningsvarmen tages fra resten af vandet. Derfor kan tårnet køle vandet til under luftens temperatur.' },
-    { id: 'kt_vaad', lag: 'effekt', navn: 'Vådtemperatur', symbol: 't_v', enhed: '°C', def: 'Luftens vådtemperatur er den laveste temperatur, vandet kan køles til. Forskellen mellem det kolde vand og vådtemperaturen kaldes tilgangen.' },
+    { id: 'kt_vaad', lag: 'effekt', navn: 'Vådtemperatur', symbol: 't_v', enhed: '°C', def: 'Luftens vådtemperatur er den laveste temperatur, vandet i teorien kan køles til. Forskellen mellem det kolde vand og vådtemperaturen kaldes tilgangen.' },
     { id: 'kt_lyd', lag: 'effekt', navn: 'Lydtryk', symbol: 'L_p', enhed: 'dB(A)', def: 'Ventilatoren og det faldende vand larmer. Databladet giver lydtrykket i tre målepunkter omkring tårnet.' },
   ],
   byg(T): Model {
@@ -210,7 +211,7 @@ export const koeletaarn: Komponent = {
     // Sprinklerhovedet med de drejende rør
     const sprinkler = new T.Group();
     sprinkler.position.y = mm(Y_ARM);
-    const hoved = new T.Mesh(new T.CylinderGeometry(mm(70), mm(70), mm(60), 24), hel(0x6d747c, 0.2, 0.5));
+    const hoved = new T.Mesh(new T.CylinderGeometry(mm(70), mm(70), mm(60), 24), hel(0x3a3f45, 0, 0.6)); // ABS
     sprinkler.add(hoved);
     const N_ARM = 6;
     for (let i = 0; i < N_ARM; i++) {
@@ -257,6 +258,7 @@ export const koeletaarn: Komponent = {
       cyl(14, punkt(1000, 0, s), punkt(1000, 1300, s), stål, 10);
       cyl(14, punkt(1000, 1300, s), punkt(640, 1700, s), stål, 10);
       for (const y of [600, 1100]) cyl(8, punkt(1000, y, s), punkt(870, y, s), stål, 8);
+      cyl(8, punkt(640, 1690, s), punkt(R_HUS + 6, 1690, s), stål, 8); // bøjlen øverst til ventilatorhuset
     }
     for (let y = 250; y < 1300; y += 300) cyl(10, punkt(1000, y, -1), punkt(1000, y, 1), stål, 8);
     for (const f of [0.3, 0.65, 1]) {
@@ -277,7 +279,7 @@ export const koeletaarn: Komponent = {
     svømmer.position.copy(uP.clone().multiplyScalar(mm(600)).setY(mm(Y_VAND + 10)));
     gruppe.add(svømmer);
     const uO = retning(160);
-    cyl(17, uO.clone().multiplyScalar(980).setY(Y_VAND + 15), uO.clone().multiplyScalar(800).setY(Y_VAND + 15), rør, 12);
+    cyl(17, uO.clone().multiplyScalar(980).setY(Y_VAND + 30), uO.clone().multiplyScalar(800).setY(Y_VAND + 30), rør, 12);
     const uB = retning(110);
     cyl(17, uB.clone().multiplyScalar(400).setY(100), uB.clone().multiplyScalar(400).setY(40), rør, 12);
     cyl(17, uB.clone().multiplyScalar(400).setY(40), uB.clone().multiplyScalar(980).setY(40), rør, 12);
@@ -356,7 +358,7 @@ export const koeletaarn: Komponent = {
         kt_luftindtag: på(205, 906, 430),
         kt_stige: punkt(1000, 900, -1).multiplyScalar(mm(1)),
         kt_paafylder: på(135, 600, Y_VAND + 40),
-        kt_overloeb: på(160, 800, Y_VAND + 15),
+        kt_overloeb: på(160, 800, Y_VAND + 30),
         kt_standroer: p(R_RØR, 450, 0),
         kt_sprinkler: p(70, Y_ARM, 0),
         kt_fyld: p(450, 850, 0),
