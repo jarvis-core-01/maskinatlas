@@ -54,7 +54,7 @@ import { linkedin } from '../data/profil';
         info.hidden = false;
       }
 
-      // En tekst, der er skrevet ind på forhånd (?besked=, fx forløbet fra /atlas-live/). Den kan rettes, før den sendes.
+      // En tekst, der er skrevet ind på forhånd (?besked=, fx forløbet fra /atlasvaerk/). Den kan rettes, før den sendes.
       var forud = new URLSearchParams(location.search).get('besked');
       if (forud) form.elements.besked.value = forud.slice(0, 5000);
 

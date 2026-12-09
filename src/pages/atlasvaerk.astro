@@ -1,5 +1,5 @@
 ---
-// Atlas Live: foredrag og workshops om AI for uddannelser og virksomheder. Siden er salgssiden, Claus sender efter et
+// Atlasværk: foredrag og workshops om AI for uddannelser og virksomheder. Siden er salgssiden, Claus sender efter et
 // opkald. Øverst står beviset: rigtige komponentmodeller fra Maskinatlas, der drejer i en 3D-scene, og tallene for det,
 // der er bygget. Knappen ved modulerne åbner kontaktformularen med forløbet skrevet ind (?besked=), fordi
 // kontakt@maskinatlas.dk kun sender og ikke modtager.
@@ -21,10 +21,10 @@ const sceneValg = [
 ];
 const scene = sceneValg.map((s) => {
   const k = komponenter.find((x) => x.id === s.id);
-  if (!k) throw new Error(`atlas-live: ukendt komponent ${s.id}`);
+  if (!k) throw new Error(`atlasvaerk: ukendt komponent ${s.id}`);
   const labels = s.labels.map((id) => {
     const l = k.labels.find((x) => x.id === id);
-    if (!l?.navn) throw new Error(`atlas-live: ${s.id} har intet label ${id}`);
+    if (!l?.navn) throw new Error(`atlasvaerk: ${s.id} har intet label ${id}`);
     return { id, navn: l.navn };
   });
   return { ...s, titel: k.titel, labels, billede: komponentBillede(s.id) };
@@ -51,15 +51,15 @@ const valgt = ['skills', 'agenter', 'fejl', 'live'];
 const krifa = 'https://krifa.dk/analyser/ai-kompetencer-eksploderer-i-jobannoncer';
 const foerste = scene[0];
 ---
-<Base title="Atlas Live: foredrag og workshops om AI" description="Foredrag og workshops om AI for lærere og virksomheder. Claus Holgersen viser live, hvordan man selv bruger AI: hvor den hjælper, hvor den digter, og hvordan man styrer den.">
+<Base title="Atlasværk: foredrag og workshops om AI" description="Foredrag og workshops om AI for lærere og virksomheder. Claus Holgersen viser live, hvordan man selv bruger AI: hvor den hjælper, hvor den digter, og hvordan man styrer den.">
   <p class="label">Foredrag og workshops</p>
-  <h1 class="al-titel">Atlas Live</h1>
+  <h1 class="al-titel">Atlasværk</h1>
   <p class="lead">
     Foredrag og workshops om AI for lærere og virksomheder. Jeg viser live, hvordan I selv bruger AI: hvor den hjælper,
     hvor den digter, og hvordan man styrer den. Hvert forløb sættes sammen efter jeres udfordringer.
   </p>
   <p class="handlinger">
-    <a class="al-knap" href="/kontakt/?side=/atlas-live/">Book en samtale</a>
+    <a class="al-knap" href="/kontakt/?side=/atlasvaerk/">Book en samtale</a>
     <a class="al-knap spoegelse" href="#moduler">Se modulerne</a>
   </p>
 
@@ -163,7 +163,7 @@ const foerste = scene[0];
     <div>
       <h3 class="forloeb-titel">Jeres forløb</h3>
       <pre class="besked"></pre>
-      <p><a class="al-knap send" href="/kontakt/?side=/atlas-live/">Send forløbet til mig</a></p>
+      <p><a class="al-knap send" href="/kontakt/?side=/atlasvaerk/">Send forløbet til mig</a></p>
       <p class="meta">Knappen åbner kontaktformularen med teksten skrevet ind, så I kan rette den, før I sender.</p>
     </div>
   </div>
@@ -203,7 +203,7 @@ const foerste = scene[0];
   <div class="book">
     <h2>Book en samtale</h2>
     <p>Skriv med jeres forløb eller bare et spørgsmål, så finder vi en tid til de 15 minutter.</p>
-    <p><a class="al-knap" href="/kontakt/?side=/atlas-live/">Skriv til mig</a></p>
+    <p><a class="al-knap" href="/kontakt/?side=/atlasvaerk/">Skriv til mig</a></p>
   </div>
 </Base>
 
@@ -228,9 +228,9 @@ const foerste = scene[0];
       : foredrag && valgt.length > 2 ? 'Et foredrag på 45 minutter når 1–2 moduler. Vi vælger dem sammen i samtalen.'
       : !foredrag && valgt.length < 3 ? 'Vælg mindst tre moduler til en workshop.' : '';
     const liste = valgt.length ? valgt.map(navn).join(', ') : 'vælges i samtalen';
-    const tekst = `Hej Claus\n\nVi vil gerne høre mere om Atlas Live.\n\nFormat: ${format}\nModuler: ${liste}\n\nVores største udfordring med AI lige nu er:\n\n`;
+    const tekst = `Hej Claus\n\nVi vil gerne høre mere om Atlasværk.\n\nFormat: ${format}\nModuler: ${liste}\n\nVores største udfordring med AI lige nu er:\n\n`;
     besked.textContent = tekst;
-    send.href = `/kontakt/?side=/atlas-live/&besked=${encodeURIComponent(tekst)}`;
+    send.href = `/kontakt/?side=/atlasvaerk/&besked=${encodeURIComponent(tekst)}`;
   };
 
   for (const k of knapper) {
@@ -365,7 +365,7 @@ const foerste = scene[0];
       r.setAnimationLoop(null);
       figur.classList.remove('klar');
       figur.classList.add('uden-3d');
-      console.error('Atlas Live: 3D-scenen stoppede', e);
+      console.error('Atlasværk: 3D-scenen stoppede', e);
     };
 
     let aktiv = 0;
