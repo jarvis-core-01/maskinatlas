@@ -12,12 +12,14 @@ import { komponentBillede } from '../lib/komponentBillede';
 const tal = new Intl.NumberFormat('da-DK');
 
 // Modellerne i scenen: producenten bag databladet (kort form til billedteksten) og tre dele, der får et label.
-// Scriptet nederst importerer de samme fire komponenter; en ny model her skal også importeres dér.
+// Scriptet nederst importerer de samme seks komponenter; en ny model her skal også importeres dér.
 const sceneValg = [
-  { id: 'stempelkompressor', producent: 'Sperre', labels: ['st_krumtap', 'st_hp', 'st_koeler'] },
-  { id: 'vaadloeberpumpe', producent: 'Grundfos', labels: ['vl_hjul', 'vl_rotor', 'vl_stator'] },
-  { id: 'skruepumpe', producent: 'Leistritz', labels: ['sp_driv', 'sp_loeb', 'sp_taet'] },
-  { id: 'asynkronmotor', producent: 'WEG', labels: ['am_stator', 'am_rotor', 'am_ventilator'] },
+  { id: 'centrifugalpumpe', producent: 'Grundfos', labels: ['hjul', 'spiralhus', 'leje'] },
+  { id: 'totaktsmotor', producent: 'MAN Energy Solutions', labels: ['tm_turbo', 'tm_krydshoved', 'tm_stempel'] },
+  { id: 'tandhjulspumpe', producent: 'Bosch Rexroth', labels: ['drivhjul', 'sugeside', 'trykside'] },
+  { id: 'stempelpumpe', producent: 'Cat Pumps', labels: ['sp_aksel', 'sp_stempel', 'sp_trykv'] },
+  { id: 'styremaskine', producent: 'Damen', labels: ['sm_rotorvinge', 'sm_statorvinge', 'sm_stamme'] },
+  { id: 'roegroerskedel', producent: 'Viessmann', labels: ['rk_flamme', 'rk_roer', 'rk_vende'] },
 ];
 const scene = sceneValg.map((s) => {
   const k = komponenter.find((x) => x.id === s.id);
@@ -250,14 +252,16 @@ const foerste = scene[0];
 <script>
   import * as THREE from 'three';
   import { lukSnitflader } from '../komponenter/snitflader';
-  import { stempelkompressor } from '../komponenter/stempelkompressor';
-  import { vaadloeberpumpe } from '../komponenter/vaadloeberpumpe';
-  import { skruepumpe } from '../komponenter/skruepumpe';
-  import { asynkronmotor } from '../komponenter/asynkronmotor';
+  import { centrifugalpumpe } from '../komponenter/centrifugalpumpe';
+  import { totaktsmotor } from '../komponenter/totaktsmotor';
+  import { tandhjulspumpe } from '../komponenter/tandhjulspumpe';
+  import { stempelpumpe } from '../komponenter/stempelpumpe';
+  import { styremaskine } from '../komponenter/styremaskine';
+  import { roegroerskedel } from '../komponenter/roegroerskedel';
   import type { Komponent, Model } from '../komponenter/typer';
 
   // ---- Scenen: én model ad gangen, kameraet svinger roligt frem og tilbage foran snittet, skift hvert 9. sekund ----
-  const ALLE: Komponent[] = [stempelkompressor, vaadloeberpumpe, skruepumpe, asynkronmotor];
+  const ALLE: Komponent[] = [centrifugalpumpe, totaktsmotor, tandhjulspumpe, stempelpumpe, styremaskine, roegroerskedel];
   const SKIFT = 9; // sekunder pr. model
   const SVING = 0.32; // radianer til hver side
 
@@ -330,7 +334,7 @@ const foerste = scene[0];
     const skyggeMat = new THREE.MeshBasicMaterial({ map: skyggeTekstur, transparent: true, depthWrite: false });
 
     // Modellerne bygges først, når de skal vises.
-    type Bygget = { model: Model; gruppe: THREE.Group; midte: THREE.Vector3; radius: number; retning: THREE.Vector3 };
+    type Bygget = { model: Model; gruppe: THREE.Group; midte: THREE.Vector3; radius: number; højde: number; retning: THREE.Vector3 };
     const bygget: (Bygget | null)[] = KOMPONENTER.map(() => null);
     const hent = (i: number) => {
       if (!bygget[i]) {
@@ -339,6 +343,8 @@ const foerste = scene[0];
           for (const o of objekter ?? []) o.visible = lag === 'dele';
         }
         const kasse = synligKasse(model.gruppe);
+        // Strømmene (laget "tryk") vises også, men først efter at kassen er målt, så de ikke flytter kameraet.
+        for (const o of model.lagObjekter?.tryk ?? []) o.visible = true;
         const kugle = kasse.getBoundingSphere(new THREE.Sphere());
         const størrelse = kasse.getSize(new THREE.Vector3());
         const skygge = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), skyggeMat);
@@ -350,15 +356,18 @@ const foerste = scene[0];
         gruppe.visible = false;
         verden.add(gruppe);
         const retning = new THREE.Vector3(...model.kamera.position).sub(new THREE.Vector3(...model.kamera.mål)).normalize();
-        bygget[i] = { model, gruppe, midte: kugle.center, radius: kugle.radius, retning };
+        bygget[i] = { model, gruppe, midte: kugle.center, radius: kugle.radius, højde: størrelse.y, retning };
       }
       return bygget[i]!;
     };
     // Afstanden, der får hele modellen med i billedet ved lærredets højde-bredde-forhold, med luft til labels.
-    const afstand = (radius: number) => {
+    // Høje modeller (fx centrifugalpumpen med ventilen ovenpå) rykkes så langt tilbage, at top og bund er med.
+    const afstand = ({ radius, højde }: { radius: number; højde: number }) => {
       const lodret = THREE.MathUtils.degToRad(kamera.fov);
       const vandret = 2 * Math.atan(Math.tan(lodret / 2) * kamera.aspect);
-      return (radius / Math.sin(Math.min(lodret, vandret) / 2)) * 0.76;
+      const kugle = (radius / Math.sin(Math.min(lodret, vandret) / 2)) * 0.76;
+      const hele = (højde * 0.56) / Math.tan(lodret / 2) + radius * 0.4;
+      return Math.max(kugle, hele);
     };
 
     const fejl = (e: unknown) => {
@@ -377,10 +386,11 @@ const foerste = scene[0];
     const vis = (i: number) => {
       bygget.forEach((b) => b && (b.gruppe.visible = false));
       aktiv = i;
-      const { model, gruppe, midte, radius, retning } = hent(i);
+      const b = hent(i);
+      const { model, gruppe, midte, retning } = b;
       gruppe.visible = true;
       mål.copy(midte);
-      start.setFromVector3(retning.clone().multiplyScalar(afstand(radius)));
+      start.setFromVector3(retning.clone().multiplyScalar(afstand(b)));
       const k = KOMPONENTER[i];
       alleLabels.forEach((el) => (el.hidden = true));
       labels = alleLabels
@@ -440,7 +450,7 @@ const foerste = scene[0];
       kamera.aspect = b / h;
       kamera.updateProjectionMatrix();
       const nu = bygget[aktiv];
-      if (nu) start.radius = afstand(nu.radius);
+      if (nu) start.radius = afstand(nu);
     };
     new ResizeObserver(tilpas).observe(lærred);
 
