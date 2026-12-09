@@ -54,6 +54,10 @@ import { linkedin } from '../data/profil';
         info.hidden = false;
       }
 
+      // En tekst, der er skrevet ind på forhånd (?besked=, fx forløbet fra /atlas-live/). Den kan rettes, før den sendes.
+      var forud = new URLSearchParams(location.search).get('besked');
+      if (forud) form.elements.besked.value = forud.slice(0, 5000);
+
       var fejl = function (tekst) {
         status.textContent = 'Beskeden blev ikke sendt. ' + tekst + ' Du kan også skrive til mig på ';
         var a = document.createElement('a');
