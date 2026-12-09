@@ -29,7 +29,6 @@ const R_LUFTGEVIND = 4.9; // indløbets gevind
 const X_LUFTGEVIND = 9;
 const X_DAMP = -6; // kanalen fra systemet op til kammeret
 const R_DAMP = 2.5;
-const LØFT = 2.5;
 
 export const vakuumventil: Komponent = {
   id: 'vakuumventil',
@@ -46,23 +45,30 @@ export const vakuumventil: Komponent = {
       'Højde, sekskantens nøglevidde, diameter, luftindløbet på siden, Kv-værdi og vægt (måltegningen og tabellen)',
       'Dæksel, kugle, hus og pakning af rustfrit stål (snittegningen og styklisten)',
       'Lodret montage med systemtilslutningen nederst og højt i systemet, åbningstryk og kapacitet (installationsnoten og kurven)',
-      'Funktionen under drift, afkøling og vakuum (vejledningen IM-P019-05 for de tilsvarende VB14 og VB21)',
     ],
     antaget: [
       'Boringerne, kammeret, sædet og gevindene er tegnet efter snittegningen og funktionsbeskrivelsen med antagne mål',
       'Sekskantens højde og luftindløbets højde er målt på måltegningen',
       'Dækslets form og pakningens mål er antaget',
+      'Kuglens størrelse og løftet, luftindløbets gevind og systemboringen er antaget',
+      'Funktionen er overført fra vejledningen for de tilsvarende VB14 og VB21',
     ],
     stykliste: 'Snittegningen og styklisten',
+    bilag: [
+      {
+        titel: 'VB14, VB21 and VB21 Food+ Vacuum Breakers, installation and maintenance instructions',
+        udgiver: 'Spirax Sarco',
+        udgave: 'IM-P019-05 CMGT Issue 4',
+        url: 'https://www.spiraxsarco.com/-/media/spiraxsarco/international/documents/en/im/vb14_and_vb21-im-p019-05-en.ashx',
+        brugtTil: 'Funktionen under drift, afkøling og vakuum og den slebne kugle',
+      },
+    ],
   },
   dele: [
     { navn: 'Hus', label: 'vk_hus' },
     { navn: 'Dæksel', label: 'vk_daeksel' },
     { navn: 'Kugle', label: 'vk_kugle' },
-    { navn: 'Sæde', label: 'vk_saede' },
     { navn: 'Pakning', label: 'vk_pakning' },
-    { navn: 'Luftindløb', label: 'vk_luft' },
-    { navn: 'Systemtilslutning', label: 'vk_system' },
   ],
   labels: [
     { id: 'vk_hus', lag: 'dele', gruppe: 'Vakuumventil', navn: 'Hus', def: 'Huset af rustfrit stål skrues på rørsystemet med sekskanten. En kanal fører fra systemtilslutningen op til kammeret over kuglen.' },
@@ -70,12 +76,12 @@ export const vakuumventil: Komponent = {
     { id: 'vk_kugle', lag: 'dele', gruppe: 'Vakuumventil', navn: 'Kugle', def: 'Kuglen af hærdet rustfrit stål er selve ventilen. Systemtrykket over den og dens egen vægt holder den tæt på sædet.' },
     { id: 'vk_saede', lag: 'dele', gruppe: 'Vakuumventil', navn: 'Sæde', def: 'Sædet er kanten af luftboringen under kuglen. Kuglen er slebet, så den lukker tæt, så længe trykket i systemet er højere end luftens.' },
     { id: 'vk_pakning', lag: 'dele', gruppe: 'Vakuumventil', navn: 'Pakning', def: 'En pakning af rustfrit stål tætner mellem dæksel og hus, så ventilen tåler damp ved høj temperatur.' },
-    { id: 'vk_luft', lag: 'dele', gruppe: 'Vakuumventil', navn: 'Luftindløb', def: 'Luften kommer ind fra siden gennem en lille gevindtilslutning og op under kuglen.' },
+    { id: 'vk_luft', lag: 'dele', gruppe: 'Vakuumventil', navn: 'Luftindløb', def: 'Luften kommer ind fra siden gennem en gevindtilslutning og op under kuglen.' },
     { id: 'vk_system', lag: 'dele', gruppe: 'Vakuumventil', navn: 'Systemtilslutning', def: 'Ventilen sidder lodret med systemtilslutningen nederst og så højt i systemet, at den ikke bliver fyldt med kondensat.' },
     { id: 'vk_damp', lag: 'tryk', navn: 'Systemtryk', def: 'Under drift fylder dampen kammeret over kuglen, og trykket presser kuglen ned på sædet.' },
     { id: 'vk_luftstroem', lag: 'tryk', navn: 'Luft ind', def: 'Når dampen kondenserer, falder trykket under atmosfærens. Luften løfter kuglen og strømmer gennem kammeret og kanalen ned i systemet, så der ikke opstår vakuum.' },
     { id: 'vk_dp', lag: 'effekt', navn: 'Åbningstryk', symbol: 'Δp', enhed: 'mm Hg', def: 'Den lille trykforskel mellem luften og systemet, der skal til for at løfte kuglen.' },
-    { id: 'vk_Kv', lag: 'effekt', navn: 'Kv-værdi', symbol: 'K_v', enhed: 'm³/h', def: 'Hvor meget ventilen kan lukke ind ved en given trykforskel. Kurven i databladet viser luftmængden ved større undertryk.' },
+    { id: 'vk_Kv', lag: 'effekt', navn: 'Kv-værdi', symbol: 'K_v', enhed: 'm³/h', def: 'Ventilens gennemstrømningsværdi, målt med vand. Hvor meget luft den lukker ind ved større undertryk, viser kapacitetskurven i databladet.' },
   ],
   byg(T): Model {
     const mm = (x: number) => x / 9; // 1 enhed = 9 mm
@@ -118,9 +124,17 @@ export const vakuumventil: Komponent = {
     const sekskant = new T.Mesh(new T.CylinderGeometry(mm(hexR), mm(hexR), mm(Y_HEX), 6, 1, true), hus);
     sekskant.position.y = mm(Y_HEX / 2);
     gruppe.add(åben(sekskant));
-    const cylinder = new T.Mesh(new T.CylinderGeometry(mm(D / 2), mm(D / 2), mm(Y_HUS1 - Y_HEX), 64, 1, true), hus);
-    cylinder.position.y = mm((Y_HEX + Y_HUS1) / 2);
-    gruppe.add(åben(cylinder));
+    // Cylinderen i tre bånd; det midterste har en åbning ud for luftindløbets gevind (mod +x)
+    const åbning = Math.asin(R_LUFTGEVIND / (D / 2));
+    for (const [y0, y1, fra, længde] of [
+      [Y_HEX, Y_LUFT - R_LUFTGEVIND, 0, 2 * Math.PI],
+      [Y_LUFT - R_LUFTGEVIND, Y_LUFT + R_LUFTGEVIND, Math.PI / 2 + åbning, 2 * Math.PI - 2 * åbning],
+      [Y_LUFT + R_LUFTGEVIND, Y_HUS1, 0, 2 * Math.PI],
+    ] as const) {
+      const bånd = new T.Mesh(new T.CylinderGeometry(mm(D / 2), mm(D / 2), mm(y1 - y0), 64, 1, true, fra, længde), hus);
+      bånd.position.y = mm((y0 + y1) / 2);
+      gruppe.add(åben(bånd));
+    }
     const skulder = new T.Mesh(new T.RingGeometry(mm(NV / 2), mm(D / 2), 64), hus);
     skulder.rotation.x = Math.PI / 2;
     skulder.position.y = mm(Y_HEX);
@@ -128,10 +142,19 @@ export const vakuumventil: Komponent = {
     halvRing(R_KAMMER, D / 2, Y_HUS1, hus);
     halvRing(R_SYSTEM, NV / 2, 0, hus);
     // Indvendige flader bag snittet: systemboringen, kammeret, sædet og kanalerne
+    // Systemboringens loft og kammerets gulv har hul til kanalen; de skæres af snitplanet som resten
+    const skive = (rUd: number, huller: [number, number, number][], y: number) => {
+      const s = new T.Shape().absarc(0, 0, mm(rUd), 0, Math.PI * 2, false);
+      for (const [x, z, r] of huller) s.holes.push(new T.Path().absarc(mm(x), mm(-z), mm(r), 0, Math.PI * 2, true));
+      const me = new T.Mesh(new T.ShapeGeometry(s, 48), husInde);
+      me.rotation.x = -Math.PI / 2;
+      me.position.y = mm(y);
+      gruppe.add(åben(me));
+    };
     halvRør(R_SYSTEM, 0, Y_SYSTEM, false, 0, husInde);
-    halvRing(0, R_SYSTEM, Y_SYSTEM, husInde);
+    skive(R_SYSTEM, [[X_DAMP, 0, R_DAMP]], Y_SYSTEM);
     halvRør(R_KAMMER, Y_KAMMER0, Y_HUS1, false, 0, husInde);
-    halvRing(R_LUFT, R_KAMMER, Y_KAMMER0, husInde);
+    skive(R_KAMMER + 0.7, [[0, 0, R_LUFT], [X_DAMP, 0, R_DAMP]], Y_KAMMER0); // gulvet med sædet
     halvRør(R_DAMP, Y_SYSTEM, Y_KAMMER0, false, X_DAMP, husInde);
     halvRør(R_LUFT, Y_LUFT - R_LUFT, Y_KAMMER0, false, 0, husInde);
     halvRør(R_LUFT, 0, X_LUFTGEVIND, true, Y_LUFT, husInde);
@@ -169,13 +192,14 @@ export const vakuumventil: Komponent = {
 
     // Kuglen på sædet; den ligger på boringens kant
     const yKugle0 = Y_KAMMER0 + Math.sqrt(R_KUGLE ** 2 - R_LUFT ** 2);
+    const LØFT = Y_KAMMER1 - R_KUGLE - yKugle0; // kuglen løftes, til den ligger an mod dækslet
     const kugle = new T.Mesh(new T.SphereGeometry(mm(R_KUGLE), 32, 24), kugleMat);
     gruppe.add(kugle);
 
     // Dampen og luften (laget "tryk")
     const P = (pkt: [number, number][]) => pkt.map(([x, y]) => [mm(x), mm(y), 0.02] as [number, number, number]);
     const damp = strømbånd(T, [P([[0, -8], [0, 6], [X_DAMP, Y_SYSTEM + 2], [X_DAMP, Y_KAMMER0 - 2], [X_DAMP + 1, Y_KAMMER0 + 3], [-2, Y_KAMMER1 - 1.5]])], { start: TRYKFARVER.høj, radius: mm(0.6), fart: 0.25, antal: 4, opacitet: 0.9 });
-    const luft = strømbånd(T, [P([[D / 2 + 8, Y_LUFT], [1, Y_LUFT], [0, Y_KAMMER0 - 2], [0, Y_KAMMER0 + 1], [-5, Y_KAMMER1 - 1.5], [X_DAMP, Y_KAMMER0 - 1], [X_DAMP, Y_SYSTEM + 1], [0, 6], [0, -8]])], { start: 0x9fd3ff, slut: TRYKFARVER.lav, radius: mm(0.6), fart: 0.6, antal: 6, opacitet: 0.9 });
+    const luft = strømbånd(T, [P([[D / 2 + 8, Y_LUFT], [1, Y_LUFT], [0, Y_KAMMER0 - 3], [0, Y_KAMMER0 + 0.6], [-4.6, Y_KAMMER0 + 1.2], [X_DAMP, Y_KAMMER0 - 1], [X_DAMP, Y_SYSTEM + 1], [0, 6], [0, -8]])], { start: 0x9fd3ff, slut: TRYKFARVER.lav, radius: mm(0.6), fart: 0.6, antal: 6, opacitet: 0.9 });
     const dampLag = new T.Group();
     dampLag.add(damp.gruppe);
     const luftLag = new T.Group();
