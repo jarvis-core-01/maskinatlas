@@ -31,7 +31,7 @@ const R_ROTOR = 16.5;
 const R_STATOR = 16.6; // statortændernes inderside
 const N_POL = 8;
 const TÆNDER_POL = 5;
-const DELING_STATOR = 7.5; // grader
+const DELING_STATOR = 360 / Z_ROTOR; // grader, samme deling som rotoren
 const B_POL = 7;
 const R_SKO = 19.5;
 const R_RYG = 24;
@@ -83,7 +83,7 @@ export const stepmotor: Komponent = {
     { id: 'sm_trin', lag: 'effekt', navn: 'Trinvinkel', symbol: 'α', enhed: '°', def: 'For hvert skift af strømmen drejer rotoren en fast vinkel. Med to faser og den tandkrans giver det to hundrede trin pr. omgang.' },
     { id: 'sm_moment', lag: 'effekt', navn: 'Holdemoment', symbol: 'M_H', enhed: 'Nm', def: 'Det største moment, motoren kan holde stille imod med strøm på viklingerne. Ved serie og parallel kobling er det større end ved unipolar.' },
     { id: 'sm_strom', lag: 'effekt', navn: 'Strøm pr. vikling', symbol: 'I', enhed: 'A', def: 'Strømmen, som driveren sender i takt med trinene. Den tilladte strøm afhænger af, hvordan viklingerne er koblet.' },
-    { id: 'sm_tand', lag: 'effekt', navn: 'Tandforskydning', def: 'Statorens tænder sidder lidt tættere end rotorens, så rotorens tænder kun kan flugte med én fases poler ad gangen. Når strømmen skifter fase, trækkes rotoren en kvart tand videre.' },
+    { id: 'sm_tand', lag: 'effekt', navn: 'Tandforskydning', def: 'Afstanden mellem to poler går ikke op i rotorens tanddeling: den er seks og en kvart tand. Når én fases tænder flugter med rotorens, står den næste fases tænder en kvart tand forskudt, og når strømmen skifter fase, trækkes rotoren en kvart tand videre.' },
   ],
   byg(T): Model {
     const mm = (x: number) => x / 30; // 1 enhed = 30 mm
@@ -177,7 +177,7 @@ export const stepmotor: Komponent = {
     const viklingGrupper: { g: THREE.Group; fase: number }[] = [];
     for (let k = 0; k < N_POL; k++) {
       const g = new T.Group();
-      g.rotation.x = (2 * Math.PI * k) / N_POL;
+      g.rotation.x = (2 * Math.PI * k) / N_POL - Math.PI / 2; // samme vinkel som polen
       for (const s of [-1, 1]) {
         const me = new T.Mesh(new T.BoxGeometry(mm(X_FOR - X_BAG - 1), mm(3.2), mm(2.8)), k % 2 === 0 ? viklingA : viklingB);
         me.position.set(mm((X_FOR + X_BAG) / 2), mm(R_SKO + 0.1 + 1.6), mm(s * (B_POL / 2 + 1.5)));
@@ -234,11 +234,11 @@ export const stepmotor: Komponent = {
     const glødA = new T.Color(0xff8a2a);
     const ingen = new T.Color(0x000000);
     const stil = (t: number) => {
-      // Helt trin med én fase ad gangen: A, B, A modsat, B modsat; to trin i sekundet
+      // Helt trin med én fase ad gangen, skiftevis A og B (polariteten er ikke vist); to trin i sekundet
       const n = Math.floor(t * 2);
       const frac = t * 2 - n;
       const ease = Math.min(1, frac / 0.25);
-      rotor.rotation.x = -rad(TRIN) * (n + ease * ease * (3 - 2 * ease) - 1);
+      rotor.rotation.x = -rad(TRIN) * (n + ease * ease * (3 - 2 * ease));
       const fase = ((n % 2) + 2) % 2;
       viklingA.emissive.copy(fase === 0 ? glødA : ingen);
       viklingB.emissive.copy(fase === 1 ? glødA : ingen);
@@ -249,18 +249,18 @@ export const stepmotor: Komponent = {
     return {
       gruppe,
       ankre: {
-        sm_rotor: p(X_SNIT, 0, R_ROTOR - 0.4),
+        sm_rotor: p(X_SNIT, 0, 14),
         sm_magnet: p((ROTOR.a1 + ROTOR.m1) / 2, 10, 0),
         sm_stator: p(X_SNIT, (R_RYG + FIRKANT / 2) / 2, (R_RYG + FIRKANT / 2) / 2),
         sm_vikling: p(X_SNIT, -(B_POL / 2 + 1.5) * Math.SQRT1_2 + (R_SKO + 1.6) * Math.SQRT1_2, (R_SKO + 1.6) * Math.SQRT1_2 + (B_POL / 2 + 1.5) * Math.SQRT1_2),
         sm_aksel: p(L_AKSEL - 6, D_AKSEL / 2),
         sm_leje: p(-5, 9),
         sm_flange: p(X_FOR / 2, FIRKANT / 2, -FIRKANT / 4),
-        sm_kabel: p(-56, -FIRKANT / 2 - 35, 0),
-        sm_trin: p(ROTOR.b1, R_ROTOR),
+        sm_kabel: p(-56, -FIRKANT / 2 - 35, 0.7),
+        sm_trin: p((ROTOR.m1 + ROTOR.b1) / 2, 14, 0),
         sm_moment: p(L_AKSEL, 0),
         sm_strom: p(-60, -FIRKANT / 2 - 15, 0),
-        sm_tand: p(X_SNIT, 0, R_STATOR + 0.4),
+        sm_tand: p(X_SNIT, 0, R_STATOR + 1.2),
       },
       kamera: { position: [1.9, 1.8, 4.6], mål: [-1.3, -0.5, 0] },
       opdater(t) {
