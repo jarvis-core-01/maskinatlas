@@ -1,5 +1,5 @@
 // Krydsvarmeveksler (pladevarmeveksler med krydsstrøm) Heatex Model H 600, tegnet efter Heatex' produktdatablad for
-// Model H (PDS-H V.8, 2020/02, metrisk): måltabellen (pladens side A, pakkens dybde B og pladeafstandene for størrelse
+// Model H (PDS-H V.9, 2020/02, metrisk): måltabellen (pladens side A, pakkens dybde B og pladeafstandene for størrelse
 // 600), de tekniske specifikationer (plader af aluminium, gavle, hjørneprofiler, tætning, største temperatur,
 // lækage og trykforskel) og beskrivelsen (virkningsgrad for ét trin). Pladernes form er tegnet glat, og tætningen
 // langs de lukkede kanter er vist som lister; dybden og pladeafstanden er valgt inden for tabellens område.
@@ -26,7 +26,7 @@ export const krydsvarmeveksler: Komponent = {
   kilde: {
     titel: 'Cross flow heat exchanger Model H, product data sheet',
     udgiver: 'Heatex',
-    udgave: 'PDS-H V.8, 2020/02, Metric',
+    udgave: 'PDS-H V.9, 2020/02, Metric',
     url: 'https://www.heatex.com/wp-content/uploads/2019/06/H-PDS-Metric-LowRes.pdf',
     model: 'Model H 600',
     maal: [
@@ -36,7 +36,7 @@ export const krydsvarmeveksler: Komponent = {
     ],
     antaget: [
       'Pakkens dybde og pladeafstanden er valgt inden for tabellens område; pladerne er tegnet glatte og tykkere, end de er',
-      'Tætningen langs de lukkede kanter er vist som lister, og hjørneprofilernes størrelse er antaget',
+      'Tætningen langs de lukkede kanter er vist som lister, og hjørneprofilernes størrelse er antaget; gavlene er vist i aluzink som på de større størrelser',
       'Luftens temperatur er vist med farve; tallene for virkningsgraden står i databladet',
     ],
     stykliste: 'De tekniske specifikationer i databladet',
@@ -53,11 +53,11 @@ export const krydsvarmeveksler: Komponent = {
     { id: 'kv_kanal', lag: 'dele', gruppe: 'Krydsvarmeveksler', navn: 'Kanal', def: 'Mellemrummet mellem to plader. Hvert andet fører fraluft den ene vej og hvert andet udeluft på tværs, derfor krydsstrøm.' },
     { id: 'kv_lukning', lag: 'dele', gruppe: 'Krydsvarmeveksler', navn: 'Lukket kant', def: 'I hvert mellemrum er to modsatte kanter lukket og tætnet, så luften kun kan løbe den ene vej og ikke slipper over i den anden strøm.' },
     { id: 'kv_gavl', lag: 'dele', gruppe: 'Krydsvarmeveksler', navn: 'Gavl', def: 'Gavlene holder pladepakken sammen i begge ender.' },
-    { id: 'kv_profil', lag: 'dele', gruppe: 'Krydsvarmeveksler', navn: 'Hjørneprofil', def: 'Profilerne i hjørnerne binder gavlene sammen og tætner, hvor de to luftstrømme mødes.' },
+    { id: 'kv_profil', lag: 'dele', gruppe: 'Krydsvarmeveksler', navn: 'Hjørneprofil', def: 'Profilerne i hjørnerne binder gavlene sammen og holder pladepakken i form.' },
     { id: 'kv_fraluft', lag: 'tryk', navn: 'Fraluft', def: 'Den varme luft fra rummene afgiver varme til pladerne og går kølet ud.' },
     { id: 'kv_udeluft', lag: 'tryk', navn: 'Udeluft', def: 'Den kolde udeluft optager varmen fra pladerne og blæses opvarmet ind.' },
-    { id: 'kv_eta', lag: 'effekt', navn: 'Temperaturvirkningsgrad', symbol: 'η_t', enhed: '%', def: 'Hvor stor en del af temperaturforskellen mellem fraluft og udeluft, udeluften opvarmes. For ét trin er den op mod to tredjedele; to veksler i serie giver mere.' },
-    { id: 'kv_dp', lag: 'effekt', navn: 'Trykforskel', symbol: 'Δp', enhed: 'Pa', def: 'Trykforskellen mellem de to luftstrømme. Den har en største værdi, så pladerne ikke presses sammen.' },
+    { id: 'kv_eta', lag: 'effekt', navn: 'Temperaturvirkningsgrad', symbol: 'η_t', enhed: '%', def: 'Hvor stor en del af temperaturforskellen mellem fraluft og udeluft, udeluften opvarmes. For ét trin er den knap to tredjedele; to veksler i serie giver mere.' },
+    { id: 'kv_dp', lag: 'effekt', navn: 'Trykforskel', symbol: 'Δp', enhed: 'Pa', def: 'Trykforskellen mellem de to luftstrømme. Databladet giver en største tilladt værdi.' },
     { id: 'kv_laek', lag: 'effekt', navn: 'Lækage', def: 'Den lille del af luften, der slipper fra den ene strøm til den anden. Den er størst ved den største trykforskel.' },
   ],
   byg(T): Model {
@@ -112,7 +112,7 @@ export const krydsvarmeveksler: Komponent = {
     }
     const profilForm = new T.Shape([new T.Vector2(0, 0), new T.Vector2(mm(PROFIL), 0), new T.Vector2(mm(PROFIL), mm(3)), new T.Vector2(mm(3), mm(3)), new T.Vector2(mm(3), mm(PROFIL)), new T.Vector2(0, mm(PROFIL))]);
     for (let k = 0; k < 4; k++) {
-      const me = new T.Mesh(new T.ExtrudeGeometry(profilForm, { depth: mm(B), bevelEnabled: false }), aluzink);
+      const me = new T.Mesh(new T.ExtrudeGeometry(profilForm, { depth: mm(B), bevelEnabled: false }), alu);
       const g = new T.Group();
       g.rotation.z = (k * Math.PI) / 2;
       me.position.set(mm(-h - 4), mm(-h - 4), mm(-B / 2));
@@ -126,8 +126,8 @@ export const krydsvarmeveksler: Komponent = {
     const mellemrum = (i: number) => zPlade(i) + AFSTAND / 2;
     const lagFra = [10, 30, 50, 90, 110].map((i) => mellemrum(i));
     const lagUde = [11, 31, 51, 91, 111].map((i) => mellemrum(i));
-    const fraluft = strømbånd(T, lagFra.map((z, j) => P([[-h - 250, -150 + j * 75, z], [h + 250, -150 + j * 75, z]])), { start: 0xd0342c, slut: 0x5a8fd8, radius: mm(5), fart: 0.25, antal: 6, opacitet: 0.9 });
-    const udeluft = strømbånd(T, lagUde.map((z, j) => P([[-150 + j * 75, -h - 250, z], [-150 + j * 75, h + 250, z]])), { start: 0x3a7bd5, slut: 0xe08a3a, radius: mm(5), fart: 0.25, antal: 6, opacitet: 0.9 });
+    const fraluft = strømbånd(T, lagFra.map((z, j) => P([[-h - 250, -230 + j * 55, z], [h + 250, -230 + j * 55, z]])), { start: 0xd0342c, slut: 0x5a8fd8, radius: mm(5), fart: 0.25, antal: 6, opacitet: 0.9 });
+    const udeluft = strømbånd(T, lagUde.map((z, j) => P([[-230 + j * 55, -h - 250, z], [-230 + j * 55, h + 250, z]])), { start: 0x3a7bd5, slut: 0xe08a3a, radius: mm(5), fart: 0.25, antal: 6, opacitet: 0.9 });
     gruppe.add(fraluft.gruppe, udeluft.gruppe);
 
     const p = (x: number, y: number, z: number) => new T.Vector3(mm(x), mm(y), mm(z));
@@ -137,14 +137,14 @@ export const krydsvarmeveksler: Komponent = {
       ankre: {
         kv_plade: p(h * 0.5, 0, zPlade(Math.ceil(antal / 2) + 10)),
         kv_kanal: p(0, h * 0.4, zSnit),
-        kv_lukning: p(h - 4, h * 0.5, mellemrum(Math.ceil(antal / 2) + 3)),
+        kv_lukning: p(h - 4, -h * 0.5, mellemrum(Math.ceil(antal / 2) + 3)),
         kv_gavl: p(-h * 0.6, h + 4, B / 2 - T_GAVL / 2),
         kv_profil: p(-h - 4 + PROFIL / 2, -h - 4, 0),
-        kv_fraluft: p(-h - 150, -150, lagFra[0]),
-        kv_udeluft: p(-150, -h - 150, lagUde[0]),
-        kv_eta: p(h + 150, 0, lagFra[2]),
-        kv_dp: p(0, h + 150, lagUde[2]),
-        kv_laek: p(h, h, 0),
+        kv_fraluft: p(-h - 150, -230, lagFra[0]),
+        kv_udeluft: p(-230, -h - 150, lagUde[0]),
+        kv_eta: p(h + 150, -120, lagFra[2]),
+        kv_dp: p(-120, h + 70, lagUde[2]),
+        kv_laek: p(h - 4, h * 0.5, mellemrum(41)), // tætningen på en udeluftkanal bag snittet
       },
       lagObjekter: { tryk: [fraluft.gruppe, udeluft.gruppe] },
       kamera: { position: [7.4, 6.2, 9.4], mål: [0, 0, 0] },
