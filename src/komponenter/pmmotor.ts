@@ -61,7 +61,7 @@ export const pmmotor: Komponent = {
     model: 'IE4-PE1R 132 M4 (på K21R 132 M)',
     maal: [
       'Opbygningen: statoren fra grundserien, rotoren er den drejede kortslutningsrotor med magneter limet uden på og bandageret (kapitlet om PM-motorer)',
-      'Kun til frekvensomformer, ingen klassisk feltsvækning, induceret spænding proportional med omdrejningstallet, data for typen (kapitlet om PM-motorer)',
+      'Kun til frekvensomformer, ingen klassisk feltsvækning, induceret spænding proportional med omdrejningstallet, stjernekobling, ramme af gråt støbejern og data for typen (kapitlet om PM-motorer)',
       'Akselhøjde, fødder og fodhuller, rammens diameter, samlet længde, akselende med kile og klemkassens top og størrelse (måltabellen i kapitlet om standardmotorer)',
     ],
     antaget: [
@@ -86,13 +86,13 @@ export const pmmotor: Komponent = {
     { id: 'pm_rotor', lag: 'dele', gruppe: 'PM-motor', navn: 'Rotor med magneter', def: 'Magneter af neodym-jern-bor sidder skiftevis med nord- og sydpol udad rundt om rotoren. De følger statorens felt og drejer præcis lige så hurtigt; der er intet slip og derfor næsten ingen tab i rotoren.' },
     { id: 'pm_bandage', lag: 'dele', gruppe: 'PM-motor', navn: 'Bandage', def: 'En bandage rundt om magneterne holder dem på plads mod centrifugalkraften.' },
     { id: 'pm_skjold', lag: 'dele', gruppe: 'PM-motor', navn: 'Endeskjolde og lejer', def: 'Endeskjoldene lukker rammen og bærer et kugleleje i hver ende.' },
-    { id: 'pm_aksel', lag: 'dele', gruppe: 'PM-motor', navn: 'Aksel med kile', def: 'Akselenden med kilen overfører momentet til maskinen. Målene er de samme som på asynkronmotoren i samme ramme, så de kan bytte plads.' },
+    { id: 'pm_aksel', lag: 'dele', gruppe: 'PM-motor', navn: 'Aksel med kile', def: 'Akselenden med kilen overfører momentet til maskinen. Målene er de samme som på standardmotoren i samme ramme.' },
     { id: 'pm_ramme', lag: 'dele', gruppe: 'PM-motor', navn: 'Ramme', def: 'Rammen af gråt støbejern har ribber til køling og støbte fødder. Udvendig kan man ikke se forskel på en PM-motor og en asynkronmotor.' },
     { id: 'pm_ventilator', lag: 'dele', gruppe: 'PM-motor', navn: 'Ventilator', def: 'Ventilatoren på akslen blæser luft langs ribberne. Ved lavt omdrejningstal køler den dårligt.' },
     { id: 'pm_klemkasse', lag: 'dele', gruppe: 'PM-motor', navn: 'Klemkasse', def: 'Klemkassen sidder på toppen. Motoren er viklet til stjernekobling og skal tilsluttes en frekvensomformer, ikke direkte til nettet.' },
-    { id: 'pm_n', lag: 'effekt', navn: 'Synkront omdrejningstal', symbol: 'n', enhed: 'omdr./min', def: 'Rotoren drejer med statorfeltet: omdrejningstallet er frekvensen divideret med antallet af polpar. Frekvensomformeren bestemmer derfor hastigheden præcist.' },
-    { id: 'pm_U', lag: 'effekt', navn: 'Induceret spænding', symbol: 'U_P', enhed: 'V', def: 'Magneterne inducerer en spænding i statorviklingen, der vokser med omdrejningstallet. Da feltet ikke kan svækkes som i en asynkronmotor, sætter spændingen en grænse for den højeste hastighed.' },
-    { id: 'pm_eta', lag: 'effekt', navn: 'Virkningsgrad', symbol: 'η', def: 'Uden strøm i rotoren er tabene små, også ved dellast. Derfor når PM-motorer de højeste effektklasser.' },
+    { id: 'pm_n', lag: 'effekt', navn: 'Synkront omdrejningstal', symbol: 'n', enhed: 'omdr./min', def: 'Rotoren drejer med statorfeltet: omdrejningstallet pr. minut er tres gange frekvensen divideret med antallet af polpar. Frekvensomformeren bestemmer derfor hastigheden præcist.' },
+    { id: 'pm_U', lag: 'effekt', navn: 'Induceret spænding', symbol: 'U_P', enhed: 'V', def: 'Magneterne inducerer en spænding i statorviklingen, der vokser med omdrejningstallet. Feltet kan ikke svækkes på den klassiske måde, kun lidt via strømmen fra omformeren, så spændingen sætter en grænse for den højeste hastighed.' },
+    { id: 'pm_eta', lag: 'effekt', navn: 'Virkningsgrad', symbol: 'η', def: 'Uden strøm i rotoren er tabene små. Virkningsgraden er høj både ved fuld last og dellast, så motoren opfylder de høje effektklasser.' },
   ],
   byg(T): Model {
     const snit = [new T.Plane(new T.Vector3(0, 0, -1), 0), new T.Plane(new T.Vector3(0, -1, 0), 0)];
@@ -138,7 +138,7 @@ export const pmmotor: Komponent = {
     const xF0 = -C + (BB - B) / 2; // forreste fod, ydre kant
     for (const s of [-1, 1]) {
       fødder.add(kasse(-C - B - (BB - B) / 2, xF0, -H, -H + HA, s > 0 ? A / 2 - AA / 2 : -AB / 2, s > 0 ? AB / 2 : -A / 2 + AA / 2, m.hus));
-      fødder.add(kasse(-C - B - (BB - B) / 2, xF0, -H + HA, -R_RAMME + 35, s * (A / 2 - 10) - 16, s * (A / 2 - 10) + 16, m.hus));
+      fødder.add(kasse(-C - B - (BB - B) / 2, xF0, -H + HA, -58, s * (A / 2 - 10) - 16, s * (A / 2 - 10) + 16, m.hus)); // soklen går op i rammen
     }
     const mørk = new T.MeshStandardMaterial({ color: 0x1b1f26, roughness: 0.9 });
     for (const s of [-1, 1]) {
@@ -193,7 +193,7 @@ export const pmmotor: Komponent = {
       rotor.add(magnet);
     }
     // Akslen med akselenden (drejer med rotoren)
-    omX([[0.01, X_RAMME0 - 40], [18, X_RAMME0 - 40], [18, X_RAMME0], [LEJE_N.d / 2, X_RAMME0], [LEJE_N.d / 2, X_PAKKE0 - 18], [28, X_PAKKE0 - 18], [28, X_PAKKE1 + 18], [LEJE_D.d / 2, X_PAKKE1 + 18], [LEJE_D.d / 2, -4], [D / 2, -4], [D / 2, E], [0.01, E]], stålR);
+    omX([[0.01, -X_HAVE + 4], [18, -X_HAVE + 4], [18, X_RAMME0], [LEJE_N.d / 2, X_RAMME0], [LEJE_N.d / 2, X_PAKKE0 - 18], [28, X_PAKKE0 - 18], [28, X_PAKKE1 + 18], [LEJE_D.d / 2, X_PAKKE1 + 18], [LEJE_D.d / 2, -4], [D / 2, -4], [D / 2, E], [0.01, E]], stålR);
     const G = GA - GD; // akslens underkant → kilesporets bund
     const kile = kasse(E - 5 - ES, E - 5, G - D / 2, G - D / 2 + GD, -F / 2, F / 2, stålR);
     rotor.add(kile);
@@ -206,8 +206,8 @@ export const pmmotor: Komponent = {
     a.add(kugleleje(T, m, { d: mm(LEJE_N.d), D: mm(LEJE_N.D), B: mm(LEJE_N.B), zMidt: mm(X_RAMME0 + 13), kile: KILE }).gruppe);
     // Ventilatorkappe med gitter i enden
     const xK = -X_HAVE;
-    dr([[R_RAMME + 7, xK], [R_RAMME + 10, xK], [R_RAMME + 10, X_RAMME0 + 26], [R_RAMME + 7, X_RAMME0 + 26]], m.hus);
-    dr([[26, xK], [R_RAMME + 10, xK], [R_RAMME + 10, xK + 3], [26, xK + 3]], m.hus);
+    dr([[R_RAMME + 4, xK], [R_RAMME + 7, xK], [R_RAMME + 7, X_RAMME0 + 26], [R_RAMME + 4, X_RAMME0 + 26]], m.hus);
+    dr([[26, xK], [R_RAMME + 7, xK], [R_RAMME + 7, xK + 3], [26, xK + 3]], m.hus);
     // Ventilatoren (drejer): nav og skovle bag endeskjoldet
     const ventilator = new T.Group();
     ventilator.position.x = mm(xK + 14);
@@ -226,6 +226,7 @@ export const pmmotor: Komponent = {
     // Klemkassen på toppen; den forreste halvdel er skåret væk med kvarten
     const xKl = -C - B / 2;
     gruppe.add(kasse(xKl - LL / 2, xKl + LL / 2, R_RAMME - 4, AD, -AG / 2, AG / 2, m.hus));
+    gruppe.add(kasse(xKl - LL / 2 + 10, xKl + LL / 2 - 10, R_STATOR + 2, R_RAMME - 3, -45, 45, m.hus)); // soklen ned i rammen, over statoren
 
     const p = (x: number, y: number, z = 0) => new T.Vector3(mm(x), mm(y), mm(z));
     return {
@@ -236,7 +237,7 @@ export const pmmotor: Komponent = {
         pm_bandage: p(-130, rB + T_BANDAGE),
         pm_skjold: p(-20, R_STATOR),
         pm_aksel: p(E - 20, D / 2),
-        pm_ramme: p(-260, Math.sqrt((AC / 2) ** 2 - 40 ** 2), -40),
+        pm_ramme: p(-260, Math.sqrt((AC / 2) ** 2 - 90 ** 2), -90),
         pm_ventilator: p(xK + 14, 70),
         pm_klemkasse: p(xKl + LL / 2, AD - 20, -AG / 2),
         pm_n: p(E, 0),
