@@ -5,6 +5,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import TokenTaeller from '../components/TokenTaeller.astro';
+import AtlasvaerkLogo from '../components/AtlasvaerkLogo.astro';
 import { komponenter } from '../komponenter';
 import { fag } from '../data/fag';
 import { formler, begreber } from '../lib/studie';
@@ -98,6 +99,16 @@ const materiale = [
       </p>
     </div>
   </div>
+
+  <h2 class="label">Foredrag og workshops</h2>
+  <a class="atlasvaerk-kort" href="/atlasvaerk/">
+    <span class="atlasvaerk-kort-logo"><AtlasvaerkLogo /></span>
+    <span class="atlasvaerk-kort-tekst">
+      Jeg holder foredrag og workshops om AI for lærere og virksomheder: hvor den hjælper, hvor den digter, og hvordan
+      man styrer den.
+      <span class="atlasvaerk-kort-pil">Læs om Atlasværk →</span>
+    </span>
+  </a>
 
   <h2 class="label">Modeller</h2>
   {raekker.map((r) => (
