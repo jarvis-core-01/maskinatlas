@@ -43,7 +43,7 @@ export const naaleventil: Komponent = {
       'Delene: håndtag, stift, stilleskrue, kontramøtrik, panelmøtrik, unionsmøtrik, pakningsbolt, pakdåsebøsning, støtteringe, pakning, dæksel, reguleringsspindel og hus (sprængtegningen og materialetabellen)',
     ],
     antaget: [
-      'Husets kanaler og bredde, spindlens kegle og diameter, dækslets, pakdåsens og møtrikkernes indre mål og spindlens løft er antaget efter sprængtegningen',
+      'Husets kanaler, bredde og højde over aksen, spindlens kegle og diameter, dækslets, pakdåsens og møtrikkernes mål, håndtagets tykkelse med nav og spindlens løft er antaget efter sprængtegningen',
       'Gevindene, kontramøtrikken og stilleskruen er ikke tegnet',
     ],
     stykliste: 'Sprængtegningen og materialetabellen i kataloget',
@@ -59,13 +59,13 @@ export const naaleventil: Komponent = {
     { navn: 'Håndtag med stift', label: 'nv_haandtag' },
   ],
   labels: [
-    { id: 'nv_hus', lag: 'dele', gruppe: 'Nåleventil', navn: 'Hus', def: 'Huset af rustfrit stål har en kanal fra indløbet ind under åbningen og en kanal fra kammeret over åbningen ud til udløbet. Pilen på huset viser strømretningen.' },
+    { id: 'nv_hus', lag: 'dele', gruppe: 'Nåleventil', navn: 'Hus', def: 'Huset af rustfrit stål har en kanal fra indløbet ind under åbningen og en kanal fra kammeret over åbningen ud til udløbet.' },
     { id: 'nv_spindel', lag: 'dele', gruppe: 'Nåleventil', navn: 'Reguleringsspindel', def: 'Spindlen ender i en lang, slank kegle. Når den skrues op, vokser spalten mellem keglen og åbningen langsomt, så strømmen kan indstilles fint.' },
     { id: 'nv_saede', lag: 'dele', gruppe: 'Nåleventil', navn: 'Åbning', def: 'Den lille boring i huset, som keglen lukker. Dens diameter bestemmer, hvor stor strømmen kan blive.' },
     { id: 'nv_daeksel', lag: 'dele', gruppe: 'Nåleventil', navn: 'Dæksel', def: 'Dækslet holdes på huset af unionsmøtrikken, så det kan tages af uden at dreje mod huset. Spindlen skrues i dækslets gevind.' },
     { id: 'nv_pakning', lag: 'dele', gruppe: 'Nåleventil', navn: 'Pakning', def: 'Pakningen af PTFE mellem to støtteringe tætner om spindlen.' },
     { id: 'nv_pakbolt', lag: 'dele', gruppe: 'Nåleventil', navn: 'Pakningsbolt', def: 'Pakningsbolten trykker pakdåsebøsningen ned på pakningen. Den efterspændes, hvis der siver ved spindlen.' },
-    { id: 'nv_panel', lag: 'dele', gruppe: 'Nåleventil', navn: 'Panelmøtrik', def: 'Med panelmøtrikken kan ventilen monteres gennem et hul i en tavle, så kun håndtaget stikker frem.' },
+    { id: 'nv_panel', lag: 'dele', gruppe: 'Nåleventil', navn: 'Panelmøtrik', def: 'Med panelmøtrikken kan ventilen monteres gennem et hul i en tavle, så håndtaget sidder på tavlens forside.' },
     { id: 'nv_haandtag', lag: 'dele', gruppe: 'Nåleventil', navn: 'Håndtag', def: 'Håndtaget sidder fast på spindlen med en stift. Spindlen stiger, når ventilen åbnes.' },
     { id: 'nv_flow', lag: 'tryk', navn: 'Strømning', def: 'Væsken løber fra indløbet op gennem åbningen, forbi keglen og ud. Jo længere keglen er trukket op, jo større er spalten.' },
     { id: 'nv_cv', lag: 'effekt', navn: 'Strømningskoefficient', symbol: 'C_v', def: 'Hvor meget ventilen lader gå igennem ved et bestemt trykfald. For en reguleringsspindel stiger den næsten jævnt med antallet af omdrejninger.' },
@@ -121,7 +121,7 @@ export const naaleventil: Komponent = {
     drL([[R_KAMMER, E1], [11, E1], [11, 20], [R_KAMMER, 20]], m.hus);
 
     // Dækslet, unionsmøtrikken, pakningen med støtteringe, pakdåsebøsningen, pakningsbolten og panelmøtrikken
-    drL([[R_SPINDEL + 0.1, 20], [11, 20], [11, 23], [8, 23], [8, D1], [R_SPINDEL + 0.1, D1], [R_SPINDEL + 0.1, 36 - 6], [5.8, 30], [5.8, 26], [R_SPINDEL + 0.1, 26]], m.staalSnit);
+    drL([[R_SPINDEL + 0.1, 20], [11, 20], [11, 23], [8, 23], [8, D1], [5.8, D1], [5.8, 26], [R_SPINDEL + 0.1, 26]], m.staalSnit);
     const union = new T.Group();
     union.rotation.x = -Math.PI / 2;
     union.add(sekskant(T, mm(15), mm(16), mm(26), m.staalSnit, mm(11)));
@@ -130,7 +130,7 @@ export const naaleventil: Komponent = {
     drL([[R_SPINDEL + 0.1, 26], [5.8, 26], [5.8, 26.8], [R_SPINDEL + 0.1, 26.8]], m.plast);
     drL([[R_SPINDEL + 0.1, 26.8], [5.8, 26.8], [5.8, 29.2], [R_SPINDEL + 0.1, 29.2]], m.pakning);
     drL([[R_SPINDEL + 0.1, 29.2], [5.8, 29.2], [5.8, 30], [R_SPINDEL + 0.1, 30]], m.plast);
-    drL([[R_SPINDEL + 0.1, D1 - 3], [7.5, D1 - 3], [7.5, D1 + 6], [R_SPINDEL + 0.1, D1 + 6]], m.staalSnit); // pakningsbolten oven på dækslet
+    drL([[R_SPINDEL + 0.1, 30], [5.8, 30], [5.8, D1], [7.5, D1], [7.5, D1 + 6], [R_SPINDEL + 0.1, D1 + 6]], m.staalSnit); // pakningsbolten skruet i dækslet
     const panel = new T.Group();
     panel.rotation.x = -Math.PI / 2;
     panel.add(sekskant(T, mm(13), mm(D1 - 8), mm(D1 - 3), m.staalSnit, mm(8)));
@@ -142,8 +142,8 @@ export const naaleventil: Komponent = {
     const lodB = new T.Group();
     lodB.rotation.x = -Math.PI / 2;
     bevægelig.add(lodB);
-    const yKegle0 = Y_SÆDE - 9.4; // keglens spids, når ventilen er lukket
-    drL([[0.01, yKegle0], [0.8, yKegle0], [R_SPINDEL, yKegle0 + 11], [R_SPINDEL, H_ÅBEN - LØFT - 6], [0.01, H_ÅBEN - LØFT - 6]], m.staalSnit, lodB);
+    const yKegle0 = Y_SÆDE - 7.4; // keglens spids, når ventilen er lukket (over indløbskanalens bund)
+    drL([[0.01, yKegle0], [1.1, yKegle0], [R_SPINDEL, yKegle0 + 8.9], [R_SPINDEL, H_ÅBEN - LØFT - 6], [0.01, H_ÅBEN - LØFT - 6]], m.staalSnit, lodB);
     const håndtag = new T.Mesh(new T.CylinderGeometry(mm(4.5), mm(4.5), mm(F_HÅND), 20), sort);
     håndtag.rotation.z = Math.PI / 2;
     håndtag.position.y = mm(H_ÅBEN - LØFT - 4.5);
@@ -186,7 +186,7 @@ export const naaleventil: Komponent = {
         nv_daeksel: p(-9.5, 21.5),
         nv_pakning: p(-4.7, 28),
         nv_pakbolt: p(-6, D1 + 3),
-        nv_panel: p(-12, D1 - 5.5, 4),
+        nv_panel: p(-10, D1 - 5.5),
         nv_haandtag: ankerHåndtag,
         nv_flow: p(-20, 0, 1),
         nv_cv: p(xa + 8, 0, 1),
