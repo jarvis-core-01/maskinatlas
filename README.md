@@ -23,7 +23,7 @@ Download det hele som zip under **Code → Download ZIP**, eller `git clone`.
 
 Indholdet er under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.da): brug, ret og del det,
 også kommercielt, når du nævner kilden og deler dine ændringer på samme vilkår. Koden er under MIT. Se
-[LICENSE-INDHOLD.md](LICENSE-INDHOLD.md) og [LICENSE](LICENSE). Portrætfotoet og logoet er ikke omfattet.
+[LICENSE-INDHOLD.md](LICENSE-INDHOLD.md) og [LICENSE](LICENSE). Portrætfotoet og logoerne er ikke omfattet.
 Skrifttyper og biblioteker fra andre, som er bygget ind i filerne, står i [TREDJEPART.md](TREDJEPART.md).
 
 Finder du en fejl i en formel eller noget, der ikke burde være her, så opret et issue. Vil du selv rette eller
