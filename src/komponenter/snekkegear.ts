@@ -73,9 +73,9 @@ export const snekkegear: Komponent = {
     { id: 'sg_hjul', lag: 'dele', gruppe: 'Snekkegear', navn: 'Snekkehjul', def: 'Hjulets tænder griber ind i snekkens gænger. Udvekslingen er antallet af tænder på hjulet delt med antallet af gænger på snekken.' },
     { id: 'sg_hulaksel', lag: 'dele', gruppe: 'Snekkegear', navn: 'Hul aksel', def: 'Den hule udgangsaksel med kilenot skubbes direkte ind over maskinens aksel, så der ikke skal en kobling til.' },
     { id: 'sg_lejer', lag: 'dele', gruppe: 'Snekkegear', navn: 'Lejer', def: 'Kuglelejer bærer snekken og hjulets nav. Snekkens lejer optager også den aksiale kraft fra indgrebet.' },
-    { id: 'sg_taetning', lag: 'dele', gruppe: 'Snekkegear', navn: 'Tætning', def: 'Læbetætningerne af fluorgummi holder olien inde, hvor akslerne går ud af huset.' },
+    { id: 'sg_taetning', lag: 'dele', gruppe: 'Snekkegear', navn: 'Tætning', def: 'Tætningsringene af fluorgummi holder olien inde, hvor akslerne går ud af huset.' },
     { id: 'sg_flange', lag: 'dele', gruppe: 'Snekkegear', navn: 'Motorflange', def: 'Motoren boltes direkte på flangen, og motorakslen går ind i en boring i snekken.' },
-    { id: 'sg_prop', lag: 'dele', gruppe: 'Snekkegear', navn: 'Propper', def: 'Gearet leveres fyldt med syntetisk olie. Påfyldningsproppen skiftes til en udluftningsprop før brug, og niveauproppen bruges til at tjekke olien.' },
+    { id: 'sg_prop', lag: 'dele', gruppe: 'Snekkegear', navn: 'Propper', def: 'Gearet leveres fyldt med syntetisk olie. Påfyldningsproppen skiftes til en udluftningsprop før brug, og huset har også en niveauprop og en aftapningsprop.' },
     { id: 'sg_glid', lag: 'tryk', navn: 'Glidning', def: 'Snekkens gænger glider langs hjulets tænder i stedet for at rulle. Glidningen giver varme og tab, mest ved stor udveksling.' },
     { id: 'sg_smoering', lag: 'tryk', navn: 'Smøring', def: 'Olien smører indgrebet og fører varmen ud til huset.' },
     { id: 'sg_udveksling', lag: 'effekt', navn: 'Udveksling', symbol: 'i', def: 'Forholdet mellem snekkens og hjulets omdrejningstal. Et snekkegear giver stor udveksling i ét trin.' },
@@ -134,25 +134,26 @@ export const snekkegear: Komponent = {
     const yK0 = Y_SNEKKE - 27;
     const yK1 = Y_SNEKKE + 27;
     const xV = X_FLANGE + 10.5; // husets venstre side (bag flangen)
+    const xF = X_ENDE - L_FOD; // fødernes venstre ende
     const xo = Math.sqrt(R_HJULHUS ** 2 - (Y_HJUL - yK1) ** 2);
     const xi = Math.sqrt(R_RUM ** 2 - (Y_HJUL - yT1) ** 2);
     const aO = Math.atan2(yK1 - Y_HJUL, xo);
     const aI = Math.atan2(yT1 - Y_HJUL, xi);
     const snitForm: [number, number][] = [
-      [xV, yS0], [xV, yK0], [-47, yK0], [-47, 0], [X_ENDE, 0], [X_ENDE, yK1], [xo, yK1],
+      [xV, yS0], [xV, yK0], [xF, yK0], [xF, 0], [X_ENDE, 0], [X_ENDE, yK1], [xo, yK1],
       ...bue(0, Y_HJUL, R_HJULHUS, aO, Math.PI - aO, 40),
       [xV, yK1], [xV, yS1], [-52, yS1], [-52, yT1], [-xi, yT1],
       ...bue(0, Y_HJUL, R_RUM, Math.PI - aI, aI, 40),
       [X_ENDE - 6, yT1], [X_ENDE - 6, yT0], [-52, yT0], [-52, yS0],
     ];
     prisme(new T.Shape(v2(snitForm)), -24, 24, hus);
-    const ydre: [number, number][] = [[xV, yK0], [-47, yK0], [-47, 0], [X_ENDE, 0], [X_ENDE, yK1], [xo, yK1], ...bue(0, Y_HJUL, R_HJULHUS, aO, Math.PI - aO, 40), [xV, yK1]];
+    const ydre: [number, number][] = [[xV, yK0], [xF, yK0], [xF, 0], [X_ENDE, 0], [X_ENDE, yK1], [xo, yK1], ...bue(0, Y_HJUL, R_HJULHUS, aO, Math.PI - aO, 40), [xV, yK1]];
     for (const [z0, z1] of [[-30, -24], [24, 30]]) {
       const side = new T.Shape(v2(ydre));
       side.holes.push(new T.Path(v2(bue(0, Y_HJUL, 26, 0, -2 * Math.PI, 48))));
       prisme(modUret(T, side, 48), z0, z1, hus);
     }
-    prisme(new T.Shape(v2([[-47, 0], [X_ENDE, 0], [X_ENDE, 12], [-47, 12]])), -B_FOD / 2, B_FOD / 2, hus); // fødderne
+    for (const [z0, z1] of [[-B_FOD / 2, -30], [30, B_FOD / 2]]) prisme(new T.Shape(v2([[xF, 0], [X_ENDE, 0], [X_ENDE, 12], [xF, 12]])), z0, z1, hus); // fødderne uden for sidevæggene
     // Lejeøjerne om navet, lejerne og tætningerne på hjulets side
     for (const s of [-1, 1]) {
       const [z0, z1] = s < 0 ? [-38, -30] : [30, 38];
@@ -183,7 +184,7 @@ export const snekkegear: Komponent = {
       me.rotation.z = rot;
       gruppe.add(me);
     };
-    prop(-20, Y_HJUL + Math.sqrt(R_HJULHUS ** 2 - 400) + 2, -12, 0, gul);
+    prop(-20, Y_HJUL + Math.sqrt(R_HJULHUS ** 2 - 400) + 1, -12, 0, gul);
     prop(X_ENDE + 3, Y_SNEKKE, -12, Math.PI / 2, hus);
 
     // Snekken (drejer om x): gængerne som en skrueflade, akselstykkerne og boringen til motorakslen
@@ -245,8 +246,8 @@ export const snekkegear: Komponent = {
     const r2 = D2 / 2;
     const ra = r2 + M;
     const rf = r2 - 1.2 * M;
-    const vT = halvTop / ra;
-    const vR = halvBund / rf;
+    const vT = (halvTop - 0.1) / ra; // lidt smallere end snekkens huller, så der er flankespil
+    const vR = (halvBund - 0.25) / rf;
     const tænder: [number, number][] = [];
     for (let k = 0; k < Z2; k++) {
       const φ = -Math.PI / 2 + (2 * Math.PI * k) / Z2;
@@ -278,19 +279,19 @@ export const snekkegear: Komponent = {
     return {
       gruppe,
       ankre: {
-        sg_hus: p(-30, Y_HJUL + 50),
+        sg_hus: p(-30, Y_HJUL + 47),
         sg_snekke: p(-15, Y_SNEKKE + rTop),
         sg_hjul: p(-30, Y_HJUL + 15),
-        sg_hulaksel: p(0, Y_HJUL + R_BORING + 3),
+        sg_hulaksel: p(-14, Y_HJUL + 4),
         sg_lejer: p(-46, Y_SNEKKE + 18),
         sg_taetning: p(xV + 2, Y_SNEKKE + 11),
         sg_flange: p(X_FLANGE + 5, Y_SNEKKE + 55),
-        sg_prop: p(-20, H_ALT, -12),
+        sg_prop: p(-20, H_ALT - 1, -12),
         sg_glid: p(0, Y_HJUL - r2),
         sg_smoering: p(30, yT0 + 3),
-        sg_udveksling: p(-r2 - 4, Y_HJUL),
-        sg_virkningsgrad: p(X_ENDE, Y_SNEKKE + 40),
-        sg_moment: p(0, Y_HJUL, L_HUL / 2),
+        sg_udveksling: p(-r2, Y_HJUL),
+        sg_virkningsgrad: p(X_ENDE, Y_SNEKKE + 20),
+        sg_moment: p(-16, Y_HJUL),
         sg_akseafstand: p(18, (Y_HJUL + Y_SNEKKE) / 2),
       },
       kamera: { position: [3.8, 5.2, 10.0], mål: [-0.1, 2.4, 0] },
