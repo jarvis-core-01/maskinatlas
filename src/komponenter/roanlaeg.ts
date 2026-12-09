@@ -58,6 +58,7 @@ export const roanlaeg: Komponent = {
     ],
     antaget: [
       'Endelukkets pladetykkelser, rillerne og spiralringens mål, klokkens længde, adapterens længde og portholderne er forenklet eller antaget ud fra snittet',
+      'Permeatporten er tegnet i rørets akse; på endebilledet sidder den en anelse under aksen',
       'Viklingen er tegnet som én spiral med en lomme og et net; et rigtigt element har flere lommer',
       'Endekappernes eger og brinetætningens form er antaget; hullerne i permeatrøret er ikke tegnet',
       'Højtrykspumpen, forfiltrene og trykholdeventilen er ikke tegnet',
@@ -110,7 +111,7 @@ export const roanlaeg: Komponent = {
     { id: 'ro_foede', lag: 'tryk', navn: 'Fødevand', def: 'Højtrykspumpen trykker havvandet ind i røret. Det strømmer langs elementet gennem nettet mellem membranlommerne.' },
     { id: 'ro_koncentrat', lag: 'tryk', navn: 'Koncentrat', def: 'Det vand, der ikke går gennem membranen, tager saltet med ud i den anden ende.' },
     { id: 'ro_permeat', lag: 'tryk', navn: 'Permeat', def: 'Det rensede vand løber med lavt tryk ud gennem permeatrøret og permeatportene.' },
-    { id: 'ro_p', lag: 'effekt', navn: 'Påført tryk', symbol: 'p', enhed: 'bar', def: 'Trykket fra højtrykspumpen. Det skal være større end det osmotiske tryk, før vand presses gennem membranen. Elementet er prøvet ved femoghalvtreds bar.' },
+    { id: 'ro_p', lag: 'effekt', navn: 'Påført tryk', symbol: 'p', enhed: 'bar', def: 'Trykket fra højtrykspumpen. Det skal være større end det osmotiske tryk, før vand presses gennem membranen. Databladets ydelse for elementet er målt ved femoghalvtreds bar.' },
     { id: 'ro_pi', lag: 'effekt', navn: 'Osmotisk tryk', symbol: 'π', enhed: 'bar', def: 'Det tryk, saltvandet trækker rent vand tilbage gennem membranen med. Jo mere salt, jo større osmotisk tryk.' },
     { id: 'ro_afvisning', lag: 'effekt', navn: 'Saltafvisning', enhed: '%', def: 'Den del af saltet, som membranen holder tilbage. For dette element er det næsten alt saltet.' },
     { id: 'ro_dp', lag: 'effekt', navn: 'Trykfald', symbol: 'Δp', enhed: 'bar', def: 'Fødevandet mister lidt tryk gennem elementet. Trykfaldet over et element og over hele røret har en største grænse.' },
@@ -260,7 +261,7 @@ export const roanlaeg: Komponent = {
       opX(sadelForm(), x - SADEL.x / 2, x + SADEL.x / 2, sadelMat);
       omX([[R_KROP, x - 15], [R_KROP + 2, x - 15], [R_KROP + 2, x + 15], [R_KROP, x + 15]], båndMat, Y, kileBånd);
       for (const s of [-1, 1]) {
-        const skrue = new T.Mesh(new T.CylinderGeometry(mm(4), mm(4), mm(24), 12), båndMat);
+        const skrue = new T.Mesh(new T.CylinderGeometry(mm(4), mm(4), mm(38), 12), båndMat); // halvanden tomme
         skrue.position.set(mm(x), mm(40), mm(s * 56));
         gruppe.add(skrue);
       }
