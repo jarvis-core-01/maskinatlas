@@ -53,7 +53,7 @@ export const slaeberingsmotor: Komponent = {
     ],
     antaget: [
       'Stator- og rotorpakkens længde og diametre, viklingernes form og ringenes bredde er antaget efter snittegningen',
-      'Børsteholderne og ledningerne fra rotorviklingen er forenklede, og køleribberne er vist som en glat kappe',
+      'Børsteholderne og ledningerne fra rotorviklingen er forenklede, køleribberne er vist som en glat kappe, og ventilatorens og klemkassens form og fødderne er antaget',
       'Startmodstanden uden for motoren er ikke tegnet',
     ],
     stykliste: 'Snittegningen og tabellerne i kataloget',
@@ -75,7 +75,7 @@ export const slaeberingsmotor: Komponent = {
     { id: 'sr_hus', lag: 'dele', gruppe: 'Motor', navn: 'Hus', def: 'Huset bærer statoren og leder varmen ud til køleluften fra ventilatoren.' },
     { id: 'sr_stator', lag: 'dele', gruppe: 'Motor', navn: 'Stator', def: 'Statorviklingen sluttes til nettet og laver et drejefelt, ligesom i en kortslutningsmotor.' },
     { id: 'sr_rotor', lag: 'dele', gruppe: 'Motor', navn: 'Rotor', def: 'Rotoren har en trefaset vikling i stedet for et kortslutningsbur. Viklingens ender føres ud til slæberingene.' },
-    { id: 'sr_aksel', lag: 'dele', gruppe: 'Motor', navn: 'Aksel', def: 'Akslen overfører momentet til maskinen gennem akselenden med kile.' },
+    { id: 'sr_aksel', lag: 'dele', gruppe: 'Motor', navn: 'Aksel', def: 'Akslen overfører momentet fra motoren til den drevne maskine gennem akselenden med kile.' },
     { id: 'sr_lejer', lag: 'dele', gruppe: 'Motor', navn: 'Lejer', def: 'Kuglelejer i begge endeskjolde bærer rotoren. I denne størrelse er de smurt for livstid.' },
     { id: 'sr_ventilator', lag: 'dele', gruppe: 'Motor', navn: 'Ventilator', def: 'Ventilatoren på akslen blæser luft hen over huset og køler lige godt i begge omløbsretninger.' },
     { id: 'sr_klemkasse', lag: 'dele', gruppe: 'Motor', navn: 'Klemkasse', def: 'I klemkassen tilsluttes statoren til nettet og ledningerne fra børsterne til startmodstanden.' },
@@ -95,7 +95,6 @@ export const slaeberingsmotor: Komponent = {
       new T.MeshStandardMaterial({ color: farve, metalness: metal, roughness: ru, side: T.DoubleSide, clippingPlanes: klip ? snit : [] });
     const hus = std(0x3f6c9a, 0.35, 0.5); // VEM-blå
     const blik = std(0x7a8794, 0.5, 0.45);
-    const blikHel = std(0x7a8794, 0.5, 0.45, false);
     const kobber = std(0xb8733e, 0.6, 0.4);
     const pakke = std(0x4a4f56, 0.5, 0.45);
     const stål = std(0xb9c0c8, 0.6, 0.35);
@@ -147,7 +146,7 @@ export const slaeberingsmotor: Komponent = {
     ring(60, 165, R_NAV, 45, isolering);
     const ringeX = [70, 100, 130];
     for (const x of ringeX) ring(x, x + 16, 45, R_RING, bronze);
-    for (const x of ringeX) ring(x + 8, xs0 - 30, 38, 42, kobber);
+    for (const x of ringeX) ring(x + 8, xs0 - 30, 40, 47, kobber); // ledningerne fra rotorviklingen gennem navet til hver ring
     // Akselenden med kile (drejer)
     const ende = new T.Group();
     akse.add(ende);
@@ -170,16 +169,17 @@ export const slaeberingsmotor: Komponent = {
     }
     // Børsterne i dobbelte holdere over ringene, holderbolten og beslaget til huset
     for (const x of ringeX) {
-      kasse(x + 3, x + 13, H + R_RING, H + R_RING + 25, -8, 8, kul);
+      for (const z0 of [-9, 1]) kasse(x + 3, x + 13, H + R_RING, H + R_RING + 25, z0, z0 + 8, kul); // to børster i den dobbelte holder
       kasse(x + 1, x + 15, H + R_RING + 12, H + R_RING + 32, -11, 11, blik);
     }
     kasse(60, 150, H + R_RING + 32, H + R_RING + 40, -6, 6, isolering);
     kasse(55, 63, H + R_RING + 32, H + R_HUS - 12, -10, 10, blik);
     // Servicedækslet over slæberingsrummet og klemkassen
-    kasse(55, 55 + LL2, H + R_HUS - 14, H + R_HUS + 18, -AG2 / 2 + 60, 0, hus);
+    kasse(55, 55 + LL2, H + R_HUS - 14, H + R_HUS + 18, -AG2 / 2, AG2 / 2, hus);
     kasse(300, 300 + LL, H + R_HUS - 14, HD, -AG / 2, AG / 2, hus);
     // Fødderne
-    for (const s of [-1, 1]) kasse(C - 40, C + B + 40, 0, HA + 90, s > 0 ? AB / 2 - 40 : -AB / 2, s > 0 ? AB / 2 : -AB / 2 + 40, hus);
+    const yFod = H - Math.sqrt(R_HUS ** 2 - (AB / 2 - 40) ** 2) + 5; // op til husets underside
+    for (const s of [-1, 1]) kasse(C - 40, C + B + 40, 0, yFod, s > 0 ? AB / 2 - 40 : -AB / 2, s > 0 ? AB / 2 : -AB / 2 + 40, hus);
 
     // Rotorstrømmen (laget "effekt"): fra rotorviklingen ad ledningen til ringen, op gennem børsten til klemkassen
     const P = (pkt: number[][]) => pkt.map(([x, y]) => [mm(x), mm(y), mm(3)] as [number, number, number]);
@@ -204,7 +204,7 @@ export const slaeberingsmotor: Komponent = {
         sr_rotor: p(300, H + 60),
         sr_aksel: p(-60, H + D / 2),
         sr_lejer: p(23, H + 40),
-        sr_ventilator: p(650, H + 100, -10),
+        sr_ventilator: p(650, H + 30, 0),
         sr_klemkasse: p(380, HD, -AG / 2 + 20),
         sr_fod: p(C, 50, -AB / 2 + 20),
         sr_ringe: p(108, H + R_RING),
