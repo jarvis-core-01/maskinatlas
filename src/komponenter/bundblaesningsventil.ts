@@ -26,7 +26,9 @@ const LØFT = 6;
 const Y_SÆDE = -10; // sædets overkant
 const Y_ÅG = B;
 const Y_FJ0 = 212; // fjederstyrets overside
-const Y_LUK = 250; // lukkepladen under membranen
+const Y_LUK = 236; // lukkepladen i bunden af luftkammeret
+const Y_MEM = 254; // membranen
+const R_BORING = 18; // skillevæggens boring med sædet
 
 export const bundblaesningsventil: Komponent = {
   id: 'bundblaesningsventil',
@@ -48,7 +50,7 @@ export const bundblaesningsventil: Komponent = {
     antaget: [
       'Husets kanaler, skillevæggen og godstykkelserne er tegnet efter snittegningens forhold',
       'Flangerne er tegnet efter standarden for trykklassen; dækslets, ågets og aktuatorens indre mål og keglens løft er antaget',
-      'Membranen er vist flad, og håndtaget står stille i afspilningen; ventilen åbnes med luft i korte stød',
+      'Styreluften er vist i et kammer under membranen, og membranen er vist flad; håndtaget står stille i afspilningen, og ventilen åbnes med luft i korte stød',
     ],
     stykliste: 'Styklisten og snittegningen i den tekniske information',
   },
@@ -72,7 +74,7 @@ export const bundblaesningsventil: Komponent = {
     { id: 'bb_pakdaase', lag: 'dele', gruppe: 'Ventil', navn: 'Pakdåse', def: 'Pakningen om spindlen er selvjusterende og holder sig selv ren. Afstrygerringen skraber slam af spindlen.' },
     { id: 'bb_aag', lag: 'dele', gruppe: 'Aktuator', navn: 'Åg', def: 'Åget holder aktuatoren over ventilen og er spændt fast med klemmemøtrikken.' },
     { id: 'bb_membran', lag: 'dele', gruppe: 'Aktuator', navn: 'Membran', def: 'Når styreluften kommer ind under membranen, løfter den membranpladen og spindlen, og ventilen åbner.' },
-    { id: 'bb_fjeder', lag: 'dele', gruppe: 'Aktuator', navn: 'Fjeder', def: 'Fjederen lukker ventilen, når luften slippes ud, og også hvis luften eller strømmen svigter.' },
+    { id: 'bb_fjeder', lag: 'dele', gruppe: 'Aktuator', navn: 'Fjeder', def: 'Fjederen lukker ventilen, når luften slippes ud, også ved strømsvigt.' },
     { id: 'bb_spindel', lag: 'dele', gruppe: 'Aktuator', navn: 'Spindel og kobling', def: 'Aktuatorens spindel er koblet til ventilspindlen, så keglen følger membranen.' },
     { id: 'bb_haandtag', lag: 'dele', gruppe: 'Aktuator', navn: 'Håndtag', def: 'Med håndtaget løfter en rulle koblingen, så ventilen kan åbnes i hånden. Den manuelle udgave har kun håndtaget og kan senere få en aktuator.' },
     { id: 'bb_vand', lag: 'tryk', navn: 'Kedelvand med slam', def: 'Ved bundblæsning skyller kedelvandet slam og bundfald ud fra bunden af kedlen. En styring kan åbne ventilen i korte, faste stød, så der ikke blæses mere ud end nødvendigt.' },
@@ -123,9 +125,9 @@ export const bundblaesningsventil: Komponent = {
     // Ventilhuset set forfra: tre stykker gods om indløbet, sædet med skillevæggen og udløbet; bag kanalerne en mørk
     // bagvæg, en bagplade og et rundt bagstykke
     const øvreVenstre = form([[-56, R_PORT], [-56, 40], [-22, 40], [-22, 32], [-48, 32], [-48, R_PORT]]);
-    const øvreHøjre = form([[22, 40], [56, 40], [56, R_PORT], [48, R_PORT], [48, 20], [22, -16], [R_SÆDE, -16], [R_SÆDE, Y_SÆDE], [22, Y_SÆDE], [48, 28], [48, 32], [22, 32]]);
+    const øvreHøjre = form([[22, 40], [56, 40], [56, R_PORT], [48, R_PORT], [48, 20], [22, -16], [R_BORING, -16], [R_BORING, Y_SÆDE], [22, Y_SÆDE], [48, 28], [48, 32], [22, 32]]);
     const nedre = form([
-      [-56, -R_PORT], [-48, -R_PORT], [-48, -22], [-22, Y_SÆDE], [-R_SÆDE, Y_SÆDE], [-R_SÆDE, -16], [-22, -16], [-48, -30], [-48, -32],
+      [-56, -R_PORT], [-48, -R_PORT], [-48, -22], [-22, Y_SÆDE], [-R_BORING, Y_SÆDE], [-R_BORING, -16], [-22, -16], [-48, -30], [-48, -32],
       [48, -32], [48, -R_PORT], [56, -R_PORT], [56, -40], [-56, -40],
     ]);
     const omrids = form([[-56, -32], [-48, -40], [48, -40], [56, -32], [56, 32], [48, 40], [-48, 40], [-56, 32]]);
@@ -153,9 +155,9 @@ export const bundblaesningsventil: Komponent = {
       gruppe.add(flange);
     }
     // Sædet i skillevæggens boring med pakning under og sædeholderen
-    drL([[R_SÆDE - 3, -16], [R_SÆDE, -16], [R_SÆDE, Y_SÆDE], [R_SÆDE - 3, Y_SÆDE]], m.staalSnit);
-    drL([[R_SÆDE, -16], [R_SÆDE + 7, -16], [R_SÆDE + 7, -14], [R_SÆDE, -14]], m.pakning);
-    drL([[R_SÆDE + 7, -14], [R_SÆDE + 10, -14], [R_SÆDE + 10, Y_SÆDE + 6], [R_SÆDE + 1, Y_SÆDE + 6], [R_SÆDE + 1, Y_SÆDE], [R_SÆDE + 7, Y_SÆDE]], m.staalSnit);
+    drL([[R_SÆDE, -16], [R_BORING, -16], [R_BORING, Y_SÆDE], [R_SÆDE, Y_SÆDE]], m.staalSnit);
+    drL([[R_SÆDE + 2, Y_SÆDE], [R_BORING, Y_SÆDE], [R_BORING, Y_SÆDE + 1], [R_SÆDE + 2, Y_SÆDE + 1]], m.pakning);
+    drL([[R_SÆDE + 4, Y_SÆDE + 1], [21, Y_SÆDE + 1], [21, Y_SÆDE + 6], [R_SÆDE + 4, Y_SÆDE + 6]], m.staalSnit);
     // Dækslet med dækselpakning, tappe og møtrikker, pakningen, pakdåsemøtrikken og afstrygerringen; klemmemøtrikken
     drL([[22, 40], [34, 40], [34, 42], [22, 42]], m.pakning);
     drL([[5.5, 32], [22, 32], [22, 42], [50, 42], [50, 54], [16, 54], [16, 95], [18, 95], [18, Y_ÅG], [12, Y_ÅG], [12, 88], [9, 88], [9, 60], [5.5, 60]], m.hus);
@@ -163,11 +165,11 @@ export const bundblaesningsventil: Komponent = {
     drL([[5, 88], [12, 88], [12, Y_ÅG + 5], [5, Y_ÅG + 5]], m.staalSnit);
     drL([[5, Y_ÅG + 5], [8, Y_ÅG + 5], [8, Y_ÅG + 8], [5, Y_ÅG + 8]], m.plast);
     drL([[18, 95], [26, 95], [26, Y_ÅG], [18, Y_ÅG]], m.staalSnit);
-    for (const x of [-40, 40]) {
-      kasse(x - 4, x + 4, 40, 66, -4, 4, grå);
+    for (const x of [-28, 28]) {
+      kasse(x - 4, x + 4, 40, 66, -32, -24, grå); // de bageste tappe
       const g = new T.Group();
       g.rotation.x = -Math.PI / 2;
-      g.position.x = mm(x);
+      g.position.set(mm(x), 0, mm(-28));
       g.add(sekskant(T, mm(8), mm(54), mm(62), grå));
       gruppe.add(g);
     }
@@ -179,38 +181,40 @@ export const bundblaesningsventil: Komponent = {
     lodB.rotation.x = -Math.PI / 2;
     bevægelig.add(lodB);
     drL([[0.01, Y_SÆDE - 2], [R_SÆDE - 1, Y_SÆDE - 2], [R_SÆDE + 3, Y_SÆDE + 2], [R_SÆDE + 3, Y_SÆDE + 6], [6, Y_SÆDE + 12], [0.01, Y_SÆDE + 12]], m.staalSnit, FOR, lodB);
-    drL([[0.01, Y_SÆDE + 12], [5, Y_SÆDE + 12], [5, 182], [0.01, 182]], m.staalSnit, FOR, lodB);
-    drL([[0.01, 182], [10, 182], [10, 200], [0.01, 200]], grå, null, lodB); // koblingen
-    drL([[0.01, 200], [6, 200], [6, 264], [0.01, 264]], grå, null, lodB); // aktuatorens spindel
+    drL([[0.01, Y_SÆDE + 12], [5, Y_SÆDE + 12], [5, 176], [0.01, 176]], m.staalSnit, FOR, lodB);
+    drL([[0.01, 176], [10, 176], [10, 194], [0.01, 194]], grå, null, lodB); // koblingen
+    drL([[0.01, 194], [6, 194], [6, Y_MEM + 14], [0.01, Y_MEM + 14]], grå, null, lodB); // aktuatorens spindel
     drL([[6, 206], [24, 206], [24, Y_FJ0], [6, Y_FJ0]], grå, null, lodB); // fjederstyret
-    drL([[6, Y_LUK + 6], [60, Y_LUK + 6], [60, Y_LUK + 10], [6, Y_LUK + 10]], grå, null, lodB); // membranpladen
+    drL([[8, Y_MEM], [76, Y_MEM], [76, Y_MEM + 2], [8, Y_MEM + 2]], m.gummi, FOR, lodB); // membranens midte følger pladen
+    drL([[6, Y_MEM + 2], [60, Y_MEM + 2], [60, Y_MEM + 6], [6, Y_MEM + 6]], grå, null, lodB); // membranpladen
     const møtrik = new T.Group();
     møtrik.rotation.x = -Math.PI / 2;
-    møtrik.add(sekskant(T, mm(9), mm(264), mm(272), grå));
+    møtrik.add(sekskant(T, mm(9), mm(Y_MEM + 6), mm(Y_MEM + 14), grå));
     bevægelig.add(møtrik);
 
     // Åget med to arme, fjederhuset med fjederen, lukkepladen, membranen og det øvre hus med udluftning
     drL([[26, Y_ÅG], [42, Y_ÅG], [42, Y_ÅG + 10], [26, Y_ÅG + 10]], blå, null);
     for (const s of [-1, 1]) kasse(s * 30 - 4, s * 30 + 4, Y_ÅG + 10, 200, -10, 10, blå);
     drL([[8, 200], [45, 200], [45, 206], [34, 206], [34, Y_LUK], [30, Y_LUK], [30, 206], [8, 206]], blåSnit, FOR);
-    drL([[8, Y_LUK], [D_AKT / 2, Y_LUK], [D_AKT / 2, Y_LUK + 4], [8, Y_LUK + 4]], blåSnit, FOR);
-    drL([[8, Y_LUK + 4], [D_AKT / 2 - 2, Y_LUK + 4], [D_AKT / 2 - 2, Y_LUK + 6], [8, Y_LUK + 6]], m.gummi, FOR);
-    drL([[0.01, C - 4], [60, C - 8], [D_AKT / 2, Y_LUK + 40], [D_AKT / 2, Y_LUK + 6], [D_AKT / 2 - 4, Y_LUK + 6], [D_AKT / 2 - 4, Y_LUK + 38], [58, C - 12], [0.01, C - 8]], blåSnit, FOR);
-    drL([[0.01, C - 4], [5, C - 4], [5, C + 4], [0.01, C + 4]], grå, null); // udluftningsproppen
+    drL([[8, Y_LUK], [D_AKT / 2, Y_LUK], [D_AKT / 2, Y_MEM - 2], [D_AKT / 2 - 4, Y_MEM - 2], [D_AKT / 2 - 4, Y_LUK + 4], [8, Y_LUK + 4]], blåSnit, FOR); // lukkepladen med luftkammeret
+    drL([[D_AKT / 2, Y_MEM - 4], [D_AKT / 2 + 10, Y_MEM - 4], [D_AKT / 2 + 10, Y_MEM - 2], [D_AKT / 2, Y_MEM - 2]], blåSnit, FOR);
+    drL([[78, Y_MEM - 2], [D_AKT / 2 + 10, Y_MEM - 2], [D_AKT / 2 + 10, Y_MEM], [78, Y_MEM]], m.gummi, FOR); // membranens kant
+    drL([[0.01, C - 4], [60, C - 8], [D_AKT / 2, Y_MEM + 40], [D_AKT / 2, Y_MEM + 2], [D_AKT / 2 + 10, Y_MEM + 2], [D_AKT / 2 + 10, Y_MEM], [D_AKT / 2 - 4, Y_MEM], [D_AKT / 2 - 4, Y_MEM + 38], [58, C - 12], [0.01, C - 8]], blåSnit, FOR);
+    drL([[0.01, C - 4], [5, C - 4], [5, C], [0.01, C]], grå, null); // udluftningsproppen
     for (let i = 0; i < 8; i++) {
       const v = (i * Math.PI) / 4 + Math.PI / 8;
       const bolt = new T.Mesh(new T.CylinderGeometry(mm(4), mm(4), mm(14), 6), grå);
-      bolt.position.set(mm((D_AKT / 2 + 6) * Math.cos(v)), mm(Y_LUK + 5), mm((D_AKT / 2 + 6) * Math.sin(v)));
+      bolt.position.set(mm((D_AKT / 2 + 5) * Math.cos(v)), mm(Y_MEM - 1), mm((D_AKT / 2 + 5) * Math.sin(v)));
       if (Math.sin(v) < 0) gruppe.add(bolt);
     }
-    kasse(D_AKT / 2 - 2, D_AKT / 2 + 12, Y_LUK - 8, Y_LUK, -6, 6, grå); // luftstudsen under membranen
+    kasse(D_AKT / 2 - 2, D_AKT / 2 + 12, Y_LUK + 6, Y_LUK + 13, -20, -10, grå); // luftstudsen ind i luftkammeret under membranen
     const fjederGruppe = new T.Group();
     fjederGruppe.rotation.x = -Math.PI / 2;
-    fjederGruppe.add(fjeder(T, mm(20), mm(2.5), 0, mm(Y_LUK - 2 - Y_FJ0), 7, m.fjeder));
+    fjederGruppe.add(fjeder(T, mm(20), mm(2.5), 0, mm(Y_LUK - Y_FJ0), 6, m.fjeder));
     gruppe.add(fjederGruppe);
 
     // Håndtaget: aksel på ågets venstre arm, korte arm med rulle under koblingen og den lange stang op mod venstre
-    const xAks = -38;
+    const xAks = -30;
     const yAks = 160;
     const aksel = new T.Mesh(new T.CylinderGeometry(mm(5), mm(5), mm(34), 16), grå);
     aksel.rotation.x = Math.PI / 2;
@@ -223,10 +227,10 @@ export const bundblaesningsventil: Komponent = {
       c.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), p1.clone().sub(p0).normalize());
       gruppe.add(c);
     };
-    stang([xAks, yAks, 14], [0, 176, 14], 5, grå);
-    const rulle = new T.Mesh(new T.CylinderGeometry(mm(6), mm(6), mm(12), 16), grå);
+    stang([xAks, yAks, 14], [0, 170, 14], 5, grå);
+    const rulle = new T.Mesh(new T.CylinderGeometry(mm(6), mm(6), mm(10), 16), grå);
     rulle.rotation.x = Math.PI / 2;
-    rulle.position.set(0, mm(176), mm(14));
+    rulle.position.set(0, mm(170), mm(10)); // under koblingens kant ved siden af spindlen
     gruppe.add(rulle);
     stang([xAks, yAks, 14], [-F_HÅND, Y_ÅG + E_HÅND, 14], 10, grå);
 
@@ -246,7 +250,7 @@ export const bundblaesningsventil: Komponent = {
       const løft = LØFT * op;
       bevægelig.position.y = mm(løft);
       fjederGruppe.position.y = mm(Y_FJ0 + løft);
-      fjederGruppe.scale.z = (Y_LUK - 2 - Y_FJ0 - løft) / (Y_LUK - 2 - Y_FJ0);
+      fjederGruppe.scale.z = (Y_LUK - Y_FJ0 - løft) / (Y_LUK - Y_FJ0);
       strøm.gruppe.visible = op > 0.3;
     };
     stil(0);
@@ -257,14 +261,14 @@ export const bundblaesningsventil: Komponent = {
       ankre: {
         bb_hus: p(-52, -30),
         bb_kegle: p(R_SÆDE + 1, Y_SÆDE + 4),
-        bb_saede: p(-R_SÆDE - 1.5, -13),
+        bb_saede: p(-(R_SÆDE + R_BORING) / 2, -13),
         bb_daeksel: p(-40, 48),
         bb_pakdaase: p(-7, 74),
         bb_aag: p(-30, 150, 10),
-        bb_membran: p(-D_AKT / 2 + 10, Y_LUK + 5),
-        bb_fjeder: p(-20, 230),
-        bb_spindel: p(-10, 190),
-        bb_haandtag: p(-F_HÅND / 2, (yAks + Y_ÅG + E_HÅND) / 2, 14),
+        bb_membran: p(-D_AKT / 2 + 12, Y_MEM + 1),
+        bb_fjeder: p(-20, 224),
+        bb_spindel: p(-10, 185),
+        bb_haandtag: p((xAks - F_HÅND) / 2, (yAks + Y_ÅG + E_HÅND) / 2, 14),
         bb_vand: p(-100, 2, 3),
         bb_kvs: p(100, -2, 3),
         bb_dp: p(0, -28, 3),
