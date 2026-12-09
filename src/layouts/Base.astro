@@ -14,10 +14,8 @@ interface Props {
   soegbar?: boolean;
   /** 404-siden: ingen kanonisk adresse, og søgemaskiner skal ikke gemme den. */
   fejlside?: boolean;
-  /** Mappe med favicon.ico, favicon.svg og apple-touch-icon.png, når siden har sit eget logo (Atlasværk). */
-  ikonmappe?: string;
 }
-const { title, description = 'Rigtige tal til maskinmestre – for dig og din AI: formler, begreber, stoftabeller, 3D-modeller og AI-skills fra maskinmesterstudiet, som alle må hente og bruge.', wide = false, soegbar = true, fejlside = false, ikonmappe = '' } = Astro.props;
+const { title, description = 'Rigtige tal til maskinmestre – for dig og din AI: formler, begreber, stoftabeller, 3D-modeller og AI-skills fra maskinmesterstudiet, som alle må hente og bruge.', wide = false, soegbar = true, fejlside = false } = Astro.props;
 const fullTitle = title === 'Maskinatlas' ? title : `${title} · Maskinatlas`;
 const path = Astro.url.pathname;
 const kanonisk = new URL(path, Astro.site);
@@ -43,9 +41,9 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Logoet: .ico til ældre browsere og Google (16, 32 og 48 px), SVG til resten, og ikonet til iPhones hjemmeskærm -->
-    <link rel="icon" href={`${ikonmappe}/favicon.ico`} sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href={`${ikonmappe}/favicon.svg`} />
-    <link rel="apple-touch-icon" href={`${ikonmappe}/apple-touch-icon.png`} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {fejlside ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={kanonisk} />}
     <meta name="description" content={description} />
     <meta name="author" content="Claus Holgersen" />
