@@ -220,6 +220,17 @@ const foerste = scene[0];
   const valgt = knapper.filter((k) => k.getAttribute('aria-pressed') === 'true').map((k) => k.dataset.id!);
   const navn = (id: string) => knapper.find((k) => k.dataset.id === id)?.dataset.navn ?? '';
 
+  // ---- Kilden: et link som /atlasvaerk/?kilde=linkedin giver ?kilde= videre til kontaktformularen, som så har svaret
+  // på "Hvordan hørte du om Atlasværk?" valgt på forhånd. Den står kun i adressen; intet gemmes hos den besøgende. ----
+  const kilde = new URLSearchParams(location.search).get('kilde') ?? '';
+  const medKilde = (href: string) => {
+    if (!/^[a-z]{1,20}$/.test(kilde)) return href;
+    const url = new URL(href, location.origin);
+    url.searchParams.set('kilde', kilde);
+    return url.pathname + url.search + url.hash;
+  };
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href^="/kontakt/"]')) a.href = medKilde(a.getAttribute('href')!);
+
   const opdater = (advarsel = false) => {
     for (const k of knapper) k.setAttribute('aria-pressed', String(valgt.includes(k.dataset.id!)));
     antal.textContent = `${valgt.length} af 4 valgt`;
@@ -233,7 +244,7 @@ const foerste = scene[0];
     const liste = valgt.length ? valgt.map(navn).join(', ') : 'vælges i samtalen';
     const tekst = `Hej Claus\n\nVi vil gerne høre mere om Atlasværk.\n\nFormat: ${format}\nModuler: ${liste}\n\nVores største udfordring med AI lige nu er:\n\n`;
     besked.textContent = tekst;
-    send.href = `/kontakt/?side=/atlasvaerk/&besked=${encodeURIComponent(tekst)}`;
+    send.href = medKilde(`/kontakt/?side=/atlasvaerk/&besked=${encodeURIComponent(tekst)}`);
   };
 
   for (const k of knapper) {

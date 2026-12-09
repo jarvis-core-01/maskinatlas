@@ -589,11 +589,15 @@ html:not(.js) .kun-js { display: none; }
 .kontakt[hidden], html:not(.js) .kontakt { display: none; }
 .kontakt label { margin-top: .6rem; font-weight: 600; color: var(--heading); }
 .kontakt label .meta { font-weight: 400; }
-.kontakt input, .kontakt textarea { width: 100%; font: inherit; color: var(--heading); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; padding: .45rem .7rem; }
+.kontakt input, .kontakt textarea, .kontakt select { width: 100%; font: inherit; color: var(--heading); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; padding: .45rem .7rem; }
 .kontakt textarea { resize: vertical; min-height: 10rem; }
 .kontakt .knap { justify-self: start; }
 .kontakt .knap[disabled] { opacity: .5; cursor: default; }
 .kontakt-side { margin: 0; }
+/* "Hvordan hørte du om Atlasværk?": vises kun, når man kommer fra /atlasvaerk/. */
+.kontakt-kilde { display: grid; gap: .35rem; }
+.kontakt-kilde[hidden] { display: none; }
+.kontakt select { max-width: 24rem; }
 /* Honningkrukken: et felt, kun robotter udfylder. Skjult uden display: none, som nogle robotter springer over. */
 .kontakt-honning { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .kontakt-status:empty { display: none; }

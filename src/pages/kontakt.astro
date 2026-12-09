@@ -1,8 +1,11 @@
 ---
 // Kontakt: en formular, der sender en besked til Claus. Workeren (worker/index.ts, POST /api/kontakt) sender den som
 // mail. Linket i sidefoden sætter ?side=/sti/, så beskeden viser, hvilken side man kom fra (nyttigt ved rettelser).
+// Kommer man fra /atlasvaerk/, spørger formularen også, hvordan man hørte om Atlasværk (valgfrit). ?kilde= i linket
+// (fx fra LinkedIn eller en QR-kode efter et foredrag) udfylder svaret på forhånd. Intet gemmes hos den besøgende.
 import Base from '../layouts/Base.astro';
 import { linkedin } from '../data/profil';
+import { kilder } from '../data/kilder';
 ---
 <Base title="Kontakt" description="Skriv til Claus Holgersen: spørgsmål, rettelser eller bare en hilsen." soegbar={false}>
   <h1>Kontakt</h1>
@@ -23,6 +26,14 @@ import { linkedin } from '../data/profil';
 
     <label for="k-mail">Mail <span class="meta">(valgfri, skriv den, hvis du vil have svar)</span></label>
     <input id="k-mail" name="mail" type="email" maxlength="254" autocomplete="email" />
+
+    <div class="kontakt-kilde" hidden>
+      <label for="k-kilde">Hvordan hørte du om Atlasværk? <span class="meta">(valgfrit)</span></label>
+      <select id="k-kilde" name="kilde" disabled>
+        <option value="">Vælg …</option>
+        {Object.entries(kilder).map(([v, tekst]) => <option value={v}>{tekst}</option>)}
+      </select>
+    </div>
 
     <div class="kontakt-honning" aria-hidden="true">
       <label for="k-ref">Lad feltet være tomt</label>
@@ -52,6 +63,16 @@ import { linkedin } from '../data/profil';
         a.href = side;
         a.textContent = side;
         info.hidden = false;
+      }
+
+      // Spørgsmålet om Atlasværk vises kun for dem, der kommer fra den side. Skjult er feltet slået fra, så det ikke
+      // sendes med. Et kendt ?kilde= (fx linkedin) vælger svaret på forhånd; det kan ændres.
+      if (side.indexOf('/atlasvaerk/') === 0) {
+        var valg = form.elements.kilde;
+        valg.disabled = false;
+        form.querySelector('.kontakt-kilde').hidden = false;
+        var kilde = new URLSearchParams(location.search).get('kilde');
+        if (kilde && /^[a-z]{1,20}$/.test(kilde) && valg.querySelector('option[value="' + kilde + '"]')) valg.value = kilde;
       }
 
       // En tekst, der er skrevet ind på forhånd (?besked=, fx forløbet fra /atlasvaerk/). Den kan rettes, før den sendes.
