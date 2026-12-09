@@ -6,8 +6,6 @@
 //
 // KV-nøgler: "machine:<navn>" pr. maskine og "total" med summen, som GET læser.
 
-import { kilder } from '../src/data/kilder';
-
 interface KV {
   get(key: string): Promise<string | null>;
   put(key: string, value: string): Promise<void>;
@@ -151,8 +149,6 @@ async function kontakt(req: Request, env: Env): Promise<Response> {
   if (mail && (mail.length > MAKS.mail || !MAIL.test(mail))) return json({ error: 'Mailadressen ser forkert ud.' }, 400);
   // Siden, man kom fra (sat af linket i sidefoden). Er den ikke en sti på sitet, kommer den ikke med.
   const fraSide = side.length <= MAKS.side && SIDE.test(side) ? `https://maskinatlas.dk${side}` : '';
-  // Svaret på "Hvordan hørte du om Atlasværk?". Kun de kendte svar kommer med.
-  const kilde = Object.hasOwn(kilder, felt('kilde')) ? kilder[felt('kilde')] : '';
 
   const tekst = [
     'Ny besked fra kontaktformularen på maskinatlas.dk.',
@@ -160,7 +156,6 @@ async function kontakt(req: Request, env: Env): Promise<Response> {
     `Navn: ${navn || 'ikke skrevet'}`,
     `Mail: ${mail || 'ikke skrevet, så du kan ikke svare på beskeden'}`,
     ...(fraSide ? [`Side: ${fraSide}`] : []),
-    ...(kilde ? [`Hørte om Atlasværk via: ${kilde}`] : []),
     '',
     '---',
     '',
