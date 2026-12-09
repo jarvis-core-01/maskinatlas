@@ -23,13 +23,13 @@ const T_FOD = 17;
 const AC = 138; // motorens diameter
 const L_UDEN = 428; // længde uden bremse
 const LF = 489; // længde med bremse
-const AD = 124; // fra aksen til klemkassens top (med bremse)
+const AD = 135; // fra aksen til klemkassens top (med bremse)
 const R_ARM = 103; // fra aksen til udløserarmens top
 // Antaget: to trin med samme akseafstand, så motor- og udgangsakslen ligger på linje
-const A_MELLEM = 45;
+const A_MELLEM = 42;
 const Y_MELLEM = H - A_MELLEM;
-const TRIN1: [number, number, number] = [12, 48, 1.5]; // pinion, hjul, modul
-const TRIN2: [number, number, number] = [12, 33, 2];
+const TRIN1: [number, number, number] = [12, 44, 1.5]; // pinion, hjul, modul
+const TRIN2: [number, number, number] = [12, 30, 2];
 const MIDT = 220;
 const SYKLUS = 12;
 const KØRSEL = 8;
@@ -182,7 +182,7 @@ export const gearmotor: Komponent = {
     plade(rekt(-hb, hb, T_FOD, H_HUS), [cirkel(0, H, 31), cirkel(0, Y_MELLEM, 21)], 0, 30, alu);
     kasse(30, 140, T_FOD, H_HUS, -hb, -hb + 6, alu);
     kasse(30, 140, H_HUS - 6, H_HUS, -hb, hb, alu);
-    kasse(30, 140, T_FOD, T_FOD + 6, -hb, hb, alu);
+    kasse(30, 140, T_FOD, T_FOD + 4, -hb, hb, alu);
     plade(rekt(-hb + 6, hb, 75, H_HUS - 6), [cirkel(0, H, 17.5)], 84, 96, alu); // mellemvæg med sæde for udgangsakslens bageste leje
     plade(rekt(-hb, hb, T_FOD, H_HUS), [cirkel(0, H, 20), cirkel(0, Y_MELLEM, 18.5)], 140, 152, alu);
     kasse(0, L_FOD, 0, T_FOD, -B_FOD / 2, B_FOD / 2, alu);
@@ -190,7 +190,7 @@ export const gearmotor: Komponent = {
     const udAkse = akse(H);
     const udDrej = new T.Group();
     udAkse.add(udDrej);
-    dr(udDrej, [[-E_UD, 0], [-E_UD, D_UD / 2], [0, D_UD / 2], [0, 15], [80, 15], [80, 7.5], [95, 7.5], [95, 0]], stål);
+    dr(udDrej, [[-E_UD, 0], [-E_UD, D_UD / 2], [0, D_UD / 2], [0, 17.5], [7, 17.5], [7, 15], [80, 15], [80, 7.5], [95, 7.5], [95, 0]], stål); // løbeflade for tætningen yderst
     const kile = new T.Mesh(new T.BoxGeometry(mm(8), mm(5), mm(40)), stål);
     kile.position.set(0, mm(D_UD / 2 + 1.5), mm(-E_UD + 5 + 20));
     udDrej.add(kile);
@@ -198,19 +198,22 @@ export const gearmotor: Komponent = {
     udHjul.rotation.y = -Math.PI / 2; // tilbage til g's akser, så tandhjulet kan trækkes ud langs x
     udDrej.add(udHjul);
     tandhjul(udHjul, TRIN2[1], TRIN2[2], 58, 78, 15);
-    leje(udAkse, 6, 22, 30, 62);
-    ring(udAkse, 22, 29, 17.5, 31, gummi);
+    ring(udAkse, 0, 7, 17.5, 31, gummi);
+    leje(udAkse, 8, 24, 30, 62);
     leje(udAkse, 85, 95, 15, 35);
     // Mellemakslen med pinion til andet trin og hjul fra første trin
     const mAkse = akse(Y_MELLEM);
     const mDrej = new T.Group();
     mAkse.add(mDrej);
-    dr(mDrej, [[16, 0], [16, 7.5], [152, 7.5], [152, 0]], stål);
+    dr(mDrej, [[16, 0], [16, 7.5], [141, 7.5], [141, 6], [152, 6], [152, 0]], stål);
     const mHjul = new T.Group();
     mHjul.rotation.y = -Math.PI / 2;
     mDrej.add(mHjul);
     tandhjul(mHjul, TRIN2[0], TRIN2[2], 57, 80, 7.5);
-    tandhjul(mHjul, TRIN1[1], TRIN1[2], 100, 116, 7.5);
+    const hjul1 = new T.Group();
+    hjul1.rotation.x = Math.PI / TRIN1[1]; // en halv deling, så hjulets tandmellemrum står ud for pinionens tand
+    mHjul.add(hjul1);
+    tandhjul(hjul1, TRIN1[1], TRIN1[2], 100, 116, 7.5);
     leje(mAkse, 16, 29, 15, 42);
     leje(mAkse, 141, 151, 12, 37);
     // Motoren: hus, endeskjolde, lejer, stator med viklingsender og rotor med kortslutningsringe
@@ -233,10 +236,11 @@ export const gearmotor: Komponent = {
     mPinion.rotation.y = -Math.PI / 2;
     mDrej2.add(mPinion);
     tandhjul(mPinion, TRIN1[0], TRIN1[2], 100, 118, 0);
-    ring(mDrej2, 430, 444, 8.5, 18, stål); // navet
-    ring(mDrej2, 432, 442, 18, 56, stål); // bremseskiven
-    ring(mDrej2, 430, 432, 24, 56, belægning);
-    ring(mDrej2, 442, 444, 24, 56, belægning);
+    ring(mDrej2, 428, 440, 8.5, 18, stål); // navet
+    ring(mDrej2, 430, 438, 18, 56, stål); // bremseskiven
+    ring(mDrej2, 428, 430, 24, 56, belægning);
+    ring(mDrej2, 438, 440, 24, 56, belægning);
+    ring(mDrej2, 474, 482, 8.5, 12, plast); // ventilatorens nav
     for (let i = 0; i < 8; i++) {
       const blad = new T.Mesh(new T.BoxGeometry(mm(10), mm(44), mm(3)), plast);
       blad.position.set(0, mm(10 + 22), mm(478 - 0));
@@ -248,27 +252,34 @@ export const gearmotor: Komponent = {
     // Bremsen: trykpladen (flytter sig), magnetkroppen med spolen og fjedrene, udløserarmen og ventilatorskærmen
     const tryk = new T.Group();
     motorAkse.add(tryk);
-    ring(tryk, 444, 450, 20, 58, stål);
-    dr(motorAkse, [[452, 20], [474, 20], [474, 62], [452, 62], [452, 54], [468, 54], [468, 30], [452, 30]], blik); // magnetkroppen med en rille til spolen
-    ring(motorAkse, 453, 467, 31, 53, spoleMat);
+    ring(tryk, 440, 446, 20, 58, stål);
+    dr(motorAkse, [[450, 20], [472, 20], [472, 62], [450, 62], [450, 54], [466, 54], [466, 30], [450, 30]], blik); // magnetkroppen med en rille til spolen
+    ring(motorAkse, 451, 465, 31, 53, spoleMat);
+    for (const θ of [Math.PI * 1.25, Math.PI * 1.75]) {
+      const bolt = new T.Mesh(new T.CylinderGeometry(mm(3), mm(3), mm(22), 10), stål);
+      bolt.rotation.z = Math.PI / 2;
+      bolt.position.set(mm(439), mm(H + 60 * Math.cos(θ)), mm(60 * Math.sin(θ))); // bolte fra magnetkroppen til endeskjoldet
+      g.add(bolt);
+    }
     for (const θ of [Math.PI * 1.2, Math.PI * 1.5, Math.PI * 1.8]) {
-      const fj = new T.Mesh(new T.CylinderGeometry(mm(3), mm(3), mm(10), 10), stål);
+      const fj = new T.Mesh(new T.CylinderGeometry(mm(3), mm(3), mm(8), 10), stål);
       fj.rotation.z = Math.PI / 2;
-      fj.position.set(mm(451), mm(H + 58 * Math.cos(θ)), mm(58 * Math.sin(θ)));
+      fj.position.set(mm(450), mm(H + 42 * Math.cos(θ)), mm(42 * Math.sin(θ))); // i lommer i magnetkroppen
       g.add(fj);
     }
-    const arm = new T.Mesh(new T.CylinderGeometry(mm(4), mm(4), mm(Math.hypot(20, R_ARM - 62)), 10), stål);
-    arm.position.set(mm(468), mm(H + (62 + R_ARM) / 2), mm(-25));
-    arm.rotation.z = -Math.atan2(20, R_ARM - 62);
+    const armA = new T.Vector3(mm(462), mm(H + 54), mm(-25));
+    const armB = new T.Vector3(mm(480), mm(H + Math.sqrt(R_ARM ** 2 - 25 ** 2)), mm(-25));
+    const arm = new T.Mesh(new T.CylinderGeometry(mm(4), mm(4), armA.distanceTo(armB), 10), stål);
+    arm.position.copy(armA.clone().add(armB).multiplyScalar(0.5));
+    arm.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), armB.clone().sub(armA).normalize());
     g.add(arm);
     const knop = new T.Mesh(new T.SphereGeometry(mm(7), 16, 12), std(0xc0392b, 0.2, 0.5));
-    knop.position.set(mm(478), mm(H + R_ARM), mm(-25));
+    knop.position.copy(armB);
     g.add(knop);
-    ring(motorAkse, 474, LF - 3, R_M - 4, R_M, motorHus);
+    ring(motorAkse, 428, LF - 3, R_M - 4, R_M, motorHus); // skærmen over bremsen og ventilatoren
     ring(motorAkse, LF - 3, LF, 15, R_M, motorHus);
     // Klemkassen med ensretteren
-    kasse(240, 330, H + R_M - 6, H + AD, -50, 50, motorHus);
-    kasse(270, 300, H + R_M + 4, H + R_M + 24, -40, -20, plast);
+    kasse(240, 330, H + 45, H + AD, -50, 50, motorHus);
     void L_UDEN;
 
     const stil = (t: number) => {
@@ -282,7 +293,7 @@ export const gearmotor: Komponent = {
       mDrej2.rotation.z = ψ;
       mDrej.rotation.z = ψm;
       udDrej.rotation.z = ψu;
-      tryk.position.z = mm(kører ? 3 : 0); // trukket ind mod spolen, når den har strøm
+      tryk.position.z = mm(kører ? 3 : 0); // trukket ind mod spolen, når den har strøm; ellers presset mod skiven
       (spoleMat as THREE.MeshStandardMaterial).emissiveIntensity = kører ? 0.55 : 0;
     };
     stil(0);
@@ -293,22 +304,22 @@ export const gearmotor: Komponent = {
       ankre: {
         gm_gearhus: p(80, H_HUS),
         gm_udgangsaksel: p(-25, H + D_UD / 2),
-        gm_tandhjul: p(68, H - 33),
+        gm_tandhjul: p(68, H - 30),
         gm_mellemaksel: p(130, Y_MELLEM + 7.5),
-        gm_lejer: p(14, H + 24),
-        gm_taetning: p(25, H + 25),
+        gm_lejer: p(16, H + 24),
+        gm_taetning: p(3, H + 24),
         gm_fod: p(L_FOD / 2, T_FOD, -B_FOD / 2 + 10),
         gm_motor: p(265, H + 50),
-        gm_bremseskive: p(437, H + 50),
-        gm_trykplade: p(447, H + 45),
-        gm_spole: p(463, H + 42),
-        gm_fjedre: p(451, H + 58 * Math.cos(Math.PI * 1.2), 58 * Math.sin(Math.PI * 1.2)),
-        gm_udloeser: p(478, H + R_ARM, -25),
+        gm_bremseskive: p(434, H + 50),
+        gm_trykplade: p(443, H + 45),
+        gm_spole: p(458, H + 42),
+        gm_fjedre: p(450, H + 42 * Math.cos(Math.PI * 1.2), 42 * Math.sin(Math.PI * 1.2)),
+        gm_udloeser: p(480, H + Math.sqrt(R_ARM ** 2 - 25 ** 2), -25),
         gm_klemkasse: p(285, H + AD, -30),
         gm_ventilator: p(478, H + 32),
         gm_udveksling: p(108, H - 9),
         gm_moment: p(-E_UD, H, 0),
-        gm_bremsemoment: p(437, H - 50),
+        gm_bremsemoment: p(434, H - 50),
       },
       kamera: { position: [2.2, 3.2, 11.2], mål: [0.1, 1.4, 0] },
       opdater(t) {
