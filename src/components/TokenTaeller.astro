@@ -1,6 +1,12 @@
 ---
 // Live-tæller for Claude Code-tokens. Tallene hentes fra /api/tokens (worker/index.ts),
 // som scripts/report-tokens.mjs på Claus' PC opdaterer én gang om dagen.
+// ChatGPT-linjen er faste tal fra src/data/chatgpt.json (scripts/chatgpt-tal.mjs) og vises kun, når filen findes.
+interface ChatGPT { samtaler: number; mineBeskeder: number; svar: number; tokensCa: number; fra: string; til: string }
+const [chatgpt] = Object.values(import.meta.glob<ChatGPT>('../data/chatgpt.json', { eager: true, import: 'default' }));
+const helt = new Intl.NumberFormat('da-DK');
+const maaned = new Intl.DateTimeFormat('da-DK', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const mio = (n: number) => `${new Intl.NumberFormat('da-DK', { maximumFractionDigits: 1 }).format(n / 1e6)} mio.`;
 ---
 <section class="token-card" aria-labelledby="token-titel">
   <p class="label" id="token-titel">Bygget med Claude</p>
@@ -9,6 +15,12 @@
     brugt med Claude Code på denne side, modellerne og mine andre projekter.
   </p>
   <p class="token-meta" data-felt="meta" aria-live="polite">Henter tal …</p>
+  {chatgpt && (
+    <p class="token-chatgpt">
+      Desuden ChatGPT: {helt.format(chatgpt.samtaler)} samtaler og {helt.format(chatgpt.svar)} svar
+      fra {maaned.format(new Date(chatgpt.fra))} til {maaned.format(new Date(chatgpt.til))}.
+    </p>
+  )}
   <details class="token-detaljer">
     <summary>Hvad tælles med?</summary>
     <p class="token-meta">
@@ -20,6 +32,12 @@
       <div><dt>Svar (output)</dt><dd data-felt="output">–</dd></div>
       <div><dt>Input</dt><dd data-felt="input">–</dd></div>
     </dl>
+    {chatgpt && (
+      <p class="token-meta">
+        ChatGPT-tallene kommer fra min dataeksport. Den har ingen tokental, så de er ikke med i totalen.
+        Teksten i samtalerne svarer til ca. {mio(chatgpt.tokensCa)} tokens.
+      </p>
+    )}
   </details>
 </section>
 

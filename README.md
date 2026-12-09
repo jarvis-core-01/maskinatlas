@@ -100,6 +100,10 @@ Transcripts slettes efter ca. 30 dage, så scriptet gemmer hver besked i `%USERP
 
 Lokalt med API: `npm run build`, derefter `npx wrangler dev --var TOKENS_SECRET:<testværdi>`.
 
+ChatGPT-linjen under tallet er faste tal fra `src/data/chatgpt.json`. Pak dataeksporten fra ChatGPT ud uden for
+repoet, og kør `node scripts/chatgpt-tal.mjs <mappen>`. Scriptet skriver kun de samlede tal. Eksporten har ingen
+tokental, så tokens anslås ud fra teksten og lægges ikke til totalen. Uden filen vises linjen ikke.
+
 ## Deploy til Cloudflare (Worker med statiske filer)
 
 - Build command: `npm run build`
