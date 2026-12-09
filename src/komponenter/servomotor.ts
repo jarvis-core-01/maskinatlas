@@ -27,7 +27,7 @@ const N_POL = 8;
 const R_HJØRNE = 8;
 const R_HUS = 31.5; // husets boring
 const X_DELING = -84; // mellem statorhuset og bagdelen med bremse og resolver
-const STATOR = { r0: 20.5, r1: 31.4, x0: -70, x1: -14 };
+const STATOR = { r0: 16.5, r1: 31.4, x0: -70, x1: -14 }; // luftspalten til magneterne er en millimeter
 const R_ROTOR = 15.5;
 const T_MAGNET = 4;
 
@@ -50,7 +50,7 @@ export const servomotor: Komponent = {
     antaget: [
       'Statorens, rotorens og magneternes mål, luftspalten og viklingshovederne er antaget',
       'Lejerne, bremsens magnetlegeme og ankerskive, resolveren og delingen mellem statorhuset og bagdelen er antaget',
-      'Husets hjørneradius er antaget; pasfederen, som er tilvalg, er ikke tegnet',
+      'Husets hjørneradius og boring, flangens midterhul og endedækslet er antaget; pasfederen, som er tilvalg, er ikke tegnet',
     ],
     stykliste: 'Produktbeskrivelsen og målskitsen',
   },
@@ -66,17 +66,17 @@ export const servomotor: Komponent = {
   ],
   labels: [
     { id: 'se_stator', lag: 'dele', gruppe: 'Servomotor', navn: 'Stator', def: 'Statoren har en trefaset vikling, hvor faserne er forskudt en tredjedel omgang. Servoforstærkeren skifter strømmen mellem faserne elektronisk, så der er ingen børster eller kommutator.' },
-    { id: 'se_rotor', lag: 'dele', gruppe: 'Servomotor', navn: 'Rotor', def: 'Rotoren har permanente magneter af neodym med skiftevis nord- og sydpol. Den er slank, så inertimomentet er lille, og motoren kan accelerere og stoppe hurtigt.' },
+    { id: 'se_rotor', lag: 'dele', gruppe: 'Servomotor', navn: 'Rotor', def: 'Rotoren har permanente magneter af neodym med skiftevis nord- og sydpol. Neodym er et hårdt magnetisk materiale, der giver et kraftigt felt, så motoren kan positionere præcist og dynamisk.' },
     { id: 'se_bremse', lag: 'dele', gruppe: 'Servomotor', navn: 'Holdebremse', def: 'Uden spænding trækker en permanent magnet ankerskiven ind, og akslen holdes fast. Med spænding på slipper bremsen. Den er beregnet til at holde, ikke til at bremse ned under drift.' },
     { id: 'se_resolver', lag: 'dele', gruppe: 'Servomotor', navn: 'Resolver', def: 'Resolveren måler rotorens vinkel. Servoforstærkeren bruger den til at sende strøm i de rigtige faser og til at styre position og hastighed præcist.' },
     { id: 'se_lejer', lag: 'dele', gruppe: 'Servomotor', navn: 'Lejer', def: 'Et kugleleje i hver ende af statoren bærer rotoren.' },
     { id: 'se_flange', lag: 'dele', gruppe: 'Servomotor', navn: 'Flange', def: 'Firkantflangen har fire huller og en centrering, så motoren sidder præcist mod gearet eller maskinen.' },
-    { id: 'se_aksel', lag: 'dele', gruppe: 'Servomotor', navn: 'Aksel', def: 'Akslen er glat; en pasfeder fås som tilvalg.' },
-    { id: 'se_stik', lag: 'dele', gruppe: 'Servomotor', navn: 'Stik', def: 'Motoren tilsluttes gennem et drejeligt stik bagest på toppen.' },
+    { id: 'se_aksel', lag: 'dele', gruppe: 'Servomotor', navn: 'Aksel', def: 'Akslen overfører momentet til gearet eller maskinen; en pasfeder fås som tilvalg.' },
+    { id: 'se_stik', lag: 'dele', gruppe: 'Servomotor', navn: 'Stik', def: 'Motoren tilsluttes gennem et stik bagest på toppen.' },
     { id: 'se_M0', lag: 'effekt', navn: 'Stilstandsmoment', symbol: 'M_0', enhed: 'Nm', def: 'Det moment, motoren kan give ved stilstand hele tiden uden at blive for varm.' },
     { id: 'se_Mmax', lag: 'effekt', navn: 'Spidsmoment', symbol: 'M_max', enhed: 'Nm', def: 'Kortvarigt kan motoren give flere gange stilstandsmomentet, fx når en last skal accelereres.' },
     { id: 'se_KT', lag: 'effekt', navn: 'Momentkonstant', symbol: 'K_T', enhed: 'Nm/A', def: 'Momentet pr. ampere. I en motor med permanente magneter er momentet proportionalt med strømmen.' },
-    { id: 'se_temp', lag: 'effekt', navn: 'Termokontakt', def: 'En termokontakt i viklingen giver en advarsel, når den bliver varm, og slår motoren fra, før isolationen tager skade.' },
+    { id: 'se_temp', lag: 'effekt', navn: 'Termokontakt', def: 'En termokontakt i viklingen giver en advarsel, når den bliver varm, og slår motoren fra, hvis den bliver for varm.' },
   ],
   byg(T): Model {
     const snit = [new T.Plane(new T.Vector3(0, 0, -1), 0), new T.Plane(new T.Vector3(0, -1, 0), 0)];
@@ -147,9 +147,9 @@ export const servomotor: Komponent = {
     for (const [x0, x1] of [[STATOR.x0 - 9, STATOR.x0], [STATOR.x1, STATOR.x1 + 6]]) omX([[STATOR.r0 + 1, x0], [STATOR.r1 - 2, x0], [STATOR.r1 - 2, x1], [STATOR.r0 + 1, x1]], kobber);
 
     // Bremsens magnetlegeme og resolverens stator står stille
-    const X_BREMSE = -118; // magnetlegemets forside mod ankerskiven
-    omX([[12, X_BREMSE - 20], [28, X_BREMSE - 20], [28, X_BREMSE], [12, X_BREMSE]], stål);
-    omX([[16, X_BREMSE - 15], [24, X_BREMSE - 15], [24, X_BREMSE - 2], [16, X_BREMSE - 2]], kobber); // spolen i magnetlegemet
+    const X_BREMSE = -118; // magnetlegemets forreste ende; fladen mod ankerskiven er X_BREMSE − 20
+    omX([[12, X_BREMSE - 20], [16, X_BREMSE - 20], [16, X_BREMSE - 2], [24, X_BREMSE - 2], [24, X_BREMSE - 20], [28, X_BREMSE - 20], [28, X_BREMSE], [12, X_BREMSE]], stål); // rille til spolen
+    omX([[16, X_BREMSE - 18], [24, X_BREMSE - 18], [24, X_BREMSE - 2], [16, X_BREMSE - 2]], kobber); // spolen i rillen
     const X_RES = -156;
     omX([[13.5, X_RES], [26, X_RES], [26, X_RES + 10], [13.5, X_RES + 10]], blik);
 
@@ -181,7 +181,7 @@ export const servomotor: Komponent = {
     omX([[6, X_RES + 1], [12.5, X_RES + 1], [12.5, X_RES + 9], [6, X_RES + 9]], blik, rotor); // resolverens rotor
 
     // Lejerne
-    gruppe.add(kugleleje(T, m, { d: mm(15), D: mm(35), B: mm(11), zMidt: 0 }).gruppe);
+    gruppe.add(kugleleje(T, m, { d: mm(D_AKSEL), D: mm(35), B: mm(11), zMidt: 0 }).gruppe);
     gruppe.add(kugleleje(T, m, { d: mm(12), D: mm(28), B: mm(8), zMidt: 0 }).gruppe);
     const lejer = gruppe.children.slice(-2);
     for (const [g, x] of [[lejer[0], -4], [lejer[1], X_DELING - 2]] as const) {
@@ -214,7 +214,7 @@ export const servomotor: Komponent = {
       vinkel += fart * dt;
       rotor.rotation.x = vinkel;
       // Bremsen: ankerskiven trækkes frem til magnetlegemet (spillerum væk), når den holder
-      anker.position.x = mm(kør ? 0 : 1.5);
+      anker.position.x = mm(kør || fart > 0.05 ? 0 : 1.5); // bremsen sættes først, når akslen står
     };
     stil(0);
     return {
@@ -227,7 +227,7 @@ export const servomotor: Komponent = {
         se_lejer: p(-4, 17.5),
         se_flange: p(-T_FLANGE / 2, FIRKANT / 2, -FIRKANT / 4),
         se_aksel: p(L_AKSEL - 8, D_AKSEL / 2),
-        se_stik: p(xStik, FIRKANT / 2 + STIK.højde, -STIK.bredde / 2),
+        se_stik: p(xStik, FIRKANT / 2 + 12, -STIK.bredde / 2),
         se_M0: p(L_AKSEL, 0),
         se_Mmax: p(L_AKSEL - 15, -D_AKSEL / 2),
         se_KT: p(STATOR.x1 + 6, STATOR.r1 - 2),
