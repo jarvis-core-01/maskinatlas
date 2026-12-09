@@ -45,7 +45,7 @@ export const azimutpropel: Komponent = {
     ],
     antaget: [
       'Propeldiameteren er valgt inden for tabellens område; antallet af blade, stigningen og bladformen er antaget',
-      'Stagets profil, motorens indre mål, lejerne, tætningerne, bremsen og styremodulets dele er antaget efter tegningerne',
+      'Stagets profil, styreaksens placering langs poden, motorens indre mål, lejerne, tætningerne, bremsen og styremodulets dele er antaget efter tegningerne',
       'I modellen svinger enheden frem og tilbage; den kan dreje hele vejen rundt',
     ],
     stykliste: 'Oversigtstegningen og beskrivelsen i produktintroduktionen',
@@ -131,18 +131,18 @@ export const azimutpropel: Komponent = {
       cylY(gruppe, 170, 800, 1400, -250, s * 700, blåGrå);
       cylY(gruppe, 180, 1400, 1550, -250, s * 700, mørk);
     }
-    kasse(gruppe, 400, 1200, 500, 1500, -450, 450, blåGrå);
-    kasse(gruppe, -950, -700, 900, 1250, -150, 150, mørk);
+    kasse(gruppe, 300, 1150, 380, 1500, -450, 450, blåGrå);
+    kasse(gruppe, -540, -300, 900, 1250, -150, 150, mørk);
 
     // Fremdriftsmodulet (drejer om y): drejekransens nederste del, staget, poden og propellen
     const azi = new T.Group();
     gruppe.add(azi);
-    lod(azi, [[0, -H2], [850, -H2], [850, -20], [0, -20]], blåGrå);
+    lod(azi, [[0, -H2], [850, -H2], [850, -2], [0, -2]], blåGrå);
     // Staget: et symmetrisk vingeprofil med forkanten mod +x, der hælder agterud nedad
     const KORDE_STAG = 1400;
     const TYK = 0.24;
     const yTop = -H2;
-    const yBund = -H1 + D1 / 2 - 60;
+    const yBund = -H1 + D1 / 2 - 25; // inde i husets skal, over statoren
     const xTop = 150;
     const xBund = -1050;
     const profil: THREE.Vector2[] = [];
@@ -193,11 +193,14 @@ export const azimutpropel: Komponent = {
     }
     drP([[1900, R_AKSEL], [1900, R_AKSEL + 10], [2050, R_AKSEL + 10], [2050, R_AKSEL]], stål); // stålbøsningen
     drP([[1930, R_AKSEL + 10], [1930, 140], [1958, 140], [1958, R_AKSEL + 10]], sort); // læbetætningerne
-    drP([[2002, R_AKSEL + 10], [2002, 150], [2030, 150], [2030, R_AKSEL + 10]], sort); // plantætningen
+    drP([[2000, R_AKSEL + 10], [2000, 150], [2030, 150], [2030, R_AKSEL + 10]], sort); // plantætningen
     drP([[-1500, R_AKSEL], [-1500, 300], [-1470, 300], [-1470, R_AKSEL]], stål); // bremseskiven
     const kaliber = new T.Mesh(new T.BoxGeometry(mm(90), mm(120), mm(80)), mørk);
     kaliber.position.set(mm(-1485), mm(-H1 - 300), mm(-120));
     azi.add(kaliber);
+    const beslag = new T.Mesh(new T.BoxGeometry(mm(60), mm(140), mm(40)), mørk);
+    beslag.position.set(mm(-1485), mm(-H1 - 425), mm(-120));
+    azi.add(beslag);
 
     // Propellen: navet og fire blade som skrueflader med stigningen; trykside agterud, sugeside forud
     const propel = new T.Group();
@@ -273,7 +276,7 @@ export const azimutpropel: Komponent = {
       start: TRYKFARVER.lav, slut: 0x22c3e0, radius: mm(30), fart: 0.3, antal: 8, opacitet: 0.85,
     });
     azi.add(vand.gruppe);
-    const el = strømbånd(T, [P([[0, H3 - 40, 0], [0, 900, 0], [0, -300, 0], [-450, -1000, 260], [-900, -1420, 260], [-700, -H1 + 430, 200], [0, -H1 + 430, 120]])], {
+    const el = strømbånd(T, [P([[0, H3 - 40, 0], [0, 900, 0], [0, -300, 0], [-450, -1000, 190], [-900, -1420, 190], [-700, -H1 + 430, 160], [0, -H1 + 430, 120]])], {
       start: 0xf2c94c, slut: 0xf29d38, radius: mm(26), fart: 0.35, antal: 7, opacitet: 0.9,
     });
     azi.add(el.gruppe);
@@ -305,14 +308,14 @@ export const azimutpropel: Komponent = {
       az_hus: drejende(400, -H1 + R1, 0),
       az_stator: drejende(0, -H1 + 420, 0),
       az_rotor: drejende(-300, -H1 + 250, 0),
-      az_lejer: drejende(1240, -H1 + 170, 0),
-      az_taetning: drejende(1975, -H1 + 130, 0),
+      az_lejer: drejende(1240, -H1 + 210, 0),
+      az_taetning: drejende(1944, -H1 + 125, 0),
       az_bremse: drejende(-1485, -H1 + 250, 0),
       az_propel: drejende(2150, -H1 + 300, 0),
       az_vand: drejende(3400, -H1 + 860, 860),
       az_overtryk: drejende(-1900, -H1 + 200, 0),
-      az_effekt: drejende(-450, -1000, 260),
-      az_vinkel: pf(850, -250, 0),
+      az_effekt: drejende(-450, -1000, 190),
+      az_vinkel: pf(1000, 230, 0),
       az_koeling: drejende(300, -H1 - R1, 0),
     };
     stil(0);
