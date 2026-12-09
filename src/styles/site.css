@@ -231,6 +231,16 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 .materiale-navn { font-weight: 600; }
 .materiale p { margin: .35rem 0 0; color: var(--muted); font-size: .92rem; }
 
+/* Forside: Atlasværk-logoet som link til foredragssiden */
+.atlasvaerk-kort {
+  display: grid; grid-template-columns: minmax(0, 19rem) 1fr; gap: 1.6rem; align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.3rem 1.5rem;
+  color: var(--muted); text-decoration: none; transition: border-color .15s ease, background-color .15s ease;
+}
+.atlasvaerk-kort:hover { border-color: var(--accent-dim); background: var(--surface-2); color: var(--muted); }
+.atlasvaerk-kort-pil { display: block; margin-top: .45rem; color: var(--accent-text); font-weight: 600; }
+@media (max-width: 620px) { .atlasvaerk-kort { grid-template-columns: 1fr; gap: 1rem; } .atlasvaerk-kort-logo { max-width: 17rem; } }
+
 /* Komponentkort med et lille billede af modellen til venstre; teksten løber rundt om det, så kortet ikke bliver højere */
 .komp-kort li { display: flow-root; }
 .komp-kort img { float: left; width: 96px; height: 96px; margin: 0 .9rem .4rem 0; border-radius: 8px; background: #f4f3ef; }
@@ -289,6 +299,7 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 .token-opdeling dt { color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
 .token-opdeling dd { margin: .1rem 0 0; font-weight: 600; color: var(--heading); font-variant-numeric: tabular-nums; }
 .token-meta { color: var(--muted); font-size: .82rem; }
+.token-card .token-chatgpt { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--line); color: var(--heading); font-size: .9rem; }
 
 .tidslinje { list-style: none; margin: 0; padding: 0 0 0 1.4rem; border-left: 1px solid var(--line-strong); }
 .tidslinje li { position: relative; margin-bottom: 1.4rem; }

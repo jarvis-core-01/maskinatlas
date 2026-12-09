@@ -78,6 +78,10 @@ const scriptTekster = en
         info.hidden = false;
       }
 
+      // En tekst, der er skrevet ind på forhånd (?besked=). Den kan rettes, før den sendes.
+      var forud = new URLSearchParams(location.search).get('besked');
+      if (forud) form.elements.besked.value = forud.slice(0, 5000);
+
       var fejl = function (tekst) {
         status.textContent = tx.ikkeSendt + ' ' + tekst + ' ' + tx.ogsaa + ' ';
         var a = document.createElement('a');

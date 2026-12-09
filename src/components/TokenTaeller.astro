@@ -1,7 +1,14 @@
 ---
 // Live-tæller for Claude Code-tokens. Tallene hentes fra /api/tokens (worker/index.ts),
 // som scripts/report-tokens.mjs på Claus' PC opdaterer én gang om dagen. Sproget følger siden (<html lang>).
-import { sprogFor } from '../i18n/sprog';
+// ChatGPT-linjen er faste tal fra src/data/chatgpt.json (scripts/chatgpt-tal.mjs) og vises kun, når filen findes.
+import { locale, sprogFor } from '../i18n/sprog';
+interface ChatGPT { samtaler: number; mineBeskeder: number; svar: number; tokensCa: number; fra: string; til: string }
+const [chatgpt] = Object.values(import.meta.glob<ChatGPT>('../data/chatgpt.json', { eager: true, import: 'default' }));
+const sprog = sprogFor(Astro.url.pathname);
+const helt = new Intl.NumberFormat(locale(sprog));
+const maaned = new Intl.DateTimeFormat(locale(sprog), { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const mio = (n: number) => `${new Intl.NumberFormat(locale(sprog), { maximumFractionDigits: 1 }).format(n / 1e6)}${sprog === 'en' ? ' million' : ' mio.'}`;
 const T = {
   da: {
     titel: 'Bygget med Claude', tekst: 'brugt med Claude Code på denne side, modellerne og mine andre projekter.',
@@ -15,13 +22,26 @@ const T = {
     forklaring: 'Most of it is text Claude reads again from its cache when a conversation continues. What Claude writes itself is a small part.',
     laest: 'Read from cache', skrevet: 'Written to cache', svar: 'Replies (output)',
   },
-}[sprogFor(Astro.url.pathname)];
+}[sprog];
 ---
 <section class="token-card" aria-labelledby="token-titel">
   <p class="label" id="token-titel">{T.titel}</p>
   <p class="token-total"><span data-felt="total">–</span> <span class="token-enhed">tokens</span></p>
   <p class="token-tekst">{T.tekst}</p>
   <p class="token-meta" data-felt="meta" aria-live="polite">{T.henter}</p>
+  {chatgpt && (
+    sprog === 'en' ? (
+      <p class="token-chatgpt">
+        Also ChatGPT: {helt.format(chatgpt.samtaler)} conversations and {helt.format(chatgpt.svar)} replies
+        from {maaned.format(new Date(chatgpt.fra))} to {maaned.format(new Date(chatgpt.til))}.
+      </p>
+    ) : (
+      <p class="token-chatgpt">
+        Desuden ChatGPT: {helt.format(chatgpt.samtaler)} samtaler og {helt.format(chatgpt.svar)} svar
+        fra {maaned.format(new Date(chatgpt.fra))} til {maaned.format(new Date(chatgpt.til))}.
+      </p>
+    )
+  )}
   <details class="token-detaljer">
     <summary>{T.hvad}</summary>
     <p class="token-meta">{T.forklaring}</p>
@@ -31,6 +51,19 @@ const T = {
       <div><dt>{T.svar}</dt><dd data-felt="output">–</dd></div>
       <div><dt>Input</dt><dd data-felt="input">–</dd></div>
     </dl>
+    {chatgpt && (
+      sprog === 'en' ? (
+        <p class="token-meta">
+          The ChatGPT numbers come from my data export. It has no token counts, so they are not in the total.
+          The text in the conversations corresponds to about {mio(chatgpt.tokensCa)} tokens.
+        </p>
+      ) : (
+        <p class="token-meta">
+          ChatGPT-tallene kommer fra min dataeksport. Den har ingen tokental, så de er ikke med i totalen.
+          Teksten i samtalerne svarer til ca. {mio(chatgpt.tokensCa)} tokens.
+        </p>
+      )
+    )}
   </details>
 </section>
 

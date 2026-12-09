@@ -28,16 +28,16 @@ const T = {
     billedAlt: 'Maskinatlas: Rigtige tal til maskinmestre, for dig og din AI',
     tema: 'Lyst tema', temaTitel: 'Skift mellem lyst og mørkt tema', menu: 'Menu', hovedmenu: 'Hovedmenu',
     sprogKnap: 'EN', sprogLabel: 'Read this page in English', sprogLang: 'en',
-    kontakt: 'Kontakt', statistik: 'Statistik uden cookies',
-    licensFoer: 'Indholdet må bruges og deles under', licensEfter: '(undtagen portrætfotoet og logoet), koden under MIT-licensen.',
+    kontakt: 'Kontakt', foredrag: 'Foredrag', statistik: 'Statistik uden cookies',
+    licensFoer: 'Indholdet må bruges og deles under', licensEfter: '(undtagen portrætfotoet og logoerne), koden under MIT-licensen.',
   },
   en: {
     beskrivelse: 'Real numbers for marine engineers – for you and your AI: formulas, concepts, property tables, 3D models and AI skills from the marine engineering programme, free for everyone to download and use.',
     billedAlt: 'Machine Atlas: Real numbers for marine engineers, for you and your AI',
     tema: 'Light theme', temaTitel: 'Switch between light and dark theme', menu: 'Menu', hovedmenu: 'Main menu',
     sprogKnap: 'DA', sprogLabel: 'Læs siden på dansk', sprogLang: 'da',
-    kontakt: 'Contact', statistik: 'Statistics without cookies',
-    licensFoer: 'The content may be used and shared under', licensEfter: '(except the portrait photo and the logo), the code under the MIT licence.',
+    kontakt: 'Contact', foredrag: 'Talks', statistik: 'Statistics without cookies',
+    licensFoer: 'The content may be used and shared under', licensEfter: '(except the portrait photo and the logos), the code under the MIT licence.',
   },
 }[sprog];
 const { title, description = T.beskrivelse, wide = false, soegbar = true, fejlside = false, andet = forside(en ? 'da' : 'en') } = Astro.props;
@@ -129,7 +129,7 @@ const nav = en
       <slot />
     </main>
     <footer class="site-footer">
-      Claus Holgersen · maskinatlas.dk · <a href={kontakt}>{T.kontakt}</a>{githubOffentlig && <> · <a href={github}>GitHub</a></>} · <a href={`${sti(sprog, 'om')}#statistik`}>{T.statistik}</a><br />
+      Claus Holgersen · maskinatlas.dk · <a href={kontakt}>{T.kontakt}</a> · <a href="https://atlasvaerk.dk/?kilde=maskinatlas">{T.foredrag}</a>{githubOffentlig && <> · <a href={github}>GitHub</a></>} · <a href={`${sti(sprog, 'om')}#statistik`}>{T.statistik}</a><br />
       {T.licensFoer} <a href={licensLink} rel="license">CC BY-SA 4.0</a> {T.licensEfter}
     </footer>
     <script is:inline>

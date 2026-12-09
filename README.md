@@ -23,7 +23,7 @@ Download det hele som zip under **Code → Download ZIP**, eller `git clone`.
 
 Indholdet er under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.da): brug, ret og del det,
 også kommercielt, når du nævner kilden og deler dine ændringer på samme vilkår. Koden er under MIT. Se
-[LICENSE-INDHOLD.md](LICENSE-INDHOLD.md) og [LICENSE](LICENSE). Portrætfotoet og logoet er ikke omfattet.
+[LICENSE-INDHOLD.md](LICENSE-INDHOLD.md) og [LICENSE](LICENSE). Portrætfotoet og logoerne er ikke omfattet.
 Skrifttyper og biblioteker fra andre, som er bygget ind i filerne, står i [TREDJEPART.md](TREDJEPART.md).
 
 Finder du en fejl i en formel eller noget, der ikke burde være her, så opret et issue. Vil du selv rette eller
@@ -99,6 +99,10 @@ På en ekstra maskine: kopiér `%USERPROFILE%\.maskinjournalen\secret.txt` derov
 Transcripts slettes efter ca. 30 dage, så scriptet gemmer hver besked i `%USERPROFILE%\.maskinjournalen\ledger.json`.
 
 Lokalt med API: `npm run build`, derefter `npx wrangler dev --var TOKENS_SECRET:<testværdi>`.
+
+ChatGPT-linjen under tallet er faste tal fra `src/data/chatgpt.json`. Pak dataeksporten fra ChatGPT ud uden for
+repoet, og kør `node scripts/chatgpt-tal.mjs <mappen>`. Scriptet skriver kun de samlede tal. Eksporten har ingen
+tokental, så tokens anslås ud fra teksten og lægges ikke til totalen. Uden filen vises linjen ikke.
 
 ## Deploy til Cloudflare (Worker med statiske filer)
 

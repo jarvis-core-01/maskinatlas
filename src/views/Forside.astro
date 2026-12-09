@@ -4,6 +4,7 @@
 // Hvem der står bag kommer lige efter materialet; bloggen og token-tælleren til sidst. CV'et ligger på /om/.
 import Base from '../layouts/Base.astro';
 import TokenTaeller from '../components/TokenTaeller.astro';
+import AtlasvaerkLogo from '../components/AtlasvaerkLogo.astro';
 import { skills } from '../data/skills';
 import stof from '../data/studie/stof.json';
 import { github, githubOffentlig, licens, licensEn } from '../data/profil';
@@ -145,6 +146,17 @@ const om = sti(sprog, 'om');
       )}
     </div>
   </div>
+
+  <h2 class="label">{en ? 'Talks and workshops' : 'Foredrag og workshops'}</h2>
+  <a class="atlasvaerk-kort" href="https://atlasvaerk.dk/?kilde=maskinatlas">
+    <span class="atlasvaerk-kort-logo"><AtlasvaerkLogo /></span>
+    <span class="atlasvaerk-kort-tekst">
+      {en
+        ? 'I give talks and workshops on AI for teachers and companies: where it helps, where it makes things up, and how to steer it.'
+        : 'Jeg holder foredrag og workshops om AI for lærere og virksomheder: hvor den hjælper, hvor den digter, og hvordan man styrer den.'}
+      <span class="atlasvaerk-kort-pil">{en ? 'Read about Atlasværk →' : 'Læs om Atlasværk →'}</span>
+    </span>
+  </a>
 
   <h2 class="label">{en ? 'Models' : 'Modeller'}</h2>
   {raekker.map((r) => (

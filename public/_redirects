@@ -15,3 +15,9 @@
 /modeller/hydraulik-opbygning/ /modeller/ 301
 /modeller/hydraulik-noegleverdier/ /modeller/ 301
 /3d/* /modeller/ 301
+# Foredragssiden Atlas Live hed Atlasværk fra 2026-12-09 og flyttede samme dag til sit eget domæne, atlasvaerk.dk.
+# Parametre som ?kilde=linkedin følger med.
+/atlasvaerk/ https://atlasvaerk.dk/ 301
+/atlasvaerk https://atlasvaerk.dk/ 301
+/atlas-live/ https://atlasvaerk.dk/ 301
+/atlas-live https://atlasvaerk.dk/ 301

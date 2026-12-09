@@ -28,6 +28,8 @@ Du må kopiere, ændre og dele det, også kommercielt, når du
   Alle rettigheder forbeholdes.
 - **Logoet** i `public/favicon.svg`, `public/favicon.ico` og `public/apple-touch-icon.png` er ikke omfattet.
   Alle rettigheder forbeholdes.
+- **Atlasværk-logoet** i `src/components/AtlasvaerkLogo.astro` er ikke omfattet.
+  Alle rettigheder forbeholdes.
 - **Kode fra andre**, der ligger i repoet (CoolProp i `public/coolprop/`), har sin egen licens. Den står i
   [TREDJEPART.md](TREDJEPART.md).
 
