@@ -15,15 +15,19 @@ const L1 = 3902; // samlet længde
 const L2 = 3350; // længden over kedlen
 const H1 = 1804; // samlet højde
 const H2 = 1341; // højden til kedlens top
-const D = 900; // kedlens yderdiameter
+const D = 900; // kedlens yderdiameter med isolering
 const L10 = 3550; // varmebundtets længde
 const L4 = 2600; // bundrammens længde
 const H10 = 368; // bundrammens højde
 // Antaget
-const R = D / 2;
+const ISO = 100; // isoleringen, som tabellens mål er vist med
+const R = D / 2; // over isoleringen
+const R_STÅL = R - ISO;
 const Y_C = H2 - R; // kedlens akse
-const X_CYL = L2 / 2 - 225; // den cylindriske dels ende
-const NIVEAU = 200; // vandspejlet over aksen
+const BUND_STÅL = 175;
+const BUND_ISO = BUND_STÅL + ISO;
+const X_CYL = L2 / 2 - BUND_ISO; // den cylindriske dels ende
+const NIVEAU = 150; // vandspejlet over aksen
 const T_GODS = 12;
 
 export const elkedel: Komponent = {
@@ -43,9 +47,9 @@ export const elkedel: Komponent = {
       'Klemkasser, inspektionsåbninger på damp- og vandsiden, løfteøje, sikkerhedsventiler, dampventil, bundblæsning og aftapning, fødevandsventil med kontraventil, manometer, trykvagt og tryktransmitter, niveauglas, niveaumåler og niveaubegrænser, afsaltning med ledningsevnemåler og varmebundt (tegningen og styklisten)',
     ],
     antaget: [
-      'Delenes placering på kedlen er forenklet efter tegningen, og ventilerne er vist som simple huse med håndhjul',
-      'Varmelegemernes antal, form og placering, vandstanden, godstykkelsen og bundenes form er antaget, og isoleringen er ikke tegnet',
-      'Varmebundtets flange er tegnet midt i bunden',
+      'Delenes placering på kedlen er forenklet efter tegningen, og ventilerne er vist som simple huse med håndhjul; niveaumåleren og niveaubegrænseren er vist som små hoveder på niveaustanderen',
+      'Varmelegemernes antal, længde, form og placering, vandstanden, godstykkelsen og bundenes form er antaget, og rækken i snittet er vist uden bøjninger',
+      'Tabellens mål er med den isolering, tegningen er vist med, så stålkedlen er tegnet tilsvarende mindre; varmebundtets flange sidder midt i kedlens endebund',
     ],
     stykliste: 'Styklisten på tegningen i databladet',
   },
@@ -65,12 +69,12 @@ export const elkedel: Komponent = {
     { navn: 'Trykmåling', label: 'ek_tryk' },
   ],
   labels: [
-    { id: 'ek_kedel', lag: 'dele', gruppe: 'Kedel', navn: 'Kedellegeme', def: 'Den liggende kedel er en cylinder med hvælvede bunde. Nederst er der vand, og over vandspejlet samles dampen.' },
+    { id: 'ek_kedel', lag: 'dele', gruppe: 'Kedel', navn: 'Kedellegeme', def: 'Den liggende kedel er en cylinder med hvælvede bunde, isoleret og beklædt udvendigt. Nederst er der vand, og over vandspejlet samles dampen.' },
     { id: 'ek_varmebundt', lag: 'dele', gruppe: 'Kedel', navn: 'Varmebundt', def: 'Elektriske varmelegemer i bøjede rør stikker ind i vandet fra den ene ende. Bundtet sidder på en flange og kan trækkes ud, så der skal være plads til det ved kedlens ende.' },
     { id: 'ek_klemkasse', lag: 'dele', gruppe: 'Kedel', navn: 'Klemkasse', def: 'Her tilsluttes strømmen til varmelegemerne. Der er farlig spænding.' },
     { id: 'ek_inspektion', lag: 'dele', gruppe: 'Kedel', navn: 'Inspektionsåbning', def: 'Gennem lugerne kan kedlen ses efter indvendigt på damp- og vandsiden.' },
-    { id: 'ek_ramme', lag: 'dele', gruppe: 'Kedel', navn: 'Bundramme', def: 'Kedlen står på en ramme med sadler og leveres som en færdig enhed.' },
-    { id: 'ek_loefteoje', lag: 'dele', gruppe: 'Kedel', navn: 'Løfteøje', def: 'Kedlen må kun løftes i løfteøjnene.' },
+    { id: 'ek_ramme', lag: 'dele', gruppe: 'Kedel', navn: 'Bundramme', def: 'Kedlen står på en bundramme med sadler.' },
+    { id: 'ek_loefteoje', lag: 'dele', gruppe: 'Kedel', navn: 'Løfteøje', def: 'Kedlen må kun løftes i løfteøjet.' },
     { id: 'ek_dampventil', lag: 'dele', gruppe: 'Armatur', navn: 'Dampventil', def: 'Afspærringsventilen på toppen lukker for dampen til anlægget.' },
     { id: 'ek_sikkerhed', lag: 'dele', gruppe: 'Armatur', navn: 'Sikkerhedsventil', def: 'Sikkerhedsventilerne åbner og blæser damp af, hvis trykket når den højeste tilladte værdi.' },
     { id: 'ek_niveau', lag: 'dele', gruppe: 'Armatur', navn: 'Niveauglas', def: 'Vandstanden ses i glasset. En niveaumåler styrer fødevandet, og en niveaubegrænser slår varmen fra, hvis vandet bliver for lavt.' },
@@ -91,6 +95,10 @@ export const elkedel: Komponent = {
     const std = (farve: number, metal = 0.4, ru = 0.5, klip = false, ekstra: THREE.MeshStandardMaterialParameters = {}) =>
       new T.MeshStandardMaterial({ color: farve, metalness: metal, roughness: ru, side: T.DoubleSide, clippingPlanes: klip ? snit : [], ...ekstra });
     const kedelMat = std(0xb9c3cc, 0.45, 0.45);
+    const kedelSnit = std(0xb9c3cc, 0.45, 0.45, true);
+    const stålSnit = std(0x9aa3ad, 0.55, 0.4, true);
+    const uld = std(0xd2bd7c, 0, 0.95);
+    const beklædning = std(0xd7dde3, 0.5, 0.4);
     const rød = std(0xb0372f, 0.3, 0.5);
     const mørk = std(0x3a3f45, 0.4, 0.5);
     const stål = std(0x9aa3ad, 0.55, 0.4);
@@ -137,26 +145,31 @@ export const elkedel: Komponent = {
 
     // Kedellegemet: cylinder med elliptiske bunde; venstre bund har studsen til varmebundtets flange
     const akse = xAkse(Y_C);
-    const R_STUDS = 260;
-    const bund = (fortegn: number, rMin: number) => {
+    const R_STUDS = 220;
+    const bund = (fortegn: number, rMin: number, rr: number, dybde: number) => {
       const yd: [number, number][] = [];
       for (let i = 0; i <= 16; i++) {
-        const r = R - ((R - rMin) * i) / 16;
-        yd.push([fortegn * (X_CYL + 225 * Math.sqrt(Math.max(0, 1 - (r / R) ** 2))), r]);
+        const r = rr - ((rr - rMin) * i) / 16;
+        yd.push([fortegn * (X_CYL + dybde * Math.sqrt(Math.max(0, 1 - (r / rr) ** 2))), r]);
       }
       return yd;
     };
-    const ydre = [...bund(-1, R_STUDS).reverse(), ...bund(1, 0)];
+    const flade = (rr: number, dybde: number) => [...bund(-1, R_STUDS, rr, dybde).reverse(), ...bund(1, 0, rr, dybde)];
+    const ydre = flade(R_STÅL, BUND_STÅL);
     const indre = ydre.map(([a, r]) => [a - Math.sign(a) * T_GODS, Math.max(0, r - T_GODS)] as [number, number]).reverse();
     dr(akse, [...ydre, ...indre], kedelMat);
-    const xStuds = -(X_CYL + 225 * Math.sqrt(1 - (R_STUDS / R) ** 2));
+    // Isoleringen med beklædning uden om stålkedlen
+    const uldYdre = flade(R - 4, BUND_ISO - 4);
+    dr(akse, [...flade(R, BUND_ISO), ...[...uldYdre].reverse()], beklædning);
+    dr(akse, [...uldYdre, ...[...ydre].reverse()], uld);
+    const xStuds = -(X_CYL + BUND_STÅL * Math.sqrt(1 - (R_STUDS / R_STÅL) ** 2));
     dr(akse, [[xStuds + 20, R_STUDS - 12], [xStuds + 20, R_STUDS], [-1760, R_STUDS], [-1760, R_STUDS - 12]], kedelMat);
-    dr(akse, [[-1760, R_STUDS - 12], [-1760, 380], [-1800, 380], [-1800, R_STUDS - 12]], stål);
-    dr(akse, [[-1800, 0], [-1800, 380], [-1830, 380], [-1830, 0]], stål); // varmebundtets blindflange
+    dr(akse, [[-1760, R_STUDS - 12], [-1760, 330], [-1800, 330], [-1800, R_STUDS - 12]], stål);
+    dr(akse, [[-1800, 0], [-1800, 330], [-1830, 330], [-1830, 0]], stål); // varmebundtets blindflange
     kasse(-L1 / 2, -1830, Y_C - 300, Y_C + 300, -300, 0, grå); // klemkassen
     kasse(-L1 / 2 - 2, -L1 / 2, Y_C + 120, Y_C + 240, -120, 0, std(0xe8c33a, 0.1, 0.6)); // advarselsskiltet
     // Vandet (gennemsigtigt) op til vandspejlet i den cylindriske del
-    const ri = R - T_GODS;
+    const ri = R_STÅL - T_GODS;
     const αL = Math.asin(NIVEAU / ri);
     const segment = new T.Shape();
     for (let i = 0; i <= 48; i++) {
@@ -175,9 +188,9 @@ export const elkedel: Komponent = {
 
     // Varmebundtet: bøjede varmelegemer fra blindflangen; rækken i snittet er skåret, så kappen, isoleringen og tråden ses
     const xStav0 = -1800;
-    const xStav1 = -L1 / 2 + L10 - 40;
-    const lodPar: [number, number][] = [[-180, -110], [-60, 10]];
-    for (const z of [-180, -120, -60, 0]) {
+    const xStav1 = X_CYL + 40; // varmelegemerne slutter inden for den højre bund
+    const lodPar: [number, number][] = [[-150, -90], [-50, 10]];
+    for (const z of [-120, -80, -40, 0]) {
       for (const [y0, y1] of lodPar) {
         for (const y of [y0, y1]) {
           if (z === 0) {
@@ -198,7 +211,7 @@ export const elkedel: Komponent = {
 
     // Bundrammen med sadler
     const rammeMat = std(0x4a5560, 0.4, 0.5);
-    kasse(-L4 / 2, L4 / 2, 0, H10, -300, -200, rammeMat); // den forreste bjælke ligger i den bortskårne halvdel
+    kasse(-L4 / 2, L4 / 2, 0, H10, -300, -200, rammeMat); // den bageste bjælke; den forreste ligger i den bortskårne halvdel
     const sadel = new T.Shape();
     sadel.moveTo(0, mm(H10));
     sadel.lineTo(mm(300), mm(H10));
@@ -219,32 +232,36 @@ export const elkedel: Komponent = {
     // Armaturet på toppen: trykmåling, inspektionsluge, løfteøje, afsaltning, sikkerhedsventiler og dampventil
     const top = H2;
     // trykmåling
-    cyl(15, v(-1000, top, -60), v(-1000, 1640, -60), stål);
+    cyl(15, v(-1000, top - ISO - 20, -60), v(-1000, 1640, -60), stål);
     const manometer = new T.Mesh(new T.CylinderGeometry(mm(80), mm(80), mm(40), 32), std(0xf3f3ef, 0.1, 0.5));
     manometer.rotation.x = Math.PI / 2;
     manometer.position.set(mm(-1000), mm(1700), mm(-60));
     gruppe.add(manometer);
-    kasse(-1130, -1060, 1500, 1580, -100, -20, mørk); // trykvagten
-    cyl(18, v(-900, top, -60), v(-900, 1560, -60), mørk); // tryktransmitteren
+    kasse(-1090, -1015, 1500, 1580, -100, -20, mørk); // trykvagten på røret
+    cyl(18, v(-900, top - ISO - 20, -60), v(-900, 1560, -60), mørk); // tryktransmitteren
     // inspektionsluge på dampsiden og løfteøje
-    cyl(170, v(-450, top - 30, -0.1), v(-450, top + 60, -0.1), kedelMat, 32);
-    cyl(200, v(-450, top + 60, -0.1), v(-450, top + 90, -0.1), stål, 32);
+    cyl(150, v(-450, top - ISO - 20, -0.1), v(-450, top + 60, -0.1), kedelSnit, 32);
+    cyl(180, v(-450, top + 60, -0.1), v(-450, top + 90, -0.1), stålSnit, 32);
+    // inspektionsluge på vandsiden i bunden
+    cyl(110, v(700, Y_C - R - 40, -0.1), v(700, Y_C - R_STÅL + 20, -0.1), kedelSnit, 32);
+    cyl(140, v(700, Y_C - R - 60, -0.1), v(700, Y_C - R - 40, -0.1), stålSnit, 32);
     const øje = new T.Mesh(new T.TorusGeometry(mm(45), mm(12), 8, 20), stål);
     øje.position.set(mm(-150), mm(top + 50), mm(-40));
     gruppe.add(øje);
-    // afsaltning: ventil med aktuator og ledningsevnemåler
-    cyl(25, v(150, top, -60), v(150, 1480, -60), stål);
+    // afsaltning: et dykrør til lige under vandspejlet, ventil med aktuator og ledningsevnemåler
+    cyl(15, v(150, Y_C + NIVEAU - 40, -60), v(150, top - ISO - 20, -60), stål);
+    cyl(25, v(150, top - ISO - 20, -60), v(150, 1480, -60), stål);
     kasse(100, 200, 1480, 1560, -110, -10, mørk);
     cyl(45, v(150, 1560, -60), v(150, 1700, -60), grå, 20);
-    cyl(20, v(250, top, -60), v(250, 1540, -60), stål);
+    cyl(20, v(250, top - ISO - 20, -60), v(250, 1540, -60), stål);
     // sikkerhedsventilerne
     for (const x of [420, 600]) {
-      cyl(40, v(x, top, -60), v(x, 1440, -60), stål);
+      cyl(40, v(x, top - ISO - 20, -60), v(x, 1440, -60), stål);
       cyl(70, v(x, 1440, -60), v(x, 1620, -60), rød, 24);
       cyl(35, v(x, 1620, -60), v(x, H1, -60), rød, 20);
     }
     // dampventilen med håndhjul og afgangsrør
-    cyl(55, v(950, top, -60), v(950, 1440, -60), stål);
+    cyl(55, v(950, top - ISO - 20, -60), v(950, 1440, -60), stål);
     const ventilhus = new T.Mesh(new T.SphereGeometry(mm(95), 24, 16), rød);
     ventilhus.position.set(mm(950), mm(1520), mm(-60));
     gruppe.add(ventilhus);
@@ -255,8 +272,10 @@ export const elkedel: Komponent = {
     // Niveauglas ved højre ende, fødevand, bundblæsning og aftapning
     const xN = L2 / 2 + 120;
     cyl(22, v(xN, Y_C - 260, -60), v(xN, Y_C + 330, -60), stål);
-    cyl(16, v(X_CYL + 150, Y_C + 300, -60), v(xN, Y_C + 300, -60), stål);
-    cyl(16, v(X_CYL + 150, Y_C - 230, -60), v(xN, Y_C - 230, -60), stål);
+    cyl(16, v(X_CYL + 60, Y_C + 300, -60), v(xN, Y_C + 300, -60), stål);
+    cyl(16, v(X_CYL + 60, Y_C - 230, -60), v(xN, Y_C - 230, -60), stål);
+    kasse(xN - 35, xN + 35, Y_C + 330, Y_C + 400, -95, -25, mørk); // niveaumåleren
+    cyl(14, v(xN, Y_C + 60, -60), v(xN - 110, Y_C + 60, -60), mørk); // niveaubegrænseren
     const glasRør = new T.Mesh(new T.CylinderGeometry(mm(30), mm(30), mm(380), 16), glas);
     glasRør.position.set(mm(xN + 70), mm(Y_C + 40), mm(-60));
     gruppe.add(glasRør);
@@ -266,13 +285,13 @@ export const elkedel: Komponent = {
     cyl(12, v(xN, Y_C + 210, -60), v(xN + 70, Y_C + 210, -60), stål);
     cyl(12, v(xN, Y_C - 130, -60), v(xN + 70, Y_C - 130, -60), stål);
     // fødevandet ind i højre bund under vandspejlet
-    cyl(30, v(X_CYL + 120, Y_C - 320, -60), v(L1 / 2, Y_C - 320, -60), stål);
-    cyl(55, v(L1 / 2 - 260, Y_C - 320, -60), v(L1 / 2 - 160, Y_C - 320, -60), rød, 20);
-    håndhjul(L1 / 2 - 210, Y_C - 320 + 120, -60, 70);
-    cyl(18, v(L1 / 2 - 210, Y_C - 320, -60), v(L1 / 2 - 210, Y_C - 200, -60), stål);
-    cyl(50, v(L1 / 2 - 110, Y_C - 320, -60), v(L1 / 2 - 40, Y_C - 320, -60), mørk, 20);
+    cyl(30, v(X_CYL + 30, Y_C - 260, -60), v(L1 / 2, Y_C - 260, -60), stål);
+    cyl(55, v(L1 / 2 - 260, Y_C - 260, -60), v(L1 / 2 - 160, Y_C - 260, -60), rød, 20);
+    håndhjul(L1 / 2 - 210, Y_C - 140, -60, 70);
+    cyl(18, v(L1 / 2 - 210, Y_C - 260, -60), v(L1 / 2 - 210, Y_C - 140, -60), stål);
+    cyl(50, v(L1 / 2 - 110, Y_C - 260, -60), v(L1 / 2 - 40, Y_C - 260, -60), mørk, 20);
     // bundblæsning og aftapning i bunden
-    const bundY = Y_C - R;
+    const bundY = Y_C - R_STÅL;
     for (const [x, mat] of [[1050, rød], [-1100, mørk]] as [number, THREE.Material][]) {
       cyl(30, v(x, bundY + 20, -60), v(x, 250, -60), stål);
       cyl(50, v(x, 250, -60), v(x, 160, -60), mat, 20);
@@ -281,10 +300,10 @@ export const elkedel: Komponent = {
 
     // Strømmene (laget "tryk"): bobler fra varmelegemerne, dampen ud og fødevandet ind
     const P = (pkt: number[][]) => pkt.map(([x, y, z]) => [mm(x), mm(y), mm(z)] as [number, number, number]);
-    const damp = strømbånd(T, [P([[-600, Y_C + NIVEAU + 40, 20], [300, Y_C + NIVEAU + 100, 20], [800, Y_C + NIVEAU + 180, 20], [950, top - 20, 20], [950, 1520, 20], [1250, 1520, 20], [1550, 1520, 20]])], {
+    const damp = strømbånd(T, [P([[-600, Y_C + NIVEAU + 40, 20], [300, Y_C + NIVEAU + 90, 20], [800, Y_C + NIVEAU + 150, 20], [950, Y_C + R_STÅL - 30, 20], [950, 1440, 0], [950, 1520, 0], [1250, 1520, 0], [1550, 1520, 0]])], {
       start: 0xe9eef4, slut: 0xf2b072, radius: mm(26), fart: 0.25, antal: 7, opacitet: 0.85,
     });
-    const føde = strømbånd(T, [P([[L1 / 2 + 150, Y_C - 320, 20], [X_CYL + 150, Y_C - 320, 20], [X_CYL - 150, Y_C - 300, 20], [X_CYL - 500, Y_C - 260, 20]])], {
+    const føde = strømbånd(T, [P([[L1 / 2 + 150, Y_C - 260, 0], [X_CYL + 100, Y_C - 260, 0], [X_CYL - 100, Y_C - 250, 20], [X_CYL - 450, Y_C - 220, 20]])], {
       start: 0x2f6fe0, slut: 0x3f86d1, radius: mm(22), fart: 0.25, antal: 5, opacitet: 0.85,
     });
     let frø = 5;
@@ -294,7 +313,7 @@ export const elkedel: Komponent = {
     const kilder = Array.from({ length: N_BOBLE }, () => ({
       x: xStav0 + 300 + tilfældig() * (xStav1 - xStav0 - 400),
       y: Y_C + lodPar[Math.floor(tilfældig() * 2)][Math.floor(tilfældig() * 2)],
-      z: -200 + tilfældig() * 210,
+      z: -140 + tilfældig() * 150,
       fase: tilfældig(),
       fart: 0.5 + tilfældig() * 0.5,
     }));
@@ -321,8 +340,8 @@ export const elkedel: Komponent = {
     return {
       gruppe,
       ankre: {
-        ek_kedel: p(-300, Y_C + R - T_GODS / 2),
-        ek_varmebundt: p(-1200, Y_C - 60 + 8),
+        ek_kedel: p(-300, Y_C + R_STÅL - T_GODS / 2),
+        ek_varmebundt: p(-1200, Y_C - 50 + 8),
         ek_klemkasse: p(-L1 / 2, Y_C, -150),
         ek_inspektion: p(-450, top + 90, -100),
         ek_ramme: p(-L4 / 2 + 200, H10, -200),
@@ -330,15 +349,15 @@ export const elkedel: Komponent = {
         ek_dampventil: p(950, 1720, -60),
         ek_sikkerhed: p(600, H1, -60),
         ek_niveau: p(xN + 70, Y_C + 230, -60),
-        ek_foedevand: p(L1 / 2 - 210, Y_C - 200, -60),
+        ek_foedevand: p(L1 / 2 - 210, Y_C - 140, -60),
         ek_bundblaes: p(1050, 160, -60),
         ek_afsaltning: p(150, 1700, -60),
         ek_tryk: p(-1000, 1740, -60),
         ek_vand: p(0, Y_C - 250, 0),
-        ek_damp: p(800, Y_C + NIVEAU + 180, 20),
-        ek_foedestroem: p(L1 / 2 - 60, Y_C - 320, 20),
+        ek_damp: p(800, Y_C + NIVEAU + 150, 20),
+        ek_foedestroem: p(L1 / 2 - 60, Y_C - 260, 0),
         ek_effekt: p(-L1 / 2, Y_C + 300, -150),
-        ek_ydelse: p(1550, 1520, 20),
+        ek_ydelse: p(1550, 1520, 0),
         ek_ledningsevne: p(250, 1540, -60),
       },
       lagObjekter: { tryk: [strømLag] },
