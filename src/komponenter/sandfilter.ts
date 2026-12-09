@@ -90,7 +90,7 @@ export const sandfilter: Komponent = {
     { id: 'sf_tank', lag: 'dele', gruppe: 'Tank', navn: 'Tank', def: 'Den liggende tank er af glasfiberarmeret polyester og tåler trykket fra pumpen. Indersiden er belagt, så den tåler vandet.' },
     { id: 'sf_mandehul', lag: 'dele', gruppe: 'Tank', navn: 'Mandehul', def: 'Gennem mandehullet i enden kan man komme ind i tanken og fylde sand i. Dækslet sidder inde i tanken og trykkes mod pakningen af trykket; to åg holder det på plads.' },
     { id: 'sf_sadel', lag: 'dele', gruppe: 'Tank', navn: 'Sadel', def: 'Tanken står på to sadler, som kan drejes, så tanken kan stilles i vater.' },
-    { id: 'sf_tilslutning', lag: 'dele', gruppe: 'Tank', navn: 'Tilslutning', def: 'Vandet kommer ind og går ud gennem to tilslutninger på toppen med riflede koblinger.' },
+    { id: 'sf_tilslutning', lag: 'dele', gruppe: 'Tank', navn: 'Tilslutning', def: 'Vandet kommer ind og går ud gennem to tilslutninger på toppen med rille til en riflet kobling.' },
     { id: 'sf_udluftning', lag: 'dele', gruppe: 'Tank', navn: 'Udluftning', def: 'En automatisk udluftning lukker luft ud fra toppen af tanken, og en manuel udluftning bruges ved påfyldning og tømning.' },
     { id: 'sf_aftapning', lag: 'dele', gruppe: 'Tank', navn: 'Aftapning', def: 'Forneden i enden sidder en aftapning, så tanken kan tømmes for vand og medie.' },
     { id: 'sf_indloeb', lag: 'dele', gruppe: 'Indmad og medie', navn: 'Indløbsrør', def: 'Indløbsrøret fordeler vandet jævnt over sandets overflade gennem bruserhoveder.' },
@@ -115,6 +115,7 @@ export const sandfilter: Komponent = {
     const rørMat = std(0xd8dde2, 0.1, 0.5);
     const sort = std(0x24272b, 0.1, 0.6, false);
     const stål = std(0x9aa3ad, 0.6, 0.35, false);
+    const stålSnit = std(0x9aa3ad, 0.6, 0.35);
     const grusMat = std(0x7b746a, 0, 0.9, true, { transparent: true, opacity: 0.7, depthWrite: false });
     const sandMat = std(0xd9c49a, 0, 0.9, true, { transparent: true, opacity: 0.6, depthWrite: false });
     const vandMat = std(0x7fb6e6, 0, 0.3, true, { transparent: true, opacity: 0.16, depthWrite: false });
@@ -163,8 +164,8 @@ export const sandfilter: Komponent = {
     dr(tank, [[xMh - 10, R_MANDEHUL - T_GODS], [xMh - 10, R_MANDEHUL + 12], [E / 2, R_MANDEHUL + 12], [E / 2, R_MANDEHUL - T_GODS]], glasfiber, AKSE_X);
     dr(tank, [[E / 2 - 24, 0], [E / 2 - 24, R_MANDEHUL + 6], [E / 2 - 10, R_MANDEHUL + 6], [E / 2 - 10, 0]], absSnit, AKSE_X); // dækslet indefra
     for (const s of [-1, 1]) {
-      const åg = new T.Mesh(new T.BoxGeometry(mm(16), mm(50), mm(2 * R_MANDEHUL + 80)), stål);
-      åg.position.set(mm(E / 2 + 8), mm(YC + s * 70), mm(-R_MANDEHUL - 40));
+      const åg = new T.Mesh(new T.BoxGeometry(mm(16), mm(50), mm(2 * R_MANDEHUL + 80)), stålSnit);
+      åg.position.set(mm(E / 2 + 8), mm(YC + s * 70), 0);
       gruppe.add(åg);
       cyl(10, v(E / 2 - 24, YC + s * 70, -60), v(E / 2 + 30, YC + s * 70, -60), stål, 8);
     }
@@ -222,7 +223,8 @@ export const sandfilter: Komponent = {
     for (const x of xDræn) cyl(30, v(x, Y_UDR, -57), v(x, Y_UDR, -57 - 254), abs, 12);
     const udRør = yAkse(X_UD);
     rør(udRør, Y_UDR + 57, A, 57, AKSE_Y);
-    cyl(30, v(X_UD + 57, Y_TOP - 70, -20), v(X_UD + 110, Y_TOP - 70, -20), sort, 12); // automatisk udluftning
+    cyl(16, v(X_UD + 57, Y_TOP - 70, -20), v(X_UD + 100, Y_TOP - 70, -20), sort, 12); // automatisk udluftning på afløbsrøret
+    cyl(24, v(X_UD + 100, Y_TOP - 90, -20), v(X_UD + 100, Y_TOP - 40, -20), sort, 12); // med sien opad
     // Indløbsrøret foroven med bruserhoveder og stigrøret til den forreste tilslutning
     const indAkse = xAkse(Y_IND);
     rør(indAkse, -560, 560, 45, AKSE_X);
@@ -230,8 +232,7 @@ export const sandfilter: Komponent = {
     rør(indRør, Y_IND + 45, A, 57, AKSE_Y);
     for (const x of [-450, -150, 150, 450]) {
       const bruser = new T.Mesh(new T.CylinderGeometry(mm(22), mm(55), mm(60), 20), abs);
-      bruser.position.set(mm(x), mm(Y_IND - 60), mm(-70));
-      bruser.rotation.x = -0.6;
+      bruser.position.set(mm(x), mm(Y_IND - 34 - 30), mm(-30)); // hænger under røret
       gruppe.add(bruser);
     }
     // De riflede koblinger, den manuelle udluftning og medieaftapningen
@@ -280,7 +281,7 @@ export const sandfilter: Komponent = {
         sf_mandehul: p(E / 2 - 17, YC + 120),
         sf_sadel: p(-E / 2 + C_SADEL, 40),
         sf_tilslutning: p(X_IND, A - 25, -68),
-        sf_udluftning: p(X_UD + 110, Y_TOP - 70, -20),
+        sf_udluftning: p(X_UD + 100, Y_TOP - 40, -20),
         sf_aftapning: p(E / 2 + 70, YC - RI + 70, -60),
         sf_indloeb: p(-300, Y_IND + 45),
         sf_draen: p(-300, Y_UDR, -200),
@@ -291,7 +292,7 @@ export const sandfilter: Komponent = {
         sf_returskyl: p(30, Y_GRUS, 8),
         sf_areal: p(200, Y_SAND),
         sf_hastighed: p(-460, Y_DIFF, 8),
-        sf_dp: p(0, Y_TOP + 46, -30),
+        sf_dp: p(X_UD, A - 25, -68),
       },
       lagObjekter: { tryk: [strømLag] },
       kamera: { position: [3.2, 4.2, 10.4], mål: [0.5, 2.3, 0] },
