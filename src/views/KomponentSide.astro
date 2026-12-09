@@ -1,0 +1,224 @@
+---
+// Én side pr. komponent. Labels slås op i begrebsordbogen her ved build, så navn, symbol, enhed og definition
+// altid er de samme som på begrebssiderne. Før siderne bygges, tjekker tjek.ts alle komponenter og stopper bygget ved
+// fejl (se ruterne). På engelsk kommer teksterne fra src/komponenter/en/<id>.json (src/i18n/data.ts).
+import katex from 'katex';
+import Base from '../layouts/Base.astro';
+import { LAG, type Lag } from '../komponenter/typer';
+import type { VistFormel, VistLabel } from '../komponenter/viser';
+import { visteLabels } from '../komponenter/visteLabels';
+import { formelTex, nameTex } from '../lib/formel';
+import { prosa } from '../lib/prosa';
+import { data } from '../i18n/data';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog; id: string }
+const { sprog, id } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const k = d.komponentById.get(id)!;
+const LAG_EN: Record<Lag, string> = { dele: 'Parts', tryk: 'Pressure and flow', effekt: 'Power and losses' };
+const lagNavn = (l: Lag) => (en ? LAG_EN[l] : LAG[l]);
+
+const labels: VistLabel[] = visteLabels(k.id, k.labels, k.formelLabels, d);
+// Formler på modellen (?formel=id): en boks pr. formel, der er skjult, til siden åbnes med formlens id. Symbolerne i
+// boksen står ud for de labels, de sidder ved; de andre står under "Ikke vist på modellen".
+const tex = (s: string, display = false) => katex.renderToString(s, { displayMode: display, throwOnError: true, strict: 'ignore' });
+const labelNavn = new Map(labels.map((l) => [l.id, l.navn]));
+const formelBokse = Object.entries(k.formelLabels ?? {}).map(([fid, symboler]) => {
+  const f = d.formelById.get(fid)!;
+  const rækker = Object.entries(f.v).map(([s, [navn]]) => ({ tex: tex(nameTex(s)), navn: prosa(navn), labels: [symboler[s] ?? []].flat() }));
+  // label-id → formlens symboler for den størrelse, fx "q₁, q₂", til teksten på labelet
+  const paaLabel: Record<string, string> = {};
+  for (const [s, ls] of Object.entries(symboler)) {
+    for (const l of [ls].flat()) paaLabel[l] = paaLabel[l] ? `${paaLabel[l]}, ${tex(nameTex(s))}` : tex(nameTex(s));
+  }
+  return {
+    id: fid,
+    navn: prosa(f.n),
+    tex: tex(formelTex(f.eq), true),
+    href: d.formelHref(fid),
+    med: rækker.filter((r) => r.labels.length > 0),
+    uden: rækker.filter((r) => r.labels.length === 0),
+    vist: { symboler: paaLabel } satisfies VistFormel,
+  };
+});
+const kk = k.kilde;
+// k.formler er den danske adresse på formelsiden (/formler/<område>/); på engelsk bruges områdets engelske adresse.
+const formelOmr = k.formler ? d.omraader.find((o) => `/formler/${o.id}/` === k.formler) : undefined;
+if (k.formler && !formelOmr) throw new Error(`${k.id}: ukendt formelside ${k.formler}`);
+const formlerHref = formelOmr ? d.omraadeHref(formelOmr.id) : undefined;
+const lag = Object.keys(LAG) as Lag[];
+// Grupperne i laget "dele" i den rækkefølge, de første gang optræder (se Label.gruppe i typer.ts).
+const grupper = [...new Set(labels.flatMap((l) => (l.lag === 'dele' && l.gruppe ? [l.gruppe] : [])))];
+// Teksten under modellen: de samme forklaringer som panelet viser ved klik, men skrevet ud i HTML'en, så de kan
+// læses uden at klikke (også af søgemaskiner og sidens egen søgning). Dele-laget deles op i grupperne, hvis der er nogen
+// (tjek.ts sikrer, at enten alle dele har en gruppe, eller ingen har).
+const tekstLag = lag
+  .map((lid) => {
+    const ls = labels.filter((l) => l.lag === lid);
+    const afsnit = lid === 'dele' && grupper.length > 0
+      ? grupper.map((g) => ({ gruppe: g as string | null, labels: ls.filter((l) => l.gruppe === g) }))
+      : [{ gruppe: null, labels: ls }];
+    return { id: lid, navn: lagNavn(lid), afsnit };
+  })
+  .filter((t) => t.afsnit.some((a) => a.labels.length > 0));
+const fag = d.fagFor(k.fag);
+const fagHref = d.fagHref(k.fag);
+const andre = d.komponenter.filter((x) => x.fag === k.fag && x.id !== k.id);
+const selv = d.komponentHref(k.id);
+const T = en
+  ? {
+      visBegreber: 'Show concepts', stop: 'Stop the motion', nulstil: 'Reset view', visDele: 'Show parts from', alleDele: 'All parts',
+      laerred: `3D model of a ${k.titel.toLowerCase()}. Drag to rotate, scroll to zoom.`, formelPaaModel: 'The formula on the model',
+      ikkeVist: 'Not shown on the model', regn: 'Calculate with the formula →', helt: 'Show the whole model again',
+      seFormel: 'See a formula on the model', tegnet: "Drawn from the manufacturer's data sheet", model: 'Model',
+      fraDatablad: 'From the data sheet:', antaget: 'Assumed (not in the data sheet):', delene: 'The parts follow',
+      andreDok: 'Other documents from manufacturers:', varemaerker: 'Manufacturer and product names are trademarks of their owners. Machine Atlas has no connection with the manufacturers.',
+      begreberIkkeTal: 'The model shows the concepts, not the numbers.',
+      styring: 'Drag to rotate, scroll to zoom, right-click and drag to move.', forklaret: `${k.titel} explained`,
+      enhed: 'Unit', indgaar: 'Used in the formulas', andre: `Other components in ${fag.navn}`, alle: 'All components →',
+    }
+  : {
+      visBegreber: 'Vis begreber', stop: 'Stop bevægelsen', nulstil: 'Nulstil visning', visDele: 'Vis dele fra', alleDele: 'Alle dele',
+      laerred: `3D-model af ${k.titel.toLowerCase()}. Træk for at dreje, rul for at zoome.`, formelPaaModel: 'Formlen på modellen',
+      ikkeVist: 'Ikke vist på modellen', regn: 'Regn med formlen →', helt: 'Vis hele modellen igen',
+      seFormel: 'Se en formel på modellen', tegnet: 'Tegnet efter datablad', model: 'Model',
+      fraDatablad: 'Fra databladet:', antaget: 'Antaget (står ikke i databladet):', delene: 'Delene følger',
+      andreDok: 'Andre dokumenter fra producenter:', varemaerker: 'Producent- og produktnavne er varemærker, der tilhører deres ejere. Maskinatlas har ingen forbindelse til producenterne.',
+      begreberIkkeTal: 'Modellen viser begreberne, ikke tallene.',
+      styring: 'Træk for at dreje, rul for at zoome, højreklik og træk for at flytte.', forklaret: `${k.titel} forklaret`,
+      enhed: 'Enhed', indgaar: 'Indgår i formlerne', andre: `Andre komponenter i ${fag.navn}`, alle: 'Alle komponenter →',
+    };
+---
+<Base title={k.titel} description={k.beskrivelse} wide andet={data(en ? 'da' : 'en').komponentHref(k.id)}>
+  <div class="komp" data-id={k.id} data-labels={JSON.stringify(labels)} data-formler={JSON.stringify(Object.fromEntries(formelBokse.map((b) => [b.id, b.vist])))}>
+    <div class="model-bar">
+      <h1>{k.titel}</h1>
+      <div class="komp-knapper" role="group" aria-label={T.visBegreber}>
+        {lag.map((lid) => <button type="button" class="komp-chip" data-lag={lid} aria-pressed="false">{lagNavn(lid)}</button>)}
+        <button type="button" class="komp-chip" data-handling="bevaeg">{T.stop}</button>
+        <button type="button" class="komp-chip" data-handling="nulstil">{T.nulstil}</button>
+      </div>
+      {grupper.length > 0 && (
+        <div class="komp-knapper komp-grupper" role="group" aria-label={T.visDele}>
+          {grupper.map((g) => <button type="button" class="komp-chip" data-gruppe={g} aria-pressed="false">{g}</button>)}
+          <button type="button" class="komp-chip" data-gruppe="" aria-pressed="false">{T.alleDele}</button>
+        </div>
+      )}
+    </div>
+    <div class="komp-flade">
+      <div class="komp-scene">
+        <canvas class="komp-laerred" aria-label={T.laerred}></canvas>
+        <div class="komp-labels"></div>
+      </div>
+      <aside class="komp-side">
+        {formelBokse.map((b) => (
+          <section class="komp-formel" data-formel={b.id} aria-labelledby={`formel-${b.id}`} hidden data-pagefind-ignore>
+            <p class="label">{T.formelPaaModel}</p>
+            <h2 id={`formel-${b.id}`} set:html={b.navn} />
+            <div set:html={b.tex} />
+            <ul class="komp-formel-sym">
+              {b.med.map((r) => (
+                <li>
+                  <span set:html={r.tex} /> <Fragment set:html={r.navn} />:{' '}
+                  {r.labels.map((l) => <button type="button" class="komp-chip" data-vis-label={l} set:html={labelNavn.get(l)} />)}
+                </li>
+              ))}
+            </ul>
+            {b.uden.length > 0 && (
+              <p class="meta">{T.ikkeVist}: {b.uden.map((r, i) => <>{i > 0 && ', '}<span set:html={r.tex} /> (<Fragment set:html={r.navn} />)</>)}.</p>
+            )}
+            <p><a href={b.href}>{T.regn}</a></p>
+            <p><a href={selv}>{T.helt}</a></p>
+          </section>
+        ))}
+        <p class="meta">{k.beskrivelse}</p>
+        <div class="komp-panel" aria-live="polite"></div>
+        {formelBokse.length > 0 && (
+          <details class="komp-kilde komp-formelliste" data-pagefind-ignore>
+            <summary>{T.seFormel} ({formelBokse.length})</summary>
+            <ul>{formelBokse.map((b) => <li><a href={`?formel=${b.id}`} set:html={b.navn} /></li>)}</ul>
+          </details>
+        )}
+        <details class="komp-kilde">
+          <summary>{T.tegnet}: {kk.udgiver} {kk.model.split(' (')[0].split(',')[0]}</summary>
+          <p><a href={kk.url}>{kk.titel}</a> ({kk.udgiver}, {kk.udgave}). {T.model}: {kk.model}.</p>
+          <p class="meta">{T.fraDatablad}</p>
+          <ul>{kk.maal.map((x) => <li>{x}</li>)}</ul>
+          <p class="meta">{T.antaget}</p>
+          <ul>{kk.antaget.map((x) => <li>{x}</li>)}</ul>
+          <p class="meta">{T.delene} {kk.stykliste.charAt(0).toLowerCase() + kk.stykliste.slice(1)}.</p>
+          {kk.bilag?.length ? (
+            <>
+              <p class="meta">{T.andreDok}</p>
+              <ul>{kk.bilag.map((b) => <li><a href={b.url}>{b.titel}</a> ({b.udgiver}, {b.udgave}): {b.brugtTil}</li>)}</ul>
+            </>
+          ) : null}
+          <p class="meta">{T.varemaerker}</p>
+        </details>
+        <p class="meta komp-note">
+          {T.begreberIkkeTal}{' '}
+          {en
+            ? formlerHref
+              ? <>You will find the numbers in the <a href={formlerHref}>formulas</a>, and everything for the subject under <a href={fagHref}>{fag.navn}</a>.</>
+              : <>You will find everything for the subject under <a href={fagHref}>{fag.navn}</a>.</>
+            : formlerHref
+              ? <>Tallene finder du i <a href={formlerHref}>formlerne</a>, og alt til faget under <a href={fagHref}>{fag.navn}</a>.</>
+              : <>Alt til faget finder du under <a href={fagHref}>{fag.navn}</a>.</>}
+        </p>
+        <p class="meta">{T.styring}</p>
+      </aside>
+    </div>
+    <section class="komp-tekst">
+      <h2>{T.forklaret}</h2>
+      {tekstLag.map((t) => (
+        <>
+          <h3>{t.navn}</h3>
+          {t.afsnit.filter((a) => a.labels.length > 0).map((a) => (
+            <>
+              {a.gruppe && <h4>{a.gruppe}</h4>}
+              <dl>
+                {a.labels.map((l) => (
+                  <>
+                    <dt><Fragment set:html={l.navn} />{l.symbolHtml && <> <span class="komp-sym">(<Fragment set:html={l.symbolHtml} />)</span></>}</dt>
+                    <dd>
+                      {l.enhed && <p class="komp-enhed">{T.enhed}: <Fragment set:html={l.enhed} /></p>}
+                      <p set:html={l.def} />
+                      {l.link && <p><a href={l.link}>{l.linkTekst}</a></p>}
+                      {l.formler.length > 0 && (
+                        <p class="meta" data-pagefind-ignore>{T.indgaar}: {l.formler.map((f, i) => <>{i > 0 && ', '}<a href={`?formel=${f.id}`} set:html={f.navn} /></>)}</p>
+                      )}
+                    </dd>
+                  </>
+                ))}
+              </dl>
+            </>
+          ))}
+        </>
+      ))}
+      <nav class="komp-andre" aria-label={T.andre}>
+        {andre.length > 0 && (
+          <>
+            <h2>{T.andre}</h2>
+            <ul>{andre.map((x) => <li><a href={d.komponentHref(x.id)}>{x.titel}</a></li>)}</ul>
+          </>
+        )}
+        <p><a href={sti(sprog, 'komponenter')}>{T.alle}</a></p>
+      </nav>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { komponenter } from '../komponenter';
+  import { start, type VistFormel, type VistLabel } from '../komponenter/viser';
+  const rod = document.querySelector<HTMLElement>('.komp')!;
+  const k = komponenter.find((x) => x.id === rod.dataset.id)!;
+  // ?formel=id viser én formel på modellen; et ukendt id viser bare modellen som normalt.
+  const fid = new URLSearchParams(location.search).get('formel');
+  const formler = JSON.parse(rod.dataset.formler!) as Record<string, VistFormel>;
+  const formel = fid && Object.hasOwn(formler, fid) ? formler[fid] : null;
+  if (formel) rod.querySelector<HTMLElement>(`.komp-formel[data-formel="${CSS.escape(fid!)}"]`)!.hidden = false;
+  start(rod, k, JSON.parse(rod.dataset.labels!) as VistLabel[], formel);
+</script>

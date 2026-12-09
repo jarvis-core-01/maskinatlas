@@ -1,0 +1,94 @@
+{
+  "slug": "steering-gear",
+  "titel": "Steering gear (rotary vane)",
+  "beskrivelse": "Rotary vane steering gear cut open: the rotor sits on the rudder stock and has two vanes, which turn in chambers between the casing's two fixed vanes. Pressurised oil in one pair of chambers turns the rotor, while the oil from the other pair runs back.",
+  "kilde": {
+    "model": "BRV100-2: two vanes, connection to the rudder stock with clamping ring",
+    "udgave": "2024",
+    "maal": [
+      "Casing diameter and height",
+      "Largest diameter of the rudder stock",
+      "Rudder angle to each side and the torque",
+      "The connection to the rudder stock with clamping ring and the built-in rudder carrier"
+    ],
+    "antaget": [
+      "The brochure has no section: the chambers, rotor vanes, stator vanes, hub, seals, rudder carrier and cover bolts are drawn after the usual construction of a two-vane rotary vane steering gear",
+      "The width of the vanes is chosen so that the rotor can turn the full rudder angle to each side",
+      "The oil connections are placed opposite the chambers; the channels that connect the two chambers in each pair are not drawn",
+      "The animation uses a smaller rudder movement than the maximum"
+    ],
+    "stykliste": "The data sheet and the photo in the brochure; the parts after the usual construction",
+    "bilag": []
+  },
+  "grupper": {
+    "Styremaskine": "Steering gear",
+    "Hus og tilslutning": "Casing and connection"
+  },
+  "dele": [
+    "Casing (stator) with base",
+    "Rotor with hub",
+    "Rotor vanes",
+    "Stator vanes (fixed vanes)",
+    "Seals on the vanes",
+    "Rudder stock",
+    "Clamping ring",
+    "Rudder carrier",
+    "Cover with bolts",
+    "Oil connections",
+    "Rudder angle indicator"
+  ],
+  "labels": {
+    "sm_hus": {
+      "navn": "Casing",
+      "def": "The casing is bolted to the foundation and takes the torque. Inside, together with the hub, the base and the cover, it forms the chambers."
+    },
+    "sm_rotor": {
+      "navn": "Rotor",
+      "def": "The rotor is fixed to the rudder stock and turns with the rudder. The hub is supported in bearings in the base and in the cover."
+    },
+    "sm_rotorvinge": {
+      "navn": "Rotor vane",
+      "def": "The oil presses on one side of the vane. The pressure times the area of the vane times the arm out to the middle of the vane gives the torque on the rudder stock."
+    },
+    "sm_statorvinge": {
+      "navn": "Stator vane",
+      "def": "The fixed vanes divide the space into chambers and act as stops, so that the rudder cannot turn further than the maximum rudder angle."
+    },
+    "sm_taetning": {
+      "navn": "Seals",
+      "def": "Seals on the tips and edges of the vanes hold the pressure in the chambers. Worn seals give internal leakage, so the rudder drifts."
+    },
+    "sm_stamme": {
+      "navn": "Rudder stock",
+      "def": "The stock runs from the rudder up through the rudder stock bearing and the steering gear. It transmits the torque to the rudder."
+    },
+    "sm_klemring": {
+      "navn": "Clamping ring",
+      "def": "The clamping ring grips the hub onto the cylindrical rudder stock by friction, so no keys are needed."
+    },
+    "sm_baerer": {
+      "navn": "Rudder carrier",
+      "def": "The rudder carrier in the bottom supports the weight of the rudder and stock and takes the vertical and horizontal forces from the rudder."
+    },
+    "sm_daeksel": {
+      "navn": "Cover",
+      "def": "The cover is bolted to the casing and closes the chambers at the top. The hub passes up through the cover with a seal."
+    },
+    "sm_port": {
+      "navn": "Oil connections",
+      "def": "The hydraulic pump sends oil to one pair of chambers and takes it from the other pair. The direction is controlled by a directional valve from the steering console or the autopilot."
+    },
+    "sm_viser": {
+      "navn": "Rudder angle indicator",
+      "def": "The pointer on top of the stock shows the angle of the rudder and drives the rudder angle transmitter, which reports the angle to the bridge."
+    },
+    "sm_moment": {
+      "navn": "Torque",
+      "def": "The torque is proportional to the oil pressure. With two vanes, two chambers work at a time, and the opposite chambers are emptied."
+    },
+    "sm_kammer": {
+      "navn": "Chambers",
+      "def": "There are four chambers. Two diagonal chambers are connected and are pressurised together, so the forces on the rotor act against each other and do not load the bearings."
+    }
+  }
+}

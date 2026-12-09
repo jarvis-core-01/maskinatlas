@@ -1,0 +1,103 @@
+{
+  "slug": "gate-valve",
+  "titel": "Gate valve",
+  "beskrivelse": "Wedge gate valve with flanges, cut in half through the pipe and the spindle. When the handwheel turns the spindle, the wedge moves up and down on the spindle thread, because the wedge nut is fixed in the wedge. Open, the wedge is lifted right up above the bore, so the bore is full; closed, the rubber-coated wedge presses against the body all the way round.",
+  "kilde": {
+    "model": "06/30-0035, DN 100",
+    "udgave": "2026",
+    "maal": [
+      "Face-to-face length, height above the axis, overall height, flange diameter and the square and length of the spindle top (the dimension table)",
+      "Spindle, wiper, O-rings, bearing, bonnet, thrust collar, lip seal, bonnet bolts, bonnet gasket, wedge nut, wedge, body and wedge guide shoes with materials (the parts list and the sectional drawing)",
+      "Wedge fully encapsulated in EPDM, fixed wedge nut, large conical spindle hole, guide rails, spindle with stop, thrust collar all the way round, triple spindle seal, round gasket in a groove, recessed and sealed bolts enclosed by the gasket, full bore and test pressure (the features)"
+    ],
+    "antaget": [
+      "The inner dimensions of the body, the chamber and the wedge, the thickness of the flange and the bolt circle, the stroke and the thread of the spindle are assumed from the sectional drawing",
+      "The chamber and the wedge are drawn with flat sides, so the wedge is not wedge-shaped",
+      "The flange at the joint between body and bonnet and the number of bonnet bolts are assumed"
+    ],
+    "stykliste": "The parts list and the sectional drawing",
+    "bilag": []
+  },
+  "grupper": {
+    "Ventil": "Valve",
+    "Spindeltætning": "Spindle seal"
+  },
+  "dele": [
+    "Body",
+    "Bonnet",
+    "Wedge encapsulated in EPDM",
+    "Wedge nut",
+    "Wedge guide shoes and guide rails",
+    "Spindle",
+    "Bonnet gasket",
+    "Bonnet bolts",
+    "Thrust collar",
+    "Bearing with O-rings",
+    "Wiper",
+    "Lip seal"
+  ],
+  "labels": {
+    "sv_hus": {
+      "navn": "Body",
+      "def": "The cast iron body has flanges at both ends and a chamber that the wedge slides down into. It is coated with epoxy powder against corrosion."
+    },
+    "sv_daeksel": {
+      "navn": "Bonnet",
+      "def": "The bonnet closes the chamber at the top and carries the bearing and seals of the spindle. The wedge is lifted up into the bonnet when the valve opens."
+    },
+    "sv_kile": {
+      "navn": "Wedge",
+      "def": "The wedge is a cast iron core fully encapsulated in EPDM rubber. The rubber is pressed against the body and seals, and it regains its shape when the valve opens. The spindle hole is large and conical, so that there is no standing water in the wedge."
+    },
+    "sv_moetrik": {
+      "navn": "Wedge nut",
+      "def": "The brass nut is fixed in the wedge. When the spindle turns, the nut, and with it the wedge, moves up or down the thread."
+    },
+    "sv_sko": {
+      "navn": "Wedge guide shoes",
+      "def": "Plastic shoes on the wedge slide in rails in the body, so the wedge moves steadily and easily."
+    },
+    "sv_spindel": {
+      "navn": "Spindle",
+      "def": "The stainless steel spindle turns but does not rise. The square at the top fits a handwheel, a key or an actuator."
+    },
+    "sv_pakning": {
+      "navn": "Bonnet gasket",
+      "def": "A round EPDM gasket lies in a groove between body and bonnet and encloses the bolts."
+    },
+    "sv_bolte": {
+      "navn": "Bonnet bolts",
+      "def": "The stainless steel bolts are recessed and sealed with hot-melt adhesive, so that they do not rust."
+    },
+    "sv_krave": {
+      "navn": "Thrust collar",
+      "def": "The collar on the spindle holds it in place in height, so that the spindle can turn without moving up and down."
+    },
+    "sv_leje": {
+      "navn": "Bearing",
+      "def": "A plastic bearing with four O-rings is the second of the three seals against the spindle."
+    },
+    "sv_afstryger": {
+      "navn": "Wiper",
+      "def": "A rubber ring at the top is the first of the three seals and keeps dirt out."
+    },
+    "sv_manchet": {
+      "navn": "Lip seal",
+      "def": "A rubber lip seal below the bearing is the third seal against the water in the bonnet."
+    },
+    "sv_vand": {
+      "navn": "Water flow",
+      "def": "Open, the valve gives full bore and almost no pressure drop. It is used to open and close, not to regulate."
+    },
+    "sv_M": {
+      "navn": "Operating torque",
+      "def": "The torque needed to turn the spindle. Smooth wedge guide shoes and a thrust collar all the way round keep it low.",
+      "enhed": "Nm"
+    },
+    "sv_p": {
+      "navn": "Test pressure",
+      "def": "The valve is pressure tested at slightly above the nominal pressure against the seat and at one and a half times the nominal pressure on the body.",
+      "enhed": "bar"
+    }
+  }
+}

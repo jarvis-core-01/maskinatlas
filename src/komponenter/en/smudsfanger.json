@@ -1,0 +1,71 @@
+{
+  "slug": "strainer",
+  "titel": "Strainer",
+  "beskrivelse": "Y-strainer with flanges, cut open: the body with the inclined partition, the stainless wire mesh screen, the basket, the cover and the drain plug – and why the pressure loss rises when the screen clogs.",
+  "kilde": {
+    "model": "BOA-S, PN 16, EN-GJL-250, DN 150",
+    "udgave": "7125.1/26-EN",
+    "maal": [
+      "The face-to-face length between the flanges",
+      "The outer diameter and thickness of the flanges",
+      "The height from the axis of the pipe down to the cover and down to the lower edge when the screen is pulled out"
+    ],
+    "antaget": [
+      "The booklet does not have a dimensioned sectional drawing for each size, so the inner shape of the body, the partition, the inclination and diameter of the branch, the size of the screen and the basket and the shape of the cover are scaled from the structure of the drawing and fitted to the dimensions in the table",
+      "The length of the screen is set from the space needed to pull it out",
+      "The bolts of the cover are drawn as six studs with nuts; the number is assumed",
+      "The screen is shown as wire mesh with coarser meshes than in reality, so that it can be seen"
+    ],
+    "stykliste": "The sectional drawing and the parts list in the booklet (variant PN 16, EN-GJL-250; the basket is available from DN 150)",
+    "bilag": []
+  },
+  "grupper": {},
+  "dele": [
+    "Body",
+    "Cover",
+    "Gasket ring between body and cover",
+    "Gasket ring under the drain plug",
+    "Screen",
+    "Basket",
+    "Studs",
+    "Drain plug",
+    "Hexagon nuts"
+  ],
+  "labels": {
+    "s_hus": {
+      "navn": "Body",
+      "def": "The cast body in Y-shape. The pipe goes straight through, and the branch with the screen slopes down. The branch faces downwards, so that the dirt collects at the bottom of the screen and can be drained out."
+    },
+    "s_vaeg": {
+      "navn": "Partition with seat",
+      "def": "The inclined wall in the body separates the inlet from the outlet. The open end of the screen sits in a seat in the wall, so that all the liquid must go into the screen and out through the mesh before it can flow on."
+    },
+    "s_si": {
+      "navn": "Screen",
+      "def": "A cylinder of stainless wire mesh. The liquid flows in at the open end and out through the meshes, and particles that are larger than the meshes stay inside the screen. It protects the pump and the valves after it against dirt, weld beads and scale."
+    },
+    "s_kurv": {
+      "navn": "Basket",
+      "def": "A basket of perforated stainless steel around the screen. It supports the wire mesh, so that it is not pressed together when the screen begins to clog and the pressure across it rises."
+    },
+    "s_daeksel": {
+      "navn": "Cover",
+      "def": "The cover closes the branch and holds the screen in place. It is taken off when the screen is to be cleaned, and the screen is then pulled out downwards. That is why there must be room under the strainer."
+    },
+    "s_pakning": {
+      "navn": "Gasket ring",
+      "def": "The flat ring between body and cover, which seals the joint when the nuts are tightened."
+    },
+    "s_bolte": {
+      "navn": "Studs and nuts",
+      "def": "The studs sit in the body and hold the cover. When the cover is to come off, the nuts are unscrewed and the studs stay in place."
+    },
+    "s_prop": {
+      "navn": "Drain plug",
+      "def": "The plug in the cover with a gasket ring. With it the strainer can be drained of liquid and sediment before the cover is taken off."
+    },
+    "tryktab": {
+      "def": "The liquid loses pressure as it flows through the screen. When the screen clogs with dirt, the pressure loss rises. If the strainer sits in the suction line, the pressure at the inlet of the pump falls, and the pump may begin to cavitate. That is why the pressure difference across the screen is watched, and the screen is cleaned in good time."
+    }
+  }
+}

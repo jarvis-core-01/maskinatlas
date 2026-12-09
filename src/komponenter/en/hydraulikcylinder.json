@@ -1,0 +1,83 @@
+{
+  "slug": "hydraulic-cylinder",
+  "titel": "Hydraulic cylinder",
+  "beskrivelse": "Double-acting hydraulic cylinder with tie rods, cut open: piston, rod, guide bush, head and cap and the ports – and how the pressure on the piston becomes force.",
+  "kilde": {
+    "model": "CDT3 MS2/63/36, foot mounting, with a stroke length chosen as an example",
+    "udgave": "RE 17051, 2022-10",
+    "maal": [
+      "The diameter of the piston and the rod and the thread on the rod",
+      "The size and length of the head and the cap and the spigot of the guide bush",
+      "The position and size of the ports",
+      "The height, thickness, width, holes and position of the feet"
+    ],
+    "antaget": [
+      "The stroke length is chosen as an example, and the piston is shown halfway out",
+      "The piston, the guide bush, the seals and the guide bands are not shown in the documents and are drawn as they are typically built",
+      "The outer diameter of the cylinder tube, the thickness and position of the tie rods and the channels from the ports into the cylinder are assumed"
+    ],
+    "stykliste": "The overview of the T3 series in Rexroth’s operating instructions RE 07100-B (fig. 4)",
+    "bilag": [
+      {
+        "udgave": "RE 07100-B, 2024-01",
+        "brugtTil": "The parts of a tie rod cylinder (fig. 4)"
+      }
+    ]
+  },
+  "grupper": {
+    "Hus og montage": "Housing and mounting",
+    "Stempel og stang": "Piston and rod"
+  },
+  "dele": [
+    "Piston rod",
+    "Head",
+    "Connections",
+    "Bleed",
+    "Tie rods",
+    "Cylinder tube",
+    "Cap",
+    "Mounting (feet)"
+  ],
+  "labels": {
+    "cyl_top": {
+      "navn": "Head",
+      "def": "Closes the cylinder at the end where the rod comes out. This is where the guide bush sits with the seal that keeps the oil in, and a wiper that keeps dirt out."
+    },
+    "cyl_roer": {
+      "navn": "Cylinder tube",
+      "def": "The tube that the piston slides in. The inside is honed smooth, so that the seal of the piston seals and does not wear."
+    },
+    "cyl_bund": {
+      "navn": "Cap",
+      "def": "Closes the cylinder at the other end. This is where the port to the piston side sits."
+    },
+    "cyl_traek": {
+      "navn": "Tie rods",
+      "def": "Four rods with nuts clamp the head and the cap against the tube. The force from the pressure in the cylinder goes through them."
+    },
+    "cyl_porte": {
+      "navn": "Ports A and B",
+      "def": "The oil comes in and goes out through the ports. If port B (the cap end) gets pressure, the rod moves out, and the oil from the rod side flows out through port A. The other way round, it moves in."
+    },
+    "cyl_udluft": {
+      "navn": "Bleed",
+      "def": "A screw at each port, so that the air can be let out when the cylinder is filled. Air in the cylinder makes the movement uneven."
+    },
+    "cyl_fod": {
+      "navn": "Feet",
+      "def": "The cylinder is bolted down with the feet under the head and the cap. The load must act along the rod, so that the rod is not bent and does not wear on the bush."
+    },
+    "cyl_stang": {
+      "navn": "Piston rod",
+      "def": "The rod of hard chrome-plated steel transmits the force to the machine. It must be smooth and without scratches, otherwise the seal in the head is destroyed, and the cylinder leaks."
+    },
+    "cyl_stempel": {
+      "navn": "Piston",
+      "def": "The piston divides the cylinder into two chambers. A seal seals against the tube, and guide bands hold the piston centred in the tube. If the seal is worn, the oil flows past, and the cylinder creeps when it stands under load."
+    },
+    "cyl_boesning": {
+      "navn": "Guide bush",
+      "def": "The bush in the head guides the rod. It has a rod seal that keeps the oil in, and a wiper outermost that scrapes dirt off the rod when it moves in."
+    }
+  }
+}

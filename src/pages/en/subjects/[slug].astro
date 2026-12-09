@@ -1,0 +1,9 @@
+---
+import FagSide from '../../../views/FagSide.astro';
+import { data } from '../../../i18n/data';
+
+export function getStaticPaths() {
+  return data('en').fag.map((f, nr) => ({ params: { slug: f.slug }, props: { nr } }));
+}
+---
+<FagSide sprog="en" nr={Astro.props.nr} />

@@ -1,0 +1,71 @@
+{
+  "slug": "pressure-reducing-valve",
+  "titel": "Pressure-reducing valve",
+  "beskrivelse": "Pressure-reducing valve cut open: a spring and a diaphragm control a disc under the seat, so the pressure after the valve is held down at the set value, even when the pressure before the valve varies.",
+  "kilde": {
+    "model": "681 DN20 with union connections, standard version, for compressed air",
+    "udgave": "version 2026/05",
+    "maal": [
+      "The length with unions and the length of the body",
+      "The height above and below the axis",
+      "The spanner sizes at the connections and the threads"
+    ],
+    "antaget": [
+      "The chambers, the seat, the disc, the strainer, the diaphragm, the spring and the adjusting screw are drawn from the sectional drawing without dimensions",
+      "The channels from the inlet down under the seat and from the chamber over the seat to the outlet are simplified",
+      "The pressure gauge branch is at the front and is not drawn, because the front is cut away"
+    ],
+    "stykliste": "The sectional drawing and the materials list in the data sheet (body, internal parts, spring, strainer)",
+    "bilag": []
+  },
+  "grupper": {
+    "Reduktionsventil": "Pressure-reducing valve"
+  },
+  "dele": [
+    "Body",
+    "Seat and disc",
+    "Diaphragm",
+    "Spring",
+    "Adjusting screw and cap",
+    "Strainer",
+    "Union connections"
+  ],
+  "labels": {
+    "rv_hus": {
+      "navn": "Body",
+      "def": "The gunmetal body has a chamber under the seat, where the inlet pressure stands, and a chamber over the seat that is connected to the outlet. An arrow on the body shows the direction of flow."
+    },
+    "rv_kegle": {
+      "navn": "Seat and disc",
+      "def": "The disc sits under the seat and hangs from the diaphragm. The further the diaphragm is pressed down, the more the disc opens, and the more air flows through."
+    },
+    "rv_membran": {
+      "navn": "Diaphragm",
+      "def": "Under the diaphragm stands the pressure from the outlet side, and over it the spring presses. If the outlet pressure rises, the diaphragm is lifted and closes the disc; if it falls, the spring opens it again."
+    },
+    "rv_fjeder": {
+      "navn": "Spring",
+      "def": "The force of the spring determines the outlet pressure. Springs for different pressure ranges give a low, normal or high outlet pressure."
+    },
+    "rv_stil": {
+      "navn": "Adjusting screw",
+      "def": "The screw under the cap tensions the spring, so the outlet pressure becomes the one wanted. The pressure is set with a pressure gauge on the outlet side while air is being drawn off."
+    },
+    "rv_si": {
+      "navn": "Strainer",
+      "def": "A stainless steel strainer catches dirt before it reaches the seat. Dirt on the seat causes leakage, so the pressure creeps up when no air is being drawn off."
+    },
+    "rv_forsk": {
+      "navn": "Union connections",
+      "def": "The valve is fitted in the pipe with a union at each end, so it can be taken out without turning the pipes."
+    },
+    "rv_udgang": {
+      "navn": "Outlet pressure",
+      "def": "The pressure after the valve. It is held almost constant, because the diaphragm continuously balances the spring force against the pressure from below. At high consumption it falls slightly, because the spring has to yield to open the disc further."
+    },
+    "rv_tab": {
+      "navn": "Lower pressure saves air",
+      "def": "Tools and cylinders should only have the pressure they need. A lower pressure in the network gives less leakage and less work for the compressor."
+    }
+  }
+}

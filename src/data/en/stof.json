@@ -1,0 +1,81 @@
+{
+  "vand": {
+    "slug": "water",
+    "navn": "Water / steam",
+    "kortNavn": "Water and steam",
+    "reference": "IAPWS-95: u = 0 and s = 0 for saturated liquid at the triple point (0.01 °C)",
+    "tabeller": [
+      "Saturation table by temperature",
+      "Saturation table by pressure"
+    ]
+  },
+  "r717": {
+    "slug": "r717",
+    "navn": "R717 – ammonia (NH₃)",
+    "kortNavn": "R717 (ammonia)",
+    "reference": "IIR: h = 200 kJ/kg and s = 1 kJ/(kg·K) for saturated liquid at 0 °C",
+    "tabeller": [
+      "Saturation table by temperature"
+    ]
+  },
+  "r744": {
+    "slug": "r744",
+    "navn": "R744 – CO₂",
+    "kortNavn": "R744 (CO₂)",
+    "reference": "IIR: h = 200 kJ/kg and s = 1 kJ/(kg·K) for saturated liquid at 0 °C",
+    "tabeller": [
+      "Saturation table by temperature"
+    ]
+  },
+  "r134a": {
+    "slug": "r134a",
+    "navn": "R134a",
+    "kortNavn": "R134a",
+    "reference": "IIR: h = 200 kJ/kg and s = 1 kJ/(kg·K) for saturated liquid at 0 °C",
+    "tabeller": [
+      "Saturation table by temperature"
+    ]
+  },
+  "r290": {
+    "slug": "r290",
+    "navn": "R290 – propane",
+    "kortNavn": "R290 (propane)",
+    "reference": "IIR: h = 200 kJ/kg and s = 1 kJ/(kg·K) for saturated liquid at 0 °C",
+    "tabeller": [
+      "Saturation table by temperature"
+    ]
+  },
+  "r1234yf": {
+    "slug": "r1234yf",
+    "navn": "R1234yf",
+    "kortNavn": "R1234yf",
+    "reference": "IIR: h = 200 kJ/kg and s = 1 kJ/(kg·K) for saturated liquid at 0 °C",
+    "tabeller": [
+      "Saturation table by temperature"
+    ]
+  },
+  "r32": {
+    "slug": "r32",
+    "navn": "R32",
+    "kortNavn": "R32",
+    "reference": "IIR: h = 200 kJ/kg and s = 1 kJ/(kg·K) for saturated liquid at 0 °C",
+    "tabeller": [
+      "Saturation table by temperature"
+    ]
+  },
+  "r600a": {
+    "slug": "r600a",
+    "navn": "R600a – isobutane",
+    "kortNavn": "R600a (isobutane)",
+    "reference": "IIR: h = 200 kJ/kg and s = 1 kJ/(kg·K) for saturated liquid at 0 °C",
+    "tabeller": [
+      "Saturation table by temperature"
+    ]
+  },
+  "fugtig-luft": {
+    "slug": "moist-air",
+    "navn": "Moist air",
+    "kortNavn": "Moist air (Mollier h,x)",
+    "kilde": "Above 0 °C: CoolProp (IAPWS-95). Below 0 °C: sublimation pressure over ice, IAPWS R14-08."
+  }
+}

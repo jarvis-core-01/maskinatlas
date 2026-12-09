@@ -1,0 +1,123 @@
+{
+  "slug": "gas-burner",
+  "titel": "Gas burner",
+  "beskrivelse": "Forced draught gas burner for a boiler, cut open. The fan blows air through the burner tube, the gas train on the top supplies gas to the gas head, and the air diffuser swirls the air round the gas. The control box first purges the boiler with air, then the electrode ignites the gas, and the probe monitors the flame. The playback shows a start: pre-purge, ignition and operation.",
+  "kilde": {
+    "model": "BS2 with standard head (single stage, natural gas)",
+    "udgave": "20136130 (11), 04/2026",
+    "maal": [
+      "Width and height of the housing, overall height and length, position of the flange on the tube, depth of the housing, diameter of the tube and height of the axis above the base (dimensions A to M)",
+      "The hole in the boiler door for the tube and the circles for the flange bolts (the table of the boiler plate)",
+      "The distance from the air diffuser to the tip of the ignition electrode and the spark gap (the table of the electrode and the probe)",
+      "The parts according to the burner description (air pressure switch, control box with reset button, flange with gasket, air damper, head holder, test point, burner tube, motor, capacitor, adjusting rod and gas head) and the section through the burner",
+      "The gas connection on the top (the drawing of the gas supply) and the times for pre-purge and safety time (the timing table)"
+    ],
+    "antaget": [
+      "The wall thicknesses, the partition in the housing, the size and position of the motor and the fan wheel and the position of the control box and the pressure switch are assumed; the volute casing round the fan wheel is not drawn",
+      "The vanes of the air diffuser, the holes of the gas head, the length of the probe and the guiding of the adjusting rod are assumed from the drawings",
+      "The outer shape of the flange, the air intake with the damper on the side of the housing and the size of the gas connection are assumed; the gas train is supplied separately and is not drawn",
+      "The flame is shown as a transparent shape round the gas head; in the playback the pre-purge is shortened, while the safety time with spark has its real length"
+    ],
+    "stykliste": "The burner description in the instructions (parts one to thirteen) and the drawings of the burner head, the electrode and the gas head",
+    "bilag": []
+  },
+  "grupper": {
+    "Brænderhoved": "Burner head",
+    "Hus og drift": "Housing and operation"
+  },
+  "dele": [
+    "Burner tube",
+    "Air diffuser",
+    "Gas head",
+    "Ignition electrode",
+    "Ionisation probe",
+    "Gas pipe with gas connection and test point",
+    "Adjusting rod",
+    "Flange with gasket",
+    "Housing with partition",
+    "Fan wheel",
+    "Motor",
+    "Capacitor",
+    "Air damper",
+    "Air pressure switch",
+    "Control box with reset button"
+  ],
+  "labels": {
+    "gb_roer": {
+      "navn": "Burner tube",
+      "def": "The tube leads the air from the fan to the gas head and passes through the door of the boiler. The conical end gathers the air round the flame."
+    },
+    "gb_fordeler": {
+      "navn": "Air diffuser",
+      "def": "The disc with angled vanes sets the air swirling round the gas head, so that air and gas mix well and the flame burns steadily and cleanly."
+    },
+    "gb_gashoved": {
+      "navn": "Gas head",
+      "def": "The gas flows out through a ring of small holes and mixes with the air. The holes must be kept clean, otherwise the flame burns badly."
+    },
+    "gb_elektrode": {
+      "navn": "Ignition electrode",
+      "def": "The ignition unit in the control box gives a high voltage, and the spark jumps from the tip of the electrode to the gas head. The distance of the tip to the air diffuser and the gas head must be kept exact."
+    },
+    "gb_sonde": {
+      "navn": "Ionisation probe",
+      "def": "The probe stands in the flame. The flame conducts a small current from the probe to earth, and as long as the current flows, the control box knows that there is a flame."
+    },
+    "gb_gasroer": {
+      "navn": "Gas pipe and gas connection",
+      "def": "The gas train with filter, pressure switch and solenoid valves is fitted on the connection on the top. The gas goes down through the head holder and forward through the gas pipe. At the test point the gas pressure at the head is measured."
+    },
+    "gb_stang": {
+      "navn": "Adjusting rod",
+      "def": "With the adjusting screw the rod, and with it the gas head with the air diffuser, is moved forwards or backwards in the tube, so that the air gap suits the output. The notches on the rod show the setting."
+    },
+    "gb_flange": {
+      "navn": "Flange with gasket",
+      "def": "The flange is clamped to the tube and bolted to the door of the boiler with the insulating gasket between. It can be moved on the tube, so that the tube reaches all the way through the door."
+    },
+    "gb_hus": {
+      "navn": "Housing",
+      "def": "The housing holds the fan, the motor, the control box and the pressure switch and carries the burner tube. The fan blows the air up over the partition and into the tube."
+    },
+    "gb_hjul": {
+      "navn": "Fan wheel",
+      "def": "The drum wheel with many narrow blades blows the combustion air through the burner. Dust on the blades gives less air and poor combustion."
+    },
+    "gb_motor": {
+      "navn": "Motor",
+      "def": "The single-phase motor drives the fan wheel."
+    },
+    "gb_kond": {
+      "navn": "Capacitor",
+      "def": "The capacitor gives the single-phase motor a rotating field, so that it can start."
+    },
+    "gb_spjaeld": {
+      "navn": "Air damper",
+      "def": "The damper is used to set the quantity of air to match the quantity of gas. It is adjusted at commissioning after a measurement of the flue gas."
+    },
+    "gb_trykvagt": {
+      "navn": "Air pressure switch",
+      "def": "The switch senses the pressure from the fan. If the pressure does not build up during pre-purge, or if it falls during operation, the control box stops the burner."
+    },
+    "gb_styring": {
+      "navn": "Control box",
+      "def": "The control box controls the pre-purge, ignition and safety time and monitors the flame through the probe. If the burner goes to lockout, the lamp in the reset button shows the fault by colour and flashing."
+    },
+    "gb_luft": {
+      "navn": "Combustion air",
+      "def": "The fan blows the air up through the housing and forward through the tube, where the air diffuser swirls it round the gas. Before ignition the air purges the boiler clean of gas."
+    },
+    "gb_gas": {
+      "navn": "Gas",
+      "def": "When the pre-purge is finished, the solenoid valves in the gas train open, and the gas flows through the gas pipe and out of the gas head."
+    },
+    "gb_gnist": {
+      "navn": "Ignition spark",
+      "def": "The spark jumps throughout the safety time. If there is no flame when it has run out, the gas shuts off, and the burner goes to lockout."
+    },
+    "gb_flamme": {
+      "navn": "Flame",
+      "def": "The flame burns in the furnace of the boiler in front of the gas head. The probe in the flame reports to the control box that it is burning."
+    }
+  }
+}

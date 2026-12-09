@@ -112,23 +112,26 @@ const SIDE = /^\/(?!\/)[\w\-./%]*$/;
 // Kontroltegn (også linjeskift) bliver til mellemrum i felter, der står på én linje, fx emnet.
 const enLinje = (s: string) => s.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
 
-// Fejltekster er hele sætninger, fordi kontaktsiden viser dem direkte.
+// Fejltekster er hele sætninger, fordi kontaktsiden viser dem direkte. Den engelske kontaktside (/en/contact/) sender
+// til /api/kontakt?sprog=en og får dem på engelsk.
 async function kontakt(req: Request, env: Env): Promise<Response> {
-  if (!env.KONTAKT_MAIL || !env.KONTAKT_TIL) return json({ error: 'Kontaktformularen er ikke sat op endnu.' }, 503);
+  const en = new URL(req.url).searchParams.get('sprog') === 'en';
+  const t = (da: string, engelsk: string) => (en ? engelsk : da);
+  if (!env.KONTAKT_MAIL || !env.KONTAKT_TIL) return json({ error: t('Kontaktformularen er ikke sat op endnu.', 'The contact form is not set up yet.') }, 503);
   // Kun formularen på sitet selv. Browsere sætter Origin, så andre sider ikke kan sende beskeder gennem den.
   const origin = req.headers.get('origin');
-  if (origin && origin !== new URL(req.url).origin) return json({ error: 'Beskeder kan kun sendes fra maskinatlas.dk.' }, 403);
-  if (Number(req.headers.get('content-length') ?? 0) > 20_000) return json({ error: 'Beskeden er for lang.' }, 413);
+  if (origin && origin !== new URL(req.url).origin) return json({ error: t('Beskeder kan kun sendes fra maskinatlas.dk.', 'Messages can only be sent from maskinatlas.dk.') }, 403);
+  if (Number(req.headers.get('content-length') ?? 0) > 20_000) return json({ error: t('Beskeden er for lang.', 'The message is too long.') }, 413);
   if (env.KONTAKT_GRAENSE) {
     const { success } = await env.KONTAKT_GRAENSE.limit({ key: req.headers.get('cf-connecting-ip') ?? 'ukendt' });
-    if (!success) return json({ error: 'Der er sendt for mange beskeder lige nu. Prøv igen om et minut.' }, 429);
+    if (!success) return json({ error: t('Der er sendt for mange beskeder lige nu. Prøv igen om et minut.', 'Too many messages have been sent right now. Try again in a minute.') }, 429);
   }
 
   let form: FormData;
   try {
     form = await req.formData();
   } catch {
-    return json({ error: 'Formularen kunne ikke læses.' }, 400);
+    return json({ error: t('Formularen kunne ikke læses.', 'The form could not be read.') }, 400);
   }
   const felt = (navn: string) => {
     const v = form.get(navn);
@@ -143,15 +146,15 @@ async function kontakt(req: Request, env: Env): Promise<Response> {
   const navn = enLinje(felt('navn'));
   const mail = felt('mail').trim();
   const side = felt('side').trim();
-  if (!besked) return json({ error: 'Skriv en besked.' }, 400);
-  if (besked.length > MAKS.besked) return json({ error: `Beskeden må højst være ${MAKS.besked} tegn.` }, 400);
-  if (navn.length > MAKS.navn) return json({ error: `Navnet må højst være ${MAKS.navn} tegn.` }, 400);
-  if (mail && (mail.length > MAKS.mail || !MAIL.test(mail))) return json({ error: 'Mailadressen ser forkert ud.' }, 400);
+  if (!besked) return json({ error: t('Skriv en besked.', 'Write a message.') }, 400);
+  if (besked.length > MAKS.besked) return json({ error: t(`Beskeden må højst være ${MAKS.besked} tegn.`, `The message can be at most ${MAKS.besked} characters.`) }, 400);
+  if (navn.length > MAKS.navn) return json({ error: t(`Navnet må højst være ${MAKS.navn} tegn.`, `The name can be at most ${MAKS.navn} characters.`) }, 400);
+  if (mail && (mail.length > MAKS.mail || !MAIL.test(mail))) return json({ error: t('Mailadressen ser forkert ud.', 'The email address looks wrong.') }, 400);
   // Siden, man kom fra (sat af linket i sidefoden). Er den ikke en sti på sitet, kommer den ikke med.
   const fraSide = side.length <= MAKS.side && SIDE.test(side) ? `https://maskinatlas.dk${side}` : '';
 
   const tekst = [
-    'Ny besked fra kontaktformularen på maskinatlas.dk.',
+    `Ny besked fra kontaktformularen på maskinatlas.dk${en ? ' (den engelske side, så svar på engelsk)' : ''}.`,
     '',
     `Navn: ${navn || 'ikke skrevet'}`,
     `Mail: ${mail || 'ikke skrevet, så du kan ikke svare på beskeden'}`,
@@ -173,7 +176,7 @@ async function kontakt(req: Request, env: Env): Promise<Response> {
   } catch (e) {
     // Kun fejlkoden (fx E_RECIPIENT_NOT_ALLOWED) i workerens log: fejlteksten kan indeholde Claus' mailadresse.
     console.error('kontakt: mailen kunne ikke sendes', (e as { code?: string }).code ?? (e as Error).name);
-    return json({ error: 'Beskeden kunne ikke sendes lige nu. Prøv igen senere.' }, 502);
+    return json({ error: t('Beskeden kunne ikke sendes lige nu. Prøv igen senere.', 'The message could not be sent right now. Try again later.') }, 502);
   }
   return json({ ok: true });
 }

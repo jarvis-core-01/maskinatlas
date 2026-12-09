@@ -1,0 +1,96 @@
+{
+  "slug": "reluctance-motor",
+  "titel": "Reluctance motor",
+  "beskrivelse": "Synchronous reluctance motor, cut across through the core and lengthways at the rear end. The stator is as in an induction motor, but the rotor is a stack of laminations with holes and has neither magnets nor winding. The holes make it easier for the magnetic field to pass through the rotor in one direction than in the other, so the rotor turns in step with the rotating field. The motor is driven by a frequency converter.",
+  "kilde": {
+    "model": "BSR 100LB E 15, IM B3",
+    "udgave": "BR_CAT_BSR_STD_ENG R02",
+    "maal": [
+      "The shaft height, the diameter of the housing, the length with and without the shaft end, the height to the terminal box and the width, length, thickness and hole spacing of the feet (the dimension table for the foot-mounted motor)",
+      "The diameter and length of the shaft end (the table of shaft ends)",
+      "Power, efficiency and efficiency class, torque, current, maximum speed, moment of inertia and mass (the table for operation with a frequency converter)",
+      "The stator as in an induction motor and the rotor with holes in the laminations without magnets and winding (the description and the section of the rotor)"
+    ],
+    "antaget": [
+      "The dimensions of the stator and rotor cores, the number of slots and the shape and number of the holes are assumed from the section in the catalogue",
+      "Bearings, end shields, key, fan and the position of the terminal box are assumed, and the cooling fins are shown as a smooth jacket",
+      "The field arrow shows the direction of the rotating field in a simplified way"
+    ],
+    "stykliste": "The description, the section of the rotor and the dimension tables in the catalogue",
+    "bilag": []
+  },
+  "grupper": {
+    "Motor": "Motor",
+    "Rotor": "Rotor"
+  },
+  "dele": [
+    "Housing",
+    "Stator with winding",
+    "Shaft",
+    "Bearings",
+    "Fan",
+    "Terminal box",
+    "Feet",
+    "Rotor laminations",
+    "Holes in the laminations"
+  ],
+  "labels": {
+    "rm_hus": {
+      "navn": "Housing",
+      "def": "The housing carries the stator and conducts the heat out to the cooling air."
+    },
+    "rm_stator": {
+      "navn": "Stator",
+      "def": "The stator is as in an ordinary induction motor: a lamination stack with a three-phase winding in the slots, which creates a rotating field."
+    },
+    "rm_aksel": {
+      "navn": "Shaft",
+      "def": "The shaft transmits the torque to the machine through the shaft end with key."
+    },
+    "rm_lejer": {
+      "navn": "Bearings",
+      "def": "Ball bearings in the end shields carry the rotor. Since almost no heat is generated in the rotor, the bearings run cooler."
+    },
+    "rm_ventilator": {
+      "navn": "Fan",
+      "def": "The fan on the shaft blows air across the housing under the cover."
+    },
+    "rm_klemkasse": {
+      "navn": "Terminal box",
+      "def": "The stator winding is connected to the frequency converter in the terminal box."
+    },
+    "rm_fod": {
+      "navn": "Foot",
+      "def": "The motor stands on feet with the same dimensions as an induction motor, so it can replace one."
+    },
+    "rm_rotor": {
+      "navn": "Rotor laminations",
+      "def": "The rotor is a stack of laminations without magnets and without winding. It has a lower moment of inertia than the rotor of an induction motor of the same size."
+    },
+    "rm_huller": {
+      "navn": "Holes",
+      "def": "The holes in the laminations are air, which the magnetic field has difficulty passing through. They make the rotor magnetically different in two directions."
+    },
+    "rm_dakse": {
+      "navn": "Easy direction",
+      "def": "The direction along the laminations between the holes, where the field can pass easily. The rotor turns so that this direction follows the rotating field."
+    },
+    "rm_qakse": {
+      "navn": "Hard direction",
+      "def": "The direction across the holes, where the field has to pass through air. The difference between the two directions produces the torque."
+    },
+    "rm_drejefelt": {
+      "navn": "Rotating field",
+      "def": "The rotating field of the stator runs slightly ahead of the easy direction of the rotor. The angle between them grows with the load."
+    },
+    "rm_virkningsgrad": {
+      "navn": "Efficiency",
+      "def": "Almost no current flows in the rotor, so the losses there are small. The catalogue states the efficiency and the efficiency class.",
+      "enhed": "%"
+    },
+    "rm_omformer": {
+      "navn": "Frequency converter",
+      "def": "The motor cannot start directly on the supply. The converter keeps the rotating field in step with the rotor."
+    }
+  }
+}

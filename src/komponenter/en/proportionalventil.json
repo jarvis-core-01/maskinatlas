@@ -1,0 +1,107 @@
+{
+  "slug": "proportional-valve",
+  "titel": "Proportional valve",
+  "beskrivelse": "Pilot-operated proportional directional valve, cut open along the spools. An electrical signal to one of the two proportional solenoids moves the small pilot spool, so pilot oil pushes the main spool to one side, and a spring returns it. The larger the signal, the further the main spool moves, and the more oil goes from P to A and from B to T, or the other way round.",
+  "kilde": {
+    "model": "4WRZ 10 without integrated electronics and without pressure-reducing valve",
+    "udgave": "RE 29115, edition 2024-11",
+    "maal": [
+      "Length and height of the main valve, height of the spool axis, length, width and height of the pilot valve and the overall height (the dimension drawing for size ten)",
+      "The mounting face with the ports P, A, B, the two tank ports and the pilot ports to the ISO pattern (the dimension drawing)",
+      "Pilot valve with pilot spool and two proportional solenoids, main valve with main spool, compression spring and pressure chamber, and manual override (the sectional drawing)",
+      "The spring centres the main spool, and the pilot oil in the pressure chamber moves it in proportion to the signal: P to A and B to T, or P to B and A to T (the functional description)"
+    ],
+    "antaget": [
+      "The size and position of the bore, chambers and passages, the axis of the pilot valve, the control edges of the spools and the spring pack with washers and shoulders are assumed from the sectional drawing",
+      "The pilot valve and the solenoids are simplified: the solenoids are drawn round, the edges of the pilot spool and the supply of pilot oil are not drawn, and the progressive notches on the control edges are missing",
+      "The housing is shown with flat cut faces, so the bore and passages appear as grooves in the section"
+    ],
+    "stykliste": "The sectional drawing and the dimension drawing in the data sheet",
+    "bilag": []
+  },
+  "grupper": {
+    "Hovedventil": "Main valve",
+    "Forstyring": "Pilot stage"
+  },
+  "dele": [
+    "Valve housing",
+    "Main spool",
+    "Compression spring",
+    "Pressure chamber",
+    "Ports",
+    "Pilot valve",
+    "Pilot spool",
+    "Proportional solenoids",
+    "Manual override",
+    "Connector"
+  ],
+  "labels": {
+    "pr_hus": {
+      "navn": "Valve housing",
+      "def": "The housing has the bore for the main spool with a chamber for each port, and passages that lead the pilot oil from the pilot valve out to the ends of the spool."
+    },
+    "pr_hovedspole": {
+      "navn": "Main spool",
+      "def": "In the centre position the lands of the spool cover the chambers for A and B. When the spool moves, the control edges open from P to one port and from the other port to the tank, and the opening grows with the stroke."
+    },
+    "pr_fjeder": {
+      "navn": "Compression spring",
+      "def": "The spring holds the main spool in the centre when the solenoids are de-energised, and returns it when the pilot pressure falls."
+    },
+    "pr_trykkammer": {
+      "navn": "Pressure chamber",
+      "def": "The pilot oil in the chamber at the end of the spool pushes the main spool against the spring."
+    },
+    "pr_porte": {
+      "navn": "Ports",
+      "def": "P is pressure from the pump, A and B go to the cylinder or the motor, and T goes to the tank. The face has a standardised hole pattern."
+    },
+    "pr_forstyreventil": {
+      "navn": "Pilot valve",
+      "def": "A small proportional valve on top of the main valve. It controls the pilot oil to the ends of the main spool."
+    },
+    "pr_styrespole": {
+      "navn": "Pilot spool",
+      "def": "The small spool in the pilot valve. The solenoid moves it, so that it admits pilot oil to one chamber while the other is connected to the tank."
+    },
+    "pr_magnet": {
+      "navn": "Proportional solenoid",
+      "def": "The force of the solenoid grows with the current, so the pilot spool, and with it the main spool, takes up a position that corresponds to the signal."
+    },
+    "pr_noedbetjening": {
+      "navn": "Manual override",
+      "def": "With the manual override the pilot spool can be pushed without current, for example when fault finding. If it is used by accident, the machine can move unexpectedly."
+    },
+    "pr_stik": {
+      "navn": "Connector",
+      "def": "The solenoids receive current through the connector from an amplifier outside the valve."
+    },
+    "pr_trykolie": {
+      "navn": "Pressure oil",
+      "def": "The oil from the pump enters at P and leaves at A or B, depending on which way the main spool has moved."
+    },
+    "pr_returolie": {
+      "navn": "Return oil",
+      "def": "The oil from the other side of the cylinder comes back in at B or A and goes to the tank."
+    },
+    "pr_styreolie": {
+      "navn": "Pilot oil",
+      "def": "A small flow of oil that the pilot valve sends to the pressure chamber or the spring chamber, so that the main spool moves."
+    },
+    "pr_signal": {
+      "navn": "Control signal",
+      "def": "The current to the solenoid determines how far the spools move.",
+      "enhed": "mA"
+    },
+    "pr_flow": {
+      "navn": "Volume flow",
+      "def": "The flow through the valve grows with the opening and with the pressure drop across the control edges.",
+      "enhed": "l/min"
+    },
+    "pr_hysterese": {
+      "navn": "Hysteresis",
+      "def": "The difference in the flow at the same signal, depending on whether the signal is rising or falling. The data sheet gives a maximum value.",
+      "enhed": "%"
+    }
+  }
+}

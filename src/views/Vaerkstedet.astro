@@ -1,0 +1,84 @@
+---
+// Værkstedet: det, der er planlagt, det, der bliver bygget på, og det, der senest er gået live (src/data/vaerkstedet.ts).
+// Linkes fra forsiden og Om, ikke fra menuen.
+import Base from '../layouts/Base.astro';
+import { tegnebraet, vaerksted, iDrift, type Projekt } from '../data/vaerkstedet';
+import { komponenter } from '../komponenter';
+import { github, githubOffentlig } from '../data/profil';
+import { afsnitPaa, locale, sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const fmt = new Intl.DateTimeFormat(locale(sprog), { dateStyle: 'medium', timeZone: 'UTC' });
+const mangler = [
+  ...[...tegnebraet, ...vaerksted].filter((p) => !p.en?.titel || !p.en.tekst || !p.en.slags),
+  ...iDrift.filter((p) => !p.en?.titel),
+];
+if (mangler.length) throw new Error(`src/data/vaerkstedet.ts: mangler engelsk tekst (en) ved ${mangler.map((p) => `"${p.titel}"`).join(', ')}`);
+const vis = (p: Projekt) => ({
+  titel: en ? p.en.titel : p.titel,
+  tekst: (en ? p.en.tekst : p.tekst).replace('{antal}', String(komponenter.length)),
+  slags: en ? p.en.slags : p.slags,
+});
+const spor = [
+  { navn: en ? 'On the drawing board' : 'På tegnebrættet', klasse: 'spor-tegnebraet', projekter: tegnebraet.map(vis) },
+  { navn: en ? 'In the workshop' : 'På værkstedet', klasse: 'spor-vaerksted', projekter: vaerksted.map(vis) },
+];
+const nyeste = iDrift.slice(0, 8).map((l) => ({ dato: l.dato, titel: en ? l.en.titel : l.titel, href: l.href && afsnitPaa(sprog, l.href) }));
+---
+<Base
+  title={en ? 'Workshop' : 'Værkstedet'}
+  description={en ? 'What is being built on Machine Atlas right now, what is next, and what most recently went live.' : 'Det, der bliver bygget på maskinatlas.dk lige nu, det, der står for tur, og det, der senest er gået live.'}
+  andet={sti(en ? 'da' : 'en', 'vaerkstedet')}
+>
+  <p class="label">{en ? 'Workshop' : 'Værkstedet'}</p>
+  <h1>{en ? 'What I am building' : 'Det bygger jeg på'}</h1>
+  <p class="lead">
+    {en
+      ? 'What I am working on right now, and what is next. What is not finished has no date, because the site is built alongside my studies and my job.'
+      : 'Det, jeg arbejder på lige nu, og det, der står for tur. Det, der ikke er færdigt, har ingen dato, for siden bliver bygget ved siden af studiet og jobbet.'}
+  </p>
+
+  <div class="spor">
+    {spor.map((s) => (
+      <section class={s.klasse}>
+        <h2 class="label"><span class="spor-prik" aria-hidden="true"></span>{s.navn}</h2>
+        <ul class="cards" role="list">
+          {s.projekter.map((p) => (
+            <li>
+              <h3>{p.titel}</h3>
+              <p>{p.tekst}</p>
+              <span class="slags">{p.slags}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <section class="spor-drift">
+      <h2 class="label"><span class="spor-prik" aria-hidden="true"></span>{en ? 'Put into service' : 'Sat i drift'}</h2>
+      <ul class="leveret" role="list">
+        {nyeste.map((l) => (
+          <li>
+            <time datetime={l.dato}>{fmt.format(new Date(l.dato))}</time>
+            {l.href ? <a href={l.href}>{l.titel}</a> : l.titel}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  {githubOffentlig && (
+    en ? (
+      <p class="meta">
+        All changes are in the <a href={`${github}/commits/main/`}>history on GitHub</a>. If you have a wish or have
+        found an error, <a href={`${github}/issues`}>open an issue</a>.
+      </p>
+    ) : (
+      <p class="meta">
+        Alle ændringer står i <a href={`${github}/commits/main/`}>historikken på GitHub</a>. Har du et ønske, eller har du
+        fundet en fejl, så <a href={`${github}/issues`}>opret et issue</a>.
+      </p>
+    )
+  )}
+</Base>

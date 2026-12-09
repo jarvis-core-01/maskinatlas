@@ -1,0 +1,75 @@
+{
+  "slug": "torsional-vibration-damper",
+  "titel": "Torsional vibration damper",
+  "beskrivelse": "Viscous torsional vibration damper for the free end of the crankshaft, cut open: the housing is fixed to the shaft, and inside lies a heavy inertia ring, which is connected to the housing only through a thin film of silicone oil. The ring is so heavy that it turns almost steadily, while the housing follows the shaft's vibrations; the oil film takes up the difference and becomes warm.",
+  "kilde": {
+    "model": "Vdamp VB 50/7 (bolted housing)",
+    "udgave": "Version 1.6, August 2020",
+    "maal": [
+      "Outer and inner diameter and width for size VB 50/7 (the table of technical data)",
+      "The moment of inertia and surface of the inertia ring (the table); the radii and width of the ring are calculated from them",
+      "The construction according to the section in figure one: housing, cover, seal, inertia ring, bearing and silicone oil in the gaps",
+      "The housing is fixed to the free end of the crankshaft"
+    ],
+    "antaget": [
+      "The radii and width of the ring are calculated with steel as the material and agree with the table's moment of inertia and surface within a few per cent",
+      "The wall thicknesses, the gaps, the position of the bearing and seals and the number and size of the bolts and screws are assumed",
+      "The end of the crankshaft is drawn to show the mounting and does not belong to the damper"
+    ],
+    "stykliste": "Figure one (cover, housing, sealing, inertia ring, bearing, silicone oil)",
+    "bilag": []
+  },
+  "grupper": {
+    "Dæmper": "Damper",
+    "Montering": "Mounting"
+  },
+  "dele": [
+    "Housing",
+    "Cover",
+    "Seal",
+    "Inertia ring",
+    "Bearing",
+    "Silicone oil",
+    "End of the crankshaft",
+    "Bolts to the shaft",
+    "Cover screws"
+  ],
+  "labels": {
+    "vd_hus": {
+      "navn": "Housing",
+      "def": "The housing is bolted to the crankshaft and follows its vibrations. The annular space contains the inertia ring."
+    },
+    "vd_daeksel": {
+      "navn": "Cover",
+      "def": "The cover closes the annular space and is screwed to the edges of the housing."
+    },
+    "vd_taet": {
+      "navn": "Seal",
+      "def": "The seals between the cover and the housing hold the silicone oil in."
+    },
+    "vd_ring": {
+      "navn": "Inertia ring",
+      "def": "The ring is a heavy steel ring that is coupled to the housing only through the oil. It turns almost steadily while the housing vibrates."
+    },
+    "vd_leje": {
+      "navn": "Bearing",
+      "def": "The graphite bearing holds the ring in the middle, so the gaps are the same all the way round."
+    },
+    "vd_olie": {
+      "navn": "Silicone oil",
+      "def": "The viscous oil fills the narrow gaps between ring and housing. Every time the two parts turn differently, the layers of oil must slide against each other, and that costs energy, which becomes heat. The oil is tested regularly, because it wears."
+    },
+    "vd_aksel": {
+      "navn": "Crankshaft",
+      "def": "The damper sits on the free end of the shaft, where the torsional vibrations are greatest."
+    },
+    "vd_bolt": {
+      "navn": "Bolts",
+      "def": "The bolts clamp the hub of the housing against the flange of the shaft."
+    },
+    "vd_skrue": {
+      "navn": "Cover screws",
+      "def": "The screws hold the cover against the edges of the housing and the seals."
+    }
+  }
+}

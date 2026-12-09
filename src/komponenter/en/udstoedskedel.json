@@ -1,0 +1,77 @@
+{
+  "slug": "exhaust-gas-boiler",
+  "titel": "Exhaust gas boiler",
+  "beskrivelse": "Exhaust gas boiler (economiser) for an auxiliary engine, cut open: the hot flue gas rises through a bundle of fire tubes, and the water, which a circulating pump sends through from the oil-fired boiler, boils on the outside of the tubes. Steam and water run back to the oil-fired boiler.",
+  "kilde": {
+    "model": "XS-TC7A in the smallest size in the leaflet's ranges",
+    "udgave": "100018894-1-EN 2411",
+    "maal": [
+      "Diameter and height with insulation (the small end of the ranges)",
+      "The construction: vertical and fully welded with fire tubes shaped like a screw, forced circulation and an oil-fired boiler as the steam space",
+      "Gas inlet at the bottom, cone with hatch and gas outlet at the top, insulated casing and connections on the side (the photo)",
+      "Flange connections, highest gas temperature and highest pressure are given in the leaflet as limits"
+    ],
+    "antaget": [
+      "The leaflet has no section: the tube plates, the number and pitch of the fire tubes, the wall thickness of the casing, the gas chamber, the handhole, the hatch and the connections are drawn after the usual construction of a fire-tube boiler",
+      "The fire tubes are drawn straight; the screw shape, which swirls the flue gas, is not shown",
+      "The thickness of the insulation and the size of the flanges are assumed"
+    ],
+    "stykliste": "The leaflet's description and the photo; the parts after the usual construction",
+    "bilag": []
+  },
+  "grupper": {
+    "Udstødskedel": "Exhaust gas boiler"
+  },
+  "dele": [
+    "Shell (water space)",
+    "Fire tubes",
+    "Tube plates",
+    "Gas chamber and gas inlet",
+    "Cone with hatch and gas outlet",
+    "Insulation with cladding",
+    "Water inlet and outlet to the oil-fired boiler",
+    "Handhole"
+  ],
+  "labels": {
+    "uk_kappe": {
+      "navn": "Shell",
+      "def": "The shell and the tube plates form the water space around the fire tubes. The boiler has no steam space of its own; the steam is separated in the oil-fired boiler."
+    },
+    "uk_roer": {
+      "navn": "Fire tubes",
+      "def": "The flue gas goes through the tubes, and the water is on the outside. The screw shape of the tubes swirls the gas, so the heat is transferred better and the soot does not settle as easily."
+    },
+    "uk_plade": {
+      "navn": "Tube plates",
+      "def": "The tubes are welded into a plate at each end. A leaking tube can be plugged or replaced individually."
+    },
+    "uk_kammer": {
+      "navn": "Gas chamber",
+      "def": "The flue gas from the auxiliary engine enters at the bottom and is distributed over all the tubes."
+    },
+    "uk_kegle": {
+      "navn": "Cone with hatch",
+      "def": "The cone collects the flue gas to the funnel. Through the hatch the tube plate and the tubes can be inspected and cleaned."
+    },
+    "uk_iso": {
+      "navn": "Insulation",
+      "def": "The insulation keeps the heat in and protects against burns. It is covered by plates held by bands."
+    },
+    "uk_vand": {
+      "navn": "Water connections",
+      "def": "A circulating pump sends boiler water from the oil-fired boiler in at the bottom, and the mixture of water and steam goes back at the top."
+    },
+    "uk_haandhul": {
+      "navn": "Handhole",
+      "def": "Through the handhole in the shell the water side can be inspected for scale, sludge and corrosion. The cover is bolted on a stud."
+    },
+    "uk_gas": {
+      "navn": "Flue gas",
+      "def": "The flue gas is cooled from the engine's outlet temperature down towards the funnel. If it is cooled too much, acid can form, which corrodes the tubes."
+    },
+    "uk_cirk": {
+      "navn": "Forced circulation",
+      "def": "The water is pumped through, so there is always enough water around the tubes. If the pump stops while the engine is running, the tubes can overheat."
+    }
+  }
+}

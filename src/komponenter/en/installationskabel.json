@@ -1,0 +1,65 @@
+{
+  "slug": "installation-cable",
+  "titel": "Installation cable",
+  "beskrivelse": "Halogen-free installation cable with five conductors, cut across and stripped step by step: solid copper conductors with XLPE insulation, a filler sheath and a light grey, halogen-free outer sheath. The conductors have fixed colours, so the phases, the neutral and the protective conductor can be told apart.",
+  "kilde": {
+    "titel": "NOIKLX 90 Dca 300/500 V, halogen-free installation cables",
+    "model": "NOIKLX 90 Dca 5G2.5",
+    "udgave": "CTLP00027 rev. 8",
+    "maal": [
+      "Conductor diameter, insulation thickness, sheath thickness and diameter for five conductors (the table)",
+      "The construction: copper conductor, XLPE insulation, filler sheath and HFFR sheath",
+      "The conductor colours according to HD 308 S2 and the light grey sheath (the properties)"
+    ],
+    "antaget": [
+      "The conductors are drawn straight; in the cable they are twisted around each other",
+      "The order of the conductors around the cable, the colour of the filler sheath and the stripping at the end are assumed",
+      "The filler sheath is drawn so that it fits tightly around the conductors and against the outer sheath"
+    ],
+    "stykliste": "The construction in the data sheet",
+    "bilag": []
+  },
+  "grupper": {
+    "Opbygning": "Construction",
+    "Ledere": "Conductors"
+  },
+  "dele": [
+    "Copper conductor",
+    "XLPE insulation",
+    "Filler sheath",
+    "HFFR sheath",
+    "Phase conductors",
+    "Neutral conductor",
+    "Protective conductor"
+  ],
+  "labels": {
+    "kb_leder": {
+      "navn": "Copper conductor",
+      "def": "Solid, round copper conductor. The cross-section determines how much current the conductor may carry and how large the voltage drop becomes."
+    },
+    "kb_iso": {
+      "navn": "XLPE insulation",
+      "def": "Cross-linked polyethylene insulates each conductor separately and withstands a higher conductor temperature than ordinary PVC insulation."
+    },
+    "kb_fyld": {
+      "navn": "Filler sheath",
+      "def": "The filler sheath holds the conductors in place and makes the cable round, so it can seal in a cable gland."
+    },
+    "kb_kappe": {
+      "navn": "Sheath",
+      "def": "The outer sheath is halogen-free and flame-retardant (HFFR). It contains no chlorine, so no corrosive hydrochloric acid forms when it burns."
+    },
+    "kb_fase": {
+      "navn": "Phase conductors",
+      "def": "Brown, black and grey are the three phases in a three-phase installation."
+    },
+    "kb_nul": {
+      "navn": "Neutral conductor",
+      "def": "The blue conductor is the neutral (N). It carries the current back from single-phase consumers and the current left over when the phases are unevenly loaded."
+    },
+    "kb_pe": {
+      "navn": "Protective conductor",
+      "def": "The green-yellow conductor is the protective conductor (PE). In a fault, it leads the current back from a metal enclosure, so the fuse or the residual current device trips."
+    }
+  }
+}

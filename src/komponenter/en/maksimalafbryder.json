@@ -1,0 +1,126 @@
+{
+  "slug": "moulded-case-circuit-breaker",
+  "titel": "Moulded case circuit breaker (MCCB)",
+  "beskrivelse": "Moulded case circuit breaker cut open through the middle pole: a rotary contact breaks the current in two places at once, arc chambers extinguish the arcs, and a trip unit with a bimetal and a magnet makes the mechanism trip.",
+  "kilde": {
+    "model": "ComPacT NSX250, three poles, fixed version with front terminals, thermal-magnetic trip unit TM-D",
+    "udgave": "LVPED221001EN",
+    "maal": [
+      "The width, the height and the pole spacing",
+      "The depth to the front of the housing, to the front plate and to the tip of the handle",
+      "The front plate, the handle and the test button on the front",
+      "The catalogue's description: breaking unit with a double-break rotary contact, reflex tripping with a piston driven by the pressure in the breaking unit, and the trip unit at the bottom"
+    ],
+    "antaget": [
+      "The catalogue has no sectional view. The breaking unit is drawn after the patent's sectional drawing: the rotary contact in the middle of the pole, the fixed contacts on either side of the axis and an arc chamber at each break point; the sizes are assumed",
+      "The mechanism is simplified to the handle and a link to the rotor; the springs and the latch are not drawn",
+      "The interior of the trip unit (the current path, the bimetal, the yoke and the armature) and the trip bar are drawn after the usual construction of a thermal-magnetic trip unit",
+      "The housing walls, the screws of the terminals and the cassettes of the breaking units are drawn without dimensions"
+    ],
+    "stykliste": "The catalogue's description of the breaker and the trip unit and the patent's sectional drawing of the breaking unit",
+    "bilag": [
+      {
+        "titel": "Multiple circuit breaker with double break rotary contact (patent)",
+        "udgave": "US 4 910 485, 1990",
+        "brugtTil": "The construction of the breaking unit: the rotary contact with two break points, the fixed contacts and the arc chambers (fig. 1)"
+      }
+    ]
+  },
+  "grupper": {
+    "Hus og betjening": "Housing and operation",
+    "Brydeenhed": "Breaking unit",
+    "Udløseenhed": "Trip unit"
+  },
+  "dele": [
+    "Housing with front",
+    "Operating handle",
+    "Test button",
+    "Connection terminals",
+    "Operating mechanism",
+    "Breaking unit (one per pole)",
+    "Rotary contact (contact bridge)",
+    "Rotor with switching shaft",
+    "Fixed contacts with busbars",
+    "Arc chambers (two per pole)",
+    "Reflex piston",
+    "Trip unit with setting dials",
+    "Trip bar",
+    "Thermal release (bimetal)",
+    "Magnetic release (yoke and armature)"
+  ],
+  "labels": {
+    "mc_hus": {
+      "navn": "Housing",
+      "def": "The housing is moulded in insulating plastic. The poles lie side by side with partitions between them, so an arc cannot jump from pole to pole."
+    },
+    "mc_greb": {
+      "navn": "Handle",
+      "def": "The handle shows the position: up is on, down is off, and in the middle is tripped. After a trip the handle must first be pushed all the way down before the breaker can be switched on again."
+    },
+    "mc_testknap": {
+      "navn": "Test button",
+      "def": "The button trips the breaker mechanically. With it you can check that the mechanism works."
+    },
+    "mc_klemme": {
+      "navn": "Terminals",
+      "def": "Busbars or cable lugs are bolted to the terminals at the top (the supply) and at the bottom (the outgoing circuit). Loose terminals get hot; they are tightened to the torque the manufacturer states."
+    },
+    "mc_mekanisme": {
+      "navn": "Mechanism",
+      "def": "Springs in the mechanism open and close the contacts equally fast, however fast the handle is moved. All poles switch at the same time, because the mechanism turns a common shaft."
+    },
+    "mc_brydeenhed": {
+      "navn": "Breaking unit",
+      "def": "Each pole has its own closed breaking unit with the contacts and the arc chambers. It keeps the arc and the hot gases inside."
+    },
+    "mc_bro": {
+      "navn": "Rotary contact",
+      "def": "A contact bridge that turns about its centre. It touches a fixed contact at each end, so the current is broken in two places at once when the bridge turns."
+    },
+    "mc_drejelegeme": {
+      "navn": "Rotor",
+      "def": "The plastic body holds the contact bridge and is turned by the mechanism through a shaft that runs through all the poles."
+    },
+    "mc_kontakt": {
+      "navn": "Fixed contacts",
+      "def": "The contacts sit on the busbars from the terminals, one on each side of the bridge. In a short circuit the magnetic field of the current pushes the bridge away from the contacts, so they open before the mechanism has time to react."
+    },
+    "mc_slukkekammer": {
+      "navn": "Arc chambers",
+      "def": "A chamber with steel plates at each break point. The arc is drawn in between the plates, split into many small arcs and extinguished."
+    },
+    "mc_reflex": {
+      "navn": "Reflex piston",
+      "def": "In a large short circuit the pressure in the breaking unit rises, and a piston strikes the trip bar directly. The breaker then trips very fast, bypassing the trip unit."
+    },
+    "mc_udloeser": {
+      "navn": "Trip unit",
+      "def": "The trip unit sits at the bottom at the outgoing side and can be replaced. The dials set the current for overload and for short circuit."
+    },
+    "mc_udloeserstang": {
+      "navn": "Trip bar",
+      "def": "A bar across all poles. When the bimetal, the armature, the piston or the test button turns it, the latch in the mechanism is released."
+    },
+    "mc_bimetal": {
+      "navn": "Bimetal",
+      "def": "The current heats the bimetal. In an overload it bends after a time that depends on the current and turns the trip bar."
+    },
+    "mc_magnet": {
+      "navn": "Magnetic release",
+      "def": "An iron yoke around the busbar. In a short circuit the magnetic field pulls the armature in at once, and the armature turns the trip bar."
+    },
+    "MCCB": {
+      "def": "Breaker in a moulded case for larger currents than a miniature circuit breaker, typically for supplies and large outgoing circuits. The trip unit has adjustable settings, and it can break large short-circuit currents."
+    },
+    "mc_dobbeltbrud": {
+      "navn": "Two break points in series",
+      "def": "The rotary contact opens in two places at once. The two arc voltages add up and slow the current faster than one arc."
+    },
+    "strombegr": {
+      "def": "In a large short circuit the current's own forces push the contacts apart before the mechanism has time to react. The peak current becomes far smaller than the short circuit would otherwise give, and the cables and busbars after the breaker are spared."
+    },
+    "brydeevne": {
+      "def": "The largest short-circuit current the breaker can break safely. It must be at least as large as the largest short-circuit current at the location."
+    }
+  }
+}

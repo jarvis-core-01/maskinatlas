@@ -1,0 +1,52 @@
+{
+  "slug": "ball-bearing",
+  "titel": "Ball bearing",
+  "beskrivelse": "Single-row deep groove ball bearing cut open: inner ring, outer ring, raceways, balls and cage – and where the defect frequencies and vibrations of the bearing come from.",
+  "kilde": {
+    "model": "6310, open, pressed steel cage, normal internal clearance (CN)",
+    "udgave": "product page, viewed December 2026",
+    "maal": [
+      "Bore, outer diameter and width"
+    ],
+    "antaget": [
+      "SKF does not state the number and size of the balls, the shape of the raceways or the shoulders of the rings: they are drawn with the site’s common ball bearing, where the balls fill about a third of the ring height",
+      "The cage is drawn as two thin rings on each side of the balls; in reality it is two pressed plates that are riveted together between the balls"
+    ],
+    "stykliste": "The description on the product page (single row, pressed steel cage) and the standard construction of the bearing",
+    "bilag": []
+  },
+  "grupper": {},
+  "dele": [
+    "Inner ring",
+    "Outer ring",
+    "Balls",
+    "Cage"
+  ],
+  "labels": {
+    "kl_inder": {
+      "navn": "Inner ring",
+      "def": "Sits on the shaft with an interference fit and turns with it. The balls run in a groove, the raceway, in the outside of the ring."
+    },
+    "kl_yder": {
+      "navn": "Outer ring",
+      "def": "Sits in the bearing housing and is normally stationary. The raceway on the inside carries the balls. The loaded zone lies where the force from the shaft presses."
+    },
+    "kl_kugler": {
+      "navn": "Balls",
+      "def": "The balls roll between the two raceways and transmit both radial and axial forces. They touch the raceways over a small area where the pressure is very high, so a thin lubricant film is necessary."
+    },
+    "kl_bur": {
+      "navn": "Cage",
+      "def": "Keeps the balls at an equal distance from each other. The cage turns more slowly than the shaft, at about two fifths of the speed of the shaft."
+    },
+    "kl_bane": {
+      "navn": "Raceways",
+      "def": "The grooves in the rings that the balls run in. A spall or a crack in a raceway gives a shock every time a ball rolls over it, and this can be measured as vibration before the bearing breaks down."
+    },
+    "kl_levetid": {
+      "navn": "Rated life",
+      "def": "The number of revolutions that nine out of ten identical bearings survive before fatigue damage occurs. For ball bearings it is the ratio between the dynamic load rating C and the equivalent load P to the third power. If the load is halved, the life becomes eight times longer.",
+      "enhed": "million revolutions"
+    }
+  }
+}

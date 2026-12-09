@@ -5,7 +5,7 @@
 // CoolProp ligger i public/coolprop/<version>/ (coolprop.js og coolprop.wasm fra CoolProps egen udgivelse) og
 // hentes først, når nogen bruger beregneren.
 
-import { fmtDa } from './tal.ts'; // med .ts, så modulet også kan køres direkte i Node
+import { fmtSprog, type TalSprog } from './tal.ts'; // med .ts, så modulet også kan køres direkte i Node
 
 export const COOLPROP_URL = '/coolprop/8.1.0/coolprop.js';
 
@@ -23,6 +23,16 @@ export const FASE_DA: Record<Fase, string> = {
   supercritical_liquid: 'superkritisk væske',
   critical_point: 'kritisk punkt',
   unknown: 'ukendt',
+};
+export const FASE_EN: Record<Fase, string> = {
+  liquid: 'liquid (subcooled)',
+  gas: 'vapour / gas (superheated)',
+  twophase: 'saturated region (liquid + vapour)',
+  supercritical: 'supercritical',
+  supercritical_gas: 'supercritical gas',
+  supercritical_liquid: 'supercritical liquid',
+  critical_point: 'critical point',
+  unknown: 'unknown',
 };
 
 export interface Tilstand {
@@ -91,7 +101,10 @@ export interface Stof {
   isobar(p: number, ha: number, hb: number, n?: number): { T: number; s: number }[];
 }
 
-export function lavStof(CP: CoolProp, id: string): Stof {
+export function lavStof(CP: CoolProp, id: string, sprog: TalSprog = 'da'): Stof {
+  // Fejlbeskederne på sidens sprog: [dansk, engelsk]
+  const t = (da: string, en: string) => (sprog === 'en' ? en : da);
+  const fmt = (x: number, sig: number) => fmtSprog(sprog, x, sig);
   const st = CP.factory('HEOS', id);
   const hjaelp = CP.factory('HEOS', id); // til mætningstemperaturen, så st ikke ændres undervejs
   const par = (navn: string) => CP.input_pairs[navn]; // embind vil have selve enum-objektet, ikke tallet
@@ -121,10 +134,12 @@ export function lavStof(CP: CoolProp, id: string): Stof {
     T: (v) => v, p: (v) => v, x: (v) => v, rho: (v) => v, h: (v) => v - dh, s: (v) => v - ds,
   };
 
-  const udenfor = () => new StofFejl(
-    `Tilstanden ligger uden for tilstandsligningens gyldighedsområde: t fra ${fmtDa(Tmin - 273.15, 4)} til ` +
-    `${fmtDa(Tmax - 273.15, 4)} °C og p op til ${fmtDa(pmax / 1e5, 4)} bar.`,
-  );
+  const udenfor = () => new StofFejl(t(
+    `Tilstanden ligger uden for tilstandsligningens gyldighedsområde: t fra ${fmt(Tmin - 273.15, 4)} til ` +
+    `${fmt(Tmax - 273.15, 4)} °C og p op til ${fmt(pmax / 1e5, 4)} bar.`,
+    `The state is outside the validity range of the equation of state: t from ${fmt(Tmin - 273.15, 4)} to ` +
+    `${fmt(Tmax - 273.15, 4)} °C and p up to ${fmt(pmax / 1e5, 4)} bar.`,
+  ));
 
   function Ts(p: number): number | null {
     if (!(p > 0 && p < pc)) return null;
@@ -135,14 +150,14 @@ export function lavStof(CP: CoolProp, id: string): Stof {
   }
 
   function tilstand(k1: Stoerrelse, v1: number, k2: Stoerrelse, v2: number): Tilstand {
-    if (k1 === k2) throw new StofFejl('De to størrelser skal være forskellige.');
-    if (!Number.isFinite(v1) || !Number.isFinite(v2)) throw new StofFejl('Skriv to tal.');
+    if (k1 === k2) throw new StofFejl(t('De to størrelser skal være forskellige.', 'The two properties must be different.'));
+    if (!Number.isFinite(v1) || !Number.isFinite(v2)) throw new StofFejl(t('Skriv to tal.', 'Enter two numbers.'));
     for (const [k, v] of [[k1, v1], [k2, v2]] as const) {
-      if (k === 'x' && (v < 0 || v > 1)) throw new StofFejl('Dampkvaliteten x skal ligge mellem 0 og 1.');
-      if ((k === 'T' || k === 'p' || k === 'rho') && v <= 0) throw new StofFejl('Temperatur, tryk og densitet skal være større end 0 (T i kelvin).');
+      if (k === 'x' && (v < 0 || v > 1)) throw new StofFejl(t('Dampkvaliteten x skal ligge mellem 0 og 1.', 'The vapour quality x must be between 0 and 1.'));
+      if ((k === 'T' || k === 'p' || k === 'rho') && v <= 0) throw new StofFejl(t('Temperatur, tryk og densitet skal være større end 0 (T i kelvin).', 'Temperature, pressure and density must be greater than 0 (T in kelvin).'));
     }
     const fundet = PAR.find(([, a, b]) => (a === k1 && b === k2) || (a === k2 && b === k1));
-    if (!fundet || !(fundet[0] in CP.input_pairs)) throw new StofFejl('Den kombination kan CoolProp ikke regne med. Vælg en anden af de to størrelser.');
+    if (!fundet || !(fundet[0] in CP.input_pairs)) throw new StofFejl(t('Den kombination kan CoolProp ikke regne med. Vælg en anden af de to størrelser.', 'CoolProp cannot calculate with that combination. Choose another of the two properties.'));
     const [navn, a] = fundet;
     const [va, vb] = a === k1 ? [tilSI[k1](v1), tilSI[k2](v2)] : [tilSI[k2](v2), tilSI[k1](v1)];
     try {
@@ -150,13 +165,13 @@ export function lavStof(CP: CoolProp, id: string): Stof {
     } catch (e) {
       const tekst = fejltekst(CP, e);
       if (/not yet supported|not supported|unknown input pair/i.test(tekst)) {
-        throw new StofFejl('Den kombination af to størrelser kan CoolProp ikke regne med. Vælg en anden.');
+        throw new StofFejl(t('Den kombination af to størrelser kan CoolProp ikke regne med. Vælg en anden.', 'CoolProp cannot calculate with that combination of two properties. Choose another.'));
       }
       if (/T-roots/i.test(tekst)) {
-        throw new StofFejl('To tilstande på mætningskurven har den entalpi. Brug T eller p i stedet for h.');
+        throw new StofFejl(t('To tilstande på mætningskurven har den entalpi. Brug T eller p i stedet for h.', 'Two states on the saturation curve have that enthalpy. Use T or p instead of h.'));
       }
       if (/out of range|temperature|pressure|range/i.test(tekst)) throw udenfor();
-      throw new StofFejl(`Kunne ikke beregne tilstanden med de to størrelser. Prøv fx p og T eller p og x. (CoolProp: ${tekst.slice(0, 140)})`);
+      throw new StofFejl(t(`Kunne ikke beregne tilstanden med de to størrelser. Prøv fx p og T eller p og x. (CoolProp: ${tekst.slice(0, 140)})`, `Could not calculate the state from the two properties. Try e.g. p and T or p and x. (CoolProp: ${tekst.slice(0, 140)})`));
     }
     if (st.T() < Tmin - 1e-6 || st.T() > Tmax + 1e-6 || st.p() > pmax) throw udenfor();
     const fase = faseNr.get(tal(() => st.keyed_output(iPhase)) ?? -1) ?? 'unknown';

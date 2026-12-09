@@ -1,0 +1,87 @@
+{
+  "slug": "servo-motor",
+  "titel": "Servo motor",
+  "beskrivelse": "Brushless synchronous servo motor with permanent magnets, cut open in the upper quarter. The stator has a three-phase winding, in which the servo amplifier switches the current electronically. The rotor has neodymium magnets. Behind the motor sit a holding brake, which holds the shaft when the power is off, and a resolver, which measures the angle of the rotor.",
+  "kilde": {
+    "model": "AM8031 with holding brake",
+    "udgave": "Version 4.9.1",
+    "maal": [
+      "Diameter and length of the shaft, the centring, the thickness and square of the flange, the bolt circle and the holes, the length with brake and the position and size of the connector (the dimensional sketch)",
+      "Number of poles, holding torque, moment of inertia, torques, torque constant and weight (the technical data)",
+      "Brushless motor with neodymium magnets, three-phase stator winding, electronic commutation, thermal switch, holding brake on the closed-circuit principle, resolver and colour (the product description and the type code)"
+    ],
+    "antaget": [
+      "The dimensions of the stator, the rotor and the magnets, the air gap and the end windings are assumed",
+      "The bearings, the magnet body and armature plate of the brake, the resolver and the division between the stator housing and the rear part are assumed",
+      "The corner radius and bore of the housing, the centre hole of the flange and the end cover are assumed; the feather key, which is optional, is not drawn"
+    ],
+    "stykliste": "The product description and the dimensional sketch",
+    "bilag": []
+  },
+  "grupper": {
+    "Servomotor": "Servo motor"
+  },
+  "dele": [
+    "Stator with three-phase winding",
+    "Rotor with magnets",
+    "Holding brake",
+    "Resolver",
+    "Bearings",
+    "Flange with centring",
+    "Shaft",
+    "Connector"
+  ],
+  "labels": {
+    "se_stator": {
+      "navn": "Stator",
+      "def": "The stator has a three-phase winding in which the phases are displaced by one third of a turn. The servo amplifier switches the current between the phases electronically, so there are no brushes or commutator."
+    },
+    "se_rotor": {
+      "navn": "Rotor",
+      "def": "The rotor has permanent neodymium magnets with alternating north and south poles. Neodymium is a hard magnetic material that gives a strong field, so the motor can position precisely and dynamically."
+    },
+    "se_bremse": {
+      "navn": "Holding brake",
+      "def": "Without voltage, a permanent magnet pulls in the armature plate, and the shaft is held fast. With voltage on, the brake releases. It is intended to hold, not to brake down during operation."
+    },
+    "se_resolver": {
+      "navn": "Resolver",
+      "def": "The resolver measures the angle of the rotor. The servo amplifier uses it to send current to the right phases and to control position and speed precisely."
+    },
+    "se_lejer": {
+      "navn": "Bearings",
+      "def": "A ball bearing at each end of the stator carries the rotor."
+    },
+    "se_flange": {
+      "navn": "Flange",
+      "def": "The square flange has four holes and a centring, so that the motor sits precisely against the gearbox or the machine."
+    },
+    "se_aksel": {
+      "navn": "Shaft",
+      "def": "The shaft transmits the torque to the gearbox or the machine; a feather key is available as an option."
+    },
+    "se_stik": {
+      "navn": "Connector",
+      "def": "The motor is connected through a connector at the rear of the top."
+    },
+    "se_M0": {
+      "navn": "Stall torque",
+      "def": "The torque the motor can give at standstill continuously without getting too hot.",
+      "enhed": "Nm"
+    },
+    "se_Mmax": {
+      "navn": "Peak torque",
+      "def": "For a short time the motor can give several times the stall torque, for example when a load is to be accelerated.",
+      "enhed": "Nm"
+    },
+    "se_KT": {
+      "navn": "Torque constant",
+      "def": "The torque per ampere. In a motor with permanent magnets the torque is proportional to the current.",
+      "enhed": "Nm/A"
+    },
+    "se_temp": {
+      "navn": "Thermal switch",
+      "def": "A thermal switch in the winding gives a warning when it gets hot and switches the motor off if it gets too hot."
+    }
+  }
+}

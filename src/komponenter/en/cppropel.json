@@ -1,0 +1,83 @@
+{
+  "slug": "controllable-pitch-propeller",
+  "titel": "Controllable pitch propeller",
+  "beskrivelse": "Propeller with turnable blades (CP propeller), cut open in the hub: oil pressure moves a servo piston in the hub, the crosshead on the piston rod engages a crank on each blade bearing, and the blades turn. The pitch can be changed from full ahead through zero to astern, while the engine and shaft run the same way at the same speed.",
+  "kilde": {
+    "model": "Alpha CP propeller with hub VBS1100 and four blades for 6L49/60DF",
+    "udgave": "EVR 000259EN-250600",
+    "maal": [
+      "Diameter of the propeller and size of the hub for the smallest propeller for the smallest engine in the table",
+      "Dimensions Q and R at the hub on the sketch",
+      "Four blades as standard and hydraulic servo control of the pitch (the leaflet's text)"
+    ],
+    "antaget": [
+      "The inside of the hub (servo cylinder, piston, crosshead, blade bearing and crank), the shape and pitch of the blades and the dimensions of the propeller shaft and stern tube are assumed after the usual construction of a CP propeller",
+      "Q and R are interpreted as the distance from the middle plane of the blades to the aft end of the hub and to the hub's flange towards the shaft",
+      "The propeller stands still, and only the pitch changes, so the mechanism can be seen"
+    ],
+    "stykliste": "The leaflet's text and sketch; the parts of the hub after the usual construction",
+    "bilag": []
+  },
+  "grupper": {
+    "Propel": "Propeller",
+    "Aksel": "Shaft"
+  },
+  "dele": [
+    "Hub with hub cap",
+    "Blades",
+    "Blade bearing",
+    "Crank",
+    "Crosshead",
+    "Servo piston",
+    "Oil pipe",
+    "Propeller shaft",
+    "Stern tube seal",
+    "Stern tube bearing"
+  ],
+  "labels": {
+    "cp_nav": {
+      "navn": "Hub",
+      "def": "The hub carries the blades and houses the servo cylinder and the mechanism that turns the blades. The hub cap at the aft end leads the water off smoothly."
+    },
+    "cp_vinge": {
+      "navn": "Blade",
+      "def": "The blade is bolted on the blade bearing. The pitch is the distance the propeller in theory moves per revolution, and it is determined by the inclination of the blade. When the blade is turned, the pitch changes."
+    },
+    "cp_leje": {
+      "navn": "Blade bearing",
+      "def": "The round foot turns in the hub and takes the forces of the blade. When the foot turns, the pitch of the blade changes."
+    },
+    "cp_krumtap": {
+      "navn": "Crank",
+      "def": "The pin sits off the centre of the blade bearing. When the crosshead moves it lengthways, the blade bearing turns."
+    },
+    "cp_kryds": {
+      "navn": "Crosshead",
+      "def": "The crosshead sits on the piston rod and engages the cranks of all the blades, so the blades turn equally."
+    },
+    "cp_stempel": {
+      "navn": "Servo piston",
+      "def": "Oil pressure on one side or the other of the piston moves it forwards or backwards and changes the pitch."
+    },
+    "cp_roer": {
+      "navn": "Oil pipe",
+      "def": "The pipe carries the control oil through the hollow shaft from the oil distributor at the gearbox out to the servo cylinder. It follows the piston and reports the pitch back."
+    },
+    "cp_aksel": {
+      "navn": "Propeller shaft",
+      "def": "The hollow shaft transmits the torque and carries the hub. The oil pipe lies in the bore."
+    },
+    "cp_taet": {
+      "navn": "Stern tube seal",
+      "def": "The seal keeps the seawater out and the lubricating oil in the stern tube."
+    },
+    "cp_bosning": {
+      "navn": "Stern tube bearing",
+      "def": "The bearing in the stern tube carries the shaft and the weight of the propeller. The propeller's thrust goes through the shaft to the thrust bearing."
+    },
+    "cp_olie": {
+      "navn": "Control oil",
+      "def": "The oil under pressure runs through the pipe to one side of the servo piston. The oil from the other side runs back outside the pipe."
+    }
+  }
+}

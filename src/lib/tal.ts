@@ -1,4 +1,4 @@
-// Talformat med decimalkomma. Ligger for sig selv, så sider kan bruge det i browseren uden at få mathjs med.
+// Talformat med decimalkomma (og decimalpunktum på den engelske udgave). Ligger for sig selv, så sider kan bruge det i browseren uden at få mathjs med.
 
 export function fmtNum(x: number, sig = 4): string {
   if (!isFinite(x)) return String(x);
@@ -12,3 +12,6 @@ export function fmtNum(x: number, sig = 4): string {
   return String(Number(x.toPrecision(sig)));
 }
 export const fmtDa = (x: number, sig = 4) => fmtNum(x, sig).replace('.', ',');
+export type TalSprog = 'da' | 'en';
+/** Decimalkomma på dansk, decimalpunktum på engelsk. */
+export const fmtSprog = (sprog: TalSprog, x: number, sig = 4) => (sprog === 'en' ? fmtNum(x, sig) : fmtDa(x, sig));

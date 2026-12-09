@@ -1,0 +1,84 @@
+{
+  "slug": "temperature-sensor",
+  "titel": "Temperature sensor with thermowell",
+  "beskrivelse": "Resistance thermometer shown cut open: a platinum element at the tip of a replaceable measuring insert sits in a closed thermowell that is screwed into the pipe. The resistance of the element rises with the temperature, and the wires connect the element to the terminals in the head.",
+  "kilde": {
+    "model": "TR10-C with straight threaded thermowell form 2G (DIN 43772), G ½ B, connection head BSZ, measuring insert TR10-A",
+    "udgave": "TE 60.03, 05/2025",
+    "maal": [
+      "The insertion length and the neck length (standard lengths for form 2G)",
+      "The diameter and wall thickness of the thermowell and the diameter of the measuring insert",
+      "The thread of the process connection, the connection of the head and the cable entry",
+      "The terminal block of the measuring insert, the bolt circle of the spring-loaded screws and the sensitive length at the tip",
+      "The parts from the drawing of the components and the dimension sheet for the insert"
+    ],
+    "antaget": [
+      "The size of the hexagon, the length of the thread, the diameter and wall of the neck tube, the thickness of the terminal block and the dimensions and wall of the head are not in the data sheet and are drawn to the proportions of the drawings",
+      "The sensitive length is set in the middle of the interval in the data sheet",
+      "The hole for the cable and the gland is simplified",
+      "The inside of the insert (insulation, wires and the element) is simplified",
+      "The medium flowing past the well is shown without a pipe"
+    ],
+    "stykliste": "The drawing of the components (connection head, terminal block, measuring insert, neck tube, thermowell) and the dimension sheet for the insert",
+    "bilag": []
+  },
+  "grupper": {
+    "Temperaturføler": "Temperature sensor"
+  },
+  "dele": [
+    "Thermowell",
+    "Process connection with hexagon",
+    "Neck tube",
+    "Connection head with cover",
+    "Measuring insert",
+    "Platinum element",
+    "Terminal block with terminals and spring-loaded screws",
+    "Cable gland"
+  ],
+  "labels": {
+    "tf_lomme": {
+      "navn": "Thermowell",
+      "def": "A closed stainless steel tube that sticks into the medium. The sensor can be replaced without emptying the system, and the well takes the pressure and the force of the flow."
+    },
+    "tf_gevind": {
+      "navn": "Process connection",
+      "def": "The well is screwed with the hexagon into a socket with an internal thread on the pipe or the vessel."
+    },
+    "tf_hals": {
+      "navn": "Neck tube",
+      "def": "The neck keeps the head away from the hot pipe and the insulation, so the electronics do not get too hot."
+    },
+    "tf_hoved": {
+      "navn": "Connection head",
+      "def": "The aluminium head with a hinged cover protects the terminal block or a transmitter against water and dust."
+    },
+    "tf_patron": {
+      "navn": "Measuring insert",
+      "def": "A thin tube with insulation and wires and the element at the tip. The springs on the two screws press the terminal block, and thereby the tip, down against the bottom of the well, so the heat is conducted well."
+    },
+    "tf_element": {
+      "navn": "Platinum element",
+      "def": "A small platinum resistance element in the tip of the insert. It senses the temperature over the sensitive length at the bottom of the well."
+    },
+    "tf_klemme": {
+      "navn": "Terminal block",
+      "def": "The wires from the element end in terminals on a ceramic plate. The cable to the control system is screwed on here, or a transmitter sits there that makes a current signal."
+    },
+    "tf_kabel": {
+      "navn": "Cable gland",
+      "def": "The gland seals around the cable, so the head stays tight."
+    },
+    "tf_modstand": {
+      "navn": "Resistance thermometer",
+      "def": "The resistance of the platinum rises almost linearly with the temperature: a Pt hundred element has a hundred ohm at the freezing point. With three or four wires, the resistance of the wires themselves can be subtracted."
+    },
+    "tf_respons": {
+      "navn": "Response time",
+      "def": "The heat has to pass through the wall of the well and the air between the well and the insert, so the sensor reacts more slowly than without a well. A thin well and good contact at the bottom give a shorter response time."
+    },
+    "tf_medie": {
+      "navn": "The medium",
+      "def": "The well must stick into the medium at least ten times its diameter, so the whole sensitive length lies in the flow; otherwise it reads too low or too high because of heat conduction through the well."
+    }
+  }
+}

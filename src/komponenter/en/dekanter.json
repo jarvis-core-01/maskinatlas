@@ -1,0 +1,103 @@
+{
+  "slug": "decanter-centrifuge",
+  "titel": "Decanter centrifuge",
+  "beskrivelse": "Decanter centrifuge for dewatering sludge, cut open: a horizontal bowl that turns very fast, so the sludge is flung out against the wall, and a scroll that turns slightly more slowly and pushes the dewatered sludge up the cone and out, while the clarified water runs out over the weirs at the other end.",
+  "kilde": {
+    "model": "Aldec 20 for dewatering of biological sludge",
+    "udgave": "200010628-10-EN-GB",
+    "maal": [
+      "Length, width and height of the decanter",
+      "Diameter of the bowl and the angle of the cone (technical sheet)",
+      "Pitch of the scroll (technical sheet)"
+    ],
+    "antaget": [
+      "The cylindrical length of the bowl is set from the proportions on the sectional drawing in the product sheet; the length of the cone is calculated from the cone angle and an assumed radius at the solids outlet",
+      "The weir height, the sludge layer, the distributor and the hub of the scroll are drawn from the sectional drawing without dimensions",
+      "The casing, the frame, the bearing housings, the gearbox, the motors and the belt drive are drawn without dimensions and placed so that they fit the length, width and height",
+      "The ribs that hold the weir plate and the hub in the ends of the bowl, and the connection of the feed pipe, are assumed or not drawn"
+    ],
+    "stykliste": "The numbered sectional drawing of the rotating part in the product sheet",
+    "bilag": [
+      {
+        "udgave": "2019",
+        "brugtTil": "Diameter of the bowl, the cone angle, the pitch of the scroll, the speed, the type of gearbox and the solids outlet"
+      }
+    ]
+  },
+  "grupper": {
+    "Tromle og snegl": "Bowl and scroll",
+    "Hus og udløb": "Casing and outlets"
+  },
+  "dele": [
+    "Gearbox",
+    "Liquid outlet",
+    "Scroll",
+    "Bowl wall",
+    "Distributor",
+    "Cone",
+    "Solids outlet",
+    "Feed pipe"
+  ],
+  "labels": {
+    "de_tromle": {
+      "navn": "Bowl",
+      "def": "The horizontal stainless steel bowl turns very fast. The sludge is flung out against the wall and forms a layer, while the water stands as a ring inside it."
+    },
+    "de_snegl": {
+      "navn": "Scroll",
+      "def": "The scroll inside the bowl turns in the same direction, but slightly more slowly. The difference pushes the sludge along the wall towards the cone. The edges of the scroll are protected against wear with hard tiles."
+    },
+    "de_konus": {
+      "navn": "Cone",
+      "def": "In the cone the sludge is pushed up above the liquid surface. This is where the last water drains off before the sludge is thrown out. The longer the distance the sludge is pushed above the liquid surface, the drier it becomes."
+    },
+    "de_fordeler": {
+      "navn": "Distributor",
+      "def": "The sludge comes in through the feed pipe in the middle and is set rotating in the distributor before it runs out into the bowl. A gentle acceleration gives less wear and less turbulence."
+    },
+    "de_gear": {
+      "navn": "Gearbox",
+      "def": "A planetary gearbox between the bowl and the scroll gives the difference in speed. The back-drive motor on the shaft of the gearbox controls the difference, and thereby how fast the sludge is pushed out."
+    },
+    "de_leje": {
+      "navn": "Main bearings",
+      "def": "The bowl is carried by a bearing at each end in a bearing housing on the frame. The bearings are greased to a fixed schedule, and the vibrations are monitored, because imbalance in the bowl causes rapid wear."
+    },
+    "de_foed": {
+      "navn": "Feed pipe",
+      "def": "A fixed pipe along the axis leads the sludge into the middle of the rotating bowl. Before the sludge enters, polymer is normally added, so the fine particles clump together and can be separated."
+    },
+    "de_vaeske": {
+      "navn": "Liquid outlet",
+      "def": "The clarified water runs out over the weirs in the end wall of the bowl. The height of the weirs determines how deep the liquid ring is: deeper gives cleaner water, lower gives drier sludge."
+    },
+    "de_fast": {
+      "navn": "Solids outlet",
+      "def": "The dewatered sludge is thrown out through openings around the end of the cone and falls down into the chute under the casing. The openings are lined with tungsten carbide, because the sludge is abrasive."
+    },
+    "de_hus": {
+      "navn": "Casing",
+      "def": "The casing with a hinged stainless steel cover encloses the bowl. The bottom is divided into a compartment for the water and one for the sludge, each with its own outlet."
+    },
+    "de_motor": {
+      "navn": "Main motor and V-belts",
+      "def": "The bowl is driven by an electric motor with V-belts. The belts must have the right tension; if they slip, the speed falls and the sludge becomes wetter."
+    },
+    "de_ramme": {
+      "navn": "Frame",
+      "def": "The whole decanter stands on a rigid frame with vibration dampers under the legs, so the vibrations do not travel into the building."
+    },
+    "de_g": {
+      "navn": "Centrifugal force",
+      "def": "The bowl turns so fast that the sludge is subjected to several thousand times the force of gravity. The particles therefore settle in seconds, where it takes hours in a tank. The force grows with the radius and with the square of the speed."
+    },
+    "de_diff": {
+      "navn": "Differential speed",
+      "def": "The difference in speed between the bowl and the scroll. A small difference keeps the sludge in the bowl longer, so it becomes drier; a large difference gives room for more sludge, but a wetter cake and more sludge in the water."
+    },
+    "de_dam": {
+      "navn": "Pond depth",
+      "def": "The distance from the wall of the bowl to the liquid surface, set by the weirs. It determines how long the water stays in the bowl, and how far up the cone the sludge has to be pushed before it is dry."
+    }
+  }
+}

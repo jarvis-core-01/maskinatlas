@@ -1,6 +1,6 @@
 // LaTeX for formlerne i begrebsordbogen (src/data/studie/begreber.json har dem kun som tekst).
 // "f" er originalteksten fra Formelsamlingen. Ændres den i et nyt øjebliksbillede, stopper bygget
-// (src/pages/begreber/[slug].astro), indtil LaTeX'en her er rettet til.
+// (src/views/BegrebFag.astro), indtil LaTeX'en her er rettet til.
 export const begrebTex: Record<string, { f: string; tex: string }> = {
   "loftehojde": {
     f: "Δp = ρ · g · H",

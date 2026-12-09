@@ -1,0 +1,76 @@
+{
+  "slug": "scr-catalyst",
+  "titel": "SCR catalyst",
+  "beskrivelse": "SCR system for removing nitrogen oxides from the exhaust, cut open: urea is sprayed into the exhaust pipe and mixed with the flue gas, and in the catalyst layers of the reactor the ammonia reacts with the nitrogen oxides and becomes nitrogen and water.",
+  "kilde": {
+    "model": "Square reactor for an engine of a couple of megawatts on marine diesel, three layers",
+    "udgave": "Product card DeNOx 2024",
+    "maal": [
+      "Number of catalyst layers, height of the reactor with cones and its length and width (the table)",
+      "The construction: urea tank, dosing unit, injection chamber with mixer and reactor with catalysts (the drawing on the card)",
+      "Substrate of metal or ceramic with fine channels, vanadium-based catalyst, stainless steel in the reactor and injection chamber and another grade of steel in the mixer"
+    ],
+    "antaget": [
+      "The card has no section: the height and support beams of the layers, the inspection hatches, the injector, the vanes of the mixer and the dosing unit are drawn after the usual construction",
+      "The catalysts are drawn as modules in a grid; the fine channels in the substrate are too small to show",
+      "The diameter of the exhaust pipe and the length of the injection chamber are assumed, and the cones are drawn square"
+    ],
+    "stykliste": "The card's description of the construction and the technical data; the parts after the usual construction",
+    "bilag": []
+  },
+  "grupper": {
+    "SCR-anlæg": "SCR system"
+  },
+  "dele": [
+    "Reactor housing of stainless steel",
+    "Catalyst layers (modules)",
+    "Inlet and outlet cone",
+    "Inspection hatches",
+    "Injection chamber",
+    "Urea injector",
+    "Mixer",
+    "Dosing unit"
+  ],
+  "labels": {
+    "scr_reaktor": {
+      "navn": "Reactor",
+      "def": "The reactor housing holds the catalyst layers. The flue gas flows through the layers, and the pressure drop is kept low, so the engine's back pressure does not rise too much."
+    },
+    "scr_lag": {
+      "navn": "Catalyst layers",
+      "def": "Each layer consists of modules with thousands of fine channels coated with catalyst. The layers are replaced when the effect falls after many thousand running hours."
+    },
+    "scr_kegle": {
+      "navn": "Cones",
+      "def": "The cones spread the flue gas from the pipe over the whole cross-section of the layers and collect it again afterwards. An even distribution gives the best cleaning."
+    },
+    "scr_luge": {
+      "navn": "Inspection hatches",
+      "def": "Through the hatches the layers can be inspected, cleaned of soot and replaced."
+    },
+    "scr_kammer": {
+      "navn": "Injection chamber",
+      "def": "A straight piece of exhaust pipe before the reactor, where the urea evaporates and becomes ammonia before the flue gas reaches the catalyst."
+    },
+    "scr_injektor": {
+      "navn": "Urea injector",
+      "def": "The nozzle sprays urea solution finely into the flue gas. The amount is controlled by the engine load, so too much ammonia does not come out of the funnel."
+    },
+    "scr_blander": {
+      "navn": "Mixer",
+      "def": "Angled vanes swirl the flue gas, so the ammonia is mixed evenly before it reaches the reactor."
+    },
+    "scr_doser": {
+      "navn": "Dosing unit",
+      "def": "The unit pumps urea from the tank to the injector and measures the amount."
+    },
+    "scr_reaktion": {
+      "navn": "Reaction",
+      "def": "In the catalyst the ammonia reacts with the nitrogen oxides and becomes nitrogen and water."
+    },
+    "scr_temp": {
+      "navn": "Temperature",
+      "def": "The catalyst works only when the flue gas is hot enough. If it is too cold, salts form that settle in the channels."
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "slip-ring-motor",
+  "titel": "Slip-ring motor",
+  "beskrivelse": "Induction motor with a wound rotor, cut open lengthways. The rotor has a three-phase winding instead of a squirrel cage, and the ends of the winding are brought out to three slip rings on the shaft. Carbon brushes slide on the rings, so the rotor circuit can be connected to a starting resistor outside the motor. This gives a high starting torque at a low starting current.",
+  "kilde": {
+    "model": "SPER 160 M4, IM B3",
+    "udgave": "Main catalogue KAP6 (en)",
+    "maal": [
+      "The shaft height, the length, the diameter of the housing, the height to the terminal box, the width, hole spacing and thickness of the feet, the shaft end and the dimensions of the terminal box and the slip-ring compartment (the dimension table for the foot-mounted motor)",
+      "Power, speed, efficiency, power factor, current, rotor voltage and rotor current, breakdown torque, moment of inertia and mass (the selection table)",
+      "The bearings at both ends, the diameter and bore of the slip-ring body, the brush holders and the carbon brushes (the bearing table and the table of the slip-ring system)",
+      "Housing, end shields, feet, rotor, bearings, terminal box, fan, fan cover, slip-ring system in the housing at the drive end and service cover, and rings and brushes of bronze and metal graphite (the sectional drawing and the description)"
+    ],
+    "antaget": [
+      "The length and diameters of the stator and rotor cores, the shape of the windings and the width of the rings are assumed from the sectional drawing",
+      "The brush holders and the leads from the rotor winding are simplified, the cooling fins are shown as a smooth jacket, and the shape of the fan, the terminal box and the feet are assumed",
+      "The starting resistor outside the motor is not drawn"
+    ],
+    "stykliste": "The sectional drawing and the tables in the catalogue",
+    "bilag": []
+  },
+  "grupper": {
+    "Motor": "Motor",
+    "Slæberinge": "Slip rings"
+  },
+  "dele": [
+    "Housing",
+    "Stator with winding",
+    "Rotor with three-phase winding",
+    "Shaft",
+    "Bearings",
+    "Fan and fan cover",
+    "Terminal box",
+    "Feet",
+    "Slip rings",
+    "Carbon brushes in holders",
+    "Service cover"
+  ],
+  "labels": {
+    "sr_hus": {
+      "navn": "Housing",
+      "def": "The housing carries the stator and conducts the heat out to the cooling air from the fan."
+    },
+    "sr_stator": {
+      "navn": "Stator",
+      "def": "The stator winding is connected to the supply and creates a rotating field, just as in a squirrel-cage motor."
+    },
+    "sr_rotor": {
+      "navn": "Rotor",
+      "def": "The rotor has a three-phase winding instead of a squirrel cage. The ends of the winding are brought out to the slip rings."
+    },
+    "sr_aksel": {
+      "navn": "Shaft",
+      "def": "The shaft transmits the torque from the motor to the driven machine through the shaft end with key."
+    },
+    "sr_lejer": {
+      "navn": "Bearings",
+      "def": "Ball bearings in both end shields carry the rotor. In this size they are lubricated for life."
+    },
+    "sr_ventilator": {
+      "navn": "Fan",
+      "def": "The fan on the shaft blows air across the housing and cools equally well in both directions of rotation."
+    },
+    "sr_klemkasse": {
+      "navn": "Terminal box",
+      "def": "In the terminal box the stator is connected to the supply and the leads from the brushes to the starting resistor."
+    },
+    "sr_fod": {
+      "navn": "Foot",
+      "def": "The motor stands on feet that are bolted to the base."
+    },
+    "sr_ringe": {
+      "navn": "Slip rings",
+      "def": "Three bronze rings on an insulated hub, one for each phase of the rotor winding. They sit in the housing at the drive end and turn with the rotor."
+    },
+    "sr_boerster": {
+      "navn": "Carbon brushes",
+      "def": "Metal-graphite brushes in double holders slide on the rings and carry the rotor current out. They wear and must be inspected."
+    },
+    "sr_daeksel": {
+      "navn": "Service cover",
+      "def": "Through the service cover one gets access to the slip rings and the brushes."
+    },
+    "sr_rotorstroem": {
+      "navn": "Rotor current",
+      "def": "The current in the rotor winding goes through the slip rings and the brushes out to the starting resistor. The figures in the catalogue apply with the rings short-circuited.",
+      "enhed": "A"
+    },
+    "sr_startmodstand": {
+      "navn": "Starting resistor",
+      "def": "With a resistor in the rotor circuit the starting torque can be increased and the starting current reduced. When the motor is up to speed, the resistor is cut out and the rings are short-circuited.",
+      "enhed": "Ω"
+    },
+    "sr_kippemoment": {
+      "navn": "Breakdown torque",
+      "def": "The largest torque the motor can give. The catalogue states it in relation to the rated torque.",
+      "enhed": "Nm"
+    },
+    "sr_effekt": {
+      "navn": "Rated power",
+      "def": "The mechanical power on the shaft at rated operation.",
+      "enhed": "kW"
+    }
+  }
+}

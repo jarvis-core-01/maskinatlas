@@ -1,0 +1,125 @@
+{
+  "slug": "servo-valve",
+  "titel": "Servo valve",
+  "beskrivelse": "Two-stage electrohydraulic servo valve, cut open through the spool and the torque motor. A small current in the coils turns the armature and the flapper slightly, so the flapper comes closer to one nozzle. The pressure difference behind the nozzles pushes the valve spool, and the feedback spring pulls the flapper back towards the centre when the spool is in a position that corresponds to the current. The spool opens from P to one port and from the other port to the tank.",
+  "kilde": {
+    "model": "G761, size 04 (ISO 10372-04-04-0-92)",
+    "udgave": "CDL6642, Rev. H, January 2014",
+    "maal": [
+      "The length over the covers, the width with and without connector, the height, the height of the housing and the height of the connector (the installation drawing)",
+      "The ports P, A, B, T and X, the locating pin and the four screws with position and diameter (the hole pattern of the mounting face)",
+      "Torque motor with coils, armature, pole piece and flexure tube, flapper between two nozzles, feedback spring, spool in sleeve, inlet orifices and pilot filter (the sectional drawing and the functional description)",
+      "Closed centre position with four ways, dry torque motor, internal or external pilot supply and coils in series or in parallel (technical data)"
+    ],
+    "antaget": [
+      "The bore, the grooves, the passages, the lands of the spool, the nozzles, the inside dimensions of the torque motor and the position of the filter cover are assumed from the drawings, and the pilot passages are laid into the section",
+      "The port X and the front screws lie outside the section and are not drawn",
+      "The ports P and T lie outside the section: the supply from P runs behind the section and the return to T in front of it",
+      "The magnet is not drawn, as on the manufacturer's sectional drawing, and the deflection of the spool and the flapper is shown larger than in reality",
+      "The shape of the cover and the connector is simplified"
+    ],
+    "stykliste": "The sectional drawing and the installation drawing in the catalogue",
+    "bilag": [],
+    "udgiver": "Moog Inc. (copy at a dealer on cdn.shopify.com; Moog’s own addresses for the catalogue give errors)"
+  },
+  "grupper": {
+    "Hovedtrin": "Main stage",
+    "Momentmotor": "Torque motor"
+  },
+  "dele": [
+    "Valve housing",
+    "Valve spool",
+    "Sleeve",
+    "Feedback spring",
+    "End chambers",
+    "Ports",
+    "Inlet orifices",
+    "Coils",
+    "Armature",
+    "Pole piece",
+    "Flexure tube",
+    "Flapper",
+    "Nozzles"
+  ],
+  "labels": {
+    "sv_hus": {
+      "navn": "Valve housing",
+      "def": "The housing has the bore for the sleeve with a groove for each port, the passages to the pilot stage and a filter for the pilot oil."
+    },
+    "sv_ventilspole": {
+      "navn": "Valve spool",
+      "def": "In the centre position the lands of the spool cover the openings to A and B. When the spool moves, it opens from P to one port and from the other port to the tank in the centre."
+    },
+    "sv_boesning": {
+      "navn": "Sleeve",
+      "def": "The spool runs in a close-fitting sleeve with openings opposite the grooves in the housing. The edges of the openings and the edges of the lands control the flow."
+    },
+    "sv_tilbagefoering": {
+      "navn": "Feedback spring",
+      "def": "A thin spring from the flapper down into a hole in the middle of the spool. When the spool moves, the spring bends and pulls the flapper back towards the centre, so the position of the spool corresponds to the current."
+    },
+    "sv_endekamre": {
+      "navn": "End chambers",
+      "def": "The chambers at the ends of the spool receive the pressure behind each nozzle. The difference between the two pressures pushes the spool."
+    },
+    "sv_porte": {
+      "navn": "Ports",
+      "def": "P is pressure from the pump, A and B go to the cylinder or the motor, and T goes to the tank. X is used when the pilot stage is to receive oil from outside. The hole pattern follows an ISO standard."
+    },
+    "sv_indloebsdyser": {
+      "navn": "Inlet orifices",
+      "def": "The pilot oil comes from P through a filter and a fixed orifice to each side. The pressure behind the fixed orifice depends on how close the flapper is to the nozzle at that side."
+    },
+    "sv_viklinger": {
+      "navn": "Coils",
+      "def": "Two coils around the armature, one on each side of the flexure tube. The current in them magnetises the armature, so that it turns slightly between the pole pieces. They receive current through a connector on the side of the cover and can be connected in series, in parallel or separately."
+    },
+    "sv_anker": {
+      "navn": "Armature",
+      "def": "The armature sits in the air gaps between the pole pieces and is carried by the flexure tube. It turns together with the flapper."
+    },
+    "sv_polsko": {
+      "navn": "Pole piece",
+      "def": "The upper and the lower pole piece carry the field of the magnet through the air gaps at the ends of the armature. The magnet itself is not drawn."
+    },
+    "sv_boejeroer": {
+      "navn": "Flexure tube",
+      "def": "A thin tube that the armature and the flapper turn about. It separates the dry torque motor from the oil."
+    },
+    "sv_prelplade": {
+      "navn": "Flapper",
+      "def": "The flapper goes down between the two nozzles. If it turns towards one nozzle, the pressure behind that nozzle rises and falls behind the other."
+    },
+    "sv_dyser": {
+      "navn": "Nozzles",
+      "def": "Two nozzles face each other with the flapper between them. The closer the flapper is to a nozzle, the more it throttles, and the oil from the nozzles runs to the tank."
+    },
+    "sv_trykolie": {
+      "navn": "Pressure oil",
+      "def": "The oil from the pump enters at P and goes through the opening at the land of the spool out to A or B."
+    },
+    "sv_returolie": {
+      "navn": "Return oil",
+      "def": "The oil from the other side of the cylinder comes back in at B or A and goes through the middle of the spool to the tank."
+    },
+    "sv_styreolie": {
+      "navn": "Pilot oil",
+      "def": "A small flow from P through the inlet orifices and out of the nozzles. The pressure between the inlet orifice and the nozzle on each side acts on the end of the spool."
+    },
+    "sv_signal": {
+      "navn": "Control current",
+      "def": "The current in the coils determines how far the spool moves, and thus the opening.",
+      "enhed": "mA"
+    },
+    "sv_flow": {
+      "navn": "Volume flow",
+      "def": "At a constant pressure drop across the edges, the flow grows with the deflection of the spool. At another pressure drop it follows the square root of the pressure drop.",
+      "enhed": "l/min"
+    },
+    "sv_respons": {
+      "navn": "Response time",
+      "def": "The time the valve takes to move the spool from the centre to full deflection. The data sheet gives it for each size, and the largest valves are slowest.",
+      "enhed": "ms"
+    }
+  }
+}

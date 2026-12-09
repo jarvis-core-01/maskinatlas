@@ -1,0 +1,74 @@
+{
+  "slug": "thrust-bearing",
+  "titel": "Thrust bearing",
+  "beskrivelse": "Double-acting tilting-pad thrust bearing (Michell bearing), cut open: the shaft collar presses through a thin oil film on eleven pads in a ring on each side. Each pad tilts on its support, so the oil forms a wedge that carries the thrust of the propeller.",
+  "kilde": {
+    "titel": "11 Pad Ring (Omega thrust rings), datasheet",
+    "model": "Omega ring 11048",
+    "udgave": "Data sheet for Omega rings with eleven pads",
+    "maal": [
+      "The maximum shaft diameter, the outer and mean diameter of the pads, and the outer diameter, bore and width of the ring (the table for ring 11048)",
+      "The diameter and thickness of the collar and the total axial clearance (the table)",
+      "Eleven pads in a full ring, offset or central support, stop with pin and shims for axial adjustment (the data sheet)"
+    ],
+    "antaget": [
+      "The housing, the foot, the flanges, the oil supply, the oil filling and the length of the shaft are assumed; the data sheet shows the ring, the collar, the stop and the shims",
+      "The thickness, arc and inner diameter of the pads and the shape of the support are assumed from the picture",
+      "The tilting of the pads and the clearance are drawn larger than in reality, so they can be seen",
+      "The shaft turns the same way ahead and astern, as with a CP propeller; with a fixed propeller the direction of rotation changes when going astern"
+    ],
+    "stykliste": "The data sheet's drawings and table; the housing is assumed",
+    "bilag": []
+  },
+  "grupper": {
+    "Trykleje": "Thrust bearing"
+  },
+  "dele": [
+    "Shaft with thrust collar",
+    "Thrust pads with white metal",
+    "Support",
+    "Carrier ring",
+    "Ahead and astern ring",
+    "Stop",
+    "Shims",
+    "Housing"
+  ],
+  "labels": {
+    "tl_krave": {
+      "navn": "Thrust collar",
+      "def": "The collar is part of the shaft. The thrust of the propeller goes from the collar through the oil film to the pads and on to the ship."
+    },
+    "tl_klods": {
+      "navn": "Thrust pad",
+      "def": "The pads are lined with white metal facing the collar. Each pad tilts slightly, so a wedge-shaped oil film forms that carries the thrust, without metal normally touching metal."
+    },
+    "tl_stoette": {
+      "navn": "Support",
+      "def": "The pad tilts on an edge at the back. When the shaft always turns the same way, the edge sits offset behind the centre; this gives a thicker oil film and a lower temperature."
+    },
+    "tl_ring": {
+      "navn": "Carrier ring",
+      "def": "The carrier ring holds the eleven pads. Shims behind the ring set the axial clearance."
+    },
+    "tl_ringe": {
+      "navn": "Ahead and astern ring",
+      "def": "There is a ring on each side of the collar: one takes the thrust when the propeller pulls the ship ahead, the other when it goes astern."
+    },
+    "tl_stop": {
+      "navn": "Stop",
+      "def": "A pin holds the carrier ring, so it does not turn with the collar."
+    },
+    "tl_mellem": {
+      "navn": "Shims",
+      "def": "The shims behind the carrier rings are adjusted so the axial clearance of the collar becomes correct."
+    },
+    "tl_hus": {
+      "navn": "Housing",
+      "def": "The housing is split horizontally, so the rings can be lifted out, and is filled with oil."
+    },
+    "tl_olie": {
+      "navn": "Oil",
+      "def": "The collar drags the oil in between itself and the pads. The hot oil runs out at the top and is cooled."
+    }
+  }
+}

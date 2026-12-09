@@ -1,0 +1,77 @@
+{
+  "slug": "rotary-lobe-blower",
+  "titel": "Rotary lobe blower",
+  "beskrivelse": "Rotary lobe blower (Roots blower) for aeration, cut open: two figure-of-eight rotors that turn in opposite directions without touching each other, kept in time by two gears, and the air carried round along the walls of the casing from the inlet to the discharge.",
+  "kilde": {
+    "model": "Universal RAI frame 47U, horizontal installation with inlet at the top and discharge at the bottom",
+    "udgave": "RT-BL-URAI-22-718, 10-23",
+    "maal": [
+      "The centre distance and the height of the shafts above the foot",
+      "Width and height of the casing in horizontal installation",
+      "Overall length and the spacing and width of the feet",
+      "Diameter of the drive shaft and the thread size of the ports"
+    ],
+    "antaget": [
+      "The rotors are drawn with a classic cycloid profile that fits the centre distance, and the length is calculated from the capacity in the table",
+      "The ports are drawn square, with the bore of the pipe as the side",
+      "The end plates, the gearbox with the oil, the gears, the bearings and the cover of the drive end are drawn without dimensions, and the roller bearing at the drive end is drawn as a ball bearing",
+      "The casing is cut from the front through the rotors, but the end sections are cut horizontally through the shafts, so the gears and bearings can be seen"
+    ],
+    "stykliste": "The description of the construction in the specification sheet (casing, rotors, shafts, gears, bearings and feet)",
+    "bilag": []
+  },
+  "grupper": {
+    "Hus og løbere": "Casing and rotors",
+    "Tandhjul og lejer": "Gears and bearings"
+  },
+  "dele": [
+    "Casing",
+    "Rotors",
+    "Gears (timing gears)",
+    "Bearings",
+    "Shafts",
+    "Feet"
+  ],
+  "labels": {
+    "rb_hus": {
+      "navn": "Casing",
+      "def": "The cast iron casing has two bores that overlap. The gap between the rotors and the bore is small, but the rotors must never touch the casing."
+    },
+    "rb_lober": {
+      "navn": "Rotors",
+      "def": "Two figure-of-eight rotors turn in opposite directions. Each time a lobe passes the inlet, it traps a fixed volume of air against the wall of the casing and carries it round to the discharge. The rotors do not touch each other, so no oil needs to get into the air."
+    },
+    "rb_ind": {
+      "navn": "Inlet",
+      "def": "The air is drawn in at the top through a filter and a silencer. A clogged filter gives a vacuum at the inlet and higher power consumption."
+    },
+    "rb_ud": {
+      "navn": "Discharge",
+      "def": "The air is pushed out at the bottom against the back pressure in the pipes and the water in the aeration tank. After the discharge there is normally a silencer, a non-return valve and a safety valve."
+    },
+    "rb_fod": {
+      "navn": "Feet",
+      "def": "The steel feet can be unscrewed and fitted on another side, so the blower can stand with the shafts side by side or one above the other."
+    },
+    "rb_gear": {
+      "navn": "Gears",
+      "def": "Two gears of equal size on the shafts keep the rotors in time, so they turn at the same speed in opposite directions and never touch each other. The gears dip into the oil in the gearbox and fling it round to the bearings."
+    },
+    "rb_kasse": {
+      "navn": "Gearbox with oil",
+      "def": "The gearbox is filled with oil up to a certain level. Too little oil wears the gears, and too much gives heat and leakage. The oil is changed after a number of running hours."
+    },
+    "rb_leje": {
+      "navn": "Bearings",
+      "def": "Each shaft is carried by a bearing in each end plate. At the drive end there is a roller bearing that can take the pull from the V-belt; the bearings at the drive end are lubricated with grease."
+    },
+    "rb_aksel": {
+      "navn": "Drive shaft",
+      "def": "The blower is driven by a motor through a V-belt or coupling on one shaft. The other rotor is driven by the gears."
+    },
+    "rb_fortr": {
+      "navn": "Positive displacement",
+      "def": "The blower moves almost the same volume of air per revolution regardless of the back pressure; only a small part leaks back through the gaps. The pressure is determined by the resistance in the pipes and the water depth in the tank. The output is regulated with the speed, not with a valve."
+    }
+  }
+}

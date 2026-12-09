@@ -1,0 +1,157 @@
+{
+  "slug": "gear-pump",
+  "titel": "Gear pump",
+  "beskrivelse": "External gear pump for hydraulics, cut open like a sectional drawing: gears, bearing bushes, plain bearings, shaft seal and all the other parts – and how the oil is carried round in the tooth spaces, and where pressure, flow and losses belong.",
+  "kilde": {
+    "model": "AZPF size 11, clockwise rotation, cylindrical shaft with key and rectangular flange",
+    "udgave": "RE 10089/2024-11-14",
+    "maal": [
+      "Height and width of the housing",
+      "Size, thickness and corner radius of the flange, diameter and spacing of the bolt holes, and the centring spigot",
+      "Diameter and length of the shaft and width and length of the key",
+      "The shaft distance from the edge of the flange and the distance from the flange to the ports and to the rear end of the pump",
+      "Thread and depth of the ports (from the dimension sketch for this particular variant)",
+      "Number of teeth on the gears",
+      "Displacement and direction of rotation seen towards the drive shaft"
+    ],
+    "antaget": [
+      "The housing sits in the middle of the flange; hence the centre distance and the module",
+      "The face width of the gears (chosen so that the displacement fits) and the tooth form, which is simplified",
+      "Thickness of the covers and height of the screw heads: scaled from the side view of the dimension sketch; the housing is positioned symmetrically about the gears",
+      "The corners of the housing and covers, and the position and size of the Torx screws, locating pins and O-rings: scaled from the principle drawing and the front view",
+      "The shape and dimensions of the bearing bushes, the plain bearings and the channel",
+      "The axial gasket and the support element: the shape is simplified from the principle drawing",
+      "The shaft seal and the retaining ring: standard sizes for a shaft of the same diameter",
+      "The pipes and pressure gauges on the ports (the data sheet only shows the threaded holes)",
+      "The height of the key"
+    ],
+    "stykliste": "The exploded drawing with the parts list in the data sheet and the principle drawing of the construction of the pump",
+    "bilag": []
+  },
+  "grupper": {},
+  "dele": [
+    "Retaining ring",
+    "Shaft seal",
+    "Front cover",
+    "Plain bearings",
+    "Locating pin",
+    "Gear",
+    "Drive shaft",
+    "Housing sealing ring",
+    "Pump housing",
+    "Bearing bush",
+    "Axial gasket",
+    "Support element",
+    "Rear cover",
+    "Torx screws"
+  ],
+  "labels": {
+    "drivhjul": {
+      "navn": "Drive gear",
+      "def": "The gear that the motor drives. It is made in one piece with the drive shaft and drives the idler gear through the teeth."
+    },
+    "medlober": {
+      "navn": "Idler gear",
+      "def": "Driven by the drive gear through the mesh and turns the opposite way. The journals on each side are part of the gear and turn in the plain bearings."
+    },
+    "hus": {
+      "navn": "Pump housing",
+      "def": "The housing with the figure-of-eight bore for the gears and bearing bushes and the ports to the suction and pressure sides. It fits tightly round the tooth tips, so that the oil can only get from the suction side to the pressure side inside the tooth spaces. In the model the upper front quarter is cut away."
+    },
+    "daeksel": {
+      "navn": "Front cover with flange",
+      "def": "The cover that the pump is clamped on with. The round centring spigot ensures that the drive shaft is in line with the shaft of the motor or gearbox. The shaft seal and the retaining ring sit in the bore."
+    },
+    "bagdaeksel": {
+      "navn": "Rear cover",
+      "def": "Closes the housing at the back and holds the rear bearing bushes in place."
+    },
+    "sugeside": {
+      "navn": "Suction side",
+      "def": "The inlet. Here the teeth come out of mesh, the space between them gets larger, and the oil flows in and fills the tooth spaces. If the pump turns the other way, the suction and pressure sides swap places – which is why the pump comes in a clockwise and an anticlockwise version."
+    },
+    "trykside": {
+      "navn": "Pressure side",
+      "def": "The outlet. Here the teeth come into mesh again and fill the tooth spaces, so that the oil is pressed out into the pressure line."
+    },
+    "aksel": {
+      "navn": "Drive shaft",
+      "def": "The shaft from the motor, in one piece with the drive gear. Only it goes out through the front cover; this is where the shaft seal sits."
+    },
+    "akseltaetning": {
+      "navn": "Shaft seal (lip seal)",
+      "def": "A rubber ring with a steel core and a sealing lip that a garter spring presses against the shaft. The lip faces the oil and keeps it in where the drive shaft goes out through the cover."
+    },
+    "sikringsring": {
+      "navn": "Retaining ring",
+      "def": "A spring locking ring in a groove in the bore of the cover. It holds the shaft seal in place."
+    },
+    "glideleje": {
+      "navn": "Plain bearings",
+      "def": "Thin bushes in the bearing bushes that the journals of the gears turn in. They carry the large radial forces from the oil pressure and have good emergency running properties, so they cope for a while with poor lubrication."
+    },
+    "bosning": {
+      "navn": "Bearing bushes",
+      "def": "Figure-of-eight blocks on each side of the gears with the plain bearings for the journals. Oil pressure from the pressure side is led out behind the bushes and presses them against the sides of the gears, so that the gap there is kept small: the higher the pressure, the harder they are pressed."
+    },
+    "feltpakning": {
+      "navn": "Axial gasket",
+      "def": "A moulded gasket on the outside of the bush. It delimits the pressure field, where the pressure from the pressure side acts on the bush, so that the bush is pressed against the gears with a force that matches the pressure."
+    },
+    "stotte": {
+      "navn": "Support element",
+      "def": "A plastic ring along the gasket that supports it, so that it is not pressed out into the gap between bush and cover when the pressure is high."
+    },
+    "husringe": {
+      "navn": "Housing sealing rings",
+      "def": "O-rings in grooves in the end faces of the housing. They seal between the housing and the covers."
+    },
+    "styrestift": {
+      "navn": "Locating pins",
+      "def": "Pins between the housing and the front cover. They hold the cover and housing accurately in relation to each other, so that the shafts are in line with the bores."
+    },
+    "skruer": {
+      "navn": "Torx screws",
+      "def": "Four long screws that go from the rear cover through the housing and into the front cover and hold the whole pump together."
+    },
+    "p1": {
+      "navn": "Suction pressure",
+      "def": "The pressure in the suction line just before the pump. If it gets too low – for example with a clogged suction strainer or oil that is too thick and cold – the oil cannot fill the tooth spaces, and the pump cavitates and makes noise.",
+      "enhed": "bar (Pa)"
+    },
+    "p2": {
+      "navn": "Discharge pressure",
+      "def": "The pressure in the pressure line. The pump does not make the pressure itself: it delivers flow, and the pressure arises because the load resists. The pressure relief valve sets the limit for how high it can get.",
+      "enhed": "bar (Pa)"
+    },
+    "qV": {
+      "navn": "Volume flow rate",
+      "def": "The quantity of oil the pump delivers per unit of time. For a positive displacement pump it is given by the swept volume and the speed, minus the internal leakage: q_V = V_g · n · η_v.",
+      "enhed": "l/min (m³/s)"
+    },
+    "lommer": {
+      "navn": "Tooth spaces",
+      "def": "The space between two teeth and the wall of the housing. Each space takes oil along from the suction side round the outside to the pressure side. The oil goes round the outside – not through the middle."
+    },
+    "indgreb": {
+      "navn": "Mesh",
+      "def": "Where the teeth engage with each other. Here there is no room for the oil, so it cannot flow back from the pressure side to the suction side through the middle."
+    },
+    "lakage": {
+      "def": "In the gear pump a little oil slips back from the pressure side to the suction side through the gaps between the tooth tips and the housing and between the sides of the gears and the bearing bushes. The leakage grows with the pressure and with wear and lowers the volumetric efficiency."
+    },
+    "n": {
+      "navn": "Rotational speed",
+      "def": "How many revolutions the drive shaft makes per minute. The flow follows the speed almost in proportion; the pressure depends on the load, not on the speed.",
+      "enhed": "rpm (min⁻¹)"
+    },
+    "Vg": {
+      "navn": "Swept volume",
+      "def": "The quantity of oil the pump displaces per revolution. It is determined by the size and width of the gears, so a gear pump has a fixed swept volume. The size designation of the pump is precisely the swept volume.",
+      "enhed": "cm³/rev."
+    },
+    "eta": {
+      "enhed": "none (often in %)"
+    }
+  }
+}

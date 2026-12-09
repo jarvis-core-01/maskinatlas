@@ -1,0 +1,85 @@
+{
+  "slug": "flexible-coupling",
+  "titel": "Flexible coupling",
+  "beskrivelse": "Flexible jaw coupling, cut open lengthways. Two steel hubs have jaws that mesh with each other, and between them sits a spider of polyurethane. The torque goes from the jaws on one hub through the teeth of the spider to the other hub. The spider yields slightly, so the coupling damps shocks and vibrations and tolerates the shafts not being perfectly aligned. Here the torque fluctuates, so the hubs turn slightly in relation to each other, and every second tooth is compressed.",
+  "kilde": {
+    "model": "ROTEX GS 42 with spider 98 Sh-A-GS and hub type 1.0",
+    "udgave": "The catalogue section on ROTEX GS, pages 118 to 143",
+    "maal": [
+      "The length of the coupling, the length, diameters and steps of the hubs, the inside diameter of the jaws, the width of the spider and the gaps between spider and hub (the dimension table for the standard types)",
+      "The spider clamped between the jaws without backlash, supported on the inside by a centre ring, and the gap that insulates the shafts electrically from each other (the technical description)",
+      "The material and hardnesses of the spider, the torque for each hardness and the permissible displacements axially, radially and angularly (the tables)",
+      "Hubs with keyway for parallel key and grub screw and the recommended insertion depth for the shafts (the hub types and the keyways)"
+    ],
+    "antaget": [
+      "The number of jaws and teeth, their angular width and the dimensions of the centre ring are assumed from the pictures",
+      "The bore and the parallel key are chosen within the largest bore of the hub, and the grub screw, which sits hidden in the hub, is not drawn",
+      "The small projections of the spider, which keep it clear of the hubs, are not drawn",
+      "The torque is shown fluctuating, and the displacement between the hubs and the compression of the teeth are shown larger than in reality"
+    ],
+    "stykliste": "The dimension table and the technical description in the catalogue",
+    "bilag": [],
+    "udgiver": "KTR Kupplungstechnik GmbH (the catalogue pages at RS Components)"
+  },
+  "grupper": {
+    "Kobling": "Coupling"
+  },
+  "dele": [
+    "Hubs",
+    "Jaws",
+    "Elastomer spider",
+    "Centre ring",
+    "Gap",
+    "Shafts",
+    "Parallel key"
+  ],
+  "labels": {
+    "ek_nav": {
+      "navn": "Hub",
+      "def": "Two steel hubs, one on each shaft. The jaws on the two hubs mesh with each other with the spider between them."
+    },
+    "ek_kloer": {
+      "navn": "Jaws",
+      "def": "The jaws from the two hubs sit alternately around the circumference. The torque goes from the jaws on one hub through the teeth of the spider to the jaws on the other."
+    },
+    "ek_stjerne": {
+      "navn": "Elastomer spider",
+      "def": "The polyurethane spider is clamped between the jaws, so the coupling has no backlash. It yields slightly when the torque changes, and damps shocks and vibrations."
+    },
+    "ek_midterring": {
+      "navn": "Centre ring",
+      "def": "The teeth are held on the inside by a ring, so that they are not bent in or out at high speeds and accelerations."
+    },
+    "ek_spalte": {
+      "navn": "Gap",
+      "def": "There is a small gap between the spider and the hubs. If the gap is kept, the shafts are electrically insulated from each other, and if the distance between the hubs is kept, the coupling can take up displacements."
+    },
+    "ek_aksel": {
+      "navn": "Shafts",
+      "def": "The shafts are inserted into the hubs to the recommended depth, so that they do not reach in to the spider."
+    },
+    "ek_pasfeder": {
+      "navn": "Parallel key",
+      "def": "A parallel key in the keyway in shaft and hub transmits the torque. A grub screw above it holds the hub fast on the shaft."
+    },
+    "ek_moment": {
+      "navn": "Torque",
+      "def": "The torque that the coupling can transmit continuously. It depends on the size and the hardness of the spider.",
+      "enhed": "Nm"
+    },
+    "ek_forskydning": {
+      "navn": "Displacement",
+      "def": "The coupling tolerates the shafts being slightly displaced axially, radially and angularly. The harder the spider, the less radial displacement it tolerates.",
+      "enhed": "mm"
+    },
+    "ek_daempning": {
+      "navn": "Damping",
+      "def": "The spider is torsionally flexible: it yields slightly under torque and takes the peak off shocks and torsional vibrations. The catalogue states its stiffness and damping."
+    },
+    "ek_haardhed": {
+      "navn": "Hardness",
+      "def": "The spider is available in several hardnesses. A softer spider damps more, a harder one is stiffer and can transmit a larger torque.",
+      "enhed": "Shore"
+    }
+  }
+}

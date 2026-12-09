@@ -2,30 +2,44 @@
 // Opdatér filen i samme commit som arbejdet: flyt et punkt til `vaerksted`, når det går i gang, og til `iDrift`, når
 // det er live. Ingen datoer på det, der ikke er færdigt: siden lover ikke, hvornår noget kommer.
 // Skriv kun det, der må udgives: intet fra Maskinrummet og ingen tabelværdier fra DS/HD 60364, heller ikke som plan.
+// Hvert punkt har også en engelsk tekst (en) til /en/workshop/; mangler den, stopper bygget.
 
 export interface Projekt {
   titel: string;
   tekst: string;
   /** Hvilken slags materiale det er, vist som et lille mærke på kortet. */
   slags: string;
+  en: { titel: string; tekst: string; slags: string };
 }
 
 export interface Leveret {
   /** ÅÅÅÅ-MM-DD, den dag det gik live. */
   dato: string;
   titel: string;
+  /** En dansk adresse på sitet; den engelske side bruger samme afsnit under /en/. */
   href?: string;
+  en: { titel: string };
 }
 
 export const tegnebraet: Projekt[] = [
-  { titel: 'Flere formler', tekst: 'Matematik, fysik, økonomi, energi og skib.', slags: 'Formler' },
-  { titel: 'Flere begreber', tekst: 'Ledelse, lovgivning, økonomi og metode.', slags: 'Begreber' },
+  {
+    titel: 'Flere formler', tekst: 'Matematik, fysik, økonomi, energi og skib.', slags: 'Formler',
+    en: { titel: 'More formulas', tekst: 'Mathematics, physics, economics, energy and ships.', slags: 'Formulas' },
+  },
+  {
+    titel: 'Flere begreber', tekst: 'Ledelse, lovgivning, økonomi og metode.', slags: 'Begreber',
+    en: { titel: 'More concepts', tekst: 'Management, legislation, economics and methodology.', slags: 'Concepts' },
+  },
   {
     titel: 'Opslagstabeller',
     tekst: 'Materialer, friktion, ruhed, tabskoefficienter (ζ), brændsler og bolte, med kilde.',
     slags: 'Tabeller',
+    en: { titel: 'Reference tables', tekst: 'Materials, friction, roughness, loss coefficients (ζ), fuels and bolts, with sources.', slags: 'Tables' },
   },
-  { titel: 'Anlæg', tekst: 'Komponenterne sat sammen til hele anlæg, fx et pumpe- eller hydraulikanlæg.', slags: 'Modeller' },
+  {
+    titel: 'Anlæg', tekst: 'Komponenterne sat sammen til hele anlæg, fx et pumpe- eller hydraulikanlæg.', slags: 'Modeller',
+    en: { titel: 'Plants', tekst: 'The components put together into whole plants, e.g. a pump or hydraulic system.', slags: 'Models' },
+  },
 ];
 
 /** `{antal}` erstattes med antallet af komponentmodeller på sitet. */
@@ -35,24 +49,31 @@ export const vaerksted: Projekt[] = [
     tekst:
       'Regnere til el-opgaver trin for trin: kabel og sikring, kortslutning og fejlbeskyttelse. Tabelværdierne fra DS/HD 60364 må ikke ligge her, så dem slår du selv op.',
     slags: 'Regner',
+    en: {
+      titel: 'Electrical installation tools (ELAU)',
+      tekst: 'Step-by-step calculators for electrical tasks: cable and fuse, short circuit and fault protection. The table values from DS/HD 60364 may not be published here, so you look them up yourself.',
+      slags: 'Calculator',
+    },
   },
   {
     titel: 'Flere komponentmodeller',
     tekst: 'Tegnet efter producentens datablad. {antal} er færdige indtil nu.',
     slags: 'Modeller',
+    en: { titel: 'More component models', tekst: "Drawn from the manufacturer's data sheet. {antal} are finished so far.", slags: 'Models' },
   },
 ];
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
-  { dato: '2026-12-08', titel: '23 nye komponentmodeller, bl.a. regulator, CP-propel og ottomotor', href: '/modeller/' },
-  { dato: '2026-12-08', titel: 'Stoftabeller: T-s-diagram for kølemidlerne, ikke kun for vand', href: '/stoftabeller/' },
-  { dato: '2026-12-08', titel: '11 nye komponentmodeller, bl.a. separator, styremaskine og udstødskedel', href: '/modeller/' },
-  { dato: '2026-12-08', titel: 'Forsiden: rækker med modeller, man kan swipe i', href: '/' },
-  { dato: '2026-12-07', titel: 'Stoftabeller: slå en tilstand op og se den som en prik i log p-h-diagrammet', href: '/stoftabeller/' },
-  { dato: '2026-12-07', titel: 'Formler: knap, der kopierer en formel til Mathcad Prime', href: '/formler/' },
-  { dato: '2026-12-07', titel: 'El og automation: formler, begreber og el-fagene', href: '/fag/' },
-  { dato: '2026-12-07', titel: 'Søgning uden LaTeX-kode i resultaterne', href: '/soeg/' },
-  { dato: '2026-12-07', titel: 'Komponenter i 3D, tegnet efter datablade', href: '/modeller/' },
-  { dato: '2026-12-07', titel: 'Repoet er offentligt: alt materialet kan hentes på GitHub' },
+  { dato: '2026-12-09', titel: 'Maskinatlas på engelsk: hele sitet som Machine Atlas under /en/', href: '/', en: { titel: 'Machine Atlas in English: the whole site under /en/' } },
+  { dato: '2026-12-08', titel: '23 nye komponentmodeller, bl.a. regulator, CP-propel og ottomotor', href: '/modeller/', en: { titel: '23 new component models, including a governor, a CP propeller and a spark-ignition engine' } },
+  { dato: '2026-12-08', titel: 'Stoftabeller: T-s-diagram for kølemidlerne, ikke kun for vand', href: '/stoftabeller/', en: { titel: 'Property tables: T-s chart for the refrigerants, not only for water' } },
+  { dato: '2026-12-08', titel: '11 nye komponentmodeller, bl.a. separator, styremaskine og udstødskedel', href: '/modeller/', en: { titel: '11 new component models, including a separator, steering gear and an exhaust gas boiler' } },
+  { dato: '2026-12-08', titel: 'Forsiden: rækker med modeller, man kan swipe i', href: '/', en: { titel: 'Front page: rows of models you can swipe through' } },
+  { dato: '2026-12-07', titel: 'Stoftabeller: slå en tilstand op og se den som en prik i log p-h-diagrammet', href: '/stoftabeller/', en: { titel: 'Property tables: look up a state and see it as a dot in the log p-h chart' } },
+  { dato: '2026-12-07', titel: 'Formler: knap, der kopierer en formel til Mathcad Prime', href: '/formler/', en: { titel: 'Formulas: a button that copies a formula to Mathcad Prime' } },
+  { dato: '2026-12-07', titel: 'El og automation: formler, begreber og el-fagene', href: '/fag/', en: { titel: 'Electrical and automation: formulas, concepts and the electrical subjects' } },
+  { dato: '2026-12-07', titel: 'Søgning uden LaTeX-kode i resultaterne', href: '/soeg/', en: { titel: 'Search without LaTeX code in the results' } },
+  { dato: '2026-12-07', titel: 'Komponenter i 3D, tegnet efter datablade', href: '/modeller/', en: { titel: 'Components in 3D, drawn from data sheets' } },
+  { dato: '2026-12-07', titel: 'Repoet er offentligt: alt materialet kan hentes på GitHub', en: { titel: 'The repository is public: all the material can be downloaded on GitHub' } },
 ];

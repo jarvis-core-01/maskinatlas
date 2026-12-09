@@ -1,0 +1,67 @@
+{
+  "slug": "surge-arrester",
+  "titel": "Surge arrester",
+  "beskrivelse": "Surge arrester for a three-phase TN-S installation, with one module cut open: each phase and the neutral is connected to PE (the protective conductor) through a varistor, which becomes conductive at an overvoltage and sends the current to PE. A thermal disconnector disconnects the module if the varistor becomes too hot, and the indicator changes from green to red.",
+  "kilde": {
+    "titel": "Product Datasheet: DEHNguard modular DG M TNS 275",
+    "model": "DG M TNS 275",
+    "udgave": "Part No. 952 400; the dimensions are taken from a copy at the dealer Europa Components, the link goes to DEHN's current data sheet",
+    "maal": [
+      "The width for four modules, the height, the depth, the step and the height of the front part (the dimension drawing)",
+      "Base part with four protection modules, where three phases and the neutral each go through a monitored varistor to PE (the circuit diagram)",
+      "Green and red indicator, red thermoplastic housing, zinc oxide varistors and mounting on a DIN rail (the table and the text)"
+    ],
+    "antaget": [
+      "The inside of the modules (the size and position of the varistor, the thermal disconnector with solder and spring, and the flag in the window) is assumed; the data sheet does not show the inside of the modules",
+      "The depth of the base part, where the modules sit in it, the position of the terminals and the plug pins on the back of the modules are assumed from the product picture"
+    ],
+    "stykliste": "The data sheet's text and circuit diagram; the internal parts are assumed",
+    "bilag": []
+  },
+  "grupper": {
+    "Afleder": "Arrester"
+  },
+  "dele": [
+    "Base part with terminals",
+    "Protection modules",
+    "Varistor",
+    "Thermal disconnector",
+    "Indicator",
+    "Terminals",
+    "DIN rail"
+  ],
+  "labels": {
+    "oa_under": {
+      "navn": "Base part",
+      "def": "The base part sits on the DIN rail and has the terminals. The modules are plugged into the base part and can be removed individually."
+    },
+    "oa_modul": {
+      "navn": "Protection module",
+      "def": "Each module protects one conductor against earth: the three phases and the neutral."
+    },
+    "oa_varistor": {
+      "navn": "Varistor",
+      "def": "The zinc oxide varistor hardly conducts at normal voltage. If an overvoltage occurs, it instantly becomes conductive and sends the current to earth, so the voltage on the installation is held down."
+    },
+    "oa_termo": {
+      "navn": "Thermal disconnector",
+      "def": "If the varistor becomes too hot because it is worn, the monitoring disconnects the module before it can cause a fire. Typically a solder joint melts, and a spring pulls the contact apart."
+    },
+    "oa_vindue": {
+      "navn": "Indicator",
+      "def": "Green in the window means the module is in order; red means it is disconnected and must be replaced."
+    },
+    "oa_klemme": {
+      "navn": "Terminals",
+      "def": "The phases and the neutral are connected at the top, earth (PE) at the bottom."
+    },
+    "oa_skinne": {
+      "navn": "DIN rail",
+      "def": "Arresters, miniature circuit breakers and residual current devices are fitted on the same rail in the switchboard."
+    },
+    "oa_stroem": {
+      "navn": "Discharge current",
+      "def": "Only during an overvoltage does current flow from the conductor through the varistor to PE. Otherwise the varistor has a very high resistance, and almost no current flows."
+    }
+  }
+}

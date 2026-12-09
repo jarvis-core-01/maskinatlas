@@ -1,0 +1,91 @@
+{
+  "slug": "contactor",
+  "titel": "Contactor",
+  "beskrivelse": "Contactor cut open through a main pole: when the coil is energised, the core pulls the armature towards it, and the contact carrier closes the three main contacts. The fourth pole is a break contact, which opens first. When the coil loses its current, the return springs push the armature forward, and the contacts open.",
+  "kilde": {
+    "model": "AF09-30-01, three main poles and a built-in break contact, screw terminals",
+    "udgave": "1SBC101402D0201",
+    "maal": [
+      "The width, the height and the block of the coil terminals above the housing (the front view of the dimension sketch)",
+      "The depth from the feet to the front and to the pins of the carrier, and the feet behind the face of the rail (the side view)",
+      "The outline of the base and the front, the rows of terminals, the position of the pins and the label (measured on the dimension sketch)",
+      "The marking and order of the terminals: three main poles and a break contact",
+      "The data sheet's description: electronic coil control for alternating and direct voltage, mirror contact, cage screw terminals"
+    ],
+    "antaget": [
+      "The data sheet has no sectional view: the core, the coil with printed circuit board, the armature, the return springs, the contact carrier, the bridges with contact springs and the fixed contacts are drawn after the usual construction of a small contactor",
+      "The magnet system sits in the light base and the contact system in the dark front",
+      "The white pins in the front are interpreted as the front end of the carrier from the photo and the side view",
+      "The stroke of the armature, the contact opening and the overtravel are typical values",
+      "The housing is drawn as a shell with walls, and the rail is a standard DIN rail"
+    ],
+    "stykliste": "The data sheet's description, the terminal marking and the photo of the front; the parts after the usual construction",
+    "bilag": []
+  },
+  "grupper": {
+    "Kontaktor": "Contactor",
+    "Hus og montage": "Housing and mounting"
+  },
+  "dele": [
+    "Coil with electronic control (printed circuit board)",
+    "Iron core",
+    "Armature with return springs",
+    "Contact carrier",
+    "Contact bridges with contact springs",
+    "Fixed contacts on copper bars",
+    "Auxiliary contact (break)",
+    "Cage terminals with screw",
+    "Housing: base, front and partitions",
+    "Coil terminals",
+    "DIN rail"
+  ],
+  "labels": {
+    "ko_spole": {
+      "navn": "Coil",
+      "def": "The coil sits around the centre leg of the core. A small printed circuit board rectifies the control voltage and gives a strong current while the armature is pulled in, and afterwards only a small holding current."
+    },
+    "ko_kerne": {
+      "navn": "Iron core",
+      "def": "The fixed, E-shaped core guides the coil's magnetic field. When the coil is energised, the core pulls the armature towards it."
+    },
+    "ko_anker": {
+      "navn": "Armature and return springs",
+      "def": "The armature sits on the contact carrier. The return springs push it forward again when the coil loses its current, so the contacts open."
+    },
+    "ko_baerer": {
+      "navn": "Contact carrier",
+      "def": "The plastic carrier moves all the bridges at once when the armature is pulled in. Its front end can be seen in the front."
+    },
+    "ko_bro": {
+      "navn": "Contact bridge",
+      "def": "Each main pole has a bridge that closes in two places at once. The contact spring presses the bridge against the fixed contacts, so the contact pressure is kept even when the silver wears."
+    },
+    "ko_fast": {
+      "navn": "Fixed contacts",
+      "def": "The silver pads sit on copper bars from the terminals. The current goes from the upper terminal through the bridge to the lower one."
+    },
+    "ko_hjaelp": {
+      "navn": "Auxiliary contact",
+      "def": "The fourth pole is a break contact for the control circuit. It is a mirror contact: it opens before the main contacts close, so it is never closed at the same time as they are."
+    },
+    "ko_klemme": {
+      "navn": "Terminals",
+      "def": "The supply is connected at the top and the load at the bottom. The conductor is led in from above or below, and the screw in the front tightens the cage around the conductor."
+    },
+    "ko_hus": {
+      "navn": "Housing",
+      "def": "A light base with the magnet system and a dark front with the contact system. Partitions keep the phases apart."
+    },
+    "ko_spoleklemme": {
+      "navn": "Coil terminals",
+      "def": "The control voltage for the coil is connected to the two terminals at the top. The same coil can be used with both alternating and direct voltage within a wide range."
+    },
+    "ko_skinne": {
+      "navn": "DIN rail",
+      "def": "The contactor is hooked onto the rail at the top and held by a spring latch at the bottom."
+    },
+    "kontaktor": {
+      "def": "The contactor is a remote-controlled switch: a small current in the coil switches a large load current on and off. It cannot break a short circuit and must be protected by a fuse or a motor protection circuit breaker."
+    }
+  }
+}

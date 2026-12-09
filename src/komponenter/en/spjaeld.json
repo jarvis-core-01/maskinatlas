@@ -1,0 +1,72 @@
+{
+  "slug": "damper",
+  "titel": "Damper",
+  "beskrivelse": "Louvre damper for ventilation with opposed blades: an external linkage turns the blades, so neighbouring blades go opposite ways. Closed, the blades lie tight against each other with sealing strips and stops; open, they stand lengthwise to the air flow.",
+  "kilde": {
+    "model": "JZ-HL with four blades",
+    "udgave": "PD-06/2026",
+    "maal": [
+      "The width of the flanges, the depth of the frame, the pitch of the blades, the distance to the bottom blade and the position of the drive shaft for four blades (the dimension drawing and the table)",
+      "Opposed aerofoil blades, the diameter of the blade shafts with a notch that shows the position of the blade, casing and blades of galvanised sheet steel, sealing strips on the blade tips and stops of angle section with seals at the top and bottom (the description)",
+      "External linkage of connecting rod and arms with a cross link, so the blades close at different speeds, and the damper actuator on the second blade from the top (the description and the picture)"
+    ],
+    "antaget": [
+      "The width is chosen; the profile of the blades, the arms and the dimensions of the linkage are assumed from the picture",
+      "The blades are drawn as solid profiles, and the plates slightly thicker, so they can be seen",
+      "The damper actuator is drawn as a box on the drive shaft"
+    ],
+    "stykliste": "The data sheet's picture with item numbers",
+    "bilag": []
+  },
+  "grupper": {
+    "Spjæld": "Damper"
+  },
+  "dele": [
+    "Frame with flanges",
+    "Opposed blades",
+    "Sealing strips",
+    "Stops with seal",
+    "Blade shafts",
+    "External linkage",
+    "Cross link",
+    "Damper actuator"
+  ],
+  "labels": {
+    "spj_ramme": {
+      "navn": "Frame",
+      "def": "The frame of galvanised sheet steel has flanges at both ends, so the damper can be bolted into the duct."
+    },
+    "spj_blad": {
+      "navn": "Damper blades",
+      "def": "The blades have an aerofoil profile, and neighbouring blades turn opposite ways, so the air is not deflected to one side when the damper is partly open."
+    },
+    "spj_taet": {
+      "navn": "Sealing strips",
+      "def": "Strips on the blade tips seal against the neighbouring blade when the damper is closed, so as little air as possible gets through."
+    },
+    "spj_stop": {
+      "navn": "Stop",
+      "def": "Angle sections with a seal at the top and bottom, which the top and bottom blades close against."
+    },
+    "spj_aksel": {
+      "navn": "Blade shaft",
+      "def": "Each blade sits on a shaft. A notch in the end of the shaft shows how the blade stands."
+    },
+    "spj_led": {
+      "navn": "Linkage",
+      "def": "Outside the frame there is an arm on each shaft. A connecting rod joins the arms on the blades that turn the same way."
+    },
+    "spj_tvaer": {
+      "navn": "Cross link",
+      "def": "The cross link couples the arm of the driven blade to that of the neighbouring blade, so neighbouring blades turn opposite ways when the drive shaft is turned (counter-rotating blades)."
+    },
+    "spj_motor": {
+      "navn": "Damper actuator",
+      "def": "The actuator on the drive shaft opens and closes the damper, or sets it in an intermediate position when the air flow is to be regulated."
+    },
+    "spj_luft": {
+      "navn": "Air flow",
+      "def": "The air flows between the blades. The more open the damper is, the smaller the pressure drop, and the more air gets through."
+    }
+  }
+}

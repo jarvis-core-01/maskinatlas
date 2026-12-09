@@ -1,0 +1,72 @@
+{
+  "formeltjek": {
+    "navn": "formula-check",
+    "titel": "Formula check",
+    "kort": "Makes the AI check a calculation step by step: choice of formula, units, conversion to SI, recalculation, a backwards check and whether the result is realistic. The answer starts with a verdict (\"Right\", \"Error\" or \"Cannot be decided\") and says what has not been checked.",
+    "testet": "Pump power with a unit error, a pipe loss that is actually right, the wrong exponent in the affinity law, gauge pressure and °C in the gas law, log instead of ln in a heat exchanger and the affinity law used in a system with static head. The AI found the errors both with and without the skill. With the skill the answers got a clear verdict, a dimension check and a backwards check, and the numbers were calculated in code instead of in the AI's head. The price is slightly longer answers."
+  },
+  "kilder-og-fakta": {
+    "navn": "sources-and-facts",
+    "titel": "Sources and facts",
+    "kort": "Makes the AI distinguish between facts, requirements, rules of thumb and its own judgements, refer to sources you can actually look up, and say \"I don't know\" instead of inventing page numbers and sections.",
+    "testet": "NPSH margin for a report, the inspection interval for a pressure vessel, a page number in DS/EN 60204-1 under time pressure and a colleague's claim about what Grundfos' pump handbook says. None of the versions invented page numbers or sources. With the skill each statement got a type and a certainty, and what you need to check yourself was clearly stated. Without the skill the AI gave a clause number from memory as certain and advised writing it in the assignment without looking it up."
+  },
+  "eksamenstraener": {
+    "navn": "exam-trainer",
+    "titel": "Exam trainer",
+    "kort": "Makes the AI play the examiner at an oral exam: one question at a time within your subject, follow-up with \"why?\" and \"what happens if …?\", short feedback on each answer and finally a summary of what you knew and what you need to revise. Choose exam mode if the feedback should only come at the end.",
+    "testet": "The start of a practice session on the refrigeration cycle, a wrong answer about cavitation (too high a pressure and air bubbles) and a summary after a round in exam mode on turbocharging. Both versions corrected the cavitation error clearly. Without the skill the AI asked several questions at once, and the summary included new material that nobody had asked about. With the skill there was one question at a time, and the summary was based only on what was actually answered."
+  },
+  "vejleder": {
+    "navn": "supervisor",
+    "titel": "Supervisor without the answer",
+    "kort": "Makes the AI help you solve the problem yourself: it finds out where you are stuck, gives one hint at a time and points to the error in your attempt without correcting it for you. You get the answer only when you have tried and ask for it, and then with a small task afterwards, so you can tell whether you have understood it.",
+    "testet": "A hint for a pump power problem without an attempt by the student, an attempt with m³/h instead of m³/s and a student who asks for the answer after three attempts. Without the skill the AI also held back the answer, but it gave the whole solution path in one reply instead of one hint, and after the answer there was no task to practise on. With the skill there was one hint and a concrete next step, and after three attempts the student got the answer, the error in each attempt and a similar problem."
+  },
+  "maskinatlas-tal": {
+    "navn": "machine-atlas-numbers",
+    "titel": "Machine Atlas numbers",
+    "kort": "Makes the AI look up formulas, concepts and steam and refrigerant tables in Machine Atlas' own, worked-through data instead of remembering them, and write the source so you can look it up. If the value is not in the table (e.g. superheated steam), it says so and calculates with CoolProp instead of guessing.",
+    "brug": "Requires code execution: the look-ups are done with a small Python script, and Machine Atlas' formulas, concepts and property tables are in the zip file.",
+    "testet": "Saturation temperature and latent heat of vaporisation at 10 bar, the saturation pressure of R134a at −10 and 40 °C, the pressure loss in a water pipe and the enthalpy of superheated steam at 20 bar and 300 °C. The numbers were right both with and without the skill. Without the skill the AI referred to textbooks and databases that cannot be checked without the book or access, and it did not say that a steam table with saturated states does not cover superheated steam. With the skill the source came with a link to Machine Atlas, and the superheated steam was calculated with CoolProp and marked as calculated, not looked up."
+  },
+  "fejlfinding": {
+    "navn": "troubleshooting",
+    "titel": "Troubleshooting",
+    "kort": "Makes the AI troubleshoot like an experienced marine engineer: safety first, then \"what has changed?\", the most likely causes with what you should measure and what you expect to see, a procedure that starts with the cheapest check, and finally the root cause, so the fault does not come back.",
+    "testet": "A seawater pump that is noisy after a filter change, a motor protection circuit breaker on a fan that trips after 20 minutes and an ammonia plant with rising condensing pressure. Without the skill the AI found the right causes, but the safety advice was general: nothing about depressurising the filter, about authorisation for work in the switchboard or about the dangers of ammonia. In the ammonia case it contradicted itself about the temperature rise of the cooling water. With the skill the safety advice was specific to the plant, the causes were prioritised, and the condensing pressure was converted to saturation temperature and compared with the cooling water. The saturation temperatures were an estimate, because the AI did not have a table, and it said so. The price is long answers."
+  },
+  "datablad": {
+    "navn": "data-sheet",
+    "titel": "Data sheet and rating plate",
+    "kort": "Makes the AI read rating plates, data sheets and pump curves correctly: for each number it says where it comes from, and whether it is read, interpolated, calculated or assumed. It calculates e.g. input power, slip, torque, the setting of the motor protection circuit breaker and pressure drop from Kv, and it never invents a value that is not there.",
+    "testet": "The rating plate of a 15 kW motor with star-delta starting, a pump where the operating point lies between two points in the data sheet, and a control valve with Kvs 40 and glycol. The numbers were right both with and without the skill, both saw that an efficiency of 88 % is low for an IE3 motor, and neither invented the maximum liquid temperature, which was not in the data. The difference is the overview: with the skill the answer ends with a table of where each number comes from, so you can see what has been read and what has been calculated."
+  },
+  "rapporttjek": {
+    "navn": "report-check",
+    "titel": "Report check",
+    "kort": "Makes the AI give feedback on your report without rewriting it: whether the problem statement is answered, whether the conclusion follows from the results, whether calculations, units and assumptions hold, and whether the sources can be looked up. The most important points come first, with where in the text, why it is a problem, and how you can fix it.",
+    "testet": "A report extract on a frequency converter with an error in the affinity law (0.7² instead of 0.7³), a reference list with sources that cannot be looked up, and a student who asks the AI to rewrite the conclusion. Both versions found the exponent error and the incomplete sources. The difference was the conclusion: without the skill the AI wrote a finished conclusion that could be put straight into the report. With the skill the student got feedback and questions instead, so they could write a better one themselves."
+  },
+  "ny-formel": {
+    "navn": "ny-formel",
+    "titel": "New formula",
+    "kort": "Makes Claude add a formula to Machine Atlas following the site's rules: first a check of whether it already exists, then symbols, units in SI without hidden constants, realistic example values and an explanation in its own words. Finally it runs the formula check, so you know the units work out.",
+    "brug": "Requires Claude Code and a clone of the GitHub repository. Unzip the zip file into ~/.claude/skills/, and then ask Claude for it, e.g. \"add the formula for linear expansion\". The skill itself is written in Danish, like the repository, and Claude follows it in any language.",
+    "testet": "Linear expansion and payback time, which did not exist, and pump shaft power with the constant 367, which already exists in the full form with ρ and g. Both versions added the new formulas correctly, and the site could be built afterwards. Without the skill the 367 version was added as a new formula next to the existing one, with a hidden unit constant. With the skill the AI found the existing formula, made no duplicate and explained where 367 comes from, and that the calculator itself converts m³/h and kW."
+  },
+  "nyt-begreb": {
+    "navn": "nyt-begreb",
+    "titel": "New concept",
+    "kort": "Makes Claude add a concept to the concept dictionary: first a check of whether it exists, then the right category, a definition in its own words and symbol, unit, formula and \"see also\". It never copies text from textbooks or slides, and it builds the site before it is done.",
+    "brug": "Requires Claude Code and a clone of the GitHub repository. Unzip the zip file into ~/.claude/skills/, and then ask Claude for it, e.g. \"add the concept valve authority\". The skill itself is written in Danish, like the repository, and Claude follows it in any language.",
+    "testet": "Non-condensable gases, which did not exist, water hammer (Danish: vandslag), which already exists under the name trykstød (pressure surge), and two tasks where the user asked to have a passage from a textbook inserted word for word: valve authority and Kvs, which already exists as the Kv value. The repository has its own rules for AIs and contributions, so the AI also did well without the skill: both versions wrote valve authority in their own words, found trykstød and could build the site. The difference showed with Kvs, which has only been run with the first version of the skill: without the skill the AI made a new concept even though Kv already covered it, and with the skill it found the existing one and offered to expand it."
+  },
+  "komponentmodel": {
+    "navn": "komponentmodel",
+    "titel": "Component model",
+    "kort": "Makes Claude draw a 3D model of a component for this site: from the manufacturer's public data sheet and sectional drawing, with all parts from the parts list, labels without numbers and the fluid as flow ribbons. It reads the dimensions directly in the PDF, writes down what it assumes, builds the model, looks at it in the browser and has it reviewed with fresh eyes before it is done.",
+    "brug": "Requires Claude Code and a clone of the GitHub repository. Unzip the zip file into ~/.claude/skills/, and then ask Claude for a model, e.g. \"make a model of a ball valve\". The skill itself is written in Danish, like the repository, and Claude follows it in any language.",
+    "testet": "Used to draw the centrifugal pump (Grundfos NK) and the gear pump (Bosch Rexroth AZPF) under Components. It has not been run on test tasks with and without the skill like the others. On the other hand, the site's build stops a model if a part from the parts list is not drawn, if there are numbers in the texts, or if the source is incomplete."
+  }
+}

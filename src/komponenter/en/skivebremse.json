@@ -1,0 +1,74 @@
+{
+  "slug": "disc-brake",
+  "titel": "Disc brake",
+  "beskrivelse": "Fail-safe disc brake with one half on each side of the disc, the front one cut open: disc springs press the piston and the lining against the disc, and oil pressure in front of the piston head pushes the piston back and lifts the lining clear. If the oil pressure disappears, the springs brake by themselves.",
+  "kilde": {
+    "titel": "BSFH 500-S-501, drawing 490-3562, and the product catalogue P-7575-SV",
+    "model": "BSFH 500-S-501",
+    "udgave": "Drawing rev. G; catalogue P-7575-SV",
+    "maal": [
+      "The width over the disc and the width and thickness of the bracket (the drawing)",
+      "The width and area of the lining, the thickness of the lining with backing plate and the piston area per half (the catalogue)",
+      "The formulas for braking force and braking torque, where the centre of the lining sits a fixed distance in from the edge of the disc (the catalogue)",
+      "Pressure port and drain port on each half (the drawing)"
+    ],
+    "antaget": [
+      "The springs, the piston and the inside of the housing are assumed; the drawing only shows the outside. The piston head and the rod are chosen so that the annular area between them is the catalogue's piston area",
+      "The brake is drawn vertically under the disc; on the drawing it is slightly inclined",
+      "The diameter and thickness of the disc are chosen; the air gap is drawn larger than in reality, so it can be seen"
+    ],
+    "stykliste": "The drawing and the catalogue's technical data",
+    "bilag": []
+  },
+  "grupper": {
+    "Bremse": "Brake"
+  },
+  "dele": [
+    "Brake disc",
+    "Brake lining with backing plate",
+    "Piston",
+    "Disc springs",
+    "Brake housing",
+    "Pressure port and drain port",
+    "Bracket",
+    "Indicator"
+  ],
+  "labels": {
+    "br_skive": {
+      "navn": "Brake disc",
+      "def": "The disc sits on the shaft to be braked. For each brake on the disc, the torque is the braking force times the distance from the centre of the disc to the centre of the lining."
+    },
+    "br_bel": {
+      "navn": "Brake lining",
+      "def": "The lining on each side is pressed against the disc. The braking force is the clamping force times two friction faces times the coefficient of friction."
+    },
+    "br_stempel": {
+      "navn": "Piston",
+      "def": "The piston pushes the lining against the disc. Oil pressure in front of the piston head pushes it back against the springs and releases the brake."
+    },
+    "br_fjeder": {
+      "navn": "Disc springs",
+      "def": "The stack of disc springs behind the piston head provides the clamping force. The brake is fail-safe: without oil pressure it brakes."
+    },
+    "br_hus": {
+      "navn": "Brake housing",
+      "def": "Each half has its own housing with springs and piston, so the disc is clamped from both sides."
+    },
+    "br_port": {
+      "navn": "Pressure port",
+      "def": "The pressure oil from the hydraulic system enters here to the chamber in front of the piston head. The drain port leads leakage oil away."
+    },
+    "br_beslag": {
+      "navn": "Bracket",
+      "def": "Both halves are bolted to the bracket, which takes the braking force."
+    },
+    "br_ind": {
+      "navn": "Indicator",
+      "def": "The indicator on top reports whether the brake is released or applied."
+    },
+    "br_olie": {
+      "navn": "Pressure oil",
+      "def": "When there is pressure, the oil flows in front of the piston head and pushes the piston back, so the brake is released. When the pressure is taken off, the springs press the oil out again and brake."
+    }
+  }
+}

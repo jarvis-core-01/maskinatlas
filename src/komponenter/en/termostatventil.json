@@ -1,0 +1,75 @@
+{
+  "slug": "thermostatic-valve",
+  "titel": "Thermostatic valve",
+  "beskrivelse": "Three-way thermostatic valve shown cut open: a wax capsule in the hot water expands and pushes a slider, so the water is divided between the cooler and a bypass around the cooler. It holds the temperature without power and without adjustment.",
+  "kilde": {
+    "model": "Model B, two-inch BM with PN 10 flanges and one element",
+    "udgave": "0425rev20",
+    "maal": [
+      "The distance between flanges B and C, the height from the B–C axis to port A and to the top of the housing (F, H and J)",
+      "The flange outside diameter, the width of the housing and the flange thickness (D, W and t)",
+      "Bolt circle, holes and number of holes for PN 10 flanges (K, d and n)",
+      "The height of the manual override above the top (BM)",
+      "That the valve has one element in the two-inch size, and the function of the ports when diverting and when mixing"
+    ],
+    "antaget": [
+      "The construction of the element is drawn after the common principle: a fixed rod, a wax capsule that moves, a slider in a cage with windows and a return spring",
+      "The partition between the B and C chambers, the shape of the housing and the joint between the upper and lower housing are assumed from the product picture",
+      "The channels in the housing are shown with a flat back wall",
+      "The version with manual override (BM) is shown with PN flanges; whether that exact combination exists is not stated in the data sheet",
+      "The stroke of the slider in the animation is only part of the full stroke, so both ways are slightly open"
+    ],
+    "stykliste": "The data sheet description of the valve (housing, element with wax, seals and manual override)",
+    "bilag": []
+  },
+  "grupper": {
+    "Ventil": "Valve"
+  },
+  "dele": [
+    "Housing",
+    "Element (wax capsule)",
+    "Manual override"
+  ],
+  "labels": {
+    "tv_hus": {
+      "navn": "Housing",
+      "def": "The upper housing has ports B and C in line, and the lower housing has port A. They are bolted together with an intermediate plate between them, and the element, the seals and the gasket can be replaced as a set."
+    },
+    "tv_element": {
+      "navn": "Wax capsule",
+      "def": "A closed capsule of wax that melts and expands strongly within a narrow temperature range. The capsule sits in the water from port A and moves when the wax expands, because the rod is fixed."
+    },
+    "tv_stang": {
+      "navn": "Fixed rod",
+      "def": "The rod is fixed in the top of the housing. When the wax expands, the capsule is pressed away from the rod, and the slider moves with it."
+    },
+    "tv_glider": {
+      "navn": "Slider",
+      "def": "A tube that slides in the cage and covers either the windows to B or the windows to C. In intermediate positions the water is divided between B and C, so the temperature is controlled steplessly."
+    },
+    "tv_bur": {
+      "navn": "Cage with windows",
+      "def": "The cage holds the element. The lower windows lead to the bypass B, the upper ones to the cooler C. A partition in the housing keeps the two chambers apart."
+    },
+    "tv_fjeder": {
+      "navn": "Return spring",
+      "def": "The spring pushes the slider back when the wax contracts at a lower temperature."
+    },
+    "tv_manuel": {
+      "navn": "Manual override",
+      "def": "With the screw on top the element can be pressed over into the hot position, so that port A is connected to C; when diverting, all the water then goes through the cooler. It is only used in an emergency, for example if the element fails."
+    },
+    "tv_a": {
+      "navn": "Port A",
+      "def": "The inlet when diverting. It is the port where the temperature is sensed: the wax capsule sits in the water from here."
+    },
+    "tv_b": {
+      "navn": "Port B",
+      "def": "The bypass around the cooler. When the water is cold, most of it goes this way, so the engine quickly gets warm."
+    },
+    "tv_c": {
+      "navn": "Port C",
+      "def": "The way to the cooler. The hotter the water is, the more is sent through the cooler. When mixing, C is the cold inlet from the cooler, B is the hot inlet from the bypass and A is the common outlet."
+    }
+  }
+}

@@ -1,0 +1,26 @@
+---
+// Vises ved en adresse, der ikke findes. wrangler.jsonc har not_found_handling: "404-page", så Cloudflare sender
+// den nærmeste 404.html med status 404: dist/en/404.html for adresser under /en/, ellers dist/404.html.
+import Base from '../layouts/Base.astro';
+import { forside, sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+---
+<Base
+  title={en ? 'Page not found' : 'Siden findes ikke'}
+  description={en ? 'The page does not exist on maskinatlas.dk.' : 'Siden findes ikke på maskinatlas.dk.'}
+  soegbar={false}
+  fejlside
+>
+  <p class="label">{en ? 'Error 404' : 'Fejl 404'}</p>
+  <h1>{en ? 'Page not found' : 'Siden findes ikke'}</h1>
+  <p class="lead">{en ? 'The address is wrong, or the page has moved. Try searching, or start from the front page.' : 'Adressen er forkert, eller siden er flyttet. Prøv at søge, eller start fra forsiden.'}</p>
+  <form class="soeg-404" action={sti(sprog, 'soeg')} method="get" role="search">
+    <label for="q">{en ? 'Search the site' : 'Søg på siden'}</label>
+    <input id="q" name="q" type="search" placeholder={en ? 'E.g. NPSH or affinity laws' : 'Fx NPSH eller affinitetslove'} />
+    <button type="submit" class="knap">{en ? 'Search' : 'Søg'}</button>
+  </form>
+  <p class="meta"><a href={forside(sprog)}>{en ? 'To the front page →' : 'Til forsiden →'}</a></p>
+</Base>

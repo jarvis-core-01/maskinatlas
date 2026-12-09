@@ -1,0 +1,121 @@
+{
+  "slug": "electric-boiler",
+  "titel": "Electric boiler",
+  "beskrivelse": "Electric steam boiler, cut open lengthways. A bundle of electric heating elements projects into the water from one end and boils it, and the steam collects above the water level and leaves through the steam valve on top. Safety valves, pressure switch and level limiter protect the boiler, and feedwater, bottom blowdown and TDS blowdown keep the water clean and at the right level.",
+  "kilde": {
+    "model": "ELSB 2",
+    "udgave": "DA444, Version 6 (07/25)",
+    "maal": [
+      "The overall length and height, the length over the boiler, the height to the top of the boiler, the outside diameter of the boiler and the length and height of the base frame (the dimension table)",
+      "The length of the heating bundle, the weight of the boiler, the heating bundle and the filled boiler, and the maximum output and power (the dimension table)",
+      "Terminal boxes, inspection openings on the steam and water sides, lifting eye, safety valves, steam valve, bottom blowdown and drain, feedwater valve with non-return valve, pressure gauge, pressure switch and pressure transmitter, level gauge glass, level transmitter and level limiter, TDS blowdown with conductivity sensor and heating bundle (the drawing and the parts list)"
+    ],
+    "antaget": [
+      "The position of the parts on the boiler is simplified from the drawing, and the valves are shown as simple bodies with handwheels; the level transmitter and the level limiter are shown as small heads on the level column",
+      "The number, length, shape and position of the heating elements, the water level, the wall thickness and the shape of the ends are assumed, and the rows in the section are shown without bends",
+      "The dimensions in the table include the insulation the drawing is shown with, so the steel boiler is drawn correspondingly smaller; the flange of the heating bundle sits in the middle of the end of the boiler"
+    ],
+    "stykliste": "The parts list on the drawing in the data sheet",
+    "bilag": []
+  },
+  "grupper": {
+    "Kedel": "Boiler",
+    "Armatur": "Mountings"
+  },
+  "dele": [
+    "Boiler shell",
+    "Heating bundle",
+    "Terminal box",
+    "Inspection opening",
+    "Base frame",
+    "Lifting eye",
+    "Steam valve",
+    "Safety valves",
+    "Level gauge glass",
+    "Feedwater valve with non-return valve",
+    "Bottom blowdown and drain",
+    "TDS blowdown",
+    "Pressure measurement"
+  ],
+  "labels": {
+    "ek_kedel": {
+      "navn": "Boiler shell",
+      "def": "The horizontal boiler is a cylinder with dished ends, insulated and clad on the outside. There is water at the bottom, and the steam collects above the water level."
+    },
+    "ek_varmebundt": {
+      "navn": "Heating bundle",
+      "def": "Electric heating elements in bent tubes project into the water from one end. The bundle sits on a flange and can be pulled out, so there must be room for it at the end of the boiler."
+    },
+    "ek_klemkasse": {
+      "navn": "Terminal box",
+      "def": "This is where the power to the heating elements is connected. The voltage is dangerous."
+    },
+    "ek_inspektion": {
+      "navn": "Inspection opening",
+      "def": "Through the hatches the boiler can be inspected internally on the steam and water sides."
+    },
+    "ek_ramme": {
+      "navn": "Base frame",
+      "def": "The boiler stands on a base frame with saddles."
+    },
+    "ek_loefteoje": {
+      "navn": "Lifting eye",
+      "def": "The boiler may only be lifted by the lifting eye."
+    },
+    "ek_dampventil": {
+      "navn": "Steam valve",
+      "def": "The stop valve on top shuts off the steam to the plant."
+    },
+    "ek_sikkerhed": {
+      "navn": "Safety valve",
+      "def": "The safety valves open and blow off steam if the pressure reaches the highest permitted value."
+    },
+    "ek_niveau": {
+      "navn": "Level gauge glass",
+      "def": "The water level can be seen in the glass. A level transmitter controls the feedwater, and a level limiter switches off the heating if the water gets too low."
+    },
+    "ek_foedevand": {
+      "navn": "Feedwater valve",
+      "def": "The feedwater is pumped in through a stop valve and a non-return valve, which prevents the boiler water from running back."
+    },
+    "ek_bundblaes": {
+      "navn": "Bottom blowdown",
+      "def": "The quick-closing valve at the bottom is opened briefly to blow out sludge. The drain is used to empty the boiler."
+    },
+    "ek_afsaltning": {
+      "navn": "TDS blowdown",
+      "def": "A control valve takes out boiler water when the conductivity gets too high, so that the salt content is kept down."
+    },
+    "ek_tryk": {
+      "navn": "Pressure measurement",
+      "def": "The pressure gauge, the pressure switch and the pressure transmitter sit on top. The pressure switch cuts off the heating at too high a pressure."
+    },
+    "ek_vand": {
+      "navn": "Boiler water",
+      "def": "The water covers the heating elements. It boils at the elements, and the steam bubbles rise."
+    },
+    "ek_damp": {
+      "navn": "Steam",
+      "def": "The steam collects above the water level and leaves through the steam valve."
+    },
+    "ek_foedestroem": {
+      "navn": "Feedwater",
+      "def": "The feedwater replaces the water that leaves as steam and maintains the water level."
+    },
+    "ek_effekt": {
+      "navn": "Electrical power",
+      "def": "Almost all of the electrical power becomes heat in the water, because the heating elements are in the water.",
+      "enhed": "kW"
+    },
+    "ek_ydelse": {
+      "navn": "Steam output",
+      "def": "The largest quantity of steam the boiler can give. It follows from the power and the heat needed to evaporate the water.",
+      "enhed": "kg/h"
+    },
+    "ek_ledningsevne": {
+      "navn": "Conductivity",
+      "def": "The conductivity shows how much salt there is in the boiler water, and controls the TDS blowdown.",
+      "enhed": "µS/cm"
+    }
+  }
+}

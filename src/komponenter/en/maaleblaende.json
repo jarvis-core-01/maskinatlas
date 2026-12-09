@@ -1,0 +1,72 @@
+{
+  "slug": "orifice-plate",
+  "titel": "Orifice plate",
+  "beskrivelse": "Orifice plate with a carrier ring, shown cut open: a thin plate with a sharp-edged hole in the pipe makes the flow contract and speed up, so the pressure falls. The pressure difference before and after the plate is measured at the corner taps at the plate and is a measure of the flow.",
+  "kilde": {
+    "model": "Orifice to DIN 19205, design B, single carrier ring, for liquid, DN 100 for PN 16 flange",
+    "udgave": "10/14-5.11 EN, 01.2011",
+    "maal": [
+      "The total length and outside diameter of the carrier ring for the nominal size and pressure class",
+      "The angle between the pressure tappings and that they sit at the bottom for liquid",
+      "The size and length of the pressure tapping pipes",
+      "The construction: carrier ring with fixed orifice plate and a single corner tap on each side of the plate"
+    ],
+    "antaget": [
+      "The diameter ratio, the thickness and bevel of the plate and the bore of the taps are chosen within the limits given by the standard for orifice plates",
+      "Pipe, weld neck flanges, gaskets and bolts are drawn to the standard dimensions for pipes and flanges, as they are supplied by the customer",
+      "The unions of the pressure tapping pipes are drawn simplified"
+    ],
+    "stykliste": "The description and the dimensional sketches for carrier rings, design B (Orifice plate carrier assemblies)",
+    "bilag": []
+  },
+  "grupper": {
+    "Måleblænde": "Orifice plate"
+  },
+  "dele": [
+    "Orifice plate",
+    "Carrier ring",
+    "Pressure tapping with pipe (plus and minus)",
+    "Weld neck flanges",
+    "Gaskets",
+    "Bolts and nuts",
+    "Pipe"
+  ],
+  "labels": {
+    "mb_plade": {
+      "navn": "Orifice plate",
+      "def": "A thin steel plate, often stainless, with a central hole. The edge facing the flow must be sharp and square; on the back it is bevelled. The size of the hole is chosen according to the flow to be measured."
+    },
+    "mb_ring": {
+      "navn": "Carrier ring",
+      "def": "The ring holds the plate centred between the flanges, and the corner taps are drilled in it. Its outside diameter fits in between the flange bolts."
+    },
+    "mb_udtag": {
+      "navn": "Corner taps",
+      "def": "A bore just before the plate and one just after lead the pressure out to a pipe each. For liquid the taps sit at the bottom, so air bubbles do not get into the pressure tapping pipes."
+    },
+    "mb_flange": {
+      "navn": "Weld neck flanges",
+      "def": "The carrier ring is clamped in between two flanges on the pipe with bolts that also keep it centred, so the orifice can be taken out and inspected."
+    },
+    "mb_pakning": {
+      "navn": "Gaskets",
+      "def": "A gasket on each side of the carrier ring seals against the sealing faces of the flanges."
+    },
+    "mb_roer": {
+      "navn": "Straight pipe",
+      "def": "The orifice must have a straight pipe without bends and valves before and after it, especially in front of the orifice, otherwise the velocity profile becomes skewed and the measurement wrong."
+    },
+    "mb_dp": {
+      "navn": "Differential pressure",
+      "def": "The pressure difference between the tap before and after the plate. The flow is proportional to the square root of the pressure difference: double the flow gives four times the pressure difference."
+    },
+    "mb_vena": {
+      "navn": "Contraction after the orifice",
+      "def": "The jet contracts a little after the hole, where the speed is greatest and the pressure lowest, and then spreads out again."
+    },
+    "mb_tab": {
+      "navn": "Permanent pressure loss",
+      "def": "Part of the pressure drop is not recovered, because the eddies after the plate turn the energy into heat. The loss costs pump energy."
+    }
+  }
+}

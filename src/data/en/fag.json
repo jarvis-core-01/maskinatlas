@@ -1,0 +1,196 @@
+{
+  "moduler": {
+    "TM": {
+      "navn": "Thermal machinery and plants",
+      "omraadeNavn": "Exam areas",
+      "fodnote": "The exam areas are from the school's curriculum guide (UV-vejl 130, E2026). The content under them is my own."
+    },
+    "El": {
+      "navn": "Electrical engineering",
+      "omraadeNavn": "Topics",
+      "fodnote": "The topics follow the school's curriculum guide (UV-vejl 140, E2026). On BM5 they are the exam areas. On BM4, BM6 and BM7 they are the headings of the learning objectives, and on BM6 and BM7 I have grouped the learning objectives by topic. The content under the topics is my own."
+    }
+  },
+  "fag": {
+    "anlaeg-til-energiforsyning": {
+      "slug": "energy-supply-plants",
+      "navn": "Energy supply plants",
+      "del": { "BM4": "Heat production", "BM5": "Combined heat and power production" },
+      "omraader": [
+        "Steam generation",
+        "Boiler types, construction and operating principle",
+        "Legislation, mountings and safety on steam boilers",
+        "Heat transfer",
+        "Boiler water chemistry",
+        "Energy conversion in the steam turbine",
+        "Construction and operating principle of the steam turbine",
+        "Gas turbines",
+        "Flue gas cleaning"
+      ]
+    },
+    "forbraendingsmotorer": {
+      "slug": "internal-combustion-engines",
+      "navn": "Internal combustion engines",
+      "omraader": [
+        "Power, losses and efficiencies",
+        "Alarm system, starting and operation of a marine engine",
+        "Lubricating oil: properties, system and purification",
+        "Fuels: composition, properties, system and purification",
+        "Construction and operating principle of turbochargers",
+        "Two-stroke and four-stroke principles, and oil and air consumption",
+        "The Otto and Diesel cycles, and engine construction",
+        "Gas engines and emissions",
+        "Construction and operating principle of the cooling system"
+      ]
+    },
+    "centrifugalpumper": {
+      "slug": "centrifugal-pumps",
+      "navn": "Centrifugal pumps",
+      "del": { "BM6": "Plants for transporting liquids" },
+      "omraader": [
+        "Installation and operation",
+        "Operation, maintenance and troubleshooting"
+      ]
+    },
+    "hydraulik-og-pneumatik": {
+      "slug": "hydraulics-and-pneumatics",
+      "navn": "Hydraulics and pneumatics",
+      "omraader": [
+        "Construction, operation and maintenance",
+        "Operation, maintenance and key values"
+      ]
+    },
+    "miljoeteknik-og-renseanlaeg": {
+      "slug": "environmental-engineering-and-wastewater-treatment",
+      "navn": "Environmental engineering and wastewater treatment",
+      "omraader": [
+        "Wastewater treatment (operating data and discharge requirements)",
+        "Noise control"
+      ]
+    },
+    "styrke-og-materialelaere": {
+      "slug": "strength-of-materials-and-materials-science",
+      "navn": "Strength of materials and materials science",
+      "omraader": [
+        "Types of loading and strength calculations",
+        "Testing methods, corrosion and safety in structures"
+      ]
+    },
+    "vedligeholdsteknik": {
+      "slug": "maintenance-engineering",
+      "navn": "Maintenance engineering",
+      "omraader": [
+        "Dynamic NDE methods and maintenance strategy",
+        "Static NDE methods and maintenance strategy"
+      ]
+    },
+    "koeleteknik": {
+      "slug": "refrigeration-engineering",
+      "navn": "Refrigeration engineering",
+      "omraader": [
+        "Components in a refrigeration plant",
+        "Operation and control of refrigeration plants",
+        "Acts, executive orders and technical regulations, and the environmental impact of refrigerants",
+        "Capacities and COP of the refrigeration plant and the heat pump"
+      ]
+    },
+    "klimateknik": {
+      "slug": "hvac-engineering",
+      "navn": "HVAC engineering",
+      "omraader": [
+        "The Mollier diagram",
+        "Thermal and atmospheric indoor climate",
+        "Fire protection and control of ventilation systems",
+        "Required volume flow rates for rooms and buildings",
+        "Components and layout of the air conditioning system"
+      ]
+    },
+    "elektriske-beregninger": {
+      "slug": "electrical-calculations",
+      "navn": "Electrical calculations",
+      "omraader": [
+        "DC circuits",
+        "Single-phase AC voltage and current",
+        "Three-phase AC voltage and current",
+        "Laboratory measurements"
+      ]
+    },
+    "elektriske-maskiner": {
+      "slug": "electrical-machines",
+      "navn": "Electrical machines",
+      "omraader": [
+        "The synchronous machine",
+        "Single-phase transformer",
+        "Measurements on a three-phase transformer",
+        "Parallel connection of three-phase transformers",
+        "Rotating electrical machines",
+        "Synchronous generator",
+        "Squirrel-cage motor"
+      ]
+    },
+    "relaeteknik": {
+      "slug": "relay-logic",
+      "navn": "Relay logic",
+      "omraader": [
+        "Small control circuits"
+      ]
+    },
+    "elektroteknik-og-spaendingsfald": {
+      "slug": "electrical-engineering-and-voltage-drop",
+      "navn": "Electrical engineering and voltage drop in distribution systems",
+      "omraader": [
+        "Voltage transients and electromagnetic interference",
+        "Solar PV systems",
+        "Frequency converter",
+        "Three-phase loads"
+      ]
+    },
+    "skibshovedfordelingsanlaeg": {
+      "slug": "main-switchboard",
+      "navn": "Ship's main switchboard",
+      "omraader": [
+        "Ship's main switchboard"
+      ]
+    },
+    "elektriske-installationer": {
+      "slug": "electrical-installations",
+      "navn": "Electrical installations",
+      "omraader": [
+        "Executive orders, standards and the authorisation requirement",
+        "Selection of equipment: cables, fuses and circuit breakers",
+        "Current-carrying capacity and loading of cables",
+        "Short-circuit currents and short-circuit protection",
+        "Voltage drop",
+        "Fault protection in TN, TT and IT systems",
+        "Earthing and equipotential bonding",
+        "Power factor correction",
+        "Installations for motors and machines",
+        "Switchboards",
+        "Selectivity",
+        "Testing and commissioning",
+        "Safety of machinery: electrical equipment of machines"
+      ]
+    },
+    "forsyningsanlaeg": {
+      "slug": "power-supply-systems",
+      "navn": "Power supply systems",
+      "omraader": [
+        "Generation, transmission and distribution systems",
+        "Executive orders on safety in electrical installations",
+        "Selection of distribution transformers and parallel operation",
+        "Cables in the distribution network",
+        "Protection of distribution transformers and relay settings",
+        "Selectivity in the distribution network",
+        "Instrument transformers",
+        "Earthing in high-voltage installations",
+        "Switching and earthing in high-voltage installations"
+      ]
+    }
+  },
+  "noter": {
+    "centrifugalpumper": {
+      "slug": "centrifugal-pumps",
+      "titel": "Centrifugal pumps"
+    }
+  }
+}

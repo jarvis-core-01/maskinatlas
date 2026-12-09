@@ -1,16 +1,4 @@
 ---
-// Vises ved en adresse, der ikke findes. wrangler.jsonc har not_found_handling: "404-page", så Cloudflare sender
-// denne side med status 404 i stedet for en tom side.
-import Base from '../layouts/Base.astro';
+import Fejl404 from '../views/Fejl404.astro';
 ---
-<Base title="Siden findes ikke" description="Siden findes ikke på maskinatlas.dk." soegbar={false} fejlside>
-  <p class="label">Fejl 404</p>
-  <h1>Siden findes ikke</h1>
-  <p class="lead">Adressen er forkert, eller siden er flyttet. Prøv at søge, eller start fra forsiden.</p>
-  <form class="soeg-404" action="/soeg/" method="get" role="search">
-    <label for="q">Søg på siden</label>
-    <input id="q" name="q" type="search" placeholder="Fx NPSH eller affinitetslove" />
-    <button type="submit" class="knap">Søg</button>
-  </form>
-  <p class="meta"><a href="/">Til forsiden →</a></p>
-</Base>
+<Fejl404 sprog="da" />

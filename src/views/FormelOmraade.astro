@@ -1,0 +1,222 @@
+---
+// Ét formelområde fra Formelsamlingen: hver formel med LaTeX, variabler, brug og en lille regner.
+// LaTeX og regnerens felter laves ved build; math.js hentes først i browseren, når en regner åbnes.
+import katex from 'katex';
+import Base from '../layouts/Base.astro';
+import { prosa } from '../lib/prosa';
+import { formelTex, nameTex, ulbl, standardMaal, regn, enhederGaarOp, type Formel } from '../lib/formel';
+import { mathcadXml } from '../lib/mathcad';
+import { data } from '../i18n/data';
+import { sti, visTal, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog; id: string }
+const { sprog, id } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const o = d.omraadeById.get(id)!;
+const liste = d.formler.filter((f) => f.o === o.id);
+const fagListe = d.fag.filter((f) => f.formelOmraader.includes(o.id));
+
+const tex = (s: string, display = false) => katex.renderToString(s, { displayMode: display, throwOnError: true, strict: 'ignore' });
+const vis = (x: unknown) => visTal(sprog, x);
+
+// Hver formel skal kunne regnes med sine egne eksempeltal; ellers stopper bygget her.
+for (const f of liste) {
+  const maal = standardMaal(f);
+  const ex = Object.fromEntries(Object.entries(f.v).map(([s, v]) => [s, v[2] as string | number]));
+  const r = regn(f, maal, ex);
+  if (!r.ok) throw new Error(`Formel ${f.id} kan ikke regnes med eksempeltallene: ${r.mangler?.join(', ') ?? r.advarsler.join(', ')}`);
+}
+// Mathcad regner med enheder, så kun formler, hvor enhederne går op, får knappen. Den skal kunne laves (kaster ellers).
+const tilMathcad = new Set(liste.filter((f) => enhederGaarOp(f)).map((f) => f.id));
+for (const f of liste) if (tilMathcad.has(f.id)) mathcadXml(f);
+// Regneren i browseren skal kun bruge ligning, variabler og tjek, ikke tekst.
+const regnData = Object.fromEntries(liste.map((f: Formel) => [f.id, { eq: f.eq, v: f.v, neg: f.neg, chk: f.chk, find: f.find, c: f.c }]));
+const T = en
+  ? { formler: 'Formulas', lead: `${liste.length} formulas with explanation, units and examples. Open the calculator under a formula to calculate with your own numbers; it finds the variable you choose.`,
+      beskrivelse: `${liste.length} formulas on ${o.navn.toLowerCase()} with explanation, units and calculator.`, bruges: 'Used in', paaSiden: 'Formulas on the page',
+      ofte: 'Used often', symbol: 'Symbol', betydning: 'Meaning', enhed: 'Unit', eksempel: 'Example', konstant: 'constant', brugesTil: 'Used for',
+      bemaerk: 'Note:', paaModel: 'See the formula on the model:', regnMed: 'Calculate with the formula', find: 'Find', mathcad: 'Copy to Mathcad',
+      note: 'The formulas are from my own formula collection (the app Formelsamlingen), which I have built during the programme. The calculator works in SI units like the app. Always check the result against your own understanding.' }
+  : { formler: 'Formler', lead: `${liste.length} formler med forklaring, enheder og eksempler. Åbn regneren under en formel for at regne med dine egne tal; den finder den variabel, du vælger.`,
+      beskrivelse: `${liste.length} formler om ${o.navn.toLowerCase()} med forklaring, enheder og regner.`, bruges: 'Bruges i', paaSiden: 'Formler på siden',
+      ofte: 'Bruges ofte', symbol: 'Symbol', betydning: 'Betydning', enhed: 'Enhed', eksempel: 'Eksempel', konstant: 'konstant', brugesTil: 'Bruges til',
+      bemaerk: 'Bemærk:', paaModel: 'Se formlen på modellen:', regnMed: 'Regn med formlen', find: 'Find', mathcad: 'Kopiér til Mathcad',
+      note: 'Formlerne er fra min egen formelsamling (appen Formelsamlingen), som jeg har bygget under uddannelsen. Regneren regner i SI-enheder ligesom appen. Tjek altid resultatet mod din egen forståelse.' };
+---
+<Base title={o.navn} description={T.beskrivelse} andet={data(en ? 'da' : 'en').omraadeHref(o.id)}>
+  <p class="label"><a href={sti(sprog, 'formler')}>{T.formler}</a> · {o.gruppe}</p>
+  <h1>{o.navn}</h1>
+  <p class="lead">{T.lead}</p>
+  {fagListe.length > 0 && (
+    <p class="meta">{T.bruges} {fagListe.map((f, i) => <>{i > 0 && ', '}<a href={sti(sprog, 'fag', f.slug)}>{f.navn}</a></>)}</p>
+  )}
+
+  <nav class="indhold" aria-label={T.paaSiden} data-pagefind-ignore>
+    <ul class="kompakt">{liste.map((f) => <li><a href={`#${f.id}`}>{f.n}</a></li>)}</ul>
+  </nav>
+
+  {liste.map((f) => {
+    const maal = standardMaal(f);
+    const paaModel = d.komponenter.filter((k) => k.formelLabels?.[f.id]);
+    return (
+      <article class="formel">
+        <h2 class="formel-navn" id={f.id}>{f.n}{f.top && <span class="maerke">{T.ofte}</span>}</h2>
+        <div class="formel-tex" set:html={tex(formelTex(f.eq), true)} />
+        <p set:html={prosa(f.k)} />
+        <table class="variabler">
+          <thead><tr><th>{T.symbol}</th><th>{T.betydning}</th><th>{T.enhed}</th><th>{T.eksempel}</th></tr></thead>
+          <tbody>
+            {Object.entries(f.v).map(([s, [navn, enhed, ex]]) => (
+              <tr>
+                <td set:html={tex(nameTex(s))} />
+                <td>{navn}{f.c?.includes(s) && <span class="meta"> ({T.konstant})</span>}</td>
+                <td>{ulbl(enhed ?? '', sprog)}</td>
+                <td>{vis(ex)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {f.brug.length > 0 && (
+          <>
+            <p class="lille">{T.brugesTil}</p>
+            <ul class="brug">{f.brug.map((b) => <li set:html={prosa(b)} />)}</ul>
+          </>
+        )}
+        {f.kilde && <p class="meta">{T.bemaerk} <Fragment set:html={prosa(f.kilde)} /></p>}
+        {paaModel.length > 0 && (
+          <p class="paa-model" data-pagefind-ignore>
+            {T.paaModel} {paaModel.map((k, i) => <>{i > 0 && ', '}<a href={`${d.komponentHref(k.id)}?formel=${f.id}`}>{k.titel} →</a></>)}
+          </p>
+        )}
+        <details class="regner" data-id={f.id} data-pagefind-ignore>
+          <summary>{T.regnMed}</summary>
+          <form class="regner-form" autocomplete="off">
+            <label class="maal">{T.find}
+              <select name="__maal">
+                {Object.entries(f.v).map(([s, [navn]]) => <option value={s} selected={s === maal}>{navn} ({s})</option>)}
+              </select>
+            </label>
+            <div class="felter">
+              {Object.entries(f.v).map(([s, [navn, enhed, ex]]) => (
+                <label class="felt" data-sym={s}>
+                  <span class="felt-sym" set:html={tex(nameTex(s))} />
+                  <span class="felt-navn">{navn}</span>
+                  <input name={s} inputmode="decimal" value={s === maal ? '' : vis(ex)} aria-label={navn} />
+                  <span class="felt-enhed">{ulbl(enhed ?? '', sprog)}</span>
+                </label>
+              ))}
+            </div>
+            <output class="svar" aria-live="polite"></output>
+          </form>
+        </details>
+        {tilMathcad.has(f.id) && (
+          <p class="mathcad" data-pagefind-ignore>
+            <button type="button" class="mathcad-knap" data-id={f.id}>{T.mathcad}</button>
+            <span class="meta" aria-live="polite"></span>
+          </p>
+        )}
+      </article>
+    );
+  })}
+
+  <p class="meta">{T.note}</p>
+  <script type="application/json" id="regn-data" set:html={JSON.stringify(regnData).replace(/</g, '\\u003c')} />
+</Base>
+
+<script>
+  // Regneren: math.js og løseren hentes først, når en regner åbnes første gang. Sproget følger siden (<html lang>).
+  type Data = Record<string, any>;
+  const sprog = document.documentElement.lang === 'en' ? 'en' : 'da';
+  const en = sprog === 'en';
+  const data: Data = JSON.parse(document.getElementById('regn-data')!.textContent!);
+  let kerne: Promise<typeof import('../lib/formel')> | null = null;
+  const TEGN: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => TEGN[c]);
+
+  function opsaet(d: HTMLDetailsElement) {
+    if (d.dataset.klar) return;
+    d.dataset.klar = '1';
+    const f = { ...data[d.dataset.id!], id: d.dataset.id };
+    const form = d.querySelector('form')!;
+    const svar = form.querySelector('output')!;
+    const vaelg = form.querySelector('select')!;
+    const felter = [...form.querySelectorAll<HTMLInputElement>('.felt input')];
+    kerne ??= import('../lib/formel');
+    // Et regnet resultat vises med 4 cifre, men regnes videre med fuld præcision, til brugeren retter i feltet.
+    const vaerdi = (i: HTMLInputElement) => (i.dataset.fuld && i.value === i.dataset.vist ? i.dataset.fuld : i.value);
+    const opdater = async () => {
+      const k = await kerne!;
+      const maal = vaelg.value;
+      const vaerdier: Record<string, string> = {};
+      for (const i of felter) {
+        const er = i.name === maal;
+        i.readOnly = er;
+        i.closest('.felt')!.classList.toggle('er-maal', er);
+        if (!er) vaerdier[i.name] = vaerdi(i);
+      }
+      const r = k.regn(f, maal, vaerdier, sprog);
+      const maalFelt = felter.find((i) => i.name === maal)!;
+      if (r.ok) {
+        const x = k.fromSI(r.x!, f.v[maal][1] ?? '');
+        maalFelt.value = maalFelt.dataset.vist = k.fmtSprog(sprog, x, 4);
+        maalFelt.dataset.fuld = String(x);
+        const linjer = [`<strong>${esc(maal)} = ${esc(r.tekst!)}</strong>`];
+        if (r.alts?.length) linjer.push(`${en ? 'Other solutions' : 'Andre løsninger'}: ${esc(r.alts.join('; '))}`);
+        for (const a of r.advarsler) linjer.push(`<span class="advarsel">${esc(a)}</span>`);
+        for (const n of r.noter) linjer.push(esc(n));
+        svar.innerHTML = linjer.join('<br>');
+      } else {
+        maalFelt.value = '';
+        delete maalFelt.dataset.fuld;
+        svar.textContent = r.mangler ? `${en ? 'Enter a number in' : 'Skriv et tal i'}: ${r.mangler.join(', ')}` : r.advarsler.join(' ');
+      }
+    };
+    form.addEventListener('input', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT') opdater(); });
+    vaelg.addEventListener('change', () => {
+      const i = felter.find((x) => x.name === vaelg.value)!;
+      i.value = '';
+      delete i.dataset.fuld;
+      opdater();
+    });
+    form.addEventListener('submit', (e) => e.preventDefault());
+    opdater();
+  }
+  // Kopiér til Mathcad: formlen med eksempeltal som Mathcad Prime-tekst, der sættes ind med Ctrl+V.
+  // Modulet hentes, når man nærmer sig knappen, så klikket ikke venter på det (nogle browsere kræver det).
+  let mathcad: Promise<typeof import('../lib/mathcad')> | null = null;
+  const hentMathcad = () => (mathcad ??= import('../lib/mathcad'));
+  // Reserve, når browseren ikke giver adgang til udklipsholderen (samme metode som PTC's hjælp)
+  const kopierMedFelt = (tekst: string) => {
+    const felt = document.createElement('textarea');
+    felt.value = tekst;
+    felt.style.position = 'fixed';
+    felt.style.opacity = '0';
+    document.body.append(felt);
+    felt.select();
+    const ok = document.execCommand('copy');
+    felt.remove();
+    if (!ok) throw new Error('kopiering afvist');
+  };
+  document.querySelectorAll<HTMLButtonElement>('.mathcad-knap').forEach((b) => {
+    b.addEventListener('pointerenter', hentMathcad, { once: true });
+    b.addEventListener('focus', hentMathcad, { once: true });
+    b.addEventListener('click', async () => {
+      const besked = b.nextElementSibling as HTMLElement;
+      besked.textContent = '';
+      try {
+        const { mathcadXml } = await hentMathcad();
+        const tekst = mathcadXml(data[b.dataset.id!]);
+        if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(tekst).catch(() => kopierMedFelt(tekst));
+        else kopierMedFelt(tekst);
+        b.focus();
+        besked.textContent = en ? 'Copied. Click in Mathcad Prime and press Ctrl+V.' : 'Kopieret. Klik i Mathcad Prime, og tryk Ctrl+V.';
+      } catch {
+        besked.textContent = en ? 'Could not copy. The browser may not allow it here.' : 'Kunne ikke kopiere. Browseren tillader det måske ikke her.';
+      }
+    });
+  });
+  document.querySelectorAll<HTMLDetailsElement>('details.regner').forEach((d) => {
+    d.addEventListener('toggle', () => d.open && opsaet(d));
+  });
+</script>

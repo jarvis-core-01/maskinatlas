@@ -1,0 +1,18 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import type { Indlaeg } from '../i18n/indhold';
+import { datoLang, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog; post: Indlaeg }
+const { sprog, post } = Astro.props;
+const { Content } = await render(post.post);
+const fmt = datoLang(sprog);
+---
+<Base title={post.data.title} description={post.data.description} andet={post.andet}>
+  <article>
+    <h1>{post.data.title}</h1>
+    <p class="meta">{fmt.format(post.data.date)}</p>
+    <Content />
+  </article>
+</Base>

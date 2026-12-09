@@ -1,0 +1,54 @@
+{
+  "slug": "non-return-valve",
+  "titel": "Non-return valve",
+  "beskrivelse": "Spring-loaded lift check valve for fitting between two flanges, cut open: body with guide bush, plug and spring – and how it closes when the flow reverses.",
+  "kilde": {
+    "model": "BOA-RVK, PN 16, EN-GJL-250, DN 125 (between flanges)",
+    "udgave": "7119.1/17-EN",
+    "maal": [
+      "The face-to-face length between the flanges",
+      "The largest diameter of the body and the centring diameter for PN 16, where the body rests against the flange bolts",
+      "The diameter of the inlet and the outlet"
+    ],
+    "antaget": [
+      "The wall thickness of the body, the chamber, the seat, the shape of the plug, the spindle, the guide bush and the spring are scaled from the sectional drawing, which applies to several sizes",
+      "The guide bush is drawn held by three ribs; the sectional drawing does not show how many there are",
+      "The outer contour of the body is simplified to a round arc; the centring against the bolts is shown as the outer diameter of the body",
+      "The plug is shown lifted while liquid is flowing; the wire and number of coils of the spring are assumed"
+    ],
+    "stykliste": "The sectional drawing and the parts list in the booklet (DN 125–200, PN 6/10/16)",
+    "bilag": []
+  },
+  "grupper": {},
+  "dele": [
+    "Body",
+    "Valve plug",
+    "Spring"
+  ],
+  "labels": {
+    "rvk_hus": {
+      "navn": "Valve body",
+      "def": "The body is cast in one piece with the seat and the guide bush. It is clamped between two pipe flanges, and the flange bolts hold it in the centre, so that the valve takes up very little space in the pipeline."
+    },
+    "rvk_saede": {
+      "navn": "Seat",
+      "def": "The ring at the bottom of the body that the plug closes against. Here metal seals against metal. Dirt or wear on the seat gives a valve that does not close tightly, so that the liquid can flow back through the pump."
+    },
+    "rvk_kegle": {
+      "navn": "Valve plug",
+      "def": "The plug is lifted by the liquid when it flows the right way. The conical underside guides the liquid out to the side. The spindle slides in the guide bush, so that the plug is held centred over the seat."
+    },
+    "rvk_boesning": {
+      "navn": "Guide bush",
+      "def": "The bush in the middle of the body that the spindle of the plug slides in. It is cast in one piece with the body and held by ribs, so that the liquid can flow past."
+    },
+    "rvk_fjeder": {
+      "navn": "Spring",
+      "def": "The spring of stainless steel presses the plug against the seat. That is why the valve closes before the flow reverses, so that there is no pressure surge. It also means that the valve can be installed in any position."
+    },
+    "rvk_aabning": {
+      "navn": "Opening pressure",
+      "def": "The overpressure under the plug that is needed to lift it against the spring. If the pressure is lower, the valve stays closed. When the pump stops, the pressure falls and the spring closes the valve, so that the liquid does not flow backwards through the pump."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+---
+// Søgning med Pagefind. Indekset bygges efter Astro (npm run build), så søgningen virker kun i det byggede site.
+// Pagefind laver et indeks pr. sprog ud fra <html lang>, så den engelske side kun finder engelske sider.
+import Base from '../layouts/Base.astro';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const tekst = en
+  ? 'Search subjects, formulas, concepts, property tables, models, the AI page and blog posts.'
+  : 'Søg i fag, formler, begreber, stoftabeller, modeller, AI-siden og blogindlæg.';
+---
+<Base title={en ? 'Search' : 'Søg'} description={tekst} soegbar={false} andet={sti(en ? 'da' : 'en', 'soeg')}>
+  <h1>{en ? 'Search' : 'Søg'}</h1>
+  <p class="lead">{tekst}</p>
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <div id="soeg"></div>
+  <noscript><p>{en ? 'The search needs JavaScript.' : 'Søgningen kræver JavaScript.'}</p></noscript>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    (function () {
+      var start = function () {
+        var ui = new PagefindUI({ element: '#soeg', showSubResults: true, showImages: false, resetStyles: false, autofocus: true });
+        var q = new URLSearchParams(location.search).get('q');
+        if (q) ui.triggerSearch(q);
+      };
+      if (window.PagefindUI) start();
+      else document.querySelector('script[src="/pagefind/pagefind-ui.js"]').addEventListener('load', start);
+    })();
+  </script>
+</Base>

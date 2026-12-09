@@ -1,0 +1,9 @@
+---
+import StofSide from '../../../views/StofSide.astro';
+import { data } from '../../../i18n/data';
+
+export function getStaticPaths() {
+  return data('en').stoffer.map((s, nr) => ({ params: { slug: s.slug }, props: { nr } }));
+}
+---
+<StofSide sprog="en" nr={Astro.props.nr} />

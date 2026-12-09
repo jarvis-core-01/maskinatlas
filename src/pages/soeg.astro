@@ -1,23 +1,4 @@
 ---
-// Søgning med Pagefind. Indekset bygges efter Astro (npm run build), så søgningen virker kun i det byggede site.
-import Base from '../layouts/Base.astro';
+import Soeg from '../views/Soeg.astro';
 ---
-<Base title="Søg" description="Søg i fag, formler, begreber, stoftabeller, modeller, AI-siden og blogindlæg." soegbar={false}>
-  <h1>Søg</h1>
-  <p class="lead">Søg i fag, formler, begreber, stoftabeller, modeller, AI-siden og blogindlæg.</p>
-  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
-  <div id="soeg"></div>
-  <noscript><p>Søgningen kræver JavaScript.</p></noscript>
-  <script is:inline src="/pagefind/pagefind-ui.js"></script>
-  <script is:inline>
-    (function () {
-      var start = function () {
-        var ui = new PagefindUI({ element: '#soeg', showSubResults: true, showImages: false, resetStyles: false, autofocus: true });
-        var q = new URLSearchParams(location.search).get('q');
-        if (q) ui.triggerSearch(q);
-      };
-      if (window.PagefindUI) start();
-      else document.querySelector('script[src="/pagefind/pagefind-ui.js"]').addEventListener('load', start);
-    })();
-  </script>
-</Base>
+<Soeg sprog="da" />

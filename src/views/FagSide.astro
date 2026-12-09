@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { data } from '../i18n/data';
+import { sti, visTal, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog; nr: number }
+// nr: fagets plads i src/data/fag.ts (den samme på begge sprog)
+const { sprog, nr } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const f = d.fag[nr];
+const andet = data(en ? 'da' : 'en').fag[nr];
+const m = d.moduler[f.modul];
+const semTekst = f.semestre.map((s) => `${s.sem}${s.del ? ` (${s.del})` : ''}: ${visTal(sprog, s.ects)} ECTS`).join(' · ');
+---
+<Base
+  title={f.navn}
+  description={en
+    ? `${f.navn} (${m.navn}): ${m.omraadeNavn.toLowerCase()} with formulas, concepts and property tables.`
+    : `${f.navn} (${m.navn}): ${m.omraadeNavn.toLowerCase()} med formler, begreber og stoftabeller.`}
+  andet={sti(en ? 'da' : 'en', 'fag', andet.slug)}
+>
+  <p class="label"><a href={sti(sprog, 'fag')}>{en ? 'Subjects' : 'Fag'}</a> · {m.navn}</p>
+  <h1>{f.navn}</h1>
+  <p class="meta">{semTekst}</p>
+
+  {f.formelOmraader.length > 0 && (
+    <>
+      <h2 class="label">{en ? 'Formulas' : 'Formelsamling'}</h2>
+      <ul class="kompakt">
+        {f.formelOmraader.map((o) => <li><a href={d.omraadeHref(o)}>{d.omraadeById.get(o)!.navn}</a></li>)}
+      </ul>
+    </>
+  )}
+
+  <h2 class="label">{m.omraadeNavn}</h2>
+  <ol class="eksamen">
+    {f.omraader.map((e) => {
+      const tom = !(e.formler?.length || e.begreber?.length || e.stof?.length || e.links?.length);
+      return (
+        <li>
+          <h3>{e.titel}{tom && <span class="maerke">{en ? 'Under construction' : 'Under opbygning'}</span>}</h3>
+          {e.links?.length ? (
+            <p><span class="lille">{en ? 'Material' : 'Materiale'}</span> {e.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.titel}</a> <span class="meta">({l.type})</span></>)}</p>
+          ) : null}
+          {e.formler?.length ? (
+            <p><span class="lille">{en ? 'Formulas' : 'Formler'}</span> {e.formler.map((id, i) => <>{i > 0 && ' · '}<a href={d.formelHref(id)}>{d.formelById.get(id)!.n}</a></>)}</p>
+          ) : null}
+          {e.begreber?.length ? (
+            <p><span class="lille">{en ? 'Concepts' : 'Begreber'}</span> {e.begreber.map((id, i) => <>{i > 0 && ' · '}<a href={d.begrebHref(id)}>{d.begrebById.get(id)!.t}</a></>)}</p>
+          ) : null}
+          {e.stof?.length ? (
+            <p><span class="lille">{en ? 'Property tables' : 'Stoftabeller'}</span> {e.stof.map((s, i) => <>{i > 0 && ' · '}<a href={d.stofHref(s)}>{d.stofNavn(s)}</a></>)}</p>
+          ) : null}
+        </li>
+      );
+    })}
+  </ol>
+  <p class="meta">{m.fodnote}</p>
+</Base>

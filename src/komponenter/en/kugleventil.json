@@ -1,0 +1,66 @@
+{
+  "slug": "ball-valve",
+  "titel": "Ball valve",
+  "beskrivelse": "Full bore ball valve with welded ends, cut open: a ball with a hole as large as the pipe, two seats pressed against the ball by springs, and the stem with stuffing box and handle – shown open.",
+  "kilde": {
+    "model": "JIP-WW DN50, full bore, welded ends, with handle",
+    "udgave": "AI182286465485en-011201, 2024.09",
+    "maal": [
+      "The diameter and wall thickness of the body and the diameter of the welded ends",
+      "The bore and the overall length",
+      "The height to the stuffing box and the handle, the diameter of the stuffing box and the length of the handle"
+    ],
+    "antaget": [
+      "The diameter of the ball, the seats, the springs, the pipe insert and the inside of the stuffing box are drawn from the sectional drawing without dimensions",
+      "The transition from the body to the welded ends is drawn as a cone"
+    ],
+    "stykliste": "The sectional drawing and the materials list for DN50–80 with handle in the data sheet",
+    "bilag": []
+  },
+  "grupper": {
+    "Kugleventil": "Ball valve"
+  },
+  "dele": [
+    "Welded ends",
+    "Body",
+    "Ball",
+    "Ball seats with springs",
+    "Stem",
+    "Stuffing box with graphite packing",
+    "Handle"
+  ],
+  "labels": {
+    "kv_skal": {
+      "navn": "Body",
+      "def": "The body is a steel tube that is welded together with the end pieces. The valve therefore cannot be taken apart; it must be replaced if it becomes leaky."
+    },
+    "kv_ender": {
+      "navn": "Welded ends",
+      "def": "The valve is welded directly into the pipe, which is common in district heating, where the pipes lie in the ground."
+    },
+    "kv_kugle": {
+      "navn": "Ball",
+      "def": "The stainless steel ball has a hole as large as the pipe. When it is turned a quarter of a turn, the hole is across the pipe, and the valve is closed."
+    },
+    "kv_saede": {
+      "navn": "Ball seats",
+      "def": "Rings of carbon-reinforced PTFE seal against the ball. Springs press them against the ball, so they keep sealing as they wear."
+    },
+    "kv_spindel": {
+      "navn": "Stem",
+      "def": "The stem turns the ball. It sits in a slot in the top of the ball, so the ball can move slightly towards the seat on the unpressurised side."
+    },
+    "kv_pak": {
+      "navn": "Stuffing box",
+      "def": "The graphite packing seals around the stem. If it leaks at the stem, the packing can be tightened with the nut."
+    },
+    "kv_greb": {
+      "navn": "Handle",
+      "def": "The handle is along the pipe when the valve is open, and across it when it is closed. A ball valve must be fully open or fully closed; half open, the water wears the seats."
+    },
+    "kv_fuld": {
+      "navn": "Full bore",
+      "def": "The hole in the ball is as large as that of the pipe. The open valve therefore gives almost no pressure loss, and a cleaning pig can be sent through."
+    }
+  }
+}

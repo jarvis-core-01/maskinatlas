@@ -1,0 +1,69 @@
+{
+  "slug": "isolating-transformer",
+  "titel": "Isolating transformer",
+  "beskrivelse": "Single-phase control and isolating transformer, cut open at the front corner: a primary winding and a secondary winding in separate chambers on the same bobbin around the centre limb in a core of stacked laminations. The secondary side is galvanically isolated from the mains.",
+  "kilde": {
+    "titel": "Control- and safety isolating- resp. isolating transformer STE 320/4/23",
+    "model": "STE 320/4/23",
+    "udgave": "STE 320/4/23",
+    "maal": [
+      "The width, height and depth of the base plate, the hole spacings and the thickness of the core stack (the dimension drawing)",
+      "Primary with taps to adjust the voltage, secondary, open type with spring terminals, tab for the protective conductor and base plate with slotted holes (the data sheet)"
+    ],
+    "antaget": [
+      "The core laminations are a standard EI lamination that fits the width and height on the drawing",
+      "The coil's two chambers, the layers of the windings and the number and position of the terminals are assumed from the picture",
+      "Only the flux loop through the centre limb and the right-hand outer limb is drawn (in the section); the loop through the left-hand outer limb is identical",
+      "The number of laminations, the dimensions of the terminals, base plate and tab, and the size of the holes are assumed"
+    ],
+    "stykliste": "The data sheet's technical data and picture",
+    "bilag": [],
+    "udgiver": "Block Transformatoren-Elektronik (downloaded from the distributor Farnell)"
+  },
+  "grupper": {
+    "Transformer": "Transformer"
+  },
+  "dele": [
+    "Laminated iron core",
+    "Primary winding",
+    "Secondary winding",
+    "Bobbin",
+    "Spring terminals",
+    "Protective conductor tab",
+    "Base plate"
+  ],
+  "labels": {
+    "tf_kerne": {
+      "navn": "Iron core",
+      "def": "The core is stacked from thin, insulated laminations shaped like an E and an I, so the eddy currents become small. It carries the flux through both windings."
+    },
+    "tf_primaer": {
+      "navn": "Primary winding",
+      "def": "The winding is connected to the mains. With the taps, a mains voltage slightly above or below the nominal can be compensated."
+    },
+    "tf_sekundaer": {
+      "navn": "Secondary winding",
+      "def": "The winding supplies the control voltage. It has no electrical connection to the primary side, only a magnetic connection through the core."
+    },
+    "tf_spole": {
+      "navn": "Bobbin",
+      "def": "The bobbin holds the windings in separate chambers with a partition between them, so the insulation between primary and secondary is reliable."
+    },
+    "tf_klemmer": {
+      "navn": "Spring terminals",
+      "def": "The wires are inserted into spring terminals on top of the coil: primary on one side and secondary on the other."
+    },
+    "tf_pe": {
+      "navn": "PE tab",
+      "def": "The tab connects the core to the protective conductor."
+    },
+    "tf_fod": {
+      "navn": "Base plate",
+      "def": "The base plate with slotted holes is screwed fast in the switchboard."
+    },
+    "tf_flux": {
+      "navn": "Magnetic flux",
+      "def": "The alternating current in the primary winding produces a flux that changes direction. It goes through the centre limb and back through the two outer limbs and induces the voltage in the secondary winding."
+    }
+  }
+}

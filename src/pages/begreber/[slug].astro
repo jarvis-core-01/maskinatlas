@@ -1,73 +1,9 @@
 ---
-// Begreberne i ét fag fra Formelsamlingen, grupperet efter kategori. Oversigten over fagene og søgningen står
-// på /begreber/ (index.astro).
-import katex from 'katex';
-import Base from '../../layouts/Base.astro';
-import { begreber, begrebFag, begrebById, begrebFagFor, begrebFagSlug, begrebKatId, begrebHref, type BegrebFag } from '../../lib/studie';
-import { begrebTex } from '../../data/begreb-tex';
-import { prosa } from '../../lib/prosa';
+import BegrebFag from '../../views/BegrebFag.astro';
+import { data } from '../../i18n/data';
 
 export function getStaticPaths() {
-  return begrebFag.map((f) => ({ params: { slug: begrebFagSlug(f) }, props: { f } }));
+  return data('da').begrebFag.map((f, nr) => ({ params: { slug: f.slug }, props: { nr } }));
 }
-const { f } = Astro.props as { f: BegrebFag };
-const liste = begreber.filter((b) => begrebFagFor(b) === f);
-const iKat = (kat: string) => liste.filter((b) => b.kat === kat).sort((a, b) => a.t.localeCompare(b.t, 'da'));
-const tex = (s: string) => katex.renderToString(s, { throwOnError: true, strict: 'ignore' });
-
-// Formlerne står kun som tekst i øjebliksbilledet; LaTeX'en ligger i data/begreb-tex.ts. Har appen ændret en
-// formel siden, stopper bygget her, så den ikke vises forkert.
-for (const b of liste) {
-  const t = begrebTex[b.id];
-  if (b.f && t?.f !== b.f) throw new Error(`Begrebet ${b.id} har en ny eller ændret formel: ret src/data/begreb-tex.ts (${b.f})`);
-  if (!b.f && t) throw new Error(`Begrebet ${b.id} har ikke længere en formel: fjern det fra src/data/begreb-tex.ts`);
-}
-// Hver formel for sig, så de kan bryde om på en smal skærm.
-const formelHtml = (id: string) => begrebTex[id].tex.split(String.raw` \qquad `).map((d) => `<span class="bf">${tex(String.raw`\displaystyle ` + d)}</span>`).join('');
-
-// Symbolet: forkortelser (BEP, NPSH) og fodtegn efter _ opret, græske bogstaver som LaTeX.
-const GR: Record<string, string> = { η: 'eta', λ: 'lambda', ζ: 'zeta', φ: 'varphi', ν: 'nu', β: 'beta', π: 'pi', σ: 'sigma', τ: 'tau', ε: 'varepsilon', γ: 'gamma', θ: 'theta', κ: 'kappa', ρ: 'rho', ω: 'omega' };
-// Mellemrum i et symbol ("I_k min", "cos φ") skal ses og ikke forsvinde i \mathrm; ">" i "I>" er en del af
-// symbolet og ikke et ulighedstegn med luft omkring. & % # $ er tegn i LaTeX og skal skrives som \& osv. ("P&ID").
-const mrum = (x: string) => x.replace(/ /g, '\\ ').replace(/>/g, '{>}').replace(/[&%#$]/g, (c) => '\\' + c);
-const symDel = (x: string) => {
-  const [b, ...fod] = x.split('_');
-  const base = GR[b] ? '\\' + GR[b] : b.length > 1 ? `\\mathrm{${mrum(b)}}` : b;
-  return fod.length ? `${base}_{\\mathrm{${mrum(fod.join(','))}}}` : base;
-};
-// Flere symboler skilles med ", " eller " / " (fx "I_cu / I_cn").
-const symHtml = (s: string) => tex(s.split(', ').map((d) => d.split(' / ').map(symDel).join('\\ /\\ ')).join(',\\ '));
-// "Se også" i samme fag bliver på siden; ellers til det andet fags side.
-const seHref = (id: string) => (begrebFagFor(begrebById.get(id)!) === f ? `#${id}` : begrebHref(id));
 ---
-<Base title={`Begreber: ${f.navn}`} description={`${liste.length} begreber fra ${f.navn} på maskinmesteruddannelsen (${f.sem}), kort forklaret med symbol, enhed og formel.`}>
-  <p class="label"><a href="/begreber/">Begreber</a> · {f.sem}</p>
-  <h1>{f.navn}</h1>
-  <p class="lead">{liste.length} begreber med definition og, hvor det giver mening, symbol, enhed og den formel eller regel, der hører til.</p>
-  <nav class="indhold" aria-label="Kategorier" data-pagefind-ignore>
-    <ul class="kompakt">
-      {f.kat.map((k) => <li><a href={`#${begrebKatId(k)}`}>{k}</a></li>)}
-    </ul>
-  </nav>
-  {f.kat.map((k) => (
-    <section>
-      <h2 class="label kat" id={begrebKatId(k)}>{k}</h2>
-      <dl class="begreber">
-        {iKat(k).map((b) => (
-          <div class="begreb">
-            <dt id={b.id}>{b.t}{b.s && !b.t.includes(`(${b.s})`) && !b.t.startsWith(`${b.s}-`) && <span class="symbol"> (<Fragment set:html={symHtml(b.s)} />)</span>}</dt>
-            <dd>
-              <p set:html={prosa(b.d)} />
-              {b.f && <p class="begreb-formel" set:html={formelHtml(b.id)} />}
-              {b.u && <p class="meta">Enhed: {b.u}</p>}
-              {b.se.length > 0 && (
-                <p class="meta">Se også: {b.se.map((id, i) => <>{i > 0 && ', '}<a href={seHref(id)}>{begrebById.get(id)!.t}</a></>)}</p>
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  ))}
-  <p class="meta"><a href="/begreber/">← Alle fag</a></p>
-</Base>
+<BegrebFag sprog="da" nr={Astro.props.nr} />

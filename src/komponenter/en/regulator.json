@@ -1,0 +1,119 @@
+{
+  "slug": "hydraulic-governor",
+  "titel": "Hydraulic governor",
+  "beskrivelse": "Hydro-mechanical speed governor for a diesel engine, cut open on the right-hand side: flyweights on a flyball head sense the engine speed against a spring and move a pilot valve. It sends oil under a power piston, which turns the output shaft and thereby the fuel rack. Two compensating pistons and a needle valve make the governing stable.",
+  "kilde": {
+    "titel": "UG Dial Governor, Product Manual 03040",
+    "model": "UG-8 Dial",
+    "udgave": "Revision G",
+    "maal": [
+      "The square of the housing, the height to the top of the housing and to the cover, the base flange with the holes and the drive shaft (the dimension drawing)",
+      "The height of the output shaft, the distance behind the centre, the length to each side and the travel from no fuel to full fuel (the dimension drawing)",
+      "The parts and their connections according to the schematic diagram and the manual's description of how it works",
+      "The four dials on the front, the needle valve at the bottom and the oil level sight glass (the dimension drawing)"
+    ],
+    "antaget": [
+      "The position and size of the parts inside the housing are assumed; the manual only shows them schematically",
+      "The connections of the load limit and the droop setting inside the housing, the non-return valves and the oil passages are not drawn",
+      "The movement shows a load change qualitatively: the speed falls, the weights move in, the piston turns the output shaft towards more fuel, and the compensation closes the pilot valve again"
+    ],
+    "stykliste": "The item list of the schematic diagram",
+    "bilag": []
+  },
+  "grupper": {
+    "Regulering": "Governing",
+    "Olie og kompensation": "Oil and compensation"
+  },
+  "dele": [
+    "Flyball head with flyweights",
+    "Speeder spring",
+    "Pilot valve",
+    "Rotating bushing",
+    "Power piston",
+    "Output shaft",
+    "Droop lever",
+    "Speed setting",
+    "Oil pump",
+    "Accumulators",
+    "Large compensating piston",
+    "Small compensating piston",
+    "Needle valve",
+    "Floating lever",
+    "Load limit",
+    "Spring drive"
+  ],
+  "labels": {
+    "ug_kuglehoved": {
+      "navn": "Flyball head",
+      "def": "The governor's sensor, which rotates in step with the engine. The faster it rotates, the further the weights swing out and push the thrust bearing upwards; if the engine slows down, the spring pulls them in again."
+    },
+    "ug_fjeder": {
+      "navn": "Speeder spring",
+      "def": "The counterforce to the centrifugal force of the weights. The balance between spring and weights determines the speed the governor holds; a tighter spring moves the balance up to a higher speed."
+    },
+    "ug_pilot": {
+      "navn": "Pilot valve",
+      "def": "The valve that controls the power piston. In the centre position its edge covers the control port, and nothing moves. If the speed changes, the flyball head moves the valve out of the centre, and the power piston has oil supplied or drained off until the valve is back in the centre."
+    },
+    "ug_boesning": {
+      "navn": "Rotating bushing",
+      "def": "The bushing around the pilot valve is constantly moving, driven by the drive shaft. Because it never stands still, even a small force from the flyball head can move the valve. The bushing also carries one of the oil pump's gears."
+    },
+    "ug_stempel": {
+      "navn": "Power piston",
+      "def": "The piston that provides the force to move the fuel rack. The underside is larger than the upper side: with pressure oil on both sides it is lifted, and with the underside open to the sump the oil on the upper side pushes it down. Up gives more fuel."
+    },
+    "ug_aksel": {
+      "navn": "Output shaft",
+      "def": "The governor's output. The shaft projects from both sides of the housing, so the fuel rack can be connected wherever it suits, and its angle goes from stop to full fuel."
+    },
+    "ug_statik": {
+      "navn": "Droop lever",
+      "def": "Droop means that the speed falls a little when the load rises. The lever provides it by slackening the spring slightly when the output shaft moves towards more fuel. This makes generators in parallel share the load between them."
+    },
+    "ug_hastighed": {
+      "navn": "Speed setting",
+      "def": "The knob screws the upper end of the spring up or down and changes the speed the governor holds. With several generators in parallel, it changes the load instead."
+    },
+    "ug_pumpe": {
+      "navn": "Oil pump",
+      "def": "The governor has its own oil system and does not need oil from the engine. The pump is a gear pump, and the non-return valves send the pressure the same way out, even when the engine runs backwards."
+    },
+    "ug_akku": {
+      "navn": "Accumulators",
+      "def": "A small oil store under spring pressure that keeps the pressure steady when the power piston suddenly needs a lot of oil. If the pressure becomes too high, the pistons are pushed so far that they open to the sump, so they also act as a relief valve."
+    },
+    "ug_kstor": {
+      "navn": "Large compensating piston",
+      "def": "This is where the compensation begins: the compensating lever gives the large piston a movement every time the output shaft turns, and the oil the piston displaces goes directly over to the small piston."
+    },
+    "ug_klille": {
+      "navn": "Small compensating piston",
+      "def": "The piston pushes the pilot valve back towards the centre, before the engine has reached the new speed. This way the governor does not give too much fuel and does not hunt; the effect is a temporary droop."
+    },
+    "ug_naale": {
+      "navn": "Needle valve",
+      "def": "Determines how quickly the compensation lets go again. The oil seeps slowly past the needle, the small piston finds its way back to its rest position, and the speed ends at the set value."
+    },
+    "ug_svoem": {
+      "navn": "Floating lever",
+      "def": "The lever connects the rod from the flyball head, the pilot valve piston and the small compensating piston, so both can move the pilot valve."
+    },
+    "ug_last": {
+      "navn": "Load limit",
+      "def": "A mechanical stop, so the governor cannot give more fuel than set. In the lowest position the knob holds the pilot valve up, and the engine stops."
+    },
+    "ug_drev": {
+      "navn": "Spring drive",
+      "def": "The drive with leaf springs is pulled by the bushing's gear and drives the flyball head. The other wheel in the oil pump sits on it."
+    },
+    "ug_trykolie": {
+      "navn": "Pressure oil",
+      "def": "The pump fills the accumulators. The pressure oil is always present above the power piston and at the pilot valve."
+    },
+    "ug_styreolie": {
+      "navn": "Control oil",
+      "def": "Through the control port, oil runs under the power piston or out of it again, depending on where the pilot valve stands."
+    }
+  }
+}

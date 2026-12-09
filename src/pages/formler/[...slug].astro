@@ -1,19 +1,9 @@
 ---
-import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import { fagHref } from '../../data/fag';
+import FormelNote from '../../views/FormelNote.astro';
+import { formelNoter } from '../../i18n/indhold';
 
 export async function getStaticPaths() {
-  const sider = await getCollection('formler');
-  return sider.map((side) => ({ params: { slug: side.id }, props: { side } }));
+  return (await formelNoter('da')).map((note) => ({ params: { slug: note.id }, props: { note } }));
 }
-const { side } = Astro.props;
-const { Content } = await render(side);
 ---
-<Base title={side.data.title} description={side.data.description}>
-  <article>
-    <p class="label"><a href="/formler/">Formler</a> · <a href={fagHref(side.data.fag)}>{side.data.fag}</a></p>
-    <h1>{side.data.title}</h1>
-    <Content />
-  </article>
-</Base>
+<FormelNote sprog="da" note={Astro.props.note} />

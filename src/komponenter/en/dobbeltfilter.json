@@ -1,0 +1,89 @@
+{
+  "slug": "duplex-filter",
+  "titel": "Duplex filter",
+  "beskrivelse": "Duplex filter with changeover valve cut open: the oil passes through one of two filters, while the other can be changed without stopping the plant. In the housing the oil flows from the outside inwards through the pleats of the element and down through the core to the outlet.",
+  "kilde": {
+    "model": "RFLD 331 with flange connection DN 50 (SAE code 61) and return filter element",
+    "udgave": "PN#02081318 / 04.26",
+    "maal": [
+      "Width over both housings, depth, height and the clearance for removing the element (the dimension table)",
+      "The distance between inlet and outlet and the bolt pattern of the flanges (the dimension table)",
+      "Inlet at the top and outlet at the bottom by the changeover valve, the clogging indicator, the vent plug and the drains on the dirty and clean side (the dimension sketch)",
+      "The bypass valve in the closed end cap of the element and the magnetic clogging indicator (the text of the data sheet)"
+    ],
+    "antaget": [
+      "The data sheet has no section: the plug and channels of the changeover valve, the walls of the housings, the size and pleats of the element, the bypass valve and the retaining spring are drawn after the usual construction",
+      "The oil flows from the outside inwards through the element, so the bypass valve in the closed end cap leads from the dirty to the clean side",
+      "The diameter of the housings and the size of the changeover housing are fitted to the width and depth in the dimension table",
+      "The changeover valve is fixed with the right-hand filter in service"
+    ],
+    "stykliste": "The dimension sketch and the text of the data sheet; the parts in the housings and the changeover valve after the usual construction",
+    "bilag": []
+  },
+  "grupper": {
+    "Dobbeltfilter": "Duplex filter",
+    "Tilslutning": "Connection"
+  },
+  "dele": [
+    "Filter housings",
+    "Filter elements with pleats, core and outer tube",
+    "Bypass valve in the end cap of the element",
+    "Changeover valve with plug",
+    "Handle",
+    "Covers with vent plug",
+    "Clogging indicator",
+    "Drains",
+    "Inlet and outlet with flange faces",
+    "Retaining spring"
+  ],
+  "labels": {
+    "df_hus": {
+      "navn": "Filter housing",
+      "def": "Two identical cast iron housings stand on either side of the changeover valve. One is in service, the other stands ready with a clean element."
+    },
+    "df_element": {
+      "navn": "Filter element",
+      "def": "The filter material is laid in pleats, so the area becomes large. The oil goes from the outside inwards, and the dirt stays on the outside when the element is taken out."
+    },
+    "df_omloeb": {
+      "navn": "Bypass valve",
+      "def": "The valve in the closed end cap of the element opens when the pressure drop across a clogged element becomes too large, so the oil can pass around it. Then the oil is not filtered, and the element must be changed."
+    },
+    "df_omskifter": {
+      "navn": "Changeover valve",
+      "def": "The plug leads the inlet to one housing and takes the outlet from the same housing. When the handle is turned, both paths change at once."
+    },
+    "df_haandtag": {
+      "navn": "Handle",
+      "def": "The handle turns the plug and shows which filter is in service. The clean filter is filled and vented before changing over."
+    },
+    "df_daeksel": {
+      "navn": "Cover",
+      "def": "The cover is unbolted when the element is to be changed. The plug in the top is used to let the air out when the housing is filled again."
+    },
+    "df_indikator": {
+      "navn": "Clogging indicator",
+      "def": "The indicator measures the pressure drop across the element with a magnet and signals when the element is nearly clogged, before the bypass valve opens."
+    },
+    "df_aftap": {
+      "navn": "Drains",
+      "def": "Each housing has a drain on the dirty side and one on the clean side, so the housing can be emptied before the cover is taken off."
+    },
+    "df_flange": {
+      "navn": "Inlet and outlet",
+      "def": "The inlet is at the top and the outlet at the bottom on the same side of the changeover valve. The pipes are fixed with flanges and four bolts."
+    },
+    "df_fjeder": {
+      "navn": "Retaining spring",
+      "def": "The spring under the cover holds the element down against the seat in the bottom, so the oil cannot run around it."
+    },
+    "df_dp": {
+      "navn": "Pressure drop",
+      "def": "The pressure drop across the element rises as it fills with dirt. It is followed on the indicator, and the element is changed in good time."
+    },
+    "df_skift": {
+      "navn": "Changeover in service",
+      "def": "Because there are two filters, one can be cleaned or changed while the oil goes through the other. The engine or plant does not have to stop."
+    }
+  }
+}

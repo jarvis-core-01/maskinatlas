@@ -1,0 +1,68 @@
+{
+  "slug": "butterfly-valve",
+  "titel": "Butterfly valve",
+  "beskrivelse": "Rubber-lined butterfly valve for fitting between flanges, cut open: body, liner, disc, stems, bearings and lever – and why it is used to shut off, not to regulate.",
+  "kilde": {
+    "model": "ISORIA 16, body T1 (between flanges), DN 150, EPDM liner, with lever S+",
+    "udgave": "8445.5/07-EN",
+    "maal": [
+      "The face-to-face length and the height of the body above and below the axis of the pipe",
+      "The top flange to ISO 5211, the size and height of the square",
+      "The dimensions of the disc",
+      "The length and height of the lever"
+    ],
+    "antaget": [
+      "The sectional drawing is not dimensioned: the ring of the body, the shape and thickness of the liner, the profile of the disc, the diameters of the stems and the position of the bearings are scaled from it",
+      "The disc is shown partly open, so that one can see where the liquid flows; in operation the valve is either fully open or closed"
+    ],
+    "stykliste": "The sectional drawing and the parts list in the booklet (DN 40–150) and the table of the lever",
+    "bilag": []
+  },
+  "grupper": {},
+  "dele": [
+    "Body",
+    "Shaft",
+    "Drive shaft",
+    "Plain bearing",
+    "O-ring",
+    "Liner",
+    "Disc",
+    "Screws",
+    "Plug",
+    "Nameplate with grooved pin",
+    "Lever"
+  ],
+  "labels": {
+    "sp_hus": {
+      "navn": "Body",
+      "def": "The body of cast iron is clamped between two pipe flanges with long bolts. It is short, so that the valve takes up little space in the pipeline."
+    },
+    "sp_foring": {
+      "navn": "Rubber liner",
+      "def": "A rubber liner covers the inside of the body and extends over the flange faces, so that it seals both against the disc and against the pipe flanges. The liquid touches only the liner and the disc."
+    },
+    "sp_spjaeld": {
+      "navn": "Disc",
+      "def": "A round disc that is turned a quarter turn. When closed, its edge presses against the liner and seals. When open, it stands lengthways in the flow and gives only a little pressure loss."
+    },
+    "sp_aksler": {
+      "navn": "Stems",
+      "def": "The drive shaft at the top and the shaft at the bottom hold the disc. The drive shaft has a square that the lever or an actuator is fitted on."
+    },
+    "sp_leje": {
+      "navn": "Bearings and O-ring",
+      "def": "Plain bearings in the neck guide the stems, and an O-ring seals at the drive shaft, so that the liquid does not seep out."
+    },
+    "sp_flange": {
+      "navn": "Top flange",
+      "def": "The flange at the top has a standard hole pattern, so that a lever, a gearbox or a motor or pneumatic actuator can be mounted directly."
+    },
+    "sp_haandtag": {
+      "navn": "Lever",
+      "def": "With the lever the disc is turned a quarter turn from closed to open. It can be locked in the end positions."
+    },
+    "tryktab": {
+      "def": "Fully open, the butterfly valve gives a small pressure loss, but if it is used to throttle, the pressure loss rises quickly, and the edge and the liner are worn. It is therefore used to shut off, for example before and after a pump, so that the pump can be taken apart."
+    }
+  }
+}

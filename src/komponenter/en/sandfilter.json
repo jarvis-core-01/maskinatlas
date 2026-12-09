@@ -1,0 +1,112 @@
+{
+  "slug": "sand-filter",
+  "titel": "Sand filter",
+  "beskrivelse": "Horizontal pressure filter with sand, cut open lengthways. The water enters at the top and is distributed over the sand by spray nozzles. It seeps down through the sand, which holds back the dirt, and is collected in drain pipes with narrow slots in the gravel at the bottom. When the sand is full of dirt, the filter is backwashed: the flow is reversed, the sand bed is lifted, and the dirt is washed out.",
+  "kilde": {
+    "model": "THS3461",
+    "udgave": "P/N 155696 Rev. L",
+    "maal": [
+      "The outside diameter and length of the tank, the height to the connections and the position of the connections, vent and saddles, and the width of the saddles (the drawing and the table for the tank)",
+      "The filter area, the flow at three filtration rates, the quantity of sand and gravel, the thickness of the sand bed and the gravel bed and the freeboard above the sand (the table)",
+      "Saddles, manhole with cover and yoke, long and short drain pipes, media drain, outlet and inlet pipes, spray nozzles, grooved couplings and automatic and manual vents (the parts list and the exploded drawing)",
+      "Backwashing when the pressure drop has risen a certain amount above the value for a clean filter (the instructions), and the material and pressure rating of the tank and the slots of the drain pipes (the appendix)"
+    ],
+    "antaget": [
+      "The shape of the ends, the position of the pipes inside the tank and the shape of the spray nozzles are assumed from the drawing",
+      "Sand and gravel are drawn transparent and only in the cylindrical part, and the manhole is drawn round",
+      "The backwashing is shown faster and more often than in operation"
+    ],
+    "stykliste": "The parts list and the exploded drawing in the instructions",
+    "bilag": [
+      {
+        "udgave": "P1-156 10/19",
+        "brugtTil": "The material and pressure rating of the tank, the internal lining and the shape of the drain pipes with slots"
+      }
+    ]
+  },
+  "grupper": {
+    "Tank": "Tank",
+    "Indmad og medie": "Internals and media"
+  },
+  "dele": [
+    "Fibreglass tank",
+    "Manhole with cover and yoke",
+    "Saddles",
+    "Connections with grooved coupling",
+    "Automatic and manual vent",
+    "Media drain",
+    "Inlet pipe with spray nozzles",
+    "Outlet pipe with drain pipes",
+    "Sand",
+    "Gravel"
+  ],
+  "labels": {
+    "sf_tank": {
+      "navn": "Tank",
+      "def": "The horizontal tank is made of glass-fibre reinforced polyester and withstands the pressure from the pump. The inside is coated, so that it withstands the water."
+    },
+    "sf_mandehul": {
+      "navn": "Manhole",
+      "def": "Through the manhole in the end one can get into the tank and fill in sand. The cover sits inside the tank and is pressed against the gasket by the pressure; two yokes hold it in place."
+    },
+    "sf_sadel": {
+      "navn": "Saddle",
+      "def": "The tank stands on two saddles, which can be turned, so that the tank can be levelled."
+    },
+    "sf_tilslutning": {
+      "navn": "Connection",
+      "def": "The water enters and leaves through two connections on top with a groove for a grooved coupling."
+    },
+    "sf_udluftning": {
+      "navn": "Vent",
+      "def": "An automatic vent lets air out from the top of the tank, and a manual vent is used when filling and emptying."
+    },
+    "sf_aftapning": {
+      "navn": "Drain",
+      "def": "At the bottom of the end there is a drain, so that the tank can be emptied of water and media."
+    },
+    "sf_indloeb": {
+      "navn": "Inlet pipe",
+      "def": "The inlet pipe distributes the water evenly over the surface of the sand through spray nozzles."
+    },
+    "sf_draen": {
+      "navn": "Drain pipe",
+      "def": "Under the sand there are slotted drain pipes that collect the filtered water. The slots are so narrow that the sand stays in the tank."
+    },
+    "sf_sand": {
+      "navn": "Sand",
+      "def": "The sand holds back the dirt while the water seeps through. Most of the dirt settles in the top layer."
+    },
+    "sf_grus": {
+      "navn": "Gravel",
+      "def": "The gravel under the sand supports the sand and distributes the flow across the drain pipes."
+    },
+    "sf_raavand": {
+      "navn": "Unfiltered water",
+      "def": "The water from the pool with dirt enters through the inlet pipe."
+    },
+    "sf_rentvand": {
+      "navn": "Filtered water",
+      "def": "The water is filtered when it has passed through the sand, and goes back to the pool."
+    },
+    "sf_returskyl": {
+      "navn": "Backwash",
+      "def": "The flow is reversed: the water is forced up through the drain pipes and the sand, so that the bed is lifted and the dirt is washed out through the inlet pipe to the drain."
+    },
+    "sf_areal": {
+      "navn": "Filter area",
+      "def": "The surface of the sand. It determines how much water the filter can take at a given filtration rate.",
+      "enhed": "m²"
+    },
+    "sf_hastighed": {
+      "navn": "Filtration rate",
+      "def": "The water flow divided by the filter area. The table gives the flow at three rates.",
+      "enhed": "m/h"
+    },
+    "sf_dp": {
+      "navn": "Pressure drop",
+      "def": "The pressure drop across the filter grows when the sand fills with dirt. The instructions recommend backwashing when it has risen a certain amount above the value for a clean filter.",
+      "enhed": "bar"
+    }
+  }
+}

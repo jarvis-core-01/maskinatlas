@@ -1,0 +1,268 @@
+{
+  "slug": "centrifugal-pump",
+  "titel": "Centrifugal pump",
+  "beskrivelse": "Single-stage centrifugal pump with axial inlet and bearing bracket, cut open like a sectional drawing: impeller, wear rings, mechanical seal, bearings and all the other parts, with a throttle valve on the discharge branch – and where pressure, flow and power belong.",
+  "kilde": {
+    "model": "NK 125-400 (pump with free shaft end, discharge on the centreline)",
+    "udgave": "98255748 0812",
+    "maal": [
+      "Nominal size (DN) of the suction and discharge branches",
+      "Distance from the suction flange to the centreline of the discharge, and from the centreline of the discharge to the shaft end",
+      "Shaft height above the foot and distance from the shaft to the discharge flange",
+      "Diameter and length of the shaft end and size of the key",
+      "Diameter of the shaft seal",
+      "Position, width, length and thickness of the feet",
+      "Impeller diameter (the largest impeller on the curve sheet)"
+    ],
+    "antaget": [
+      "The outer diameter of the flanges is taken from EN 1092-2 (cast iron flanges), which the NK data booklet refers to",
+      "The shape and width of the volute casing, the position of the tongue and the wall thicknesses",
+      "The impeller profile (shrouds, hub and necks) and the number and shape of the vanes: the profile is scaled from the sectional drawing",
+      "The position of the parts along the shaft and the shape of the seal housing, seal cover and bearing bracket: scaled from the sectional drawing, which applies to several sizes",
+      "The size of the bearings: Grundfos only states that they are ball bearings to DIN 625, so bore, outer diameter and width are scaled from the sectional drawing",
+      "The shape of the shaft seal: drawn after EagleBurgmann’s rubber bellows seal for the same shaft diameter (EN 12756); Grundfos only states the type, and that the seal is from Burgmann",
+      "The shaft diameters at the impeller and between the bearings",
+      "The plugs are drawn as ordinary screw plugs",
+      "The direction of rotation (clockwise as seen from the shaft end)",
+      "The measuring connections of the pressure gauges: at the top of the suction flange and on the side of the discharge flange (with nipple and elbow), so that they sit outside the section; the plugs on the discharge flange sit in a different connection",
+      "The throttle valve is chosen as an example: a KSB BOA-H in angle pattern with a V-port plug (KSB’s variant for throttling), with the outlet towards the bearing bracket and the plug shown partly open",
+      "The inside of the valve (seat, plug, bellows, weld ring, stuffing box, spindle nut and the inside of the bonnet) is scaled from KSB’s sectional drawing, which applies to all sizes; the bore of the inlet and outlet is set equal to DN; the number of bolts between body and bonnet and the position of the locking device on the neck are assumed",
+      "Bolts between the flanges of the pump and the valve are not drawn"
+    ],
+    "stykliste": "The sectional drawing of the NK model A in Grundfos’ NK data booklet (see appendices), which applies to this size; the slinger ring is mentioned in the text of the booklet",
+    "bilag": [
+      {
+        "udgave": "the copy has no edition number",
+        "brugtTil": "The sectional drawing with the parts list (model A), the materials, the type of shaft seal and the type of bearings",
+        "udgiver": "Grundfos (copy at the dealer Motralec; the edition could not be found on Grundfos’ own server)"
+      },
+      {
+        "udgave": "data sheet of 17.10.2026",
+        "brugtTil": "The parts of the shaft seal and the installation dimensions for the shaft diameter in the Grundfos data sheet"
+      },
+      {
+        "udgave": "7150.1/23-EN",
+        "brugtTil": "The throttle valve on the discharge branch (angle valve, PN 16, DN 125): the sectional drawing and parts list, the flange and the outer dimensions – centre distances to the flanges, height to the handwheel, diameter of the handwheel and the bonnet, and diameter and thickness of the flange"
+      }
+    ]
+  },
+  "grupper": {
+    "Pumpehus og hjul": "Pump casing and impeller",
+    "Akseltætning": "Mechanical seal",
+    "Aksel og lejer": "Shaft and bearings",
+    "Ventilhus og kegle": "Valve body and plug",
+    "Overstykke og håndhjul": "Bonnet and handwheel"
+  },
+  "dele": [
+    "Volute casing",
+    "Seal housing",
+    "Wear ring in the volute casing",
+    "Wear ring in the seal housing",
+    "Spacer ring",
+    "Shaft",
+    "Impeller",
+    "Washer",
+    "Lock nut",
+    "Impeller key",
+    "Bearing housing (bearing bracket)",
+    "Ball bearing at the coupling",
+    "Ball bearing at the pump",
+    "Rotating seal ring",
+    "Stationary seat",
+    "Seal cover",
+    "Gasket for the seal cover",
+    "Gasket for the pump casing",
+    "Vent plug",
+    "Drain plug",
+    "Pressure gauge plug",
+    "Slinger ring",
+    "Valve body",
+    "Seat ring",
+    "V-port plug",
+    "Grooved pin",
+    "Spindle",
+    "Bellows",
+    "Weld ring",
+    "Gasket ring",
+    "Bonnet",
+    "Hexagon bolts",
+    "Pressure ring",
+    "Stuffing box packing",
+    "Gland ring",
+    "Gland screw",
+    "Spindle nut",
+    "Thrust bearing",
+    "Ring",
+    "Locking ring",
+    "Handwheel",
+    "Cap with travel stop",
+    "Screw plug",
+    "Plug",
+    "Hexagon socket screw (locking device)",
+    "Nut (locking device)"
+  ],
+  "labels": {
+    "hjul": {
+      "navn": "Impeller",
+      "def": "The rotating part with vanes between a front and a back shroud. The liquid enters at the centre (the eye) and is thrown out towards the rim, so that it gains speed and pressure. The vanes are curved backwards relative to the direction of rotation."
+    },
+    "spiralhus": {
+      "navn": "Volute casing",
+      "def": "The casing around the impeller. The channel gets wider all the way round towards the outlet, so that the speed of the liquid is converted into pressure."
+    },
+    "sugestuds": {
+      "navn": "Suction branch",
+      "def": "The inlet. The liquid flows in along the shaft and meets the eye of the impeller."
+    },
+    "trykstuds": {
+      "navn": "Discharge branch",
+      "def": "The outlet. Here the liquid leaves the volute casing at a higher pressure. On this pump the outlet sits vertically above the centreline of the shaft."
+    },
+    "slidringe": {
+      "navn": "Wear rings",
+      "def": "Replaceable rings in the volute casing and in the seal housing facing the front and back of the impeller. The gap between ring and impeller is small, so only a little liquid flows back from the discharge side to the suction side. If the rings wear, the gap grows, the internal leakage rises and the efficiency falls."
+    },
+    "fastgoerelse": {
+      "navn": "Impeller key, washer and lock nut",
+      "def": "The key transmits the torque from the shaft to the impeller. The washer and the lock nut on the end of the shaft hold the impeller on the shaft."
+    },
+    "afstandsring": {
+      "navn": "Spacer ring",
+      "def": "A ring on the shaft between the impeller and the shaft seal. It gives the seal the right position on the shaft, so that the spring presses the seal ring against the seat with the right force."
+    },
+    "taetningshus": {
+      "navn": "Seal housing",
+      "def": "Closes the volute casing at the back and forms the chamber that the shaft seal sits in. A bore leads liquid from the pump to the sealing faces, so that they are cooled and flushed. The seal housing is pulled out backwards together with the bearing bracket, shaft, impeller and seal, without the volute casing having to come off the pipes."
+    },
+    "glidering": {
+      "navn": "Shaft seal: the rotating part",
+      "def": "The mechanical seal turns with the shaft and consists of a rubber bellows, a spring and a seal ring of carbon. The bellows seals against the shaft. The spring presses the seal ring against the stationary seat. Between the two lapped faces lies a very thin liquid film that both seals and lubricates. If the pump runs dry, the faces are destroyed."
+    },
+    "saede": {
+      "navn": "Shaft seal: the stationary seat",
+      "def": "The fixed ring in the shaft seal, made of silicon carbide. It sits in the seal cover with an O-ring around it that seals against the cover. The seal ring runs against the lapped face of the seat."
+    },
+    "taetningsdaeksel": {
+      "navn": "Seal cover",
+      "def": "The cover that holds the stationary seat of the shaft seal. It is bolted to the seal housing with a gasket in between."
+    },
+    "pakninger": {
+      "navn": "Gaskets",
+      "def": "Flat gaskets between the volute casing and the seal housing and between the seal housing and the seal cover. They seal the fixed joints that are bolted together."
+    },
+    "aksel": {
+      "navn": "Shaft",
+      "def": "Transmits the torque from the motor to the impeller. It is thickest between the bearings and has shoulders that the impeller, seal and bearings sit against."
+    },
+    "slyngring": {
+      "navn": "Slinger ring",
+      "def": "A ring on the shaft between the shaft seal and the bearing bracket. If liquid creeps along the shaft from the seal, the ring throws it off, so that it does not get into the bearings."
+    },
+    "leje": {
+      "navn": "Ball bearings",
+      "def": "Two ball bearings in the bearing bracket carry the shaft and take up the radial and axial forces from the impeller. They are lubricated for life. The forces are smallest when the pump runs close to its best efficiency."
+    },
+    "lejebuk": {
+      "navn": "Bearing bracket",
+      "def": "The housing with the bearings behind the volute casing. It can be pulled out backwards together with the shaft and impeller, without the volute casing having to come off the pipes – so that the impeller and seal can be inspected."
+    },
+    "akselende": {
+      "navn": "Shaft end with key",
+      "def": "This is where the coupling to the motor sits. The key transmits the torque. The pump and the motor must be aligned, so that the coupling does not cause vibration and bearing wear."
+    },
+    "fod": {
+      "navn": "Feet",
+      "def": "The pump stands on feet under the volute casing and under the bearing bracket, and is bolted to a foundation or a baseplate together with the motor."
+    },
+    "ventil_hus": {
+      "navn": "Valve body",
+      "def": "The valve’s cast body in angle pattern: the liquid enters from below, flows up through the seat and out to the side. The angle pattern saves a pipe bend, and with the V-port plug the valve can be used to throttle the flow."
+    },
+    "ventil_saede": {
+      "navn": "Valve seat",
+      "def": "The replaceable seat ring of stainless steel in the valve body. The plug closes against it when the valve is closed. If the seat is scratched or eroded by liquid at high speed, the valve can no longer close tightly."
+    },
+    "ventil_kegle": {
+      "navn": "V-port plug",
+      "def": "The plug has a skirt with V-shaped openings that reaches down into the seat. The more the valve is opened, the larger the opening becomes, so that the flow can be regulated finely even at a small opening. A grooved pin holds the plug on the spindle."
+    },
+    "ventil_spindel": {
+      "navn": "Valve spindle",
+      "def": "The spindle connects the handwheel with the plug. The handwheel turns the spindle nut, and the thread screws the spindle and plug up or down."
+    },
+    "ventil_baelg": {
+      "navn": "Bellows",
+      "def": "A folded bellows of stainless steel between the plug and the bonnet. It seals the spindle completely, so that the liquid cannot seep out along it, and it follows the spindle up and down like a concertina."
+    },
+    "ventil_pakning": {
+      "navn": "Gasket ring",
+      "def": "The flat gasket between the valve body and the bonnet, which seals the joint when the bolts are tightened."
+    },
+    "ventil_overstykke": {
+      "navn": "Bonnet",
+      "def": "The lid of the valve body. It holds the bellows, the stuffing box and the spindle nut, and it can be taken off so that the plug and seat can be inspected."
+    },
+    "ventil_bolte": {
+      "navn": "Bonnet bolts",
+      "def": "Hexagon bolts that hold the bonnet on the valve body with the gasket ring in between."
+    },
+    "ventil_pakdaase": {
+      "navn": "Stuffing box",
+      "def": "Packing rings around the spindle at the top of the bonnet, with a pressure ring below and a gland ring and a gland screw above. The screw presses the rings together. The stuffing box is an extra safeguard if the bellows becomes leaky."
+    },
+    "ventil_moetrik": {
+      "navn": "Spindle nut",
+      "def": "The nut at the top of the bonnet that the handwheel sits on. It turns in a thrust bearing and is held in place by a locking ring, so that the handwheel stays at the same height while the spindle screws itself up and down."
+    },
+    "ventil_haandhjul": {
+      "navn": "Handwheel",
+      "def": "The valve is opened and closed with the handwheel. It is non-rising: it stays at the same height while the spindle and plug screw themselves up and down inside."
+    },
+    "ventil_haette": {
+      "navn": "Cap with travel stop",
+      "def": "The cap on the hub of the handwheel, with a travel stop that limits how far the valve can be opened. Under the cap sit a screw plug and a plug."
+    },
+    "ventil_laas": {
+      "navn": "Locking device",
+      "def": "A hexagon socket screw with a nut on the neck of the bonnet. KSB calls it a locking device: with it the valve can be locked in one position, so that the throttling is not changed by accident."
+    },
+    "propper": {
+      "navn": "Plugs",
+      "def": "The plug at the top of the volute casing is used to fill the pump and let air out, the plug at the bottom to drain it. The plug on the discharge flange can be replaced with a pressure gauge."
+    },
+    "p1": {
+      "navn": "Suction pressure",
+      "def": "The pressure at the inlet of the pump, measured with a pressure gauge or vacuum gauge in the measuring connection of the suction flange. The instrument shows gauge pressure or vacuum; if the pressure is to be used as an absolute pressure (for example for NPSH), atmospheric pressure is added. If it falls too far, it approaches the vapour pressure, and the pump may cavitate.",
+      "enhed": "bar (Pa)"
+    },
+    "p2": {
+      "navn": "Discharge pressure",
+      "def": "The pressure at the outlet of the pump, measured in the measuring connection of the discharge flange, before the throttle valve. Together with the suction pressure it gives the head. If the difference in velocity between the suction branch and the discharge branch is neglected, H ≈ (p₂ − p₁)/(ρ·g) + Δz, where Δz is the difference in height between the measuring points.",
+      "enhed": "bar (Pa)"
+    },
+    "droevling": {
+      "navn": "Throttling and operating point",
+      "def": "The throttle valve gives an extra pressure loss in the system that grows with the flow. The more it is closed, the steeper the system curve becomes, and the operating point moves up along the pump curve towards less flow and greater head. The pressure drops across the valve, and the energy in that pressure loss is lost. Throttling is a simple way to regulate the flow, but it wastes more energy than lowering the speed."
+    },
+    "kavitation": {
+      "def": "The lowest pressure is in the eye of the impeller, just where the liquid runs onto the vanes. If the pressure here falls below the vapour pressure of the liquid, the liquid boils and forms vapour bubbles, which implode further out, where the pressure is higher, and knock material loose from the vanes."
+    },
+    "n": {
+      "navn": "Rotational speed",
+      "def": "How many revolutions the shaft makes per minute. If n changes, flow, head and power follow the affinity laws: q ~ n, H ~ n², P ~ n³.",
+      "enhed": "rpm (min⁻¹)"
+    },
+    "Paksel": {
+      "navn": "Shaft power",
+      "def": "The power the motor delivers to the shaft of the pump. It is greater than the hydraulic power, because part of it is lost in the pump as friction, leakage and eddies: P = P_h / η.",
+      "enhed": "W (kW)"
+    },
+    "Ph": {
+      "navn": "Hydraulic power",
+      "enhed": "W (kW)"
+    },
+    "eta": {
+      "enhed": "none (often in %)"
+    }
+  }
+}

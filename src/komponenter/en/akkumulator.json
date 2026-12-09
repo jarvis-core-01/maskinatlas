@@ -1,0 +1,73 @@
+{
+  "slug": "bladder-accumulator",
+  "titel": "Bladder accumulator",
+  "beskrivelse": "Bladder accumulator cut open: steel shell, rubber bladder with gas, gas valve and oil port with poppet valve – and how it stores oil under pressure.",
+  "kilde": {
+    "model": "SB330-4, standard, repairable from the bottom, BSPP connection, one and a quarter inch",
+    "udgave": "PN 02068195, 4.21",
+    "maal": [
+      "The total height and the diameter of the shell",
+      "The height of the gas valve above the shell and the length and diameter of the oil port",
+      "The size of the connection"
+    ],
+    "antaget": [
+      "The section in the catalogue is not dimensioned: the wall thickness and shape of the shell, the bladder, the poppet valve with spring and the inside of the gas valve are scaled from it",
+      "The bladder is shown partly compressed, as when the accumulator is charged with oil"
+    ],
+    "stykliste": "The section in the catalogue with the names of the parts",
+    "bilag": []
+  },
+  "grupper": {},
+  "dele": [
+    "Shell",
+    "Bladder",
+    "Gas valve insert",
+    "Valve cap",
+    "Protective cap",
+    "Lock nut at the gas valve",
+    "O-ring at the gas valve",
+    "Nameplate",
+    "Poppet valve",
+    "Anti-extrusion ring",
+    "Sealing rings",
+    "Spacer ring",
+    "Lock nut at the oil port",
+    "Oil port",
+    "Sealing ring",
+    "Bleed screw"
+  ],
+  "labels": {
+    "sb_beholder": {
+      "navn": "Shell",
+      "def": "The pressure vessel of forged steel. It is approved as a pressure vessel and has a nameplate with the maximum pressure and the precharge pressure. It must not be welded on or machined."
+    },
+    "sb_blaere": {
+      "navn": "Bladder with gas",
+      "def": "A closed rubber bladder filled with nitrogen. When oil is pumped in, the bladder is compressed, and the gas is squeezed together like a spring. When the pressure in the system falls, the gas expands and pushes the oil out again."
+    },
+    "sb_gasventil": {
+      "navn": "Gas valve",
+      "def": "The valve at the top that the bladder is filled with nitrogen through. It has an insert like a car tyre valve, a valve cap and a protective cap. The gas precharge pressure is measured and topped up here with special charging equipment, never with air or oxygen."
+    },
+    "sb_tallerken": {
+      "navn": "Poppet valve",
+      "def": "A spring-loaded poppet in the oil port. When the accumulator is emptied of oil, the bladder presses the poppet down, so that the bladder is not pressed out into the port and destroyed."
+    },
+    "sb_studs": {
+      "navn": "Oil port",
+      "def": "The port at the bottom where the oil comes in and goes out. It is held in place by a lock nut and sealed with rings, so that the whole lower valve can be taken out when the bladder is to be replaced."
+    },
+    "sb_udluft": {
+      "navn": "Bleed screw",
+      "def": "A small screw in the oil port, so that air can be let out, and so that one can see that the oil pressure is gone before work is done on the accumulator."
+    },
+    "akkumulator": {
+      "def": "The accumulator takes in oil under pressure and gives it back when the system needs a large flow for a short time, when the pump stops, or when pressure surges occur. The gas in the bladder acts as a spring: the more oil is pressed in, the higher the pressure becomes."
+    },
+    "sb_fortryk": {
+      "navn": "Gas precharge pressure",
+      "def": "The pressure in the bladder when the accumulator is empty of oil. It must be lower than the lowest operating pressure, otherwise no oil ever gets in. It is checked regularly, because the gas slowly seeps through the rubber.",
+      "enhed": "bar"
+    }
+  }
+}

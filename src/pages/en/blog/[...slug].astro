@@ -1,0 +1,9 @@
+---
+import BlogIndlaeg from '../../../views/BlogIndlaeg.astro';
+import { blogIndlaeg } from '../../../i18n/indhold';
+
+export async function getStaticPaths() {
+  return (await blogIndlaeg('en')).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+---
+<BlogIndlaeg sprog="en" post={Astro.props.post} />

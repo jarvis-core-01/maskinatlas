@@ -1,0 +1,82 @@
+{
+  "slug": "expansion-joint",
+  "titel": "Expansion joint",
+  "beskrivelse": "Axial expansion joint with a stainless steel bellows, welded into a pipeline between two anchor points, for example an exhaust pipe, shown cut in half. When the pipe gets hot it grows, and the bellows is compressed instead of the pipe bending or pushing on the anchor points. The guides make sure that the pipe moves only lengthways.",
+  "kilde": {
+    "model": "AX1SU, DN 200, shortest overall length",
+    "udgave": "B022016-1",
+    "maal": [
+      "Axial, lateral and angular movement, overall length, outside diameter and wall thickness of the weld ends and outside diameter of the bellows (the table)",
+      "Effective cross-section, spring rates and weight (the table)",
+      "Design code, minimum number of cycles, and that the movements are alternatives that must not be added together; internal liner as an option (the notes)"
+    ],
+    "antaget": [
+      "The number of convolutions, plies and length of the bellows and the dimensions of the liner are assumed",
+      "The pipe run, the guides and the anchor points are drawn to show the expansion joint in use; the distances are shortened"
+    ],
+    "stykliste": "The data sheet's table, drawing and notes",
+    "bilag": []
+  },
+  "grupper": {
+    "Kompensator": "Expansion joint",
+    "Installation": "Installation"
+  },
+  "dele": [
+    "Multi-ply stainless steel bellows",
+    "Weld ends",
+    "Internal liner",
+    "Pipe",
+    "Guide",
+    "Anchor points"
+  ],
+  "labels": {
+    "ko_baelg": {
+      "navn": "Bellows",
+      "def": "The bellows is corrugated, so that it can be compressed and extended like a spring. It is made of several thin plies of stainless steel, which bend easily but together hold the pressure."
+    },
+    "ko_ende": {
+      "navn": "Weld ends",
+      "def": "The pipe pieces at each end have the diameter and wall thickness of the pipe, so that the expansion joint can be welded directly into the line."
+    },
+    "ko_ledeoer": {
+      "navn": "Liner",
+      "def": "An internal pipe, welded fast at the end the flow comes from, shields the bellows from the flow, so that it is not worn or set into vibration."
+    },
+    "ko_roer": {
+      "navn": "Pipe",
+      "def": "The pipe gets longer when it gets hot. Without an expansion joint, the expansion would cause large forces or bend the pipe."
+    },
+    "ko_styr": {
+      "navn": "Guide",
+      "def": "The guides keep the pipe in line close to the expansion joint, so that the bellows is only compressed and not bent sideways."
+    },
+    "ko_fiks": {
+      "navn": "Anchor points",
+      "def": "The anchor points hold the pipe fast at each end. They must take both the spring force from the bellows and the force from the pressure on the cross-section of the bellows."
+    },
+    "ko_gas": {
+      "navn": "Hot gas",
+      "def": "The hot gas heats the pipe, so that it expands. The colour shows how hot the pipe is."
+    },
+    "ko_dl": {
+      "navn": "Thermal expansion",
+      "def": "The length of the pipe times the expansion coefficient times the temperature rise. Both pipe sections grow towards the expansion joint.",
+      "enhed": "mm"
+    },
+    "ko_ax": {
+      "navn": "Axial movement",
+      "def": "The total compression and extension the bellows can take; the model shows the compression when the pipe gets hot. Lateral and angular movement are alternatives and must not be added on top.",
+      "enhed": "mm"
+    },
+    "ko_c": {
+      "navn": "Spring rate",
+      "def": "The force per millimetre the bellows is compressed. The anchor points must take this force.",
+      "enhed": "N/mm"
+    },
+    "ko_A": {
+      "navn": "Effective cross-section",
+      "def": "The pressure in the pipe times the effective cross-section of the bellows gives a force that tries to pull the expansion joint apart. The anchor points must take this as well.",
+      "enhed": "cm²"
+    }
+  }
+}

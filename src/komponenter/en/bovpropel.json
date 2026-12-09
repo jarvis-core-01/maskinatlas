@@ -1,0 +1,88 @@
+{
+  "slug": "bow-thruster",
+  "titel": "Bow thruster",
+  "beskrivelse": "Electric bow thruster in a tunnel tube running across the forepart of the hull, cut through along the tunnel. The motor stands dry above the tunnel and drives, via a flexible coupling and a vertical shaft, an angle gearbox in the tail section, which turns the propeller in the tunnel. The propeller can turn both ways, so that the water is thrown out to one side or the other, and the bow is pushed the opposite way.",
+  "kilde": {
+    "model": "BOW PRO BOWB057, 150 mm tunnel",
+    "udgave": "020807.04",
+    "maal": [
+      "Overall height above the tunnel axis, width and length of the motor about the axis of the leg, distance of the propeller from the leg, diameter of the tunnel and minimum depth of water above the tunnel (the main dimensions)",
+      "EC motor with controller and charger, angle gearbox with helical teeth in an oil bath, six-bladed propeller with asymmetric blade profile of polyacetal, thrust, power input and duty type, steel tunnel tube (the technical data)",
+      "Intermediate flange with gasket and insulating bushes, flexible coupling, zinc anode, clearance between propeller and tunnel wall, rounded tunnel ends and tunnel length (the installation)"
+    ],
+    "antaget": [
+      "The shapes of the motor, the controller, the tail section and the propeller are drawn from the drawing, not from dimensions",
+      "The hull is a simplified section through the forepart with an assumed shape and plate thickness; the length of the tunnel follows the hull",
+      "The waterline is drawn at the minimum permitted depth above the tunnel",
+      "The angle gearbox is drawn as two smooth bevel gears without teeth"
+    ],
+    "stykliste": "The installation drawings and the technical data",
+    "bilag": []
+  },
+  "grupper": {
+    "Bovpropel": "Bow thruster"
+  },
+  "dele": [
+    "EC motor with controller",
+    "Flexible coupling",
+    "Intermediate flange with insulation",
+    "Tail section with angle gearbox",
+    "Propeller",
+    "Zinc anode",
+    "Tunnel tube",
+    "Hull"
+  ],
+  "labels": {
+    "bp_motor": {
+      "navn": "Motor",
+      "def": "A brushless motor with built-in controller. It may only run for short periods at a time, because it is built small for a large power."
+    },
+    "bp_kobling": {
+      "navn": "Coupling",
+      "def": "A flexible coupling between the motor and the shaft down to the tail section takes up small misalignments and shocks."
+    },
+    "bp_flange": {
+      "navn": "Intermediate flange",
+      "def": "The flange is clamped to the tunnel tube with a gasket and insulating bushes, so that there is no galvanic corrosion between the tail section and a metal tunnel tube."
+    },
+    "bp_hale": {
+      "navn": "Tail section",
+      "def": "In the tail section an angle gearbox in an oil bath turns the motion from the vertical shaft to the propeller shaft along the tunnel."
+    },
+    "bp_propel": {
+      "navn": "Propeller",
+      "def": "The plastic propeller has six blades with an asymmetric profile and must not stick out of the tunnel. There must be a small clearance to the tunnel wall all the way round."
+    },
+    "bp_zink": {
+      "navn": "Zinc anode",
+      "def": "The zinc anode corrodes instead of the tail section and must be replaced before it is used up."
+    },
+    "bp_tunnel": {
+      "navn": "Tunnel tube",
+      "def": "The tube runs across the hull below the waterline. The transition to the hull affects both the thrust and the ship's resistance when under way; rounded ends are better than sharp ones."
+    },
+    "bp_skrog": {
+      "navn": "Hull",
+      "def": "The forepart, which the tunnel runs straight through. The tunnel must lie deep enough below the waterline that the propeller does not draw in air and lose thrust."
+    },
+    "bp_vand": {
+      "navn": "Water flow",
+      "def": "The propeller shoots the water out of the tunnel to one side, and the bow is pushed to the other."
+    },
+    "bp_F": {
+      "navn": "Thrust",
+      "def": "The force with which the propeller pushes the bow. It becomes smaller if the tunnel is too long or the ends are sharp.",
+      "enhed": "N"
+    },
+    "bp_P": {
+      "navn": "Power input",
+      "def": "The electric power from the battery. The current is large, so the cables must be thick and short.",
+      "enhed": "kW"
+    },
+    "bp_t": {
+      "navn": "Running time",
+      "def": "The motor may only run a limited number of minutes at a time or per hour at full power; otherwise it gets too hot.",
+      "enhed": "min"
+    }
+  }
+}

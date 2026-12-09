@@ -1,0 +1,124 @@
+{
+  "slug": "geared-motor",
+  "titel": "Geared motor",
+  "beskrivelse": "Geared motor with brake, cut open lengthways. The motor drives a gear with two stages of helical gears, so the output shaft turns slowly with a high torque. Behind the motor sits a spring-applied brake: when the coil is energised, it pulls the armature plate towards it, and the brake disc can turn freely. When the current disappears, the springs press the plate against the disc, and the motor is braked.",
+  "kilde": {
+    "model": "C 22 2 with motor M1 and FD brake, foot version",
+    "udgave": "BR_CAT_CAFS_STD_ENG R11",
+    "maal": [
+      "The diameter and length of the output shaft, the shaft height, the width and height of the gear housing, the feet and their holes, the diameter of the motor, the length with and without brake and the height to the terminal box and the release lever (the dimension chart for the gear with motor)",
+      "The construction of the brake with brake disc, hub, pressure plate, coil, end shield and springs, that it holds when the current disappears, the manual release, the rectifier in the terminal box and the braking torque (the section on brake motors)",
+      "Housing of aluminium in this size and gear wheels of hardened steel (the description of the series)",
+      "The parts of the gear and the sizes of the bearings and seals (the appendix)"
+    ],
+    "antaget": [
+      "The diameters and numbers of teeth of the gear wheels, the centre distance and thus the ratio are assumed, and the teeth are drawn straight",
+      "The inside of the motor, the dimensions of the brake and the position of the terminal box, springs and release lever are assumed from the drawings",
+      "The air gap of the brake is shown larger than it is"
+    ],
+    "stykliste": "The dimension chart and the description in the catalogue and the spare parts list",
+    "bilag": [
+      {
+        "udgave": "BR_SPR_C_STD R03",
+        "brugtTil": "The parts of the gear: housing, shafts, gear wheels, pinions, bearings and seals"
+      }
+    ]
+  },
+  "grupper": {
+    "Gear": "Gear",
+    "Bremsemotor": "Brake motor"
+  },
+  "dele": [
+    "Gear housing",
+    "Output shaft",
+    "Gear wheels and pinions",
+    "Intermediate shaft",
+    "Bearings",
+    "Shaft seal",
+    "Feet",
+    "Motor",
+    "Brake disc",
+    "Pressure plate",
+    "Brake coil",
+    "Brake springs",
+    "Manual release",
+    "Terminal box with rectifier",
+    "Fan"
+  ],
+  "labels": {
+    "gm_gearhus": {
+      "navn": "Gear housing",
+      "def": "The housing is aluminium in this size. The motor is built directly onto the housing."
+    },
+    "gm_udgangsaksel": {
+      "navn": "Output shaft",
+      "def": "The output shaft is in line with the motor shaft. It is made of steel and has a key."
+    },
+    "gm_tandhjul": {
+      "navn": "Gear wheels",
+      "def": "Two stages with helical gear wheels of hardened steel. Each stage lowers the speed and increases the torque."
+    },
+    "gm_mellemaksel": {
+      "navn": "Intermediate shaft",
+      "def": "The intermediate shaft carries the large wheel of the first stage and the pinion of the second stage."
+    },
+    "gm_lejer": {
+      "navn": "Bearings",
+      "def": "Ball bearings and a roller bearing carry the shafts in the housing."
+    },
+    "gm_taetning": {
+      "navn": "Shaft seal",
+      "def": "A lip seal at the output shaft keeps the oil in the gear."
+    },
+    "gm_fod": {
+      "navn": "Foot",
+      "def": "The geared motor stands on feet under the gear housing."
+    },
+    "gm_motor": {
+      "navn": "Motor",
+      "def": "An induction motor built together with the gear. The motor shaft carries the first pinion directly."
+    },
+    "gm_bremseskive": {
+      "navn": "Brake disc",
+      "def": "The steel disc with friction lining on both sides slides on a hub on the motor shaft and turns with the shaft."
+    },
+    "gm_trykplade": {
+      "navn": "Pressure plate",
+      "def": "The plate presses the brake disc against the end shield of the motor when the coil is de-energised."
+    },
+    "gm_spole": {
+      "navn": "Brake coil",
+      "def": "When the coil receives direct current, it pulls the pressure plate towards it, and the brake releases."
+    },
+    "gm_fjedre": {
+      "navn": "Brake springs",
+      "def": "The springs brake the motor when the current disappears, so the brake also holds in the event of a power failure."
+    },
+    "gm_udloeser": {
+      "navn": "Release lever",
+      "def": "With the lever the brake can be released by hand, for example before inspection. A spring returns the lever."
+    },
+    "gm_klemkasse": {
+      "navn": "Terminal box",
+      "def": "The rectifier in the terminal box supplies the brake coil with direct current from the supply."
+    },
+    "gm_ventilator": {
+      "navn": "Fan",
+      "def": "The fan behind the brake cools the motor under the cover."
+    },
+    "gm_udveksling": {
+      "navn": "Gear ratio",
+      "def": "The ratio between the speed of the motor and the speed of the output shaft. It is the product of the ratios of the two stages."
+    },
+    "gm_moment": {
+      "navn": "Output torque",
+      "def": "The torque on the output shaft is the torque of the motor times the gear ratio and the efficiency.",
+      "enhed": "Nm"
+    },
+    "gm_bremsemoment": {
+      "navn": "Braking torque",
+      "def": "The catalogue normally sets the braking torque at about twice the rated torque of the motor. It can be changed with the springs.",
+      "enhed": "Nm"
+    }
+  }
+}

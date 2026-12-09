@@ -1,0 +1,94 @@
+{
+  "slug": "pressure-switch",
+  "titel": "Pressure switch",
+  "beskrivelse": "Pressure switch shown cut open: the pressure presses a bellows against a spring, and when the pressure reaches the cut-out pressure the contact snaps over and stops, for example, a compressor. It starts again when the pressure has fallen by the differential.",
+  "kilde": {
+    "model": "KP 36 with automatic reset",
+    "udgave": "AI209986438809en-000602 (2021-02)",
+    "maal": [
+      "The width, height and depth of the housing for KP 35, KP 36 and KP 37",
+      "The length of the pressure connection below the housing, the width across flats and the thread",
+      "The parts and their positions from the key sketch (range spindle, differential spindle, main arm, main spring, differential spring, bellows, pressure connection, contact system, terminals, cable entry and toggle)",
+      "That the contact snaps over, and that the bellows only moves at cut-in and cut-out"
+    ],
+    "antaget": [
+      "The sizes of the parts and the pivot point of the main arm are drawn to the proportions of the key sketch",
+      "The contact system is simplified to a toggle, one moving contact and two fixed contacts",
+      "The cover and the scale on the front are cut away",
+      "The pressure in the animation is an example and not a set pressure"
+    ],
+    "stykliste": "The key sketch and the parts list (Design and function)",
+    "bilag": []
+  },
+  "grupper": {
+    "Måling": "Measurement",
+    "Kontakt": "Switch"
+  },
+  "dele": [
+    "Range spindle",
+    "Differential spindle",
+    "Main arm",
+    "Main spring",
+    "Differential spring",
+    "Bellows",
+    "Pressure connection",
+    "Contact system",
+    "Terminals",
+    "Cable entry",
+    "Toggle"
+  ],
+  "labels": {
+    "ps_studs": {
+      "navn": "Pressure connection",
+      "def": "The pressure switch is screwed onto the compressed air receiver or the pipe. The pressure passes up through the connection to the bellows."
+    },
+    "ps_baelg": {
+      "navn": "Bellows",
+      "def": "A folded stainless steel bellows. The pressure inside presses it up against the main arm; the higher the pressure, the greater the force."
+    },
+    "ps_arm": {
+      "navn": "Main arm",
+      "def": "The arm is clamped between the bellows from below and the main spring from above. When the force of the bellows becomes greater than that of the spring, it lifts the arm, and the arm snaps the contact over."
+    },
+    "ps_fjeder": {
+      "navn": "Main spring",
+      "def": "The spring decides at which pressure the arm is lifted. It is tensioned with the range spindle."
+    },
+    "ps_omraade": {
+      "navn": "Range spindle",
+      "def": "The spindle sets the pressure at which the contact switches. If it is turned in, the main spring is tensioned, and the pressure has to be higher."
+    },
+    "ps_diff": {
+      "navn": "Differential spindle and spring",
+      "def": "The differential spring holds back when the arm is to return. The spindle sets how much the pressure has to fall before the contact switches back."
+    },
+    "ps_kontakt": {
+      "navn": "Contact system",
+      "def": "A changeover contact with terminals for the cable. It is used to start and stop a compressor or pump directly or through a contactor."
+    },
+    "ps_vippe": {
+      "navn": "Toggle",
+      "def": "The toggle gives a snap action: the contact changes fully and quickly in one snap, so it does not burn by standing half open."
+    },
+    "ps_kabel": {
+      "navn": "Cable entry",
+      "def": "The cable is led into the bottom of the housing through a threaded hole, in which a cable gland is screwed."
+    },
+    "ps_hus": {
+      "navn": "Housing",
+      "def": "The housing is small and can be mounted close to others. The cover with the scale has been taken off here."
+    },
+    "ps_ud": {
+      "navn": "Cut-out pressure",
+      "def": "The pressure at which the contact opens and the compressor stops. It is set with the range spindle."
+    },
+    "ps_ind": {
+      "navn": "Cut-in pressure",
+      "def": "The pressure at which the contact closes again and the compressor starts. It lies the differential below the cut-out pressure."
+    },
+    "ps_differens": {
+      "navn": "Differential",
+      "def": "The difference between the cut-out and cut-in pressures. A suitably large differential gives fewer starts of the compressor."
+    }
+  }
+}

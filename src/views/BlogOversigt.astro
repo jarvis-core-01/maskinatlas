@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { blogIndlaeg } from '../i18n/indhold';
+import { datoLang, sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const posts = await blogIndlaeg(sprog);
+const fmt = datoLang(sprog);
+---
+<Base
+  title="Blog"
+  description={en ? 'Posts about the marine engineering programme, the job as a service technician and the small projects on the side.' : 'Indlæg om maskinmesterstudiet, jobbet som servicetekniker og de små projekter ved siden af.'}
+  andet={sti(en ? 'da' : 'en', 'blog')}
+>
+  <p class="label">{en ? 'Studies, job and projects' : 'Studie, job og projekter'}</p>
+  <h1>Blog</h1>
+  <p class="lead">{en ? 'About the marine engineering programme, the job as a service technician and the small projects I build on the side.' : 'Om maskinmesterstudiet, jobbet som servicetekniker og de små projekter, jeg bygger ved siden af.'}</p>
+  <ul class="cards">
+    {posts.map((p) => (
+      <li>
+        <h3><a href={sti(sprog, 'blog', p.id)}>{p.data.title}</a></h3>
+        <p class="meta">{fmt.format(p.data.date)}</p>
+        <p>{p.data.description}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

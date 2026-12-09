@@ -1,0 +1,70 @@
+{
+  "slug": "flow-control-valve",
+  "titel": "Flow control valve",
+  "beskrivelse": "Flow control valve with pressure compensator, cut open: an adjustable restrictor that determines the flow, and a pressure compensator after it that keeps the pressure drop across the restrictor constant, so the flow does not change when the pressure in the system does.",
+  "kilde": {
+    "model": "2FRM 6 B…-3X with rotary knob and scale, for subplate mounting",
+    "udgave": "RE 28163, 2025-05",
+    "maal": [
+      "Width, depth and height of the body and the height to the pockets for the bolts",
+      "Diameter and height of the rotary knob above the face of the plate",
+      "The port pattern, the diameter of the ports and the seals, the bolt holes and the distance from the edge to the first bolt hole"
+    ],
+    "antaget": [
+      "The bore, the channels, the throttle sleeve, the pressure compensator, the spring and the nozzle are drawn from the sectional drawing without dimensions",
+      "The size of the pockets and the shape of the rotary knob are drawn from the dimensional drawing without dimensions"
+    ],
+    "stykliste": "The sectional drawing and the functional description in the data sheet (p. 4)",
+    "bilag": []
+  },
+  "grupper": {
+    "Ventil": "Valve"
+  },
+  "dele": [
+    "Body",
+    "Rotary knob",
+    "Throttle sleeve",
+    "Pressure compensator",
+    "Throttling point",
+    "Compression spring",
+    "Nozzle"
+  ],
+  "labels": {
+    "sv_hus": {
+      "navn": "Body",
+      "def": "The body is bolted onto a plate with a standardised port pattern. Only ports A and B are used; the oil flows from A to B. If regulation is needed in both directions, a plate with non-return valves is fitted under the valve."
+    },
+    "sv_knap": {
+      "navn": "Rotary knob",
+      "def": "The knob turns the throttle sleeve, so the opening becomes larger or smaller. The scale shows the setting, and a version with a lock prevents it from being changed."
+    },
+    "sv_boesning": {
+      "navn": "Throttle sleeve",
+      "def": "The sleeve has an opening that covers the channel from port A more or less when it is turned. This is the cross-section of the restrictor."
+    },
+    "sv_strube": {
+      "navn": "Throttling point",
+      "def": "This is where the oil is throttled. The flow depends on the cross-section and on the pressure drop across the restrictor; this is why the pressure compensator is needed to get a constant flow."
+    },
+    "sv_trykvaegt": {
+      "navn": "Pressure compensator",
+      "def": "A piston after the restrictor. The pressure from port A acts from below through the nozzle, and the spring and the pressure after the restrictor act from above. If the pressure in A rises, the piston closes the channel to B a little more, so the pressure drop across the restrictor, and thereby the flow, stays the same."
+    },
+    "sv_fjeder": {
+      "navn": "Compression spring",
+      "def": "The spring holds the pressure compensator open when no oil is flowing. Its force determines the pressure drop the compensator maintains across the restrictor."
+    },
+    "sv_dyse": {
+      "navn": "Nozzle",
+      "def": "A small bore from channel A in under the pressure compensator. It damps the movements of the piston, so the flow does not oscillate."
+    },
+    "sv_porte": {
+      "navn": "Ports and seals",
+      "def": "The ports on the underside are sealed against the plate with O-rings. If the valve leaks at the plate, it is most often the O-rings or the tightening of the bolts."
+    },
+    "sv_dp": {
+      "navn": "Pressure drop across the restrictor",
+      "def": "The flow through a restrictor grows with the square root of the pressure drop across it. Without a pressure compensator the flow changes when the load changes the pressure; with a pressure compensator the pressure drop is held fixed, and the flow is almost independent of the load."
+    }
+  }
+}

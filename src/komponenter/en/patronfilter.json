@@ -1,0 +1,128 @@
+{
+  "slug": "cartridge-filter",
+  "titel": "Cartridge filter",
+  "beskrivelse": "Cartridge filter for dust, cut open through the right-hand column of cartridges. The dusty air comes in at the top, flows down past the horizontal cartridges and goes through the pleated medium into them. The clean air flows out through the open end of the cartridges to the clean air chamber. A short burst of compressed air backwards into one cartridge at a time blows the dust off, so it falls down into the hopper and the dust bin.",
+  "kilde": {
+    "model": "DFE 2-4 with attached dust bin",
+    "udgave": "DOC-AM04642-01 rev 06, 1220",
+    "maal": [
+      "Overall width, the height to the top of the housing, the height of the housing, the height of the hopper, the clearance under the hopper and the depth (the dimension chart)",
+      "The dimensions of the inlet chamber and the position of the inlet, the outlet flange and opening of the clean air chamber and the dimensions and flange of the hopper (the charts for inlet, outlet and hopper)",
+      "Number of cartridges and valves, the filter area, the weight, the pulse interval, the compressed air consumption and the pressure of the compressed air tank (the model overview and the cleaning)",
+      "The cartridge's triangular shape, dimensions and open ends (the appendix)"
+    ],
+    "antaget": [
+      "The position of the cartridges in the housing, the height of the clean air chamber, the compressed air tank, the type of the valves, the blowpipes, the covers, the yokes and the dust bin are assumed from the drawings; the front open end of the cartridge is closed by an end plate on the yoke",
+      "The pleats are drawn fewer and coarser than they are, and the cross-section as a triangle with rounded corners",
+      "The outlet's round flange is one of the data sheet's options",
+      "The bursts come more often than with the data sheet's pulse interval"
+    ],
+    "stykliste": "The drawings and charts in the data sheet",
+    "bilag": [
+      {
+        "udgave": "F119568-AU",
+        "brugtTil": "The cartridge's triangular shape, dimensions and open ends"
+      }
+    ]
+  },
+  "grupper": {
+    "Hus og patroner": "Housing and cartridges",
+    "Rensning og støv": "Cleaning and dust"
+  },
+  "dele": [
+    "Inlet chamber with inlet",
+    "Housing",
+    "Filter cartridges",
+    "Access covers",
+    "Partition wall",
+    "Clean air chamber",
+    "Outlet",
+    "Compressed air tank",
+    "Diaphragm valves",
+    "Blowpipes",
+    "Hopper",
+    "Dust bin",
+    "Frame"
+  ],
+  "labels": {
+    "pf_indloeb": {
+      "navn": "Inlet",
+      "def": "The dusty air comes into the chamber at the top and flows downwards past the cartridges, the same way as the dust falls."
+    },
+    "pf_hus": {
+      "navn": "Housing",
+      "def": "The housing is the dirty side. The air is distributed round the cartridges, and the dust settles on their outside."
+    },
+    "pf_patron": {
+      "navn": "Filter cartridge",
+      "def": "The cartridge is a pleated filter medium round a perforated core. The air goes from the outside in through the medium, and the clean air flows out through the open end."
+    },
+    "pf_daeksel": {
+      "navn": "Access cover",
+      "def": "The cartridges are changed from outside through the covers on the front. A yoke from the cover holds the cartridge tight against the partition wall."
+    },
+    "pf_skillevaeg": {
+      "navn": "Partition wall",
+      "def": "The partition wall separates the dirty and the clean side. The open ends of the cartridges fit tightly round the holes in it."
+    },
+    "pf_renluft": {
+      "navn": "Clean air chamber",
+      "def": "The clean air from the cartridges is collected in the chamber behind the partition wall."
+    },
+    "pf_udloeb": {
+      "navn": "Outlet",
+      "def": "The clean air leaves the filter through the outlet at the bottom of the clean air chamber and goes on to the fan."
+    },
+    "pf_beholder": {
+      "navn": "Compressed air tank",
+      "def": "The tank behind the clean air chamber keeps compressed air ready for cleaning."
+    },
+    "pf_ventil": {
+      "navn": "Diaphragm valve",
+      "def": "Each cartridge has its own valve. The control opens one valve at a time for a brief moment."
+    },
+    "pf_blaeseroer": {
+      "navn": "Blowpipe",
+      "def": "The pipe sends the burst of compressed air into the open end of the cartridge, so the air goes the opposite way through the medium and knocks off the dust layer."
+    },
+    "pf_tragt": {
+      "navn": "Hopper",
+      "def": "The dust that is knocked off the cartridges falls down into the hopper and on to the dust bin."
+    },
+    "pf_spand": {
+      "navn": "Dust bin",
+      "def": "The bin hangs under the hopper and is emptied when it is full."
+    },
+    "pf_stel": {
+      "navn": "Frame",
+      "def": "The legs with cross bracing carry the filter, so there is room for the bin under the hopper."
+    },
+    "pf_snavset": {
+      "navn": "Dirty air",
+      "def": "The air with dust from the process comes in at the top."
+    },
+    "pf_ren": {
+      "navn": "Clean air",
+      "def": "The air is cleaned of dust when it has passed the medium, and goes out at the bottom at the back."
+    },
+    "pf_puls": {
+      "navn": "Compressed air burst",
+      "def": "A short burst of compressed air is blown backwards into one cartridge at a time while the filter is in operation."
+    },
+    "pf_areal": {
+      "navn": "Filter area",
+      "def": "The total area of the pleated medium. The larger the area, the more slowly the air goes through the medium, and the smaller the pressure drop.",
+      "enhed": "m²"
+    },
+    "pf_dp": {
+      "navn": "Pressure drop",
+      "def": "The pressure drop across the cartridges rises when the dust layer grows, and falls somewhat again when the cartridges have been cleaned.",
+      "enhed": "Pa"
+    },
+    "pf_interval": {
+      "navn": "Pulse interval",
+      "def": "The time between two bursts. The data sheet gives the setting the control is supplied with.",
+      "enhed": "s"
+    }
+  }
+}

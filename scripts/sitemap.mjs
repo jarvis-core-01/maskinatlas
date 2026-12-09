@@ -1,20 +1,25 @@
 // Skriver dist/sitemap.xml ud fra de byggede sider (kører efter astro build i npm run build).
-// Alle dist/**/index.html kommer med, undtagen Pagefinds filer og søgesiden, som er tom uden en søgning.
-// 404-siden hedder 404.html og kommer derfor ikke med.
-import { readdir, writeFile } from 'node:fs/promises';
+// Alle dist/**/index.html kommer med, undtagen Pagefinds filer og søgesiderne, som er tomme uden en søgning.
+// 404-siderne hedder 404.html og kommer derfor ikke med.
+import { readdir, rename, stat, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SITE = 'https://maskinatlas.dk';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
-const UDEN = ['pagefind', '_astro', 'soeg'];
+const UDEN = ['pagefind', '_astro', 'soeg', 'en/search'];
+
+// Astro laver kun 404.html af src/pages/404.astro; den engelske (src/pages/en/404.astro) bliver til en/404/index.html.
+// Cloudflare sender den nærmeste 404.html (not_found_handling i wrangler.jsonc), så den skal ligge som en/404.html.
+const en404 = join(DIST, 'en', '404', 'index.html');
+if (await stat(en404).catch(() => null)) await rename(en404, join(DIST, 'en', '404.html'));
 
 async function sider(mappe) {
   const ud = [];
   for (const e of await readdir(mappe, { withFileTypes: true })) {
     const sti = join(mappe, e.name);
     if (e.isDirectory()) {
-      if (mappe === DIST && UDEN.includes(e.name)) continue;
+      if (UDEN.includes(relative(DIST, sti).split(sep).join('/'))) continue;
       ud.push(...(await sider(sti)));
     } else if (e.name === 'index.html') {
       const rel = relative(DIST, mappe).split(sep).join('/');

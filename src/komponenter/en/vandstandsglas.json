@@ -1,0 +1,110 @@
+{
+  "slug": "gauge-glass",
+  "titel": "Gauge glass",
+  "beskrivelse": "Gauge glass for a steam boiler, cut open through the axis: the glass sits in a body that is connected to the boiler's steam side at the top and water side at the bottom, so the water stands at the same height as in the boiler. The reflex glass looks dark where there is water and silvery where there is steam.",
+  "kilde": {
+    "titel": "KLINGER R 100 Reflex Level Gauge (data sheet)",
+    "model": "R 100-D with glass size V, PN 100",
+    "udgave": "Rev. 02 – 07-2018",
+    "maal": [
+      "Length of the body, visible length and the distance between the cocks for glass size five (the dimension table)",
+      "The parts and their materials according to the parts list: body, cover, seal, spacer, reflex glass, U-bolts and nuts",
+      "The cross-section construction according to the section: body with bore and slot, the glass in a recess on a seal, spacer and cover clamped with U-bolts",
+      "The construction of the cocks (cock body, plug cock with handle, flange, vent at the top and drain at the bottom) and the approximate distance to the flange according to the drawing of model D"
+    ],
+    "antaget": [
+      "The width and thickness of the glass are the standard dimensions for reflex glass to DIN 7081, and the length fits the length of the body for all sizes in the table",
+      "The section and the drawing of the cocks are not to scale: the dimensions of the body, cover, bolts and cocks are measured on the drawings and rounded, and the number of U-bolts is assumed",
+      "The cocks are drawn open with the handle along the passage, and the drain closed; the passages in the cock bodies are drawn square where they cannot be seen",
+      "The prisms in the glass are drawn as grooves with a right angle; the water level is shown in the middle of the glass"
+    ],
+    "stykliste": "The data sheet's parts list (parts one to seven) and the drawing of model D",
+    "bilag": []
+  },
+  "grupper": {
+    "Vandstandsglas": "Gauge glass",
+    "Haner": "Cocks"
+  },
+  "dele": [
+    "Body",
+    "Cover",
+    "Seal",
+    "Spacer",
+    "Reflex glass",
+    "U-bolts",
+    "Nuts",
+    "Steam cock",
+    "Water cock",
+    "Flanges to the boiler",
+    "Union nut",
+    "Handle",
+    "Vent",
+    "Drain cock"
+  ],
+  "labels": {
+    "vg_hus": {
+      "navn": "Body",
+      "def": "The body is of steel and has a bore along its length, in which the water and steam stand. A slot leads up to the glass."
+    },
+    "vg_daeksel": {
+      "navn": "Cover",
+      "def": "The cover clamps the glass against the body. The glass is seen through the opening."
+    },
+    "vg_taet": {
+      "navn": "Seal",
+      "def": "The graphite seal under the glass holds the boiler pressure in."
+    },
+    "vg_mellem": {
+      "navn": "Spacer",
+      "def": "The spacer between the glass and the cover spreads the pressure, so the glass does not crack when the bolts are tightened."
+    },
+    "vg_glas": {
+      "navn": "Reflex glass",
+      "def": "The glass has grooves with prisms on the liquid side. Where there is steam, the light is thrown back, and the glass looks silvery. Where there is water, the light goes into the water, and the glass looks dark."
+    },
+    "vg_bolt": {
+      "navn": "U-bolts",
+      "def": "The bolts go round the body and pull the cover down against the glass."
+    },
+    "vg_moetrik": {
+      "navn": "Nuts",
+      "def": "The nuts are tightened evenly and in sequence, so the glass is loaded equally."
+    },
+    "vg_damphane": {
+      "navn": "Steam cock",
+      "def": "The upper cock connects the glass to the boiler's steam space. It is closed if the glass is to be changed or breaks."
+    },
+    "vg_vandhane": {
+      "navn": "Water cock",
+      "def": "The lower cock connects the glass to the boiler's water side below the water level."
+    },
+    "vg_flange": {
+      "navn": "Flanges",
+      "def": "The cocks are bolted to nozzles on the boiler, one above and one below the water level."
+    },
+    "vg_omloeber": {
+      "navn": "Union nut",
+      "def": "The union nut joins the cock and the body of the glass, so the glass can be taken off without turning the cocks."
+    },
+    "vg_greb": {
+      "navn": "Handle",
+      "def": "The cock is open when the handle stands along the passage and closed when it stands across."
+    },
+    "vg_udluft": {
+      "navn": "Vent",
+      "def": "The plug at the top closes the passage, which can be used to vent and clean the glass."
+    },
+    "vg_aftap": {
+      "navn": "Drain",
+      "def": "When blowing through, the steam and water cocks are closed alternately while the drain is open. Then the passages are flushed, and you see the water level come back."
+    },
+    "vg_vand": {
+      "navn": "Water level",
+      "def": "The glass and the boiler are communicating vessels: the water stands at the same height in both when both cocks are open."
+    },
+    "vg_damp": {
+      "navn": "Steam",
+      "def": "The steam from the boiler's steam space fills the glass above the water and has the same pressure as the boiler."
+    }
+  }
+}

@@ -1,0 +1,80 @@
+---
+// Fugtig luft: Mollier h,x-diagram og mætningstabel ved normalt atmosfæretryk.
+import Base from '../layouts/Base.astro';
+import stof from '../data/studie/stof.json';
+import { mollier, psatFra, xAf, hAf } from '../lib/diagram';
+import { data } from '../i18n/data';
+import { fmtTal, sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const fmt = (x: number, sig: number) => fmtTal(sprog, x, sig);
+const psat = psatFra(stof.luft.psat as [number, number][]);
+const svg = mollier(psat, sprog);
+const raekker = (stof.luft.psat as [number, number][]).filter(([t]) => t <= 50).map(([t, p]) => {
+  const x = xAf(1, p);
+  return { t, p, x, h: hAf(t, x) };
+});
+const ve = (id: string) => d.formelHref(id);
+---
+{en ? (
+  <Base title="Moist air – Mollier h,x chart" description="Mollier h,x chart and saturation table for moist air at 1013.25 hPa." andet={data('da').stofHref('fugtig-luft')}>
+    <p class="label"><a href={sti(sprog, 'stoftabeller')}>Property tables</a></p>
+    <h1>Moist air</h1>
+    <p class="lead">Mollier h,x chart at 1013.25 hPa from -20 to 50 °C and 0 to 30 g of water per kg of dry air.</p>
+    <figure class="diagram-ramme">
+      <Fragment set:html={svg} />
+      <figcaption class="meta">
+        Isotherms (t, left axis), relative humidity φ from 10 to 100 % and lines of constant enthalpy h (sloping lines).
+        Below the saturation curve (φ = 100 %) is the fog region, which is not drawn.
+      </figcaption>
+    </figure>
+    <p>
+      Calculated with <a href={ve('ve-x')}>x = 0.622·φ·p<sub>s</sub>/(p − φ·p<sub>s</sub>)</a> and
+      <a href={ve('ve-h')}>h = 1.006·t + x·(2501 + 1.86·t)</a>. The saturation pressure p<sub>s</sub> is from CoolProp
+      (IAPWS-95) above 0 °C and the sublimation pressure over ice (IAPWS R14-08) below 0 °C.
+    </p>
+
+    <h2 class="label">Saturation table at 1013.25 hPa</h2>
+    <div class="tabel-ramme">
+      <table class="stoftabel">
+        <thead><tr><th>t<br /><span class="enhed">°C</span></th><th>p<sub>s</sub><br /><span class="enhed">hPa</span></th><th>x<sub>s</sub><br /><span class="enhed">g/kg</span></th><th>h<sub>s</sub><br /><span class="enhed">kJ/kg</span></th></tr></thead>
+        <tbody>
+          {raekker.map((r) => <tr><td>{r.t}</td><td>{fmt(r.p / 100, 4)}</td><td>{fmt(r.x * 1000, 4)}</td><td>{fmt(r.h, 4)}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="meta">x<sub>s</sub> and h<sub>s</sub> are for saturated air (φ = 100 %), h per kg of dry air with 0 °C as zero point.</p>
+  </Base>
+) : (
+  <Base title="Fugtig luft – Mollier h,x-diagram" description="Mollier h,x-diagram og mætningstabel for fugtig luft ved 1013,25 hPa." andet={data('en').stofHref('fugtig-luft')}>
+    <p class="label"><a href={sti(sprog, 'stoftabeller')}>Stoftabeller</a></p>
+    <h1>Fugtig luft</h1>
+    <p class="lead">Mollier h,x-diagram ved 1013,25 hPa fra -20 til 50 °C og 0 til 30 g vand pr. kg tør luft.</p>
+    <figure class="diagram-ramme">
+      <Fragment set:html={svg} />
+      <figcaption class="meta">
+        Isotermer (t, venstre akse), relativ fugtighed φ fra 10 til 100 % og isenthalper h (skrå linjer). Under mætningskurven
+        (φ = 100 %) er tågeområdet, som ikke er tegnet.
+      </figcaption>
+    </figure>
+    <p>
+      Regnet med <a href={ve('ve-x')}>x = 0,622·φ·p<sub>s</sub>/(p − φ·p<sub>s</sub>)</a> og
+      <a href={ve('ve-h')}>h = 1,006·t + x·(2501 + 1,86·t)</a>. Mætningstrykket p<sub>s</sub> er over 0 °C fra
+      CoolProp (IAPWS-95) og under 0 °C sublimationstrykket over is (IAPWS R14-08).
+    </p>
+
+    <h2 class="label">Mætningstabel ved 1013,25 hPa</h2>
+    <div class="tabel-ramme">
+      <table class="stoftabel">
+        <thead><tr><th>t<br /><span class="enhed">°C</span></th><th>p<sub>s</sub><br /><span class="enhed">hPa</span></th><th>x<sub>s</sub><br /><span class="enhed">g/kg</span></th><th>h<sub>s</sub><br /><span class="enhed">kJ/kg</span></th></tr></thead>
+        <tbody>
+          {raekker.map((r) => <tr><td>{r.t}</td><td>{fmt(r.p / 100, 4)}</td><td>{fmt(r.x * 1000, 4)}</td><td>{fmt(r.h, 4)}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="meta">x<sub>s</sub> og h<sub>s</sub> er for mættet luft (φ = 100 %), h pr. kg tør luft med 0 °C som nulpunkt.</p>
+  </Base>
+)}

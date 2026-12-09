@@ -1,0 +1,134 @@
+{
+  "slug": "reverse-osmosis-plant",
+  "titel": "Reverse osmosis plant",
+  "beskrivelse": "The heart of a seawater RO plant: a pressure vessel with a spiral-wound membrane element, cut open. The high-pressure pump forces the seawater in at one end, the water is pressed through the membrane into pockets that lead the clean water to the permeate tube in the middle, and the salt leaves with the concentrate at the other end.",
+  "kilde": {
+    "model": "40E100-1 for one element",
+    "udgave": "Drawing 518015, rev. W, 29MAY24",
+    "maal": [
+      "The vessel's overall length, the length of the shell and the distance between the supports, for the length for one element (the table)",
+      "The bore, the diameter of the body and of the bell, the projection of the ports and the height of the axis above the saddle (the drawing)",
+      "The position and threads of the ports and the width of the saddle (the drawing and the end view)",
+      "The parts: shell, bearing plate, sealing plate, O-rings, permeate port, feedwater and concentrate ports, snap ring, saddle, clamp strap with bolts, adapter and seals (the parts list and the section through the end closure)",
+      "The element's length and diameter, the permeate tube's diameter and projection, brine seal, fibreglass outer wrap and end caps (the data sheet from DuPont)"
+    ],
+    "antaget": [
+      "The plate thicknesses of the end closure, the grooves and the dimensions of the snap ring, the length of the bell, the length of the adapter and the port retainers are simplified or assumed from the section",
+      "The permeate port is drawn on the axis of the vessel; on the end view it sits slightly below the axis",
+      "The winding is drawn as one spiral with one pocket and one mesh; a real element has several pockets",
+      "The spokes of the end caps and the shape of the brine seal are assumed; the holes in the permeate tube are not drawn",
+      "The high-pressure pump, the pre-filters and the pressure-holding valve are not drawn"
+    ],
+    "stykliste": "The parts list and the section through the end closure on the Pentair drawing and the element drawing in the DuPont data sheet",
+    "bilag": [
+      {
+        "udgave": "Form No. 45-D01519-en, Rev. 10, October 2024",
+        "brugtTil": "The element SW30-4040: length, diameter, permeate tube, brine seal, outer wrap and end caps, test pressure, salt rejection and maximum pressure drop"
+      },
+      {
+        "udgave": "Product Bulletin 526005 Rev. B, 09/06/2023",
+        "brugtTil": "Installation on saddles, the direction of the brine seal and the snap ring in the end closure"
+      }
+    ]
+  },
+  "grupper": {
+    "Membranelement": "Membrane element",
+    "Trykrør": "Pressure vessel"
+  },
+  "dele": [
+    "Spiral-wound membrane",
+    "Permeate tube",
+    "Brine seal",
+    "End caps",
+    "Fibreglass outer wrap",
+    "Pressure vessel",
+    "End closures with bearing plate, sealing plate and O-ring",
+    "Snap rings",
+    "Feedwater and concentrate ports",
+    "Permeate ports",
+    "Adapters with seals",
+    "Saddles with clamp straps"
+  ],
+  "labels": {
+    "ro_membran": {
+      "navn": "Spiral-wound membrane",
+      "def": "Membrane pockets are wound round the permeate tube with a mesh in between, through which the feedwater flows. The water is pressed through the thin membrane into the pockets, while the salt stays behind."
+    },
+    "ro_permeatroer": {
+      "navn": "Permeate tube",
+      "def": "The clean water flows in the pockets towards the middle and through the holes in the tube out to the end closures."
+    },
+    "ro_brine": {
+      "navn": "Brine seal",
+      "def": "The lip seal on the front end of the element closes the gap between the element and the vessel, so the feedwater does not bypass it. The lip faces the flow."
+    },
+    "ro_endekappe": {
+      "navn": "End cap",
+      "def": "The end caps finish the element at both ends and hold the winding in place."
+    },
+    "ro_kappe": {
+      "navn": "Fibreglass outer wrap",
+      "def": "The fibreglass wrap holds the winding together on the outside."
+    },
+    "ro_skal": {
+      "navn": "Pressure vessel",
+      "def": "The tube is wound from fibreglass and epoxy and withstands the high pressure from the high-pressure pump. The grooves for the snap rings are wound into the wall."
+    },
+    "ro_endeplade": {
+      "navn": "End closure",
+      "def": "The end closure consists of a bearing plate and a sealing plate with an O-ring against the tube. The ports go through it."
+    },
+    "ro_spiralring": {
+      "navn": "Snap ring",
+      "def": "The ring lies in a groove in the end of the tube and holds the end closure against the pressure. It may only be removed when the vessel is depressurised."
+    },
+    "ro_fcport": {
+      "navn": "Feedwater and concentrate port",
+      "def": "The feedwater comes in through the port at one end, and the concentrate with the salt leaves through the corresponding port at the other."
+    },
+    "ro_permport": {
+      "navn": "Permeate port",
+      "def": "The purified water leaves through the port in the middle of the end closure. The port can only withstand a low pressure from the inside."
+    },
+    "ro_adapter": {
+      "navn": "Adapter",
+      "def": "The adapter connects the permeate port to the element's permeate tube, and O-rings seal between them."
+    },
+    "ro_sadel": {
+      "navn": "Saddle",
+      "def": "The vessel rests on saddles and is held by clamp straps. It must not be clamped rigidly, because it has to be able to expand under pressure."
+    },
+    "ro_foede": {
+      "navn": "Feedwater",
+      "def": "The high-pressure pump forces the seawater into the vessel. It flows along the element through the mesh between the membrane pockets."
+    },
+    "ro_koncentrat": {
+      "navn": "Concentrate",
+      "def": "The water that does not pass through the membrane takes the salt with it out at the other end."
+    },
+    "ro_permeat": {
+      "navn": "Permeate",
+      "def": "The purified water flows at low pressure out through the permeate tube and the permeate ports."
+    },
+    "ro_p": {
+      "navn": "Applied pressure",
+      "def": "The pressure from the high-pressure pump. It must be greater than the osmotic pressure before water is pressed through the membrane. The data sheet's output for the element is measured at fifty-five bar.",
+      "enhed": "bar"
+    },
+    "ro_pi": {
+      "navn": "Osmotic pressure",
+      "def": "The pressure with which the salt water pulls pure water back through the membrane. The more salt, the greater the osmotic pressure.",
+      "enhed": "bar"
+    },
+    "ro_afvisning": {
+      "navn": "Salt rejection",
+      "def": "The proportion of the salt that the membrane holds back. For this element it is almost all the salt.",
+      "enhed": "%"
+    },
+    "ro_dp": {
+      "navn": "Pressure drop",
+      "def": "The feedwater loses a little pressure through the element. The pressure drop across one element and across the whole vessel has a maximum limit.",
+      "enhed": "bar"
+    }
+  }
+}

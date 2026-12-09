@@ -1,0 +1,125 @@
+---
+// Om mig: kort præsentation og CV'et fra LinkedIn (src/data/profil.ts, på engelsk i de *En-lister).
+import Base from '../layouts/Base.astro';
+import { linkedin, erfaring, uddannelse, frivilligt, kurser, erfaringEn, uddannelseEn, frivilligtEn, kurserEn } from '../data/profil';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const cv = en
+  ? [
+      { overskrift: 'Experience', punkter: erfaringEn },
+      { overskrift: 'Education', punkter: uddannelseEn },
+      { overskrift: 'Volunteering', punkter: frivilligtEn },
+    ]
+  : [
+      { overskrift: 'Erfaring', punkter: erfaring },
+      { overskrift: 'Uddannelse', punkter: uddannelse },
+      { overskrift: 'Frivilligt arbejde', punkter: frivilligt },
+    ];
+const kurs = en ? kurserEn : kurser;
+---
+<Base
+  title={en ? 'About me' : 'Om mig'}
+  description={en ? 'Claus Holgersen: marine engineering student at Fredericia Maskinmesterskole (Denmark) and service technician.' : 'Claus Holgersen: maskinmesterstuderende på Fredericia Maskinmesterskole og servicetekniker.'}
+  andet={sti(en ? 'da' : 'en', 'om')}
+>
+  <section class="hero">
+    <img class="portraet" src="/img/claus.webp" alt={en ? 'Portrait of Claus Holgersen' : 'Portræt af Claus Holgersen'} width="348" height="348" />
+    <div class="hero-tekst">
+      <p class="label">{en ? 'Marine engineering student · Service technician' : 'Maskinmesterstuderende · Servicetekniker'}</p>
+      <h1>Claus Holgersen</h1>
+      <p class="lead">Fredericia Maskinmesterskole</p>
+    </div>
+  </section>
+
+  {en ? (
+    <div class="om-mig">
+      <p>
+        I am studying to become a marine engineer (maskinmester) at Fredericia Maskinmesterskole in Denmark. Alongside my
+        studies I work as a service technician in industry with preventive and corrective maintenance: planned service
+        that keeps the machines running, and troubleshooting when something has stopped.
+      </p>
+      <p>
+        I have ADHD. Structure does not come by itself for me, so I build it myself. I work systematically, because
+        otherwise things become overwhelming.
+      </p>
+      <p>
+        My interest in artificial intelligence started in 2015, when I read Tim Urban's <a
+        href="https://waitbutwhy.com/2015/01/artificial-intelligence-revolution-1.html">The AI Revolution</a> on Wait But
+        Why. It turned my world upside down. Since then I have read about AI and used it wherever I could.
+      </p>
+      <p>
+        Machine Atlas is where the two meet. It is my attempt to share what I learn instead of leaving it in a folder,
+        and AI has become the tool for building the structure I need myself. The formulas come with every variable and
+        unit explained, each subject has its own page, and you can turn the components around and look inside them. Most
+        of it is built together with Claude. In the <a href={sti(sprog, 'vaerkstedet')}>Workshop</a> you can see what I am
+        building right now.
+      </p>
+      <p>
+        If you have a question or a correction, or just want to get in touch, <a href={sti(sprog, 'kontakt')}>write to me
+        here</a>.
+      </p>
+      <p id="statistik">
+        I count the visits to the site with Cloudflare Web Analytics. The counting uses no cookies, stores nothing on your
+        device and does not recognise you from one visit to the next. I only see totals: which pages are read, which pages
+        the visits come from, country, browser and type of device, and how fast the pages load.
+      </p>
+      <p><a href={linkedin} rel="me">See my profile on LinkedIn →</a></p>
+    </div>
+  ) : (
+    <div class="om-mig">
+      <p>
+        Jeg læser til maskinmester på Fredericia Maskinmesterskole. Ved siden af studiet arbejder jeg som servicetekniker
+        i industrien med forebyggende og akut vedligehold: planlagt service, der holder maskinerne kørende, og
+        fejlfinding, når noget står stille.
+      </p>
+      <p>
+        Jeg har ADHD. Struktur kommer ikke af sig selv for mig, så jeg bygger den selv. Jeg går systematisk til værks,
+        fordi tingene ellers bliver uoverskuelige.
+      </p>
+      <p>
+        Min interesse for kunstig intelligens startede i 2015, da jeg læste Tim Urbans <a
+        href="https://waitbutwhy.com/2015/01/artificial-intelligence-revolution-1.html">The AI Revolution</a> på Wait But
+        Why. Den vendte op og ned på min verden. Siden har jeg læst om AI og brugt det, hvor jeg kunne.
+      </p>
+      <p>
+        Maskinatlas er der, hvor de to ting mødes. Det er mit forsøg på at dele det, jeg lærer, i stedet for at lade
+        det ligge i en mappe, og AI er blevet værktøjet til at bygge den struktur, jeg selv har brug for. Formlerne står
+        med hver variabel og enhed forklaret, hvert fag har sin egen side, og komponenterne kan du dreje rundt og se
+        indeni. Det meste er bygget sammen med Claude. På <a href={sti(sprog, 'vaerkstedet')}>Værkstedet</a> kan du se, hvad jeg bygger
+        på lige nu.
+      </p>
+      <p>
+        Har du et spørgsmål eller en rettelse, eller vil du bare i kontakt med mig, så <a href={sti(sprog, 'kontakt')}>skriv til mig
+        her</a>.
+      </p>
+      <p id="statistik">
+        Jeg tæller besøgene på siden med Cloudflare Web Analytics. Tællingen bruger ingen cookies, gemmer intet på din
+        enhed og genkender dig ikke fra gang til gang. Jeg ser kun samlede tal: hvilke sider der bliver læst, hvilke
+        sider besøgene kommer fra, land, browser og type enhed, og hvor hurtigt siderne indlæses.
+      </p>
+      <p><a href={linkedin} rel="me">Se min profil på LinkedIn →</a></p>
+    </div>
+  )}
+
+  {cv.map(({ overskrift, punkter }) => (
+    <section class="cv">
+      <h2 class="label">{overskrift}</h2>
+      <ol class="tidslinje">
+        {punkter.map((p) => (
+          <li>
+            <h3>{p.titel}</h3>
+            <p class="meta">{p.sted} · {p.periode}</p>
+            {p.detaljer && <p>{p.detaljer}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+
+  {kurs.length > 0 && (
+    <p class="meta">{en ? 'Courses' : 'Kurser'}: {kurs.join(', ')}</p>
+  )}
+</Base>

@@ -1,0 +1,80 @@
+{
+  "slug": "expansion-valve",
+  "titel": "Expansion valve",
+  "beskrivelse": "Thermostatic expansion valve shown cut open: the sensing bulb on the outlet of the evaporator controls the pressure above the diaphragm, and the diaphragm opens the nozzle, so exactly as much liquid refrigerant is injected into the evaporator that the vapour from the evaporator is slightly superheated.",
+  "kilde": {
+    "model": "TE 2 with external pressure equalisation, flare × flare, replaceable nozzle",
+    "udgave": "AI241486443133en-001401",
+    "maal": [
+      "The top of the element and the end of the inlet measured from the axis of the outlet, and the distance of the outlet and the spindle from the axis of the valve",
+      "The diameter and length of the bulb",
+      "The connections: outlet, inlet and pressure equalisation with flare",
+      "The parts and their positions from the section: element with diaphragm, replaceable nozzle, valve housing and superheat spindle"
+    ],
+    "antaget": [
+      "The sizes of the housing, the element, the pin, the spring and the nozzle are measured on the section and the drawing with flare × flare",
+      "The channels in the housing are drawn to the proportions of the section; the pressure equalisation is placed at the back",
+      "The diameters of the flare threads are the standard dimensions for the inch sizes in the data sheet",
+      "The capillary tube is shortened and shown with a few turns above the valve as in the drawing",
+      "The movement of the pin and the plug is made larger in the animation, so it can be seen"
+    ],
+    "stykliste": "The section and the parts list in the Functions section (element, nozzle, housing and spindle)",
+    "bilag": []
+  },
+  "grupper": {
+    "Ekspansionsventil": "Expansion valve"
+  },
+  "dele": [
+    "Thermostatic element with diaphragm",
+    "Bulb with capillary tube",
+    "Push pin with pressure plate",
+    "Superheat spring with spring seat",
+    "Superheat spindle with cap",
+    "Replaceable nozzle with plug and closing spring",
+    "Strainer in the inlet",
+    "Valve housing with flare connections",
+    "Connection for external pressure equalisation"
+  ],
+  "labels": {
+    "ev_element": {
+      "navn": "Thermostatic element",
+      "def": "Above the diaphragm there is the same pressure as in the bulb; below it is the evaporator pressure. If the vapour from the evaporator gets warmer, the pressure above the diaphragm rises, and it pushes the pin down."
+    },
+    "ev_foeler": {
+      "navn": "Sensing bulb",
+      "def": "The bulb is clamped onto the pipe from the evaporator and is filled with a refrigerant. Its pressure follows the temperature of the pipe and is sent through the capillary tube to the element."
+    },
+    "ev_stift": {
+      "navn": "Push pin",
+      "def": "The pin carries the movement of the diaphragm down through the housing to the plug in the nozzle."
+    },
+    "ev_fjeder": {
+      "navn": "Superheat spring",
+      "def": "The spring presses the diaphragm up and keeps the valve closed until the pressure from the bulb is greater than the evaporator pressure plus the spring pressure. The difference the spring creates decides the superheat."
+    },
+    "ev_spindel": {
+      "navn": "Superheat spindle",
+      "def": "With the spindle under the cap the spring is tensioned. A tighter spring gives more superheat and less injection."
+    },
+    "ev_dyse": {
+      "navn": "Replaceable nozzle",
+      "def": "The nozzle decides the capacity of the valve and can be replaced. The plug is pressed up into the seat by a small spring and opened by the pin from above. A strainer in the inlet keeps dirt out."
+    },
+    "ev_hus": {
+      "navn": "Valve housing",
+      "def": "The housing has flare connections: liquid refrigerant in at the bottom and a mixture of liquid and vapour out at the side."
+    },
+    "ev_udligning": {
+      "navn": "External pressure equalisation",
+      "def": "A thin tube from the outlet of the evaporator leads the pressure there in under the diaphragm. It is used when there is a large pressure loss in the evaporator, for example with a distributor."
+    },
+    "ev_overhedning": {
+      "navn": "Superheat",
+      "def": "The difference between the temperature of the vapour leaving the evaporator and the boiling point at the evaporator pressure. The valve keeps the superheat small, so the evaporator is used well, without liquid reaching the compressor."
+    },
+    "ev_indsproejt": {
+      "navn": "Injection",
+      "def": "Liquid refrigerant at the condenser pressure flows in at the bottom. In the nozzle the pressure falls to the evaporator pressure, and part of the liquid boils at once, so a cold mixture of liquid and vapour comes out."
+    }
+  }
+}

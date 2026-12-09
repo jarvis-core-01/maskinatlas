@@ -1,0 +1,123 @@
+{
+  "slug": "oil-burner",
+  "titel": "Oil burner",
+  "beskrivelse": "Oil burner for a boiler, cut open: the motor drives the fan and the oil pump on the same shaft. The pump forces the oil through the nozzle, which atomises it, the fan blows air through the burner tube, the turbulator swirls the air around the oil spray, and the ignition electrodes ignite the mixture. The control box monitors the flame.",
+  "kilde": {
+    "model": "40 F10 (single stage, light fuel oil)",
+    "udgave": "2902451 (9), 12/2020",
+    "maal": [
+      "Height and width of the casing, diameter and length of the burner tube, depth of the casing and height of the burner tube (dimensions A to F)",
+      "Width and height of the mounting flange",
+      "The parts according to the parts list (one to twenty) and the drawer with nozzle holder, nozzle, ignition electrodes and turbulator",
+      "The distance between the electrodes and from the electrodes to the nozzle (the drawing of the electrode setting)"
+    ],
+    "antaget": [
+      "The inside of the casing with the fan wheel, the position of the motor and pump on either side of the casing and the height of the shaft are assumed",
+      "The wall thicknesses, the size of the turbulator and nozzle, the shape of the control box and pump and the position of the ports are assumed",
+      "The pipe from the pump to the oil line inside the casing is not shown; the oil is shown from the oil line",
+      "The flame is shown as a cone in front of the burner"
+    ],
+    "stykliste": "The parts list in the manual (burner components, one to twenty) and the drawings of the drawer",
+    "bilag": []
+  },
+  "grupper": {
+    "Brænderhoved": "Burner head",
+    "Hus og drift": "Casing and drive"
+  },
+  "dele": [
+    "Burner tube",
+    "End cone",
+    "Turbulator",
+    "Nozzle with nozzle holder",
+    "Ignition electrodes",
+    "Oil line",
+    "Flange with gasket",
+    "Adjustable collar",
+    "Casing",
+    "Fan wheel",
+    "Motor",
+    "Capacitor",
+    "Oil pump with pressure regulation",
+    "Solenoid valve",
+    "Air damper with hydraulic piston",
+    "Control box with reset button"
+  ],
+  "labels": {
+    "ob_tube": {
+      "navn": "Burner tube",
+      "def": "The tube carries the air from the fan into the furnace. It sits in the front of the boiler."
+    },
+    "ob_kegle": {
+      "navn": "End cone",
+      "def": "The cone at the front of the tube gathers the air around the flame, so it burns steadily."
+    },
+    "ob_turb": {
+      "navn": "Turbulator",
+      "def": "The disc with slots swirls the air, so it mixes well with the oil spray. It can be moved to set the air to suit the nozzle."
+    },
+    "ob_dyse": {
+      "navn": "Nozzle",
+      "def": "The nozzle atomises the oil into a cone of fine droplets. The size of the nozzle and the pump pressure determine how much oil is burned."
+    },
+    "ob_elek": {
+      "navn": "Ignition electrodes",
+      "def": "High voltage from the ignition transformer gives a spark between the tips just above and in front of the nozzle."
+    },
+    "ob_streng": {
+      "navn": "Oil line",
+      "def": "The pipe carries the oil from the pump forward to the nozzle holder."
+    },
+    "ob_flange": {
+      "navn": "Flange",
+      "def": "The burner is bolted to the front of the boiler with the flange, and the gasket seals against the furnace."
+    },
+    "ob_krave": {
+      "navn": "Adjustable collar",
+      "def": "The collar sets how far the tube goes into the furnace."
+    },
+    "ob_hus": {
+      "navn": "Casing",
+      "def": "The casing houses the fan and carries the motor, the pump, the control box and the burner tube."
+    },
+    "ob_hjul": {
+      "navn": "Fan wheel",
+      "def": "The wheel draws air in through the damper and blows it out into the burner tube."
+    },
+    "ob_motor": {
+      "navn": "Motor",
+      "def": "The motor drives both the fan and the oil pump on the same shaft."
+    },
+    "ob_kond": {
+      "navn": "Capacitor",
+      "def": "The capacitor gives the single-phase motor a rotating field, so it can start."
+    },
+    "ob_pumpe": {
+      "navn": "Oil pump",
+      "def": "The gear pump draws the oil from the tank and holds a constant pressure to the nozzle. Surplus oil goes back."
+    },
+    "ob_spole": {
+      "navn": "Solenoid valve",
+      "def": "The coil opens the oil to the nozzle when the pre-purge is finished, and closes at once if the flame goes out."
+    },
+    "ob_spjaeld": {
+      "navn": "Air damper",
+      "def": "The damper closes the air when the burner is at rest, so the boiler is not cooled by draught. The oil pressure opens it through a small piston."
+    },
+    "ob_styring": {
+      "navn": "Control box",
+      "def": "The control box controls start, ignition and pre-purge and monitors the flame with a photocell. If the flame goes out, it stops the burner, and the lamp in the reset button lights."
+    },
+    "ob_luft": {
+      "navn": "Combustion air",
+      "def": "The air is drawn in through the damper, blown through the tube and swirled around the oil spray by the turbulator."
+    },
+    "ob_olie": {
+      "navn": "Oil",
+      "def": "The pump forces the oil through the oil line to the nozzle, which atomises it."
+    },
+    "ob_flamme": {
+      "navn": "Flame",
+      "def": "The flame burns in the boiler's furnace in front of the burner head."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import KomponentKort from '../components/KomponentKort.astro';
+import { data } from '../i18n/data';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+---
+<Base
+  title={en ? 'Components' : 'Komponenter'}
+  description={en
+    ? "3D models of individual machine components, drawn from the manufacturer's data sheet, with concepts, units and definitions placed on them."
+    : '3D-modeller af enkelte maskinkomponenter, tegnet efter producentens datablad, med begreber, enheder og definitioner lagt på.'}
+  andet={sti(en ? 'da' : 'en', 'komponenter')}
+>
+  <p class="label"><a href={sti(sprog, 'modeller')}>{en ? 'Models' : 'Modeller'}</a> · {en ? 'Thermal machinery and plants' : 'Termiske maskiner og anlæg'}</p>
+  <h1>{en ? 'Components' : 'Komponenter'}</h1>
+  {en ? (
+    <p class="lead">
+      One component at a time in 3D, drawn from the manufacturer's data sheet. Click a label to see what the concept
+      means and which unit it is measured in.
+    </p>
+  ) : (
+    <p class="lead">
+      Én komponent ad gangen i 3D, tegnet efter producentens datablad. Klik på et label for at se, hvad begrebet betyder,
+      og hvilken enhed det måles i.
+    </p>
+  )}
+  <ul class="cards to-kolonner komp-kort">
+    {d.komponenter.map((k) => <KomponentKort k={k} d={d} />)}
+  </ul>
+</Base>

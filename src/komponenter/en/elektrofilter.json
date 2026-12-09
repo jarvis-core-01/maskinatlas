@@ -1,0 +1,99 @@
+{
+  "slug": "electrostatic-precipitator",
+  "titel": "Electrostatic precipitator",
+  "beskrivelse": "Electrostatic precipitator on top of a chimney, cut open. A thin electrode hangs in the middle of the duct and is given a high voltage. It sends electrons out into the flue gas, the dust becomes charged and is pulled out towards the chimney wall, where it settles. Large electrostatic precipitators in power stations work on the same principle.",
+  "kilde": {
+    "model": "ePURO (made by OekoSolve) on a masonry chimney with T-piece 150",
+    "udgave": "February 2023, UK",
+    "maal": [
+      "The T-piece's diameter and wall thickness, the length of the extension tube and the diameter of the side branch (the fact sheet, the delivery and the cleaning section)",
+      "The electrode's maximum voltage and the voltage at this duct diameter, the power consumption, the maximum flue gas temperature, the boiler output and the pressure loss (the fact sheet and the voltage setting)",
+      "The parts: electronics box with springs, adjusting nuts and insulator, bracket, flexible electrode with hexagonal holder, temperature sensor, T-piece, extension tube, mounting bracket and terminal (the delivery, the overview and the detail drawing); the tip of the sensor projects slightly into the side branch (the installation instructions)",
+      "The mode of operation, and that the electrode must hang in the middle of the duct all the way down (the principle and the installation instructions)"
+    ],
+    "antaget": [
+      "The size of the insulator, the box and the bracket and the height of the T-piece are measured relative to the T-piece on the detail drawing; the brick stack is assumed",
+      "The cover plate at the end of the extension tube and the shape of the terminal are assumed",
+      "The length of the electrode and the small points that show where the electrons are sent out are assumed",
+      "The chimney is shown as a masonry stack with a round duct; the cover over the box is not drawn",
+      "The dust is shown as dots that rise and are pulled out towards the wall, and the field as lines from the electrode to the wall"
+    ],
+    "stykliste": "The delivery, the overview and the detail drawing in the manual",
+    "bilag": []
+  },
+  "grupper": {
+    "Filter": "Filter",
+    "Montage": "Installation"
+  },
+  "dele": [
+    "Flexible electrode",
+    "Hexagonal electrode holder",
+    "Insulator with springs and adjusting nuts",
+    "Electronics box with high-voltage module",
+    "Temperature sensor",
+    "T-piece",
+    "Extension tube with cover plate",
+    "Bracket with fittings",
+    "Chimney with anchor plate",
+    "Terminal"
+  ],
+  "labels": {
+    "ef_elektrode": {
+      "navn": "Electrode",
+      "def": "The flexible electrode hangs in the middle of the duct and is given a high voltage. It must hang exactly in the middle all the way down, otherwise the filter does not work properly."
+    },
+    "ef_holder": {
+      "navn": "Electrode holder",
+      "def": "The hexagonal rod carries the voltage from the insulator through the extension tube to the electrode and holds it in the middle."
+    },
+    "ef_isolator": {
+      "navn": "Insulator",
+      "def": "The insulator carries the electrode holder and insulates the high voltage from the box. The adjusting nuts on the springs are used to straighten the holder, so the electrode hangs in the middle. It is cleaned together with the extension tube every few years."
+    },
+    "ef_boks": {
+      "navn": "Electronics box",
+      "def": "The box contains the high-voltage module and the control. The filter switches on by itself when the flue gas becomes hot and switches off when it cools. A lamp shows with green and red whether the filter is running or whether there is a fault."
+    },
+    "ef_foeler": {
+      "navn": "Temperature sensor",
+      "def": "The sensor in the T-piece measures the temperature of the flue gas, so the filter only runs when the stove is lit."
+    },
+    "ef_tstykke": {
+      "navn": "T-piece",
+      "def": "The T-piece sits on an anchor plate on top of the chimney. The flue gas passes straight through, and the side branch leads the electrode holder in."
+    },
+    "ef_forl": {
+      "navn": "Extension tube",
+      "def": "The tube from the side branch of the T-piece leads the electrode holder out to the box beside the chimney."
+    },
+    "ef_konsol": {
+      "navn": "Bracket",
+      "def": "The bracket hangs with a loop on the extension tube and is screwed to the chimney. The box hangs on it."
+    },
+    "ef_skorsten": {
+      "navn": "Chimney",
+      "def": "The dust settles on the inner wall of the chimney and clumps together into coarse flakes, which the chimney sweep removes at the inspection."
+    },
+    "ef_haette": {
+      "navn": "Terminal",
+      "def": "The terminal finishes the T-piece at the top, and the flue gas leaves underneath it."
+    },
+    "ef_roeg": {
+      "navn": "Flue gas",
+      "def": "The flue gas from the stove rises through the chimney past the electrode. The filter gives almost no pressure loss."
+    },
+    "ef_U": {
+      "navn": "High voltage",
+      "def": "The electrode is given a high voltage relative to the wall: for a duct like this about twenty-four thousand volts and at most thirty thousand.",
+      "enhed": "kV"
+    },
+    "ef_felt": {
+      "navn": "Electric field",
+      "def": "Close to the thin electrode the field is so strong that it sends out electrons. They move out towards the wall, and on the way the dust becomes charged and is pulled the same way."
+    },
+    "ef_stoev": {
+      "navn": "Dust",
+      "def": "The charged dust is pulled out towards the wall and stays there. The filter removes most of the fine particles."
+    }
+  }
+}

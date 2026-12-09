@@ -2,7 +2,7 @@
 // ekstra enheder, omregning til SI, LaTeX ud fra ligningen og løseren. Bruges både ved build (LaTeX, kontrol)
 // og i browseren (regneren på formelsiderne), så tallene regnes præcis som i appen.
 import { create, all, type MathNode, type EvalFunction } from 'mathjs';
-import { fmtNum, fmtDa } from './tal.ts'; // med .ts, fordi scripts/tjek-formler.mjs kører filen direkte i Node
+import { fmtNum, fmtDa, fmtSprog, type TalSprog } from './tal.ts'; // med .ts, fordi scripts/tjek-formler.mjs kører filen direkte i Node
 
 export interface Formel {
   id: string;
@@ -38,11 +38,13 @@ for (const [n, d] of [
 
 // ------------------------------------------------------------------ tal
 // fmtNum og fmtDa ligger i tal.ts, så stoftabellernes beregner kan bruge dem uden mathjs.
-export { fmtNum, fmtDa };
+export { fmtNum, fmtDa, fmtSprog };
 
-export function parseNum(txt: unknown): number {
+export function parseNum(txt: unknown, sprog: TalSprog = 'da'): number {
   if (typeof txt === 'number') return txt;
   let s = String(txt ?? '').trim().replace(/\s+/g, '');
+  // På engelsk er komma tusindtal, når det er entydigt: 1,000 eller 12,500.5 (men ikke 0,075, som er et decimaltal).
+  if (sprog === 'en' && /^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
   // punktum er kun tusindtal, når det er entydigt: 1.000.000 eller 12.500,5. Ét punktum alene (0.075) er et decimaltegn.
   if (/^-?\d{1,3}(\.\d{3}){2,}$/.test(s) || /^-?\d{1,3}(\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, '');
   s = s.replace(/(\d),(\d)/g, '$1.$2').replace(/[·×]10\^/g, 'e');
@@ -64,7 +66,15 @@ const ULBL: Record<string, string> = {
   uF: 'µF', day: 'døgn', year: 'år', 'h^-1': '1/h', 'year^-1': '1/år', 'K^-1': '1/K', 'kWh/year': 'kWh/år',
   'MWh/year': 'MWh/år', 'kr/year': 'kr/år', '': '–', '%': '%', pers: 'personer', knot: 'sm/h',
 };
-export const ulbl = (u = '') =>
+// På engelsk: de danske ord i enhederne oversat, og kr som DKK.
+const ULBL_EN: Record<string, string> = {
+  'm^3/day': 'm³/day', day: 'day', year: 'year', 'year^-1': '1/year', 'kWh/year': 'kWh/year', 'MWh/year': 'MWh/year',
+  'kr/year': 'DKK/year', pers: 'persons', knot: 'kn',
+};
+export const ulbl = (u = '', sprog: TalSprog = 'da'): string =>
+  sprog === 'en'
+    ? ULBL_EN[u] ?? ulbl(u).replace(/år/g, 'year').replace(/døgn/g, 'day').replace(/\bmkr\b/g, 'mDKK').replace(/\btkr\b/g, 'kDKK').replace(/\bkr\b/g, 'DKK')
+    :
   ULBL[u] ??
   String(u)
     .replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^4/g, '⁴')
@@ -252,12 +262,13 @@ export interface Resultat {
   mangler?: string[];
 }
 /** Regn én formel som appens regnebord: værdier i formlens egne enheder, svaret i målets enhed. */
-export function regn(f: Formel, maal: string, vaerdier: Record<string, string | number>): Resultat {
+export function regn(f: Formel, maal: string, vaerdier: Record<string, string | number>, sprog: TalSprog = 'da'): Resultat {
+  const en = sprog === 'en';
   const si: Record<string, number> = {};
   const mangler: string[] = [];
   for (const s of Object.keys(f.v)) {
     if (s === maal) continue;
-    const n = parseNum(vaerdier[s]);
+    const n = parseNum(vaerdier[s], sprog);
     if (!isFinite(n)) mangler.push(s);
     else si[s] = toSI(n, f.v[s][1] ?? '');
   }
@@ -266,17 +277,17 @@ export function regn(f: Formel, maal: string, vaerdier: Record<string, string | 
   const def = f.v[maal][2];
   const guess = def !== undefined && isFinite(parseNum(def)) ? toSI(parseNum(def), enhed) : NaN;
   const r = solve(f.eq, maal, si, guess);
-  if (!r) return { ok: false, advarsler: ['Ingen løsning med de tal'], noter: [] };
+  if (!r) return { ok: false, advarsler: [en ? 'No solution with those numbers' : 'Ingen løsning med de tal'], noter: [] };
   const alle = { ...si, [maal]: r.x };
   const advarsler: string[] = [];
-  for (const s of Object.keys(f.v)) if (/^eta/.test(s) && alle[s] > 1.0001) advarsler.push(`${f.v[s][0]} over 100 % er fysisk umuligt`);
+  for (const s of Object.keys(f.v)) if (/^eta/.test(s) && alle[s] > 1.0001) advarsler.push(en ? `${f.v[s][0]} above 100 % is physically impossible` : `${f.v[s][0]} over 100 % er fysisk umuligt`);
   const allPos = Object.values(f.v).every((v) => v[2] === undefined || v[2] === null || parseNum(v[2]) >= 0);
-  if (allPos && r.x < 0 && !f.neg) advarsler.push('Resultatet er negativt – tjek fortegn og enheder');
+  if (allPos && r.x < 0 && !f.neg) advarsler.push(en ? 'The result is negative – check signs and units' : 'Resultatet er negativt – tjek fortegn og enheder');
   const noter: string[] = [];
   for (const [cond, txt] of f.chk ?? []) {
     try { if (FM.evaluate(cond, { ...alle })) noter.push(txt); } catch { /* */ }
   }
-  const vis = (x: number) => `${fmtDa(fromSI(x, enhed), 4)} ${enhed ? ulbl(enhed) : ''}`.trim();
+  const vis = (x: number) => `${fmtSprog(sprog, fromSI(x, enhed), 4)} ${enhed ? ulbl(enhed, sprog) : ''}`.trim();
   return { ok: true, x: r.x, tekst: vis(r.x), alts: r.alts.map(vis), advarsler, noter };
 }
 

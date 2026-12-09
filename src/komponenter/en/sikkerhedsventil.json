@@ -1,0 +1,73 @@
+{
+  "slug": "safety-valve",
+  "titel": "Safety valve",
+  "beskrivelse": "Spring-loaded angle-type safety valve cut open: seat and disc, spring and adjusting screw under a sealed cap – shown open, so the compressed air blows off through the side outlet.",
+  "kilde": {
+    "model": "851 DN20, inlet and outlet G 3/4\", for air and gases",
+    "udgave": "version 2025/10",
+    "maal": [
+      "The threads of the inlet and outlet and the distance of the outlet from the axis",
+      "The height from the inlet to the outlet and from the outlet to the top of the cap",
+      "The thread length at the inlet, the spanner sizes and the bore of the seat"
+    ],
+    "antaget": [
+      "The body, the disc, the guide, the spring, the spring plates, the adjusting screw and the cap are drawn from the sectional drawing without dimensions",
+      "The disc is shown lifted a quarter of the bore of the seat"
+    ],
+    "stykliste": "The sectional drawing and the materials list in the data sheet (body, disc, spring, adjusting screw and cap)",
+    "bilag": []
+  },
+  "grupper": {
+    "Sikkerhedsventil": "Safety valve"
+  },
+  "dele": [
+    "Body",
+    "Seat (nozzle)",
+    "Disc with guide",
+    "Spring",
+    "Adjusting screw and lock nut",
+    "Cap"
+  ],
+  "labels": {
+    "si_hus": {
+      "navn": "Body",
+      "def": "The gunmetal body has the inlet at the bottom and the outlet at the side. The outlet must be led to a safe place, so nobody is hit when the valve blows off."
+    },
+    "si_saede": {
+      "navn": "Seat",
+      "def": "The nozzle leads the pressure up to the disc. The bore of the seat determines how much air the valve can blow off, and thereby how large a compressor it can protect."
+    },
+    "si_kegle": {
+      "navn": "Disc",
+      "def": "The disc is held down on the seat by the spring. When the pressure under it becomes greater than the spring force, it lifts. The shape above the seat makes the flow lift it all the way up, so the valve opens fully."
+    },
+    "si_fjeder": {
+      "navn": "Spring",
+      "def": "The force of the spring determines the opening pressure. There are springs for different pressure ranges; a pressure outside the range of the spring requires another spring."
+    },
+    "si_stil": {
+      "navn": "Adjusting screw",
+      "def": "The screw tensions the spring to the right opening pressure. It is set and locked at the factory and must not be changed afterwards."
+    },
+    "si_haette": {
+      "navn": "Cap with seal",
+      "def": "The cap covers the adjusting screw and is sealed. If the seal is broken, the setting of the valve is no longer safe, and it must be checked."
+    },
+    "si_ind": {
+      "navn": "Inlet",
+      "def": "The valve is screwed directly into the receiver or close to it with no valve in between, so it can always sense the pressure."
+    },
+    "si_ud": {
+      "navn": "Outlet",
+      "def": "The outlet is larger than or the same size as the inlet, so the air can get away without building up back pressure."
+    },
+    "si_aabning": {
+      "navn": "Set pressure",
+      "def": "The pressure at which the valve begins to open. It must be at most the permitted pressure of the receiver. The valve closes again at a slightly lower pressure when the pressure has fallen."
+    },
+    "si_kapacitet": {
+      "navn": "Discharge capacity",
+      "def": "The amount of air the valve can blow off at a small overpressure above the set pressure. It must be at least as large as what the compressor can deliver, so the pressure does not rise further."
+    }
+  }
+}

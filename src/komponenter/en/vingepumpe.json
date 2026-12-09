@@ -1,0 +1,84 @@
+{
+  "slug": "vane-pump",
+  "titel": "Vane pump",
+  "beskrivelse": "Balanced vane pump shown cut open: the vanes in the rotor slide out against the inner curve of the ring, and the chambers between them grow larger at the suction and smaller at the pressure. Two suction areas and two pressure areas sit opposite each other, so the forces on the shaft cancel each other out.",
+  "kilde": {
+    "model": "V20 with ring size eight, SAE A flange, straight shaft with key, clockwise rotation",
+    "udgave": "BC443078226453en-000101",
+    "maal": [
+      "The length from the mounting flange to the cover and the distance to the outlet and the inlet (A, B and the distance of the inlet)",
+      "The thickness of the mounting flange, the centring, the holes, the distance between them and the length over the ears",
+      "The diameter and length of the shaft, the size and length of the key and the dimension over the key",
+      "The diameter of the inlet housing and the width and height of the cover above and below the shaft",
+      "The displacement of the ring, from which the radii of the ring are calculated"
+    ],
+    "antaget": [
+      "The radii of the ring are calculated from the displacement, with a rotor width equal to the width of the ring and the thickness of the vanes subtracted; the curve of the ring is drawn with dwell arcs and smooth transitions",
+      "The body of the cover, its width and the boss around the outlet, and the lengths of the ring and the inlet housing are measured on the drawing",
+      "The rotor, the vanes, the pressure plate with bushing and spring, and the channels in the cover are drawn to the proportions of the exploded drawing, with a flat back wall in the cover",
+      "The inlet housing is not cut open; the channel from the inlet to the ring is hidden"
+    ],
+    "stykliste": "The exploded drawing and the tables in the spare parts list (inlet housing, shaft, bearing, shaft seal, ring, rotor, vanes, pressure plate, spring, cover and screws)",
+    "bilag": [
+      {
+        "udgave": "AX449065516535en-000101",
+        "brugtTil": "The parts and their order: inlet housing, ring, rotor with vanes, pressure plate with bushing and spring, cover and screws"
+      }
+    ]
+  },
+  "grupper": {
+    "Vingepumpe": "Vane pump"
+  },
+  "dele": [
+    "Inlet housing with bearing and shaft seal",
+    "Ring",
+    "Rotor",
+    "Vanes",
+    "Pressure plate with bushing",
+    "Spring",
+    "Cover with screws",
+    "Shaft with key",
+    "Mounting flange"
+  ],
+  "labels": {
+    "vp_hus": {
+      "navn": "Inlet housing",
+      "def": "The housing has the inlet, the bearing and the shaft seal. The oil runs from the inlet through the housing to the two suction areas at the ring."
+    },
+    "vp_ring": {
+      "navn": "Ring",
+      "def": "The inner curve of the ring is not round: it has two long and two short radii. Where the radius grows, the vanes slide out and the chambers suck; where it gets smaller, the oil is pressed out."
+    },
+    "vp_rotor": {
+      "navn": "Rotor with vanes",
+      "def": "The rotor sits on a splined profile on the shaft and has vanes in slots. Centrifugal force and the pressure behind the vanes hold them out against the ring, so the chambers are tight."
+    },
+    "vp_plade": {
+      "navn": "Pressure plate",
+      "def": "The plate lies against the ring and the rotor and has the pressure ports. The pressure behind it presses it against the rotor, so it seals better the higher the pressure is. The bushing in the plate carries the end of the shaft."
+    },
+    "vp_fjeder": {
+      "navn": "Spring",
+      "def": "The spring holds the pressure plate against the ring at start, before there is pressure in the pump."
+    },
+    "vp_daeksel": {
+      "navn": "Cover",
+      "def": "The cover has the outlet and the space behind the pressure plate. Four screws hold the cover, ring and housing together, and by turning the ring over, the direction of rotation is changed."
+    },
+    "vp_aksel": {
+      "navn": "Shaft",
+      "def": "The shaft drives the rotor. Because the two pressure areas lie opposite each other, the pressure forces cancel each other out, and the bearing only has to carry the external load."
+    },
+    "vp_flange": {
+      "navn": "Mounting flange",
+      "def": "The pump is bolted to the motor or a bracket with a standard flange with two holes and a spigot."
+    },
+    "lakage": {
+      "def": "A little oil seeps from the pressure chambers past the vanes and the sides of the rotor to the suction side. The leakage grows with the pressure and falls with the viscosity, so the output falls a little at high pressure and hot oil."
+    },
+    "vp_balance": {
+      "navn": "Balanced pump",
+      "def": "With two suction areas and two pressure areas opposite each other, the pressure forces on the rotor cancel out. This gives a long bearing life and allows higher pressure than in an unbalanced vane pump."
+    }
+  }
+}

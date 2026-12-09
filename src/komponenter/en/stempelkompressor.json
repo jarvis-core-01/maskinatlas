@@ -1,0 +1,70 @@
+{
+  "slug": "reciprocating-compressor",
+  "titel": "Reciprocating compressor",
+  "beskrivelse": "Two-stage reciprocating compressor with the cylinders in a V, cut open through the cylinders: the low-pressure stage draws in the air and compresses it to an intermediate pressure, the intercooler cools it, and the high-pressure stage compresses it to the final pressure – like the starting air compressors on board.",
+  "kilde": {
+    "model": "HL2/77A, electrically driven, air-cooled",
+    "udgave": "product page, viewed December 2026",
+    "maal": [
+      "The diameter of the low- and high-pressure cylinders and the stroke",
+      "The number of cylinders and stages and the angle between the cylinders"
+    ],
+    "antaget": [
+      "The crankcase, the length of the connecting rods, the pistons, the cylinder heads, the valves, the intercooler and the flywheel with the fan are drawn without dimensions",
+      "Both cylinders are drawn in the same plane; in the compressor they are offset along the shaft, because the connecting rods sit side by side on the crank"
+    ],
+    "stykliste": "The description on the product page (two cylinders in a V, two stages, reed valve in the low-pressure stage, concentric plate valve in the high-pressure stage, air-cooled cylinders and coolers, splash lubrication)",
+    "bilag": []
+  },
+  "grupper": {
+    "Kompressor": "Compressor"
+  },
+  "dele": [
+    "Crankcase",
+    "Crankshaft",
+    "Connecting rods",
+    "Low-pressure cylinder with piston",
+    "High-pressure cylinder with piston",
+    "Valves",
+    "Intercooler",
+    "Flywheel with fan"
+  ],
+  "labels": {
+    "st_hus": {
+      "navn": "Crankcase",
+      "def": "The casing carries the crankshaft and the cylinders. The oil stands in the bottom; the crank flings it round, so bearings and cylinder walls are lubricated. The oil level must be checked daily."
+    },
+    "st_krumtap": {
+      "navn": "Crankshaft",
+      "def": "The shaft is driven by the electric motor through a coupling. Both connecting rods sit on the same crank, so the two pistons work offset by a quarter of a turn."
+    },
+    "st_plejl": {
+      "navn": "Connecting rods",
+      "def": "The connecting rods convert the rotation of the crank into the reciprocating movement of the pistons."
+    },
+    "st_lp": {
+      "navn": "Low-pressure stage",
+      "def": "The large cylinder draws the air in at atmospheric pressure and compresses it to an intermediate pressure. It has to be large, because the air takes up a lot of space before it is compressed."
+    },
+    "st_hp": {
+      "navn": "High-pressure stage",
+      "def": "The small cylinder compresses the air from the intermediate pressure to the final pressure. The air takes up less space now, so the cylinder can be smaller."
+    },
+    "st_ventil": {
+      "navn": "Valves",
+      "def": "The valves in the cylinder head open by themselves: the suction valve when the pressure in the cylinder is below the suction pressure, and the discharge valve when it is above the pressure in the line. Leaking valves give hot air and low output."
+    },
+    "st_koeler": {
+      "navn": "Intercooler",
+      "def": "The air is cooled between the stages. Cold air takes up less space, so the high-pressure stage needs less work, and the final temperature becomes lower. Water that condenses in the cooler must be drained."
+    },
+    "st_svinghjul": {
+      "navn": "Flywheel with fan",
+      "def": "The flywheel evens out the torque, and the blades on it blow cooling air across the fins of the cylinders and the coolers."
+    },
+    "st_skadelig": {
+      "navn": "Clearance volume",
+      "def": "The small quantity of air that is left between the piston and the valve plate at the top of the stroke. It expands again before the suction valve can open, and reduces the output. The higher the pressure ratio, the more it matters."
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "induction-motor",
+  "titel": "Induction motor",
+  "beskrivelse": "Three-phase squirrel-cage induction motor, cut open: stator with windings, rotor with short-circuit rings, shaft and bearings in the end shields, fan and fan cover, and the terminal box on the side.",
+  "kilde": {
+    "model": "W22 frame 160M, foot-mounted (B3) with the terminal box on the side",
+    "udgave": "R1 05/23",
+    "maal": [
+      "The shaft height, the diameter of the frame and the overall length",
+      "Position, size and thickness of the feet and the foot holes",
+      "Diameter and length of the shaft end and the key",
+      "Position and size of the terminal box and the height of the lifting eye",
+      "The types of bearing at both ends"
+    ],
+    "antaget": [
+      "The diameters and length of the stator and rotor, the air gap, the winding overhangs and the short-circuit rings are assumed",
+      "The end shields, the fan, the fan cover, the number of fins and the lengthwise position of the terminal box are drawn from the spare parts drawing without dimensions"
+    ],
+    "stykliste": "The spare parts drawing with the parts list for the frames up to and including frame 200 in the catalogue",
+    "bilag": []
+  },
+  "grupper": {
+    "Stator og rotor": "Stator and rotor",
+    "Hus og køling": "Housing and cooling"
+  },
+  "dele": [
+    "Frame with stator",
+    "Stator with winding",
+    "Rotor with shaft and key",
+    "End shields",
+    "Bearings",
+    "Fan",
+    "Fan cover",
+    "Terminal box"
+  ],
+  "labels": {
+    "am_stator": {
+      "navn": "Stator with winding",
+      "def": "The stator is a stack of thin, insulated steel laminations with windings in the slots. The current in the three phases creates a magnetic field that rotates at synchronous speed."
+    },
+    "am_vikling": {
+      "navn": "Winding overhangs",
+      "def": "The copper wires bend round outside the lamination stack. The insulation of the windings tolerates a certain temperature; overheating ages it quickly and in the end causes a short circuit."
+    },
+    "am_rotor": {
+      "navn": "Rotor",
+      "def": "The rotor is a lamination stack with aluminium bars that are short-circuited by a ring at each end. The rotating field induces a current in the bars, and the current and the field give the torque."
+    },
+    "am_luft": {
+      "navn": "Air gap",
+      "def": "The narrow gap between rotor and stator. It must be the same size all the way round; if the bearings are worn, the rotor can hit the stator."
+    },
+    "am_aksel": {
+      "navn": "Shaft with key",
+      "def": "The shaft end with a key transmits the torque to the coupling or the pulley. Motor and machine must be aligned, otherwise the bearings and the coupling wear."
+    },
+    "am_leje": {
+      "navn": "Bearings",
+      "def": "A deep-groove ball bearing at each end. The bearing at the drive end is the largest, because it takes the force from the coupling or the belt. The bearings are greased through grease nipples to a fixed schedule."
+    },
+    "am_ramme": {
+      "navn": "Frame with fins",
+      "def": "The cast iron frame holds the stator and has the feet cast on. The fins give a large surface, so the heat can be blown away."
+    },
+    "am_skjold": {
+      "navn": "End shields",
+      "def": "The end shields close the frame and carry the bearings. A seal around the shaft keeps water and dust out."
+    },
+    "am_ventilator": {
+      "navn": "Fan",
+      "def": "The fan sits on the shaft at the back of the motor and blows air across the fins. The motor therefore cools less well at low speed, e.g. with a frequency converter."
+    },
+    "am_kappe": {
+      "navn": "Fan cover",
+      "def": "The cover leads the air from the fan out along the fins and protects against the fan. If the grille is clogged, the motor gets hot."
+    },
+    "am_klemkasse": {
+      "navn": "Terminal box",
+      "def": "This is where the terminal block is, where the supply cable is connected and where the windings are connected in star or delta. The cable is led in through glands in the bottom."
+    },
+    "am_fod": {
+      "navn": "Feet and lifting eye",
+      "def": "The motor is bolted down through the holes in the feet and lifted by the eye on the top. The feet must lie flat, otherwise the frame becomes distorted when the bolts are tightened."
+    },
+    "am_slip": {
+      "navn": "Slip",
+      "def": "The rotor turns slightly more slowly than the magnetic field of the stator; otherwise no current would be induced in it. The difference relative to the speed of the field is the slip. It grows with the load."
+    }
+  }
+}

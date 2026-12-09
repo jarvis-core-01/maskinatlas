@@ -1,0 +1,97 @@
+{
+  "slug": "ion-exchanger",
+  "titel": "Ion exchanger",
+  "beskrivelse": "Softening plant with an ion exchanger for boiler feedwater and domestic water, cut open. The hard water flows down through the resin, which exchanges calcium and magnesium for sodium, and the soft water goes up through the riser tube. When the resin is exhausted, the control valve flushes it backwards, draws brine through, rinses it clean and refills the salt tank. The animation shows the steps one after another.",
+  "kilde": {
+    "model": "VT-17-01 with resin tank 10 x 54 and salt tank 14 x 34",
+    "udgave": "4005293 Rev B AP22",
+    "maal": [
+      "The height to the top of the control and the height to the valve connection, the overall width and the width of the control (the dimension sketch and the table)",
+      "The diameter of the resin tank, the quantity of resin and the side and height of the salt tank (the table, the parts list and the performance data sheet)",
+      "The parts: resin tank, resin, riser tube, bypass, water meter, control valve with piston and seals, injector, flow restrictors for drain and brine, salt valve, drain fitting, control with motor, salt tank and brine well (the parts lists)",
+      "The steps of regeneration with the flow paths and capacity, salt consumption, operating pressure and temperature (the flow diagrams and the performance data sheet)"
+    ],
+    "antaget": [
+      "The height of the tank is set to the height to the valve connection in the table, not to the name of the tank; the height of the resin bed is calculated from the quantity of resin and the diameter of the tank, and the lift of the bed during the backwash is assumed",
+      "The shape of the control valve and the control is drawn according to the drawings without internal dimensions; the piston, the seals and the injector are not drawn inside",
+      "The wall thicknesses, the dimensions of the bypass and the ports, the distributor, the brine well, the salt pile, the level of the brine and the floor drain are assumed; the hoses are drawn transparent, so the flow can be seen, and the steps are shortened in the animation"
+    ],
+    "stykliste": "The parts lists for the control valve, the plant and the salt tank in the manual",
+    "bilag": []
+  },
+  "grupper": {
+    "Anlæg": "Plant"
+  },
+  "dele": [
+    "Resin tank",
+    "Ion exchange resin",
+    "Riser tube with distributor",
+    "Control valve with piston, injector and flow restrictors",
+    "Control with motor",
+    "Bypass with water meter",
+    "Salt tank with brine well and salt valve",
+    "Brine hose and drain hose"
+  ],
+  "labels": {
+    "io_tank": {
+      "navn": "Resin tank",
+      "def": "The tank holds the resin. It must not be turned over or laid down, because then the beads can get up into the valve."
+    },
+    "io_harpiks": {
+      "navn": "Ion exchange resin",
+      "def": "Small plastic beads that carry sodium ions. Calcium and magnesium in the hard water change places with sodium and stay behind, so the water becomes soft."
+    },
+    "io_stigroer": {
+      "navn": "Riser tube",
+      "def": "The tube runs from the valve down to the distributor at the bottom. In operation the soft water flows up through it; in the backwash the water goes the other way."
+    },
+    "io_ventil": {
+      "navn": "Control valve",
+      "def": "A piston in the valve controls where the water flows in each step. The injector draws brine, and the flow restrictors keep the quantity to the drain and the salt tank fixed."
+    },
+    "io_styring": {
+      "navn": "Control",
+      "def": "The control with motor moves the piston. It measures the water consumption and regenerates when the calculated capacity has been used."
+    },
+    "io_bypass": {
+      "navn": "Bypass",
+      "def": "With the bypass the plant can be disconnected, so the water flows round it. The water meter in the outlet counts the consumption."
+    },
+    "io_saltbeholder": {
+      "navn": "Salt tank",
+      "def": "The tank with salt and water makes the brine. The brine well with the salt valve and the air check controls how much brine is drawn and refilled."
+    },
+    "io_slanger": {
+      "navn": "Hoses",
+      "def": "The brine hose connects the valve to the brine well, and the drain hose leads the rinse water to the drain."
+    },
+    "io_drift": {
+      "navn": "Service",
+      "def": "The hard water flows down through the resin, and the soft water goes up through the riser tube and out."
+    },
+    "io_returskyl": {
+      "navn": "Backwash",
+      "def": "The water goes down through the riser tube and up through the resin, which is lifted and loosened, and the dirt is flushed to the drain."
+    },
+    "io_lage": {
+      "navn": "Brine and slow rinse",
+      "def": "The injector draws brine from the brine well down through the resin. Sodium pushes calcium and magnesium off the beads, and they are slowly rinsed to the drain."
+    },
+    "io_skyl": {
+      "navn": "Fast rinse",
+      "def": "The water rinses quickly down through the resin and packs the bed, so the last of the brine goes out to the drain."
+    },
+    "io_paafyld": {
+      "navn": "Refill",
+      "def": "Finally the valve fills water into the salt tank, so there is brine for the next regeneration."
+    },
+    "io_kapacitet": {
+      "navn": "Capacity",
+      "def": "How much hardness the resin can remove between two regenerations. More salt per regeneration gives greater capacity, but less hardness removed per kilogram of salt."
+    },
+    "io_haardhed": {
+      "navn": "Hardness",
+      "def": "The content of calcium and magnesium in the water. Feedwater for a boiler must be soft, so no scale forms."
+    }
+  }
+}

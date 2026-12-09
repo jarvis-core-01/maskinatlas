@@ -1,0 +1,75 @@
+{
+  "slug": "fuse",
+  "titel": "Fuse (NH fuse)",
+  "beskrivelse": "Blade fuse in a fuse base shown cut open: the current goes through thin fuse strips with constrictions, which lie in quartz sand in a ceramic body. At overload or short circuit the constrictions melt, and the sand extinguishes the arcs, so the current is interrupted and limited.",
+  "kilde": {
+    "model": "NH fuse size 00, gG, 3NA38.., in ceramic fuse base 3NH3030 with flat terminal and screw",
+    "udgave": "10/2015",
+    "maal": [
+      "The width of the fuse, the length over the blades and between the end plates, and the depths from the rear edge of the blade to the gripping lugs and to the back of the body (b, h1, h2, t1, t2)",
+      "The width and height of the base, the width and length from the centre of the flat terminals, the distance of the screws and the height, and the height of the contact springs",
+      "The construction from the descriptions: fuse element with constrictions, quartz sand, ceramic body, front indicator and gripping lugs"
+    ],
+    "antaget": [
+      "The number, width and constrictions of the fuse strips and the solder point are drawn after the common construction; the manual describes them only in words",
+      "The thickness and position of the blades and the wall of the end plates and the body are measured on the drawing",
+      "The contacts, springs and terminals of the base are simplified; its ceramic body is measured on the drawing, and the shielding between the poles is not drawn",
+      "The current is shown through one strip"
+    ],
+    "stykliste": "The dimensional sketches for NH fuses and fuse bases and the description of the fuse systems",
+    "bilag": []
+  },
+  "grupper": {
+    "Smeltesikring": "Fuse"
+  },
+  "dele": [
+    "Ceramic body",
+    "Fuse strips with constrictions and solder point",
+    "Quartz sand",
+    "Blade contacts",
+    "End plates with gripping lugs",
+    "Indicator with indicator wire",
+    "Ceramic fuse base",
+    "Contacts with springs and flat terminals"
+  ],
+  "labels": {
+    "ns_legeme": {
+      "navn": "Ceramic body",
+      "def": "A ceramic tube that has to withstand the pressure and the heat when the fuse breaks a large short-circuit current."
+    },
+    "ns_smelte": {
+      "navn": "Fuse strips",
+      "def": "Thin strips of copper or silver with punched constrictions. At a short circuit the constrictions melt almost at the same time and give many small arcs in series. At a prolonged overload a solder point of tin dissolves the copper, so the strip breaks there first."
+    },
+    "ns_sand": {
+      "navn": "Quartz sand",
+      "def": "The sand fills the body. It cools the arcs and melts together with the metal vapour, so the arcs go out quickly."
+    },
+    "ns_kniv": {
+      "navn": "Blade contacts",
+      "def": "The blade at each end is pushed down into the spring contacts of the base and carries the current into and out of the fuse."
+    },
+    "ns_greb": {
+      "navn": "Gripping lugs",
+      "def": "The end plates have lugs at the front where the fuse puller takes hold when the fuse is pulled out or put in. Only instructed or skilled personnel may do this."
+    },
+    "ns_indikator": {
+      "navn": "Indicator",
+      "def": "A thin wire beside the strips holds the indicator in. When the fuse has blown, the wire burns through, and the indicator springs out."
+    },
+    "ns_underdel": {
+      "navn": "Fuse base",
+      "def": "The base is screwed onto a plate and carries the contacts and the connections for the cables."
+    },
+    "ns_klemme": {
+      "navn": "Contacts and terminals",
+      "def": "Spring jaws press against the blade, so the resistance becomes small. The cable lugs of the cables are screwed onto the flat terminals."
+    },
+    "lysbuetid": {
+      "def": "The time from the constrictions having melted until the arcs in the sand are extinguished. At small overcurrents it is of no importance; at large short-circuit currents it is a large part of the breaking time."
+    },
+    "selektivitet": {
+      "def": "Only the fuse nearest the fault should blow, so the rest of the installation keeps running. For two fuses in series, the melting integral of the upstream fuse must be greater than the total breaking integral of the downstream fuse; gG fuses are selective when the rated currents lie one or two steps apart."
+    }
+  }
+}

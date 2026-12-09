@@ -1,0 +1,89 @@
+{
+  "slug": "tachogenerator",
+  "titel": "Tachogenerator",
+  "beskrivelse": "DC tachogenerator, cut open lengthways. Permanent magnets in the housing give a field, and when the shaft turns the armature, a voltage is induced in the winding. The commutator and the carbon brushes lead it out to the terminal box as a direct voltage that is proportional to the speed. The sign changes with the direction of rotation, so the generator is used to measure speed and direction in a control system.",
+  "kilde": {
+    "model": "TDP 0.2 LT-7 (written TDP 0,2 LT-7 by Baumer) with EURO flange B10 and shaft ø11",
+    "udgave": "Data sheet 2013 (German and English edition)",
+    "maal": [
+      "The diameter and length of the shaft, the parallel key, the centring spigot, the flange and the bolt circle with the holes, the diameter of the housing, the overall length and the position of the terminal box (the dimension drawing for the flange version)",
+      "Housing of die-cast aluminium, shaft of stainless steel, own bearings and terminal box with cable gland (technical data)",
+      "No-load voltage per revolution, minimum load resistance for each speed range, ripple and polarity according to the direction of rotation (electrical data)",
+      "Carbon brushes as a spare part (the accessories)"
+    ],
+    "antaget": [
+      "The inside is assumed, as the data sheet does not show it: two permanent magnets, an armature with slots and winding, commutator, two carbon brushes with springs and two ball bearings",
+      "The neck behind the flange and the shape of the rear cover are simplified from the dimension drawing",
+      "The generator is shown turned so that the terminal box faces upwards; the terminal strip in the box is assumed"
+    ],
+    "stykliste": "The dimension drawing and the technical data in the data sheet",
+    "bilag": [],
+    "udgiver": "Baumer Hübner (copy at the dealer RGB Automatyka; Baumer’s own files are blocked for automatic download)"
+  },
+  "grupper": {
+    "Tachogenerator": "Tachogenerator"
+  },
+  "dele": [
+    "Shaft",
+    "Bearings",
+    "Magnets",
+    "Armature with winding",
+    "Commutator",
+    "Carbon brushes",
+    "Terminal box",
+    "Flange"
+  ],
+  "labels": {
+    "tg_aksel": {
+      "navn": "Shaft",
+      "def": "The stainless steel shaft is coupled to the shaft whose speed is to be measured, preferably with a flexible coupling."
+    },
+    "tg_lejer": {
+      "navn": "Bearings",
+      "def": "The generator has its own bearings, so the armature keeps its position in relation to the magnets."
+    },
+    "tg_magneter": {
+      "navn": "Magnets",
+      "def": "Permanent magnets in the housing give a constant field. That is why the voltage is proportional to the speed."
+    },
+    "tg_anker": {
+      "navn": "Armature",
+      "def": "The armature is a lamination stack with slots in which the winding lies. When it turns in the field, a voltage is induced in the conductors."
+    },
+    "tg_kommutator": {
+      "navn": "Commutator",
+      "def": "Copper segments, each connected to the winding. It reverses the connection, so the output voltage becomes a direct voltage."
+    },
+    "tg_kul": {
+      "navn": "Carbon brushes",
+      "def": "Springs press the carbon brushes against the commutator. The brushes wear and can be replaced as spare parts."
+    },
+    "tg_klemkasse": {
+      "navn": "Terminal box",
+      "def": "The voltage is taken out at two terminals in the terminal box. The cable is led in through a cable gland."
+    },
+    "tg_flange": {
+      "navn": "Flange",
+      "def": "The generator is clamped with the flange, and the centring spigot centres it on the shaft it is to measure."
+    },
+    "tg_spaending": {
+      "navn": "Output voltage",
+      "def": "The voltage is proportional to the speed. The data sheet gives the no-load voltage per revolution per minute for each type.",
+      "enhed": "V"
+    },
+    "tg_polaritet": {
+      "navn": "Polarity",
+      "def": "The sign of the voltage changes with the direction of rotation, so the control system can see which way the shaft is turning."
+    },
+    "tg_last": {
+      "navn": "Load resistance",
+      "def": "The generator must be loaded with at least the resistance the data sheet gives for the type and the speed range. Otherwise the voltage falls under the current in the armature.",
+      "enhed": "kΩ"
+    },
+    "tg_rippel": {
+      "navn": "Ripple",
+      "def": "The commutator gives a small fluctuation on top of the direct voltage. The data sheet gives the maximum value when there is a filter on the output.",
+      "enhed": "%"
+    }
+  }
+}

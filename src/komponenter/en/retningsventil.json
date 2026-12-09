@@ -1,0 +1,62 @@
+{
+  "slug": "directional-control-valve",
+  "titel": "Directional control valve",
+  "beskrivelse": "Solenoid-operated directional control valve with four ports and three positions, cut open through the spool: body with chambers, spool, return springs and solenoids – and how the spool decides where the oil flows.",
+  "kilde": {
+    "model": "4WE 6 E6X/EG24N9K4, size 6, DC voltage, symbol E (closed centre position)",
+    "udgave": "RE 23178, 2019-01",
+    "maal": [
+      "The length and height of the housing and the height of the spool above the mounting face",
+      "The length of the solenoids and the height of the coil with connector",
+      "The hole pattern in the mounting face to ISO 4401-03"
+    ],
+    "antaget": [
+      "The section in the data sheet is not dimensioned: the position of the chambers, the bore, the lands of the spool and the springs are scaled from it",
+      "The width of the housing is set from the hole pattern; the channel that connects the two T chambers and the inclined bores of the ports are not drawn",
+      "The solenoids are drawn as a coil around a tube with an armature; the connector is drawn as a simple box",
+      "The spool is shown pushed by solenoid a, so that one can see the oil flowing through two chambers"
+    ],
+    "stykliste": "The section in the data sheet (housing, solenoids, spool, return springs and manual override) and the key to the dimension sketch (sealing rings and nuts)",
+    "bilag": []
+  },
+  "grupper": {},
+  "dele": [
+    "Housing",
+    "Solenoid a",
+    "Solenoid b",
+    "Spool",
+    "Return springs",
+    "Manual override",
+    "Sealing rings for the ports",
+    "Nuts for the coils"
+  ],
+  "labels": {
+    "we_hus": {
+      "navn": "Valve body",
+      "def": "The housing has a bore for the spool with five annular chambers. Each chamber is connected to a port in the bottom: P from the pump, T to the tank, and A and B to the cylinder. The valve is bolted onto a subplate or a block with the same hole pattern."
+    },
+    "we_glider": {
+      "navn": "Spool",
+      "def": "A ground rod with lands and grooves that slides in the bore of the housing. The lands close off the chambers, and the grooves connect them. When the spool is moved, it changes which ports are connected. The gap between spool and bore is very small, but there is always a little internal leakage."
+    },
+    "we_fjedre": {
+      "navn": "Return springs",
+      "def": "A spring at each end holds the spool in the centre when neither of the solenoids is energised. In this version all ports are closed in the centre position, so the cylinder stands still."
+    },
+    "we_magnet": {
+      "navn": "Solenoids",
+      "def": "When the coil receives current, it pulls the armature, which pushes the spool to the other side via a pin. The armature runs in oil in a sealed tube, so that the coil can be replaced without opening the oil system."
+    },
+    "we_noed": {
+      "navn": "Manual override",
+      "def": "A pin at the end of the solenoid, so that the spool can be pushed by hand, for example when fault-finding or when the power is gone."
+    },
+    "we_porte": {
+      "navn": "Ports P, T, A and B",
+      "def": "The ports in the bottom follow a standard hole pattern, so that valves from different manufacturers fit the same plate. Each port has an O-ring that seals against the plate."
+    },
+    "retningsventil": {
+      "def": "The valve decides where the oil flows. It has four ports (P, T, A and B) and three positions: in the centre all ports are closed, and when a solenoid pulls the spool to one side, the oil flows from P to one working port and from the other to T. The cylinder then moves out or in."
+    }
+  }
+}

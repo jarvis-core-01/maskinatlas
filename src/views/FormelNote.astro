@@ -1,0 +1,19 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import type { Note } from '../i18n/indhold';
+import { data } from '../i18n/data';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog; note: Note }
+const { sprog, note } = Astro.props;
+const d = data(sprog);
+const { Content } = await render(note.side);
+---
+<Base title={note.data.title} description={note.data.description} andet={note.andet}>
+  <article>
+    <p class="label"><a href={sti(sprog, 'formler')}>{sprog === 'en' ? 'Formulas' : 'Formler'}</a> · <a href={d.fagHref(note.data.fag)}>{d.fagFor(note.data.fag).navn}</a></p>
+    <h1>{note.data.title}</h1>
+    <Content />
+  </article>
+</Base>

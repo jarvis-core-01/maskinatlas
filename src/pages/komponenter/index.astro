@@ -1,16 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { komponenter } from '../../komponenter';
-import KomponentKort from '../../components/KomponentKort.astro';
+import KomponentOversigt from '../../views/KomponentOversigt.astro';
 ---
-<Base title="Komponenter" description="3D-modeller af enkelte maskinkomponenter, tegnet efter producentens datablad, med begreber, enheder og definitioner lagt på.">
-  <p class="label"><a href="/modeller/">Modeller</a> · Termiske maskiner og anlæg</p>
-  <h1>Komponenter</h1>
-  <p class="lead">
-    Én komponent ad gangen i 3D, tegnet efter producentens datablad. Klik på et label for at se, hvad begrebet betyder,
-    og hvilken enhed det måles i.
-  </p>
-  <ul class="cards to-kolonner komp-kort">
-    {komponenter.map((k) => <KomponentKort k={k} />)}
-  </ul>
-</Base>
+<KomponentOversigt sprog="da" />

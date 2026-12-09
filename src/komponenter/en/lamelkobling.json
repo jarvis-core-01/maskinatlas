@@ -1,0 +1,94 @@
+{
+  "slug": "multi-plate-clutch",
+  "titel": "Multi-plate clutch",
+  "beskrivelse": "Hydraulically operated multi-plate clutch running in oil, cut in half through the axis. The outer plate carrier always turns with the engine. When oil pressure pushes the piston against the plate pack, the outer and inner plates are pressed together, and the hub with the driven shaft takes hold and turns with it. When the pressure is removed, the springs push the piston back, and the plates release.",
+  "kilde": {
+    "model": "KMS size 1600",
+    "udgave": "MCF-10890-SG-EN-A4",
+    "maal": [
+      "Largest diameter, bolt circle, centring, bore, diameter and position of the oil hole and the lengths (the dimension table)",
+      "Dynamic torque, pressure, maximum speed, cooling oil flow and weight (the dimension table)",
+      "Outer plate carrier with bolt holes and cooling holes, hub with oil grooves, plate pack, piston with sealing rings, ring of springs, cylinder and emergency screws (the sectional drawing)",
+      "Wet clutch with internal oil cooling, wear compensation through the travel of the piston, smooth pressure rise, mechanical emergency operation and wave springs against drag torque (the features)"
+    ],
+    "antaget": [
+      "The inner dimensions are measured on the sectional drawing, which agrees with the dimensions for this size",
+      "The direction of action of the piston is interpreted from the sectional drawing: oil pressure engages and the springs disengage; the leaflet calls the clutch spring-applied",
+      "The number of plates, springs, bolts, emergency screws and cooling holes and the thickness and clearance of the plates are assumed",
+      "The wave springs between the plates and the splines are not drawn",
+      "The shaft and the bores for pressure oil and cooling oil in the hub are not drawn; the oil is shown with streamlines in front of the section"
+    ],
+    "stykliste": "The sectional drawing and the features",
+    "bilag": []
+  },
+  "grupper": {
+    "Lamelkobling": "Multi-plate clutch"
+  },
+  "dele": [
+    "Outer plate carrier",
+    "Hub with inner plate carrier",
+    "Plates",
+    "Piston",
+    "Sealing rings",
+    "Cylinder",
+    "Springs",
+    "Emergency screws"
+  ],
+  "labels": {
+    "lk_ydre": {
+      "navn": "Outer plate carrier",
+      "def": "The outer plate carrier is bolted to the driving part, for example the engine flywheel, and always turns with it. The outer plates sit in its splines."
+    },
+    "lk_nav": {
+      "navn": "Hub",
+      "def": "The hub sits on the driven shaft, for example the input shaft of the gearbox. The inner plates sit on its splines, and the flange on the left takes up the plate pack."
+    },
+    "lk_lameller": {
+      "navn": "Plates",
+      "def": "Outer steel plates and inner plates with friction lining sit alternately. Pressed together they transmit the torque by friction. Wave springs between them separate them when the clutch is disengaged, so that the drag torque is small."
+    },
+    "lk_stempel": {
+      "navn": "Piston",
+      "def": "Oil pressure behind the piston pushes it against the plate pack. When the plates wear, the piston simply moves a little further, so the clutch does not need to be readjusted."
+    },
+    "lk_taetning": {
+      "navn": "Sealing rings",
+      "def": "O-rings on the outside and inside of the piston keep the pressure oil in the chamber behind the piston."
+    },
+    "lk_cylinder": {
+      "navn": "Cylinder",
+      "def": "The cylinder is fixed to the hub and forms the pressure chamber together with the piston. The oil enters through a bore from the shaft."
+    },
+    "lk_fjedre": {
+      "navn": "Springs",
+      "def": "A ring of coil springs pushes the piston back when the oil pressure is removed, so that the plates can release each other."
+    },
+    "lk_noed": {
+      "navn": "Emergency screws",
+      "def": "If the oil pressure fails, the piston can be screwed forward against the plates, so that the clutch is kept engaged. The screws are optional extras and stick out beyond the length of the clutch."
+    },
+    "lk_trykolie": {
+      "navn": "Pressure oil",
+      "def": "The pressure oil is led through the shaft and a bore in the hub into the chamber behind the piston. The pressure rises smoothly, so that the clutch engages without shock."
+    },
+    "lk_koeleolie": {
+      "navn": "Cooling oil",
+      "def": "The cooling oil enters through the grooves in the bore of the hub, flows out between the plates and carries the heat away through the holes in the outer plate carrier."
+    },
+    "lk_M": {
+      "navn": "Dynamic torque",
+      "def": "The torque the clutch can transmit while the plates slide against each other. It grows with the oil pressure, the number of plates and the friction.",
+      "enhed": "Nm"
+    },
+    "lk_Q": {
+      "navn": "Cooling oil flow",
+      "def": "The quantity of oil that must pass through the clutch to remove the heat produced when the plates slide during engagement and disengagement.",
+      "enhed": "l/min"
+    },
+    "lk_n": {
+      "navn": "Maximum speed",
+      "def": "Large clutches must turn more slowly, because the centrifugal force in the outer plate carrier grows with the diameter.",
+      "enhed": "rpm"
+    }
+  }
+}

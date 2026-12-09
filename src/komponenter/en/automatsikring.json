@@ -1,0 +1,77 @@
+{
+  "slug": "miniature-circuit-breaker",
+  "titel": "Miniature circuit breaker (MCB)",
+  "beskrivelse": "Miniature circuit breaker cut open: the current goes from the terminal through a coil, the contacts and a bimetal to the other terminal. In a short circuit the coil's armature knocks the contact arm open at once, in an overload the bimetal bends and releases the latch, and the arc is driven into the arc chute plates.",
+  "kilde": {
+    "model": "S 250, single pole, characteristic C",
+    "udgave": "2CSC400001D0201",
+    "maal": [
+      "The module width, the height, the height of the front and the depths to the shoulder, the face of the front, the tip of the handle and the overall depth with the hook",
+      "The technical description: thermal release for overload and magnetic release for short circuit, the characteristics and the breaking capacity"
+    ],
+    "antaget": [
+      "The catalogue has no sectional view: the whole interior (cage terminals, coil with armature, contacts, arc runner and arc chute plates, bimetal, braid and mechanism) is drawn after the usual construction of a thermomagnetic miniature circuit breaker",
+      "The mechanism is simplified to a link between the handle and the contact arm and a latch at the bimetal",
+      "The housing is drawn as a shell with walls, and the rail is a standard DIN rail"
+    ],
+    "stykliste": "The dimension sketch and the technical data for the S 2.. series; the parts after the usual construction",
+    "bilag": []
+  },
+  "grupper": {
+    "Automatsikring": "Miniature circuit breaker"
+  },
+  "dele": [
+    "Housing with hook and latch for the rail",
+    "Cage terminals with screws and clamping plates",
+    "Magnetic release (coil with armature and pin)",
+    "Thermal release (bimetal) with braid",
+    "Fixed and moving contact with contact arm",
+    "Arc runner and arc chute plates",
+    "Handle with link and latch",
+    "DIN rail"
+  ],
+  "labels": {
+    "ms_hus": {
+      "navn": "Housing",
+      "def": "The housing of insulating plastic is one module wide and fits standard distribution boards, where the front sticks out through the cover."
+    },
+    "ms_klemme": {
+      "navn": "Terminals",
+      "def": "The conductors are clamped in cage terminals at the top and at the bottom. The screws sit in the shoulder on the front and pull the cage, so the conductor is clamped against the clamping plate."
+    },
+    "ms_spole": {
+      "navn": "Magnetic release",
+      "def": "A coil in the current path. In a short circuit the magnetic field pulls the armature in at once, and the pin of the armature knocks the contact arm open and releases the latch."
+    },
+    "ms_bimetal": {
+      "navn": "Bimetal",
+      "def": "Two metals rolled together that expand differently. In a prolonged overload the bimetal gets hot, bends and releases the latch after a time that depends on the current."
+    },
+    "ms_kontakt": {
+      "navn": "Contacts",
+      "def": "A fixed and a moving contact of silver alloy. The moving one sits on an arm, which the mechanism presses up against the fixed one."
+    },
+    "ms_lysbue": {
+      "navn": "Arc chute",
+      "def": "When the contacts open under current, an arc forms. It runs along the runner in between the arc chute plates, is split into many small arcs and is quickly extinguished."
+    },
+    "ms_greb": {
+      "navn": "Handle and mechanism",
+      "def": "The handle switches the breaker on and off. The mechanism has a latch, so the breaker also trips when the handle is held up; after a trip the handle stands in the middle position."
+    },
+    "ms_skinne": {
+      "navn": "DIN rail",
+      "def": "The breaker is hooked onto the rail with the hook at the top and held by a spring latch at the bottom, which is pulled down with a screwdriver."
+    },
+    "MCB": {
+      "def": "Miniature circuit breaker with a thermal release for overload and a magnetic release for short circuit. The characteristic (B, C or D) states at how many times the rated current the magnetic part trips at once."
+    },
+    "Ik": {
+      "def": "The current in a short circuit, determined by the voltage and the impedance from the source to the fault. The breaker must be able to break the largest short-circuit current, and the smallest must be large enough for the magnetic release to trip."
+    },
+    "ms_overbelastning": {
+      "navn": "Overload",
+      "def": "A current slightly above the rated current for a longer time. The bimetal trips before the cable gets too hot."
+    }
+  }
+}

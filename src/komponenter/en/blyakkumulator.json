@@ -1,0 +1,69 @@
+{
+  "slug": "lead-acid-battery",
+  "titel": "Lead-acid battery",
+  "beskrivelse": "Stationary lead-acid battery of single cells, seen through the transparent containers: in each cell, positive tubular plates and negative flat plates stand alternately with separators between them in dilute sulphuric acid. The cells are connected in series with insulated copper connectors, so the battery voltage is the sum of the cell voltages.",
+  "kilde": {
+    "titel": "PowerSafe OPzS, Battery Range Summary",
+    "model": "PowerSafe 4 OPzS 200",
+    "udgave": "US-OPzS-RS-001, October 2013",
+    "maal": [
+      "The length, width and height of the cell (the table) and the gap between the cells in a row (the drawing)",
+      "The construction: tubular positive plates, pasted flat negative plates, microporous separators, transparent container with lid, dilute sulphuric acid, terminal posts with brass inserts, insulated copper connectors and vent plugs with flame arrestors",
+      "The number of positive plates (the first number in the type designation)"
+    ],
+    "antaget": [
+      "The height and thickness of the plates, the number of tubes, the thickness of the separators, the bottom blocks and the acid level are assumed",
+      "That there is one more negative plate than there are positive ones is the typical construction",
+      "The position of the terminals and three cells in a row are chosen for the model"
+    ],
+    "stykliste": "The sheet's section on the construction",
+    "bilag": []
+  },
+  "grupper": {
+    "Celle": "Cell"
+  },
+  "dele": [
+    "Positive tubular plates",
+    "Negative plates",
+    "Separators",
+    "Electrolyte",
+    "Container and lid",
+    "Terminal posts",
+    "Cell connectors",
+    "Vent plug"
+  ],
+  "labels": {
+    "ba_pos": {
+      "navn": "Positive tubular plate",
+      "def": "The positive plate is a row of tubes filled with lead dioxide around cast lead spines. The tubes hold the active mass, so the plate withstands many charge and discharge cycles."
+    },
+    "ba_neg": {
+      "navn": "Negative plate",
+      "def": "The negative plate is a pasted, flat plate with spongy lead. There is one more negative plate than there are positive ones, so both outer plates are negative."
+    },
+    "ba_sep": {
+      "navn": "Separator",
+      "def": "The microporous separator keeps the plates apart, but lets the acid and the ions pass."
+    },
+    "ba_elek": {
+      "navn": "Electrolyte",
+      "def": "Dilute sulphuric acid. During discharge the acid is bound in the plates as lead sulphate, so the specific gravity falls; during charging it rises again."
+    },
+    "ba_kar": {
+      "navn": "Container",
+      "def": "The container is of transparent plastic, so the acid level and the plates can be seen. The lines show the lowest and highest acid level."
+    },
+    "ba_pol": {
+      "navn": "Terminal post",
+      "def": "The posts are of lead with a cast-in brass insert and seal through the lid. They are colour-marked, so plus and minus are not mixed up."
+    },
+    "ba_forb": {
+      "navn": "Cell connector",
+      "def": "The copper connectors connect the cells in series. They are insulated, so tools cannot short-circuit them, and each cell can still be measured separately."
+    },
+    "ba_prop": {
+      "navn": "Vent plug",
+      "def": "The gas from charging escapes through a flame arrestor in the plug, so a spark outside cannot ignite the explosive gas in the cell."
+    }
+  }
+}

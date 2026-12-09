@@ -1,0 +1,60 @@
+{
+  "slug": "return-filter",
+  "titel": "Return filter",
+  "beskrivelse": "Tank-mounted return filter, cut open: filter head, cover, bowl, filter element and bypass valve – and why this is where the oil is cleaned before it flows back into the tank.",
+  "kilde": {
+    "model": "RFM 165, filter head of aluminium, bowl and cover of polyamide, with bypass valve",
+    "udgave": "EN 7.106.17/05.22",
+    "maal": [
+      "The length and thickness of the flange, the mounting holes and the diameter of the head",
+      "The diameter of the bowl and the length down to the outlet",
+      "The height up to the cover and to the connection R"
+    ],
+    "antaget": [
+      "The data sheet has no sectional drawing: the size of the filter element, the bypass valve with spring, the channels in the head and the gaskets are drawn as a return filter is built",
+      "The size of the connection and the diameter of the outlet are assumed; the clogging indicator is shown as a screw in the port VA"
+    ],
+    "stykliste": "The description of the filter housing in the data sheet (filter head with flange, bowl and cover) and the symbol (filter element and bypass valve)",
+    "bilag": []
+  },
+  "grupper": {},
+  "dele": [
+    "Filter head with flange",
+    "Cover",
+    "Filter bowl",
+    "Filter element",
+    "Bypass valve",
+    "Clogging indicator"
+  ],
+  "labels": {
+    "rf_hoved": {
+      "navn": "Filter head",
+      "def": "The head of aluminium is bolted onto the tank cover with two bolts. The return oil from the system comes in through the connection R on the side."
+    },
+    "rf_laag": {
+      "navn": "Cover",
+      "def": "The cover is unscrewed when the filter element is to be replaced. The element is pulled up through the head, without the pipes having to come off."
+    },
+    "rf_skaal": {
+      "navn": "Filter bowl",
+      "def": "The bowl hangs down into the tank below the oil level, so that the cleaned oil flows quietly out at the bottom of the tank without foaming and drawing air in."
+    },
+    "rf_element": {
+      "navn": "Filter element",
+      "def": "A pleated filter medium around a support tube. The oil flows through the pleats, and the particles are held back. The fineness of the filter determines how clean the oil becomes, and the cleanliness is stated as a cleanliness class for the oil."
+    },
+    "rf_bypass": {
+      "navn": "Bypass valve",
+      "def": "A spring-loaded valve that opens when the element is so clogged that the pressure drop becomes too large, or when the oil is cold and thick. Then the oil flows past the element, and the element is not crushed, but the oil is not cleaned."
+    },
+    "rf_indikator": {
+      "navn": "Clogging indicator",
+      "def": "Shows when the pressure in front of the element rises, because the element is getting full. It trips before the bypass valve opens, so that the element can be replaced in good time."
+    },
+    "rf_dp": {
+      "navn": "Pressure drop across the filter",
+      "def": "The pressure difference between the inlet and the outlet. With a clean element it is small. It rises as the element fills with dirt, and when it reaches the setting of the indicator, the element must be replaced.",
+      "enhed": "bar"
+    }
+  }
+}

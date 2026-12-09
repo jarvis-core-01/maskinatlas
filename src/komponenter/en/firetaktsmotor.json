@@ -1,0 +1,107 @@
+{
+  "slug": "four-stroke-trunk-piston-engine",
+  "titel": "Four-stroke trunk piston engine",
+  "beskrivelse": "Four-stroke trunk piston engine cut open across through one cylinder: piston with gudgeon pin, connecting rod and crankshaft with counterweights, cylinder head with valves, rocker arm and push rod from the camshaft, and the exhaust to the turbocharger.",
+  "kilde": {
+    "model": "L23/30H, one cylinder",
+    "udgave": "PG_G-IMO_L2330H",
+    "maal": [
+      "The bore and the stroke",
+      "The cylinder spacing (how much longer the engine gets per cylinder)",
+      "The width of the base frame"
+    ],
+    "antaget": [
+      "The cross section in the project guide is a coloured sketch without dimensions: the position of the parts is measured on it with the bore as the scale",
+      "The length of the connecting rod and the height of the piston are chosen so the piston clears the cylinder head at top dead centre",
+      "The section goes through the two exhaust valves as in the drawing; the inlet valves and the fuel valve lie behind the section and are not drawn",
+      "The valve timing is typical values, and the engine turns slowly"
+    ],
+    "stykliste": "The project guide's description of the engine (General description) and the cross section",
+    "bilag": []
+  },
+  "grupper": {
+    "Ramme og drivværk": "Frame and running gear",
+    "Topstykke og ventiler": "Cylinder head and valves"
+  },
+  "dele": [
+    "Engine frame (one casting with charge air receiver and camshaft housing)",
+    "Base frame with oil sump",
+    "Crankshaft with counterweights and underslung main bearings",
+    "Connecting rod",
+    "Piston with rings and gudgeon pin",
+    "Cylinder liner",
+    "Cylinder head",
+    "Exhaust valves",
+    "Rocker arm and valve bridge",
+    "Push rod and roller guide",
+    "Camshaft",
+    "Fuel pump",
+    "Turbocharger"
+  ],
+  "labels": {
+    "ft_ramme": {
+      "navn": "Engine frame",
+      "def": "The frame is cast in one piece: cylinder block, crankcase, charge air receiver, cooling water jackets and the housing for the camshaft."
+    },
+    "ft_grundramme": {
+      "navn": "Base frame",
+      "def": "Engine and generator stand on a common base frame. Under the engine the base frame is the lubricating oil tank."
+    },
+    "ft_krumtap": {
+      "navn": "Crankshaft",
+      "def": "The crankshaft is forged in one piece and hangs in underslung main bearings. Counterweights counteract the forces from the piston and the connecting rod."
+    },
+    "ft_plejl": {
+      "navn": "Connecting rod",
+      "def": "The connecting rod is drop-forged. The big end is split at an angle, so piston and connecting rod can be pulled up through the liner."
+    },
+    "ft_stempel": {
+      "navn": "Piston",
+      "def": "The piston is of nodular cast iron with three compression rings and an oil scraper ring. It is cooled by oil that is shaken around in a space under the crown."
+    },
+    "ft_foring": {
+      "navn": "Cylinder liner",
+      "def": "The liner is clamped by the cylinder head and can expand downwards when it gets hot. The cooling water runs between the liner and the frame."
+    },
+    "ft_topstykke": {
+      "navn": "Cylinder head",
+      "def": "The cylinder head of cast iron has bores for the fuel valve, two exhaust valves, two inlet valves, the indicator valve and cooling water."
+    },
+    "ft_ventil": {
+      "navn": "Exhaust valves",
+      "def": "The valves are opened by the rocker arm and closed by the springs. A valve rotator turns the spindle a little every time the valve opens, so the seat wears evenly."
+    },
+    "ft_vippearm": {
+      "navn": "Rocker arm and valve bridge",
+      "def": "The rocker arm presses on a valve bridge, so both valves open at the same time. The valve clearance is set with screws in the bridge."
+    },
+    "ft_stoedstang": {
+      "navn": "Push rod",
+      "def": "The cam lifts the roller guide, and the push rod carries the movement up to the rocker arm."
+    },
+    "ft_knast": {
+      "navn": "Camshaft",
+      "def": "The camshaft is driven by a gear on the crankshaft and turns at half the revolutions. It has cams for the fuel pump and for the valves."
+    },
+    "ft_braendstof": {
+      "navn": "Fuel pump",
+      "def": "Each cylinder has its own pump, which is driven by the camshaft. The quantity is regulated by turning the pump plunger."
+    },
+    "ft_turbo": {
+      "navn": "Turbocharger",
+      "def": "The exhaust gas drives the turbine. The compressor on the same shaft presses the air through the charge air cooler to the receiver in the frame."
+    },
+    "ft_firetakt": {
+      "navn": "The four-stroke process",
+      "def": "The engine has one working stroke for every two revolutions: induction, compression, combustion and exhaust. Therefore the camshaft turns half as fast as the crankshaft."
+    },
+    "ft_trunk": {
+      "navn": "The piston takes the side force",
+      "def": "There is no crosshead: the connecting rod sits directly in the piston, so the side force from the inclined connecting rod goes through the skirt of the piston to the liner."
+    },
+    "ft_overlap": {
+      "navn": "Valve overlap",
+      "def": "Around top dead centre after the exhaust, both the inlet and the exhaust valves stand open for a moment. The charge air flushes out the last exhaust gases and cools the valves."
+    }
+  }
+}

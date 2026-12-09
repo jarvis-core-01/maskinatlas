@@ -1,0 +1,59 @@
+{
+  "slug": "pressure-relief-valve",
+  "titel": "Pressure relief valve",
+  "beskrivelse": "Direct-operated pressure relief valve cut open: plug, seat, spring and adjusting screw in a cartridge screwed into a body with P and T ports – and how it keeps the pressure in the system down.",
+  "kilde": {
+    "model": "DBDS 10 G1X, threaded connection, adjusting device with hexagon screw and protective cap",
+    "udgave": "RE 25402, 2026-10",
+    "maal": [
+      "The length, height and depth of the housing and the position, size and flat faces of the ports",
+      "The length of the cartridge inside the housing and outside the housing, the diameter of the cap and the spanner sizes"
+    ],
+    "antaget": [
+      "The section in the data sheet is not dimensioned: the bore in the housing, the inside of the bush, the spring, the plug with damping piston, the seat and the adjusting screw are scaled from it",
+      "The channels from the ports in to the cartridge are drawn as straight bores; the mounting holes and the nameplate are not drawn",
+      "The plug is shown slightly open, so that one can see where the oil flows when the valve limits the pressure"
+    ],
+    "stykliste": "The section of the cartridge in the data sheet (bush, spring, plug with damping piston, adjusting device and stamping) and the dimension sketch of the housing",
+    "bilag": []
+  },
+  "grupper": {},
+  "dele": [
+    "Body for threaded connection",
+    "Bush",
+    "Spring",
+    "Plug with damping piston",
+    "Adjusting device (adjusting screw, lock nut and protective cap)",
+    "Stamping (stroke limiter)"
+  ],
+  "labels": {
+    "dbd_hus": {
+      "navn": "Valve body",
+      "def": "The housing with P port and T port, which the pipes are screwed into. The cartridge with all the moving parts is screwed in from the end, so that it can be replaced without taking the pipes off."
+    },
+    "dbd_boesning": {
+      "navn": "Bush",
+      "def": "The housing of the cartridge. It holds the seat, the plug and the spring and seals against the valve body with O-rings. Through holes in it the oil flows out to the T port when the valve opens."
+    },
+    "dbd_saede": {
+      "navn": "Seat",
+      "def": "The plug closes against the seat. The pressure in P acts on the area of the plug in the seat and pushes it against the spring. A stamping limits how far the plug can lift."
+    },
+    "dbd_kegle": {
+      "navn": "Plug with damping piston",
+      "def": "The plug opens when the pressure in P times the area in the seat becomes greater than the spring force. The damping piston slides in a narrow bore and damps the movement, so that the valve does not chatter and cause pressure surges."
+    },
+    "dbd_fjeder": {
+      "navn": "Spring",
+      "def": "The spring presses the plug against the seat. How hard it is compressed determines the pressure the valve opens at. There is a spring for each pressure range."
+    },
+    "dbd_stil": {
+      "navn": "Adjusting screw and cap",
+      "def": "The adjusting screw compresses the spring, and so sets the opening pressure. The lock nut holds the setting, and the cap protects against anyone changing it by accident."
+    },
+    "dbd_varme": {
+      "navn": "Pressure loss becomes heat",
+      "def": "When the valve opens, the oil flows from the high pressure in P to the tank through the narrow gap at the plug. The whole pressure drop becomes heat in the oil. If the valve stands blowing off for a long time, the oil gets hot, and that is wasted energy."
+    }
+  }
+}

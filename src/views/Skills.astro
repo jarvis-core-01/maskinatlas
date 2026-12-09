@@ -1,0 +1,246 @@
+---
+// AI i studiet: tre regler for at bruge AI ordentligt og skills, der får AI'en til at vise, hvad den har tjekket.
+// Skillene ligger i skills/ (de engelske i skills/en/) og pakkes som zip af scripts/pak-skills.mjs (en del af npm run build).
+import Base from '../layouts/Base.astro';
+import SkillKort from '../components/SkillKort.astro';
+import { skillsFor } from '../data/skills';
+import { github, githubOffentlig, licens, licensEn } from '../data/profil';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const skills = skillsFor(sprog);
+const studie = skills.filter((s) => s.slags === 'studie');
+const model = skills.filter((s) => s.slags === 'model');
+const bidrag = skills.filter((s) => s.slags === 'bidrag');
+---
+{en ? (
+  <Base title="AI in your studies" description="Three rules for using AI properly in the marine engineering programme, and skills that make the AI check calculations, look up numbers with a source, quiz you for the exam, troubleshoot and give feedback on your report." andet={sti('da', 'skills')}>
+    <section class="hero">
+      <div class="hero-tekst">
+        <p class="label">AI in your studies</p>
+        <h1>Use AI, but use it properly</h1>
+        <p class="lead">
+          AI can explain, calculate and find its way around the material. It can also sound completely sure about
+          something that is wrong. Here are three rules and some tools, so we can use it without trusting it blindly.
+        </p>
+      </div>
+    </section>
+
+    <div class="om-mig">
+      <p>
+        The schools know that we use AI, and they rightly say that we must be careful. Some in the class use it for
+        everything, others have given up on it because it makes things up. Both are understandable. The aim here is a
+        shared way of using it, where you can see what has been checked, and where there is a source you can look up
+        yourself.
+      </p>
+    </div>
+
+    <h2 class="label">Three rules</h2>
+    <ol class="regler" role="list">
+      <li>
+        <h3>Check the numbers</h3>
+        <p>
+          AI can calculate wrongly and still sound convincing. Make an estimate, check the units, and ask it to calculate
+          in code instead of in its head. An answer you cannot explain yourself is not yours.
+        </p>
+      </li>
+      <li>
+        <h3>Know the source</h3>
+        <p>
+          An answer without a source is a claim. Ask where it says so, and look it up yourself. Page numbers, sections and
+          years are exactly what the AI most often makes up, and requirements and rules change.
+        </p>
+      </li>
+      <li>
+        <h3>Do not put other people's material in</h3>
+        <p>
+          Textbooks, standards, the lecturers' slides and other people's assignments belong to someone else. If you put
+          them into an AI, it can break copyright or the licence. Use your own notes and material under an open licence,
+          for example the <a href={sti(sprog, 'formler')}>formulas</a>, <a href={sti(sprog, 'begreber')}>concepts</a> and
+          <a href={sti(sprog, 'stoftabeller')}>tables</a> on this site (<a href={licensEn} rel="license">CC BY-SA 4.0</a>).
+          And follow your school's rules for AI, also at exams.
+        </p>
+      </li>
+    </ol>
+
+    <h2 class="label">Skills</h2>
+    <p>
+      A skill is a short instruction the AI follows when it has to solve a particular kind of task. They are written for
+      Claude, but most of them also work as instructions in other AIs. There you have to ask for it yourself, because only
+      Claude finds it on its own. The skills that look things up in files only work with the zip file; it says so on the card.
+    </p>
+    <ul class="skill-liste" role="list">{studie.map((s) => <SkillKort s={s} />)}</ul>
+
+    <h2 class="label">How to use them</h2>
+    <dl class="installation">
+      <dt>Claude (app and claude.ai)</dt>
+      <dd>
+        First turn on code execution under Settings → Capabilities ("Create and edit files"). Then go to Customize →
+        Skills, press +, choose "Upload a skill", and upload the zip file. The menus may move, so also see
+        <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Anthropic's guide</a>.
+      </dd>
+      <dt>Claude Code</dt>
+      <dd>
+        Unzip the file into <code>~/.claude/skills/</code> (on Windows <code>%USERPROFILE%\.claude\skills\</code>), so that
+        there is, for example, <code>~/.claude/skills/formula-check/SKILL.md</code>. Then Claude finds it by itself.
+      </dd>
+      <dt>Other AIs</dt>
+      <dd>
+        Copy the text above and paste it in as custom instructions, in a project or at the top of the chat.
+      </dd>
+    </dl>
+
+    <h2 class="label">What they cannot do</h2>
+    <ul class="kan-ikke">
+      <li>They do not make the AI cleverer. They make it work more carefully and show what it has checked.</li>
+      <li>They can still be wrong. "Correct" from the AI is not the answer key, but one more check.</li>
+      <li>They cannot read books and standards the AI has no access to. You have to look up references yourself.</li>
+      <li>They do not replace your school's rules for AI and exams.</li>
+    </ul>
+
+    <h2 class="label">Skill for the 3D models</h2>
+    <p>
+      The component models under <a href={sti(sprog, 'modeller')}>Models</a> are made with Claude Code and the skill below.
+      It makes sure that everything is drawn from the manufacturer's data sheet, that all parts from the parts list are
+      included, and that what is assumed is stated on the page.
+    </p>
+    <ul class="skill-liste" role="list">{model.map((s) => <SkillKort s={s} />)}</ul>
+
+    <h2 class="label">Contribute</h2>
+    {githubOffentlig ? (
+      <>
+        <p>
+          Do you have an idea for a skill, or have you caught one of them making a mistake? The skills are in the
+          <a href={github}>GitHub repository</a> together with the tasks they are tested on. Open an issue or send a pull
+          request with a new skill and a few test tasks.
+        </p>
+        <p>
+          If you want to add a formula or a concept to the site, clone the repository and use the two skills below in
+          Claude Code. They follow the rules in <a href={`${github}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> and build
+          the site before they are done. Then send the change as a pull request.
+        </p>
+        <ul class="skill-liste" role="list">{bidrag.map((s) => <SkillKort s={s} />)}</ul>
+      </>
+    ) : (
+      <p>
+        Soon the skills will be on GitHub together with the tasks they are tested on, so everyone can suggest new ones and
+        correct the old ones. Until then they are under the same licence as the rest of the site: use them, change them
+        and pass them on.
+      </p>
+    )}
+  </Base>
+) : (
+  <Base title="AI i studiet" description="Tre regler for at bruge AI ordentligt i maskinmesterstudiet, og skills, der får AI'en til at tjekke beregninger, slå tal op med kilde, høre dig til eksamen, fejlfinde og give feedback på rapporten." andet={sti('en', 'skills')}>
+    <section class="hero">
+      <div class="hero-tekst">
+        <p class="label">AI i studiet</p>
+        <h1>Brug AI, men brug den ordentligt</h1>
+        <p class="lead">
+          AI kan forklare, regne og finde rundt i stoffet. Den kan også lyde helt sikker på noget, der er forkert. Her er
+          tre regler og nogle værktøjer, så vi kan bruge den uden at stole blindt på den.
+        </p>
+      </div>
+    </section>
+
+    <div class="om-mig">
+      <p>
+        Skolerne ved godt, at vi bruger AI, og de siger med rette, at vi skal passe på. Nogle i klassen bruger den til alt,
+        andre har opgivet den, fordi den finder på ting. Begge dele er forståeligt. Målet her er en fælles måde at bruge den
+        på, hvor man kan se, hvad der er tjekket, og hvor der står en kilde, man selv kan slå op.
+      </p>
+    </div>
+
+    <h2 class="label">Tre regler</h2>
+    <ol class="regler" role="list">
+      <li>
+        <h3>Tjek tallene</h3>
+        <p>
+          AI kan regne forkert og stadig lyde overbevisende. Lav et overslag, tjek enhederne, og bed den regne i kode i
+          stedet for i hovedet. Et facit, du ikke selv kan forklare, er ikke dit.
+        </p>
+      </li>
+      <li>
+        <h3>Kend kilden</h3>
+        <p>
+          Et svar uden kilde er en påstand. Spørg, hvor det står, og slå det selv op. Sidetal, paragraffer og årstal er
+          lige dem, AI'en oftest finder på, og krav og regler ændrer sig.
+        </p>
+      </li>
+      <li>
+        <h3>Læg ikke andres materiale ind</h3>
+        <p>
+          Lærebøger, standarder, undervisernes slides og andres opgaver tilhører nogen andre. Lægger du dem ind i en AI,
+          kan det bryde ophavsretten eller licensen. Brug dine egne noter og materiale under en åben licens, fx
+          <a href={sti(sprog, 'formler')}>formlerne</a>, <a href={sti(sprog, 'begreber')}>begreberne</a> og <a href={sti(sprog, 'stoftabeller')}>tabellerne</a>
+          her på siden (<a href={licens} rel="license">CC BY-SA 4.0</a>). Og følg skolens regler for AI, også til eksamen.
+        </p>
+      </li>
+    </ol>
+
+    <h2 class="label">Skills</h2>
+    <p>
+      En skill er en kort instruks, som AI'en følger, når den skal løse en bestemt slags opgave. De er skrevet til
+      Claude, men de fleste virker også som instruks i andre AI'er. Der skal du selv bede om den, for kun Claude
+      finder den af sig selv. De skills, der slår op i filer, virker kun med zip-filen; det står på kortet.
+    </p>
+    <ul class="skill-liste" role="list">{studie.map((s) => <SkillKort s={s} />)}</ul>
+
+    <h2 class="label">Sådan bruger du dem</h2>
+    <dl class="installation">
+      <dt>Claude (app og claude.ai)</dt>
+      <dd>
+        Slå først kodeudførelse til under Settings → Capabilities ("Create and edit files"). Gå så til Customize → Skills,
+        tryk +, vælg "Upload a skill", og upload zip-filen. Menuerne kan flytte sig, så se også
+        <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Anthropics vejledning</a>.
+      </dd>
+      <dt>Claude Code</dt>
+      <dd>
+        Pak zip-filen ud i <code>~/.claude/skills/</code> (på Windows <code>%USERPROFILE%\.claude\skills\</code>), så der
+        ligger fx <code>~/.claude/skills/formeltjek/SKILL.md</code>. Så finder Claude den selv.
+      </dd>
+      <dt>Andre AI'er</dt>
+      <dd>
+        Kopiér teksten ovenfor, og sæt den ind som brugerdefinerede instruktioner, i et projekt eller øverst i chatten.
+      </dd>
+    </dl>
+
+    <h2 class="label">Det kan de ikke</h2>
+    <ul class="kan-ikke">
+      <li>De gør ikke AI'en klogere. De får den til at arbejde mere ordentligt og vise, hvad den har tjekket.</li>
+      <li>De kan stadig tage fejl. "Rigtigt" fra AI'en er ikke et facit, men et tjek mere.</li>
+      <li>De kan ikke læse bøger og standarder, AI'en ikke har adgang til. Kildehenvisninger skal du selv slå op.</li>
+      <li>De erstatter ikke skolens regler for AI og eksamen.</li>
+    </ul>
+
+    <h2 class="label">Skill til 3D-modellerne</h2>
+    <p>
+      Komponentmodellerne under <a href={sti(sprog, 'modeller')}>Modeller</a> er lavet med Claude Code og skill'en herunder. Den sørger
+      for, at alt tegnes efter producentens datablad, at alle dele fra styklisten kommer med, og at det, der er antaget,
+      står på siden.
+    </p>
+    <ul class="skill-liste" role="list">{model.map((s) => <SkillKort s={s} />)}</ul>
+
+    <h2 class="label">Bidrag</h2>
+    {githubOffentlig ? (
+      <>
+        <p>
+          Har du en idé til en skill, eller har du fanget en af dem i en fejl? Skillene ligger i <a href={github}>GitHub-repoet</a> sammen
+          med de opgaver, de er testet på. Opret et issue eller send en pull request med en ny skill og et par testopgaver.
+        </p>
+        <p>
+          Vil du lægge en formel eller et begreb ind på siden, så klon repoet, og brug de to skills herunder i Claude Code.
+          De følger reglerne i <a href={`${github}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> og bygger siden, før
+          de er færdige. Send så ændringen som en pull request.
+        </p>
+        <ul class="skill-liste" role="list">{bidrag.map((s) => <SkillKort s={s} />)}</ul>
+      </>
+    ) : (
+      <p>
+        Snart ligger skillene på GitHub sammen med de opgaver, de er testet på, så alle kan foreslå nye og rette i de
+        gamle. Indtil da er de under samme licens som resten af siden: brug dem, ret i dem, og del dem videre.
+      </p>
+    )}
+  </Base>
+)}

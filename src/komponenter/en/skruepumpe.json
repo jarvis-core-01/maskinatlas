@@ -1,0 +1,94 @@
+{
+  "slug": "screw-pump",
+  "titel": "Screw pump",
+  "beskrivelse": "Three-screw pump shown cut open: the drive screw and two idler screws mesh and form closed chambers that move the oil smoothly from the suction side to the pressure side with almost no pulsation. It is used for lubricating oil, fuel oil and hydraulic oil.",
+  "kilde": {
+    "titel": "L3NG – Schraubenspindelpumpen / Screw pumps (catalogue)",
+    "model": "L3NG 038, flange-mounted, without relief valve",
+    "udgave": "catalogue L3NG, sizes 20–225",
+    "maal": [
+      "The length from the end cover to the shaft end and the positions of the flanges (L, l1 and b1)",
+      "The centring, bolt circle, holes, outside diameter and thickness of the mounting flange and the length of the shaft end from the flange",
+      "The diameter of the shaft end, the width and length of the key and the dimension over the key",
+      "The outside diameter of the drive screw and the lead from the table of sizes and leads",
+      "The size, outside diameter, bolt circle, holes and thickness of the suction and pressure flanges and the seal list",
+      "The parts, their order along the shaft and the position of the screws from the sectional drawings and the parts list"
+    ],
+    "antaget": [
+      "Of the two leads for the size, the larger is chosen; the idler screws follow the classic proportions, and the thread profile is assumed",
+      "The height of the key follows the standard for keys",
+      "The outer shape of the housing and the channels from the suction flange over the screws to the chamber at the end cover and from the pressure chamber down to the pressure flange are drawn to the proportions of the sectional drawing, with a flat back wall",
+      "The covers, the mechanical seal, the bearing and the lip seal are drawn to the proportions of the sectional drawing; the bearing is set as a deep-groove ball bearing that fits the shaft",
+      "The chamber at the seal is shown without the balancing bore to the suction side",
+      "The screws are shown whole, including the idler screw that lies in the cut-away front side"
+    ],
+    "stykliste": "The sectional drawings and the parts list for L3NG 20–70 (Schnittzeichnung / Sectional drawing)",
+    "bilag": [],
+    "udgiver": "Leistritz Pumpen GmbH (downloaded from the dealer AxFlow; Leistritz’ own site only has a two-page brochure on L3NG)"
+  },
+  "grupper": {
+    "Pumpe": "Pump",
+    "Drivside": "Drive end"
+  },
+  "dele": [
+    "Pump housing",
+    "End cover with gasket",
+    "Suction and pressure flanges",
+    "Drive screw",
+    "Idler screws",
+    "Drive-end cover with mounting flange and socket head screws",
+    "Mechanical seal",
+    "Deep-groove ball bearing",
+    "Lip seal",
+    "Key"
+  ],
+  "labels": {
+    "sp_hus": {
+      "navn": "Pump housing",
+      "def": "The housing has the bores for the three screws. From the suction flange the oil runs in a channel over the screws to the chamber at the end cover, and from the pressure chamber at the drive end a channel goes down to the pressure flange."
+    },
+    "sp_driv": {
+      "navn": "Drive screw",
+      "def": "The motor drives the middle screw. It has two thread starts and drives the idler screws through the oil, not through gears. Behind the thread there is a balancing piston that takes part of the axial force from the pressure."
+    },
+    "sp_loeb": {
+      "navn": "Idler screws",
+      "def": "The two idler screws lie on each side of the drive screw, have the opposite thread hand and turn the opposite way. The pressure in the chambers turns them along, and they seal the chambers against the drive screw and the bores of the housing."
+    },
+    "sp_endedaeksel": {
+      "navn": "End cover",
+      "def": "The cover closes the suction chamber at the end of the screws and is sealed with a flat gasket. On the version with a relief valve, the valve sits here."
+    },
+    "sp_flanger": {
+      "navn": "Suction and pressure flanges",
+      "def": "The suction flange and the pressure flange sit opposite each other on the same axis. The flow direction depends on the direction of rotation, and the pump can be mounted in any position."
+    },
+    "sp_drivdaeksel": {
+      "navn": "Cover and mounting flange",
+      "def": "The cover on the drive side is bolted to the housing and contains the seal and the bearing. With the flange and the centring the pump is bolted to the motor bracket, so the shafts are aligned."
+    },
+    "sp_taet": {
+      "navn": "Mechanical seal",
+      "def": "A rotating ring of carbon runs against a fixed ring of ceramic and keeps the oil in where the shaft goes out. It is lubricated by the oil, so the pump must not run dry."
+    },
+    "sp_leje": {
+      "navn": "Deep-groove ball bearing",
+      "def": "A deep-groove ball bearing outside the pump chamber carries the drive screw. The screws themselves slide in the bores of the housing on an oil film."
+    },
+    "sp_laebe": {
+      "navn": "Lip seal",
+      "def": "A lip seal at the outer end of the cover keeps dirt and water away from the bearing."
+    },
+    "viskositet": {
+      "def": "The internal friction of the oil. The screw pump handles both thin and very viscous oil, but the higher the viscosity, the lower the speed it must run at, so that the oil has time to fill the chambers on the suction side."
+    },
+    "sp_kamre": {
+      "navn": "Closed chambers",
+      "def": "The threads form closed chambers that travel from the suction side to the pressure side when the screws turn. The pump is a positive displacement pump: the flow follows the speed and falls only a little when the pressure rises."
+    },
+    "sp_selvsug": {
+      "navn": "Self-priming",
+      "def": "The pump can draw oil up in the suction line, but it must be filled with oil at start, so the screws and the seal do not run dry."
+    }
+  }
+}

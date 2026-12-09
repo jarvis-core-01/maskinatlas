@@ -1,0 +1,96 @@
+{
+  "slug": "air-vent-valve",
+  "titel": "Air vent valve",
+  "beskrivelse": "Automatic air vent valve with a float, cut in half. Air from the system collects at the top of the housing and pushes the water down, so the float sinks. Through a rocker arm it presses the valve stem down, so the valve opens and the air escapes; when the water rises again, the float lifts the arm, and the spring pushes the valve up against the seat.",
+  "kilde": {
+    "titel": "Automatic air vents MINICAL – VALCAL, series 5020, 5021, 5022",
+    "model": "5021 MINICAL, code 50213",
+    "udgave": "01054/19 GB",
+    "maal": [
+      "Thread, overall height, the diameter of the cover and the thread length (the dimension table for the air vent with shut-off)",
+      "Housing and cover of brass, float of PP, valve stem of brass, spring of stainless steel, seals of EPDM and the shut-off's seal of PTFE (the materials list)",
+      "Float, rocker arm, valve stem with cone and spring, cover with O-ring and shut-off with non-return valve (the sectional drawing), maximum working pressure and discharge pressure (the specifications)"
+    ],
+    "antaget": [
+      "The parts are scaled from the sectional drawing; the play of the rocker arm and the opening of the valve are assumed, and the cap is drawn loosened, as it must stand in operation",
+      "The cap is the ordinary one, not the hygroscopic one on the sectional drawing, and the sloping top of the float is drawn as a cone"
+    ],
+    "stykliste": "The materials list and the sectional drawing",
+    "bilag": []
+  },
+  "grupper": {
+    "Udlufter": "Air vent",
+    "Afspærring": "Shut-off"
+  },
+  "dele": [
+    "Housing",
+    "Cover with O-ring",
+    "Float",
+    "Rocker arm on bracket",
+    "Valve stem with cone",
+    "Spring",
+    "Cap",
+    "Automatic shut-off",
+    "Non-return valve with spring",
+    "Seals"
+  ],
+  "labels": {
+    "uv_hus": {
+      "navn": "Housing",
+      "def": "The brass housing collects the air at the top. The air vent must stand vertically at a high point in the system, where the air collects."
+    },
+    "uv_daeksel": {
+      "navn": "Cover",
+      "def": "The cover is screwed onto the housing and seals with an O-ring. The valve, the rocker arm and the bracket sit in the cover."
+    },
+    "uv_svoemmer": {
+      "navn": "Float",
+      "def": "The plastic float floats in the water. When air pushes the water down, it sinks, and its weight pulls on the rocker arm."
+    },
+    "uv_arm": {
+      "navn": "Rocker arm",
+      "def": "The arm turns on a bracket close to the valve. The long arm to the float gives a large force on the stem, so the valve can open against the pressure in the system."
+    },
+    "uv_spindel": {
+      "navn": "Valve stem",
+      "def": "The stem has a disc that closes against an O-ring and a cone that guides it in the hole. When the rocker arm presses the collar down, the disc opens, and the air escapes."
+    },
+    "uv_fjeder": {
+      "navn": "Spring",
+      "def": "The spring pushes the stem up, so the valve closes when the float again carries the rocker arm."
+    },
+    "uv_haette": {
+      "navn": "Cap",
+      "def": "The cap must be loosened in operation, so the air can get out through the thread. If it is closed, the air vent does not work."
+    },
+    "uv_afsp": {
+      "navn": "Shut-off",
+      "def": "The shut-off sits between the system and the air vent. When the air vent is screwed in, it presses the non-return valve down, so the water can come up."
+    },
+    "uv_kontra": {
+      "navn": "Non-return valve",
+      "def": "If the air vent is unscrewed, the spring pushes the disc up and pulls the valve up against the seat, and the shut-off closes, so the air vent can be replaced without draining the system."
+    },
+    "uv_taet": {
+      "navn": "Seals",
+      "def": "EPDM O-rings seal the cover, the valve and the shut-off, and the shut-off's PTFE seal on the thread seals against the fitting."
+    },
+    "uv_luft": {
+      "navn": "Air pocket",
+      "def": "Air bubbles from the water rise and collect under the cover. The more air, the further down the water stands."
+    },
+    "uv_vand": {
+      "navn": "Water",
+      "def": "The water from the system stands in the housing and carries the float."
+    },
+    "uv_ud": {
+      "navn": "Venting",
+      "def": "The air is under the system pressure, so when the valve opens, it flows out past the disc and up through the tower to the cap."
+    },
+    "uv_pmax": {
+      "navn": "Highest discharge pressure",
+      "def": "Above this pressure, the weight of the float cannot open the valve against the pressure on the disc. The air vent withstands a higher working pressure, but then does not let the air out.",
+      "enhed": "bar"
+    }
+  }
+}

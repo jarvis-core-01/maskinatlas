@@ -1,0 +1,92 @@
+---
+// Begreberne i ét fag fra Formelsamlingen, grupperet efter kategori. Oversigten over fagene og søgningen står
+// på begrebssidens forside (BegreberOversigt.astro).
+import katex from 'katex';
+import Base from '../layouts/Base.astro';
+import { begrebTex } from '../data/begreb-tex';
+import texOrd from '../data/en/tex.json';
+import { prosa } from '../lib/prosa';
+import { begrebKatId, data } from '../i18n/data';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog; nr: number }
+// nr: fagets plads i begrebsordbogen (den samme på begge sprog)
+const { sprog, nr } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const f = d.begrebFag[nr];
+const andet = data(en ? 'da' : 'en');
+const liste = d.begreber.filter((b) => d.begrebFagFor(b) === f);
+const iKat = (kat: string) => liste.filter((b) => b.kat === kat).sort((a, b) => a.t.localeCompare(b.t, sprog));
+const tex = (s: string) => katex.renderToString(s, { throwOnError: true, strict: 'ignore' });
+
+// Formlerne står kun som tekst i øjebliksbilledet; LaTeX'en ligger i data/begreb-tex.ts. Har appen ændret en
+// formel siden, stopper bygget her, så den ikke vises forkert. (Formlerne oversættes ikke, så det gælder begge sprog.)
+for (const b of liste) {
+  const t = begrebTex[b.id];
+  if (b.f && t?.f !== b.f) throw new Error(`Begrebet ${b.id} har en ny eller ændret formel: ret src/data/begreb-tex.ts (${b.f})`);
+  if (!b.f && t) throw new Error(`Begrebet ${b.id} har ikke længere en formel: fjern det fra src/data/begreb-tex.ts`);
+}
+// Ord i formlerne (\text{…}) står på engelsk efter src/data/en/tex.json; et ord uden oversættelse stopper bygget.
+const texEn = texOrd as Record<string, string>;
+const paaSproget = (s: string) =>
+  !en ? s : s.replace(/\\text\{([^}]*)\}/g, (_, ord: string) => {
+    if (!(ord in texEn)) throw new Error(`Ordet "${ord}" i en begrebsformel mangler sin engelske udgave i src/data/en/tex.json`);
+    return `\\text{${texEn[ord]}}`;
+  });
+// Hver formel for sig, så de kan bryde om på en smal skærm.
+const formelHtml = (id: string) => paaSproget(begrebTex[id].tex).split(String.raw` \qquad `).map((x) => `<span class="bf">${tex(String.raw`\displaystyle ` + x)}</span>`).join('');
+
+// Symbolet: forkortelser (BEP, NPSH) og fodtegn efter _ opret, græske bogstaver som LaTeX.
+const GR: Record<string, string> = { η: 'eta', λ: 'lambda', ζ: 'zeta', φ: 'varphi', ν: 'nu', β: 'beta', π: 'pi', σ: 'sigma', τ: 'tau', ε: 'varepsilon', γ: 'gamma', θ: 'theta', κ: 'kappa', ρ: 'rho', ω: 'omega' };
+// Mellemrum i et symbol ("I_k min", "cos φ") skal ses og ikke forsvinde i \mathrm; ">" i "I>" er en del af
+// symbolet og ikke et ulighedstegn med luft omkring. & % # $ er tegn i LaTeX og skal skrives som \& osv. ("P&ID").
+const mrum = (x: string) => x.replace(/ /g, '\\ ').replace(/>/g, '{>}').replace(/[&%#$]/g, (c) => '\\' + c);
+const symDel = (x: string) => {
+  const [b, ...fod] = x.split('_');
+  const base = GR[b] ? '\\' + GR[b] : b.length > 1 ? `\\mathrm{${mrum(b)}}` : b;
+  return fod.length ? `${base}_{\\mathrm{${mrum(fod.join(','))}}}` : base;
+};
+// Flere symboler skilles med ", " eller " / " (fx "I_cu / I_cn").
+const symHtml = (s: string) => tex(s.split(', ').map((x) => x.split(' / ').map(symDel).join('\\ /\\ ')).join(',\\ '));
+// "Se også" i samme fag bliver på siden; ellers til det andet fags side.
+const seHref = (id: string) => (d.begrebFagFor(d.begrebById.get(id)!) === f ? `#${id}` : d.begrebHref(id));
+const T = en
+  ? { titel: `Concepts: ${f.navn}`, beskrivelse: `${liste.length} concepts from ${f.navn} on the marine engineering programme (${f.sem}), briefly explained with symbol, unit and formula.`,
+      begreber: 'Concepts', lead: `${liste.length} concepts with a definition and, where it makes sense, symbol, unit and the formula or rule that goes with it.`,
+      kategorier: 'Categories', enhed: 'Unit', se: 'See also', alle: '← All subjects' }
+  : { titel: `Begreber: ${f.navn}`, beskrivelse: `${liste.length} begreber fra ${f.navn} på maskinmesteruddannelsen (${f.sem}), kort forklaret med symbol, enhed og formel.`,
+      begreber: 'Begreber', lead: `${liste.length} begreber med definition og, hvor det giver mening, symbol, enhed og den formel eller regel, der hører til.`,
+      kategorier: 'Kategorier', enhed: 'Enhed', se: 'Se også', alle: '← Alle fag' };
+---
+<Base title={T.titel} description={T.beskrivelse} andet={andet.begrebFagHref(andet.begrebFag[nr])}>
+  <p class="label"><a href={sti(sprog, 'begreber')}>{T.begreber}</a> · {f.sem}</p>
+  <h1>{f.navn}</h1>
+  <p class="lead">{T.lead}</p>
+  <nav class="indhold" aria-label={T.kategorier} data-pagefind-ignore>
+    <ul class="kompakt">
+      {f.kat.map((k) => <li><a href={`#${begrebKatId(k)}`}>{k}</a></li>)}
+    </ul>
+  </nav>
+  {f.kat.map((k) => (
+    <section>
+      <h2 class="label kat" id={begrebKatId(k)}>{k}</h2>
+      <dl class="begreber">
+        {iKat(k).map((b) => (
+          <div class="begreb">
+            <dt id={b.id}>{b.t}{b.s && !b.t.includes(`(${b.s})`) && !b.t.startsWith(`${b.s}-`) && <span class="symbol"> (<Fragment set:html={symHtml(b.s)} />)</span>}</dt>
+            <dd>
+              <p set:html={prosa(b.d)} />
+              {b.f && <p class="begreb-formel" set:html={formelHtml(b.id)} />}
+              {b.u && <p class="meta">{T.enhed}: {b.u}</p>}
+              {b.se.length > 0 && (
+                <p class="meta">{T.se}: {b.se.map((id, i) => <>{i > 0 && ', '}<a href={seHref(id)}>{d.begrebById.get(id)!.t}</a></>)}</p>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+  <p class="meta"><a href={sti(sprog, 'begreber')}>{T.alle}</a></p>
+</Base>

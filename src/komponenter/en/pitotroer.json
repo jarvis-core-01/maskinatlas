@@ -1,0 +1,106 @@
+{
+  "slug": "pitot-tube",
+  "titel": "Pitot tube",
+  "beskrivelse": "Pitot tube inserted into an air duct with the tip pointing into the flow, cut open lengthways. The hole in the tip measures the total pressure, where the air is brought completely to rest, and a ring of small holes on the side measures the static pressure. The two pressures are led up through a tube each in the double tube to a differential pressure gauge, which shows the dynamic pressure. The air velocity is found from it.",
+  "kilde": {
+    "titel": "Series 160 Stainless Steel Pitot Tube (catalogue page) and Specifications - Installation and Operating Instructions (Bulletin H-11)",
+    "model": "160-12",
+    "udgave": "Catalogue page 204 and Bulletin H-11, Rev. 8",
+    "maal": [
+      "The diameter of the tube, the length of the tip leg, the number, diameter and distance from the tip of the static holes, the diameter of the total pressure hole, the diameter and length of the connections and the block at the end (the drawing on the catalogue page)",
+      "The insertion length for the model, measured from the block to the outer side of the tip leg (the model table and the drawing)",
+      "The smallest diameter of the duct in relation to the tube, the straight lengths before and after the tube, traversing and conversion to velocity with correction for density (the bulletin)",
+      "Stainless steel, depth marks for every inch, a coefficient of one and the static connection parallel to the tip, so that the tube can be aligned with the flow (the catalogue page)"
+    ],
+    "antaget": [
+      "The dimensions of the inner tube, the wall thickness of the tubes, the radius of the bend, the bore in the block and the shape of the tip are assumed from the drawing",
+      "The drawing is not entirely unambiguous: the length of the static connection is measured from the axis of the shaft and the front of the block from the end of the stub",
+      "The duct and the differential pressure gauge are drawn to show the measurement; the size of the duct follows the requirements of the bulletin, the rest is assumed",
+      "The flow is shown in a simplified way"
+    ],
+    "stykliste": "The drawing on the catalogue page and the bulletin",
+    "bilag": [
+      {
+        "udgave": "Bulletin H-11, Rev. 8",
+        "brugtTil": "The text of the bulletin from the manufacturer's own copy"
+      }
+    ],
+    "udgiver": "Dwyer Instruments (copy at Tecnológico de Costa Rica)"
+  },
+  "grupper": {
+    "Pitotrør": "Pitot tube"
+  },
+  "dele": [
+    "Tip with total pressure hole",
+    "Static pressure holes",
+    "Inner tube for total pressure",
+    "Outer tube for static pressure",
+    "Connections",
+    "Depth marks",
+    "Air duct",
+    "Differential pressure gauge"
+  ],
+  "labels": {
+    "pt_spids": {
+      "navn": "Tip",
+      "def": "The tip points into the flow. The air is brought completely to rest at the hole in the tip, so the total pressure is measured here."
+    },
+    "pt_huller": {
+      "navn": "Static holes",
+      "def": "Eight small holes around the tube a short way behind the tip. The air flows past them, so they measure the static pressure."
+    },
+    "pt_inderroer": {
+      "navn": "Inner tube",
+      "def": "The innermost tube carries the total pressure from the tip up to the connection at the end of the shaft."
+    },
+    "pt_yderroer": {
+      "navn": "Outer tube",
+      "def": "The space between the inner and outer tubes carries the static pressure up to the block at the end. The tube is made of stainless steel."
+    },
+    "pt_tilslutning": {
+      "navn": "Connections",
+      "def": "The total pressure is taken out at the end of the shaft. The static connection sits in a block and points the same way as the tip, so one can see from outside that the tip faces the flow."
+    },
+    "pt_maerker": {
+      "navn": "Depth marks",
+      "def": "The marks on the shaft show how far the tube is inserted when the duct is measured point by point."
+    },
+    "pt_kanal": {
+      "navn": "Duct",
+      "def": "The tube is inserted through the side of the duct with the tip pointing into the flow. For accurate measurements the duct must be at least thirty times the diameter of the tube, straight for at least eight and a half duct diameters before and one and a half after, and have a flow straightener before the tube."
+    },
+    "pt_maaler": {
+      "navn": "Differential pressure gauge",
+      "def": "The gauge shows the difference between the total pressure and the static pressure, that is, the dynamic pressure. Here it is shown as a U-tube manometer."
+    },
+    "pt_totaltryk": {
+      "navn": "Total pressure",
+      "def": "The sum of the static and the dynamic pressure. It is measured where the air is brought completely to rest.",
+      "enhed": "Pa"
+    },
+    "pt_statisk": {
+      "navn": "Static pressure",
+      "def": "The pressure in the air, which acts equally in all directions, also on the walls of the duct.",
+      "enhed": "Pa"
+    },
+    "pt_dynamisk": {
+      "navn": "Dynamic pressure",
+      "def": "The difference between the total pressure and the static pressure. It grows with the square of the velocity.",
+      "enhed": "Pa"
+    },
+    "pt_hastighed": {
+      "navn": "Air velocity",
+      "def": "The velocity is found from the dynamic pressure and the density of the air. The tube has a coefficient of one, so no correction is needed for that.",
+      "enhed": "m/s"
+    },
+    "pt_densitet": {
+      "navn": "Density",
+      "def": "The density of the air depends on the temperature and the barometric pressure, and it must be corrected for them.",
+      "enhed": "kg/m³"
+    },
+    "pt_traversering": {
+      "navn": "Traverse",
+      "def": "To find the mean velocity, measurements are taken at several points across the duct, and the velocities are averaged."
+    }
+  }
+}

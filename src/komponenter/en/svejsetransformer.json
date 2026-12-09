@@ -1,0 +1,88 @@
+{
+  "slug": "welding-transformer",
+  "titel": "Welding transformer",
+  "beskrivelse": "Welding transformer for alternating current with a magnetic shunt, with the right side of the cabinet removed. The core lies flat with a primary coil and a secondary coil on separate limbs. With the hand crank on the top, a lamination stack, the shunt, is screwed down into the window between the coils: the further down it is, the more flux bypasses the secondary coil, and the smaller the welding current becomes.",
+  "kilde": {
+    "model": "235 Amp AC Arc Welder, model 84240",
+    "udgave": "110-131, 84240, M10153",
+    "maal": [
+      "Overall dimensions with wheels and handle and weight (the table)",
+      "Range selector, hand crank, switch, shunt yoke, adjusting screw, shunt, handle, fan, transformer, front panel, base, wheels and axle, bushes and welding cables (the parts list and the exploded drawing)",
+      "Input voltage, welding current and duty cycles (the table and the diagram)"
+    ],
+    "antaget": [
+      "The proportions of the cabinet, the wheels and the position of the shunt are measured on the exploded drawing",
+      "The core, the coils and the shunt are drawn with assumed dimensions; the construction with two limbs and a shunt that is screwed down between the coils is interpreted from the exploded drawing",
+      "The right side of the cabinet is not drawn, so that the transformer can be seen; the welding cables, the mains cable, the cable clamp, the fuse holder with fuse and the cover are not drawn",
+      "The nameplate on the front, the bracket of the fan motor and the suspension of the shunt yoke are assumed"
+    ],
+    "stykliste": "The parts list and the exploded drawing",
+    "bilag": []
+  },
+  "grupper": {
+    "Svejsetransformer": "Welding transformer"
+  },
+  "dele": [
+    "Iron core",
+    "Primary coil",
+    "Secondary coil",
+    "Shunt",
+    "Adjusting screw, shunt yoke and hand crank",
+    "Fan",
+    "Range selector and switch",
+    "Cabinet with wheels, base and handle"
+  ],
+  "labels": {
+    "st_kerne": {
+      "navn": "Iron core",
+      "def": "The core is stacked from thin steel laminations and lies flat. It has two limbs with a coil on each, and the window between them is open upwards."
+    },
+    "st_primaer": {
+      "navn": "Primary coil",
+      "def": "The primary coil is connected to the mains. It has many turns of thin wire."
+    },
+    "st_sekundaer": {
+      "navn": "Secondary coil",
+      "def": "The secondary coil has few turns of thick copper. It gives a low voltage and a large current for the arc."
+    },
+    "st_shunt": {
+      "navn": "Shunt",
+      "def": "The shunt is a lamination stack that can be screwed down between the coils. Screwed down, it leads part of the flux from the primary coil past the secondary coil (leakage flux), and the welding current becomes smaller; screwed up, it gives full current."
+    },
+    "st_skrue": {
+      "navn": "Adjusting screw and hand crank",
+      "def": "The hand crank on the top turns the adjusting screw, which passes through the shunt yoke and moves the shunt up and down. The current can be set smoothly within the range the selector is set to."
+    },
+    "st_ventilator": {
+      "navn": "Fan",
+      "def": "The fan in the bottom blows air through the cabinet, so that the coils and the core do not get too hot."
+    },
+    "st_vaelger": {
+      "navn": "Range selector",
+      "def": "The selector on the front changes the current range, and the switch on the side switches on and off. The welding cables are plugged into the bushes at the bottom."
+    },
+    "st_kabinet": {
+      "navn": "Cabinet",
+      "def": "The cabinet has wheels, a base and a handle, so that the welder can be pulled around the workshop."
+    },
+    "st_I": {
+      "navn": "Welding current",
+      "def": "The current in the arc. It is set with the shunt within the range the selector is set to.",
+      "enhed": "A"
+    },
+    "st_U0": {
+      "navn": "Open-circuit voltage",
+      "def": "The voltage with no current, before the arc strikes. During welding the voltage falls sharply with the current (drooping characteristic), so that the current hardly changes when the length of the arc changes.",
+      "enhed": "V"
+    },
+    "st_ED": {
+      "navn": "Duty cycle",
+      "def": "How large a part of ten minutes the machine may weld at a given current without getting too hot. The larger the current, the shorter the time.",
+      "enhed": "%"
+    },
+    "st_flux": {
+      "navn": "Magnetic flux",
+      "def": "The main flux runs round the core through both coils. When the shunt is down, part of the flux from the primary coil goes through the shunt, bypassing the secondary coil. This leakage flux increases the reactance, and the welding current falls."
+    }
+  }
+}

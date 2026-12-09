@@ -76,6 +76,8 @@ npm run tjek
 
 Det skal give "0 fejl", og den nye formel må ikke stå under "Enhederne går ikke op", medmindre det er forklaret i `kilde`. Mangler `node_modules`, så kør `npm install` først. Kan du, så kør også `npm run build`, så siden bliver bygget med formlen.
 
+**Den engelske tekst.** Sitet findes også på engelsk (Machine Atlas, /en/), og bygget stopper, hvis en formel mangler sin engelske tekst. Skriv den i `src/data/en/formler.json` under `formler` med formlens id: `n`, `k`, `v` (symbol → betydning, uden enhed), `brug` og `t` med lige så mange punkter som på dansk, og `chk` og `kilde`, hvis den danske har dem. Britisk engelsk og decimalpunktum; symboler og ligning skrives ikke om. Læs et par formler fra samme område, så fagordene bliver de samme.
+
 Hører formlen til et eksamensområde i et fag, så kan dens id stå under området i `src/data/fag.ts` (bygget tjekker, at id'et findes). Foreslå det, men gør det kun, hvis brugeren vil.
 
 ## Til sidst

@@ -1,0 +1,87 @@
+{
+  "slug": "level-switch",
+  "titel": "Level switch",
+  "beskrivelse": "Level switch with a float, cut in half: the float follows the liquid level up and down a stem and has a ring magnet inside. When the float is lifted high enough, the magnetic field closes a reed switch inside the stem.",
+  "kilde": {
+    "model": "LS-1700TFE",
+    "udgave": "Catalogue page A-12",
+    "maal": [
+      "Pipe thread and hexagon, the diameter of the stem and the float, the length below the hexagon and the total length (the dimension drawing)",
+      "The activation level, the float and the retaining clip with part numbers, and the wires with Teflon sheath (the dimension drawing)",
+      "Stem, screw fitting, float and the other wetted parts of PTFE, the minimum specific gravity of the liquid, and that the switch changes from normally open to normally closed when the float is turned over (the table)"
+    ],
+    "antaget": [
+      "The inside of the float, the size and position of the magnet and the position of the reed switch are assumed, so the switch changes at the activation level",
+      "The travel and height of the float, the hexagon and the clip are scaled from the drawing",
+      "The tank top and the liquid are drawn to show where the switch sits; the liquid is water, and in a lighter liquid the float sits deeper"
+    ],
+    "stykliste": "The part numbers on the dimension drawing and the catalogue's principle",
+    "bilag": [
+      {
+        "udgave": "Catalogue pages D-1 to D-5",
+        "brugtTil": "The principle: a float with a permanent magnet around a fixed stem with a hermetically sealed reed switch in a glass tube, and mounting in a socket in the top, bottom or side of the tank",
+        "udgiver": "Gems Sensors & Controls (catalogue section at RS)"
+      }
+    ],
+    "udgiver": "Gems Sensors & Controls (catalogue page at Farnell)"
+  },
+  "grupper": {
+    "Niveauafbryder": "Level switch"
+  },
+  "dele": [
+    "Screw fitting with hexagon and pipe thread",
+    "Stem",
+    "Reed switch",
+    "Float",
+    "Permanent magnet",
+    "Retaining clip",
+    "Wires"
+  ],
+  "labels": {
+    "nv_skrue": {
+      "navn": "Screw fitting",
+      "def": "The screw fitting with hexagon and pipe thread is screwed up from inside into a threaded hole in the tank top, so the stem hangs down into the tank."
+    },
+    "nv_stang": {
+      "navn": "Stem",
+      "def": "The hollow stem stands still. Inside it sits the reed switch, and the wires go up through it."
+    },
+    "nv_reed": {
+      "navn": "Reed switch",
+      "def": "Two springy tongues of magnetic material in a sealed glass tube. When the magnetic field from the float lies along them, they are drawn towards each other and close the circuit."
+    },
+    "nv_svoemmer": {
+      "navn": "Float",
+      "def": "The hollow float is lighter than the liquid, so it follows the liquid level up and down the stem."
+    },
+    "nv_magnet": {
+      "navn": "Permanent magnet",
+      "def": "A ring magnet inside the float. If the float is turned over on the stem, the switch changes from normally open to normally closed at the same liquid level."
+    },
+    "nv_clips": {
+      "navn": "Retaining clip",
+      "def": "The clip at the bottom of the stem holds the float on the stem. It can be taken off, so the float can be turned over."
+    },
+    "nv_ledning": {
+      "navn": "Wires",
+      "def": "Two wires with Teflon sheath lead the switch out to the control system, for example an alarm or a pump."
+    },
+    "nv_tank": {
+      "navn": "Tank top",
+      "def": "The switch sits in a threaded hole in the top of the tank and hangs vertically down into the liquid."
+    },
+    "nv_vaeske": {
+      "navn": "Liquid level",
+      "def": "When the liquid stands so high that it lifts the float off the clip, the float follows the liquid level. The float only floats if the specific gravity of the liquid is high enough."
+    },
+    "nv_L1": {
+      "navn": "Activation level",
+      "def": "The liquid level at which the switch changes, measured from the mounting. The manufacturer states it for water; in a lighter liquid the float sinks deeper, and the switch changes higher up.",
+      "enhed": "mm"
+    },
+    "nv_felt": {
+      "navn": "Magnetic field",
+      "def": "The field from the ring magnet goes through the stem. When the float is lifted so high that the field lies along the reed switch, it closes."
+    }
+  }
+}

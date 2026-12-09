@@ -1,0 +1,75 @@
+{
+  "slug": "cross-flow-heat-exchanger",
+  "titel": "Cross-flow heat exchanger",
+  "beskrivelse": "Cross-flow plate heat exchanger for ventilation, cut open at a corner. Thin aluminium plates are stacked with small gaps, and every second gap is closed on two opposite sides. The extract air flows one way and the outdoor air across it in the gaps in between, so the heat passes through the plates without the air mixing.",
+  "kilde": {
+    "model": "Model H 600",
+    "udgave": "PDS-H V.9, 2020/02, Metric",
+    "maal": [
+      "The side of the plate, the depth of the pack and the plate spacing for size six hundred (the dimension table)",
+      "Plates of aluminium, end plates, corner profiles and sealing (the technical specifications)",
+      "Maximum temperature, leakage and maximum pressure difference between the air streams and the efficiency for one stage (the technical specifications and the description)"
+    ],
+    "antaget": [
+      "The depth of the pack and the plate spacing are chosen within the range of the table; the plates are drawn smooth and thicker than they are",
+      "The sealing along the closed edges is shown as strips, and the size of the corner profiles is assumed; the end plates are shown in aluzinc as on the larger sizes",
+      "The air temperature is shown with colour; the figures for the efficiency are in the data sheet"
+    ],
+    "stykliste": "The technical specifications in the data sheet",
+    "bilag": []
+  },
+  "grupper": {
+    "Krydsvarmeveksler": "Cross-flow heat exchanger"
+  },
+  "dele": [
+    "Aluminium plates",
+    "Channels for extract air and outdoor air",
+    "Closed edges with sealing",
+    "End plates",
+    "Corner profiles"
+  ],
+  "labels": {
+    "kv_plade": {
+      "navn": "Plate",
+      "def": "The thin aluminium plates separate the two air streams. The heat is conducted through the plate from the warm to the cold side."
+    },
+    "kv_kanal": {
+      "navn": "Channel",
+      "def": "The gap between two plates. Every second one carries extract air one way and every second one outdoor air across it, hence cross flow."
+    },
+    "kv_lukning": {
+      "navn": "Closed edge",
+      "def": "In each gap two opposite edges are closed and sealed, so the air can only flow one way and cannot pass over into the other stream."
+    },
+    "kv_gavl": {
+      "navn": "End plate",
+      "def": "The end plates hold the plate pack together at both ends."
+    },
+    "kv_profil": {
+      "navn": "Corner profile",
+      "def": "The profiles in the corners tie the end plates together and hold the plate pack in shape."
+    },
+    "kv_fraluft": {
+      "navn": "Extract air",
+      "def": "The warm air from the rooms gives up heat to the plates and leaves cooled."
+    },
+    "kv_udeluft": {
+      "navn": "Outdoor air",
+      "def": "The cold outdoor air takes up the heat from the plates and is blown in warmed."
+    },
+    "kv_eta": {
+      "navn": "Temperature efficiency",
+      "def": "How large a part of the temperature difference between extract air and outdoor air the outdoor air is heated by. For one stage it is just under two thirds; two exchangers in series give more.",
+      "enhed": "%"
+    },
+    "kv_dp": {
+      "navn": "Pressure difference",
+      "def": "The pressure difference between the two air streams. The data sheet gives a maximum permitted value.",
+      "enhed": "Pa"
+    },
+    "kv_laek": {
+      "navn": "Leakage",
+      "def": "The small proportion of the air that escapes from one stream to the other. It is greatest at the maximum pressure difference."
+    }
+  }
+}

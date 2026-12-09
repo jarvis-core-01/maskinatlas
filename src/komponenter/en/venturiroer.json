@@ -1,0 +1,98 @@
+{
+  "slug": "venturi-tube",
+  "titel": "Venturi tube",
+  "beskrivelse": "Classic Venturi tube for measuring a flow, cut open. The water is accelerated in the converging cone, so the static pressure falls in the throat, and in the diffuser it is slowed again, so most of the pressure comes back. The difference between the pressure before the cone and in the throat shows the flow; here it is seen as the difference between the water columns in two tubes.",
+  "kilde": {
+    "model": "Classic Venturi tube for welding in, DN100",
+    "udgave": "10/14-5.11 EN",
+    "maal": [
+      "The angle of the converging cone and of the diffuser and the design with weld ends or flanges (the configurations)",
+      "The size and number of the pressure tapping pipes (the ordering information)",
+      "The standards for calculation and design and the requirements for straight pipe before and after the measuring element (the technical data)",
+      "The range of the diameter ratio, the nominal sizes and the pressure recovery (the data sheet from WIKA)"
+    ],
+    "antaget": [
+      "The diameter ratio and the wall thickness are assumed; the lengths of the inlet cylinder and the throat and the position of the pressure tappings follow the standard's proportions for a classic Venturi tube",
+      "The annular chambers with holes round the pipe are assumed",
+      "The pressure is shown with two piezometer tubes instead of a differential pressure transmitter; the difference between the water columns follows the flow squared in the animation"
+    ],
+    "stykliste": "The configurations and the ordering information in the ABB data sheet",
+    "bilag": [
+      {
+        "udgave": "08/2023",
+        "brugtTil": "The range of the diameter ratio and the nominal sizes for the model made of bar stock and the description of the cone, the diffuser and the pressure recovery",
+        "udgiver": "WIKA (the data sheet at the dealer ICS Schneider)"
+      }
+    ]
+  },
+  "grupper": {
+    "Venturirør": "Venturi tube"
+  },
+  "dele": [
+    "Inlet cylinder",
+    "Converging cone",
+    "Throat",
+    "Diffuser",
+    "Annular chambers with holes",
+    "Pressure tapping pipes",
+    "Piezometer tubes",
+    "Weld ends"
+  ],
+  "labels": {
+    "vr_indloeb": {
+      "navn": "Inlet cylinder",
+      "def": "The straight part before the cone has the same diameter as the pipe. This is where the pressure before the constriction is measured."
+    },
+    "vr_kegle": {
+      "navn": "Converging cone",
+      "def": "The cone narrows the flow smoothly, so the water is accelerated without the flow separating from the wall."
+    },
+    "vr_hals": {
+      "navn": "Throat",
+      "def": "The narrowest part. Here the velocity is highest and the static pressure lowest."
+    },
+    "vr_diffusor": {
+      "navn": "Diffuser",
+      "def": "The long, gently widening cone slows the water again, so most of the pressure is recovered. That is why the permanent pressure loss is small."
+    },
+    "vr_kammer": {
+      "navn": "Annular chamber",
+      "def": "Several holes round the pipe lead to a chamber, so the pressure is measured as an average round the circumference."
+    },
+    "vr_tap": {
+      "navn": "Pressure tapping pipe",
+      "def": "The pipes lead the pressure from the chambers to the meter, here two piezometer tubes."
+    },
+    "vr_piezo": {
+      "navn": "Piezometer tube",
+      "def": "The water rises as high in the tubes as the static pressure reaches. Over the throat the column stands lower than over the inlet."
+    },
+    "vr_svejs": {
+      "navn": "Weld ends",
+      "def": "The tube is welded into the pipeline. It can also be supplied with flanges."
+    },
+    "vr_flow": {
+      "navn": "Static pressure",
+      "def": "The colour shows the static pressure: high before the cone, low in the throat and almost high again after the diffuser."
+    },
+    "vr_dp": {
+      "navn": "Differential pressure",
+      "def": "The difference between the pressure before the cone and in the throat. It grows with the flow squared.",
+      "enhed": "mbar"
+    },
+    "vr_q": {
+      "navn": "Volume flow",
+      "def": "The flow is found from the square root of the differential pressure, the diameter ratio and the discharge coefficient.",
+      "enhed": "m³/h"
+    },
+    "vr_beta": {
+      "navn": "Diameter ratio",
+      "def": "The diameter of the throat divided by that of the pipe. A small ratio gives a large differential pressure at the same flow."
+    },
+    "vr_tab": {
+      "navn": "Permanent pressure loss",
+      "def": "The pressure that is not recovered in the diffuser. It is small compared with an orifice plate, so the pump uses less energy.",
+      "enhed": "mbar"
+    }
+  }
+}

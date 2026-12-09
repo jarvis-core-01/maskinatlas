@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import TilDinAi from '../components/TilDinAi.astro';
+import { data } from '../i18n/data';
+import { formelNoter } from '../i18n/indhold';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const sider = await formelNoter(sprog);
+const grupper = [...new Set(d.omraader.map((o) => o.gruppe))];
+const antal = (id: string) => d.formler.filter((f) => f.o === id).length;
+---
+<Base
+  title={en ? 'Formulas' : 'Formler'}
+  description={en ? 'Formula collection from the marine engineering programme: formulas with explanation, units, examples and a calculator.' : 'Formelsamling fra maskinmesterstudiet: formler med forklaring, enheder, eksempler og regner.'}
+  andet={sti(en ? 'da' : 'en', 'formler')}
+>
+  <p class="label">{en ? 'Formula collection' : 'Formelsamling'}</p>
+  <h1>{en ? 'Formulas' : 'Formler'}</h1>
+  {en ? (
+    <>
+      <p class="lead">
+        {d.formler.length} formulas from my own formula collection, divided into areas. Each formula has an explanation,
+        units, examples and a calculator that can find the variable you are missing.
+      </p>
+      <p>
+        How they are checked: before the site is built, every formula is calculated with its example values, and every
+        variable is solved for backwards. If that does not give the example values again, the build stops and nothing
+        is published. The units are checked too, and a formula whose units do not add up in SI is flagged for a manual
+        check. That catches calculation errors and most unit errors, but not a formula that adds up and is still the
+        wrong one for the task.
+      </p>
+      <TilDinAi hvad="formulas" fil="src/data/studie/formler.json" url="/en/data/formulas.json">
+        If it is to check a calculation, use the skill <a href={sti(sprog, 'skills')}>Formula check</a>.
+      </TilDinAi>
+    </>
+  ) : (
+    <>
+      <p class="lead">
+        {d.formler.length} formler fra min egen formelsamling, delt op i områder. Hver formel har forklaring, enheder,
+        eksempler og en regner, der kan finde den variabel, du mangler.
+      </p>
+      <p>
+        Sådan er de tjekket: Før siden bygges, regnes hver formel igennem med sine eksempeltal, og hver variabel findes
+        baglæns. Giver det ikke eksempeltallene igen, stopper bygget, og intet bliver udgivet. Enhederne kontrolleres
+        også, og en formel, hvor de ikke går op i SI, bliver markeret til et tjek i hånden. Det fanger regnefejl og de
+        fleste enhedsfejl, men ikke en formel, der går op og alligevel er den forkerte til opgaven.
+      </p>
+      <TilDinAi hvad="formlerne" fil="src/data/studie/formler.json">
+        Skal den tjekke en beregning, så brug skill'en <a href={sti(sprog, 'skills')}>Formeltjek</a>.
+      </TilDinAi>
+    </>
+  )}
+  {grupper.map((g) => (
+    <section>
+      <h2 class="label">{g}</h2>
+      <ul class="cards to-kolonner">
+        {d.omraader.filter((o) => o.gruppe === g).map((o) => (
+          <li>
+            <h3><a href={d.omraadeHref(o.id)}>{o.navn}</a></h3>
+            <p class="meta">{antal(o.id)} {en ? 'formulas' : 'formler'}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <h2 class="label">{en ? 'Notes and derivations' : 'Noter og udledninger'}</h2>
+  <ul class="cards">
+    {sider.map((s) => (
+      <li>
+        <h3><a href={sti(sprog, 'formler', s.id)}>{s.data.title}</a></h3>
+        <p>{s.data.description}</p>
+        <p class="meta">{d.fagFor(s.data.fag).navn}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

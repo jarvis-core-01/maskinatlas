@@ -27,6 +27,8 @@ export interface VistFormel {
 }
 
 const STREG = 12; // px fra ankerpunkt til label (som i site.css)
+// Viserens egne tekster på sidens sprog (<html lang>); labelenes tekster kommer færdige fra siden.
+const EN = typeof document !== 'undefined' && document.documentElement.lang === 'en';
 
 export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>, labels: VistLabel[], formel: VistFormel | null = null) {
   const lærred = rod.querySelector<HTMLCanvasElement>('.komp-laerred')!;
@@ -91,15 +93,17 @@ export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>
     for (const [lid, k] of knapper) k.classList.toggle('valgt', lid === id);
     const l = labels.find((x) => x.id === id);
     if (!l) {
-      panel.innerHTML = '<p class="meta">Klik på et label for at se, hvad det er, og hvilken enhed det måles i.</p>';
+      panel.innerHTML = EN
+        ? '<p class="meta">Click a label to see what it is and which unit it is measured in.</p>'
+        : '<p class="meta">Klik på et label for at se, hvad det er, og hvilken enhed det måles i.</p>';
       return;
     }
     panel.innerHTML = `
       <h2>${l.navn}${l.symbolHtml ? ` <span class="komp-sym">(${l.symbolHtml})</span>` : ''}</h2>
-      ${l.enhed ? `<p class="komp-enhed">Enhed: ${l.enhed}</p>` : ''}
+      ${l.enhed ? `<p class="komp-enhed">${EN ? 'Unit' : 'Enhed'}: ${l.enhed}</p>` : ''}
       <p>${l.def}</p>
       ${l.link ? `<p><a href="${l.link}">${l.linkTekst}</a></p>` : ''}
-      ${l.formler.length ? `<p class="meta">Indgår i formlerne: ${l.formler.map((f) => `<a href="?formel=${f.id}">${f.navn}</a>`).join(', ')}</p>` : ''}`;
+      ${l.formler.length ? `<p class="meta">${EN ? 'Used in the formulas' : 'Indgår i formlerne'}: ${l.formler.map((f) => `<a href="?formel=${f.id}">${f.navn}</a>`).join(', ')}</p>` : ''}`;
   }
   vælg(null);
 
@@ -152,7 +156,7 @@ export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>
   let kører = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let tid = 0;
   const visBevæg = () => {
-    bevægKnap.textContent = kører ? 'Stop bevægelsen' : 'Start bevægelsen';
+    bevægKnap.textContent = EN ? (kører ? 'Stop the motion' : 'Start the motion') : kører ? 'Stop bevægelsen' : 'Start bevægelsen';
     bevægKnap.setAttribute('aria-pressed', String(kører));
   };
   bevægKnap.addEventListener('click', () => {

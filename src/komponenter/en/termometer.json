@@ -1,0 +1,70 @@
+{
+  "slug": "bimetallic-thermometer",
+  "titel": "Bimetallic thermometer",
+  "beskrivelse": "Bimetallic thermometer with a stem, cut in half through the axis: a spiral of two rolled-together metals turns when the temperature changes, and a thin shaft carries the rotation up to the pointer in front of the dial.",
+  "kilde": {
+    "titel": "Bimetal thermometer, model 52 (data sheet TM 52.01)",
+    "model": "A52.100 back mount with G ½ B",
+    "udgave": "The dimensions are taken from the 09/2013 edition (the dealer Flowtech's copy); the link goes to WIKA's newer edition",
+    "maal": [
+      "The diameter of the dial, the distance from the front to the sealing face and from the back of the case to the sealing face (the table for A52.100, back mount)",
+      "The thread length, the width across flats and the diameter of the sealing collar for G ½ B (the table for the standard connection)",
+      "The diameter of the stem and one of the standard insertion lengths",
+      "The materials: case, bezel ring and stem of stainless steel, dial of aluminium with black scale, instrument glass, adjustable pointer and bimetallic spiral as the measuring element"
+    ],
+    "antaget": [
+      "The length and pitch of the bimetallic spiral, the pointer shaft and the inside of the case are assumed; the data sheet only mentions a bimetallic spiral",
+      "The scale is drawn without numbers, with the two triangles near the ends of the scale",
+      "The spiral is drawn so that it turns as a whole; in reality the lower end is fixed in the stem, and only the upper end turns the shaft"
+    ],
+    "stykliste": "The data sheet's material list",
+    "bilag": []
+  },
+  "grupper": {
+    "Termometer": "Thermometer"
+  },
+  "dele": [
+    "Dial with scale",
+    "Pointer",
+    "Window and bezel ring",
+    "Case",
+    "Bimetallic spiral",
+    "Pointer shaft",
+    "Stem",
+    "Thread and hexagon"
+  ],
+  "labels": {
+    "tm_skive": {
+      "navn": "Scale",
+      "def": "The aluminium dial has a black scale. Between the two triangles the reading meets the thermometer's accuracy class; outside them the class does not apply."
+    },
+    "tm_viser": {
+      "navn": "Pointer",
+      "def": "The pointer sits on the shaft from the bimetallic spiral. It can be adjusted, so the thermometer can be recalibrated."
+    },
+    "tm_rude": {
+      "navn": "Window",
+      "def": "Instrument glass in front of the dial. The bezel ring holds the window and closes the case."
+    },
+    "tm_hus": {
+      "navn": "Case",
+      "def": "The case and the bezel ring are of stainless steel. The thermometer is back-mounted, so the stem goes straight out behind the dial."
+    },
+    "tm_spiral": {
+      "navn": "Bimetallic spiral",
+      "def": "Two metals that expand differently are rolled together and wound into a spiral. When the temperature rises, one of them expands more, and the spiral turns."
+    },
+    "tm_aksel": {
+      "navn": "Pointer shaft",
+      "def": "The thin shaft carries the rotation of the spiral up through the stem to the pointer."
+    },
+    "tm_roer": {
+      "navn": "Stem",
+      "def": "The stem is inserted into the medium, preferably in a thermowell. Only the lower part, where the spiral sits, measures the temperature."
+    },
+    "tm_gevind": {
+      "navn": "Connection",
+      "def": "The thread is screwed in with a spanner on the hexagon, and the collar seals against the process pipe or the well."
+    }
+  }
+}

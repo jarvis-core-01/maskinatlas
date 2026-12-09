@@ -1,0 +1,77 @@
+{
+  "slug": "axial-piston-pump",
+  "titel": "Axial piston pump",
+  "beskrivelse": "Variable axial piston pump with swashplate, cut open: cylinder block with pistons and slipper pads, swashplate, valve plate, control piston and regulator – and how the angle of the swashplate decides how much it pumps.",
+  "kilde": {
+    "model": "A10VSO 28 DR/31R, with pressure regulator, cylindrical shaft with parallel key",
+    "udgave": "RE 92711-01-x-B2/2019.08.09",
+    "maal": [
+      "The length from the flange to the rear end and the position of the ports",
+      "The size of the ports and their height above and below the axis",
+      "The spigot diameter and holes of the flange and the diameter and length of the shaft end",
+      "The position and height of the regulator"
+    ],
+    "antaget": [
+      "The data sheet has no section: the cylinder block, the number of pistons, the slipper pads, the retaining plate, the valve plate, the bearings, the shaft seal and the control piston are drawn as a swashplate pump is built, and scaled from the outer dimensions",
+      "The swashplate is shown at full swivel; the shape of the housing is simplified to a cylinder and a connection plate",
+      "The regulator is shown on the rear side, as when the pump turns anticlockwise"
+    ],
+    "stykliste": "The description and dimension sketch in the data sheet (housing with flange, drive shaft, swashplate with cradle and control piston, regulator, connection plate with ports)",
+    "bilag": []
+  },
+  "grupper": {
+    "Hus og porte": "Housing and ports",
+    "Pumpens indre": "Pump internals"
+  },
+  "dele": [
+    "Housing with flange",
+    "Drive shaft with bearings and shaft seal",
+    "Swashplate with cradle",
+    "Control piston and counter piston",
+    "Regulator",
+    "Connection plate with ports"
+  ],
+  "labels": {
+    "pp_hus": {
+      "navn": "Housing with flange",
+      "def": "The housing is bolted onto the flange of the motor with two bolts. Oil that seeps past the pistons is collected in the housing and led back to the tank through the drain port."
+    },
+    "pp_aksel": {
+      "navn": "Drive shaft",
+      "def": "The shaft from the motor turns the cylinder block. It is supported at both ends, and a shaft seal at the flange keeps the oil in the housing."
+    },
+    "pp_portplade": {
+      "navn": "Connection plate",
+      "def": "The rear end of the pump with the suction port S at the bottom and the pressure port B at the top. The suction port is the largest, so that the oil can flow in easily without cavitating."
+    },
+    "pp_regulator": {
+      "navn": "Pressure regulator",
+      "def": "The regulator senses the pressure in B. When it reaches the set value, it sends oil to the control piston, so that the swashplate is turned back. The pump then only delivers the oil needed to keep the pressure."
+    },
+    "pp_blok": {
+      "navn": "Cylinder block",
+      "def": "The block turns with the shaft and has bores for the pistons in a circle. It rests against the valve plate, so that each bore is connected in turn to the suction side and the pressure side."
+    },
+    "pp_stempel": {
+      "navn": "Pistons with slipper pads",
+      "def": "The pistons slide on the swashplate on slipper pads. Because the plate stands at an angle, each piston is drawn out during the half turn where the bore is connected to the suction side, and pushed in during the other half, where the oil is pressed out into the pressure port."
+    },
+    "pp_svingplade": {
+      "navn": "Swashplate",
+      "def": "The inclined plate that the pistons slide on. It can tilt in a cradle. The more it is inclined, the longer the stroke of the pistons becomes, and the more oil the pump delivers per revolution. If it stands straight, it pumps nothing."
+    },
+    "pp_ventilplade": {
+      "navn": "Valve plate",
+      "def": "A ground plate with two kidney-shaped openings, one for suction and one for pressure. The cylinder block slides on it, and the thin oil film in between seals and lubricates."
+    },
+    "pp_stille": {
+      "navn": "Control piston",
+      "def": "A piston that presses on the swashplate and turns it towards less swivel when the regulator gives it pressure. On the other side a counter piston with a spring holds the plate at full swivel."
+    },
+    "pp_slag": {
+      "navn": "Swept volume",
+      "def": "The quantity of oil the pump displaces in one revolution. It depends on the area of the pistons, the pitch circle and the angle of the swashplate. The flow is swept volume times speed, and it is changed by turning the swashplate.",
+      "enhed": "cm³ per revolution"
+    }
+  }
+}

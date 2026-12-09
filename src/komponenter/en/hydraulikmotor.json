@@ -1,0 +1,97 @@
+{
+  "slug": "hydraulic-motor",
+  "titel": "Hydraulic motor",
+  "beskrivelse": "Orbital motor shown cut open: a star wheel rolls around inside a ring with rollers, and a drive shaft carries the slow, powerful rotation out to the output shaft. A disc valve leads the oil in and out of the chambers in time with the star.",
+  "kilde": {
+    "model": "OMT 315 with standard flange and cylindrical shaft ø40",
+    "udgave": "BC152886483862en-000901 (2024-10)",
+    "maal": [
+      "The length of the motor, the width of the gear set and the distance to the end cover for OMT 315 (L, L1 and L2)",
+      "The length and diameter of the shaft (L3 and the cylindrical shaft)",
+      "The side of the flange, the centring, bolt circle and holes, and the housing of the shaft seal in front of the flange",
+      "The width of the end cover and the distance of the port face from the axis",
+      "The construction with output shaft, drive shaft, gear set, valve drive, check valve and disc valve (General Orbital Motors)"
+    ],
+    "antaget": [
+      "The roller circle of the gear set, the size of the rollers and the eccentricity are assumed; the profile of the star is calculated from the rollers",
+      "The bearings, the shaft seal, the plates, the disc valve and the channels of the end cover are drawn to the proportions of the drawing",
+      "The check valves and the channels from the disc valve to the chambers are not drawn",
+      "The end cover is shown with a flat back wall in the channels and a round rear piece",
+      "The gear set is shown an extra time above the motor, seen from the end, so that the star and the rollers can be seen",
+      "The ports are shown in line along the axis; in the data sheet they are also offset sideways",
+      "The drain port is shown without a bore into the bearing space, and the flow is drawn through the disc valve, where in the motor the oil passes through the holes"
+    ],
+    "stykliste": "The drawing of the construction with parts A to F in General Orbital Motors (BC152886483554en-000401)",
+    "bilag": [
+      {
+        "udgave": "BC152886483554en-000401 (2021-12)",
+        "brugtTil": "The construction: output shaft, drive shaft, gear set, valve drive and disc valve"
+      }
+    ]
+  },
+  "grupper": {
+    "Motor": "Motor",
+    "Hus": "Housing"
+  },
+  "dele": [
+    "Output shaft",
+    "Drive shaft",
+    "Gear set",
+    "Valve drive",
+    "Disc valve"
+  ],
+  "labels": {
+    "hm_aksel": {
+      "navn": "Output shaft",
+      "def": "The keyed shaft drives the machine, for example a winch or a conveyor. The orbital motor gives a large torque at low speed, so a gearbox is often not needed."
+    },
+    "hm_leje": {
+      "navn": "Tapered roller bearings",
+      "def": "Two tapered roller bearings carry the shaft. They can take large forces both across and along the shaft, so the motor can carry a wheel or a gear directly."
+    },
+    "hm_taet": {
+      "navn": "Shaft seal",
+      "def": "The seal withstands the pressure in the return line, so the motor can run without a drain line when the return pressure is low enough."
+    },
+    "hm_kardan": {
+      "navn": "Drive shaft",
+      "def": "The star wheel moves in a small circle while it turns. The drive shaft has curved teeth at both ends, so it can stand slightly skewed and still transfer the torque to the output shaft."
+    },
+    "hm_stjerne": {
+      "navn": "Star wheel",
+      "def": "The star wheel has one tooth fewer than the ring has rollers. The oil presses in the chambers on one side, so the star rolls around inside the ring. For each orbit it turns only one sixth of a revolution, so the shaft turns slowly; the large torque comes from the pressure on the large flanks of the star."
+    },
+    "hm_detalje": {
+      "navn": "Gear set in section",
+      "def": "In the section the star wheel is seen from the side between the plates. Above the motor the same set is shown seen from the end, so you can see how the star rolls around in the ring."
+    },
+    "hm_ring": {
+      "navn": "Ring with rollers",
+      "def": "The ring is fixed. Together with the teeth of the star, the rollers in the ring form closed chambers that alternately grow larger and smaller. The rollers reduce friction and wear."
+    },
+    "hm_ventildrev": {
+      "navn": "Valve drive",
+      "def": "A short drive shaft from the star wheel drives the disc valve, so it turns in time with the star."
+    },
+    "hm_ventil": {
+      "navn": "Disc valve",
+      "def": "A rotating disc with holes leads the oil from the inlet to the chambers that are growing, and from the chambers that are getting smaller to the outlet. A balance plate evens out the hydraulic forces on the valve."
+    },
+    "hm_flange": {
+      "navn": "Mounting flange",
+      "def": "The motor is bolted to the machine with four bolts in the flange and centred by the round spigot."
+    },
+    "hm_hus": {
+      "navn": "Bearing housing",
+      "def": "The housing holds the bearings and the shaft seal. The drain port is also here."
+    },
+    "hm_daeksel": {
+      "navn": "End cover with ports",
+      "def": "The oil enters one port and leaves through the other. If the ports are swapped, the motor runs the other way."
+    },
+    "hm_kamre": {
+      "navn": "Chambers",
+      "def": "Between the star and the rollers there are closed chambers. The pressure acts on the flanks of the star in the chambers that are growing. The torque depends on the pressure difference and the displacement, and the speed on the flow."
+    }
+  }
+}

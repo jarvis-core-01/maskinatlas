@@ -1,0 +1,93 @@
+{
+  "slug": "hot-water-tank",
+  "titel": "Hot water tank",
+  "beskrivelse": "District heating tank for wall mounting, cut through from the front. The district heating water runs through a coil in the lower part of the tank and heats the domestic water around it. Cold water enters at the bottom, and the hot water is taken off at the top through a pipe, because the hottest water settles at the top. A thermostatic valve with its sensor in the thermowell controls the district heating water.",
+  "kilde": {
+    "titel": "User and installer guide, METRO district heating and central heating tanks model 60, 110 and 160",
+    "model": "Model 110, type 6440 (pipe down)",
+    "udgave": "08010-2302",
+    "maal": [
+      "Height, width and depth, position and length of the connections below the bottom and spacing and position of the hanging holes (the dimensional drawing and the dimension table)",
+      "Volume, heating surface of the coil and pipe connections, test and operating pressure for tank and coil, flow and output (the technical data)",
+      "Enamelled steel with a magnesium anode in the bottom flange, thermowell with the sensor at the top, plastic pipe in the hot water connection, nylon bush in the cold water connection, circulation socket at the top under the insulation and a hatch in the bottom (the text and the sectional drawing)"
+    ],
+    "antaget": [
+      "The diameter, wall thickness and shape of the ends of the tank are assumed and matched to the volume",
+      "The pipe, diameter, pitch and number of turns of the coil are assumed from the heating surface and the sectional drawing",
+      "The dimensions of the flange, the anode, the thermowell and the pipes, the thickness of the insulation and the bracket are assumed",
+      "The thickness of the casing, the hatch, the plugs, the socket, the nylon bush and the plate above the inlet are drawn with assumed dimensions; the connections are drawn as pipes through the bottom"
+    ],
+    "stykliste": "The dimensional drawing, the sectional drawing and the text",
+    "bilag": []
+  },
+  "grupper": {
+    "Varmtvandsbeholder": "Hot water tank"
+  },
+  "dele": [
+    "Enamelled steel tank",
+    "Heating coil",
+    "Plastic hot water pipe",
+    "Cold water inlet with nylon bush",
+    "Bottom flange",
+    "Magnesium anode",
+    "Thermowell for the sensor",
+    "Insulation and casing"
+  ],
+  "labels": {
+    "vv_beholder": {
+      "navn": "Tank",
+      "def": "The steel tank is enamelled inside, so that the domestic water does not corrode it. It holds the pressure of the waterworks. At the top there is a socket where a circulation line can be connected."
+    },
+    "vv_spiral": {
+      "navn": "Heating coil",
+      "def": "The district heating water runs in at the top of the coil and out at the bottom and gives off its heat to the domestic water around it. The coil withstands a higher pressure than the tank."
+    },
+    "vv_varmt": {
+      "navn": "Hot water pipe",
+      "def": "The hot water is taken from the top of the tank through a plastic pipe, because the hottest water settles at the top. The pipe also protects the enamel at the connection."
+    },
+    "vv_koldt": {
+      "navn": "Cold water inlet",
+      "def": "The cold water enters at the bottom through a nylon bush, which protects the enamel."
+    },
+    "vv_flange": {
+      "navn": "Bottom flange",
+      "def": "Through the flange in the bottom the tank can be descaled and inspected when the hatch in the casing has been taken off. The anode and the thermowell are fitted in the flange."
+    },
+    "vv_anode": {
+      "navn": "Magnesium anode",
+      "def": "The anode corrodes instead of the steel where the enamel has small flaws. The anode current is measured to see whether enough anode is left."
+    },
+    "vv_dykroer": {
+      "navn": "Thermowell",
+      "def": "The sensor for the thermostatic valve sits at the top of the thermowell. The valve opens for the district heating water when the domestic water has become too cold."
+    },
+    "vv_isolering": {
+      "navn": "Insulation",
+      "def": "The insulation all the way round keeps the heat loss down, and a casing covers it. The tank hangs on the wall in a bracket, and the pipes to the coil and the domestic water go down through the bottom."
+    },
+    "vv_fv": {
+      "navn": "District heating water",
+      "def": "The district heating water runs in at the top of the coil and is cooled on its way down while the domestic water is heated. The colder it runs back to the plant, the better the heat has been used."
+    },
+    "vv_bv": {
+      "navn": "Domestic water",
+      "def": "When hot water is drawn off, the cold water that enters at the bottom pushes the hot water out at the top through the hot water pipe."
+    },
+    "vv_V": {
+      "navn": "Volume",
+      "def": "The quantity of domestic water the tank holds. When it has been drawn off, the coil must heat it up again.",
+      "enhed": "l"
+    },
+    "vv_P": {
+      "navn": "Output",
+      "def": "The heat the coil transfers at the stated district heating flow. It determines how quickly the tank becomes hot again.",
+      "enhed": "kW"
+    },
+    "vv_p": {
+      "navn": "Operating pressure",
+      "def": "The highest pressure the tank and the coil may each have in operation. The safety valve on the cold water side opens before the pressure in the tank becomes too high.",
+      "enhed": "bar"
+    }
+  }
+}

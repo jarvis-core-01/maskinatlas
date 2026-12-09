@@ -1,0 +1,84 @@
+{
+  "slug": "starting-resistor",
+  "titel": "Starting resistor",
+  "beskrivelse": "Starting resistor for soft starting of a small squirrel-cage motor: three adjustable resistors in a ventilated box, one in each phase in series with the motor. During starting the resistors take part of the voltage, so that the starting current and the starting torque become smaller. A band on each tube determines how much of the resistance wire is included.",
+  "kilde": {
+    "model": "BR-300-460",
+    "udgave": "MC112-05",
+    "maal": [
+      "Length, width and depth of the box, the feet and their hole spacing and the knockouts in the end plates (the dimensional drawing)",
+      "Three smooth-wound, adjustable resistors in a ventilated wall-mounted box with knockouts at both ends and a removable cover (the text and the picture)",
+      "Set at the factory to about seven tenths of the voltage and half the starting torque; motor power, resistance and current for the type (the text and the table)"
+    ],
+    "antaget": [
+      "The diameter and length of the tubes, the turns of the wire, the position of the bands and the bolts are assumed from the picture and the drawing",
+      "The cover is drawn transparent, so that the tubes can be seen",
+      "The dimensions have been converted from inches",
+      "The position of the tubes, the plate thickness, the feet, the position of the knockouts, the ceramic, the spacer bushes, the bolts, the nuts and the lugs and screws of the bands are assumed"
+    ],
+    "stykliste": "The dimensional drawing, the picture and the text",
+    "bilag": []
+  },
+  "grupper": {
+    "Startmodstand": "Starting resistor"
+  },
+  "dele": [
+    "Ceramic resistor tube",
+    "Resistance wire",
+    "Adjustable band",
+    "End band with tag",
+    "Through bolt",
+    "Box with end plates and feet",
+    "Perforated cover"
+  ],
+  "labels": {
+    "sm_roer": {
+      "navn": "Resistor tube",
+      "def": "A ceramic tube carries the resistance wire. It withstands the heat produced while the starting current passes through."
+    },
+    "sm_traad": {
+      "navn": "Resistance wire",
+      "def": "The wire of a resistance alloy is wound closely in a single layer round the tube, so that the current can be taken from any place on it."
+    },
+    "sm_baand": {
+      "navn": "Adjustable band",
+      "def": "The band can be moved along the tube. It determines how much of the wire is included in the circuit, and so the resistance and the starting torque."
+    },
+    "sm_ende": {
+      "navn": "End band",
+      "def": "At the ends of the tube the wire is led to a band with a tag, where the lead is screwed fast."
+    },
+    "sm_bolt": {
+      "navn": "Bolt",
+      "def": "A bolt through the tube holds it fast between the two end plates."
+    },
+    "sm_kasse": {
+      "navn": "Box",
+      "def": "The box is screwed to the wall by its feet. The end plates have knockouts for cables at both ends."
+    },
+    "sm_daeksel": {
+      "navn": "Cover",
+      "def": "The perforated cover protects against contact and lets the air cool the tubes. It is taken off when the bands are to be set."
+    },
+    "sm_I": {
+      "navn": "Current",
+      "def": "The current the resistor can carry continuously. During starting the current goes through the wire from the end band to the band.",
+      "enhed": "A"
+    },
+    "sm_R": {
+      "navn": "Resistance",
+      "def": "The resistance in each phase. It is in series with the motor during starting and takes part of the mains voltage.",
+      "enhed": "Ω"
+    },
+    "sm_U": {
+      "navn": "Motor voltage",
+      "def": "From the factory the resistor is set so that the motor gets about seven tenths of the mains voltage at starting.",
+      "enhed": "V"
+    },
+    "sm_M": {
+      "navn": "Starting torque",
+      "def": "The torque is proportional to the square of the voltage, so seven tenths of the voltage gives about half of the full starting torque.",
+      "enhed": "Nm"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "ejector",
+  "titel": "Ejector",
+  "beskrivelse": "Water jet pump shown cut open: motive water under pressure sprays out of a nozzle at high speed, the pressure falls, and the jet draws in liquid from the side. In the mixing tube and the diffuser the speed is turned back into pressure. It has no moving parts.",
+  "kilde": {
+    "model": "P20 DN25 in PVC-U with unions",
+    "udgave": "05/2026-A 1271524",
+    "maal": [
+      "The total length and the length of the housing (L and L1)",
+      "The height of the suction connection below the top of the housing and its distance from the main axis (t and h)",
+      "The outside diameter of the pipe and the thread of the unions (d and G)",
+      "The nozzle as a replaceable spare part with a bore that is chosen according to flow and pressure"
+    ],
+    "antaget": [
+      "The shape and bore of the nozzle, the mixing tube, the diffuser and the wall thickness of the housing are drawn to the proportions of the drawings",
+      "The unions are shown as simple union nuts without an inlet stub",
+      "The suction connection enters the housing through a window; the housing is shown as a piece of pipe with a stub"
+    ],
+    "stykliste": "The construction in the data sheet (housing, nozzle as a spare part, unions with O-rings)",
+    "bilag": []
+  },
+  "grupper": {
+    "Ejektor": "Ejector"
+  },
+  "dele": [
+    "Housing",
+    "Nozzle",
+    "Union with O-ring"
+  ],
+  "labels": {
+    "ej_hus": {
+      "navn": "Housing",
+      "def": "A plastic T-piece. It withstands many aggressive liquids, depending on the material, because there is no metal or moving parts in contact with the liquid."
+    },
+    "ej_dyse": {
+      "navn": "Nozzle",
+      "def": "The nozzle turns the motive water into a jet at high speed. The size of the hole is chosen according to the motive pressure and the quantity to be drawn in; the nozzle can be replaced."
+    },
+    "ej_sug": {
+      "navn": "Suction connection",
+      "def": "This is where the liquid or gas to be moved or mixed is drawn in. A non-return valve in the suction line makes it prime faster."
+    },
+    "ej_blande": {
+      "navn": "Mixing tube",
+      "def": "In the narrow tube the jet is mixed with the liquid drawn in. The jet gives some of its speed to it."
+    },
+    "ej_diffusor": {
+      "navn": "Diffuser",
+      "def": "The tube widens slowly, so the speed falls and the pressure rises again before the mixture runs out."
+    },
+    "ej_forskruning": {
+      "navn": "Unions",
+      "def": "The ejector is fitted between two pipes with unions and O-rings, so it can be taken out without cutting the pipe. There should be straight pipe before and after."
+    },
+    "ej_drivvand": {
+      "navn": "Motive water",
+      "def": "Water under pressure is the energy source. The higher the motive pressure, the more the ejector can draw in, and the higher the back pressure it can handle."
+    },
+    "ej_undertryk": {
+      "navn": "Vacuum at the nozzle",
+      "def": "When the jet gets high speed, the static pressure falls (Bernoulli's equation). The low pressure around the jet draws the liquid in through the suction connection."
+    },
+    "ej_modtryk": {
+      "navn": "Pressure after the diffuser",
+      "def": "The pressure at the outlet lies between the suction pressure and the motive pressure. If the back pressure rises too much, the suction capacity falls."
+    }
+  }
+}

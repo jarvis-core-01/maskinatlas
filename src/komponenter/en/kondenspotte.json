@@ -1,0 +1,79 @@
+{
+  "slug": "steam-trap",
+  "titel": "Steam trap",
+  "beskrivelse": "Steam trap with a ball float, shown cut open: the condensate lifts the float, and the arm opens the main valve, so the water runs out while the steam is held back. A thermostatic air vent lets air out at start-up.",
+  "kilde": {
+    "model": "FT14 DN15 with PN 16 flanges, without strainer and without steam lock release",
+    "udgave": "TI-S02-26 CMGT Issue 13",
+    "maal": [
+      "The distance between the flanges and the height of the housing (A and B)",
+      "The distances from the pipe axis to the back of the housing, to the joint and to the outside of the cover (D, E and C)",
+      "The dimensions of the flanges to EN 1092 PN 16 for DN 15",
+      "The parts and materials from the sectional drawing and the materials list"
+    ],
+    "antaget": [
+      "The sizes and positions of the float, the arm, the pivot frame, the valve seat and the air vent are drawn to the proportions of the sectional drawing",
+      "The cover is shown box-shaped with a flat back wall in the cavity, and the channel from the valve seat to the outlet is only shown a short way down into the cover; the rest is hidden",
+      "The condensate stands at a fixed height; the float moves slightly up and down in the animation",
+      "The flanges sit in front of and behind the section; the front one (the outlet) is cut away"
+    ],
+    "stykliste": "The sectional drawing and the materials list (Materials, parts 1–28)",
+    "bilag": []
+  },
+  "grupper": {
+    "Kondenspotte": "Steam trap"
+  },
+  "dele": [
+    "Body",
+    "Cover bolts",
+    "Cover gasket",
+    "Cover",
+    "Valve seat",
+    "Ball float with arm",
+    "Pivot frame",
+    "Pivot pin",
+    "Air vent"
+  ],
+  "labels": {
+    "kp_hus": {
+      "navn": "Body",
+      "def": "The body, made of spheroidal graphite cast iron, contains the float. The inlet and outlet are in line, so the trap fits directly into the pipe."
+    },
+    "kp_daeksel": {
+      "navn": "Cover",
+      "def": "The cover carries the whole mechanism and is bolted onto the body with a graphite gasket. When the bolts are loosened, the cover can be taken off without taking the pipes apart."
+    },
+    "kp_svoemmer": {
+      "navn": "Ball float",
+      "def": "A hollow stainless steel ball on an arm. When the condensate rises, it lifts the ball, and the arm opens the valve; if the level falls, the valve closes again. The discharge therefore follows the amount of condensate."
+    },
+    "kp_saede": {
+      "navn": "Main valve",
+      "def": "The valve sits below the water level, so it is always covered by condensate. Steam therefore cannot escape, only water."
+    },
+    "kp_ramme": {
+      "navn": "Pivot frame and pin",
+      "def": "The arm turns about a pin in the frame close to the valve. The lifting force of the float is therefore multiplied, so it can open the valve against the pressure."
+    },
+    "kp_udlufter": {
+      "navn": "Thermostatic air vent",
+      "def": "A capsule with a liquid that evaporates and expands close to the temperature of the steam. At start-up there is cold air in the system, the capsule is contracted, and the air escapes; when the steam arrives, the capsule closes."
+    },
+    "kp_flange": {
+      "navn": "Flanges",
+      "def": "The flanges follow the European flange standard, so the trap is bolted directly into the pipeline. The trap must face so that the flow goes the way marked on the body, and the float arm lies horizontal."
+    },
+    "kp_kondensat": {
+      "navn": "Condensate out",
+      "def": "Condensate is steam that has given up its heat of vaporisation. It has to get out of the steam pipes at once, otherwise the heat transfer falls and water hammer can occur."
+    },
+    "kp_damp": {
+      "navn": "Steam held back",
+      "def": "The steam fills the space above the water. It cannot get out, because the valve sits below the water level, and the air vent closes when it gets hot."
+    },
+    "kp_luft": {
+      "navn": "Air at start-up",
+      "def": "Air insulates and lowers the temperature in heating surfaces. The thermostatic air vent lets it out at start-up, so the plant quickly gets hot."
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "slug": "screw-compressor",
+  "titel": "Screw compressor",
+  "beskrivelse": "Oil-injected screw compressor cut open horizontally: the male rotor and female rotor, which mesh with each other and push the gas from the suction side to the discharge side, plain and thrust bearings, the shaft seal and the slide valve that regulates the capacity.",
+  "kilde": {
+    "model": "WRV 163/1.45",
+    "udgave": "2023",
+    "maal": [
+      "Diameter of the rotors and the ratio of length to diameter, as it appears in the type designation",
+      "Overall length and width of the compressor and the height above and below the shaft",
+      "Size of the suction port and the discharge port"
+    ],
+    "antaget": [
+      "The centre distance, the rotor profiles and the wrap angle are assumed, with four lobes on the male rotor and six on the female rotor, as is usual",
+      "The walls of the casing, the bearings, the shaft seal and the shafts are drawn from the sectional drawing of a typical WRV without dimensions",
+      "The regulating slide, the cylinder and the position indicator, the feet and the position of the discharge port under the casing are assumed",
+      "How far the drive shaft projects is assumed, so that the overall length fits",
+      "The casing is cut horizontally through the axes of the rotors, so the suction branch on top of the casing is cut away"
+    ],
+    "stykliste": "The sectional drawing and the list of features in the product sheet for WRV 163",
+    "bilag": [
+      {
+        "udgave": "2023",
+        "brugtTil": "The sectional drawing of a typical WRV and the type of the bearings and the seal"
+      }
+    ]
+  },
+  "grupper": {
+    "Rotorer og lejer": "Rotors and bearings",
+    "Hus og regulering": "Casing and regulation"
+  },
+  "dele": [
+    "Male rotor",
+    "Female rotor",
+    "Plain bearings",
+    "Thrust bearings",
+    "Shaft seal",
+    "Double-walled casing",
+    "Regulating slide",
+    "Position indicator"
+  ],
+  "labels": {
+    "sk_han": {
+      "navn": "Male rotor",
+      "def": "The rotor with four lobes. It sits on the drive shaft and is driven by the motor. The lobes are twisted around the shaft, so they mesh with the grooves of the female rotor along the whole length."
+    },
+    "sk_hun": {
+      "navn": "Female rotor",
+      "def": "The rotor with six grooves. It is driven by the male rotor through a thin film of oil and turns more slowly. The gas is trapped in the grooves and compressed as the lobes of the male rotor push into them."
+    },
+    "sk_aksel": {
+      "navn": "Drive shaft",
+      "def": "The shaft of the male rotor comes out of the casing on the suction side and is coupled to the motor with a flexible coupling. Motor and compressor must be aligned, otherwise the coupling and the bearings wear."
+    },
+    "sk_taet": {
+      "navn": "Shaft seal",
+      "def": "A mechanical seal with one ring that turns with the shaft and one that stands still. Oil between the rings seals and cools. If it leaks, oil or refrigerant comes out at the shaft."
+    },
+    "sk_glideleje": {
+      "navn": "Plain bearings",
+      "def": "Each rotor is carried by a plain bearing at each end. The shaft floats on a pressurised film of oil, so the bearings hardly wear as long as the oil pressure is there."
+    },
+    "sk_trykleje": {
+      "navn": "Thrust bearings",
+      "def": "The pressure pushes the rotors towards the suction side. Angular contact ball bearings at the discharge end take that force and hold the rotors in the right position, so they do not touch the end wall."
+    },
+    "sk_hus": {
+      "navn": "Rotor casing",
+      "def": "The casing around the rotors has two bores that overlap. The clearance between the rotors and the bore is small and is sealed by the oil."
+    },
+    "sk_kappe": {
+      "navn": "Double wall",
+      "def": "Outside the rotor casing there is an outer jacket. The space between carries the gas from the suction branch on top to the rotors and from the discharge end down to the discharge branch under the casing, and it damps the noise."
+    },
+    "sk_skyder": {
+      "navn": "Regulating slide",
+      "def": "Under the rotors the slide forms part of the bore. When it is pushed towards the discharge end, a gap opens, so part of the gas flows back to the suction side without being compressed. The capacity can then be regulated steplessly down from full load. Here you see the rod that connects the slide to the cylinder."
+    },
+    "sk_cyl": {
+      "navn": "Cylinder for the slide",
+      "def": "The slide is moved by a piston in a hydraulic cylinder, driven by the oil pressure from the compressor's own oil system."
+    },
+    "sk_melder": {
+      "navn": "Position indicator",
+      "def": "A rod from the piston goes into the indicator, which reports the position of the slide, and thereby the capacity of the compressor, to the control system."
+    },
+    "sk_fod": {
+      "navn": "Feet",
+      "def": "The compressor is bolted to the frame by the feet. The frame must be rigid, so compressor and motor stay aligned."
+    },
+    "sk_vi": {
+      "navn": "Built-in volume ratio",
+      "def": "The ratio between the volume of a groove when it is closed off on the suction side and when it opens towards the discharge port. It determines how much the gas is compressed. If it does not match the pressure in the plant, the gas is compressed too much or too little, and energy is lost."
+    },
+    "sk_olie": {
+      "navn": "Oil injection",
+      "def": "Oil is injected into the rotor space. It seals the clearances between the rotors and the casing, removes the heat of compression and lubricates, so the male rotor can drive the female rotor directly. The oil is separated from the gas again in an oil separator after the compressor."
+    }
+  }
+}

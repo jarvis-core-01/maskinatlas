@@ -1,0 +1,105 @@
+{
+  "slug": "air-dryer",
+  "titel": "Air dryer",
+  "beskrivelse": "Refrigerated dryer for compressed air, opened on the right-hand side: the compressed air is cooled so far that most of the water in it condenses and can be drained off. The cold comes from a small refrigeration plant, and a heat exchanger reuses the cold, dry air to pre-cool the incoming air, so the air to the network is also warmed up again.",
+  "kilde": {
+    "model": "IDFA6E",
+    "udgave": "7-8-2-p0127-0142-IDFAE_en",
+    "maal": [
+      "Width, length and height, the position and spacing of the ports, and the feet for IDFA6E (the dimension table)",
+      "The air and refrigerant circuits as in the schematic: heat exchanger, water separator with automatic drain, refrigeration compressor, condenser with fan, capillary tube, capacity control valve, pressure switch and evaporation thermometer",
+      "Air-cooled condenser and automatic drain with float (the specifications), and that the dry air is heated up again (the catalogue text)"
+    ],
+    "antaget": [
+      "The position and size of the parts inside the cabinet are assumed; the catalogue only shows the circuit as a schematic",
+      "That the inlet is the upper port is taken from the schematic; which side the ports and the drain are on is interpreted from the dimension drawing",
+      "The inside of the heat exchanger is not drawn; the flows on its side only show the sequence"
+    ],
+    "stykliste": "The names in the schematic",
+    "bilag": []
+  },
+  "grupper": {
+    "Luft": "Air",
+    "Kølekreds": "Refrigerant circuit"
+  },
+  "dele": [
+    "Inlet",
+    "Outlet",
+    "Heat exchanger with pre-cooler, reheater and evaporator",
+    "Water separator",
+    "Automatic drain",
+    "Evaporation thermometer",
+    "Refrigeration compressor",
+    "Condenser",
+    "Fan",
+    "Capillary tube",
+    "Capacity control valve",
+    "Pressure switch"
+  ],
+  "labels": {
+    "lt_ind": {
+      "navn": "Inlet",
+      "def": "Warm, moist compressed air from the compressor and the receiver enters through the upper port at the back."
+    },
+    "lt_ud": {
+      "navn": "Outlet",
+      "def": "The dry air leaves through the lower port at the back to the compressed air network."
+    },
+    "lt_veksler": {
+      "navn": "Heat exchanger",
+      "def": "At the top, the cold outgoing air cools the warm incoming air (the pre-cooler and reheater). At the bottom, the refrigerant cools the air down to the pressure dew point, so the water condenses (the evaporator)."
+    },
+    "lt_separator": {
+      "navn": "Water separator",
+      "def": "The cold air changes direction, and the water droplets are thrown out and collect at the bottom."
+    },
+    "lt_draen": {
+      "navn": "Automatic drain",
+      "def": "A float rises and opens the outlet when there is water in the bowl. The drain is normally open: without pressure it stands open, so the bowl is emptied when the pressure is taken off."
+    },
+    "lt_termometer": {
+      "navn": "Evaporation thermometer",
+      "def": "Shows the temperature at which the refrigerant evaporates, and thereby whether the dryer is cooling enough."
+    },
+    "lt_kompressor": {
+      "navn": "Refrigeration compressor",
+      "def": "Draws the refrigerant vapour from the evaporator and compresses it, so it can be condensed in the condenser."
+    },
+    "lt_kondensator": {
+      "navn": "Condenser",
+      "def": "Here the hot refrigerant gives off heat to the air the fan draws through, and condenses to liquid."
+    },
+    "lt_ventilator": {
+      "navn": "Fan",
+      "def": "The fan draws room air through the condenser. The pressure switch starts and stops it."
+    },
+    "lt_kapillar": {
+      "navn": "Capillary tube",
+      "def": "The long, thin tube throttles the refrigerant, so the pressure and temperature fall before it enters the evaporator."
+    },
+    "lt_bypass": {
+      "navn": "Capacity control valve",
+      "def": "At a low air flow, the valve leads hot gas from the compressor around the condenser to the evaporator, so the evaporator does not freeze up."
+    },
+    "lt_pressostat": {
+      "navn": "Pressure switch",
+      "def": "Measures the pressure after the condenser and starts the fan when the pressure rises, and stops it again when it falls."
+    },
+    "lt_fugtig": {
+      "navn": "Moist air",
+      "def": "The air from the compressor is warm and moist. It first gives off heat to the dry air on its way out and is then cooled down by the refrigerant, before the water is separated."
+    },
+    "lt_toer": {
+      "navn": "Dry air",
+      "def": "The dry air is cold after the water separator and takes heat from the air on its way in, before it leaves the dryer. This way the pipes in the network do not sweat."
+    },
+    "lt_kondens": {
+      "navn": "Condensate",
+      "def": "The water from the separator runs through the drain and out at the bottom at the back."
+    },
+    "lt_koelemiddel": {
+      "navn": "Refrigerant",
+      "def": "Hot gas at high pressure from the compressor condenses in the condenser, is throttled in the capillary tube and evaporates at low pressure in the heat exchanger."
+    }
+  }
+}

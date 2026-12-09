@@ -1,0 +1,79 @@
+{
+  "slug": "needle-valve",
+  "titel": "Needle valve",
+  "beskrivelse": "Needle valve for fine control of a small flow, cut open. When the handle is turned, the stem is screwed up, and its long, slender cone is drawn out of the orifice in the body, so the gap grows slowly. Many turns from closed to open make it easy to set a particular flow.",
+  "kilde": {
+    "model": "6N series with female thread and regulating stem",
+    "udgave": "MS-01-168, Rev Q, October 2021",
+    "maal": [
+      "The face-to-face length, the height to the bonnet, the height below the axis, the length of the handle, the panel hole and the height with the valve open (the dimension table)",
+      "The orifice's diameter and the flow coefficient (the dimension table) and the flow coefficient by number of turns (the curve)",
+      "The parts: handle, pin, set screw, lock nut, panel nut, union nut, packing gland, gland bushing, back-up rings, packing, bonnet, regulating stem and body (the exploded drawing and the material table)"
+    ],
+    "antaget": [
+      "The passages of the body, its width and height above the axis, the stem's cone and diameter, the dimensions of the bonnet, the stuffing box and the nuts, the thickness of the handle with hub and the lift of the stem are assumed from the exploded drawing",
+      "The threads, the lock nut and the set screw are not drawn"
+    ],
+    "stykliste": "The exploded drawing and the material table in the catalogue",
+    "bilag": []
+  },
+  "grupper": {
+    "Nåleventil": "Needle valve"
+  },
+  "dele": [
+    "Body",
+    "Regulating stem",
+    "Orifice with seat",
+    "Bonnet with union nut",
+    "Packing with back-up rings",
+    "Packing gland with gland bushing",
+    "Panel nut",
+    "Handle with pin"
+  ],
+  "labels": {
+    "nv_hus": {
+      "navn": "Body",
+      "def": "The stainless steel body has a passage from the inlet in under the orifice and a passage from the chamber above the orifice out to the outlet."
+    },
+    "nv_spindel": {
+      "navn": "Regulating stem",
+      "def": "The stem ends in a long, slender cone. When it is screwed up, the gap between the cone and the orifice grows slowly, so the flow can be set finely."
+    },
+    "nv_saede": {
+      "navn": "Orifice",
+      "def": "The small bore in the body, which the cone closes. Its diameter determines how large the flow can become."
+    },
+    "nv_daeksel": {
+      "navn": "Bonnet",
+      "def": "The bonnet is held on the body by the union nut, so it can be taken off without turning against the body. The stem is screwed into the thread of the bonnet."
+    },
+    "nv_pakning": {
+      "navn": "Packing",
+      "def": "The PTFE packing between two back-up rings seals round the stem."
+    },
+    "nv_pakbolt": {
+      "navn": "Packing gland",
+      "def": "The packing gland presses the gland bushing down onto the packing. It is tightened further if there is seepage at the stem."
+    },
+    "nv_panel": {
+      "navn": "Panel nut",
+      "def": "With the panel nut the valve can be mounted through a hole in a panel, so the handle sits on the front of the panel."
+    },
+    "nv_haandtag": {
+      "navn": "Handle",
+      "def": "The handle is fixed to the stem with a pin. The stem rises when the valve is opened."
+    },
+    "nv_flow": {
+      "navn": "Flow",
+      "def": "The fluid flows from the inlet up through the orifice, past the cone and out. The further the cone is drawn up, the larger the gap."
+    },
+    "nv_cv": {
+      "navn": "Flow coefficient",
+      "def": "How much the valve lets through at a given pressure drop. For a regulating stem it rises almost evenly with the number of turns."
+    },
+    "nv_omdr": {
+      "navn": "Turns",
+      "def": "The number of turns from closed. Many turns from closed to fully open give a fine setting."
+    }
+  }
+}

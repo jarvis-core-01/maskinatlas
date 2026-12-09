@@ -1,0 +1,65 @@
+{
+  "slug": "electromagnetic-flowmeter",
+  "titel": "Electromagnetic flowmeter",
+  "beskrivelse": "Electromagnetic flowmeter cut open: the measuring tube with liner, the magnet coils and the electrodes – and how the liquid itself makes the voltage that shows the flow.",
+  "kilde": {
+    "model": "MAG 5100 W, 7ME6520, DN 125, PN 16, EPDM liner, remote-mounted transmitter",
+    "udgave": "FI 01 · 2023",
+    "maal": [
+      "The face-to-face length between the flanges",
+      "The diameter of the housing between the flanges",
+      "The height from the axis of the pipe to the top of the terminal box and the width of the terminal box"
+    ],
+    "antaget": [
+      "Siemens does not show a sectional drawing: the conical shape of the measuring tube, the liner, the coils, the cores and the electrodes are drawn after the measuring principle and the data sheet’s information about a conical liner, and their dimensions are assumed",
+      "The diameter and thickness of the flanges are taken from EN 1092-1, PN 16, which the data sheet refers to",
+      "The height and depth of the terminal box and the neck under it are scaled from the drawing; the lifting lugs on the flanges are not drawn",
+      "The transmitter sits elsewhere (remote-mounted) and is not drawn"
+    ],
+    "stykliste": "The materials list in the data sheet (housing and flanges, measuring tube, liner, measuring and earthing electrode and terminal box)",
+    "bilag": []
+  },
+  "grupper": {},
+  "dele": [
+    "Housing and flanges",
+    "Measuring tube",
+    "Liner",
+    "Measuring electrodes",
+    "Earthing electrode",
+    "Terminal box"
+  ],
+  "labels": {
+    "f_hus": {
+      "navn": "Housing and flanges",
+      "def": "The housing of carbon steel encloses the coils and keeps moisture out. The flanges are bolted into the pipeline like an ordinary pipe spool."
+    },
+    "f_maaleroer": {
+      "navn": "Measuring tube",
+      "def": "The tube of stainless steel that the liquid flows through. It is non-magnetic, so that the magnetic field from the coils can pass through it. On this meter the tube is narrower in the middle, so that the liquid flows faster past the electrodes, and the measurement becomes more accurate at low flows."
+    },
+    "f_foring": {
+      "navn": "Liner",
+      "def": "A layer of rubber on the inside of the measuring tube. It insulates the electrodes from the metal, so that the voltage is not short-circuited through the tube, and it protects the tube against the liquid."
+    },
+    "f_spoler": {
+      "navn": "Magnet coils",
+      "def": "Two coils above and below the tube make a magnetic field across the tube. The current in the coils is reversed all the time, so that disturbances from electrochemical voltages at the electrodes can be subtracted."
+    },
+    "f_elektroder": {
+      "navn": "Measuring electrodes",
+      "def": "Two electrodes of Hastelloy sit in the wall of the tube on each side, at right angles to the magnetic field. They are in contact with the liquid and measure the voltage that arises across the tube."
+    },
+    "f_jord": {
+      "navn": "Earthing electrode",
+      "def": "An extra electrode that connects the liquid to earth, so that the measurement has a fixed reference point."
+    },
+    "f_klemkasse": {
+      "navn": "Terminal box",
+      "def": "This is where the cables to the coils and the electrodes are connected. The transmitter, which converts the voltage into flow, sits elsewhere and is connected with cables."
+    },
+    "f_princip": {
+      "navn": "Measuring principle",
+      "def": "The liquid is an electrical conductor moving through the magnetic field. Then a voltage arises across the tube that is proportional to the mean velocity of the liquid: U = k · B · v · d, where B is the magnetic field, v the velocity and d the distance between the electrodes. With the cross-section of the tube, the velocity gives the flow. The liquid must be able to conduct current, but the meter has no parts that protrude into the flow, so it gives almost no pressure loss."
+    }
+  }
+}

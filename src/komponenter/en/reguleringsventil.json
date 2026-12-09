@@ -1,0 +1,101 @@
+{
+  "slug": "control-valve",
+  "titel": "Control valve with actuator",
+  "beskrivelse": "Motor-operated globe valve shown cut open, as used in a district heating unit: an actuator lifts a pressure-balanced seat against a fixed plug and regulates the flow through the valve.",
+  "kilde": {
+    "model": "VF 2 DN 40 with gear actuator AMV 435",
+    "udgave": "2021-08",
+    "maal": [
+      "The distance between the flanges, the flange radius, bolt circle and holes (L, H, k, d2 and n for DN 40)",
+      "The height from the pipe axis to the top of the actuator with AMV 435 (H1)",
+      "The stroke for DN 32 to DN 50",
+      "The length, width and height of the actuator (the data sheet for AMV 435)",
+      "The construction of the parts from the sectional drawing and the materials from the materials table"
+    ],
+    "antaget": [
+      "The housing channels and partition, the insert, the plug, the movable seat and the stuffing box are drawn to the proportions of the sectional drawing",
+      "The channels in the housing are shown with a flat back wall; in the valve they are cast and round",
+      "The insert is shown in the same material as the housing, and the stuffing box in brass",
+      "The actuator housing is shown as a rounded box; the coupling nut and the yoke are drawn to the dimensional sketch",
+      "In the animation the seat moves only between fully open and about two thirds open",
+      "The flow that runs around behind the plug is drawn inside the material behind the section, where it cannot be seen"
+    ],
+    "stykliste": "The sectional drawing and the parts list for VF 2 DN 15 to DN 80 (the Design section)",
+    "bilag": [
+      {
+        "udgave": "2026-01",
+        "brugtTil": "The length, width and height of the actuator, the three-point control and the manual operation"
+      }
+    ]
+  },
+  "grupper": {
+    "Ventil": "Valve",
+    "Aktuator": "Actuator"
+  },
+  "dele": [
+    "Valve housing",
+    "Valve insert",
+    "Valve plug",
+    "Spindle",
+    "Movable seat (pressure-balanced)",
+    "Stuffing box"
+  ],
+  "labels": {
+    "rg_hus": {
+      "navn": "Valve housing",
+      "def": "The cast iron housing has a partition that divides it into a lower chamber at the inlet and an upper chamber at the outlet. The water has to pass through the seat to get from one to the other."
+    },
+    "rg_flange": {
+      "navn": "Flanges",
+      "def": "The flanges are bolted directly into the pipe. The housing is marked with the flow direction, and the valve must be mounted accordingly."
+    },
+    "rg_indsats": {
+      "navn": "Valve insert",
+      "def": "The insert closes the top of the housing and carries the plug and the stuffing box. The actuator is clamped onto it."
+    },
+    "rg_kegle": {
+      "navn": "Valve plug",
+      "def": "The brass plug is fixed in the insert. The movable seat is lifted up against it to close. The gap is shaped so that the valve gets an equal-percentage characteristic: every small stroke changes the flow by the same percentage."
+    },
+    "rg_saede": {
+      "navn": "Movable seat",
+      "def": "A tube that slides up and down in the partition and closes against the plug. It is pressure-balanced: the water presses on both ends of the tube, so the actuator only has to move it and not hold against the pressure."
+    },
+    "rg_oring": {
+      "navn": "O-ring",
+      "def": "The O-ring seals between the movable seat and the partition, so the water cannot run around the seat."
+    },
+    "rg_spindel": {
+      "navn": "Spindle",
+      "def": "The stainless steel spindle connects the seat to the actuator. When the spindle goes up, the valve closes."
+    },
+    "rg_pakdaase": {
+      "navn": "Stuffing box",
+      "def": "The stuffing box seals where the spindle leaves the valve. The packing is made of EPDM."
+    },
+    "rg_kobling": {
+      "navn": "Coupling nut",
+      "def": "The actuator is fastened to the valve with a nut. It can be turned all the way round, so the actuator fits wherever there is room."
+    },
+    "rg_aag": {
+      "navn": "Yoke and spindle coupling",
+      "def": "Under the actuator housing the actuator spindle is coupled to the valve spindle."
+    },
+    "rg_aktuator": {
+      "navn": "Actuator",
+      "def": "A small motor drives the spindle up and down through a gear. It is controlled with a three-point signal: one signal runs it up, another runs it down, and with no signal it stands still."
+    },
+    "rg_haand": {
+      "navn": "Manual operation",
+      "def": "When the control signal is disconnected, the valve can be set by hand with the knob on the actuator housing, for example at commissioning or if the power is gone."
+    },
+    "rg_kvs": {
+      "navn": "kvs value",
+      "def": "The flow in cubic metres per hour that passes through the fully open valve when the pressure drop across it is one bar. It is used to select the size of the valve."
+    },
+    "rg_autoritet": {
+      "navn": "Valve authority",
+      "def": "The pressure drop across the open valve compared with the pressure drop in the whole circuit the valve controls. If the valve is too large, it gets low authority and regulates poorly, because it only restricts the flow close to closed."
+    }
+  }
+}

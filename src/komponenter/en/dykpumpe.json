@@ -1,0 +1,91 @@
+{
+  "slug": "submersible-pump",
+  "titel": "Submersible pump",
+  "beskrivelse": "Submersible sewage pump cut open: an impeller with one long channel, so rags and solids can pass through, an oil chamber with a shaft seal between the pump and the motor and a dry motor that is sealed against the water.",
+  "kilde": {
+    "model": "SL1.50.65.22.2, free-standing installation without ring foot",
+    "udgave": "2017-11",
+    "maal": [
+      "Overall height of the pump and the distance of the discharge branch from the axis and from the floor",
+      "Extent of the casing backwards from the axis",
+      "Size of the inlet and outlet and the bolt circle and holes of the flanges",
+      "The free spherical passage, as it appears in the type key"
+    ],
+    "antaget": [
+      "The volute is drawn round with the dimension of the casing backwards; in the pump it is a spiral that grows towards the discharge branch",
+      "The impeller is shown with two shrouds and one curved vane; the real S-tube impeller is a closed, curved tube",
+      "The size and heights of the motor, the oil chamber, the bearings and the shaft seal are drawn from the proportions of the sectional drawing",
+      "The outer shape of the discharge flange (square with four holes) is assumed"
+    ],
+    "stykliste": "The sectional drawing and the item list in the data booklet (fig. 6 and the materials list)",
+    "bilag": []
+  },
+  "grupper": {
+    "Pumpe": "Pump",
+    "Motor": "Motor"
+  },
+  "dele": [
+    "Pump casing",
+    "Impeller (S-tube)",
+    "Wear ring",
+    "Shaft seal",
+    "Oil chamber",
+    "Clamp band",
+    "Stator",
+    "Shaft with rotor"
+  ],
+  "labels": {
+    "dp_hus": {
+      "navn": "Pump casing",
+      "def": "The cast iron casing collects the water from the impeller in the volute and leads it out to the discharge branch. The pump stands on the inlet at the bottom and sucks directly from the bottom of the sump."
+    },
+    "dp_hjul": {
+      "navn": "Impeller",
+      "def": "The impeller has one long, curved channel instead of many vanes. Rags, fibres and solids can then pass through without getting stuck, and the pump stops less often."
+    },
+    "dp_slid": {
+      "navn": "Wear ring",
+      "def": "A stainless steel ring at the inlet of the impeller. The gap between the ring and the impeller must be small, otherwise the water flows back from the discharge side to the suction side, and the output falls. The ring can be replaced when it is worn."
+    },
+    "dp_tryk": {
+      "navn": "Discharge branch",
+      "def": "This is where the discharge pipe is connected. In a pump sump the pump normally sits on a coupling foot, so it can be hoisted up along the guide pipes and lowered again without loosening the pipe."
+    },
+    "dp_taet": {
+      "navn": "Shaft seal",
+      "def": "Two mechanical seals on the shaft: the lower one, facing the water, has silicon carbide rings, and the upper one, in the oil, has a carbon ring against a ceramic one. If the lower one leaks, water gets into the oil; this is detected at an oil change or with a moisture sensor, before the water reaches the motor."
+    },
+    "dp_olie": {
+      "navn": "Oil chamber",
+      "def": "The chamber between the pump and the motor is filled with oil. The oil lubricates and cools the shaft seal and is an extra barrier, so the water cannot run directly into the motor."
+    },
+    "dp_spaend": {
+      "navn": "Clamp band",
+      "def": "A stainless steel band holds the motor section to the pump casing. When it is loosened, the motor with the impeller can be lifted off without removing the pump casing from the pipe."
+    },
+    "dp_stator": {
+      "navn": "Stator",
+      "def": "The stator with the windings creates the rotating magnetic field. The motor is dry inside and is cooled by the water around the casing, so it must be covered by water when it runs for a long time."
+    },
+    "dp_rotor": {
+      "navn": "Shaft with rotor",
+      "def": "The rotor sits on the shaft, which goes through the oil chamber down to the impeller. The shaft is made of stainless steel where it is in contact with water and oil."
+    },
+    "dp_leje": {
+      "navn": "Bearings",
+      "def": "A ball bearing at each end of the motor carries the shaft. The lower one also takes the axial force from the impeller. The bearings are lubricated for life."
+    },
+    "dp_kabel": {
+      "navn": "Cable and entry",
+      "def": "The cable is led in through a sealed entry with a plug. The cable must never be used to lift the pump."
+    },
+    "dp_boejle": {
+      "navn": "Lifting bail",
+      "def": "The pump is hoisted up and down in the sump with a chain in the bail, along the guide pipes to the coupling foot."
+    },
+    "dp_fri": {
+      "navn": "Free spherical passage",
+      "def": "The largest sphere that can pass through the pump from the inlet to the discharge branch. For sewage a large passage is chosen, so solids do not get stuck. The figure appears in the type designation of the pump."
+    }
+  }
+}

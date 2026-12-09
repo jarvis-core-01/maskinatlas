@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Modul } from '../data/fag';
+import { data } from '../i18n/data';
+import { sti, visTal, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const { fag, moduler } = data(sprog);
+const semestre = ['BM4', 'BM5', 'BM6', 'BM7'];
+const daekket = (f: (typeof fag)[number]) =>
+  f.omraader.filter((e) => e.formler?.length || e.begreber?.length || e.stof?.length || e.links?.length).length;
+const modulListe = Object.keys(moduler) as Modul[];
+---
+<Base
+  title={en ? 'Subjects' : 'Fag'}
+  description={en
+    ? 'The subjects in Thermal machinery and plants and in Electrical engineering on the Danish marine engineering programme, with formulas, concepts and property tables for every exam area.'
+    : 'Fagene i Termiske maskiner og anlæg og i Elektroteknik på maskinmesteruddannelsen med formler, begreber og stoftabeller til hvert eksamensområde.'}
+  andet={sti(en ? 'da' : 'en', 'fag')}
+>
+  <p class="label">{en ? 'The marine engineering programme' : 'Maskinmesteruddannelsen'}</p>
+  <h1>{en ? 'Subjects' : 'Fag'}</h1>
+  {en ? (
+    <p class="lead">
+      The subjects in Thermal machinery and plants and in Electrical engineering from BM4 to BM7 at Fredericia
+      Maskinmesterskole (Denmark). Each subject has its areas from the school's curriculum guide, and under each area is
+      what I have collected for it: formulas with a calculator, concepts, property tables, models and notes.
+    </p>
+  ) : (
+    <p class="lead">
+      Fagene i Termiske maskiner og anlæg og i Elektroteknik fra BM4 til BM7. Hvert fag har sine områder fra
+      undervisningsvejledningen, og under hvert område står det, jeg har samlet til det: formler med regner, begreber,
+      stoftabeller, modeller og noter.
+    </p>
+  )}
+  {modulListe.map((m) => (
+    <section>
+      <h2>{moduler[m].navn}</h2>
+      {semestre.map((sem) => {
+        const liste = fag.filter((f) => f.modul === m && f.semestre.some((s) => s.sem === sem));
+        return liste.length ? (
+          <>
+            <h3 class="label">{sem}</h3>
+            <ul class="cards to-kolonner">
+              {liste.map((f) => {
+                const s = f.semestre.find((x) => x.sem === sem)!;
+                return (
+                  <li>
+                    <h4><a href={sti(sprog, 'fag', f.slug)}>{f.navn}</a></h4>
+                    <p>{s.del ? `${s.del} · ` : ''}{visTal(sprog, s.ects)} ECTS</p>
+                    <p class="meta">{en ? `${moduler[m].omraadeNavn} with content: ${daekket(f)} of ${f.omraader.length}` : `${moduler[m].omraadeNavn} med indhold: ${daekket(f)} af ${f.omraader.length}`}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        ) : null;
+      })}
+    </section>
+  ))}
+</Base>

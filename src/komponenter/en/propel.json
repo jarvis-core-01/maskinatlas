@@ -1,0 +1,71 @@
+{
+  "slug": "fixed-pitch-propeller",
+  "titel": "Fixed-pitch propeller",
+  "beskrivelse": "Fixed-pitch propeller with four blades: the blades are helicoidal surfaces that push the water astern when the propeller turns. The hub sits on the taper of the shaft and is held by a nut; it is cut open, so the bore can be seen.",
+  "kilde": {
+    "model": "P4E, four blades, right-handed, manganese bronze, for a shaft with a taper",
+    "udgave": "P4E22X20R",
+    "maal": [
+      "The diameter and the pitch",
+      "The number of blades and the direction of rotation (right-handed)",
+      "The area ratio between the blades and the propeller disc",
+      "The diameter of the shaft and the slope of the taper"
+    ],
+    "antaget": [
+      "The product page has no drawing: the outline, thickness, profile, skew and rake of the blade are drawn after a typical blade shape for a propeller with four blades, so the area ratio fits",
+      "The area ratio is interpreted as the expanded blade area in relation to the area of the disc",
+      "The length and diameter of the hub, the thread and the nut are assumed, so the roots of the blades have room on the hub",
+      "The key that transfers the torque from the shaft to the hub is not drawn"
+    ],
+    "stykliste": "The data on the product page; the hub, the nut and the shaft after the usual construction",
+    "bilag": []
+  },
+  "grupper": {
+    "Propel": "Propeller"
+  },
+  "dele": [
+    "Blades (pressure face and suction face)",
+    "Leading edge and trailing edge",
+    "Hub",
+    "Tapered bore on the taper of the shaft",
+    "Nut",
+    "Propeller shaft"
+  ],
+  "labels": {
+    "pr_blad": {
+      "navn": "Blade",
+      "def": "The after side of the blade is the pressure face and almost flat; the forward side is the suction face and curved. The blade is thickest at the root, where the bending is greatest, and thin at the tip."
+    },
+    "pr_kant": {
+      "navn": "Leading edge and trailing edge",
+      "def": "The leading edge goes first through the water when the propeller turns. Nicks and bent edges give cavitation and losses, so the edges are inspected at every dry-docking."
+    },
+    "pr_nav": {
+      "navn": "Hub",
+      "def": "The blades are cast together with the hub. The hub transfers the engine's torque from the shaft to the blades and the thrust of the blades back to the shaft."
+    },
+    "pr_konus": {
+      "navn": "Tapered bore",
+      "def": "The hub is pressed up onto the taper of the shaft. The taper centres the propeller and holds it fast by friction, and a key takes the torque."
+    },
+    "pr_moetrik": {
+      "navn": "Nut",
+      "def": "The nut on the thread of the shaft holds the hub pressed up onto the taper. It must be locked, so it cannot work loose."
+    },
+    "pr_aksel": {
+      "navn": "Propeller shaft",
+      "def": "The shaft goes from the engine or the gearbox through the stern tube out to the propeller. The thrust from the propeller goes through the shaft to a thrust bearing."
+    },
+    "pr_stigning": {
+      "navn": "Pitch",
+      "def": "The pitch is the distance the propeller would screw itself forward in one turn if the water were solid. In water it advances less; the difference is called slip."
+    },
+    "pr_slip": {
+      "navn": "Slipstream",
+      "def": "The propeller draws water in from ahead and throws it astern at a higher speed. The jet contracts and rotates with the propeller; it is the reaction to this speed that gives the thrust ahead."
+    },
+    "kavitation": {
+      "def": "At the suction face of the blade the pressure falls. If it becomes lower than the vapour pressure of the water, vapour bubbles form, which collapse on the blade and erode it."
+    }
+  }
+}

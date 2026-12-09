@@ -1,0 +1,122 @@
+{
+  "slug": "fire-tube-boiler",
+  "titel": "Fire-tube boiler",
+  "beskrivelse": "Three-pass steam boiler, cut open through the furnace tube: the flame burns in the furnace tube, the flue gas turns in the turning chamber at the rear, runs forward through the fire tubes of the second pass, turns in the door and runs back through the fire tubes of the third pass to the flue gas box. The water stands around the furnace tube and the tubes, and the steam collects above the water surface.",
+  "kilde": {
+    "model": "Vitomax 200-HS size one (the smallest), permissible operating pressure ten bar",
+    "udgave": "5811 534, 8/2011",
+    "maal": [
+      "Overall length, width and height of the casing and the base frame (the dimension table)",
+      "Length and diameter of the furnace tube and depth of the turning chamber (the table for burner selection)",
+      "Position of the burner, the flue gas outlet and the feedwater nozzle and the diameter of the flue gas outlet",
+      "Position of the top nozzles along the boiler and the size of the nozzles at the chosen pressure",
+      "Size of the main opening; the smallest size has no manhole",
+      "The internal diameter and length of the shell and the middle water level are calculated from the leaflet's water content, steam space and steam surface"
+    ],
+    "antaget": [
+      "The data sheet has no section: the number, size and position of the fire tubes, the shape of the turning chamber and the door's turning chamber are drawn after the usual construction of a multi-pass boiler and fit the position of the door and the flue gas box on the dimension drawing",
+      "The plate thicknesses, the insulation, the burner plate and the depth of the door are assumed; the depth of the door and the flue gas box is chosen so that the overall length fits",
+      "The mountings pipe, the gauge glasses and the small nozzles on the side are not shown, and there are no valves on the nozzles",
+      "The section goes through the axis of the furnace tube; the tubes, the door and the flue gas box are cut through the nearest column of tubes and the top nozzles through their axis"
+    ],
+    "stykliste": "The key to the dimension drawing (nozzles and openings) and the scope of supply",
+    "bilag": [],
+    "udgiver": "Viessmann (downloaded from the Slovak dealer Atria; the data sheet was not found on Viessmann’s own pages)"
+  },
+  "grupper": {
+    "Kedel": "Boiler",
+    "Studse og fodramme": "Nozzles and base frame"
+  },
+  "dele": [
+    "Shell with tube plates",
+    "Furnace tube (first pass)",
+    "Turning chamber with sight hole",
+    "Fire tubes (second and third pass)",
+    "Boiler door with front turning chamber",
+    "Burner plate",
+    "Flue gas box with outlet",
+    "Insulation with cladding and cover",
+    "Steam outlet nozzle",
+    "Safety valve nozzle",
+    "Nozzles for water level controller and limiter",
+    "Main opening",
+    "Feedwater nozzle",
+    "Bottom blowdown",
+    "Vent nozzle",
+    "Base frame with saddles"
+  ],
+  "labels": {
+    "rk_kappe": {
+      "navn": "Shell",
+      "def": "The shell and the two tube plates are the pressure vessel of the boiler. It is filled with water up to the water level, and above the water is the steam space."
+    },
+    "rk_flamme": {
+      "navn": "Furnace tube",
+      "def": "The burner fires into the furnace tube, which is the first pass. It lies low and to one side in the shell and is completely surrounded by water, so it is cooled."
+    },
+    "rk_vende": {
+      "navn": "Turning chamber",
+      "def": "At the rear the flue gas turns in a chamber surrounded by water and goes into the tubes of the second pass. Through the sight hole at the back the flame can be seen."
+    },
+    "rk_roer": {
+      "navn": "Fire tubes",
+      "def": "The second pass goes forward towards the door and the third pass back towards the flue gas box. The water stands around the tubes."
+    },
+    "rk_doer": {
+      "navn": "Boiler door",
+      "def": "The door is the front turning chamber: here the flue gas turns from the second to the third pass. When the door is opened, the tubes can be cleaned."
+    },
+    "rk_braender": {
+      "navn": "Burner plate",
+      "def": "The burner is clamped onto the plate. The opening into the furnace tube is lined with refractory material."
+    },
+    "rk_aga": {
+      "navn": "Flue gas box",
+      "def": "The box at the rear collects the flue gas from the third pass and sends it on to the funnel."
+    },
+    "rk_iso": {
+      "navn": "Insulation",
+      "def": "The insulation and the plate cladding keep the heat in and protect against burns. The nozzles are gathered under the cover on the top."
+    },
+    "rk_dampstuds": {
+      "navn": "Steam outlet nozzle",
+      "def": "The steam is taken out at the top, far above the water surface, so as little water as possible is carried along."
+    },
+    "rk_siv": {
+      "navn": "Safety valve nozzle",
+      "def": "The safety valves open if the pressure becomes higher than the boiler's permissible operating pressure."
+    },
+    "rk_niveau": {
+      "navn": "Level nozzle",
+      "def": "The water level controller starts and stops the feedwater pump. The water level limiter switches off the burner if the water becomes too low."
+    },
+    "rk_hovedhul": {
+      "navn": "Main opening",
+      "def": "Through the main opening the water side can be inspected for scale and corrosion."
+    },
+    "rk_foede": {
+      "navn": "Feedwater nozzle",
+      "def": "The feedwater pump sends water in at the rear below the water level."
+    },
+    "rk_bund": {
+      "navn": "Bottom blowdown",
+      "def": "Sludge that collects at the bottom is blown out through the bottom valve."
+    },
+    "rk_luft": {
+      "navn": "Vent",
+      "def": "Through the vent the air escapes when the boiler is filled and started."
+    },
+    "rk_fod": {
+      "navn": "Base frame",
+      "def": "The boiler lies in two saddles on a frame that stands on the foundation."
+    },
+    "rk_gas": {
+      "navn": "Flue gas",
+      "def": "The flue gas goes three times through the boiler: rearwards in the furnace tube, forwards through the second pass and rearwards again through the third pass. At each pass it has given up more heat to the water."
+    },
+    "rk_vand": {
+      "navn": "Water and steam",
+      "def": "The feedwater pump keeps the water level between two levels. The water boils on the furnace tube and the tubes, and the steam collects above the water surface and goes out through the steam outlet nozzle."
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "slug": "spark-ignition-engine",
+  "titel": "Spark-ignition engine",
+  "beskrivelse": "Air-cooled four-stroke petrol engine with overhead valves, cut in half through the cylinder. The carburettor mixes petrol into the air, the piston draws the mixture in and compresses it, and the spark plug ignites it. The valves are controlled by a camshaft that turns once for every two turns of the crankshaft.",
+  "kilde": {
+    "titel": "GX160 装備図 (Dimensions, Specifications)",
+    "model": "GX160",
+    "udgave": "June 2022",
+    "maal": [
+      "Outer dimensions, the height of the crankshaft above the base, the inclination of the cylinder and the position of the tank, air filter, silencer with exhaust outlet, starter and output shaft (the dimension sketches)",
+      "Swept volume and cast-iron cylinder liner (the table)",
+      "Bore and stroke, compression ratio, power and torque, direction of rotation, transistor ignition, carburettor with throttle, splash lubrication and recoil starter (the brochure)"
+    ],
+    "antaget": [
+      "The inside is assumed: the length of the connecting rod, the combustion chamber, the position, size and lift of the valves, rocker arms, pushrods, tappets and camshaft",
+      "The valve timing and the ignition timing are typical values",
+      "The carburettor, the ignition coil and the shape of the housing, tank, air filter and silencer are simplified",
+      "The exhaust valve, its rocker arm and pushrod, the gears and the output shaft are shown whole in front of the section"
+    ],
+    "stykliste": "The specifications and the designations on the dimension sketches",
+    "bilag": [
+      {
+        "udgave": "2021",
+        "brugtTil": "The specifications for GX160: bore and stroke, swept volume, compression ratio, power, torque, direction of rotation, ignition, carburettor, lubrication, governor and oil and tank capacity"
+      }
+    ]
+  },
+  "grupper": {
+    "Krumtapdrev": "Crank drive",
+    "Ventiler og tænding": "Valves and ignition",
+    "Brændstof og luft": "Fuel and air"
+  },
+  "dele": [
+    "Crankcase",
+    "Cylinder with cast-iron liner",
+    "Piston with rings",
+    "Connecting rod",
+    "Crankshaft with counterweights",
+    "Flywheel with fan",
+    "Output shaft",
+    "Cylinder head",
+    "Inlet valve",
+    "Exhaust valve",
+    "Rocker arms",
+    "Pushrods and tappets",
+    "Camshaft with gear",
+    "Spark plug",
+    "Ignition coil",
+    "Carburettor",
+    "Air filter",
+    "Petrol tank",
+    "Silencer",
+    "Recoil starter"
+  ],
+  "labels": {
+    "ot_hus": {
+      "navn": "Crankcase",
+      "def": "The housing carries the bearings of the crankshaft and holds the oil, which the connecting rod throws around onto the bearings and the cylinder wall."
+    },
+    "ot_cylinder": {
+      "navn": "Cylinder",
+      "def": "The aluminium cylinder has a cast-iron liner that the piston slides in, and cooling fins on the outside. The fan on the flywheel blows air across the fins."
+    },
+    "ot_stempel": {
+      "navn": "Piston",
+      "def": "The piston with rings seals against the cylinder. It draws in, compresses, is pushed down by the combustion and pushes the exhaust gas out."
+    },
+    "ot_plejl": {
+      "navn": "Connecting rod",
+      "def": "The connecting rod converts the reciprocating movement of the piston into the rotation of the crankshaft."
+    },
+    "ot_krumtap": {
+      "navn": "Crankshaft",
+      "def": "The shaft has a crank pin and counterweights that balance part of the forces from the piston and connecting rod."
+    },
+    "ot_svinghjul": {
+      "navn": "Flywheel",
+      "def": "The flywheel keeps the engine running between the power strokes. It has fan blades for the cooling air and magnets for the ignition."
+    },
+    "ot_pto": {
+      "navn": "Output shaft",
+      "def": "The end of the crankshaft with a keyway, where whatever the engine is to drive is fitted."
+    },
+    "ot_top": {
+      "navn": "Cylinder head",
+      "def": "The cylinder head closes the cylinder at the top and has the combustion chamber, the passages for inlet and exhaust, the valves and the spark plug."
+    },
+    "ot_vind": {
+      "navn": "Inlet valve",
+      "def": "The valve opens while the piston goes down on the intake stroke, so the mixture of petrol and air can flow in."
+    },
+    "ot_vud": {
+      "navn": "Exhaust valve",
+      "def": "The valve opens a little before the bottom of the power stroke and stays open while the piston pushes the exhaust gas out."
+    },
+    "ot_vippe": {
+      "navn": "Rocker arm",
+      "def": "The rocker arm reverses the movement: when the pushrod pushes up at one end, the other end presses the valve down against the spring."
+    },
+    "ot_stoed": {
+      "navn": "Pushrod",
+      "def": "A tappet follows the cam, and the pushrod carries the movement up to the rocker arm in the cylinder head."
+    },
+    "ot_knast": {
+      "navn": "Camshaft",
+      "def": "The camshaft is driven by the crankshaft through gears and turns half as fast, so each valve opens once per working cycle."
+    },
+    "ot_taend": {
+      "navn": "Spark plug",
+      "def": "The spark plug gives a spark just before the piston reaches the top on the compression stroke."
+    },
+    "ot_spole": {
+      "navn": "Ignition coil",
+      "def": "The magnets in the flywheel produce a voltage in the coil as they pass. The transistor breaks the current in the coil's primary winding, and then the coil gives the high voltage to the spark plug."
+    },
+    "ot_karb": {
+      "navn": "Carburettor",
+      "def": "The air is drawn through a constriction, where the vacuum pulls petrol along. A throttle controls how much mixture the engine gets, and thereby the power."
+    },
+    "ot_filter": {
+      "navn": "Air filter",
+      "def": "The filter cleans the air before it reaches the carburettor, so dust does not wear the cylinder and piston."
+    },
+    "ot_tank": {
+      "navn": "Petrol tank",
+      "def": "The tank sits above the engine, so the petrol runs down to the carburettor by itself."
+    },
+    "ot_lyd": {
+      "navn": "Silencer",
+      "def": "The exhaust gas from the cylinder head goes through the silencer, which takes the pressure pulses and thereby the noise."
+    },
+    "ot_starter": {
+      "navn": "Recoil starter",
+      "def": "When the cord is pulled, the starter turns the flywheel round until the engine fires; a spring pulls the cord back in."
+    },
+    "ot_takt": {
+      "navn": "Four-stroke process",
+      "def": "Intake, compression, power and exhaust together take two turns of the crankshaft. The colour in the cylinder shows which stroke the engine is on."
+    },
+    "ot_blanding": {
+      "navn": "Petrol and air",
+      "def": "The mixture flows through the carburettor and the inlet passage into the cylinder while the inlet valve is open."
+    },
+    "ot_udstoed": {
+      "navn": "Exhaust gas",
+      "def": "The burnt gas is pushed out through the exhaust valve and the passage to the silencer."
+    },
+    "ot_gnist": {
+      "navn": "Ignition spark",
+      "def": "The spark jumps a little before top dead centre, so the pressure from the combustion peaks just after top dead centre, where it gives the most work."
+    },
+    "ot_eps": {
+      "navn": "Compression ratio",
+      "def": "The volume of the cylinder with the piston at the bottom divided by the volume at the top. A higher ratio gives a better efficiency, but requires petrol that does not self-ignite."
+    },
+    "ot_P": {
+      "navn": "Shaft power",
+      "def": "The power on the output shaft is the torque times the angular velocity.",
+      "enhed": "kW"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "slug": "motor-protection-circuit-breaker",
+  "titel": "Motor protection circuit breaker",
+  "beskrivelse": "Motor protection circuit breaker (manual motor starter) cut open through the middle pole: the current goes through a magnetic release, a contact bridge that breaks in two places, and a bimetal. In a short circuit the pin of the coil knocks the bridge open at once; in an overload the bimetal bends and releases the latch.",
+  "kilde": {
+    "model": "MS132, three poles, up to and including ten amperes",
+    "udgave": "2CDC131021D0201",
+    "maal": [
+      "The height, the width and the position of the terminals",
+      "The depth to the shoulder, to the face of the front and to the rotary handle, the height of the front and the hook behind the rail",
+      "The position of the rotary handle and the setting dial on the front",
+      "The data sheet's description: thermal and magnetic tripping, setting of the current and indication of short circuit"
+    ],
+    "antaget": [
+      "The documents have no sectional view: the terminals, the coil with striker pin, the contact bridge with the fixed contacts, the arc chambers, the bimetal and the mechanism are drawn after the usual construction of a motor protection circuit breaker",
+      "The mechanism is simplified to the rotary handle, a latch and a contact carrier, which opens all three bridges",
+      "The housing is drawn as a shell with walls, and the rail is a standard DIN rail"
+    ],
+    "stykliste": "The data sheet's description and the front in ABB’s overview; the parts after the usual construction",
+    "bilag": [
+      {
+        "titel": "Manual motor starters (overview)",
+        "udgave": "2CDC131045B0203",
+        "brugtTil": "The front: rotary handle with tripped position, indication at short circuit, lockable handle and test function"
+      }
+    ]
+  },
+  "grupper": {
+    "Motorværn": "Motor protection circuit breaker",
+    "Hus og montage": "Housing and mounting"
+  },
+  "dele": [
+    "Housing with hook and latch for the rail",
+    "Cage terminals with screws",
+    "Magnetic release (coil with striker pin)",
+    "Contact bridge with fixed contacts",
+    "Arc chambers",
+    "Thermal release (bimetal)",
+    "Rotary handle and mechanism",
+    "Setting dial",
+    "DIN rail"
+  ],
+  "labels": {
+    "mv_klemme": {
+      "navn": "Terminals",
+      "def": "The supply is connected at the top and the motor at the bottom, one terminal per phase. The screws sit in the shoulder on the front."
+    },
+    "mv_spole": {
+      "navn": "Magnetic release",
+      "def": "A coil in the current path. In a short circuit it pulls the armature down, and the striker pin knocks the contact bridge open at once, before the mechanism has time to react."
+    },
+    "mv_kontakt": {
+      "navn": "Contact bridge",
+      "def": "The bridge breaks the current in two places at once. This gives two arcs in series, which limit the short-circuit current."
+    },
+    "mv_kammer": {
+      "navn": "Arc chambers",
+      "def": "At each break point there are plates that split and cool the arc, so it goes out."
+    },
+    "mv_bimetal": {
+      "navn": "Bimetal",
+      "def": "The motor current heats the bimetal. If the motor is overloaded, it bends after a time that depends on the current and pushes the trip bar, so the latch lets go."
+    },
+    "mv_greb": {
+      "navn": "Rotary handle",
+      "def": "The handle starts and stops the motor. After a trip the handle stands in the tripped position and must be turned to off before the motor protection circuit breaker can be switched on again."
+    },
+    "mv_hjul": {
+      "navn": "Setting dial",
+      "def": "The dial is set to the motor's rated current from the rating plate. It changes how far the bimetal must bend before it trips."
+    },
+    "mv_hus": {
+      "navn": "Housing",
+      "def": "The housing of insulating plastic has a partition between the phases. The front with the handle sticks out through the cover."
+    },
+    "mv_skinne": {
+      "navn": "DIN rail",
+      "def": "The motor protection circuit breaker is hooked onto the rail with the hook and held by a spring latch."
+    },
+    "motorvaern": {
+      "def": "The motor protection circuit breaker protects the motor against overload with a bimetal and against short circuit with a magnetic release, and it is also used to start and stop the motor."
+    },
+    "strombegr": {
+      "def": "In a large short circuit the striker pin knocks the bridge open very fast, and the two arcs slow the current, so the peak current becomes far smaller than without the motor protection circuit breaker."
+    }
+  }
+}

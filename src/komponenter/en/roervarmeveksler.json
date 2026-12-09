@@ -1,0 +1,111 @@
+{
+  "slug": "shell-and-tube-heat-exchanger",
+  "titel": "Shell-and-tube heat exchanger",
+  "beskrivelse": "Shell-and-tube heat exchanger (oil cooler) cut open: the cooling water runs three times through a bundle of thin tubes, while the oil runs around the tubes inside the shell and is guided back and forth by baffles.",
+  "kilde": {
+    "model": "FG 120, three passes, normal flow, oil connections and water connections 1¼\" BSP",
+    "udgave": "Bowman's own edition without an issue number; the FG tables are the same as in Issue S21",
+    "maal": [
+      "The overall length and the length and diameter of the shell",
+      "The spacing, size and height above the axis of the oil connections",
+      "The size and the offset above and below the axis of the water connections",
+      "The spacing of the feet lengthways and crossways and the height from the axis to the feet",
+      "The width and thickness of the end covers, the position of the bolts and the size of the drain plugs"
+    ],
+    "antaget": [
+      "The number, diameter and pitch of the tubes are estimated from the tubes seen through the water connection in the drawing",
+      "The number, position and cut of the baffles, the thickness of the tube plates and the wall thicknesses are assumed",
+      "The partitions in the covers are placed so that each group has about a third of the tubes",
+      "The O-ring is drawn in a chamfer between the tube plate, the shell and the cover",
+      "The oil drain plug is moved from the side to the bottom of the shell, and the water plug is placed in the middle of the cover, so both can be seen in the section",
+      "The covers and the flanges of the shell are drawn square",
+      "The materials (aluminium in the shell, cast iron in the covers) are derived from the endings of the spare part numbers"
+    ],
+    "stykliste": "The spare parts list in the catalogue (end covers, bolts, tube bundle, shell and O-rings) and the dimensional drawing (the drain plugs)",
+    "bilag": []
+  },
+  "grupper": {
+    "Kappe og tilslutninger": "Shell and connections",
+    "Dæksler": "Covers",
+    "Rørbundt": "Tube bundle"
+  },
+  "dele": [
+    "End covers",
+    "Cover bolts",
+    "Tube bundle",
+    "Shell",
+    "O-rings",
+    "Drain plug, oil",
+    "Drain plug, water"
+  ],
+  "labels": {
+    "rv_kappe": {
+      "navn": "Shell",
+      "def": "The outer tube of cast aluminium. The oil runs inside the shell around the tubes, and the shell carries the oil connections and the feet."
+    },
+    "rv_olieport": {
+      "navn": "Oil connections",
+      "def": "The hot oil comes in at the top at one end and goes out at the top at the other end. The connections have pipe thread."
+    },
+    "rv_vandport": {
+      "navn": "Water connections",
+      "def": "The cooling water comes in at the lower connection in one cover and goes out through the upper one in the other cover."
+    },
+    "rv_propper": {
+      "navn": "Drain plugs",
+      "def": "A plug in the shell drains the oil side, and a plug in the cover drains the water side, for example when there is a risk of frost."
+    },
+    "rv_fod": {
+      "navn": "Feet",
+      "def": "Four feet with threaded holes under the shell. The cooler is bolted down here and must not hang on the tubes."
+    },
+    "rv_daeksel": {
+      "navn": "End covers",
+      "def": "The covers of cast iron close the ends and distribute the cooling water to the tubes. They can be unbolted, so the tube bundle can be pulled out and cleaned."
+    },
+    "rv_skillevaeg": {
+      "navn": "Partition",
+      "def": "A wall in each cover divides the tubes into groups. The water turns in the covers and runs three times through the exchanger, so it has time to absorb more heat."
+    },
+    "rv_oring": {
+      "navn": "O-rings",
+      "def": "An O-ring at each end seals between the shell, the tube plate and the cover. It keeps the oil and the water apart and seals to the outside. Use new O-rings when the cooler is reassembled."
+    },
+    "rv_skruer": {
+      "navn": "Cover bolts",
+      "def": "Four bolts in each cover clamp the cover against the shell and compress the O-ring. They are tightened to the torque the manufacturer states."
+    },
+    "rv_roer": {
+      "navn": "Tubes",
+      "def": "Thin tubes of copper-nickel, which the cooling water runs through. Copper-nickel also withstands seawater. The heat goes from the oil outside the tubes through the tube wall to the water."
+    },
+    "rv_roerplade": {
+      "navn": "Tube plates",
+      "def": "The tubes are fixed in a plate at each end. The tube bundle lies loose in the shell, so the tubes can expand when they get hot without stresses building up."
+    },
+    "rv_baffel": {
+      "navn": "Baffles",
+      "def": "Half-moon shaped plates on the tubes force the oil to run back and forth across the tubes. This gives better heat transfer, but also a larger pressure loss on the oil side."
+    },
+    "rv_modstroem": {
+      "navn": "Counterflow",
+      "def": "The water enters at the end where the oil leaves. Then the coldest oil meets the coldest water, and the oil can be cooled further than with parallel flow."
+    },
+    "rv_tretraek": {
+      "navn": "Three passes on the water side",
+      "def": "The water first runs through the lower third of the tubes, turns in the cover, runs back through the middle and turns again, before it runs through the upper third and out."
+    },
+    "rv_kappeside": {
+      "navn": "Oil in the shell, water in the tubes",
+      "def": "The oil is viscous and has the lowest heat transfer coefficient. On the shell side the baffles can give it speed and eddies. The water can foul, and the tubes are easy to clean on the inside."
+    },
+    "rv_olietryk": {
+      "navn": "Highest pressure on the oil side",
+      "def": "The oil side withstands a higher pressure than the water side. If a tube leaks, it is better that oil is pressed out into the water than that water gets into the hydraulic oil."
+    },
+    "rv_belaegning": {
+      "navn": "Fouling",
+      "def": "Scale, sludge and marine growth in the tubes insulate, so the cooler cools worse. If the oil temperature rises while the water flow is the same, the tubes must be cleaned."
+    }
+  }
+}

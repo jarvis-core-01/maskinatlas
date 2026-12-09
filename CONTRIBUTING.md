@@ -10,6 +10,9 @@ velkomment.
 - **Rettelse eller nyt indhold:** send en pull request. Kør `npm run build` først, så du ser fejlene, før du sender.
   Bygget stopper, hvis en formel ikke kan regnes, hvis et fag peger på noget, der ikke findes, eller hvis en
   komponentmodel mangler noget.
+- **Engelsk:** sitet findes også på engelsk (Machine Atlas, maskinatlas.dk/en/). Nyt indhold skal have sin engelske
+  tekst med: formler og begreber i `src/data/en/`, komponenter i `src/komponenter/en/<id>.json`. Bygget siger præcis,
+  hvad der mangler. Kan du ikke skrive den engelske tekst, så sig det i pull requesten, så skriver jeg den.
 
 ## Formler, begreber og stoftabeller
 

@@ -3,14 +3,15 @@
 //  - T-s: mætningskurve, isobarer og konstant dampkvalitet fra src/data/ts.json (scripts/ts-diagram.mjs).
 //  - Mollier h,x for fugtig luft ved 1013,25 hPa, regnet med de samme formler som formelsamlingen bruger
 //    (ve-x og ve-h): x = 0,622·φ·p_s/(p − φ·p_s) og h = 1,006·t + x·(2501 + 1,86·t).
-import { fmtDa } from './formel';
+import { fmtSprog, type TalSprog } from './tal.ts';
 
 type Pkt = [number | null, number];
 export interface LogPhData { dome: Pkt[]; isotherms: { T: number; pts: Pkt[]; sat?: [number, number, number] }[]; pcrit: number; pmin: number; pmax: number }
 
 const f1 = (x: number) => x.toFixed(1);
 
-export function logPh(d: LogPhData, navn: string): string {
+export function logPh(d: LogPhData, navn: string, sprog: TalSprog = 'da'): string {
+  const fmtDa = (x: number, sig = 4) => fmtSprog(sprog, x, sig);
   const W = 760, H = 470;
   const m = { l: 62, r: 18, t: 14, b: 42 };
   const dome = d.dome.filter((q): q is [number, number] => q[0] !== null);
@@ -52,7 +53,7 @@ export function logPh(d: LogPhData, navn: string): string {
   const id = 'clip-' + navn.replace(/\W/g, '');
   // Aksernes mål, så beregneren på siden kan sætte prikker og aflæse h og p (src/components/Stofberegner.astro)
   const akse = JSON.stringify({ type: 'ph', W, H, ...m, h0, h1, lp0, lp1 });
-  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="log p-h-diagram for ${navn}" data-akse='${akse}'>
+  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="${sprog === 'en' ? 'log p-h chart' : 'log p-h-diagram'} for ${navn}" data-akse='${akse}'>
   <defs><clipPath id="${id}"><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath></defs>
   <g class="akse">${yt.map((p) => `<line x1="${m.l}" x2="${W - m.r}" y1="${f1(Y(p))}" y2="${f1(Y(p))}" class="gitter"/><text x="${m.l - 6}" y="${f1(Y(p) + 4)}" text-anchor="end">${fmtDa(p / 1e5, 3)}</text>`).join('')}
     ${xt.map((h) => `<line y1="${m.t}" y2="${H - m.b}" x1="${f1(X(h))}" x2="${f1(X(h))}" class="gitter"/><text x="${f1(X(h))}" y="${H - m.b + 16}" text-anchor="middle">${fmtDa(h / 1e3, 4)}</text>`).join('')}
@@ -89,7 +90,8 @@ const delpunkter = (a: number, b: number, trin: number) => {
   return ud;
 };
 
-export function tsDiagram(d: TsData, navn: string): string {
+export function tsDiagram(d: TsData, navn: string, sprog: TalSprog = 'da'): string {
+  const fmtDa = (x: number, sig = 4) => fmtSprog(sprog, x, sig);
   const W = 760, H = 470;
   const m = { l: 52, r: 18, t: 14, b: 42 };
   const { s0, s1, t0, t1 } = d.akse;
@@ -144,7 +146,7 @@ export function tsDiagram(d: TsData, navn: string): string {
   const id = 'clip-ts-' + navn.replace(/\W/g, '');
   // Aksernes mål, så beregneren på siden kan sætte prikker og aflæse s og t (src/components/Stofberegner.astro)
   const akse = JSON.stringify({ type: 'Ts', W, H, ...m, s0, s1, t0, t1 });
-  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="T-s-diagram for ${navn}" data-akse='${akse}'>
+  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="${sprog === 'en' ? 'T-s chart' : 'T-s-diagram'} for ${navn}" data-akse='${akse}'>
   <defs><clipPath id="${id}"><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath></defs>
   <g class="akse">${gitter.join('')}
     <text x="4" y="11" class="enhed">t [°C]</text><text x="${W - m.r}" y="${H - 4}" class="enhed" text-anchor="end">s [kJ/(kg·K)]</text></g>
@@ -175,7 +177,8 @@ export function psatFra(tabel: [number, number][]) {
 export const xAf = (phi: number, ps: number, p = P_ATM) => (0.622 * phi * ps) / (p - phi * ps); // kg/kg
 export const hAf = (t: number, x: number) => 1.006 * t + x * (2501 + 1.86 * t); // kJ/kg tør luft
 
-export function mollier(psat: (t: number) => number): string {
+export function mollier(psat: (t: number) => number, sprog: TalSprog = 'da'): string {
+  const en = sprog === 'en';
   const W = 760, H = 560;
   const m = { l: 52, r: 44, t: 34, b: 44 };
   const tmin = -20, tmax = 50, xmax = 0.03;
@@ -218,10 +221,10 @@ export function mollier(psat: (t: number) => number): string {
   }
   const xt: string[] = [];
   for (let g = 0; g <= 30; g += 2) xt.push(`<line x1="${f1(X(g / 1000))}" x2="${f1(X(g / 1000))}" y1="${m.t}" y2="${H - m.b}" class="gitter"/><text x="${f1(X(g / 1000))}" y="${H - m.b + 16}" text-anchor="middle">${g}</text>`);
-  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mollier h,x-diagram for fugtig luft ved 1013,25 hPa">
+  return `<svg class="diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="${en ? 'Mollier h,x chart for moist air at 1013.25 hPa' : 'Mollier h,x-diagram for fugtig luft ved 1013,25 hPa'}">
   <defs><clipPath id="mollier-umaettet"><path d="${umaettet}"/></clipPath><clipPath id="mollier-ramme"><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath></defs>
   <g class="akse">${xt.join('')}${isoTxt.join('')}
-    <text x="4" y="${m.t - 6}" class="enhed">t [°C]</text><text x="${W - m.r}" y="${H - 4}" class="enhed" text-anchor="end">x [g/kg tør luft]</text>
+    <text x="4" y="${m.t - 6}" class="enhed">t [°C]</text><text x="${W - m.r}" y="${H - 4}" class="enhed" text-anchor="end">${en ? 'x [g/kg dry air]' : 'x [g/kg tør luft]'}</text>
     ${hTop.join('')}<text x="${W - 4}" y="${m.t - 6}" class="h-l" text-anchor="end">h [kJ/kg]</text></g>
   <g clip-path="url(#mollier-ramme)">
     <g clip-path="url(#mollier-umaettet)">${hL.join('')}${iso.join('')}${phiL.join('')}</g>

@@ -1,0 +1,122 @@
+{
+  "slug": "azimuth-thruster",
+  "titel": "Azimuth thruster",
+  "beskrivelse": "Azimuth thruster as a pod: an electric motor in a streamlined capsule under the ship with the propeller directly on the shaft. The whole propulsion module can be turned about a vertical axis, so the thrust of the propeller can be directed in any direction, and no rudder is needed. The pod is cut open along the shaft, so the motor can be seen inside.",
+  "kilde": {
+    "model": "Azipod CO0980",
+    "udgave": "3AFV6018457 rev. B, 24 August 2010",
+    "maal": [
+      "The motor's outside diameter, the range of the propeller diameter, the diameter of the connection flange, the length of the propulsion module and the heights from the shaft line to the ship's bottom, to the slewing bearing and to the steering module (the dimension table)",
+      "The weight of the whole unit and of the two modules, the displacement, the maximum water speed and the turning radius (the dimension table)",
+      "Steering module with slewing bearing, slip ring, electric steering motors, main terminal box and local control panel; propulsion module with strut, pressure housing, stator, rotor and shaft, thrust bearing, propeller bearing, shaft seals and maintenance brake and a fixed propeller directly on the shaft (the general arrangement drawing and the description)",
+      "Pulling propeller, turning all the way round, cooling directly in the seawater and overpressure of air in the motor (the description)"
+    ],
+    "antaget": [
+      "The propeller diameter is chosen within the range of the table; the number of blades, the pitch and the blade shape are assumed",
+      "The strut's profile, the position of the steering axis along the pod, the motor's internal dimensions, the bearings, the seals, the brake and the parts of the steering module are assumed from the drawings",
+      "In the model the unit swings back and forth; it can turn all the way round"
+    ],
+    "stykliste": "The general arrangement drawing and the description in the product introduction",
+    "bilag": []
+  },
+  "grupper": {
+    "Styremodul": "Steering module",
+    "Fremdriftsmodul": "Propulsion module"
+  },
+  "dele": [
+    "Connection flange",
+    "Slewing bearing",
+    "Electric steering motors with gears",
+    "Slip ring",
+    "Main terminal box",
+    "Local control panel",
+    "Strut",
+    "Pressure housing",
+    "Stator",
+    "Rotor and shaft",
+    "Thrust bearing and propeller bearing",
+    "Shaft seals",
+    "Maintenance brake",
+    "Propeller"
+  ],
+  "labels": {
+    "az_flange": {
+      "navn": "Connection flange",
+      "def": "The flange is bolted to the ship's bottom. The steering module sits above it inside the ship, and the propulsion module hangs under it."
+    },
+    "az_drejekrans": {
+      "navn": "Slewing bearing",
+      "def": "The large bearing that the whole propulsion module hangs in and turns on. It carries both the weight and the thrust of the propeller."
+    },
+    "az_styremotor": {
+      "navn": "Steering motor",
+      "def": "Two electric steering motors with gears turn the slewing bearing. If one stops, the other can steer alone with less force."
+    },
+    "az_slaebering": {
+      "navn": "Slip ring",
+      "def": "The slip ring carries power and signals from the ship to the part that turns, so the unit can turn all the way round without twisting the cables."
+    },
+    "az_klemkasse": {
+      "navn": "Main terminal box",
+      "def": "This is where the power from the frequency converter, which controls the speed of the propeller motor, is connected."
+    },
+    "az_panel": {
+      "navn": "Local control panel",
+      "def": "The panel is used to control the unit from the space above it, for example during tests and inspections."
+    },
+    "az_stag": {
+      "navn": "Strut",
+      "def": "The cast strut connects the pod to the steering module. It is shaped like a wing, so it helps with steering, and cables, busbars and pipes run through it."
+    },
+    "az_hus": {
+      "navn": "Pressure housing",
+      "def": "The housing round the motor is streamlined and kept under air pressure, so the seawater cannot get in."
+    },
+    "az_stator": {
+      "navn": "Stator",
+      "def": "The stator sits tight against the housing, so the heat from the windings is conducted directly out into the seawater."
+    },
+    "az_rotor": {
+      "navn": "Rotor",
+      "def": "The rotor has permanent magnets and sits on the shaft that carries the propeller. There is no gear between motor and propeller."
+    },
+    "az_lejer": {
+      "navn": "Bearings",
+      "def": "A thrust bearing takes the thrust of the propeller, and a propeller bearing carries the shaft at the propeller."
+    },
+    "az_taetning": {
+      "navn": "Shaft seal",
+      "def": "A water-lubricated face seal and two grease-lubricated lip seals on a steel sleeve keep the water out where the shaft exits to the propeller."
+    },
+    "az_bremse": {
+      "navn": "Brake",
+      "def": "The maintenance brake holds the shaft still when work is done on the propeller."
+    },
+    "az_propel": {
+      "navn": "Propeller",
+      "def": "The fixed propeller sits at the front and pulls the pod forward. It gets undisturbed water inflow, because the strut and the pod lie behind it."
+    },
+    "az_vand": {
+      "navn": "Water flow",
+      "def": "The propeller draws the water in from the front and throws it astern along the pod. When the unit is turned, the jet and with it the thrust turn too."
+    },
+    "az_overtryk": {
+      "navn": "Overpressure",
+      "def": "The air inside the motor is kept at a slightly higher pressure than the water outside, so water does not seep in at the seals."
+    },
+    "az_effekt": {
+      "navn": "Power",
+      "def": "The power goes through the slip ring and the strut down to the motor, and the whole shaft power goes directly to the propeller.",
+      "enhed": "kW"
+    },
+    "az_vinkel": {
+      "navn": "Steering angle",
+      "def": "The angle between the axis of the pod and the ship's longitudinal direction. The unit can turn all the way round.",
+      "enhed": "°"
+    },
+    "az_koeling": {
+      "navn": "Cooling",
+      "def": "The motor is cooled by the seawater round the housing, without a separate cooling system."
+    }
+  }
+}

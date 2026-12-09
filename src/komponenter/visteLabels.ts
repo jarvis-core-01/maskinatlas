@@ -1,11 +1,13 @@
 // Slår labels op i begrebsordbogen ved build, så navn, symbol, enhed og definition altid er de samme som på
-// /begreber/. Hvert label får også de formler, det indgår i (fra komponentens formelLabels).
-import { begrebById, begrebHref, formelById } from '../lib/studie';
+// /begreber/. Hvert label får også de formler, det indgår i (fra komponentens formelLabels). d er indholdet på sidens
+// sprog (src/i18n/data.ts), så labelene får de engelske tekster på /en/.
 import { prosa } from '../lib/prosa';
+import type { Lok } from '../i18n/data';
 import type { Komponent, Label } from './typer';
 import type { VistLabel } from './viser';
 
-export function visteLabels(id: string, labels: Label[], formelLabels: Komponent['formelLabels'] = {}): VistLabel[] {
+export function visteLabels(id: string, labels: Label[], formelLabels: Komponent['formelLabels'] = {}, d: Lok): VistLabel[] {
+  const { begrebById, begrebHref, formelById } = d;
   const formlerFor = (lid: string) =>
     Object.entries(formelLabels)
       .filter(([, symboler]) => Object.values(symboler).flat().includes(lid))
@@ -18,7 +20,7 @@ export function visteLabels(id: string, labels: Label[], formelLabels: Komponent
     if (!navn || !def) throw new Error(`${id}: label "${l.id}" mangler navn eller definition`);
     const symbol = l.symbol ?? b?.s;
     const enhed = l.enhed ?? b?.u;
-    const [link, linkTekst] = b ? [begrebHref(b.id), 'Mere i begrebsordbogen →'] : [null, ''];
+    const [link, linkTekst] = b ? [begrebHref(b.id), d.sprog === 'en' ? 'More in the concept dictionary →' : 'Mere i begrebsordbogen →'] : [null, ''];
     return {
       id: l.id,
       lag: l.lag,

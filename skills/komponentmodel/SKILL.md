@@ -153,6 +153,8 @@ Det vigtigste:
 
 Registrér komponenten i `src/komponenter/index.ts`.
 
+**Den engelske tekst.** Sitet findes også på engelsk (Machine Atlas, /en/), og bygget stopper, hvis en komponent mangler sin engelske tekst. Skriv `src/komponenter/en/<id>.json` med samme opbygning som de andre filer der: `slug` (engelsk adresse, fx `centrifugal-pump`), `titel`, `beskrivelse`, `kilde` (`model`, `udgave`, `maal`, `antaget`, `stykliste` og `bilag` med `udgave` og `brugtTil` i samme rækkefølge; `titel` kun, hvis dokumentets titel er på dansk), `grupper` (dansk gruppenavn → engelsk), `dele` (samme rækkefølge) og `labels` (label-id → `navn`, `def`, `enhed` for de felter, labelet selv har). Britisk engelsk, de fagudtryk de andre komponenter og begreberne bruger, og heller ingen tal på engelsk. Bygget melder præcis, hvad der mangler.
+
 ### 6. Byg og ret
 
 Fra repoets rod:
@@ -235,7 +237,7 @@ Alt på Maskinatlas er under CC BY-SA 4.0 og skal kunne deles (se `CONTRIBUTING.
 2. **Ordtjek.** Kør ordtjekket på diffen mod kildeteksterne og databladenes tekst. Ingen 7 ord i træk må stå ordret i en kilde. Står 25 % eller mere af en teksts 4-ordsfølger i én kilde, så læs teksten: er den en omskrivning af kilden, så skriv den om med egne ord.
 3. **Oversættelser.** Ordtjekket fanger ikke en oversat tekst. Læs databladets beskrivende tekst, og tjek, at labels og beskrivelse er skrevet med egne ord.
 4. **Tal fra standarder.** Enkelte mål fra en standard (fx en flanges diameter) må bruges til geometrien, med kilden. Rækker af tabelværdier må ikke stå i teksterne.
-5. **Varemærker.** Noten under kilden på komponentsiden (i `src/pages/komponenter/[id].astro`) om, at producent- og produktnavne tilhører deres ejere, skal blive.
+5. **Varemærker.** Noten under kilden på komponentsiden (i `src/views/KomponentSide.astro`, på begge sprog) om, at producent- og produktnavne tilhører deres ejere, skal blive.
 
 Har du ikke kildeteksterne til ordtjekket, så commit uden at pushe, og sig til brugeren, at tjekket mangler.
 

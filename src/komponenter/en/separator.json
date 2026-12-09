@@ -1,0 +1,110 @@
+{
+  "slug": "separator",
+  "titel": "Separator",
+  "beskrivelse": "Separator for mineral oil cut open: the oil is thrown round in a bowl that turns very fast. Water and particles are thrown out towards the wall, while the cleaned oil flows inwards between the discs and is pumped out by the paring disc. The water runs out under the bowl, and the sludge collects on the wall.",
+  "kilde": {
+    "model": "MIB 303 as purifier, free-standing version",
+    "udgave": "EMD00056EN 1305",
+    "maal": [
+      "The height to the top of the funnel and to the connections, the width and depth of the frame (the dimension sketch of the free-standing version)",
+      "The diameter and height of the hood, the triangular base shape of the frame and the plates under the hood (measured on the dimension sketch)",
+      "The principle section of the purifier: inlet through the middle, disc stack, sludge space, clean oil up to the outlet and water outlet under the bowl",
+      "The leaflet's description: bowl without a lock ring, direct drive with a frequency converter, paring disc, funnel for water and water seal at start"
+    ],
+    "antaget": [
+      "The principle section has no dimensions: the bowl, the disc stack, the distributor, the level ring and the paring disc are scaled to the diameter of the hood and the height of the connections",
+      "The oil is led up into the stack through distribution holes inside the interface between oil and water, so the water outlet can lie at the bottom as in the principle section",
+      "The disc stack is drawn with fewer and thicker discs than in reality, so they can be seen",
+      "The connections face the sides as in the principle section, not forward as in the dimension sketch; the outlet sits a little below the inlet, so the channels in the housing do not cross",
+      "The motor, the bearings, the frequency converter, the water channel and the pipe of the water outlet are drawn after the usual construction",
+      "The vanes under the distributor and the ribs around its neck and over the water outlet are assumed; they hold the parts together and show that the bowl turns"
+    ],
+    "stykliste": "The principle section and the description in the leaflet; the motor and the frame after the usual construction",
+    "bilag": []
+  },
+  "grupper": {
+    "Skål": "Bowl",
+    "Hus og drev": "Housing and drive"
+  },
+  "dele": [
+    "Bowl with sludge space",
+    "Disc stack",
+    "Distributor with vanes",
+    "Sludge space",
+    "Level ring and water outlet",
+    "Paring disc",
+    "Inlet pipe and outlet pipe",
+    "Hood",
+    "Frame with water channel and water outlet",
+    "Motor with bearings (direct drive)",
+    "Frequency converter",
+    "Funnel for water",
+    "Connection housing"
+  ],
+  "labels": {
+    "se_skaal": {
+      "navn": "Bowl",
+      "def": "The bowl has solid walls and turns very fast. It is opened without a lock ring, and the wall can be taken off and cleaned while the disc stack stays in place."
+    },
+    "se_plader": {
+      "navn": "Disc stack",
+      "def": "The conical discs divide the liquid into thin layers. Particles and water have only a short distance to go before they hit a disc and slide outwards, while the lighter oil flows inwards."
+    },
+    "se_fordeler": {
+      "navn": "Distributor",
+      "def": "The oil comes in through the middle. The vanes of the distributor set it rotating and lead it out under the stack and up through the distribution holes in the discs."
+    },
+    "se_slamrum": {
+      "navn": "Sludge space",
+      "def": "The particles collect on the wall of the bowl. The space is emptied by hand at intervals, when the separator has stopped and the bowl has been opened."
+    },
+    "se_niveau": {
+      "navn": "Level ring and water outlet",
+      "def": "The water runs from the outermost part of the bowl in under the ring and out through the bottom. The radius of the outlet determines how far in the interface between oil and water lies. At start the bowl is filled with water, so a water seal forms."
+    },
+    "se_skraeller": {
+      "navn": "Paring disc",
+      "def": "The disc stands still in the rotating oil and works as a pump: the oil runs in at the edge and out through the middle, so it leaves the separator under pressure."
+    },
+    "se_indloeb": {
+      "navn": "Inlet pipe",
+      "def": "The pipe stands still and leads the oil down into the middle of the bowl. Around it the cleaned oil rises from the paring disc up to the outlet."
+    },
+    "se_haette": {
+      "navn": "Hood",
+      "def": "The hood closes around the rotating bowl and carries the connection housing with the funnel."
+    },
+    "se_ramme": {
+      "navn": "Frame and water channel",
+      "def": "The frame carries the motor. Under the bowl the water is collected in a channel and runs out through a pipe in the side."
+    },
+    "se_motor": {
+      "navn": "Motor",
+      "def": "The bowl sits directly on the motor shaft. There is neither gear nor belt, and nothing needs lubricating."
+    },
+    "se_omformer": {
+      "navn": "Frequency converter",
+      "def": "The converter controls the motor's speed and protects the separator against fluctuations in the supply voltage."
+    },
+    "se_tragt": {
+      "navn": "Funnel",
+      "def": "Water is poured into the bowl through the funnel at start, so the water seal is formed before the oil is let in."
+    },
+    "se_tilslutning": {
+      "navn": "Connections",
+      "def": "The uncleaned oil comes in on one side of the housing, and the cleaned oil goes out on the other."
+    },
+    "se_raa": {
+      "navn": "Uncleaned oil",
+      "def": "The feed pump presses the oil down through the middle. The distributor leads it out under the stack and up through the distribution holes."
+    },
+    "se_ren": {
+      "navn": "Cleaned oil",
+      "def": "The cleaned oil flows inwards between the discs, rises along the neck of the distributor and is pumped out by the paring disc."
+    },
+    "se_vand": {
+      "navn": "Water",
+      "def": "The water is heavier than the oil and is thrown out towards the wall. It runs down along the wall, in under the level ring and drips out into the channel under the bowl."
+    }
+  }
+}

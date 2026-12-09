@@ -1,19 +1,21 @@
 ---
 // Kort til én komponent i en liste (<ul class="cards komp-kort">), med et lille billede af modellen.
-import type { Komponent } from '../komponenter/typer';
+import type { LokKomponent, Lok } from '../i18n/data';
 import { komponentBillede } from '../lib/komponentBillede';
 
 interface Props {
-  k: Komponent;
+  k: LokKomponent;
+  /** Indholdet på sidens sprog (data(sprog) fra src/i18n/data.ts). */
+  d: Lok;
 }
-const { k } = Astro.props;
+const { k, d } = Astro.props;
 const billede = komponentBillede(k.id);
 ---
 <li>
   {billede && <img src={billede} alt="" width="96" height="96" loading="lazy" decoding="async" />}
   <div>
-    <h3><a href={`/komponenter/${k.id}/`}>{k.titel}</a></h3>
+    <h3><a href={d.komponentHref(k.id)}>{k.titel}</a></h3>
     <p>{k.beskrivelse}</p>
-    <p class="meta">{k.fag}</p>
+    <p class="meta">{d.fagFor(k.fag).navn}</p>
   </div>
 </li>

@@ -4,7 +4,8 @@ import 'katex/dist/katex.min.css';
 import '@fontsource-variable/bodoni-moda/opsz.css';
 import '../styles/site.css';
 import { temaScript } from '../data/tema';
-import { github, githubOffentlig, licens } from '../data/profil';
+import { github, githubOffentlig, licens, licensEn } from '../data/profil';
+import { SITENAVN, forside, sprogFor, sti, type Afsnit } from '../i18n/sprog';
 
 interface Props {
   title: string;
@@ -14,29 +15,57 @@ interface Props {
   soegbar?: boolean;
   /** 404-siden: ingen kanonisk adresse, og søgemaskiner skal ikke gemme den. */
   fejlside?: boolean;
+  /** Samme side på det andet sprog. Uden den går sprogknappen til det andet sprogs forside. */
+  andet?: string;
 }
-const { title, description = 'Rigtige tal til maskinmestre – for dig og din AI: formler, begreber, stoftabeller, 3D-modeller og AI-skills fra maskinmesterstudiet, som alle må hente og bruge.', wide = false, soegbar = true, fejlside = false } = Astro.props;
-const fullTitle = title === 'Maskinatlas' ? title : `${title} · Maskinatlas`;
+// Sproget følger adressen: alt under /en/ er engelsk.
 const path = Astro.url.pathname;
+const sprog = sprogFor(path);
+const en = sprog === 'en';
+const T = {
+  da: {
+    beskrivelse: 'Rigtige tal til maskinmestre – for dig og din AI: formler, begreber, stoftabeller, 3D-modeller og AI-skills fra maskinmesterstudiet, som alle må hente og bruge.',
+    billedAlt: 'Maskinatlas: Rigtige tal til maskinmestre, for dig og din AI',
+    tema: 'Lyst tema', temaTitel: 'Skift mellem lyst og mørkt tema', menu: 'Menu', hovedmenu: 'Hovedmenu',
+    sprogKnap: 'EN', sprogLabel: 'Read this page in English', sprogLang: 'en',
+    kontakt: 'Kontakt', statistik: 'Statistik uden cookies',
+    licensFoer: 'Indholdet må bruges og deles under', licensEfter: '(undtagen portrætfotoet og logoet), koden under MIT-licensen.',
+  },
+  en: {
+    beskrivelse: 'Real numbers for marine engineers – for you and your AI: formulas, concepts, property tables, 3D models and AI skills from the marine engineering programme, free for everyone to download and use.',
+    billedAlt: 'Machine Atlas: Real numbers for marine engineers, for you and your AI',
+    tema: 'Light theme', temaTitel: 'Switch between light and dark theme', menu: 'Menu', hovedmenu: 'Main menu',
+    sprogKnap: 'DA', sprogLabel: 'Læs siden på dansk', sprogLang: 'da',
+    kontakt: 'Contact', statistik: 'Statistics without cookies',
+    licensFoer: 'The content may be used and shared under', licensEfter: '(except the portrait photo and the logo), the code under the MIT licence.',
+  },
+}[sprog];
+const { title, description = T.beskrivelse, wide = false, soegbar = true, fejlside = false, andet = forside(en ? 'da' : 'en') } = Astro.props;
+const navn = SITENAVN[sprog];
+const fullTitle = title === navn ? title : `${title} · ${navn}`;
 const kanonisk = new URL(path, Astro.site);
+const licensLink = en ? licensEn : licens;
+// Samme side på begge sprog, så søgemaskiner viser den rigtige (hreflang). Dansk er standard (x-default).
+const daSti = en ? andet : path;
+const enSti = en ? path : andet;
 // Billedet, LinkedIn, Messenger og andre viser, når et link deles (Open Graph). Lavet ud fra forsidens overskrift.
-const delingsbillede = new URL('/img/deling.png', Astro.site);
+const delingsbillede = new URL(en ? '/img/deling-en.png' : '/img/deling.png', Astro.site);
 // Linket til kontaktformularen i sidefoden tager siden med, så en rettelse viser, hvilken side den handler om.
-const kontakt = fejlside || path === '/' || path.startsWith('/kontakt') ? '/kontakt/' : `/kontakt/?side=${encodeURIComponent(path)}`;
-const nav = [
-  { href: '/fag/', label: 'Fag' },
-  { href: '/formler/', label: 'Formler' },
-  { href: '/begreber/', label: 'Begreber' },
-  { href: '/stoftabeller/', label: 'Stoftabeller' },
-  { href: '/modeller/', label: 'Modeller' },
-  { href: '/skills/', label: 'AI', fremhaevet: true },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/om/', label: 'Om' },
-  { href: '/soeg/', label: 'Søg' },
-];
+const kontaktSti = sti(sprog, 'kontakt');
+const kontakt = fejlside || path === forside(sprog) || path.startsWith(kontaktSti) ? kontaktSti : `${kontaktSti}?side=${encodeURIComponent(path)}`;
+const punkt = (afsnit: Afsnit, label: string, fremhaevet = false) => ({ href: sti(sprog, afsnit), label, fremhaevet });
+const nav = en
+  ? [
+      punkt('fag', 'Subjects'), punkt('formler', 'Formulas'), punkt('begreber', 'Concepts'), punkt('stoftabeller', 'Property tables'),
+      punkt('modeller', 'Models'), punkt('skills', 'AI', true), punkt('blog', 'Blog'), punkt('om', 'About'), punkt('soeg', 'Search'),
+    ]
+  : [
+      punkt('fag', 'Fag'), punkt('formler', 'Formler'), punkt('begreber', 'Begreber'), punkt('stoftabeller', 'Stoftabeller'),
+      punkt('modeller', 'Modeller'), punkt('skills', 'AI', true), punkt('blog', 'Blog'), punkt('om', 'Om'), punkt('soeg', 'Søg'),
+    ];
 ---
 <!doctype html>
-<html lang="da" data-theme="dark">
+<html lang={sprog} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -44,21 +73,29 @@ const nav = [
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {fejlside ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={kanonisk} />}
+    {fejlside ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={kanonisk} />
+        <link rel="alternate" hreflang="da" href={new URL(daSti, Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL(enSti, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(daSti, Astro.site)} />
+      </>
+    )}
     <meta name="description" content={description} />
     <meta name="author" content="Claus Holgersen" />
-    <link rel="license" href={licens} />
+    <link rel="license" href={licensLink} />
     <title>{fullTitle}</title>
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Maskinatlas" />
-    <meta property="og:locale" content="da_DK" />
+    <meta property="og:site_name" content={navn} />
+    <meta property="og:locale" content={en ? 'en_GB' : 'da_DK'} />
+    <meta property="og:locale:alternate" content={en ? 'da_DK' : 'en_GB'} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     {!fejlside && <meta property="og:url" content={kanonisk} />}
     <meta property="og:image" content={delingsbillede} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Maskinatlas: Rigtige tal til maskinmestre, for dig og din AI" />
+    <meta property="og:image:alt" content={T.billedAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline set:html={temaScript} />
     <script is:inline>document.documentElement.classList.add('js');</script>
@@ -71,17 +108,18 @@ const nav = [
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">Maskinatlas</a>
+      <a class="brand" href={forside(sprog)}>{navn}</a>
       <div class="header-knapper">
-        <button class="tema-knap" type="button" aria-label="Lyst tema" aria-pressed="false" title="Skift mellem lyst og mørkt tema">
+        <a class="sprog-knap" href={andet} hreflang={T.sprogLang} lang={T.sprogLang} aria-label={T.sprogLabel} title={T.sprogLabel}>{T.sprogKnap}</a>
+        <button class="tema-knap" type="button" aria-label={T.tema} aria-pressed="false" title={T.temaTitel}>
           <svg class="ikon-maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
           <svg class="ikon-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
         </button>
-        <button class="menu-knap" type="button" aria-controls="hovedmenu" aria-expanded="false" aria-label="Menu">
+        <button class="menu-knap" type="button" aria-controls="hovedmenu" aria-expanded="false" aria-label={T.menu}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
       </div>
-      <nav id="hovedmenu" aria-label="Hovedmenu">
+      <nav id="hovedmenu" aria-label={T.hovedmenu}>
         {nav.map((item) => (
           <a href={item.href} class={item.fremhaevet ? 'fremhaevet' : undefined} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
         ))}
@@ -91,9 +129,8 @@ const nav = [
       <slot />
     </main>
     <footer class="site-footer">
-      Claus Holgersen · maskinatlas.dk · <a href={kontakt}>Kontakt</a>{githubOffentlig && <> · <a href={github}>GitHub</a></>} · <a href="/om/#statistik">Statistik uden cookies</a><br />
-      Indholdet må bruges og deles under <a href={licens} rel="license">CC BY-SA 4.0</a> (undtagen portrætfotoet og logoet),
-      koden under MIT-licensen.
+      Claus Holgersen · maskinatlas.dk · <a href={kontakt}>{T.kontakt}</a>{githubOffentlig && <> · <a href={github}>GitHub</a></>} · <a href={`${sti(sprog, 'om')}#statistik`}>{T.statistik}</a><br />
+      {T.licensFoer} <a href={licensLink} rel="license">CC BY-SA 4.0</a> {T.licensEfter}
     </footer>
     <script is:inline>
       // Knappen er en til/fra-knap for lyst tema; mørkt er standard.
@@ -104,6 +141,12 @@ const nav = [
         try { localStorage.setItem('tema', nyt); } catch (e) {}
         document.documentElement.dataset.theme = nyt;
         temaKnap.setAttribute('aria-pressed', String(nyt === 'light'));
+      });
+      // Sprogknappen tager ankeret med (fx #NPSHa): id'erne på formler og begreber er de samme på begge sprog.
+      var sprogKnap = document.querySelector('.sprog-knap');
+      sprogKnap.addEventListener('click', function () {
+        var href = sprogKnap.getAttribute('href');
+        if (location.hash && href.indexOf('#') < 0) sprogKnap.href = href + location.hash;
       });
       // Menuknappen findes kun på smalle skærme (se site.css).
       var header = document.querySelector('.site-header');

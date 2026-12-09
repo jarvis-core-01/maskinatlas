@@ -1,0 +1,109 @@
+{
+  "slug": "reduction-gear",
+  "titel": "Reduction gear",
+  "beskrivelse": "Reversing and reduction gear for a ship's engine, cut open: the input shaft drives the astern shaft through two equal gears, so it turns the opposite way. A hydraulic multi-plate clutch on each shaft decides which pinion drives the large wheel on the output shaft: ahead one way, astern the other. The large wheel gives the reduction, and a thrust bearing takes the propeller thrust.",
+  "kilde": {
+    "model": "ZF 3050 with bell housing SAE 1 (ratio 55 to 27)",
+    "udgave": "2026",
+    "maal": [
+      "Height of the casing above and below the output shaft, the width and lengths and the distance between the input and output shafts (dimensions A, B, H and L)",
+      "The flange of the bell housing (SAE 1) and the dimensions and holes of the output flange",
+      "The construction according to the description: the number and position of the shafts, the two hydraulic multi-plate clutches and the thrust bearing",
+      "The ratio is one of the data sheet's standard ratios; the numbers of teeth are chosen to give it"
+    ],
+    "antaget": [
+      "The inner shape of the casing, the module and width of the gears, the size of the reversing gears and the position of the astern shaft are assumed, so the pinions stand exactly at the shaft distance from the output wheel",
+      "The construction of the clutches (drum, plates, piston and hub), the bearings, the oil filter and the changeover valve are drawn after the usual construction",
+      "The depth of the bell housing is the data sheet's dimension for the largest bell; the flexible coupling to the engine is shown as a hub"
+    ],
+    "stykliste": "The description and the dimensions in the data sheet",
+    "bilag": []
+  },
+  "grupper": {
+    "Gear": "Gear",
+    "Udgang og styring": "Output and control"
+  },
+  "dele": [
+    "Casing of aluminium",
+    "Bell housing with coupling",
+    "Input shaft",
+    "Reversing gear",
+    "Ahead clutch",
+    "Astern clutch",
+    "Pinion",
+    "Output gear wheel",
+    "Output shaft",
+    "Thrust bearing",
+    "Output flange",
+    "Plates",
+    "Clutch piston",
+    "Oil filter",
+    "Changeover valve"
+  ],
+  "labels": {
+    "rg_hus": {
+      "navn": "Casing",
+      "def": "The aluminium casing carries the bearings and is also the oil reservoir. The bottom is the sump for the lubricating oil."
+    },
+    "rg_klokke": {
+      "navn": "Bell housing",
+      "def": "The bell housing is bolted to the engine's flywheel housing. Inside sits the flexible coupling to the flywheel."
+    },
+    "rg_ind": {
+      "navn": "Input shaft",
+      "def": "The shaft turns with the engine and carries the ahead clutch and one reversing gear."
+    },
+    "rg_vende": {
+      "navn": "Reversing gear",
+      "def": "Two equal gears make the astern shaft turn as fast as the input shaft, but the opposite way."
+    },
+    "rg_frem": {
+      "navn": "Ahead clutch",
+      "def": "When the oil pressure presses the plates together, the input shaft drives its pinion, and the ship goes ahead."
+    },
+    "rg_bak": {
+      "navn": "Astern clutch",
+      "def": "When the astern clutch is engaged, the astern shaft drives its pinion, and the propeller turns the opposite way. The clutch that is not engaged slips freely."
+    },
+    "rg_drev": {
+      "navn": "Pinion",
+      "def": "The small gear on the hub of the clutch meshes with the large wheel. The ratio between the numbers of teeth is the gear's reduction ratio."
+    },
+    "rg_hjul": {
+      "navn": "Output gear wheel",
+      "def": "The large wheel meshes with both pinions and turns more slowly than the engine with greater torque."
+    },
+    "rg_ud": {
+      "navn": "Output shaft",
+      "def": "The shaft carries the torque to the propeller shaft through the output flange."
+    },
+    "rg_tryk": {
+      "navn": "Thrust bearing",
+      "def": "The output shaft carries a thrust bearing, so the propeller's thrust, both ahead and astern, goes into the gearbox casing and not on to the engine."
+    },
+    "rg_flange": {
+      "navn": "Output flange",
+      "def": "The propeller shaft's flange is bolted on here."
+    },
+    "rg_lamel": {
+      "navn": "Plates",
+      "def": "Alternate steel plates, which follow the drum, and lined plates, which follow the hub of the pinion. Pressed together, they transmit the torque by friction."
+    },
+    "rg_stempel": {
+      "navn": "Piston",
+      "def": "Oil pressure behind the piston presses the plates together. Without pressure, springs push the piston back, and the clutch slips."
+    },
+    "rg_filter": {
+      "navn": "Oil filter",
+      "def": "The gear's own pump sends the oil through a full-flow filter and a cooler to the clutches and bearings."
+    },
+    "rg_ventil": {
+      "navn": "Changeover valve",
+      "def": "The electrically controlled valve sends the oil pressure to the ahead or astern clutch."
+    },
+    "rg_kraft": {
+      "navn": "Power path ahead",
+      "def": "Ahead, the torque goes from the input shaft through the ahead clutch to the pinion and on to the large wheel and the output shaft. The astern shaft turns along, but its clutch slips."
+    }
+  }
+}

@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import TilDinAi from '../components/TilDinAi.astro';
+import stof from '../data/studie/stof.json';
+import { data } from '../i18n/data';
+import { fmtTal, sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const vand = d.stoffer.filter((s) => s.id === 'Water');
+const koel = d.stoffer.filter((s) => s.id !== 'Water');
+const kritisk = new Map(stof.stoffer.map((s) => [s.id, s]));
+const T = en
+  ? { titel: 'Property tables', beskrivelse: 'Look up states for water and refrigerants and see them as dots in the log p-h and T-s charts. Saturation tables and a Mollier h,x chart for moist air.',
+      label: 'Thermal machinery and plants', vandOgLuft: 'Water and air', vandTekst: 'State calculator, log p-h and T-s chart and saturation table by temperature and pressure',
+      luftTekst: 'Mollier h,x chart and saturation table at 1013.25 hPa', koel: 'Refrigerants', kritisk: 'Critical point' }
+  : { titel: 'Stoftabeller', beskrivelse: 'Slå tilstande op for vand og kølemidler og se dem som prikker i log p-h- og T-s-diagrammet. Mætningstabeller og Mollier h,x-diagram for fugtig luft.',
+      label: 'Termiske maskiner og anlæg', vandOgLuft: 'Vand og luft', vandTekst: 'Tilstandsberegner, log p-h- og T-s-diagram og mætningstabel efter temperatur og tryk',
+      luftTekst: 'Mollier h,x-diagram og mætningstabel ved 1013,25 hPa', koel: 'Kølemidler', kritisk: 'Kritisk punkt' };
+---
+<Base title={T.titel} description={T.beskrivelse} andet={sti(en ? 'da' : 'en', 'stoftabeller')}>
+  <p class="label">{T.label}</p>
+  <h1>{T.titel}</h1>
+  {en ? (
+    <>
+      <p class="lead">
+        Look up a state for water or a refrigerant from two known properties, and see it as a dot in the log p-h and
+        T-s charts, for example all four points of a refrigeration cycle. With saturation tables, calculated with
+        CoolProp, and a Mollier h,x chart for moist air.
+      </p>
+      <TilDinAi hvad="tables" fil="src/data/studie/stof.json">
+        The tables are in <a href="https://github.com/jarvis-core-01/maskinatlas/blob/main/src/data/studie/stof.json">stof.json</a> on GitHub, so it can look them up instead of guessing.
+      </TilDinAi>
+    </>
+  ) : (
+    <>
+      <p class="lead">
+        Slå en tilstand op for vand eller et kølemiddel ud fra to kendte størrelser, og se den som en prik i log
+        p-h- og T-s-diagrammet, fx alle fire punkter i et kølekredsløb. Med mætningstabeller, regnet med CoolProp, og et Mollier
+        h,x-diagram for fugtig luft.
+      </p>
+      <TilDinAi hvad="tabellerne" fil="src/data/studie/stof.json">
+        Så kan den slå op i tabellen i stedet for at gætte.
+      </TilDinAi>
+    </>
+  )}
+  <h2 class="label">{T.vandOgLuft}</h2>
+  <ul class="cards to-kolonner">
+    {vand.map((s) => (
+      <li><h3><a href={sti(sprog, 'stoftabeller', s.slug)}>{s.navn}</a></h3><p>{T.vandTekst}</p></li>
+    ))}
+    <li><h3><a href={d.stofHref('fugtig-luft')}>{en ? 'Moist air' : 'Fugtig luft'}</a></h3><p>{T.luftTekst}</p></li>
+  </ul>
+  <h2 class="label">{T.koel}</h2>
+  <ul class="cards to-kolonner">
+    {koel.map((s) => {
+      const k = kritisk.get(s.id)!;
+      return (
+        <li>
+          <h3><a href={sti(sprog, 'stoftabeller', s.slug)}>{s.navn}</a></h3>
+          <p class="meta">{T.kritisk} {fmtTal(sprog, k.Tcrit - 273.15, 4)} °C / {fmtTal(sprog, k.pcrit / 1e5, 4)} bar</p>
+        </li>
+      );
+    })}
+  </ul>
+</Base>

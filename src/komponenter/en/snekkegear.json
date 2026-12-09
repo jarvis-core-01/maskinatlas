@@ -1,0 +1,96 @@
+{
+  "slug": "worm-gear",
+  "titel": "Worm gear",
+  "beskrivelse": "Worm gear with motor flange and hollow output shaft, cut open through the axis of the worm. The motor drives the worm, a screw with two threads, and the threads push the teeth of the worm wheel forward. The wheel turns one tooth for every half turn of the worm, so the speed is reduced a great deal in one stage, and the torque rises correspondingly.",
+  "kilde": {
+    "model": "VF 49 N, i = 18, P63 B5",
+    "udgave": "BR_CAT_VF-W_ATX_ENG R01",
+    "maal": [
+      "The centre distance and the dimensions of the foot version: width, length and hole spacing of the feet, height to the wheel axis, overall height and the distance from the flange to the wheel axis and to the end of the housing (the dimension drawing)",
+      "The bore and keyway of the hollow output shaft, the diameter of the motor flange and the bore of the motor shaft (the dimension drawing)",
+      "The ratios and, for the chosen ratio, the speed, the efficiency at start-up and in operation, the torque and the power (the performance table)",
+      "The oil quantity, the synthetic oil, the plugs and the seals of fluoro rubber (the sections on lubrication and construction)"
+    ],
+    "antaget": [
+      "The diameters of the worm and the wheel, the module, the tooth form and the number of threads are chosen to fit the centre distance and the ratio",
+      "The inside of the housing, the bearings, the position of the seals, the hub and the bronze rim of the wheel are assumed",
+      "The housing is drawn as a prism with a round wheel housing; the feet have no holes, and the plugs are simplified"
+    ],
+    "stykliste": "The dimension drawing and the sections on construction and lubrication in the catalogue",
+    "bilag": []
+  },
+  "grupper": {
+    "Snekkegear": "Worm gear"
+  },
+  "dele": [
+    "Housing with feet",
+    "Worm",
+    "Worm wheel",
+    "Hollow output shaft with keyway",
+    "Ball bearings",
+    "Seals",
+    "Motor flange",
+    "Plugs"
+  ],
+  "labels": {
+    "sg_hus": {
+      "navn": "Housing",
+      "def": "The housing holds the worm and the wheel at the correct centre distance and keeps the oil in. The feet and the flange are used to mount the gear."
+    },
+    "sg_snekke": {
+      "navn": "Worm",
+      "def": "The worm is a screw with two threads. For every turn, the threads push the wheel forward by two teeth."
+    },
+    "sg_hjul": {
+      "navn": "Worm wheel",
+      "def": "The teeth of the wheel mesh with the threads of the worm. The ratio is the number of teeth on the wheel divided by the number of threads on the worm."
+    },
+    "sg_hulaksel": {
+      "navn": "Hollow shaft",
+      "def": "The hollow output shaft with keyway is pushed directly over the shaft of the machine, so no coupling is needed."
+    },
+    "sg_lejer": {
+      "navn": "Bearings",
+      "def": "Ball bearings carry the worm and the hub of the wheel. The bearings of the worm also take the axial force from the mesh."
+    },
+    "sg_taetning": {
+      "navn": "Seal",
+      "def": "Sealing rings of fluoro rubber keep the oil in where the shafts leave the housing."
+    },
+    "sg_flange": {
+      "navn": "Motor flange",
+      "def": "The motor is bolted directly to the flange, and the motor shaft goes into a bore in the worm."
+    },
+    "sg_prop": {
+      "navn": "Plugs",
+      "def": "The gear is supplied filled with synthetic oil. The filler plug is replaced by a breather plug before use, and the housing also has a level plug and a drain plug."
+    },
+    "sg_glid": {
+      "navn": "Sliding",
+      "def": "The threads of the worm slide along the teeth of the wheel instead of rolling. The sliding causes heat and losses, most at a high ratio."
+    },
+    "sg_smoering": {
+      "navn": "Lubrication",
+      "def": "The oil lubricates the mesh and carries the heat out to the housing."
+    },
+    "sg_udveksling": {
+      "navn": "Gear ratio",
+      "def": "The ratio between the speed of the worm and the speed of the wheel. A worm gear gives a high ratio in one stage."
+    },
+    "sg_virkningsgrad": {
+      "navn": "Efficiency",
+      "def": "The data sheet gives the efficiency at start-up and in operation. It is lowest at start-up and falls as the ratio rises.",
+      "enhed": "%"
+    },
+    "sg_moment": {
+      "navn": "Output torque",
+      "def": "The torque that the gear may deliver on the output shaft.",
+      "enhed": "Nm"
+    },
+    "sg_akseafstand": {
+      "navn": "Centre distance",
+      "def": "The distance between the axis of the worm and the axis of the wheel. It determines the size and the name of the gear.",
+      "enhed": "mm"
+    }
+  }
+}

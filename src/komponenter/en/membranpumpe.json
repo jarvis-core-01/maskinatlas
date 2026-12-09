@@ -1,0 +1,106 @@
+{
+  "slug": "dosing-pump",
+  "titel": "Dosing pump",
+  "beskrivelse": "Diaphragm pump for dosing chemicals, shown cut open: a stepper motor pulls a diaphragm back and forth, and two ball valves make sure the liquid can only go one way. The pump doses, for example, a precipitation chemical in a wastewater treatment plant.",
+  "kilde": {
+    "model": "DDA 7.5-16",
+    "udgave": "2024-05",
+    "maal": [
+      "The length from the vent valve to the rear end of the housing, the heights of the valves and their distance to the mounting plate (A1, B, C and D)",
+      "The length and width of the mounting plate, the overhang and width of the housing and the total height",
+      "The threads of the connections",
+      "Double ball valves on the suction and pressure sides, as the data sheet states for this size with standard valves",
+      "The construction and materials from the sectional drawing and the materials list"
+    ],
+    "antaget": [
+      "The dimensions of the dosing head, the diaphragm, the flange, the gear and the motor are drawn to the proportions of the sectional drawing",
+      "The channels in the dosing head are shown with a flat back wall",
+      "The stroke of the diaphragm and the lift of the valve balls are made larger in the animation, so they can be seen",
+      "The pressure sensor, the electrical connections and the cooling element are not drawn"
+    ],
+    "stykliste": "The sectional drawing and the materials list for DDA (the positions in the Construction section)",
+    "bilag": []
+  },
+  "grupper": {
+    "Doseringshoved": "Dosing head",
+    "Drev": "Drive"
+  },
+  "dele": [
+    "Stepper motor",
+    "Suction valve with two balls and seats",
+    "Dosing head",
+    "Safety diaphragm",
+    "Diaphragm",
+    "Vent valve",
+    "Discharge valve with two balls and seats",
+    "Flange",
+    "Energy spring",
+    "Connecting rod",
+    "Gearbox",
+    "Housing",
+    "Control unit with display",
+    "Mounting plate"
+  ],
+  "labels": {
+    "dd_hoved": {
+      "navn": "Dosing head",
+      "def": "The head, made of plastic or stainless steel, is chosen according to the chemical. The chamber in front of the diaphragm is made as small as possible, so gas bubbles from, for example, chlorine do not collect and stop the dosing."
+    },
+    "dd_sug": {
+      "navn": "Suction valve",
+      "def": "A double ball valve at the bottom with two balls one after the other, so it seals reliably at the small quantities. When the diaphragm is pulled back, the balls are lifted and the liquid is drawn in; when the diaphragm pushes, they are pressed down into the seats."
+    },
+    "dd_tryk": {
+      "navn": "Discharge valve",
+      "def": "A double ball valve at the top. It opens when the diaphragm pushes and closes when the diaphragm sucks, so the liquid can only go upwards and out."
+    },
+    "dd_membran": {
+      "navn": "Diaphragm",
+      "def": "The PTFE diaphragm separates the chemical from the mechanism. It is moved back and forth and displaces the same volume in every stroke, so the dosing is accurate."
+    },
+    "dd_sikker": {
+      "navn": "Safety diaphragm",
+      "def": "An extra diaphragm behind the first. If the main diaphragm cracks, it keeps the chemical away from the drive, and the liquid runs out through a drain hole in the flange."
+    },
+    "dd_udluft": {
+      "navn": "Vent valve",
+      "def": "The valve lets air out of the head at start-up, so the pump can prime."
+    },
+    "dd_flange": {
+      "navn": "Flange",
+      "def": "The flange holds the diaphragms and has a separation chamber with a drain hole between the dosing head and the drive."
+    },
+    "dd_motor": {
+      "navn": "Stepper motor",
+      "def": "A stepper motor drives the pump. It can run the pressure stroke slowly and the suction stroke quickly, so the dosing becomes smooth, and the speed controls how much is dosed."
+    },
+    "dd_gear": {
+      "navn": "Gearbox",
+      "def": "A quiet gear reduces the speed and drives the crank."
+    },
+    "dd_plejl": {
+      "navn": "Connecting rod",
+      "def": "The connecting rod, made of glass-fibre reinforced plastic, pulls and pushes the diaphragm from the crank. The crank carries the diaphragm all the way back every stroke, so the stroke volume is the same every time."
+    },
+    "dd_fjeder": {
+      "navn": "Energy spring",
+      "def": "The spring stores energy in the suction stroke and gives it back in the pressure stroke, so the motor is loaded more evenly."
+    },
+    "dd_hus": {
+      "navn": "Housing",
+      "def": "The housing, made of glass-fibre reinforced plastic, contains the drive and the electronics. It clicks onto the mounting plate."
+    },
+    "dd_styring": {
+      "navn": "Control unit",
+      "def": "Display, keys and a click wheel for setting the dosing. The pump can also be controlled with an analogue signal or pulses from, for example, a flow meter."
+    },
+    "dd_plade": {
+      "navn": "Mounting plate",
+      "def": "The plate is screwed to the wall or a bracket, and the pump is clicked on."
+    },
+    "dd_dosering": {
+      "navn": "Dosing",
+      "def": "The flow is the stroke volume times the number of strokes. The pump changes the dosing by changing how fast the strokes come, and the pressure can be high even though the flow is small."
+    }
+  }
+}

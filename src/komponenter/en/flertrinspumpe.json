@@ -1,0 +1,124 @@
+{
+  "slug": "multistage-pump",
+  "titel": "Multistage pump",
+  "beskrivelse": "Vertical multistage pump cut open: the impellers sit one above the other on one shaft, each in its own chamber. The water goes up through the stages and down through the gap by the sleeve to the outlet, which is in line with the inlet.",
+  "kilde": {
+    "model": "CR 10-3 with DIN flanges and standard motor",
+    "udgave": "2026-05",
+    "maal": [
+      "The height from the underside of the foot to the motor flange and the height of the motor above the flange (B1 and B2 for CR 10-3)",
+      "The diameter of the motor and the distance of the terminal box from the axis (D1 and D2)",
+      "The distance between the flanges and the outer diameter, bolt circle and holes of the flanges (DIN flange DN 40)",
+      "The height of the inlet and outlet above the underside of the foot",
+      "The length and width of the foot, the spacing and size of the holes and the thickness of the foot",
+      "The stage height, calculated as the difference in B1 between CR 10-5 and CR 10-6, which have the same motor",
+      "The construction and materials of the parts from the sectional drawing and the materials list"
+    ],
+    "antaget": [
+      "The top of the foot and the heights and shape of the pump head and the motor stool are drawn from the proportions of the dimensional sketch and adapted to a pump with three stages",
+      "The diameters of the chambers, the sleeve and the shaft and the shape of the impeller are drawn from the proportions of the sectional drawing; the outer diameter of the impeller is estimated from the head per stage",
+      "The guide vanes in the chambers are shown as six curved vanes and the impeller with seven vanes",
+      "The channels in the foot are shown with a flat back wall; in the pump the channels are round and cast",
+      "The bottom bearing is shown in a holder with two spokes in the inlet, and the partitions in the chambers are carried by the guide vanes, which lie outside the section",
+      "The height and position of the terminal box are drawn from the dimensional sketch; the motor is shown from the outside"
+    ],
+    "stykliste": "The sectional drawing and the materials list for CR 1s to CR 20 (the Construction section)",
+    "bilag": []
+  },
+  "grupper": {
+    "Hus": "Housing",
+    "Trin": "Stages",
+    "Motor": "Motor"
+  },
+  "dele": [
+    "Pump head",
+    "Shaft",
+    "Impellers",
+    "Chamber",
+    "Sleeve",
+    "O-ring for the sleeve",
+    "Foot",
+    "Neck ring",
+    "Shaft seal",
+    "Bottom bearing",
+    "Tie rods"
+  ],
+  "labels": {
+    "fr_fod": {
+      "navn": "Foot",
+      "def": "The foot is cast in iron and contains both the inlet and the outlet. The inlet leads the water in under the chambers and up into the first impeller; the outlet takes the water from the gap by the sleeve. The foot is bolted to the foundation."
+    },
+    "fr_flange": {
+      "navn": "In-line flanges",
+      "def": "The inlet and outlet sit opposite each other at the same height (in-line). The pump can therefore be fitted directly into a straight pipe like a valve, and no pipe bends are needed."
+    },
+    "fr_kappe": {
+      "navn": "Sleeve",
+      "def": "A thin stainless steel tube around the chambers. It holds the pressure, and the gap between the sleeve and the chambers is the way down to the outlet."
+    },
+    "fr_stag": {
+      "navn": "Tie rods",
+      "def": "Four long bolts clamp the pump head, the sleeve and the chamber stack to the foot. When the nuts are loosened, the pump head with the motor can be lifted off, and then the sleeve and the chamber stack with the impellers."
+    },
+    "fr_oring": {
+      "navn": "O-rings",
+      "def": "An O-ring at each end of the sleeve seals against the foot and the pump head. They are made of EPDM or FKM, chosen according to the liquid and the temperature."
+    },
+    "fr_hoved": {
+      "navn": "Pump head",
+      "def": "The cast iron pump head closes the top, holds the shaft seal and carries the motor through the motor stool. Under it the water turns and runs out into the gap by the sleeve."
+    },
+    "fr_spaed": {
+      "navn": "Priming plug",
+      "def": "The pump is not self-priming. Before starting, it is filled with liquid through the plug in the pump head, and the air is let out at the same place. If the pump runs dry, the shaft seal and the bottom bearing are destroyed."
+    },
+    "fr_hjul": {
+      "navn": "Impellers",
+      "def": "The impellers are made of stainless steel and sit one above the other on the shaft. Each impeller sucks at the eye by the shaft and flings the water out against the wall of the chamber, so it gains pressure and velocity."
+    },
+    "fr_kammer": {
+      "navn": "Chamber",
+      "def": "Each chamber has guide vanes that take the water from the outer edge of the impeller and lead it in towards the centre again, to the eye of the next impeller. On the way the velocity is converted to pressure."
+    },
+    "fr_halsring": {
+      "navn": "Neck ring",
+      "def": "A PTFE ring in the chamber around the eye of the impeller. The gap must be small, so the water does not flow back from the discharge side of the impeller to the eye. If the rings are worn, the head falls."
+    },
+    "fr_aksel": {
+      "navn": "Shaft",
+      "def": "The stainless steel shaft goes from the bottom bearing up through all the impellers and the shaft seal to the coupling."
+    },
+    "fr_leje": {
+      "navn": "Bottom bearing",
+      "def": "A bearing ring of silicon carbide at the bottom guides the shaft sideways. It is lubricated by the liquid being pumped, and must therefore not run dry."
+    },
+    "fr_taet": {
+      "navn": "Shaft seal",
+      "def": "A cartridge seal, where the silicon carbide seal rings, the spring and the gaskets sit together and are replaced as one unit. It seals where the shaft goes out through the pump head."
+    },
+    "fr_stol": {
+      "navn": "Motor stool",
+      "def": "The motor stool carries the motor above the pump head. Through the openings the coupling can be seen and reached."
+    },
+    "fr_kobling": {
+      "navn": "Coupling",
+      "def": "A split coupling connects the shaft of the pump to that of the motor. The pump has no ball bearings of its own: the bearings of the motor carry the axial force from the impellers."
+    },
+    "fr_motor": {
+      "navn": "Motor",
+      "def": "A standard flange motor sits vertically above the pump. The more stages, the greater the head, and the larger the motor that is needed at the same flow."
+    },
+    "fr_klemkasse": {
+      "navn": "Terminal box",
+      "def": "This is where the supply cable is connected. The direction of rotation is checked at the first start: if the pump runs backwards, it gives only a small part of the head."
+    },
+    "fr_trin": {
+      "navn": "Stages in series",
+      "def": "An impeller with its chamber is a stage. The water goes through the stages one after the other, so the flow is the same in all of them, and the heads are added together. The number of stages appears after the hyphen in the type designation."
+    },
+    "fr_retur": {
+      "navn": "The way down through the sleeve",
+      "def": "After the last stage the water runs out over the top of the chambers and down into the gap between the chambers and the sleeve to the outlet in the foot. This is why inlet and outlet can be in line."
+    }
+  }
+}

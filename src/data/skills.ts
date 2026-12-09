@@ -108,10 +108,13 @@ const omtale: Record<string, Omtale> = {
 };
 
 // filer: skill'en har references/, scripts/ eller assets/, som teksten henviser til, og som kun er med i zip-filen.
-export type Skill = Omtale & { navn: string; antalTests: number; filer: boolean; tekst: string };
+export type Skill = Omtale & { navn: string; antalTests: number; filer: boolean; tekst: string; zip: string };
 
 // filer nedenfor tjekkes med stier i forhold til den mappe, bygget køres fra.
 if (!existsSync('skills')) throw new Error('Mappen skills/ findes ikke: byg fra repoets rod');
+
+// Uden frontmatter, så teksten kan sættes direkte ind som instruks i en anden AI.
+const udenFrontmatter = (raa: string) => raa.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n+/, '').trim();
 
 export const skills: Skill[] = Object.entries(filer)
   .map(([sti, raa]) => {
@@ -125,8 +128,49 @@ export const skills: Skill[] = Object.entries(filer)
       antalTests: tests.filter((t) => t.includes(`/skills/${navn}/evals/`)).length,
       // Bygget køres fra repoets rod, så stien er i forhold til den.
       filer: ['references', 'scripts', 'assets'].some((d) => existsSync(`skills/${navn}/${d}`)),
-      // Uden frontmatter, så teksten kan sættes direkte ind som instruks i en anden AI.
-      tekst: raa.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n+/, '').trim(),
+      tekst: udenFrontmatter(raa),
+      zip: `/skills/${navn}.zip`,
     };
   })
   .sort((a, b) => a.titel.localeCompare(b.titel, 'da'));
+
+// Den engelske udgave (/en/ai/). Studieskillene findes på engelsk i skills/en/<engelsk navn>/ og pakkes som
+// public/skills/en/<engelsk navn>.zip. Skillene til at bidrage og til 3D-modellerne arbejder i det danske repo og
+// findes kun på dansk; de vises med engelsk omtale og den danske zip-fil. Omtalen står i src/data/en/skills.json.
+// Mangler en engelsk skill eller omtale, stopper bygget.
+const enFiler = import.meta.glob<string>('../../skills/en/*/SKILL.md', { query: '?raw', import: 'default', eager: true });
+type EnOmtale = { navn: string; titel: string; kort: string; testet: string; brug?: string };
+const enOmtale = import.meta.glob<Record<string, EnOmtale>>('./en/skills.json', { import: 'default', eager: true })['./en/skills.json'] ?? {};
+let enSkills: Skill[] | null = null;
+function lavEnSkills(): Skill[] {
+  const fejl: string[] = [];
+  const liste = skills.map((s) => {
+    const o = enOmtale[s.navn];
+    if (!o?.titel || !o.kort || !o.testet) {
+      fejl.push(`src/data/en/skills.json mangler omtalen af ${s.navn}`);
+      return s;
+    }
+    const omtale = { titel: o.titel, kort: o.kort, testet: o.testet, ...(o.brug && { brug: o.brug }) };
+    if (s.slags !== 'studie') return { ...s, ...omtale, brug: o.brug };
+    const raa = enFiler[`../../skills/en/${o.navn}/SKILL.md`];
+    if (!raa) {
+      fejl.push(`skills/en/${o.navn}/SKILL.md mangler (den engelske udgave af ${s.navn})`);
+      return s;
+    }
+    if (!raa.includes(`name: ${o.navn}`)) fejl.push(`skills/en/${o.navn}/SKILL.md: name passer ikke med mappen`);
+    return {
+      ...s,
+      ...omtale,
+      brug: o.brug,
+      navn: o.navn,
+      filer: ['references', 'scripts', 'assets'].some((d) => existsSync(`skills/en/${o.navn}/${d}`)),
+      tekst: udenFrontmatter(raa),
+      zip: `/skills/en/${o.navn}.zip`,
+    };
+  });
+  if (fejl.length) throw new Error(`Den engelske udgave af AI-skillene mangler:\n  - ${fejl.join('\n  - ')}`);
+  return liste.sort((a, b) => a.titel.localeCompare(b.titel, 'en'));
+}
+
+/** Skillene på sidens sprog. */
+export const skillsFor = (sprog: 'da' | 'en'): Skill[] => (sprog === 'en' ? (enSkills ??= lavEnSkills()) : skills);

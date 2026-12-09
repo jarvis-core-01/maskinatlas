@@ -1,0 +1,82 @@
+{
+  "slug": "permanent-magnet-motor",
+  "titel": "Permanent magnet motor",
+  "beskrivelse": "Permanent magnet synchronous motor for a frequency converter, cut open. On the outside it looks like an induction motor, and the stator is the same, but the rotor has neodymium-iron-boron magnets glued on the outside and held fast by a sleeve. The rotor turns exactly with the field of the stator without slip, and the motor cannot be started directly on the mains.",
+  "kilde": {
+    "model": "IE4-PE1R 132 M4 (on K21R 132 M)",
+    "udgave": "VMUK_NS02-112-EN",
+    "maal": [
+      "The construction: the stator is from the basic series, the rotor is the turned squirrel-cage rotor with magnets glued on the outside and sleeved (the chapter on PM motors)",
+      "For frequency converter only, no classical field weakening, induced voltage proportional to speed, star connection, grey cast iron frame and data for the type (the chapter on PM motors)",
+      "Shaft height, feet and foot holes, diameter of the frame, overall length, shaft end with key and the top and size of the terminal box (the dimension table in the chapter on standard motors)"
+    ],
+    "antaget": [
+      "The dimensions of the stator, the rotor, the magnets and the sleeve, the air gap and the end windings are assumed",
+      "The bearings, the length and height of the key, the position of the terminal box lengthways and its height and the shape of the end shields are assumed",
+      "The number of fins, the fan and the fan cover are drawn as on an ordinary motor in the same series"
+    ],
+    "stykliste": "The description and the pictures of the rotor in the chapter on PM motors",
+    "bilag": []
+  },
+  "grupper": {
+    "PM-motor": "PM motor"
+  },
+  "dele": [
+    "Frame with fins and feet",
+    "Stator with winding",
+    "Rotor with magnets",
+    "Sleeve",
+    "End shields with bearings",
+    "Shaft with key",
+    "Fan and cover",
+    "Terminal box"
+  ],
+  "labels": {
+    "pm_stator": {
+      "navn": "Stator",
+      "def": "The stator is the same as in an induction motor: a lamination stack with three-phase windings. The current from the frequency converter makes a field that rotates at a speed determined by the frequency."
+    },
+    "pm_rotor": {
+      "navn": "Rotor with magnets",
+      "def": "Neodymium-iron-boron magnets sit alternately with north and south pole outwards round the rotor. They follow the field of the stator and turn exactly as fast; there is no slip and therefore almost no losses in the rotor."
+    },
+    "pm_bandage": {
+      "navn": "Sleeve",
+      "def": "A sleeve round the magnets holds them in place against the centrifugal force."
+    },
+    "pm_skjold": {
+      "navn": "End shields and bearings",
+      "def": "The end shields close the frame and carry a ball bearing at each end."
+    },
+    "pm_aksel": {
+      "navn": "Shaft with key",
+      "def": "The shaft end with the key transmits the torque to the machine. The dimensions are the same as on the standard motor in the same frame."
+    },
+    "pm_ramme": {
+      "navn": "Frame",
+      "def": "The grey cast iron frame has fins for cooling and cast feet. From the outside you cannot tell a PM motor from an induction motor."
+    },
+    "pm_ventilator": {
+      "navn": "Fan",
+      "def": "The fan on the shaft blows air along the fins. At low speed it cools poorly."
+    },
+    "pm_klemkasse": {
+      "navn": "Terminal box",
+      "def": "The terminal box sits on top. The motor is wound for star connection and must be connected to a frequency converter, not directly to the mains."
+    },
+    "pm_n": {
+      "navn": "Synchronous speed",
+      "def": "The rotor turns with the stator field: the speed per minute is sixty times the frequency divided by the number of pole pairs. The frequency converter therefore determines the speed exactly.",
+      "enhed": "rpm"
+    },
+    "pm_U": {
+      "navn": "Induced voltage",
+      "def": "The magnets induce a voltage in the stator winding that grows with the speed. The field cannot be weakened in the classical way, only a little via the current from the converter, so the voltage sets a limit to the highest speed.",
+      "enhed": "V"
+    },
+    "pm_eta": {
+      "navn": "Efficiency",
+      "def": "With no current in the rotor, the losses are small. The efficiency is high both at full load and part load, so the motor meets the high efficiency classes."
+    }
+  }
+}

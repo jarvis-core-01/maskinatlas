@@ -1,0 +1,85 @@
+{
+  "slug": "centrifugal-fan",
+  "titel": "Centrifugal fan",
+  "beskrivelse": "Radial fan with volute casing and forward-curved blades, cut open: the air is drawn in at the middle of the impeller, thrown out between the blades and collected in the volute casing, which leads it to the outlet. The motor has an external rotor and sits inside the impeller.",
+  "kilde": {
+    "model": "G2E140-AE77-01 (forward-curved blades, single inlet, with casing)",
+    "udgave": "Item no. 11113-5-9970, Change 260699 (2022-06-23)",
+    "maal": [
+      "Height and width of the casing, position of the shaft and depth of the casing (the product drawing)",
+      "The outlet flange: size, opening and the position and diameter of the holes",
+      "The diameters of the inlet and the motor plate",
+      "Size of the impeller, the materials, the direction of rotation, the motor size and the ball bearings (the technical data)"
+    ],
+    "antaget": [
+      "The shape of the volute is drawn smoothly through the outer edges of the casing on the drawing; the position of the tongue is measured on the drawing",
+      "The number, shape and width of the blades, the inner construction of the motor, the bearings and the wall thicknesses are assumed",
+      "The cable and the threaded bushings of the casing are not shown",
+      "The section removes the upper quarter on the motor side: across it the volute and the blades are seen, lengthways the motor"
+    ],
+    "stykliste": "The product drawing and the technical data (casing, impeller, motor and bearings)",
+    "bilag": []
+  },
+  "grupper": {
+    "Hus og hjul": "Casing and impeller",
+    "Motor": "Motor"
+  },
+  "dele": [
+    "Volute casing",
+    "Cutwater",
+    "Outlet with flange",
+    "Inlet",
+    "Impeller",
+    "Blades",
+    "External rotor with magnets",
+    "Stator with winding",
+    "Ball bearings",
+    "Motor plate"
+  ],
+  "labels": {
+    "cb_hus": {
+      "navn": "Volute casing",
+      "def": "The casing widens all the way round, so the air can be collected without losing speed. It converts part of the air's velocity into pressure."
+    },
+    "cb_tunge": {
+      "navn": "Cutwater",
+      "def": "The cutwater separates the air that goes out from the air that goes round once more. A small clearance to the impeller gives high pressure, but also more noise."
+    },
+    "cb_udloeb": {
+      "navn": "Outlet",
+      "def": "The outlet is a rectangular duct with a flange, to which the ductwork or the equipment is bolted."
+    },
+    "cb_indloeb": {
+      "navn": "Inlet",
+      "def": "The air is drawn in through the hole in the side and into the middle of the impeller."
+    },
+    "cb_hjul": {
+      "navn": "Impeller",
+      "def": "The impeller is of galvanised sheet steel and sits directly on the motor's rotor."
+    },
+    "cb_skovl": {
+      "navn": "Blades",
+      "def": "The blades are curved forward in the direction of rotation. This gives a lot of air from a small fan at low speed, but the efficiency is lower than with backward-curved blades."
+    },
+    "cb_rotor": {
+      "navn": "External rotor",
+      "def": "The rotor is a cup with magnets, which turns around the outside of the stator. The impeller is fixed to it."
+    },
+    "cb_stator": {
+      "navn": "Stator",
+      "def": "The stator with the windings stands still on the motor plate. The current in the windings makes the magnetic field that pulls the rotor round."
+    },
+    "cb_leje": {
+      "navn": "Ball bearings",
+      "def": "The shaft runs in two ball bearings that are lubricated for life."
+    },
+    "cb_plade": {
+      "navn": "Motor plate",
+      "def": "The motor is screwed to the plate, which closes the casing on the motor side."
+    },
+    "cb_luft": {
+      "navn": "Air flow",
+      "def": "The air gets speed and pressure in the impeller and more pressure in the volute casing, where the speed falls again. At the outlet the pressure is highest."
+    }
+  }
+}

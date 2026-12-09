@@ -1,23 +1,34 @@
 ---
 // Live-tæller for Claude Code-tokens. Tallene hentes fra /api/tokens (worker/index.ts),
-// som scripts/report-tokens.mjs på Claus' PC opdaterer én gang om dagen.
+// som scripts/report-tokens.mjs på Claus' PC opdaterer én gang om dagen. Sproget følger siden (<html lang>).
+import { sprogFor } from '../i18n/sprog';
+const T = {
+  da: {
+    titel: 'Bygget med Claude', tekst: 'brugt med Claude Code på denne side, modellerne og mine andre projekter.',
+    henter: 'Henter tal …', hvad: 'Hvad tælles med?',
+    forklaring: 'Det meste er tekst, Claude læser igen fra sin cache, når en samtale fortsætter. Det, Claude selv skriver, er en lille del.',
+    laest: 'Læst fra cache', skrevet: 'Skrevet til cache', svar: 'Svar (output)',
+  },
+  en: {
+    titel: 'Built with Claude', tekst: 'used with Claude Code on this site, the models and my other projects.',
+    henter: 'Fetching numbers …', hvad: 'What is counted?',
+    forklaring: 'Most of it is text Claude reads again from its cache when a conversation continues. What Claude writes itself is a small part.',
+    laest: 'Read from cache', skrevet: 'Written to cache', svar: 'Replies (output)',
+  },
+}[sprogFor(Astro.url.pathname)];
 ---
 <section class="token-card" aria-labelledby="token-titel">
-  <p class="label" id="token-titel">Bygget med Claude</p>
+  <p class="label" id="token-titel">{T.titel}</p>
   <p class="token-total"><span data-felt="total">–</span> <span class="token-enhed">tokens</span></p>
-  <p class="token-tekst">
-    brugt med Claude Code på denne side, modellerne og mine andre projekter.
-  </p>
-  <p class="token-meta" data-felt="meta" aria-live="polite">Henter tal …</p>
+  <p class="token-tekst">{T.tekst}</p>
+  <p class="token-meta" data-felt="meta" aria-live="polite">{T.henter}</p>
   <details class="token-detaljer">
-    <summary>Hvad tælles med?</summary>
-    <p class="token-meta">
-      Det meste er tekst, Claude læser igen fra sin cache, når en samtale fortsætter. Det, Claude selv skriver, er en lille del.
-    </p>
+    <summary>{T.hvad}</summary>
+    <p class="token-meta">{T.forklaring}</p>
     <dl class="token-opdeling">
-      <div><dt>Læst fra cache</dt><dd data-felt="cacheRead">–</dd></div>
-      <div><dt>Skrevet til cache</dt><dd data-felt="cacheWrite">–</dd></div>
-      <div><dt>Svar (output)</dt><dd data-felt="output">–</dd></div>
+      <div><dt>{T.laest}</dt><dd data-felt="cacheRead">–</dd></div>
+      <div><dt>{T.skrevet}</dt><dd data-felt="cacheWrite">–</dd></div>
+      <div><dt>{T.svar}</dt><dd data-felt="output">–</dd></div>
       <div><dt>Input</dt><dd data-felt="input">–</dd></div>
     </dl>
   </details>
@@ -26,14 +37,17 @@
 <script>
   const kort = document.querySelector<HTMLElement>('.token-card');
   if (kort) {
+    const en = document.documentElement.lang === 'en';
+    const sprog = en ? 'en-GB' : 'da-DK';
     const felt = (navn: string) => kort.querySelector<HTMLElement>(`[data-felt="${navn}"]`)!;
-    const helt = new Intl.NumberFormat('da-DK');
-    const decimal = new Intl.NumberFormat('da-DK', { maximumFractionDigits: 1 });
+    const helt = new Intl.NumberFormat(sprog);
+    const decimal = new Intl.NumberFormat(sprog, { maximumFractionDigits: 1 });
     // Intl's kompakte format skriver "t" for tusind, som er svært at læse; derfor mio./mia. i hånden.
+    const [mia, mio] = en ? ['bn', 'm'] : [' mia.', ' mio.'];
     const forkort = (n: number) =>
-      n >= 1e9 ? `${decimal.format(n / 1e9)} mia.` : n >= 1e6 ? `${decimal.format(n / 1e6)} mio.` : helt.format(n);
-    const dato = new Intl.DateTimeFormat('da-DK', { day: 'numeric', month: 'long', year: 'numeric' });
-    const tid = new Intl.DateTimeFormat('da-DK', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      n >= 1e9 ? `${decimal.format(n / 1e9)}${mia}` : n >= 1e6 ? `${decimal.format(n / 1e6)}${mio}` : helt.format(n);
+    const dato = new Intl.DateTimeFormat(sprog, { day: 'numeric', month: 'long', year: 'numeric' });
+    const tid = new Intl.DateTimeFormat(sprog, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     const roligt = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let vist = 0;
 
@@ -65,12 +79,12 @@
         for (const navn of ['cacheRead', 'cacheWrite', 'output', 'input']) {
           felt(navn).textContent = forkort(d[navn] ?? 0);
         }
-        const dele = [`${helt.format(d.messages ?? 0)} svar fra Claude`];
-        if (d.since) dele.push(`siden ${dato.format(new Date(d.since))}`);
-        if (d.updated) dele.push(`opdateret ${tid.format(new Date(d.updated))}`);
+        const dele = [`${helt.format(d.messages ?? 0)} ${en ? 'replies from Claude' : 'svar fra Claude'}`];
+        if (d.since) dele.push(`${en ? 'since' : 'siden'} ${dato.format(new Date(d.since))}`);
+        if (d.updated) dele.push(`${en ? 'updated' : 'opdateret'} ${tid.format(new Date(d.updated))}`);
         felt('meta').textContent = dele.join(' · ');
       } catch {
-        if (vist === 0) felt('meta').textContent = 'Tallene kunne ikke hentes lige nu.';
+        if (vist === 0) felt('meta').textContent = en ? 'The numbers could not be fetched right now.' : 'Tallene kunne ikke hentes lige nu.';
       }
     }
 

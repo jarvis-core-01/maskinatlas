@@ -1,0 +1,85 @@
+{
+  "slug": "vacuum-breaker",
+  "titel": "Vacuum breaker",
+  "beskrivelse": "Vacuum breaker for steam and condensate systems, cut in half. A stainless steel ball lies on a seat above the air inlet, and the system pressure in the chamber above it holds it tight. When the steam condenses and the pressure falls below atmospheric, the air lifts the ball and flows into the system, so that no vacuum forms and the condensate can drain away.",
+  "kilde": {
+    "model": "VBS21, half inch",
+    "udgave": "TI-P095-01 CMGT Issue 2",
+    "maal": [
+      "Height, hexagon width across flats, diameter, air inlet on the side, Kv value and weight (the dimensional drawing and the table)",
+      "Cover, ball, body and gasket of stainless steel (the sectional drawing and the parts list)",
+      "Vertical installation with the system connection at the bottom and high in the system, opening pressure and capacity (the installation note and the curve)"
+    ],
+    "antaget": [
+      "The bores, the chamber, the seat and the threads are drawn from the sectional drawing and the description of the function with assumed dimensions",
+      "The height of the hexagon and the height of the air inlet are measured on the dimensional drawing",
+      "The shape of the cover and the dimensions of the gasket are assumed",
+      "The size of the ball and the lift, the thread of the air inlet and the system bore are assumed",
+      "The function is taken over from the instructions for the corresponding VB14 and VB21"
+    ],
+    "stykliste": "The sectional drawing and the parts list",
+    "bilag": [
+      {
+        "udgave": "IM-P019-05 CMGT Issue 4",
+        "brugtTil": "The function in operation, cooling and vacuum, and the ground ball"
+      }
+    ]
+  },
+  "grupper": {
+    "Vakuumventil": "Vacuum breaker"
+  },
+  "dele": [
+    "Body",
+    "Cover",
+    "Ball",
+    "Gasket"
+  ],
+  "labels": {
+    "vk_hus": {
+      "navn": "Body",
+      "def": "The stainless steel body is screwed onto the piping system by the hexagon. A channel leads from the system connection up to the chamber above the ball."
+    },
+    "vk_daeksel": {
+      "navn": "Cover",
+      "def": "The cover closes the chamber at the top. When the ball is lifted, it stops against the cover."
+    },
+    "vk_kugle": {
+      "navn": "Ball",
+      "def": "The ball of hardened stainless steel is the valve itself. The system pressure above it and its own weight hold it tight on the seat."
+    },
+    "vk_saede": {
+      "navn": "Seat",
+      "def": "The seat is the edge of the air bore under the ball. The ball is ground so that it seals tightly as long as the pressure in the system is higher than that of the air."
+    },
+    "vk_pakning": {
+      "navn": "Gasket",
+      "def": "A stainless steel gasket seals between the cover and the body, so that the valve withstands steam at high temperature."
+    },
+    "vk_luft": {
+      "navn": "Air inlet",
+      "def": "The air enters from the side through a threaded connection and up under the ball."
+    },
+    "vk_system": {
+      "navn": "System connection",
+      "def": "The valve is fitted vertically with the system connection at the bottom and so high in the system that it does not fill with condensate."
+    },
+    "vk_damp": {
+      "navn": "System pressure",
+      "def": "In operation the steam fills the chamber above the ball, and the pressure presses the ball down onto the seat."
+    },
+    "vk_luftstroem": {
+      "navn": "Air in",
+      "def": "When the steam condenses, the pressure falls below atmospheric. The air lifts the ball and flows through the chamber and the channel down into the system, so that no vacuum forms."
+    },
+    "vk_dp": {
+      "navn": "Opening pressure",
+      "def": "The small pressure difference between the air and the system that is needed to lift the ball.",
+      "enhed": "mm Hg"
+    },
+    "vk_Kv": {
+      "navn": "Kv value",
+      "def": "The flow value of the valve, measured with water. How much air it admits at larger negative pressure is shown by the capacity curve in the data sheet.",
+      "enhed": "m³/h"
+    }
+  }
+}

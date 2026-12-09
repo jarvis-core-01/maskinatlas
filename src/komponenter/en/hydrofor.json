@@ -1,0 +1,107 @@
+{
+  "slug": "hydrophore-unit",
+  "titel": "Hydrophore unit",
+  "beskrivelse": "Hydrophore unit with a horizontal multistage centrifugal pump, a pressure tank with a diaphragm and a pressure switch, shown cut in half. When water is drawn off, the pressure falls until the pressure switch starts the pump; the pump fills the tank and compresses the air cushion until the pressure switch stops it again. The tank supplies water between starts, so the pump does not start too often.",
+  "kilde": {
+    "model": "CMB PT 3-37 with vertical tank",
+    "udgave": "98484486, December 2025",
+    "maal": [
+      "Overall length, foot spacing, foot width, shaft height, discharge height, overall height, bolt holes, inlet and discharge (the dimensional sketch and the table)",
+      "Pump, pressure tank and pressure switch combined in one unit, cut-in pressure, pressure band, tank size and maximum number of starts per hour, single-phase motor with built-in motor protection (the description, the motor and the operating data)",
+      "Stainless steel pump casing, impellers and shaft, plastic guide vanes, mechanical seal of carbon and ceramic and a butyl diaphragm (the list of wetted parts)"
+    ],
+    "antaget": [
+      "The pump stages, the motor, the five-way manifold, the pressure switch and the pressure gauge are drawn according to the principle",
+      "The tank diameter is taken from the overall width and its height, so that it holds its stated size; the diaphragm is drawn as a surface that follows the quantity of water, and the pre-charge pressure is set slightly below the cut-in pressure",
+      "The branches of the five-way manifold and of the discharge head are drawn without bores through the wall, and the cycle in the animation runs far faster than in reality"
+    ],
+    "stykliste": "The description, the list of wetted parts and the dimensional sketch",
+    "bilag": []
+  },
+  "grupper": {
+    "Pumpe": "Pump",
+    "Hydrofor": "Hydrophore"
+  },
+  "dele": [
+    "Pump casing with stainless steel sleeve",
+    "Impeller",
+    "Guide vanes",
+    "Mechanical seal",
+    "Motor",
+    "Pressure tank",
+    "Diaphragm",
+    "Pressure switch",
+    "Pressure gauge",
+    "Five-way manifold"
+  ],
+  "labels": {
+    "hf_pumpe": {
+      "navn": "Pump casing",
+      "def": "The pump is a horizontal multistage centrifugal pump. The water enters at the end and passes through the stages, each of which raises the pressure a little."
+    },
+    "hf_hjul": {
+      "navn": "Impeller",
+      "def": "Each stainless steel impeller throws the water outwards and gives it speed and pressure."
+    },
+    "hf_lede": {
+      "navn": "Guide vanes",
+      "def": "The plastic guide vanes lead the water from one impeller to the centre of the next and convert the speed into pressure."
+    },
+    "hf_taet": {
+      "navn": "Mechanical seal",
+      "def": "A mechanical seal of carbon against ceramic seals where the shaft passes out to the motor."
+    },
+    "hf_motor": {
+      "navn": "Motor",
+      "def": "The single-phase motor has built-in motor protection and turns the pump shaft."
+    },
+    "hf_tank": {
+      "navn": "Pressure tank",
+      "def": "The tank stores water under pressure, so that a little can be drawn off without the pump starting. This gives fewer starts and a longer life for the pump and motor."
+    },
+    "hf_membran": {
+      "navn": "Diaphragm",
+      "def": "A butyl diaphragm separates the water from the air cushion, so that the air does not dissolve in the water and disappear."
+    },
+    "hf_pressostat": {
+      "navn": "Pressure switch",
+      "def": "The pressure switch starts the pump at the cut-in pressure and stops it when the pressure has risen by one pressure band."
+    },
+    "hf_mano": {
+      "navn": "Pressure gauge",
+      "def": "The pressure gauge shows the pressure in the system, and so how close it is to starting or stopping."
+    },
+    "hf_fem": {
+      "navn": "Five-way manifold",
+      "def": "The manifold connects the pump discharge, the tank, the pressure switch, the pressure gauge and the outlet to the consumers."
+    },
+    "hf_vand": {
+      "navn": "Water path",
+      "def": "While the pump runs, the water goes through the stages, up into the tank and out to the consumers. When it is stopped, the water comes from the tank."
+    },
+    "hf_luft": {
+      "navn": "Air cushion",
+      "def": "The air above the diaphragm is compressed as the tank fills. The pressure in the air is the pressure in the whole system."
+    },
+    "hf_pind": {
+      "navn": "Cut-in pressure",
+      "def": "The pressure at which the pressure switch starts the pump.",
+      "enhed": "bar"
+    },
+    "hf_pud": {
+      "navn": "Cut-out pressure",
+      "def": "The pressure at which the pressure switch stops the pump again; the difference from the cut-in pressure is the pressure band.",
+      "enhed": "bar"
+    },
+    "hf_p0": {
+      "navn": "Pre-charge pressure",
+      "def": "The air pressure in the empty tank. It must be slightly below the cut-in pressure, otherwise there is no water in the tank when the pump starts.",
+      "enhed": "bar"
+    },
+    "hf_start": {
+      "navn": "Starts per hour",
+      "def": "The larger the tank and the pressure band, the more water can be drawn off between starts, and the fewer starts there are. The pump may start only a certain number of times per hour.",
+      "enhed": "per hour"
+    }
+  }
+}

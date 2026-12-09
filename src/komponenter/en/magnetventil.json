@@ -1,0 +1,65 @@
+{
+  "slug": "solenoid-valve",
+  "titel": "Solenoid valve",
+  "beskrivelse": "Pilot-operated solenoid valve with five ports and two positions, cut open: a spool in a bore connects the ports, a small solenoid valve controls the air that pushes the spool, and a spring returns it – shown energised, so the cylinder moves out.",
+  "kilde": {
+    "model": "VUVG-L14-M52-…-G18, in-line valve with G1/8 ports, internal pilot air",
+    "udgave": "2010/02",
+    "maal": [
+      "The width, height and length of the valve and the length of the body",
+      "The threads of the ports and their spacing at the top and bottom",
+      "The diameter, spacing and position of the mounting holes"
+    ],
+    "antaget": [
+      "The spool, the bore, the grooves, the pilot valve, the coil, the return spring and the manual override are drawn without dimensions",
+      "The spool is shown in the pushed position; the channels from the ports to the bore are drawn straight"
+    ],
+    "stykliste": "The technical data in the catalogue (pilot-operated spool, soft seal, electrical operation, manual override, internal pilot air)",
+    "bilag": []
+  },
+  "grupper": {
+    "Magnetventil": "Solenoid valve"
+  },
+  "dele": [
+    "Body",
+    "Spool",
+    "Pilot valve with coil",
+    "Return spring",
+    "Manual override",
+    "Ports"
+  ],
+  "labels": {
+    "mv_hus": {
+      "navn": "Body",
+      "def": "The aluminium body has a bore for the spool and five ports: supply, two working ports and two exhausts. The valves can be fitted singly or many side by side on a rail."
+    },
+    "mv_glider": {
+      "navn": "Spool",
+      "def": "The spool has seals that close between the grooves in the bore. When it is pushed, it changes which working port is pressurised and which one blows out, so the cylinder changes direction."
+    },
+    "mv_pilot": {
+      "navn": "Pilot valve with coil",
+      "def": "The coil is too small to move the spool itself. It opens a small pilot valve, so the compressed air from the supply pushes the spool. There must therefore be a certain minimum pressure before the valve changes over."
+    },
+    "mv_fjeder": {
+      "navn": "Return spring",
+      "def": "When the coil is released, the spring pushes the spool back. The valve therefore has a rest position, which it goes to if the power disappears."
+    },
+    "mv_noed": {
+      "navn": "Manual override",
+      "def": "A button on the pilot valve, so the valve can be changed over by hand during commissioning and fault finding, without the control system giving a signal."
+    },
+    "mv_porte": {
+      "navn": "Ports",
+      "def": "The supply is at port one, the working ports two and four go to the cylinder, and three and five are exhausts, often with silencers or flow restrictors that control the speed of the cylinder."
+    },
+    "mv_funktion": {
+      "navn": "Five ports and two positions",
+      "def": "The valve has five ports and two positions. In one, working port two is pressurised and four blows out; in the other it is the reverse. It is the usual valve for a double-acting cylinder."
+    },
+    "mv_udbl": {
+      "navn": "Exhaust and speed",
+      "def": "The air from the cylinder blows out through port three or five. A restrictor in the exhaust brakes the cylinder smoothly, because the air on that side is kept under pressure."
+    }
+  }
+}

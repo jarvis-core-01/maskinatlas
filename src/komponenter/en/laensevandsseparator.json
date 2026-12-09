@@ -1,0 +1,108 @@
+{
+  "slug": "oily-water-separator",
+  "titel": "Oily water separator",
+  "beskrivelse": "Two-stage oily water separator, cut open in the separator vessel: the pump sucks the bilge water through the vessel, where the small oil droplets are gathered in a coalescer and rise up into the oil dome. The second stage is an adsorber, which takes the rest of the oil. An oil content monitor decides whether the water goes overboard or back to the bilge water tank.",
+  "kilde": {
+    "model": "OWS-COM type 0.5",
+    "udgave": "9.2016",
+    "maal": [
+      "Height, width and depth for type 0.5 (the dimension table)",
+      "The parts and their positions according to the drawing and the item list: vessel with bolted cover, level electrode, electric heater, oil outlet, flushing outlet, flushing water inlet, pump, adsorber, oil content monitor, control cabinet, inlet and three-way valve for overboard and for the bilge water tank",
+      "Coalescer with automatic flushing, suction pump, second stage with adsorber and automatic bypass, and alarm at the limit value (the brochure's text)"
+    ],
+    "antaget": [
+      "The drawing is for information only and fits type 0.5 best; the parts are placed after it and scaled by the height, width and depth",
+      "The inside of the vessel (the shape and height of the coalescer, where the inlet opens out, the heater and the outlet at the bottom) and the piping between the parts are assumed",
+      "The order of oil discharge and flushing and the electrode with three rods are from RWO's manual for the related SKIT/S-DEB",
+      "The bypass valve at the adsorber and the sampling line to the oil content monitor are not drawn"
+    ],
+    "stykliste": "The drawing's item list",
+    "bilag": [],
+    "udgiver": "RWO Veolia (Veolia Water Technologies), downloaded from RWO's own page on ShipServ"
+  },
+  "grupper": {
+    "Første trin": "First stage",
+    "Pumpe og andet trin": "Pump and second stage"
+  },
+  "dele": [
+    "Separator vessel with bolted cover",
+    "Bilge water inlet",
+    "Electric heater",
+    "Coalescer",
+    "Oil dome",
+    "Level electrode",
+    "Oil outlet with valve",
+    "Flushing water inlet and flushing outlet",
+    "Progressive cavity pump with motor",
+    "Adsorber",
+    "Oil content monitor",
+    "Three-way valve",
+    "Control cabinet"
+  ],
+  "labels": {
+    "ls_beholder": {
+      "navn": "Separator vessel",
+      "def": "The first stage. The vessel is full of water in operation. The cover is bolted on and is taken off when the coalescer is to be changed."
+    },
+    "ls_indloeb": {
+      "navn": "Inlet",
+      "def": "The bilge water comes in above the coalescer, where the free oil can rise at once."
+    },
+    "ls_varmer": {
+      "navn": "Electric heater",
+      "def": "The heat makes the oil thinner, so the droplets rise more easily. The heater switches off while flushing."
+    },
+    "ls_coalescer": {
+      "navn": "Coalescer",
+      "def": "A very open, porous layer. The small oil droplets stick, merge into large droplets and rise, while the water continues downwards."
+    },
+    "ls_kuppel": {
+      "navn": "Oil dome",
+      "def": "At the top under the cover the water is calm, and the oil collects as a layer."
+    },
+    "ls_elektrode": {
+      "navn": "Level electrode",
+      "def": "The electrode has three rods and senses how far down the oil layer reaches. When there is enough oil, the control opens the oil outlet."
+    },
+    "ls_olieud": {
+      "navn": "Oil outlet",
+      "def": "The pump and heater stop, the valve opens, and the pressure of the flushing water forces the oil out to the waste oil tank."
+    },
+    "ls_skyl": {
+      "navn": "Flushing water",
+      "def": "After the oil outlet the coalescer is flushed backwards with clean water, which goes out through the flushing outlet on the cover."
+    },
+    "ls_pumpe": {
+      "navn": "Progressive cavity pump",
+      "def": "The pump stands after the first stage and sucks the water through. Then the pump does not break the oil up into small droplets before it has been separated."
+    },
+    "ls_adsorber": {
+      "navn": "Adsorber",
+      "def": "The second stage, with elements that bind the oil and hydrocarbons the coalescer did not get. An automatic bypass saves the elements when the water is already clean enough after the first stage."
+    },
+    "ls_omd": {
+      "navn": "Oil content monitor",
+      "def": "The monitor takes samples of the water and measures the oil in ppm (parts per million). Above the permitted limit it gives an alarm, and the three-way valve sends the water back."
+    },
+    "ls_treveje": {
+      "navn": "Three-way valve",
+      "def": "The valve sends the water overboard when it is clean enough, and otherwise back to the bilge water tank."
+    },
+    "ls_styring": {
+      "navn": "Control cabinet",
+      "def": "The control runs the pump, the heater and the valves according to the electrode and the oil content monitor."
+    },
+    "ls_laensevand": {
+      "navn": "Bilge water",
+      "def": "The pump sucks the bilge water in at the top and down through the coalescer. The pressure in the vessel is a little below the pressure in the bilge."
+    },
+    "ls_olie": {
+      "navn": "Oil",
+      "def": "The large droplets rise into the dome. At the oil outlet the flushing water forces the oil out through the valve on the cover."
+    },
+    "ls_rent": {
+      "navn": "Cleaned water",
+      "def": "The water goes from the bottom of the vessel through the pump and the adsorber to the three-way valve."
+    }
+  }
+}

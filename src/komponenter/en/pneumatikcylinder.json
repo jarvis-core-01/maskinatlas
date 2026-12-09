@@ -1,0 +1,88 @@
+{
+  "slug": "pneumatic-cylinder",
+  "titel": "Pneumatic cylinder",
+  "beskrivelse": "Double-acting compressed air cylinder to the ISO standard, cut open: piston with magnet, rod, profile tube, front and rear end caps, the adjustable end-position cushioning and the ports – and how the compressed air becomes force.",
+  "kilde": {
+    "model": "DSBC-63-…-PPVA-N3, piston diameter 63, with a stroke chosen as an example",
+    "udgave": "2013/12",
+    "maal": [
+      "Diameter of the piston and rod, the thread on the rod and the spanner size of the lock nut",
+      "Width and length of the front and rear end caps, the length of the cylinder and the trunnions at the front and rear",
+      "Size and position of the ports and position of the cushioning screws",
+      "The screws in the corners: spacing, thread and how deep they sit"
+    ],
+    "antaget": [
+      "The stroke is chosen as an example, and the piston is shown halfway out",
+      "The length of the piston, the seals, magnet and guide band, the cushioning sleeves and the pockets they run into, and the rod bearing are drawn from the sectional drawing without dimensions",
+      "The width of the profile tube and the position of the sensor slots, the rounding of the end caps and the channels from the cushioning screw are assumed",
+      "The front, narrow part of the spigot at the front and the side of the port on which the cushioning screw sits are assumed",
+      "The sensor in the slot is not part of the cylinder, but is shown to explain the magnet"
+    ],
+    "stykliste": "The sectional drawing and the materials list in the catalogue (p. 17)",
+    "bilag": []
+  },
+  "grupper": {
+    "Hus og tilslutninger": "Housing and connections",
+    "Stempel og stang": "Piston and rod"
+  },
+  "dele": [
+    "Piston rod",
+    "End cap (front and rear)",
+    "Profile tube",
+    "Screw with internal thread for mounting",
+    "Cushioning screw",
+    "Piston",
+    "Rod seal",
+    "Cushioning seal and cushioning sleeve"
+  ],
+  "labels": {
+    "pn_forstykke": {
+      "navn": "Front end cap",
+      "def": "Closes the cylinder where the rod comes out. This is where the rod bearing with the seal sits, the port on the rod side and a spigot at the front that centres the cylinder in the bracket. It is cast in aluminium."
+    },
+    "pn_bagstykke": {
+      "navn": "Rear end cap",
+      "def": "Closes the cylinder at the other end. This is where the port on the piston side sits and the other cushioning screw, which is cut away here."
+    },
+    "pn_profil": {
+      "navn": "Profile tube",
+      "def": "The tube is an extruded aluminium profile. The inside is smooth and hard (anodised), so the piston seals seal well and do not wear. The slots on the outside are for sensors that report where the piston is."
+    },
+    "pn_porte": {
+      "navn": "Air ports",
+      "def": "The compressed air goes in and out through the ports. When the port in the rear end cap is pressurised, the rod moves out, and the air in front of the piston is blown out through the port in the front end cap. The other way round, it moves in. The speed is normally set with a throttle in the exhaust."
+    },
+    "pn_daemp": {
+      "navn": "Cushioning screw",
+      "def": "The screw sets how softly the piston brakes in the end position. The further it is screwed in, the less air escapes through the channel, and the harder the air cushion brakes the piston."
+    },
+    "pn_skrue": {
+      "navn": "Screws in the corners",
+      "def": "Four screws at each end hold the end cap to the profile tube. The screws have an internal thread, so a foot, flange or other brackets can be screwed directly onto the cylinder."
+    },
+    "pn_stang": {
+      "navn": "Piston rod",
+      "def": "The rod, made of high-alloy steel, transmits the force. At the outer end is the thread with a lock nut, onto which whatever the cylinder is to move is screwed. The rod must not be bent or scratched, otherwise the rod seal is destroyed."
+    },
+    "pn_stempel": {
+      "navn": "Piston",
+      "def": "The aluminium piston divides the cylinder into two chambers. A lip seal on each side seals against the tube, so the pressure acts in both directions, and a guide band keeps the piston in the middle of the tube."
+    },
+    "pn_magnet": {
+      "navn": "Magnet and sensor",
+      "def": "There is a magnet ring in the piston. A sensor in the slot on the profile tube senses the magnet and tells the control system when the piston has reached the forward or the back position."
+    },
+    "pn_daempbos": {
+      "navn": "End-position cushioning",
+      "def": "Just before the end position, the sleeve on the rod runs into the pocket in the end cap and seals against the cushioning seal. The air then cannot escape directly to the port, only through the channel past the cushioning screw. The air cushion brakes the piston, so it does not hit the end cap hard."
+    },
+    "pn_leje": {
+      "navn": "Rod bearing and seal",
+      "def": "A bush in the front end cap guides the rod. Behind it, the rod seal keeps the air in, and on the outside a wiper scrapes dirt off the rod when it moves in."
+    },
+    "cylinder": {
+      "navn": "Cylinder force",
+      "def": "The pressure acts on the area of the piston. When the rod moves out, it acts on the whole piston; when it moves in, only on the ring around the rod, so the force is smaller. With compressed air the pressure is low, so a pneumatic cylinder gives far less force than a hydraulic one of the same diameter, but it is fast and simple."
+    }
+  }
+}

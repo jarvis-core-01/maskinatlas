@@ -1,0 +1,109 @@
+{
+  "slug": "liquid-ring-vacuum-pump",
+  "titel": "Liquid ring vacuum pump",
+  "beskrivelse": "Liquid ring vacuum pump, cut open. The impeller sits eccentrically in the casing and throws the operating liquid out into a ring along the wall. Where the ring moves away from the hub, the cells between the blades become larger and draw gas in through the suction slot of the port plate; where the ring moves in towards the hub, the cells become smaller and push the gas out through the discharge slot.",
+  "kilde": {
+    "model": "LPH 10054, single stage",
+    "udgave": "133.71145.53.01 E, 05/2015",
+    "maal": [
+      "Overall length, shaft end with key, shaft height, height to the suction flange and the discharge flange and the projection of the discharge flange (the dimension sketch)",
+      "The width and thickness of the foot and the hole spacing, and the dimensions of the flanges (the dimension sketch and the flange table)",
+      "The parts: casing, port plates, impeller, intermediate piece, shaft, shaft sleeve and stuffing box (the sectional drawing and the material table)",
+      "The impeller's diameter, width and hub, the bore of the intermediate piece and the eccentricity of the impeller (measured on the sectional drawing)",
+      "The working range for suction pressure and suction volume flow and the mode of operation (the front page of the sheet and the data sheet)"
+    ],
+    "antaget": [
+      "The interior of the end casings with suction chamber and discharge chamber, the bearing housings and the bearings are simplified; the routing of the suction pipe and the discharge pipe is drawn according to the dimension sketch with assumed bends",
+      "The legs of the pipes are set down on the simplified end casings slightly inside the leg spacing of the dimension sketch; the thickness of the flanges is assumed",
+      "The slots of the port plates, the number of blades and the thickness of the liquid ring are assumed",
+      "The connections for operating liquid, drain and pressure gauge are not drawn; the operating liquid is shown as a flow into the bottom of the end casings"
+    ],
+    "stykliste": "The sectional drawing and the material table in the sheet; bearings, pipes and feet are taken from the sectional drawing and the dimension sketch",
+    "bilag": [],
+    "udgiver": "Sterling SIHI (the sheet at the dealer Armatec)"
+  },
+  "grupper": {
+    "Pumpe": "Pump",
+    "Rør og fod": "Pipes and feet"
+  },
+  "dele": [
+    "Impeller",
+    "Intermediate piece",
+    "Port plates",
+    "End casings with suction chamber and discharge chamber",
+    "Shaft with key",
+    "Shaft sleeves and stuffing boxes",
+    "Bearings in bearing housings",
+    "Suction pipe with suction flange",
+    "Discharge pipe with discharge flange",
+    "Feet"
+  ],
+  "labels": {
+    "vp_hjul": {
+      "navn": "Impeller",
+      "def": "The wheel with straight blades sits eccentrically in the casing. It does not touch the casing, so there is no metal-to-metal contact in the working space and no lubrication."
+    },
+    "vp_hus": {
+      "navn": "Intermediate piece",
+      "def": "The round casing around the impeller. The impeller sits high in it, so the distance between hub and wall varies round the wheel."
+    },
+    "vp_ring": {
+      "navn": "Liquid ring",
+      "def": "The operating liquid is thrown out into a ring that follows the wall of the casing. The ring seals the cells and takes up the heat of compression, so compression takes place at almost constant temperature."
+    },
+    "vp_skive": {
+      "navn": "Port plate",
+      "def": "The plates on each side of the wheel have a suction slot where the cells grow and a discharge slot where they shrink. They control when each cell draws in and discharges."
+    },
+    "vp_endehus": {
+      "navn": "End casing",
+      "def": "The end casings have a suction chamber and a discharge chamber, which lead the gas from the suction pipe to the suction slot and from the discharge slot to the discharge pipe. The gas enters from both sides of the wheel."
+    },
+    "vp_aksel": {
+      "navn": "Shaft",
+      "def": "The shaft runs through the whole pump and has a free end with a key, so it can be coupled to a motor."
+    },
+    "vp_pakning": {
+      "navn": "Stuffing box",
+      "def": "The packing seals around the shaft sleeve, where the shaft leaves through the end casing."
+    },
+    "vp_leje": {
+      "navn": "Bearings",
+      "def": "The shaft is carried by a bearing at each end outside the end casings, so the bearings are not in the liquid."
+    },
+    "vp_sugeroer": {
+      "navn": "Suction pipe",
+      "def": "The pipe leads the gas from the suction flange down to both end casings."
+    },
+    "vp_trykroer": {
+      "navn": "Discharge pipe",
+      "def": "The pipe collects the gas and the entrained operating liquid from both end casings and leads it to the discharge flange. After the pump the liquid can be separated from the gas in a liquid separator."
+    },
+    "vp_fod": {
+      "navn": "Foot",
+      "def": "The pump stands on feet under the end casings and is bolted to the foundation."
+    },
+    "vp_gas_ind": {
+      "navn": "Gas being drawn in",
+      "def": "The gas is drawn in through the suction flange and split to both sides of the wheel."
+    },
+    "vp_gas_ud": {
+      "navn": "Compressed gas",
+      "def": "The gas is pushed out to the discharge pipe together with a little operating liquid."
+    },
+    "vp_vaeske": {
+      "navn": "Operating liquid",
+      "def": "Fresh operating liquid flows into the end casings and replaces the liquid that leaves with the gas."
+    },
+    "vp_p": {
+      "navn": "Suction pressure",
+      "def": "The pressure at the suction flange. The pump works from a little over a tenth of a bar up to atmospheric pressure.",
+      "enhed": "mbar"
+    },
+    "vp_V": {
+      "navn": "Suction volume flow",
+      "def": "The quantity of gas the pump draws in, measured at the suction pressure. It depends on the speed and the suction pressure.",
+      "enhed": "m³/h"
+    }
+  }
+}

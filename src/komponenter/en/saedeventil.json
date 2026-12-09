@@ -1,0 +1,109 @@
+{
+  "slug": "globe-valve",
+  "titel": "Globe valve",
+  "beskrivelse": "Bellows-sealed globe valve in angle pattern, cut open like a sectional drawing: body, seat, plug, spindle, bellows, stuffing box, bonnet and handwheel – and where the pressure drops when the valve throttles.",
+  "kilde": {
+    "model": "BOA-H, angle pattern, PN 16, EN-GJL-250, DN 125, with V-port plug",
+    "udgave": "7150.1/23-EN",
+    "maal": [
+      "The centre distance from the middle of the valve to the inlet and outlet flanges",
+      "The height from the centreline of the outlet to the top of the handwheel",
+      "The diameter of the handwheel and the neck diameter of the bonnet",
+      "The outer diameter and thickness of the flange"
+    ],
+    "antaget": [
+      "The inside of the valve (seat, plug, bellows, weld ring, stuffing box, spindle nut and the inside of the bonnet) is scaled from KSB’s sectional drawing, which applies to all sizes; the bore of the inlet and outlet is set equal to DN; the number of bolts between body and bonnet and the position of the locking device on the neck are assumed",
+      "The plug is shown partly open, so that the valve throttles"
+    ],
+    "stykliste": "The sectional drawing and the parts list in the booklet (variant EN-GJL-250 with V-port plug)",
+    "bilag": []
+  },
+  "grupper": {
+    "Ventilhus og kegle": "Valve body and plug",
+    "Overstykke og håndhjul": "Bonnet and handwheel"
+  },
+  "dele": [
+    "Valve body",
+    "Seat ring",
+    "V-port plug",
+    "Grooved pin",
+    "Spindle",
+    "Bellows",
+    "Weld ring",
+    "Gasket ring",
+    "Bonnet",
+    "Hexagon bolts",
+    "Pressure ring",
+    "Stuffing box packing",
+    "Gland ring",
+    "Gland screw",
+    "Spindle nut",
+    "Thrust bearing",
+    "Ring",
+    "Locking ring",
+    "Handwheel",
+    "Cap with travel stop",
+    "Screw plug",
+    "Plug",
+    "Hexagon socket screw (locking device)",
+    "Nut (locking device)"
+  ],
+  "labels": {
+    "ventil_hus": {
+      "navn": "Valve body",
+      "def": "The valve’s cast body in angle pattern: the liquid enters from below, flows up through the seat and out to the side. The angle pattern saves a pipe bend, and with the V-port plug the valve can be used to throttle the flow."
+    },
+    "ventil_saede": {
+      "navn": "Valve seat",
+      "def": "The replaceable seat ring of stainless steel in the valve body. The plug closes against it when the valve is closed. If the seat is scratched or eroded by liquid at high speed, the valve can no longer close tightly."
+    },
+    "ventil_kegle": {
+      "navn": "V-port plug",
+      "def": "The plug has a skirt with V-shaped openings that reaches down into the seat. The more the valve is opened, the larger the opening becomes, so that the flow can be regulated finely even at a small opening. A grooved pin holds the plug on the spindle."
+    },
+    "ventil_spindel": {
+      "navn": "Valve spindle",
+      "def": "The spindle connects the handwheel with the plug. The handwheel turns the spindle nut, and the thread screws the spindle and plug up or down."
+    },
+    "ventil_baelg": {
+      "navn": "Bellows",
+      "def": "A folded bellows of stainless steel between the plug and the bonnet. It seals the spindle completely, so that the liquid cannot seep out along it, and it follows the spindle up and down like a concertina."
+    },
+    "ventil_pakning": {
+      "navn": "Gasket ring",
+      "def": "The flat gasket between the valve body and the bonnet, which seals the joint when the bolts are tightened."
+    },
+    "ventil_overstykke": {
+      "navn": "Bonnet",
+      "def": "The lid of the valve body. It holds the bellows, the stuffing box and the spindle nut, and it can be taken off so that the plug and seat can be inspected."
+    },
+    "ventil_bolte": {
+      "navn": "Bonnet bolts",
+      "def": "Hexagon bolts that hold the bonnet on the valve body with the gasket ring in between."
+    },
+    "ventil_pakdaase": {
+      "navn": "Stuffing box",
+      "def": "Packing rings around the spindle at the top of the bonnet, with a pressure ring below and a gland ring and a gland screw above. The screw presses the rings together. The stuffing box is an extra safeguard if the bellows becomes leaky."
+    },
+    "ventil_moetrik": {
+      "navn": "Spindle nut",
+      "def": "The nut at the top of the bonnet that the handwheel sits on. It turns in a thrust bearing and is held in place by a locking ring, so that the handwheel stays at the same height while the spindle screws itself up and down."
+    },
+    "ventil_haandhjul": {
+      "navn": "Handwheel",
+      "def": "The valve is opened and closed with the handwheel. It is non-rising: it stays at the same height while the spindle and plug screw themselves up and down inside."
+    },
+    "ventil_haette": {
+      "navn": "Cap with travel stop",
+      "def": "The cap on the hub of the handwheel, with a travel stop that limits how far the valve can be opened. Under the cap sit a screw plug and a plug."
+    },
+    "ventil_laas": {
+      "navn": "Locking device",
+      "def": "A hexagon socket screw with a nut on the neck of the bonnet. KSB calls it a locking device: with it the valve can be locked in one position, so that the throttling is not changed by accident."
+    },
+    "droevling": {
+      "navn": "Pressure loss across the valve",
+      "def": "The liquid is forced through the narrow opening between the fingers of the plug and the seat. The speed rises, and after the opening the flow becomes turbulent, so that part of the pressure is lost as heat. The less the valve is open, the greater the pressure loss at the same flow. This is what is exploited when the flow from a pump is throttled."
+    }
+  }
+}

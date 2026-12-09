@@ -1,0 +1,67 @@
+---
+// Oversigten over komponenterne i 3D (src/komponenter/).
+// Skill'en, komponenterne er lavet med, står til sidst; den står også på AI-siden.
+import Base from '../layouts/Base.astro';
+import SkillKort from '../components/SkillKort.astro';
+import KomponentKort from '../components/KomponentKort.astro';
+import { skillsFor } from '../data/skills';
+import { data } from '../i18n/data';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const skills = skillsFor(sprog);
+---
+{en ? (
+  <Base title="Models" description="Components in 3D, drawn from the manufacturer's data sheet: pumps, valves, motors and much more, running directly in the browser." andet={sti('da', 'modeller')}>
+    <p class="label">Thermal machinery and plants</p>
+    <h1>Models</h1>
+    <p class="lead">
+      Components in 3D, drawn from the manufacturer's data sheet. Everything runs directly in the browser, so you can
+      rotate, zoom and see how it fits together.
+    </p>
+    <h2 class="label">Components</h2>
+    <p>
+      One component at a time, drawn from the manufacturer's data sheet, with all the parts and with concepts, units and
+      definitions placed on the model.
+    </p>
+    <ul class="cards to-kolonner komp-kort">
+      {d.komponenter.map((k) => <KomponentKort k={k} d={d} />)}
+    </ul>
+    <h2 class="label">Make a model yourself</h2>
+    <p>
+      The components above are made with Claude Code and the skill below. Download it, or copy the text. You will find
+      more skills under <a href={sti(sprog, 'skills')}>AI in your studies</a>.
+    </p>
+    <ul class="skill-liste" role="list">
+      {skills.filter((s) => s.slags === 'model').map((s) => <SkillKort s={s} />)}
+    </ul>
+  </Base>
+) : (
+  <Base title="Modeller" description="Komponenter i 3D, tegnet efter producentens datablad: pumper, ventiler, motorer og meget mere, der kører direkte i browseren." andet={sti('en', 'modeller')}>
+    <p class="label">Termiske maskiner og anlæg</p>
+    <h1>Modeller</h1>
+    <p class="lead">
+      Komponenter i 3D, tegnet efter producentens datablad. Det hele kører direkte i browseren, så du kan dreje, zoome
+      og se, hvordan det hænger sammen.
+    </p>
+    <h2 class="label">Komponenter</h2>
+    <p>
+      Én komponent ad gangen, tegnet efter producentens datablad, med alle dele og med begreber, enheder og definitioner
+      lagt på modellen.
+    </p>
+    <ul class="cards to-kolonner komp-kort">
+      {d.komponenter.map((k) => <KomponentKort k={k} d={d} />)}
+    </ul>
+    <h2 class="label">Lav selv en model</h2>
+    <p>
+      Komponenterne ovenfor er lavet med Claude Code og skill'en her. Hent den, eller kopiér teksten. Flere skills finder
+      du under <a href={sti(sprog, 'skills')}>AI i studiet</a>.
+    </p>
+    <ul class="skill-liste" role="list">
+      {skills.filter((s) => s.slags === 'model').map((s) => <SkillKort s={s} />)}
+    </ul>
+  </Base>
+)}

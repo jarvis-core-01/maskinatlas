@@ -1,0 +1,111 @@
+{
+  "slug": "cooling-tower",
+  "titel": "Cooling tower",
+  "beskrivelse": "Open counterflow cooling tower, cut open in one quarter. The hot water is pumped up through the riser to a sprinkler head, which rotates and distributes the water over the fill. The fan at the top draws air in at the bottom and up through the fill against the falling water. A small part of the water evaporates, and the rest falls cooled into the basin.",
+  "kilde": {
+    "model": "T-240",
+    "udgave": "Engineering Brochure (undated)",
+    "maal": [
+      "The height and diameter, the pipe connections for inlet, outlet, overflow, bottom drain and automatic filler, the fan's diameter, the motor's power, the air flow and the nominal water flow (the dimension table)",
+      "The foundation circle, the number of anchor bolts, the weight dry and in operation and the pump head (the foundation table)",
+      "Casing and basin of glass-fibre-reinforced plastic, air inlet with PVC louvres, fill of embossed PVC sheets, sprinkler head on a stainless steel shaft, direct-drive aluminium fan and ladder (the description and the sectional drawing)",
+      "The sound pressure at three measuring points around the tower (the sound table)"
+    ],
+    "antaget": [
+      "The heights of the basin, water level, air inlet, fill, sprinkler pipes and fan and the shape of the casing are assumed from the sectional drawing",
+      "The number of blades, sprinkler pipes and posts, the size of the motor, the feet and the position of the inlet, outlet, filler, overflow and bottom drain are assumed",
+      "The water film on the fill is not shown; the droplets are shown in the quarter that is cut away"
+    ],
+    "stykliste": "The description and the sectional drawing in the brochure",
+    "bilag": []
+  },
+  "grupper": {
+    "Tårn og bassin": "Tower and basin",
+    "Fordeling og ventilator": "Distribution and fan"
+  },
+  "dele": [
+    "Casing",
+    "Basin",
+    "Air inlet with louvres",
+    "Ladder",
+    "Automatic filler",
+    "Overflow and bottom drain",
+    "Riser",
+    "Sprinkler head with pipes",
+    "Fill",
+    "Fan",
+    "Motor"
+  ],
+  "labels": {
+    "kt_kappe": {
+      "navn": "Casing",
+      "def": "The casing of glass-fibre-reinforced plastic is round, so the wind direction does not matter for the air inlet. The panels are bolted together with stainless bolts and can be taken off for cleaning."
+    },
+    "kt_bassin": {
+      "navn": "Basin",
+      "def": "The basin of glass-fibre-reinforced plastic collects the cooled water. A large outlet pipe takes the water from the bottom out to the plant."
+    },
+    "kt_luftindtag": {
+      "navn": "Air inlet",
+      "def": "The air comes in all the way round between the basin and the casing. The PVC louvres keep out leaves and other debris and can be taken off, so you can get to the basin."
+    },
+    "kt_stige": {
+      "navn": "Ladder",
+      "def": "The ladder gives access to the fan and the sprinklers for inspection."
+    },
+    "kt_paafylder": {
+      "navn": "Automatic filler",
+      "def": "A float valve adds water when the water level in the basin falls, because some of the water has evaporated or been carried away by the air."
+    },
+    "kt_overloeb": {
+      "navn": "Overflow",
+      "def": "The overflow leads the water away if the basin becomes too full. The bottom drain is used when the basin has to be emptied and cleaned."
+    },
+    "kt_standroer": {
+      "navn": "Riser",
+      "def": "The pump forces the hot water in at the bottom and up through the riser in the middle to the sprinkler head."
+    },
+    "kt_sprinkler": {
+      "navn": "Sprinkler",
+      "def": "The sprinkler head turns on a stainless steel shaft. The pipes have closely spaced holes, so the water is sprayed out over the whole fill as they turn."
+    },
+    "kt_fyld": {
+      "navn": "Fill",
+      "def": "The fill of embossed PVC sheets in a honeycomb pattern gives a large surface. The water runs down over the sheets as a thin film, while the air flows up between them."
+    },
+    "kt_ventilator": {
+      "navn": "Fan",
+      "def": "The fan with adjustable aluminium blades sits at the top and draws the air up through the tower."
+    },
+    "kt_motor": {
+      "navn": "Motor",
+      "def": "The totally enclosed, weatherproof motor drives the fan directly without a belt."
+    },
+    "kt_varmt": {
+      "navn": "Hot water",
+      "def": "The cooling water returns hot from the plant and is pumped up to the sprinklers."
+    },
+    "kt_koldt": {
+      "navn": "Cold water",
+      "def": "The cooled water is collected in the basin and flows out to the plant again."
+    },
+    "kt_luft": {
+      "navn": "Air",
+      "def": "The air is drawn in at the bottom and flows up against the falling water, that is, counterflow. It is blown out warm and humid at the top."
+    },
+    "kt_fordamp": {
+      "navn": "Evaporation",
+      "def": "A small part of the water evaporates, and the latent heat of evaporation is taken from the rest of the water. That is why the tower can cool the water to below the temperature of the air."
+    },
+    "kt_vaad": {
+      "navn": "Wet-bulb temperature",
+      "def": "The wet-bulb temperature of the air is the lowest temperature the water can in theory be cooled to. The difference between the cold water and the wet-bulb temperature is called the approach.",
+      "enhed": "°C"
+    },
+    "kt_lyd": {
+      "navn": "Sound pressure",
+      "def": "The fan and the falling water make noise. The data sheet gives the sound pressure at three measuring points around the tower.",
+      "enhed": "dB(A)"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "slug": "chain-drive",
+  "titel": "Chain drive",
+  "beskrivelse": "Chain drive with a roller chain and two sprockets: the small sprocket on the motor shaft pulls the chain, and the large sprocket turns more slowly with greater torque. The chain is alternately inner and outer links and is cut open along the bottom, so you can see the rollers, bushes and pins.",
+  "kilde": {
+    "model": "Synergy 08B-1 (GY08B1) with sprockets 08B1/17T and T08B1/38T",
+    "udgave": "REN1/ENG/01.26",
+    "maal": [
+      "Chain pitch, inner width, roller diameter, plate height and thickness, pin diameter and overall width, and the breaking strength (the Synergy table, dimensions A to H)",
+      "The chain links: inner link, outer link and connecting link with spring clip (the drawings of the chain links)",
+      "The sprockets' pitch diameter, outside diameter, hub, hub length and tooth width (the tables of sprockets with pilot bore and with taper bush)",
+      "The taper bush's size and bores (the table of taper bushes)"
+    ],
+    "antaget": [
+      "The centre distance is chosen so that the chain has an even number of links; the rollers lie on a circle slightly inside the pitch circle, where the arc length between the tooth gaps is one pitch, while the tooth gaps lie on the pitch circle",
+      "The tooth form is drawn with a tooth gap radius according to the standard for roller chains; the shape of the plates, the diameter of the bush, the shape of the spring clip, the shafts, the outer dimensions of the taper bush and its screws are assumed",
+      "The chain is cut open along the bottom without cut faces, so the roller, bush and pin are seen as tubes inside each other"
+    ],
+    "stykliste": "The catalogue: the chain table, the drawings of the chain links and the tables of sprockets and taper bushes",
+    "bilag": []
+  },
+  "grupper": {
+    "Kæde": "Chain",
+    "Kædehjul": "Sprockets"
+  },
+  "dele": [
+    "Rollers",
+    "Bushes",
+    "Pins",
+    "Inner plates",
+    "Outer plates",
+    "Connecting link with spring clip",
+    "Driving sprocket with pilot bore",
+    "Driven sprocket",
+    "Taper bush",
+    "Shafts"
+  ],
+  "labels": {
+    "kd_rulle": {
+      "navn": "Roller",
+      "def": "The roller turns freely on the bush and rolls into the tooth gap when the chain runs onto the sprocket."
+    },
+    "kd_boesning": {
+      "navn": "Bush",
+      "def": "The bush is fixed in the inner plates. The pin turns in it every time the link bends round a sprocket. Wear between pin and bush makes the chain longer, and this is measured with a chain wear gauge."
+    },
+    "kd_bolt": {
+      "navn": "Pin",
+      "def": "The pin is fixed in the outer plates and joins an outer link to the next inner link."
+    },
+    "kd_indlask": {
+      "navn": "Inner plate",
+      "def": "Two inner plates hold the bushes with the rollers and form an inner link."
+    },
+    "kd_udlask": {
+      "navn": "Outer plate",
+      "def": "Two outer plates hold the pins and form an outer link. The chain is alternately inner and outer links, so it must have an even number of links."
+    },
+    "kd_samleled": {
+      "navn": "Connecting link",
+      "def": "The chain is closed with a connecting link, where the outer plate is held by a spring clip. For fast or heavily loaded drives a riveted link is used instead."
+    },
+    "kd_lille": {
+      "navn": "Driving sprocket",
+      "def": "The small sprocket sits on the motor shaft and pulls the chain. The hub has a pilot bore and is bored out to suit the shaft."
+    },
+    "kd_stor": {
+      "navn": "Driven sprocket",
+      "def": "The large sprocket turns more slowly than the small one and with greater torque."
+    },
+    "kd_tand": {
+      "navn": "Tooth and tooth gap",
+      "def": "The roller lies at the bottom of the tooth gap. The tooth is slightly narrower than the distance between the inner plates, so it can go in between them."
+    },
+    "kd_taper": {
+      "navn": "Taper bush",
+      "def": "The tapered bush is drawn into the hub with screws and clamps the sprocket to the shaft."
+    },
+    "kd_aksel": {
+      "navn": "Shafts",
+      "def": "The motor shaft drives the small sprocket, and the large sprocket sits on the driven shaft."
+    },
+    "kd_traek": {
+      "navn": "Tight side",
+      "def": "The side that runs onto the driving sprocket is taut and transmits the force.",
+      "enhed": "N"
+    },
+    "kd_slap": {
+      "navn": "Slack side",
+      "def": "The side that runs off the driving sprocket carries almost no force and may hang a little slack.",
+      "enhed": "N"
+    },
+    "kd_i": {
+      "navn": "Gear ratio",
+      "def": "The number of teeth on the large sprocket divided by that on the small one. The speed is divided by the ratio and the torque is multiplied by it, ignoring losses."
+    },
+    "kd_v": {
+      "navn": "Chain speed",
+      "def": "The chain moves one pitch for every tooth that passes: pitch times number of teeth times speed of rotation.",
+      "enhed": "m/s"
+    },
+    "kd_poly": {
+      "navn": "Polygon effect",
+      "def": "The chain lies as a polygon on the sprocket, so the speed of the chain varies slightly with each tooth. The more teeth on the small sprocket, the smaller the variation."
+    },
+    "kd_brud": {
+      "navn": "Breaking strength",
+      "def": "The smallest force at which the chain breaks. The force in the tight side must be kept well below it.",
+      "enhed": "N"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "plate-heat-exchanger",
+  "titel": "Plate heat exchanger",
+  "beskrivelse": "Plate heat exchanger cut open: a pack of thin plates clamped together between a frame plate and a pressure plate, where the hot and the cold medium flow in every second channel, in opposite directions.",
+  "kilde": {
+    "model": "T6 with plate pack, ports with pipe stubs DN50 PN16",
+    "udgave": "2026",
+    "maal": [
+      "The width of the frame plate, the overall height and the height of the foot",
+      "The distance between the ports and the size of the ports",
+      "The length, which depends on the plate pack"
+    ],
+    "antaget": [
+      "The number of plates, their spacing and thickness are assumed, and the plates are drawn smooth without embossing",
+      "The gaskets, the number and position of the bolts, the carrying bar, the guide bar and the end support are drawn from the dimensional drawing without dimensions"
+    ],
+    "stykliste": "The dimensional drawing and the materials list in the product sheet (plates, gaskets, frame plate and pressure plate)",
+    "bilag": []
+  },
+  "grupper": {
+    "Pladevarmeveksler": "Plate heat exchanger"
+  },
+  "dele": [
+    "Frame plate",
+    "Pressure plate",
+    "Heat transfer plates",
+    "Gaskets",
+    "Tie bolts",
+    "Carrying bar and guide bar"
+  ],
+  "labels": {
+    "pv_ramme": {
+      "navn": "Frame plate",
+      "def": "The fixed plate with the four ports. The pipes are connected only to it, so the exchanger can be opened without touching the pipes."
+    },
+    "pv_tryk": {
+      "navn": "Pressure plate",
+      "def": "The loose plate at the other end. It can be pushed back along the carrying bar when the plates have to come out and be cleaned."
+    },
+    "pv_plader": {
+      "navn": "Plates",
+      "def": "Thin plates of stainless steel or titanium with an embossed pattern. The pattern creates eddies and a large area, so the heat passes well through, and keeps the plates apart."
+    },
+    "pv_pakning": {
+      "navn": "Gaskets",
+      "def": "The rubber gaskets sit around each plate and around two of the holes. Each channel is therefore connected to only two of the ports, and the two media flow in every second channel. A leaking gasket is seen as drips at the edges of the plates."
+    },
+    "pv_bolte": {
+      "navn": "Tie bolts",
+      "def": "The bolts press the plate pack together, so the gaskets seal. The pack is tightened to a certain dimension; if it is tightened too hard, the plates are ruined."
+    },
+    "pv_staenger": {
+      "navn": "Carrying bar and guide bar",
+      "def": "The plates hang from the carrying bar at the top and are guided by the bar at the bottom. The end support carries the bars at the other end."
+    },
+    "pv_porte": {
+      "navn": "Ports",
+      "def": "One medium comes in at one upper port and out at the lower one on the same side; the other medium goes the other way on the other side."
+    },
+    "pv_modstroem": {
+      "navn": "Counterflow",
+      "def": "The two media flow in opposite directions. The cold medium can then be heated to almost the inlet temperature of the hot medium, and the exchanger can be smaller than with parallel flow."
+    },
+    "pv_areal": {
+      "navn": "More plates give more area",
+      "def": "The heat transfer depends on the area. If the exchanger is too small, more plates can be added, as long as the bars are long enough."
+    }
+  }
+}

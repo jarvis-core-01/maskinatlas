@@ -1,0 +1,97 @@
+{
+  "slug": "belt-drive",
+  "titel": "Belt drive",
+  "beskrivelse": "Belt drive with two narrow V-belts: a small pulley on the motor drives a pulley twice the size, which therefore turns at half the speed with twice the torque. The V-belts wedge themselves into the grooves, so the friction becomes large. The small pulley is cut open, so the belts can be seen in the grooves.",
+  "kilde": {
+    "titel": "V-belt pulleys for Taper Bushes",
+    "model": "SPA 62.0125.02 and 52.0250.02",
+    "udgave": "2007",
+    "maal": [
+      "Datum diameter, outside diameter, width, hub length, inner diameter of the rim, diameter and projection of the hub and the size of the bushes for the two pulleys (the tables)",
+      "The groove angle, datum width, depth, height above the datum line, spacing between the grooves and to the edge (the specifications)",
+      "Solid pulley and pulley with angled arms (the drawings of the pulley types and the description)"
+    ],
+    "antaget": [
+      "The centre distance is chosen so the belt gets a standard length; the cross-section of the belt is drawn according to the standard for narrow V-belts",
+      "The flanks of the belt are drawn at the angle of the groove",
+      "The outer dimensions of the taper bushes, the hub and disc of the small pulley, the cross-section of the arms, the shafts, the motor, the bearing bracket and the rails are assumed"
+    ],
+    "stykliste": "The catalogue's tables and drawings",
+    "bilag": [],
+    "udgiver": "SIT (BIRN pulleys, catalogue at Sumitomo Drive Technologies)"
+  },
+  "grupper": {
+    "Remtræk": "Belt drive"
+  },
+  "dele": [
+    "Small pulley",
+    "Large pulley with angled arms",
+    "V-belts",
+    "Taper bushes",
+    "Motor",
+    "Bearing bracket with shaft",
+    "Tensioning rails"
+  ],
+  "labels": {
+    "re_lille": {
+      "navn": "Small pulley",
+      "def": "The pulley on the motor drives the belts. The smaller it is compared with the large pulley, the more the speed is reduced."
+    },
+    "re_stor": {
+      "navn": "Large pulley",
+      "def": "The driven pulley turns more slowly, but with more torque. The angled arms make the pulley light and reduce the stresses in the casting."
+    },
+    "re_spor": {
+      "navn": "V-groove",
+      "def": "The belt bears on the sides of the groove and not on the bottom. The wedge effect presses the sides hard against the belt, so the friction becomes several times greater than on a flat belt."
+    },
+    "re_rem": {
+      "navn": "V-belt",
+      "def": "Narrow V-belts have tension cords that take the pull, in a rubber body with a wedge-shaped cross-section. Several belts side by side share the force."
+    },
+    "re_boesning": {
+      "navn": "Taper bush",
+      "def": "A tapered bush is tightened into the hub of the pulley with screws, so the pulley sits fast and centred on the shaft without a fit."
+    },
+    "re_motor": {
+      "navn": "Motor",
+      "def": "The motor drives the small pulley."
+    },
+    "re_leje": {
+      "navn": "Bearing bracket",
+      "def": "The bearing takes the belt pull, which pulls the shaft towards the motor."
+    },
+    "re_skinne": {
+      "navn": "Tensioning rails",
+      "def": "The motor stands on rails, so it can be pushed away from the other pulley and the belts tightened."
+    },
+    "re_traek": {
+      "navn": "Tight side",
+      "def": "The side that runs onto the driving pulley is the tightest. The difference between the forces in the two sides is the force that is transmitted.",
+      "enhed": "N"
+    },
+    "re_slap": {
+      "navn": "Slack side",
+      "def": "The side that runs off the driving pulley is the slackest. It must not become completely slack, otherwise the belt slips.",
+      "enhed": "N"
+    },
+    "re_i": {
+      "navn": "Speed ratio",
+      "def": "The diameter of the large pulley divided by that of the small one. The speed is divided by the ratio, and the torque is multiplied by it, if losses are disregarded."
+    },
+    "re_v": {
+      "navn": "Belt speed",
+      "def": "The speed of the belt is the same over both pulleys: the datum diameter times π times the speed of rotation.",
+      "enhed": "m/s"
+    },
+    "re_beta": {
+      "navn": "Angle of wrap",
+      "def": "The angle of the small pulley that the belt bears on. The larger the angle, the greater the ratio between the forces in the two sides the belt can hold without slipping."
+    },
+    "re_P": {
+      "navn": "Power",
+      "def": "The difference between the forces in the tight and the slack side times the belt speed.",
+      "enhed": "kW"
+    }
+  }
+}

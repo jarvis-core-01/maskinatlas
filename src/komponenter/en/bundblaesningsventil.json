@@ -1,0 +1,94 @@
+{
+  "slug": "bottom-blowdown-valve",
+  "titel": "Bottom blowdown valve",
+  "beskrivelse": "Bottom blowdown valve for the bottom of a steam boiler, cut open. It opens with air on the diaphragm in short bursts, so sludge and sediment are flushed out with the boiler water, and a spring closes it again. The boiler water comes in over the plug, so the pressure helps to hold it closed. With the lever it can also be opened by hand.",
+  "kilde": {
+    "model": "BBV43 PWSUSS DN25 PN40 PN/M",
+    "udgave": "TI-P405-51 EMM Issue 6",
+    "maal": [
+      "The face-to-face length, the height to the yoke, the height with actuator, the diameter of the actuator and the height and reach of the lever (the dimension sketch and the table)",
+      "The seat diameter and the Kvs value (the table)",
+      "Parts one to forty: body, plug, seat, seat gasket, seat retainer, cover, gasket, cover gasket, studs and nuts, clamping nut, gland nut, wiper ring, yoke, closing plate, upper housing, diaphragm, diaphragm plate, spindle, lever, spring, spring guide, coupling, shaft and roller (the parts list and the sectional drawing)",
+      "The minimum air pressure at the differential pressure, the pressure and temperature limits, and that the spring closes the valve and the pressure helps with it (the tables and the description)"
+    ],
+    "antaget": [
+      "The passages of the body, the partition wall and the wall thicknesses are drawn according to the proportions of the sectional drawing",
+      "The flanges are drawn according to the standard for the pressure class; the interior dimensions of the cover, the yoke and the actuator and the lift of the plug are assumed",
+      "The control air is shown in a chamber below the diaphragm, and the diaphragm is shown flat; the lever stands still in the animation, and the valve is opened with air in short bursts"
+    ],
+    "stykliste": "The parts list and the sectional drawing in the technical information",
+    "bilag": []
+  },
+  "grupper": {
+    "Ventil": "Valve",
+    "Aktuator": "Actuator"
+  },
+  "dele": [
+    "Body with flanges",
+    "Plug with spindle",
+    "Seat with seat gasket and seat retainer",
+    "Cover with cover gasket, studs and nuts",
+    "Packing with gland nut and wiper ring",
+    "Yoke with clamping nut",
+    "Diaphragm with diaphragm plate, closing plate and upper housing",
+    "Spring with spring guide",
+    "Spindle with coupling",
+    "Lever with shaft and roller"
+  ],
+  "labels": {
+    "bb_hus": {
+      "navn": "Valve body",
+      "def": "The body has a partition wall with the seat. The boiler water flows from the inlet over the seat, down through it and out under the partition wall to the outlet."
+    },
+    "bb_kegle": {
+      "navn": "Plug",
+      "def": "The plug of stainless steel with stellite closes against the seat. The pressure above the plug helps to hold the valve closed."
+    },
+    "bb_saede": {
+      "navn": "Seat",
+      "def": "The seat with stellite is held in place by the seat retainer and sealed with a graphite gasket, so it can be replaced."
+    },
+    "bb_daeksel": {
+      "navn": "Cover",
+      "def": "The cover is bolted to the body with a graphite gasket and carries the stuffing box and the yoke."
+    },
+    "bb_pakdaase": {
+      "navn": "Stuffing box",
+      "def": "The packing around the spindle is self-adjusting and keeps itself clean. The wiper ring scrapes sludge off the spindle."
+    },
+    "bb_aag": {
+      "navn": "Yoke",
+      "def": "The yoke holds the actuator above the valve and is clamped in place with the clamping nut."
+    },
+    "bb_membran": {
+      "navn": "Diaphragm",
+      "def": "When the control air comes in under the diaphragm, it lifts the diaphragm plate and the spindle, and the valve opens."
+    },
+    "bb_fjeder": {
+      "navn": "Spring",
+      "def": "The spring closes the valve when the air is released, also in the event of a power failure."
+    },
+    "bb_spindel": {
+      "navn": "Spindle and coupling",
+      "def": "The actuator's spindle is coupled to the valve spindle, so the plug follows the diaphragm."
+    },
+    "bb_haandtag": {
+      "navn": "Lever",
+      "def": "With the lever a roller lifts the coupling, so the valve can be opened by hand. The manual version has only the lever and can later be fitted with an actuator."
+    },
+    "bb_vand": {
+      "navn": "Boiler water with sludge",
+      "def": "In bottom blowdown the boiler water flushes sludge and sediment out from the bottom of the boiler. A control system can open the valve in short, fixed bursts, so no more is blown out than necessary."
+    },
+    "bb_kvs": {
+      "navn": "Kvs value",
+      "def": "The quantity of water through the fully open valve at a pressure loss of one bar. The capacity rises with the square root of the pressure across the valve.",
+      "enhed": "m³/h"
+    },
+    "bb_dp": {
+      "navn": "Differential pressure",
+      "def": "The pressure across the valve. The greater the differential pressure, the higher the air pressure the diaphragm needs to open against the spring and the pressure.",
+      "enhed": "bar"
+    }
+  }
+}

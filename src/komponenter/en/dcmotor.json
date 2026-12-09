@@ -1,0 +1,99 @@
+{
+  "slug": "dc-motor",
+  "titel": "DC motor",
+  "beskrivelse": "DC motor cut open: the field windings on the main poles make the magnetic field, and the current in the armature winding goes in and out through carbon brushes on the commutator, which reverses the current in each coil as it passes an interpole. The armature and the commutator rotate.",
+  "kilde": {
+    "model": "DMI 180B, four poles with interpoles, without compensation winding",
+    "udgave": "01-2011",
+    "maal": [
+      "Shaft height, length from the shaft end to the N-end, length of the shaft end and the position of the foot holes (the dimension sketch)",
+      "The feet and the cross spacing of the foot holes, the square frame and the height and length of the terminal box",
+      "Diameter of the shaft end and the width and length of the key",
+      "The construction: laminated frame with main poles and interpoles, no compensation winding, laminated armature, commutator at the N-end, brush rocker on an insulated ring with spring-loaded pressure fingers and cast iron end shields"
+    ],
+    "antaget": [
+      "The catalogue has no section with dimensions: the shape of the poles, the diameter and slots of the armature, the windings, the commutator and the brush holders are drawn after the usual construction of a four-pole DC machine",
+      "The main poles sit in the corners of the frame and the interpoles midway between; the brushes stand opposite the main poles",
+      "The mounted fan and the shaft encoder at the N-end are not drawn",
+      "The bearings are drawn as ball bearings at both ends"
+    ],
+    "stykliste": "The catalogue's description of the construction; the parts after the usual construction",
+    "bilag": []
+  },
+  "grupper": {
+    "Stator og anker": "Stator and armature",
+    "Hus og tilslutning": "Housing and connection"
+  },
+  "dele": [
+    "Frame (yoke) of laminated steel",
+    "Main poles with field winding",
+    "Interpoles with winding",
+    "Armature with winding",
+    "Commutator",
+    "Brushes and brush holders",
+    "Brush rocker on insulated ring",
+    "Shaft with key",
+    "Bearings and end shields",
+    "Terminal box",
+    "Air gaps",
+    "Feet"
+  ],
+  "labels": {
+    "dc_aag": {
+      "navn": "Yoke",
+      "def": "The square frame is made of laminated steel like the poles, so the magnetic field can follow rapid changes in the current from the converter."
+    },
+    "dc_hovedpol": {
+      "navn": "Main pole",
+      "def": "The field winding around the main pole makes the motor's magnetic field. If the field is weakened, the speed rises; this is called field weakening."
+    },
+    "dc_vendepol": {
+      "navn": "Interpole",
+      "def": "The narrow pole between the main poles has a winding in series with the armature. It helps the current to reverse in the coil under the brush, so there is no sparking."
+    },
+    "dc_anker": {
+      "navn": "Armature",
+      "def": "The armature is a stack of laminations with the winding laid in slots. The current in the winding and the field from the main poles give the torque."
+    },
+    "dc_kommutator": {
+      "navn": "Commutator",
+      "def": "Copper segments insulated from each other. Each segment is connected to the armature winding, and the commutator reverses the current in the coils, so the torque always acts the same way."
+    },
+    "dc_boerster": {
+      "navn": "Brushes",
+      "def": "The carbon brushes carry the current to the commutator and are pressed against it by spring fingers. They wear and must be inspected and replaced."
+    },
+    "dc_bro": {
+      "navn": "Brush rocker",
+      "def": "The brush holders sit on a ring of glass-fibre-reinforced plastic, which insulates them from the end shield. The ring can be turned when the brushes are to be changed."
+    },
+    "dc_aksel": {
+      "navn": "Shaft",
+      "def": "The armature stack is pressed onto the shaft. The shaft end at the drive end has a key for the coupling."
+    },
+    "dc_lejer": {
+      "navn": "Bearings",
+      "def": "One bearing in each cast iron end shield. The shields keep the armature centred, so the air gap is the same all the way round."
+    },
+    "dc_klemkasse": {
+      "navn": "Terminal box",
+      "def": "Here the armature circuit and the field circuit are connected separately. The armature current normally comes from a thyristor or transistor converter."
+    },
+    "dc_luft": {
+      "navn": "Air gaps",
+      "def": "The cooling air is blown in at the top at the N-end, goes through the motor and the ducts in the armature and out through the openings at the D-end."
+    },
+    "dc_fod": {
+      "navn": "Feet",
+      "def": "The motor is bolted to the foundation through the holes in the feet and aligned with the machine it drives."
+    },
+    "dc_ankerstroem": {
+      "navn": "Armature current",
+      "def": "The current goes from the terminal box to one brush, through the armature winding and out at the next brush. The torque is proportional to the armature current times the field."
+    },
+    "dc_feltstroem": {
+      "navn": "Field current",
+      "def": "The field windings get their own current. The speed is controlled with the armature voltage up to the rated speed, and above that with field weakening."
+    }
+  }
+}

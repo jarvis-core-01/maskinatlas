@@ -1,0 +1,70 @@
+{
+  "slug": "compressed-air-receiver",
+  "titel": "Compressed air receiver",
+  "beskrivelse": "Vertical compressed air receiver cut open: shell and domed ends, inlet and outlet, branch for the safety valve and pressure gauge and the drain at the bottom, where the condensate collects.",
+  "kilde": {
+    "model": "VT 500, 11 bar, painted",
+    "udgave": "11/2023",
+    "maal": [
+      "Diameter and overall height of the receiver",
+      "The heights of the drain, inlet, outlet and the instrument branches",
+      "The sizes of the branches"
+    ],
+    "antaget": [
+      "The wall thickness, the shape and depth of the ends and the legs are assumed",
+      "The instrument branches are at the front on the drawing, but are shown at the back so they are not cut away; the pressure gauge and the cock in the drain are drawn as examples"
+    ],
+    "stykliste": "The drawing and the list of branches in the sheet (drain, inlet, outlet, safety valve, instruments)",
+    "bilag": []
+  },
+  "grupper": {
+    "Beholder": "Receiver"
+  },
+  "dele": [
+    "Shell",
+    "Ends",
+    "Inlet",
+    "Outlet",
+    "Safety valve branch",
+    "Instrument branches",
+    "Drain"
+  ],
+  "labels": {
+    "tb_kappe": {
+      "navn": "Shell",
+      "def": "The steel shell is welded together and pressure tested. The receiver is a pressure vessel and must be inspected; internal rust from condensate is the greatest danger."
+    },
+    "tb_bund": {
+      "navn": "Domed ends",
+      "def": "The ends are domed, because a curved surface withstands the pressure with thinner material than a flat plate."
+    },
+    "tb_ind": {
+      "navn": "Inlet",
+      "def": "The air from the compressor comes in at the bottom. Here the velocity falls, so water and oil can drop out and collect at the bottom."
+    },
+    "tb_ud": {
+      "navn": "Outlet",
+      "def": "The air is taken out at the top, far from the condensate at the bottom, and goes on to the dryer and filters."
+    },
+    "tb_sikker": {
+      "navn": "Safety valve",
+      "def": "At the top is the branch for the safety valve. It opens if the pressure reaches the maximum allowed, e.g. if the pressure switch of the compressor fails. It must never be blocked."
+    },
+    "tb_maaler": {
+      "navn": "Pressure gauge and pressure switch",
+      "def": "The branches for instruments are used for the pressure gauge and for the pressure switch, which starts and stops the compressor between two pressures."
+    },
+    "tb_afloeb": {
+      "navn": "Drain",
+      "def": "The condensate collects at the bottom and must be drained regularly, with a cock or an automatic drain trap. The water contains oil and must be treated before it is discharged."
+    },
+    "tb_ben": {
+      "navn": "Legs",
+      "def": "The receiver stands on welded legs that are bolted to the floor."
+    },
+    "tb_buffer": {
+      "navn": "Buffer",
+      "def": "The receiver evens out the difference between what the compressor delivers and what the plant uses. A large receiver gives fewer starts and stops of the compressor and a more stable pressure."
+    }
+  }
+}

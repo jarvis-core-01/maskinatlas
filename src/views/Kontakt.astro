@@ -1,0 +1,115 @@
+---
+// Kontakt: en formular, der sender en besked til Claus. Workeren (worker/index.ts, POST /api/kontakt) sender den som
+// mail. Linket i sidefoden sætter ?side=/sti/, så beskeden viser, hvilken side man kom fra (nyttigt ved rettelser).
+// Den engelske side sender til /api/kontakt?sprog=en, så workerens fejltekster kommer på engelsk.
+import Base from '../layouts/Base.astro';
+import { linkedin } from '../data/profil';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const T = en
+  ? {
+      titel: 'Contact', beskrivelse: 'Write to Claus Holgersen: questions, corrections or just a hello.',
+      lead: 'Do you have a question, have you found an error in a formula or an explanation, or do you just want to get in touch? Write here, and I get the message by email.',
+      kom: 'You came from the page', kommerMed: 'It is included in the message.', besked: 'Message', navn: 'Name', valgfrit: '(optional)',
+      mail: 'Email', mailValgfri: '(optional, write it if you want a reply)', tom: 'Leave this field empty',
+      privat: 'The message is sent to my email and is not stored on the site. I only use your email address to reply to you.',
+      send: 'Send message', noscript: 'The form needs JavaScript. You can also write to me on',
+    }
+  : {
+      titel: 'Kontakt', beskrivelse: 'Skriv til Claus Holgersen: spørgsmål, rettelser eller bare en hilsen.',
+      lead: 'Har du et spørgsmål, har du fundet en fejl i en formel eller en forklaring, eller vil du bare i kontakt med mig? Skriv her, så får jeg beskeden på mail.',
+      kom: 'Du kom fra siden', kommerMed: 'Den kommer med i beskeden.', besked: 'Besked', navn: 'Navn', valgfrit: '(valgfrit)',
+      mail: 'Mail', mailValgfri: '(valgfri, skriv den, hvis du vil have svar)', tom: 'Lad feltet være tomt',
+      privat: 'Beskeden sendes til min mail og gemmes ikke på siden. Din mailadresse bruger jeg kun til at svare dig.',
+      send: 'Send besked', noscript: 'Formularen kræver JavaScript. Du kan også skrive til mig på',
+    };
+// Teksterne, scriptet selv skriver
+const scriptTekster = en
+  ? { ikkeSendt: 'The message was not sent.', ogsaa: 'You can also write to me on', sender: 'Sending …', tak: 'Thank you! Your message has been sent.',
+      svarede: 'The site did not respond.', ingen: 'There was no connection to the site.', fejl: 'The site responded with error {n}.' }
+  : { ikkeSendt: 'Beskeden blev ikke sendt.', ogsaa: 'Du kan også skrive til mig på', sender: 'Sender …', tak: 'Tak! Din besked er sendt.',
+      svarede: 'Siden svarede ikke.', ingen: 'Der var ingen forbindelse til siden.', fejl: 'Siden svarede med fejl {n}.' };
+---
+<Base title={T.titel} description={T.beskrivelse} soegbar={false} andet={sti(en ? 'da' : 'en', 'kontakt')}>
+  <h1>{T.titel}</h1>
+  <p class="lead">{T.lead}</p>
+
+  <form class="kontakt" action={en ? '/api/kontakt?sprog=en' : '/api/kontakt'} method="post">
+    <p class="kontakt-side meta" hidden>{T.kom} <a></a>. {T.kommerMed}</p>
+    <input type="hidden" name="side" />
+
+    <label for="k-besked">{T.besked}</label>
+    <textarea id="k-besked" name="besked" rows="8" maxlength="5000" required></textarea>
+
+    <label for="k-navn">{T.navn} <span class="meta">{T.valgfrit}</span></label>
+    <input id="k-navn" name="navn" type="text" maxlength="100" autocomplete="name" />
+
+    <label for="k-mail">{T.mail} <span class="meta">{T.mailValgfri}</span></label>
+    <input id="k-mail" name="mail" type="email" maxlength="254" autocomplete="email" />
+
+    <div class="kontakt-honning" aria-hidden="true">
+      <label for="k-ref">{T.tom}</label>
+      <input id="k-ref" name="k_ref" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <p class="meta">{T.privat}</p>
+    <button type="submit" class="knap">{T.send}</button>
+  </form>
+  <p class="kontakt-status" role="status" aria-live="polite" tabindex="-1"></p>
+  <noscript><p>{T.noscript} <a href={linkedin}>LinkedIn</a>.</p></noscript>
+
+  <script define:vars={{ linkedin, tx: scriptTekster }}>
+    (function () {
+      var form = document.querySelector('.kontakt');
+      var status = document.querySelector('.kontakt-status');
+      var knap = form.querySelector('button[type="submit"]');
+
+      // Siden, man kom fra. Samme tjek som i workeren: kun en sti på sitet (ikke //, som er et andet site).
+      var side = new URLSearchParams(location.search).get('side') || '';
+      if (side !== '/' && side.length <= 200 && /^\/(?!\/)[\w\-./%]*$/.test(side)) {
+        form.elements.side.value = side;
+        var info = form.querySelector('.kontakt-side');
+        var a = info.querySelector('a');
+        a.href = side;
+        a.textContent = side;
+        info.hidden = false;
+      }
+
+      var fejl = function (tekst) {
+        status.textContent = tx.ikkeSendt + ' ' + tekst + ' ' + tx.ogsaa + ' ';
+        var a = document.createElement('a');
+        a.href = linkedin;
+        a.textContent = 'LinkedIn';
+        status.append(a, '.');
+      };
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        knap.disabled = true;
+        status.textContent = tx.sender;
+        fetch(form.action, { method: 'POST', body: new FormData(form), signal: AbortSignal.timeout(20000) })
+          .then(function (svar) {
+            return svar.json().catch(function () { return {}; }).then(function (data) {
+              if (!svar.ok) throw new Error(data.error || tx.fejl.replace('{n}', svar.status));
+            });
+          })
+          .then(function () {
+            form.hidden = true;
+            status.textContent = tx.tak;
+            status.focus(); // knappen, der havde fokus, er skjult nu
+          })
+          .catch(function (err) {
+            fejl(
+              err.name === 'TimeoutError' ? tx.svarede
+              : err instanceof TypeError ? tx.ingen
+              : err.message
+            );
+            knap.disabled = false;
+          });
+      });
+    })();
+  </script>
+</Base>

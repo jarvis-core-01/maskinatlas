@@ -1,0 +1,70 @@
+---
+// Én stoftabel: stoffets data, mætningstabel(ler), log p-h- og T-s-diagram.
+import Base from '../layouts/Base.astro';
+import Stofberegner from '../components/Stofberegner.astro';
+import stof from '../data/studie/stof.json';
+import ts from '../data/ts.json';
+import { logPh, tsDiagram, type LogPhData, type TsData } from '../lib/diagram';
+import { data } from '../i18n/data';
+import { fmtTal, sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog; nr: number }
+// nr: stoffets plads i stof.json (den samme på begge sprog)
+const { sprog, nr } = Astro.props;
+const en = sprog === 'en';
+const s = stof.stoffer[nr];
+const lok = data(sprog).stoffer[nr];
+const andet = data(en ? 'da' : 'en').stoffer[nr];
+const fmt = (x: number, sig: number) => fmtTal(sprog, x, sig);
+type Raekke = Record<string, number>;
+// [felt, overskrift, enhed, omregning fra SI, betydende cifre] – som i Formelsamlingens stoftabel
+const KOLONNER: [string, string, string, (v: number) => number, number][] = [
+  ['T', 't', '°C', (v) => v - 273.15, 4], ['p', 'p', 'bar', (v) => v / 1e5, 5],
+  ['v_l', 'v′', 'm³/kg', (v) => v, 5], ['v_v', 'v″', 'm³/kg', (v) => v, 5],
+  ['h_l', 'h′', 'kJ/kg', (v) => v / 1e3, 5], ['h_v', 'h″', 'kJ/kg', (v) => v / 1e3, 5], ['r', 'r', 'kJ/kg', (v) => v / 1e3, 5],
+  ['s_l', 's′', 'kJ/(kg·K)', (v) => v / 1e3, 5], ['s_v', 's″', 'kJ/(kg·K)', (v) => v / 1e3, 5],
+];
+// Regnestøj omkring nul (s′ i trippelpunktet er −1,8·10⁻¹³) vises som 0
+const nul = (v: number) => (Math.abs(v) < 1e-9 ? 0 : v);
+// I tabellen efter tryk står trykket først
+const kolonner = (by: string) => (by === 'p' ? [KOLONNER[1], KOLONNER[0], ...KOLONNER.slice(2)] : KOLONNER);
+const svg = logPh(s.diagram as unknown as LogPhData, lok.navn, sprog);
+// T-s-diagrammet fra src/data/ts.json (scripts/ts-diagram.mjs); et stof uden data får kun log p-h
+const tsData = (ts.stoffer as Record<string, unknown>)[s.id] as TsData | undefined;
+const tsSvg = tsData ? tsDiagram(tsData, lok.navn, sprog) : undefined;
+const T = en
+  ? { titel: `${lok.navn} – property table`, beskrivelse: `Look up a state for ${lok.navn}, see it as a dot in the log p-h chart${tsSvg ? ' and the T-s chart' : ''}, and use the saturation table.`,
+      tabeller: 'Property tables', kritisk: 'Critical point', molar: 'Molar mass', reference: 'Reference state',
+      note: '′ = saturated liquid, ″ = saturated vapour, r = latent heat of vaporisation (h″ − h′). Calculated with CoolProp in my formula app. The absolute values of h and s depend on the reference state; differences do not.' }
+  : { titel: `${lok.navn} – stoftabel`, beskrivelse: `Slå en tilstand op for ${lok.navn}, se den som en prik i log p-h-diagrammet${tsSvg ? ' og T-s-diagrammet' : ''}, og brug mætningstabellen.`,
+      tabeller: 'Stoftabeller', kritisk: 'Kritisk punkt', molar: 'Molar masse', reference: 'Referencetilstand',
+      note: '′ = mættet væske, ″ = mættet damp, r = fordampningsvarme (h″ − h′). Regnet med CoolProp i min formelsamling. Absolutte værdier af h og s afhænger af referencetilstanden; forskelle gør ikke.' };
+---
+<Base title={T.titel} description={T.beskrivelse} andet={sti(en ? 'da' : 'en', 'stoftabeller', andet.slug)}>
+  <p class="label"><a href={sti(sprog, 'stoftabeller')}>{T.tabeller}</a></p>
+  <h1>{lok.navn}</h1>
+  <dl class="stofdata">
+    <div><dt>{T.kritisk}</dt><dd>{fmt(s.Tcrit - 273.15, 4)} °C · {fmt(s.pcrit / 1e5, 4)} bar</dd></div>
+    <div><dt>{T.molar}</dt><dd>{fmt(s.M * 1000, 5)} g/mol</dd></div>
+    <div><dt>{T.reference}</dt><dd>{lok.reference}</dd></div>
+  </dl>
+
+  <Stofberegner id={s.id} Tc={s.Tcrit} svg={svg} tsSvg={tsSvg} />
+
+  <div class="stof-tabeller">
+    {s.tabeller.map((t, i) => (
+      <section>
+        <h2 class="label">{lok.tabelTitler[i]}</h2>
+        <div class="tabel-ramme">
+          <table class="stoftabel">
+            <thead><tr>{kolonner(t.by).map(([, l, u]) => <th>{l}<br /><span class="enhed">{u}</span></th>)}</tr></thead>
+            <tbody>
+              {(t.rows as Raekke[]).map((r) => <tr>{kolonner(t.by).map(([k, , , fn, sig]) => <td>{fmt(nul(fn(r[k])), sig)}</td>)}</tr>)}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+  </div>
+  <p class="meta">{T.note}</p>
+</Base>

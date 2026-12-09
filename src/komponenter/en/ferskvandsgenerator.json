@@ -1,0 +1,107 @@
+{
+  "slug": "freshwater-generator",
+  "titel": "Freshwater generator",
+  "beskrivelse": "Freshwater generator with plate pack, cut open through the plates: hot cooling water from the engine makes seawater boil under vacuum in the lower part of the plates, the vapour is cleared of droplets in the middle and condenses to fresh water at the top, where seawater cools it. An ejector maintains the vacuum and sucks out the brine.",
+  "kilde": {
+    "model": "AQUA Blue Mini E1 with the smallest plate pack (34 to 54 plates)",
+    "udgave": "200012044-2-EN-GB",
+    "maal": [
+      "Length, width and height for the smallest plate pack (the dimension table)",
+      "The parts and materials according to the materials list: frame plate and pressure plate, plates of titanium, tie bolts, carrying bars, support column, protective tubes, ejector and freshwater pump",
+      "The three parts of the plates (evaporation, separation and condensation) and the order of the ports according to the schematic diagram",
+      "The column, the bars, the pressure plate, the plate pack, the frame plate, the bolts, the pump and the ejector according to the picture by the dimensions, scaled by the length and height"
+    ],
+    "antaget": [
+      "The picture by the dimensions is a perspective picture, so the dimensions from it are approximate",
+      "The number, pitch and thickness of the plates, the exact position and size of the ports and the number of bolts are assumed",
+      "The piping between the ports, the pump and the ejector is not shown; the flows show the route",
+      "The zones are shown with the colours of the schematic diagram: red for evaporation, grey for separation and green for condensation"
+    ],
+    "stykliste": "The materials list (parts one to eight) and the schematic diagram",
+    "bilag": []
+  },
+  "grupper": {
+    "Pladeveksler": "Plate heat exchanger",
+    "Udstyr": "Equipment"
+  },
+  "dele": [
+    "Frame plate",
+    "Pressure plate",
+    "Plates of titanium",
+    "Evaporator section",
+    "Separator section",
+    "Condenser section",
+    "Carrying bars",
+    "Tie bolts with protective tubes",
+    "Support column",
+    "Ejector",
+    "Freshwater pump with motor",
+    "Connections"
+  ],
+  "labels": {
+    "fg_stativ": {
+      "navn": "Frame plate",
+      "def": "The frame plate stands fixed and carries the connections. The plates are clamped up against it."
+    },
+    "fg_tryk": {
+      "navn": "Pressure plate",
+      "def": "The pressure plate hangs on the carrying bar and is pulled in against the plates by the tie bolts."
+    },
+    "fg_plader": {
+      "navn": "Plates",
+      "def": "The plates are of titanium, which withstands seawater. Every second channel carries seawater and vapour, every other one hot cooling water or cooling seawater. The gaskets are not glued."
+    },
+    "fg_fordamp": {
+      "navn": "Evaporator section",
+      "def": "At the bottom the engine's cooling water heats the seawater, so part of it boils. This happens at a low temperature, because there is a vacuum."
+    },
+    "fg_separ": {
+      "navn": "Separator section",
+      "def": "The middle part of the plate pack is a droplet separator: the vapour must change direction between the grooves, and the salty droplets it carries along are caught and run back."
+    },
+    "fg_kond": {
+      "navn": "Condenser section",
+      "def": "At the top seawater cools the vapour, so it condenses to fresh water."
+    },
+    "fg_skinne": {
+      "navn": "Carrying bars",
+      "def": "The plates and the pressure plate hang in the upper bar and are guided by the lower one."
+    },
+    "fg_bolte": {
+      "navn": "Tie bolts",
+      "def": "The tie bolts hold the pack together. The plastic tubes protect the thread."
+    },
+    "fg_soejle": {
+      "navn": "Support column",
+      "def": "The column carries the bars at the end where the pressure plate sits."
+    },
+    "fg_ejektor": {
+      "navn": "Ejector",
+      "def": "Driving water from the ejector pump goes through the nozzle at high speed. This sucks brine and air out of the evaporator and maintains the vacuum."
+    },
+    "fg_pumpe": {
+      "navn": "Freshwater pump",
+      "def": "The pump draws the fresh water out of the condenser and sends it to the tank when the salinity is low enough."
+    },
+    "fg_tilslut": {
+      "navn": "Connections",
+      "def": "Seawater in and out, hot cooling water in and out, and fresh water out are fitted as flanges on the frame plate."
+    },
+    "fg_foede": {
+      "navn": "Seawater, vapour and fresh water",
+      "def": "The seawater boils in the evaporator, the vapour rises through the separator and condenses to fresh water in the condenser."
+    },
+    "fg_varme": {
+      "navn": "Hot cooling water",
+      "def": "The engine's hot cooling water gives up heat in the evaporator and goes back to the engine a little colder."
+    },
+    "fg_kulde": {
+      "navn": "Cooling seawater",
+      "def": "The seawater absorbs the heat from the vapour in the condenser and is then preheated; part of it drives the ejector, and part becomes the feed water for the evaporation."
+    },
+    "fg_lage": {
+      "navn": "Brine and air",
+      "def": "What does not boil is collected as brine and sucked out by the ejector together with air."
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "residual-current-device",
+  "titel": "Residual current device (RCD)",
+  "beskrivelse": "Residual current device cut open: phase and neutral both go through a toroidal core. If some of the current runs to earth, the two currents are no longer equal, the core gives a signal, and the relay makes the device trip.",
+  "kilde": {
+    "model": "F202, two poles (same housing as F202 Type A and AC)",
+    "udgave": "2CSC423012B0201, 02/2014",
+    "maal": [
+      "The height, the pole spacing and the overall width",
+      "The depth to the shoulder and to the tip of the handle, the height of the front and the hook behind the rail",
+      "The test button, the handle and the terminals on the front"
+    ],
+    "antaget": [
+      "The documents have no sectional view: the toroidal core with its winding, the relay, the contacts, the test resistor and the mechanism are drawn after the usual construction of a residual current device",
+      "The mechanism is simplified to the handle, a latch and a link to the contact arms",
+      "The housing is drawn as a shell with walls, and the rail is a standard DIN rail"
+    ],
+    "stykliste": "The dimension sketch and the technical guide's description of the toroidal core, the relay and the test button; the parts after the usual construction",
+    "bilag": [
+      {
+        "udgave": "2CSC420004B0202, 2015",
+        "brugtTil": "How it works: phase and neutral through a toroidal core and a polarised relay that trips without auxiliary voltage, and the test button"
+      }
+    ]
+  },
+  "grupper": {
+    "Fejlstrømsafbryder": "Residual current device"
+  },
+  "dele": [
+    "Housing with hook and latch for the rail",
+    "Cage terminals with screws",
+    "Toroidal core (summation current transformer) with winding",
+    "Polarised trip relay",
+    "Fixed and moving contacts",
+    "Handle and mechanism",
+    "Test button and test resistor",
+    "DIN rail"
+  ],
+  "labels": {
+    "rc_hus": {
+      "navn": "Housing",
+      "def": "The housing of insulating plastic is two modules wide and has one pole in each half. The front sticks out through the cover in the board."
+    },
+    "rc_klemme": {
+      "navn": "Terminals",
+      "def": "The phase and the neutral are connected in a terminal each at the top and at the bottom. The neutral must also go through the device, otherwise it cannot measure the difference."
+    },
+    "rc_kerne": {
+      "navn": "Toroidal core",
+      "def": "Phase and neutral both go through the toroidal core. If the currents are equal, their magnetic fields cancel each other. If some of the current runs to earth, a magnetic field appears in the core, and the winding gives a voltage."
+    },
+    "rc_relae": {
+      "navn": "Trip relay",
+      "def": "A permanent magnet holds the armature. The current from the winding weakens the magnet's field, so a spring pulls the armature up and releases the latch. The relay uses only the energy from the residual current and therefore works without auxiliary voltage, even if the neutral is disconnected."
+    },
+    "rc_kontakt": {
+      "navn": "Contacts",
+      "def": "Each pole has a fixed and a moving contact. Both poles open at the same time, so both phase and neutral are disconnected."
+    },
+    "rc_greb": {
+      "navn": "Handle and mechanism",
+      "def": "The handle switches the device on. When the relay releases the latch, the springs open the contacts, and the handle goes down, even if it is held up."
+    },
+    "rc_test": {
+      "navn": "Test button",
+      "def": "The button sends a small current through a resistor around the toroidal core. It looks like a residual current, and the device must trip. It should be tested regularly."
+    },
+    "rc_skinne": {
+      "navn": "DIN rail",
+      "def": "The device is hooked onto the rail with the hook at the top and held by a spring latch at the bottom."
+    },
+    "RCD": {
+      "def": "Device that measures the difference between the current out and in and trips when the residual current to earth reaches the rated residual operating current. It protects against electric shock and fire, but not against overload or short circuit."
+    },
+    "rc_sum": {
+      "navn": "The sum of the currents",
+      "def": "What runs out in the phase must come back in the neutral. If the sum is not zero, the rest runs somewhere else, typically to earth through a fault or a person."
+    }
+  }
+}

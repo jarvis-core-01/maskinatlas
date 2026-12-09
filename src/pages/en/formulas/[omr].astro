@@ -1,0 +1,9 @@
+---
+import FormelOmraade from '../../../views/FormelOmraade.astro';
+import { data } from '../../../i18n/data';
+
+export function getStaticPaths() {
+  return data('en').omraader.map((o) => ({ params: { omr: o.slug }, props: { id: o.id } }));
+}
+---
+<FormelOmraade sprog="en" id={Astro.props.id} />

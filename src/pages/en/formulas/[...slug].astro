@@ -1,0 +1,9 @@
+---
+import FormelNote from '../../../views/FormelNote.astro';
+import { formelNoter } from '../../../i18n/indhold';
+
+export async function getStaticPaths() {
+  return (await formelNoter('en')).map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+---
+<FormelNote sprog="en" note={Astro.props.note} />

@@ -1,29 +1,43 @@
 ---
-// Ét skill-kort med download, hvad den er testet på, og teksten til at kopiere. Bruges på /skills/ og /modeller/.
-// Kortet er et <li>, så det skal ligge i en <ul class="skill-liste">.
+// Ét skill-kort med download, hvad den er testet på, og teksten til at kopiere. Bruges på AI-siden og Modeller.
+// Kortet er et <li>, så det skal ligge i en <ul class="skill-liste">. Sproget følger siden.
 import type { Skill } from '../data/skills';
+import { sprogFor } from '../i18n/sprog';
 interface Props { s: Skill }
 const { s } = Astro.props;
 const studie = s.slags === 'studie';
+const en = sprogFor(Astro.url.pathname) === 'en';
+const zipNavn = s.zip.split('/').at(-1);
+const T = en
+  ? { hent: `Download ${zipNavn}`, testet: (n: number) => `What has it been tested on? (${n} tasks)`, afproevet: 'How has it been tried out?',
+      stikproeve: 'One run per task with and without the skill, with Claude in December 2026. It is a sample, not a guarantee.',
+      visAndre: 'Show the text (for ChatGPT, Copilot and others)', vis: 'Show the text',
+      filer: 'The text uses files that are only in the zip file. Without them it lacks what it has to look up or run, so use the zip file in Claude.',
+      kopier: 'Copy the text', tekstTil: `The text of ${s.titel}`, kopieret: 'Copied', markeret: 'The text is selected – press Ctrl+C (⌘C on a Mac)' }
+  : { hent: `Hent ${zipNavn}`, testet: (n: number) => `Hvad er den testet på? (${n} opgaver)`, afproevet: 'Hvordan er den afprøvet?',
+      stikproeve: 'Én kørsel pr. opgave med og uden skill, med Claude i december 2026. Det er en stikprøve, ikke en garanti.',
+      visAndre: 'Vis teksten (til ChatGPT, Copilot og andre)', vis: 'Vis teksten',
+      filer: 'Teksten bruger filer, der kun er med i zip-filen. Uden dem mangler den det, den skal slå op i eller køre, så brug zip-filen i Claude.',
+      kopier: 'Kopiér teksten', tekstTil: `Teksten til ${s.titel}`, kopieret: 'Kopieret', markeret: 'Teksten er markeret – tryk Ctrl+C (⌘C på Mac)' };
 ---
 <li id={s.navn}>
   <h3>{s.titel}</h3>
   <p>{s.kort}</p>
   {s.brug && <p class="meta">{s.brug}</p>}
   <p class="skill-knapper">
-    <a class="knap" href={`/skills/${s.navn}.zip`} download>Hent {s.navn}.zip</a>
+    <a class="knap" href={s.zip} download>{T.hent}</a>
   </p>
   <details>
-    <summary>{s.antalTests > 0 ? `Hvad er den testet på? (${s.antalTests} opgaver)` : 'Hvordan er den afprøvet?'}</summary>
+    <summary>{s.antalTests > 0 ? T.testet(s.antalTests) : T.afproevet}</summary>
     <p>{s.testet}</p>
-    {s.antalTests > 0 && <p class="meta">Én kørsel pr. opgave med og uden skill, med Claude i december 2026. Det er en stikprøve, ikke en garanti.</p>}
+    {s.antalTests > 0 && <p class="meta">{T.stikproeve}</p>}
   </details>
   <details>
-    <summary>{studie && !s.filer ? 'Vis teksten (til ChatGPT, Copilot og andre)' : 'Vis teksten'}</summary>
-    {s.filer && <p class="meta">Teksten bruger filer, der kun er med i zip-filen. Uden dem mangler den det, den skal slå op i eller køre, så brug zip-filen i Claude.</p>}
-    <button type="button" class="kopier" data-kopier={`tekst-${s.navn}`}>Kopiér teksten</button>
+    <summary>{studie && !s.filer ? T.visAndre : T.vis}</summary>
+    {s.filer && <p class="meta">{T.filer}</p>}
+    <button type="button" class="kopier" data-kopier={`tekst-${s.navn}`} data-kopieret={T.kopieret} data-markeret={T.markeret}>{T.kopier}</button>
     <span class="kopier-status" role="status"></span>
-    <pre id={`tekst-${s.navn}`} tabindex="0" aria-label={`Teksten til ${s.titel}`}>{s.tekst}</pre>
+    <pre id={`tekst-${s.navn}`} tabindex="0" aria-label={T.tekstTil}>{s.tekst}</pre>
   </details>
 </li>
 
@@ -35,7 +49,7 @@ const studie = s.slags === 'studie';
       if (!pre || !status) return;
       try {
         await navigator.clipboard.writeText(pre.textContent ?? '');
-        status.textContent = 'Kopieret';
+        status.textContent = knap.dataset.kopieret!;
       } catch {
         // Nogle browsere afviser udklipsholderen. Så markeres teksten, og den gamle kopi-kommando prøves.
         const omraade = document.createRange();
@@ -43,7 +57,7 @@ const studie = s.slags === 'studie';
         const valg = getSelection();
         valg?.removeAllRanges();
         valg?.addRange(omraade);
-        status.textContent = document.execCommand('copy') ? 'Kopieret' : 'Teksten er markeret – tryk Ctrl+C (⌘C på Mac)';
+        status.textContent = document.execCommand('copy') ? knap.dataset.kopieret! : knap.dataset.markeret!;
       }
       setTimeout(() => (status.textContent = ''), 4000);
     });

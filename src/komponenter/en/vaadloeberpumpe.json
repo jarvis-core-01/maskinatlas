@@ -1,0 +1,106 @@
+{
+  "slug": "wet-rotor-pump",
+  "titel": "Wet rotor pump",
+  "beskrivelse": "Circulating pump for heating systems, shown cut open: the rotor runs in the water inside a thin can, and the stator sits dry outside it, so there is no shaft seal. A frequency converter in the control box adjusts the speed to the demand.",
+  "kilde": {
+    "model": "MAGNA3 65-120 F, cast iron pump housing, single pump",
+    "udgave": "2021-01",
+    "maal": [
+      "The distance between the flanges (L1) and the flange outside diameter, bolt circle and holes (D3, D4, D5)",
+      "The size of the inlet and outlet (D1)",
+      "The extent of the housing to the rear and to the front from the pipe axis (H4 and H6)",
+      "The distance from the pipe axis to the end of the control box (H2)",
+      "The height of the control box and its extent to the sides (L5, B2 and B4)",
+      "The extent of the housing to the sides (B6 and B7)",
+      "The construction and materials of the parts from the sectional drawing and the materials list"
+    ],
+    "antaget": [
+      "The impeller, bearings, rotor can, rotor, stator and stator housing are drawn to the proportions of the sectional drawing, scaled to the dimensional sketch",
+      "The channels in the pump housing are shown with a flat back wall, and the volute casing is shown as a round housing behind; in the pump the volute is a channel that grows towards the outlet",
+      "The flange holes are drawn round on the largest bolt circle; in the pump they are slotted, so the flange fits two bolt circles",
+      "The sensor is shown as a small box on the front of the housing with a cable to the control box",
+      "The impeller is shown with seven blades",
+      "The flow around the volute casing below the impeller is drawn behind the section, inside the material, where it cannot be seen"
+    ],
+    "stykliste": "The sectional drawing and the materials list for the terminal-connected version (the Construction section)",
+    "bilag": []
+  },
+  "grupper": {
+    "Pumpe": "Pump",
+    "Motor": "Motor"
+  },
+  "dele": [
+    "Outer bearing ring",
+    "Control box",
+    "Stator housing with O-rings",
+    "Thrust bearing",
+    "Bearing plate",
+    "Neck ring",
+    "Impeller",
+    "Pump housing",
+    "Rotor can",
+    "Shaft"
+  ],
+  "labels": {
+    "vl_hus": {
+      "navn": "Pump housing",
+      "def": "The cast iron housing leads the water from the inlet into the eye of the impeller and collects it again in the volute casing, which leads it up to the outlet. It is painted against corrosion."
+    },
+    "vl_flange": {
+      "navn": "In-line flanges",
+      "def": "The inlet and outlet sit opposite each other, so the pump fits directly into the pipe. The housing is marked with the flow direction."
+    },
+    "vl_hjul": {
+      "navn": "Impeller",
+      "def": "The impeller is made of plastic (PES) and sits on the motor shaft. It draws water in at the eye and throws it out into the volute casing."
+    },
+    "vl_halsring": {
+      "navn": "Neck ring",
+      "def": "A stainless steel ring around the eye of the impeller. The small gap limits how much water flows back from the pressure side to the suction side."
+    },
+    "vl_lejeplade": {
+      "navn": "Bearing plate",
+      "def": "A stainless steel plate between the pump housing and the motor. It closes the space around the impeller and holds the front bearing and the thrust bearing."
+    },
+    "vl_foeler": {
+      "navn": "Pressure and temperature sensor",
+      "def": "A sensor in a channel between the inlet and the outlet measures the differential pressure across the pump and the water temperature. The controller uses the measurement to regulate the pump and shows the operation on the display."
+    },
+    "vl_kappe": {
+      "navn": "Rotor can",
+      "def": "A thin-walled plastic tube (PPS) between the rotor and the stator. The rotor runs in the water inside the can, and the stator sits dry outside it. That is why there is no shaft seal that can leak."
+    },
+    "vl_rotor": {
+      "navn": "Rotor with magnets",
+      "def": "The motor is a permanent magnet motor: the rotor has magnets instead of short-circuit bars. It therefore has a higher efficiency than an ordinary induction motor."
+    },
+    "vl_stator": {
+      "navn": "Stator",
+      "def": "The windings create the rotating magnetic field through the can. The frequency converter in the control box decides how fast the field turns, and thereby the speed of the pump."
+    },
+    "vl_statorhus": {
+      "navn": "Stator housing",
+      "def": "The aluminium housing with cooling fins sits on the pump housing. The pump has only two gaskets against the water, O-rings made of EPDM."
+    },
+    "vl_leje": {
+      "navn": "Bearings",
+      "def": "The shaft runs in ceramic bearing rings, and a thrust bearing of carbon against ceramic takes the force from the impeller. The bearings are lubricated by the water being pumped, so the pump must not run dry."
+    },
+    "vl_aksel": {
+      "navn": "Shaft",
+      "def": "The stainless steel shaft carries the rotor and the impeller. It does not pass out through the can, so there is nothing to seal."
+    },
+    "vl_styreboks": {
+      "navn": "Control box",
+      "def": "The plastic control box contains the frequency converter and the controller. The control mode is selected on the display, and the pump shows its operation there."
+    },
+    "vl_vaad": {
+      "navn": "Wet rotor",
+      "def": "The rotor runs in the water that is being pumped. The water lubricates the bearings and cools the motor. The pump must be mounted with a horizontal shaft, so that no air collects in the rotor can."
+    },
+    "vl_prop": {
+      "navn": "Proportional pressure",
+      "def": "When the radiator valves close, the flow falls. With proportional pressure the pump then lowers the head and follows the needs of the system; it uses less power than with constant pressure."
+    }
+  }
+}

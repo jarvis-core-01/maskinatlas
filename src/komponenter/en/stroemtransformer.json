@@ -1,0 +1,65 @@
+{
+  "slug": "current-transformer",
+  "titel": "Current transformer",
+  "beskrivelse": "Current transformer cut open: the primary conductor goes through the window, a toroidal core of iron surrounds it, and the secondary winding on the core delivers a small current, corresponding to the current in the conductor, to a meter.",
+  "kilde": {
+    "model": "ASK 31.3, 250/5 A, 5 VA, class 1",
+    "udgave": "art. no. 7053; the dimensions are from the 2013 edition, and MBS's current data sheet gives the width as sixty millimetres instead of sixty-one",
+    "maal": [
+      "The width, the height and the depth with the terminals and without",
+      "The position, stepped shape and length of the window and the largest busbars and round conductors (the steps are set so the round conductor fits)",
+      "The foot with the holes",
+      "The data sheet's description: housing of black polycarbonate, ultrasonically welded, nickel-plated secondary terminals with screws and built-in terminal covers"
+    ],
+    "antaget": [
+      "The housing is closed: the toroidal core, the secondary winding and the wires to the terminals are drawn after the usual construction, and the sizes are assumed",
+      "The primary conductor is shown as a busbar of the largest size that fits in the window"
+    ],
+    "stykliste": "The data sheet's description of the housing and the terminals and the dimension sketch; the core and the winding after the usual construction",
+    "bilag": []
+  },
+  "grupper": {
+    "Strømtransformer": "Current transformer"
+  },
+  "dele": [
+    "Polycarbonate housing with window",
+    "Toroidal core",
+    "Secondary winding",
+    "Secondary terminals with screws and covers",
+    "Foot with mounting holes"
+  ],
+  "labels": {
+    "st_hus": {
+      "navn": "Housing",
+      "def": "The housing is moulded in black polycarbonate and welded together with ultrasound. The window has steps, so both busbars and round conductors can sit firmly in the middle."
+    },
+    "st_kerne": {
+      "navn": "Toroidal core",
+      "def": "The core of iron laminations gathers the magnetic field that the current in the primary conductor creates and leads it through the secondary winding."
+    },
+    "st_vikling": {
+      "navn": "Secondary winding",
+      "def": "Many turns of thin wire around the core. The primary conductor through the window is one turn, so the secondary current becomes the primary current divided by the number of turns."
+    },
+    "st_klemme": {
+      "navn": "Secondary terminals",
+      "def": "The meter is connected to the terminals k and l. Terminal k belongs to the side of the window that is marked P: if the primary current flows in on that side, the secondary current flows out at k. This matters when power is measured."
+    },
+    "st_fod": {
+      "navn": "Foot",
+      "def": "The current transformer is bolted to the base with the foot."
+    },
+    "st_primaer": {
+      "navn": "Primary conductor",
+      "def": "The busbar or cable with the current to be measured goes straight through the window and is not part of the current transformer."
+    },
+    "st_forhold": {
+      "navn": "Transformation ratio",
+      "def": "The secondary current is the primary current multiplied by the ratio of the rated currents. The meter calculates back with the same ratio."
+    },
+    "st_aaben": {
+      "navn": "The secondary circuit must not be opened",
+      "def": "The secondary circuit must always be closed through the meter or short-circuited. If it is opened while current flows in the primary conductor, a dangerously high voltage can appear across the terminals."
+    }
+  }
+}

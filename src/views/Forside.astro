@@ -1,0 +1,217 @@
+---
+// Forsiden: salgslinjen først ("Rigtige tal til maskinmestre – for dig og din AI"), så materialet og modellerne.
+// Salgslinjen er sidens røde tråd: hvert afsnit siger, hvad du selv får, og hvad du kan give din AI.
+// Hvem der står bag kommer lige efter materialet; bloggen og token-tælleren til sidst. CV'et ligger på /om/.
+import Base from '../layouts/Base.astro';
+import TokenTaeller from '../components/TokenTaeller.astro';
+import { skills } from '../data/skills';
+import stof from '../data/studie/stof.json';
+import { github, githubOffentlig, licens, licensEn } from '../data/profil';
+import { komponentBillede } from '../lib/komponentBillede';
+import { data } from '../i18n/data';
+import { blogIndlaeg } from '../i18n/indhold';
+import { SITENAVN, datoLang, forside, heltal, sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const posts = (await blogIndlaeg(sprog)).slice(0, 3);
+const fmt = datoLang(sprog);
+const tal = heltal(sprog);
+const FUGTIG_LUFT = 1; // fugtig luft har sin egen side ved siden af stofferne i stof.json
+// Modellerne vises i rækker, man kan swipe i: komponenterne delt efter fagets modul (TM er mekaniske, El er
+// elektriske).
+const kompKort = (modulNavn: 'TM' | 'El') =>
+  d.komponenter
+    .filter((k) => d.fagFor(k.fag).modul === modulNavn)
+    .map((k) => ({ href: d.komponentHref(k.id), titel: k.titel, billede: komponentBillede(k.id) }));
+const raekker = [
+  { navn: en ? 'Mechanical components' : 'Mekaniske komponenter', kort: kompKort('TM') },
+  { navn: en ? 'Electrical components' : 'Elektriske komponenter', kort: kompKort('El') },
+];
+
+// Samme rækkefølge som menuen (Base.astro).
+const materiale = en
+  ? [
+      { href: sti(sprog, 'fag'), tal: d.fag.length, navn: 'subjects', tekst: 'Thermal machinery and plants and Electrical engineering from BM4 to BM7, with exam areas and links to what belongs to them.' },
+      { href: sti(sprog, 'formler'), tal: d.formler.length, navn: 'formulas', tekst: 'With explanation, units and a calculator that finds the variable you are missing.' },
+      { href: sti(sprog, 'begreber'), tal: d.begreber.length, navn: 'concepts', tekst: 'Briefly explained, with symbol, unit and formula.' },
+      { href: sti(sprog, 'stoftabeller'), tal: stof.stoffer.length + FUGTIG_LUFT, navn: 'property tables', tekst: 'Water, refrigerants and humid air, with log p-h and Mollier charts.' },
+      { href: sti(sprog, 'modeller'), tal: d.komponenter.length, navn: 'models', tekst: "Components in 3D, drawn from the manufacturer's data sheet, that you can rotate and zoom." },
+      { href: sti(sprog, 'skills'), tal: skills.length, navn: 'AI skills', tekst: 'Make the AI check calculations, look up numbers with a source, quiz you for the exam and troubleshoot like a marine engineer.' },
+    ]
+  : [
+      { href: sti(sprog, 'fag'), tal: d.fag.length, navn: 'fag', tekst: 'TM og Elektroteknik fra BM4 til BM7, med eksamensområder og links til det, der hører til.' },
+      { href: sti(sprog, 'formler'), tal: d.formler.length, navn: 'formler', tekst: 'Med forklaring, enheder og en regner, der finder den variabel, du mangler.' },
+      { href: sti(sprog, 'begreber'), tal: d.begreber.length, navn: 'begreber', tekst: 'Kort forklaret, med symbol, enhed og formel.' },
+      { href: sti(sprog, 'stoftabeller'), tal: stof.stoffer.length + FUGTIG_LUFT, navn: 'stoftabeller', tekst: 'Vand, kølemidler og fugtig luft, med log p-h- og Mollier-diagram.' },
+      { href: sti(sprog, 'modeller'), tal: d.komponenter.length, navn: 'modeller', tekst: 'Komponenter i 3D, tegnet efter producentens datablad, som du kan dreje og zoome i.' },
+      { href: sti(sprog, 'skills'), tal: skills.length, navn: 'AI-skills', tekst: "Får AI'en til at tjekke beregninger, slå tal op med kilde, høre dig til eksamen og fejlfinde som en maskinmester." },
+    ];
+const om = sti(sprog, 'om');
+---
+<Base title={SITENAVN[sprog]} description={en ? 'Real numbers for marine engineers – for you and your AI. Fully worked formulas, property tables and AI skills from the marine engineering programme. All open source: download, use, correct and share.' : 'Rigtige tal til maskinmestre – for dig og din AI. Gennemregnede formler, stoftabeller og AI-skills fra maskinmesterstudiet. Alt sammen open source: hent, brug, ret og del.'} andet={forside(en ? 'da' : 'en')}>
+  <section class="hero">
+    <div class="hero-tekst">
+      {en ? (
+        <>
+          <p class="label">Machine Atlas · open source</p>
+          <h1>Real numbers for marine engineers <span class="hero-linje">for you and your&nbsp;AI</span></h1>
+          <p class="lead">
+            Fully worked formulas, property tables and AI skills from the marine engineering programme.<br />
+            All open source: download, use, correct and&nbsp;share.
+          </p>
+        </>
+      ) : (
+        <>
+          <p class="label">Maskinatlas · open source</p>
+          <h1>Rigtige tal til maskin&shy;mestre <span class="hero-linje">for dig og din&nbsp;AI</span></h1>
+          <p class="lead">
+            Gennemregnede formler, stoftabeller og AI-skills fra maskinmesterstudiet.<br />
+            Alt sammen open source: hent, brug, ret og&nbsp;del.
+          </p>
+        </>
+      )}
+    </div>
+  </section>
+
+  <h2 class="label">{en ? 'The material' : 'Materialet'}</h2>
+  <ul class="materiale">
+    {materiale.map((m) => (
+      <li>
+        <a href={m.href}>
+          <span class="materiale-tal">{tal.format(m.tal)}</span>
+          <span class="materiale-navn">{m.navn}</span>
+        </a>
+        <p>{m.tekst}</p>
+      </li>
+    ))}
+  </ul>
+  {githubOffentlig ? (
+    en ? (
+      <p class="meta">
+        Everything is also available as files on <a href={github}>GitHub</a>, so you can give it to your AI. If you have a
+        formula, a correction or a note, open an issue or send a pull request. That is how it gets better.
+      </p>
+    ) : (
+      <p class="meta">
+        Det hele ligger også som filer på <a href={github}>GitHub</a>, så du kan give det til din AI. Har du en formel, en
+        rettelse eller en note, så opret et issue eller send en pull request. Det er sådan, det bliver bedre.
+      </p>
+    )
+  ) : (
+    <p class="meta">{en ? 'Soon you can also download everything as files on GitHub and contribute formulas, corrections and notes yourself.' : 'Snart kan du også hente det hele som filer på GitHub og selv bidrage med formler, rettelser og noter.'}</p>
+  )}
+  <p class="meta"><a href={sti(sprog, 'vaerkstedet')}>{en ? 'See what is coming →' : 'Se, hvad der er på vej →'}</a></p>
+
+  <h2 class="label">{en ? 'Who is behind it' : 'Hvem står bag'}</h2>
+  <div class="intro">
+    <a class="intro-foto" href={om}><img class="portraet" src="/img/claus.webp" alt={en ? 'Portrait of Claus Holgersen' : 'Portræt af Claus Holgersen'} width="348" height="348" /></a>
+    <div class="om-mig">
+      {en ? (
+        <>
+          <p>
+            My name is Claus, and I am studying to become a marine engineer (maskinmester) at Fredericia Maskinmesterskole
+            in Denmark. Alongside my studies I work as a service technician. Machine Atlas is a free, open source study
+            resource for marine engineers that I have built alongside the programme.
+          </p>
+          <p>
+            All the material is under <a href={licensEn} rel="license">CC BY-SA 4.0</a>: use it as you like, say where it
+            comes from, and share your changes on the same terms. Now and then I write about the programme, the job and the
+            small projects I build.
+          </p>
+          <p class="intro-links">
+            <a href={om}>More about me and my CV →</a>
+            {githubOffentlig && <a href={github}>Download everything on GitHub →</a>}
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            Jeg hedder Claus og læser til maskinmester på Fredericia Maskinmesterskole. Ved siden af arbejder jeg som
+            servicetekniker. Maskinatlas.dk er en gratis open source-studieressource for maskinmestre, som jeg har bygget
+            sideløbende med studiet.
+          </p>
+          <p>
+            Alt materialet er under <a href={licens} rel="license">CC BY-SA 4.0</a>: brug det, som du vil, nævn hvor det kommer
+            fra, og del dine ændringer på samme vilkår. Ind imellem skriver jeg om studiet, jobbet og de små projekter, jeg bygger.
+          </p>
+          <p class="intro-links">
+            <a href={om}>Mere om mig og mit CV →</a>
+            {githubOffentlig && <a href={github}>Hent det hele på GitHub →</a>}
+          </p>
+        </>
+      )}
+    </div>
+  </div>
+
+  <h2 class="label">{en ? 'Models' : 'Modeller'}</h2>
+  {raekker.map((r) => (
+    <div class="raekke-blok">
+      <div class="raekke-hoved">
+        <h3 class="raekke-navn">{r.navn} <span class="meta">{r.kort.length}</span></h3>
+        <div class="raekke-pile" hidden>
+          <button type="button" class="raekke-pil" data-retning="-1" aria-label={en ? `Back in ${r.navn.toLowerCase()}` : `Tilbage i ${r.navn.toLowerCase()}`}>‹</button>
+          <button type="button" class="raekke-pil" data-retning="1" aria-label={en ? `Forward in ${r.navn.toLowerCase()}` : `Frem i ${r.navn.toLowerCase()}`}>›</button>
+        </div>
+      </div>
+      <ul class="raekke" aria-label={r.navn}>
+        {r.kort.map((k) => (
+          <li>
+            <a href={k.href}>
+              <span class="raekke-billede">
+                {k.billede && <img src={k.billede} alt="" width="256" height="256" loading="lazy" decoding="async" />}
+              </span>
+              <span class="raekke-titel">{k.titel}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <p class="meta"><a href={sti(sprog, 'modeller')}>{en ? 'All models →' : 'Alle modeller →'}</a></p>
+
+  {posts.length > 0 && (
+    <>
+      <h2 class="label">{en ? 'Latest posts' : 'Seneste indlæg'}</h2>
+      <ul class="cards">
+        {posts.map((p) => (
+          <li>
+            <h3><a href={sti(sprog, 'blog', p.id)}>{p.data.title}</a></h3>
+            <p class="meta">{fmt.format(p.data.date)}</p>
+            <p>{p.data.description}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="meta"><a href={sti(sprog, 'blog')}>{en ? 'All posts →' : 'Alle indlæg →'}</a></p>
+    </>
+  )}
+
+  <TokenTaeller />
+</Base>
+
+<script>
+  // Pile til rækkerne, så man også kan bladre med en mus. På en touchskærm swiper man bare.
+  const glat = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  document.querySelectorAll<HTMLElement>('.raekke-blok').forEach((blok) => {
+    const raekke = blok.querySelector<HTMLElement>('.raekke')!;
+    const pile = blok.querySelector<HTMLElement>('.raekke-pile')!;
+    const [tilbage, frem] = [...pile.querySelectorAll<HTMLButtonElement>('.raekke-pil')];
+    const opdater = () => {
+      const fokus = document.activeElement;
+      tilbage.disabled = raekke.scrollLeft <= 1;
+      frem.disabled = raekke.scrollLeft + raekke.clientWidth >= raekke.scrollWidth - 1;
+      pile.hidden = raekke.scrollWidth <= raekke.clientWidth + 1;
+      // En knap, der bliver slået fra, mister fokus; send det til den anden pil, så tastaturet ikke ryger til toppen.
+      if (fokus === frem && frem.disabled) tilbage.focus();
+      if (fokus === tilbage && tilbage.disabled) frem.focus();
+    };
+    for (const pil of [tilbage, frem]) {
+      pil.addEventListener('click', () => raekke.scrollBy({ left: Number(pil.dataset.retning) * raekke.clientWidth * 0.85, behavior: glat }));
+    }
+    raekke.addEventListener('scroll', opdater, { passive: true });
+    new ResizeObserver(opdater).observe(raekke);
+    opdater();
+  });
+</script>

@@ -1,0 +1,83 @@
+{
+  "slug": "piston-pump",
+  "titel": "Piston pump",
+  "beskrivelse": "Three-cylinder piston pump (plunger pump), cut in half through the middle piston: an eccentric shaft drives three connecting rods and piston rods with ceramic plungers. When a plunger is drawn back, it sucks liquid in through the suction valve; when it is pushed forward, it pushes the liquid out through the discharge valve.",
+  "kilde": {
+    "model": "3CP1120",
+    "udgave": "March 2026",
+    "maal": [
+      "Plunger diameter, stroke and plunger length, shaft diameter and the outer dimensions (the specifications and parts list)",
+      "Speed, flow and pressure range, two suction ports and two discharge ports (the specifications)",
+      "The parts according to the exploded view: crankcase with rear cover and oil filler, crankshaft with two journals, connecting rods, piston rods with oil seal, ceramic plungers, low- and high-pressure seal, suction and discharge valves and pump head"
+    ],
+    "antaget": [
+      "The inner dimensions of the parts, the distance between the plungers, the length of the connecting rods and the passages in the pump head are assumed from the exploded view",
+      "The crankshaft is drawn with eccentrics, as the exploded view shows",
+      "The chamber and the valve bores are drawn as angular cavities, and the valve holders as bridges across the bore",
+      "The lift of the valves is drawn larger than in reality, so it can be seen"
+    ],
+    "stykliste": "The exploded view's parts list",
+    "bilag": []
+  },
+  "grupper": {
+    "Drivende del": "Drive end",
+    "Væskedel": "Fluid end"
+  },
+  "dele": [
+    "Crankcase",
+    "Crankshaft",
+    "Connecting rod",
+    "Piston rod with oil seal",
+    "Ceramic plunger",
+    "Low- and high-pressure seal",
+    "Suction valve",
+    "Discharge valve",
+    "Pump head"
+  ],
+  "labels": {
+    "sp_hus": {
+      "navn": "Crankcase",
+      "def": "The housing holds the crankshaft and the connecting rods in an oil bath. The oil is filled in at the top."
+    },
+    "sp_aksel": {
+      "navn": "Crankshaft",
+      "def": "The shaft has three eccentrics, offset by a third of a turn, so the three plungers take turns pressing, and the flow becomes steady."
+    },
+    "sp_plejl": {
+      "navn": "Connecting rod",
+      "def": "The connecting rod converts the rotation of the eccentric into the reciprocating movement of the piston rod."
+    },
+    "sp_stang": {
+      "navn": "Piston rod",
+      "def": "The piston rod slides in a bore in the front wall of the housing. The oil seal keeps the oil in the housing and the liquid out."
+    },
+    "sp_stempel": {
+      "navn": "Ceramic plunger",
+      "def": "The ceramic plunger sits as a tube on the piston rod. It is hard and smooth, so the seals wear as little as possible, and it displaces the liquid in the pump head."
+    },
+    "sp_taet": {
+      "navn": "Seals",
+      "def": "A low-pressure seal and a high-pressure seal sit in grooves around the plunger. The liquid lubricates and cools them."
+    },
+    "sp_sugev": {
+      "navn": "Suction valve",
+      "def": "When the plunger is drawn back, the pressure in the chamber falls, and the suction valve lifts against the spring, so the liquid flows in from below."
+    },
+    "sp_trykv": {
+      "navn": "Discharge valve",
+      "def": "When the plunger is pushed forward, the pressure in the chamber rises, and the suction valve closes. When the pressure is higher than in the discharge passage, the discharge valve opens."
+    },
+    "sp_hoved": {
+      "navn": "Pump head",
+      "def": "The head has a chamber for each plunger, a suction passage at the bottom and a discharge passage at the top, with ports on both sides."
+    },
+    "sp_sug": {
+      "navn": "Suction side",
+      "def": "The liquid flows in at low pressure through the suction passage and up through the suction valves."
+    },
+    "sp_tryk": {
+      "navn": "Discharge side",
+      "def": "The liquid is pressed out through the discharge valves to the discharge passage. The pressure is determined by the resistance after the pump, for example a nozzle."
+    }
+  }
+}

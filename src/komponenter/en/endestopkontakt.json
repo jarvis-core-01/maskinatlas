@@ -1,0 +1,83 @@
+{
+  "slug": "limit-switch",
+  "titel": "Limit switch",
+  "beskrivelse": "Limit switch with a metal housing, a roller lever arm and a contact block with a normally open contact and a normally closed contact. The lid has been taken off, and the front corner is cut away. When something pushes on the roller, the arm turns a cam in the head, and the cam presses a plunger down into the contact block. At a certain angle the contact bridges snap over, so that the normally closed contact opens and the normally open contact closes; a return spring turns the arm back.",
+  "kilde": {
+    "model": "LS43M41B11",
+    "udgave": "1SBC141160C0201",
+    "maal": [
+      "Width, height and depth of the housing, position and size of the mounting holes, the cable entry and the shaft of the head, length of the arm and diameter, width and position of the roller (the dimensional drawing)",
+      "Zinc alloy housing with four mounting holes, lid and cable entry in the bottom, roller lever arm with roller, contact block with one normally open and one normally closed contact with snap action and electrically separated contacts, positive opening, screw terminals, degree of protection and breaking current with alternating and direct current (the description, the picture and the technical data)",
+      "The angles of the arm at which the contacts change over on the way out and on the way back, where the positive opening occurs, and maximum overtravel (the function diagram); minimum torque and torque for positive opening (the table above the diagram)"
+    ],
+    "antaget": [
+      "The cam of the head, the plunger, the return spring and the inside of the contact block (contact bridges, snap springs and fixed contacts) are drawn according to the usual construction; the catalogue does not show them",
+      "The travel of the plunger is chosen so that it reaches the contact bridge just at the positive opening",
+      "The wall thickness and inner dimensions of the housing and the head, the width of the arm and the hub are assumed from the picture"
+    ],
+    "stykliste": "The dimensional drawing, the picture and the technical data",
+    "bilag": []
+  },
+  "grupper": {
+    "Endestopkontakt": "Limit switch"
+  },
+  "dele": [
+    "Roller",
+    "Roller lever arm",
+    "Head with cam and return spring",
+    "Plunger",
+    "Contact block with snap springs",
+    "Contact bridges",
+    "Terminals",
+    "Zinc alloy housing"
+  ],
+  "labels": {
+    "es_rulle": {
+      "navn": "Roller",
+      "def": "The roller runs against the part to be detected, for example a cam on a carriage, so that the arm is turned with the least possible wear."
+    },
+    "es_arm": {
+      "navn": "Roller lever arm",
+      "def": "The arm converts the movement that pushes on the roller into a turning of the shaft in the head."
+    },
+    "es_hoved": {
+      "navn": "Head",
+      "def": "In the head a cam sits on the shaft. It presses the plunger down when the arm is turned, and a return spring on the shaft turns the arm back."
+    },
+    "es_stang": {
+      "navn": "Plunger",
+      "def": "The plunger carries the movement of the cam down into the contact block. With positive opening it pushes the contact bridge away itself, so that the normally closed contact opens, even if the contacts have welded together."
+    },
+    "es_blok": {
+      "navn": "Contact block",
+      "def": "Two snap springs hold the bridges in one position or the other. At the changeover angle the bridges snap over at once, however slowly the arm is turned. This is called snap action, and it gives a fast break with a short arc."
+    },
+    "es_bro": {
+      "navn": "Contact bridges",
+      "def": "The upper bridge is the normally closed contact and the lower the normally open contact. Each bridge breaks the current in two places (double break), and the two contacts are electrically separated from each other."
+    },
+    "es_klemmer": {
+      "navn": "Terminals",
+      "def": "The wires are screwed fast under washers on the front of the contact block. The cable enters through a gland in the bottom of the housing."
+    },
+    "es_hus": {
+      "navn": "Housing",
+      "def": "The zinc alloy housing is screwed fast with four screws through the corners. It is closed with a lid, which has been taken off here, and is then tight against dust and powerful water jets."
+    },
+    "es_vinkel": {
+      "navn": "Arm angle",
+      "def": "The contacts change over at a certain angle on the way out and at a smaller angle on the way back. The difference is called hysteresis; it prevents the contact from chattering when the arm stands vibrating at the switching point.",
+      "enhed": "°"
+    },
+    "es_M": {
+      "navn": "Torque on the arm",
+      "def": "The minimum torque needed to turn the arm to the switching point, and a larger torque to reach positive opening.",
+      "enhed": "N·m"
+    },
+    "es_I": {
+      "navn": "Breaking current",
+      "def": "The current the contacts may break in a control circuit. It falls the higher the voltage is, and is much smaller with direct current, because the arc does not extinguish itself.",
+      "enhed": "A"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "slug": "actuator",
+  "titel": "Actuator",
+  "beskrivelse": "Pneumatic diaphragm actuator for a control valve cut open: control air under the diaphragm lifts the diaphragm plate and the spindle against the springs. Without air the springs push the spindle out, so the valve goes to its safe position. The travel is read on the scale in the yoke.",
+  "kilde": {
+    "model": "PN9220E: diaphragm area in the middle size, lowest spring range, the spring pushes the spindle out",
+    "udgave": "TI-P357-30 CTLS Issue 13; the link goes to Spirax Sarco's own, newer edition, and the dimensions, spring range and travel are the same in Issue 18",
+    "maal": [
+      "The height from the foot of the yoke to the top of the diaphragm housing and the diameter of the flange (the dimension sketch)",
+      "The diaphragm area, the spring range and the travel (the tables)",
+      "The shape and position of the housing, the plate, the springs, the spindle, the yoke, the coupling and the scale, scaled to the height on the sectional drawing",
+      "Parts list and materials: yoke, diaphragm housings, diaphragm plate, diaphragm, springs, spindle, washer, spacer tube, O-ring, coupling, adapter, collar, clamp, scale and vent plug"
+    ],
+    "antaget": [
+      "The sectional drawing shows a size with several springs; the number of springs in the ring and the centre spring is assumed",
+      "The rolling diaphragm is drawn as a skirt along the edge of the plate, which gets shorter when the plate is lifted",
+      "The legs of the yoke are drawn as two straight legs with an assumed depth; the air connection, the lifting eyes and the flange bolts are placed after the photo and the drawings without dimensions",
+      "The valve spindle under the coupling is shown only for a short length"
+    ],
+    "stykliste": "The numbered sectional drawing with the materials list (p. 3)",
+    "bilag": []
+  },
+  "grupper": {
+    "Aktuator": "Actuator",
+    "Hus og tilslutning": "Housing and connection"
+  },
+  "dele": [
+    "Yoke",
+    "Upper and lower diaphragm housing",
+    "Diaphragm (rolling diaphragm)",
+    "Diaphragm plate",
+    "Springs",
+    "Spindle with washer, spacer tube and O-ring",
+    "Coupling: connector, adapter, collar and clamp",
+    "Scale",
+    "Vent plug",
+    "Air connection",
+    "Lifting eyes and flange bolts"
+  ],
+  "labels": {
+    "ak_aag": {
+      "navn": "Yoke",
+      "def": "The yoke of cast iron carries the diaphragm housing and is clamped onto the bonnet of the valve. Through the windows the coupling can be seen and the travel read."
+    },
+    "ak_hus": {
+      "navn": "Diaphragm housing",
+      "def": "The two halves are bolted together around the edge of the diaphragm. Under the diaphragm is the air chamber; above it sit the springs, and the space is vented to the atmosphere."
+    },
+    "ak_membran": {
+      "navn": "Diaphragm",
+      "def": "A rolling diaphragm of reinforced rubber. It rolls along the edge of the plate, so the effective area is almost the same over the whole travel, and the force becomes linear."
+    },
+    "ak_plade": {
+      "navn": "Diaphragm plate",
+      "def": "The plate of aluminium transfers the force of the air on the diaphragm to the spindle. The springs stand on the top of the plate."
+    },
+    "ak_fjeder": {
+      "navn": "Springs",
+      "def": "The springs push the spindle out when there is no air. The spring range is the pressures at which the spindle begins and ends its travel."
+    },
+    "ak_spindel": {
+      "navn": "Spindle",
+      "def": "The spindle goes from the diaphragm plate through a bush with seals in the top of the yoke. The seals keep the air in the chamber under the diaphragm."
+    },
+    "ak_kobling": {
+      "navn": "Coupling",
+      "def": "The clamp joins the actuator's spindle to the valve's spindle. The connector is used to set where the valve closes."
+    },
+    "ak_skala": {
+      "navn": "Scale",
+      "def": "A pointer on the coupling follows the spindle along the scale, so the position of the valve can be read on the spot."
+    },
+    "ak_ude": {
+      "navn": "Vent plug",
+      "def": "The space above the diaphragm is connected to the atmosphere through the plug, so the springs do not work against trapped pressure."
+    },
+    "ak_luft": {
+      "navn": "Air connection",
+      "def": "The control air comes from the positioner or an I/P converter and is led into the chamber under the diaphragm."
+    },
+    "ak_flange": {
+      "navn": "Flange and lifting eyes",
+      "def": "The bolts in the flange hold the diaphragm clamped between the housings. The springs are under compression, so the housings are separated only when the springs have been relieved."
+    },
+    "ak_tryk": {
+      "navn": "Control air",
+      "def": "The pressure of the air times the area of the diaphragm gives the force that lifts the plate. The spindle stands still until the force is greater than the springs' preload."
+    },
+    "ak_sikker": {
+      "navn": "Safe position",
+      "def": "If the air fails, the springs push the spindle out. The valve is therefore chosen so it goes to the position that is safe for the plant."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+---
+import KomponentSide from '../../../views/KomponentSide.astro';
+import { data } from '../../../i18n/data';
+
+export function getStaticPaths() {
+  // De danske komponenter tjekkes af den danske rute; data('en') stopper bygget, hvis en engelsk tekst mangler.
+  return data('en').komponenter.map((k) => ({ params: { id: k.slug }, props: { id: k.id } }));
+}
+---
+<KomponentSide sprog="en" id={Astro.props.id} />

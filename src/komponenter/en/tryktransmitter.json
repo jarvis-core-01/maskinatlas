@@ -1,0 +1,77 @@
+{
+  "slug": "pressure-transmitter",
+  "titel": "Pressure transmitter",
+  "beskrivelse": "Pressure transmitter cut open: the pressure reaches a thin steel diaphragm through a narrow channel in the thread. A thin-film measuring bridge on the back of the diaphragm gives a small signal, which the electronics turn into a standard signal at the connector.",
+  "kilde": {
+    "model": "A-10 with circular connector M12 x 1 and G ¼ A, measuring range with dry measuring cell",
+    "udgave": "PE 81.60, 10/2022; the link goes to WIKA's edition 02/2026, the dimensions are from 10/2022",
+    "maal": [
+      "Diameter of the top, width across flats of the hexagon and the height from the sealing face to the top (the dimension sketch with circular connector)",
+      "The process connection: length of the thread and length to the sealing face",
+      "Diameter of the pressure channel (standard)",
+      "Materials: stainless steel in the wetted parts, dry measuring cell at the higher measuring ranges, seal and top of plastic"
+    ],
+    "antaget": [
+      "The data sheet has no section: the measuring cell with diaphragm and thin film, the electronics, the pins of the connector and the wall thickness of the housing are drawn after the usual construction of a pressure transmitter",
+      "The housing below the top, the height of the hexagon and the parts of the connector are measured on the dimension sketch",
+      "The deflection of the diaphragm is so small that it is not shown"
+    ],
+    "stykliste": "The materials and dimension sketch in the data sheet; the parts after the usual construction",
+    "bilag": []
+  },
+  "grupper": {
+    "Tryktransmitter": "Pressure transmitter"
+  },
+  "dele": [
+    "Process connection with thread and pressure channel",
+    "Profile seal",
+    "Hexagon",
+    "Measuring cell with diaphragm",
+    "Thin-film measuring bridge",
+    "Electronics",
+    "Circular connector with pins",
+    "Housing of stainless steel and top of plastic"
+  ],
+  "labels": {
+    "tt_tilslutning": {
+      "navn": "Process connection",
+      "def": "The thread is screwed into a bore in the pipe or vessel. The medium reaches the measuring cell through a narrow pressure channel, which damps pressure surges."
+    },
+    "tt_taetning": {
+      "navn": "Seal",
+      "def": "The seal under the hexagon seals against a flat surface around the bore, so the thread does not have to seal."
+    },
+    "tt_sekskant": {
+      "navn": "Hexagon",
+      "def": "The transmitter is tightened with a spanner on the hexagon and never on the housing, so the measuring cell is not loaded."
+    },
+    "tt_celle": {
+      "navn": "Measuring cell",
+      "def": "The medium presses on a thin steel diaphragm. At the higher measuring ranges the cell is dry, so there is no oil that can leak out into the medium."
+    },
+    "tt_film": {
+      "navn": "Thin-film measuring bridge",
+      "def": "Thin resistors are laid in a measuring bridge on the back of the diaphragm. When the diaphragm bends, the resistors change, and the bridge gives a small voltage that follows the pressure."
+    },
+    "tt_elektronik": {
+      "navn": "Electronics",
+      "def": "The electronics amplify the signal, correct it for the influence of temperature and turn it into a standard signal."
+    },
+    "tt_stik": {
+      "navn": "Connector",
+      "def": "A circular connector with four pins. With a current signal in two wires, the supply and the signal run in the same two wires."
+    },
+    "tt_hus": {
+      "navn": "Housing",
+      "def": "The stainless steel housing with a plastic top protects the electronics against moisture and shock."
+    },
+    "tt_tryk": {
+      "navn": "Pressure",
+      "def": "The pressure in the channel bends the diaphragm a tiny amount. The transmitter withstands a higher pressure than the measuring range, but pressure surges above the limit can destroy the diaphragm."
+    },
+    "tt_signal": {
+      "navn": "Output signal",
+      "def": "The current in the loop follows the pressure linearly between the lowest and the highest value. It is never zero at zero pressure, so a broken wire can be told apart from a zero pressure."
+    }
+  }
+}

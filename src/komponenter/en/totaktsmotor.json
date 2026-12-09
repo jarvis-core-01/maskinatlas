@@ -1,0 +1,148 @@
+{
+  "slug": "two-stroke-crosshead-engine",
+  "titel": "Two-stroke crosshead engine",
+  "beskrivelse": "Two-stroke crosshead engine cut open across through one cylinder: piston, piston rod, crosshead, connecting rod and crankshaft, the scavenge air in through the ports at the bottom and the exhaust gas out through the valve in the cover to the turbocharger.",
+  "kilde": {
+    "model": "MAN B&W S50ME-C9.7, one cylinder (the cross section in the project guide is drawn for S50ME-C9.6)",
+    "udgave": "2021",
+    "maal": [
+      "The cylinder spacing and the stroke",
+      "The width of the bedplate and the distance from the centre of the crankshaft to the underside of the bedplate",
+      "The bore (the number in the type designation)"
+    ],
+    "antaget": [
+      "The cross section in the project guide has no dimensions: the position and size of the parts are measured on the drawing with the stroke as the scale, which also fits the width of the bedplate and the height to the foundation",
+      "The liner and the piston are drawn with the correct bore; the drawing shows them a little wider",
+      "The equipment on the manoeuvring side (the hydraulic unit, the pressure booster, pipes and the gallery), the thrust bearing, the auxiliary blowers and the pipes between the turbocharger, the cooler and the receivers are not drawn",
+      "The turbocharger and the charge air cooler are drawn simplified beside the cylinder",
+      "The valve timing of the exhaust valve and the scavenge ports are typical values, and the engine turns slowly"
+    ],
+    "stykliste": "The project guide's description of the engine's parts (ME Engine description) and the cross section",
+    "bilag": [
+      {
+        "udgave": "199 15 64-7.0, S50ME-C9.6-LGIM, 2024",
+        "brugtTil": "The position and size of the parts in the cross section"
+      },
+      {
+        "udgave": "199 07 85-8.4, 2025",
+        "brugtTil": "The parts and how they are built and work"
+      }
+    ]
+  },
+  "grupper": {
+    "Ramme og drivværk": "Frame and running gear",
+    "Cylinder": "Cylinder",
+    "Luft og udstødning": "Air and exhaust"
+  },
+  "dele": [
+    "Bedplate with main bearing",
+    "Oil sump",
+    "A-frame",
+    "Crosshead guides",
+    "Crankshaft",
+    "Connecting rod",
+    "Crosshead with slipper",
+    "Cylinder frame with scavenge air space",
+    "Stuffing box for the piston rod",
+    "Cylinder liner with scavenge ports and cooling jacket",
+    "Piston with piston rings",
+    "Piston rod",
+    "Cylinder cover",
+    "Exhaust valve",
+    "Fuel valves",
+    "Scavenge air receiver",
+    "Charge air cooler",
+    "Exhaust receiver",
+    "Turbocharger"
+  ],
+  "labels": {
+    "tm_bundramme": {
+      "navn": "Bedplate",
+      "def": "The bedplate carries the engine. Longitudinal girders and cross girders are welded together, and the main bearings sit in the cross girders between the cylinders with thin bearing shells lined with white metal."
+    },
+    "tm_oliebund": {
+      "navn": "Oil sump",
+      "def": "The oil sump under the bedplate collects the lubricating oil that runs back from the bearings and the crosshead and leads it on to the tank."
+    },
+    "tm_rammeboks": {
+      "navn": "A-frame",
+      "def": "The triangular A-frame stands on the bedplate. Long tie rods clamp the bedplate, A-frame and cylinder frame together, so the forces from the combustion go through the rods."
+    },
+    "tm_foering": {
+      "navn": "Crosshead guides",
+      "def": "The slipper of the crosshead runs on the guides, which are welded to the A-frame. They take the side force from the connecting rod."
+    },
+    "tm_krumtap": {
+      "navn": "Crankshaft",
+      "def": "The crankshaft is semi-built: the crank webs are shrunk onto the journals. It turns the up and down movement of the piston into rotation."
+    },
+    "tm_plejl": {
+      "navn": "Connecting rod",
+      "def": "The connecting rod joins the crosshead to the crankpin. It swings from side to side, while the top end goes straight up and down."
+    },
+    "tm_krydshoved": {
+      "navn": "Crosshead",
+      "def": "The crosshead sits between the piston rod and the connecting rod. It runs straight up and down in the guides, so the piston gets no side force, and the liner wears less."
+    },
+    "tm_cylramme": {
+      "navn": "Cylinder frame",
+      "def": "The cylinder frame and the liner form the scavenge air space, where the charge air is ready at the scavenge ports. The stuffing box sits at the bottom."
+    },
+    "tm_pakdaase": {
+      "navn": "Stuffing box",
+      "def": "The stuffing box seals around the piston rod: rings at the top keep the scavenge air in, and rings at the bottom scrape the oil off, so the oil from the crankcase does not get up into the scavenge air space."
+    },
+    "tm_foring": {
+      "navn": "Cylinder liner",
+      "def": "The liner of alloyed cast iron hangs in the cylinder frame. At the bottom it has scavenge ports, which the piston uncovers at the bottom of the stroke; at the top sits the cooling jacket."
+    },
+    "tm_stempel": {
+      "navn": "Piston",
+      "def": "The piston has a crown of heat-resistant steel with piston rings and a skirt of cast iron. It is cooled with oil that runs through the piston rod."
+    },
+    "tm_stang": {
+      "navn": "Piston rod",
+      "def": "The piston rod joins the piston to the crosshead. It is bored, so the cooling oil can run up to the piston and back."
+    },
+    "tm_daeksel": {
+      "navn": "Cylinder cover",
+      "def": "The cover of forged steel has a bore for the exhaust valve in the middle and bores for the fuel valves, the starting valve and the indicator cock."
+    },
+    "tm_udstoed": {
+      "navn": "Exhaust valve",
+      "def": "The exhaust valve is opened hydraulically by the electronic control system and closed by an air spring. The spindle turns slowly round, driven by the exhaust gas."
+    },
+    "tm_braendsel": {
+      "navn": "Fuel valves",
+      "def": "Two or three fuel valves inject the fuel into the cylinder. They open for the high pressure from the pressure booster and are closed by a spring."
+    },
+    "tm_skyllerec": {
+      "navn": "Scavenge air receiver",
+      "def": "The charge air from the cooler is collected in the receiver along the engine and distributed to the cylinders. Non-return valves close when the auxiliary blowers run at start and low load."
+    },
+    "tm_koeler": {
+      "navn": "Charge air cooler",
+      "def": "The cooler cools the air after the turbocharger's compressor. Cooler air is denser, so more air gets into the cylinder."
+    },
+    "tm_udstoedsrec": {
+      "navn": "Exhaust receiver",
+      "def": "The exhaust gas from all the cylinders is collected in the receiver, where the pressure pulses are evened out before the gas goes to the turbocharger."
+    },
+    "tm_turbo": {
+      "navn": "Turbocharger",
+      "def": "The exhaust gas drives a turbine on the same shaft as a compressor. The compressor draws air from the engine room and presses it through the cooler to the scavenge air receiver."
+    },
+    "tm_skylning": {
+      "navn": "Uniflow scavenging",
+      "def": "When the piston uncovers the scavenge ports, charge air flows in at the bottom and pushes the exhaust gas up and out through the valve in the cover. The air runs only one way through the cylinder."
+    },
+    "tm_totakt": {
+      "navn": "The two-stroke process",
+      "def": "The engine has one working stroke for every revolution: combustion and expansion on the way down, exhaust and scavenging around the bottom and compression on the way up."
+    },
+    "tm_sidekraft": {
+      "navn": "The side force goes into the guides",
+      "def": "Because the connecting rod stands at an angle, the pressure on the piston gives a side force. In a crosshead engine it is taken by the crosshead and the guides, not by the piston and the liner."
+    }
+  }
+}

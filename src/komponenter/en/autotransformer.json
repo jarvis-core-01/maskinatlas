@@ -1,0 +1,88 @@
+{
+  "slug": "autotransformer",
+  "titel": "Autotransformer",
+  "beskrivelse": "Variable autotransformer (Variac): a toroidal autotransformer where the output voltage can be set steplessly from zero up to the mains voltage. The winding is a single layer of copper wire around a toroidal core. A carbon brush on an arm slides across the bare track on the top of the winding and takes the voltage from the turn it stands on. Cut in half through the axis.",
+  "kilde": {
+    "model": "RV230/4",
+    "udgave": "Catalogue sheets 14-2 and 14-3",
+    "maal": [
+      "Diameter, height, distance of the terminal block from the axis and its height, length of the threaded bush and diameter and length of the shaft (dimensional drawing one)",
+      "Toroidal autotransformer in open design, input and output voltage and maximum output current (the technical data)",
+      "Three terminals: the two ends of the winding and the brush (the diagram); copper winding with radial wires on the top, black hub and brush arm and terminal block on the side (the picture)"
+    ],
+    "antaget": [
+      "The inner dimensions of the core, the winding, the insulation and the hub and the number of turns are assumed; only the outer dimensions are from the drawing",
+      "The contact track, the brush holder and the spring are drawn according to the usual construction of a variable autotransformer, not according to the data sheet",
+      "The arm turns through an arc with a stop at both ends",
+      "The base plate, the hub and the brackets, lugs and terminals of the terminal block are drawn from the picture with assumed dimensions"
+    ],
+    "stykliste": "The picture, the dimensional drawing and the diagram",
+    "bilag": []
+  },
+  "grupper": {
+    "Variotransformer": "Variable autotransformer"
+  },
+  "dele": [
+    "Toroidal core of transformer steel",
+    "Winding of copper wire",
+    "Contact track",
+    "Carbon brush",
+    "Brush arm with spring",
+    "Shaft",
+    "Threaded bush",
+    "Terminal block"
+  ],
+  "labels": {
+    "vt_kerne": {
+      "navn": "Toroidal core",
+      "def": "The core is wound from a long strip of transformer steel into a ring. The flux runs round the ring with no air gap, so only a small magnetising current is needed."
+    },
+    "vt_vikling": {
+      "navn": "Winding",
+      "def": "A single layer of enamelled copper wire is wound round the whole core. The same winding is both primary and secondary; the mains voltage lies across the whole winding, so each turn gets the same small voltage."
+    },
+    "vt_bane": {
+      "navn": "Contact track",
+      "def": "On the top of the winding the insulation has been removed in a ring, so that the brush makes contact with the wires as it slides across them."
+    },
+    "vt_boerste": {
+      "navn": "Carbon brush",
+      "def": "The carbon brush takes the voltage from the place on the winding where it stands. It is wider than a wire, so that the voltage does not drop out between two turns, and the resistance of the carbon limits the current in the turns it short-circuits."
+    },
+    "vt_arm": {
+      "navn": "Brush arm",
+      "def": "The arm is fixed to the shaft, and a spring in the holder presses the brush down against the track. The arm cannot turn all the way round."
+    },
+    "vt_aksel": {
+      "navn": "Shaft",
+      "def": "The shaft is turned with a knob and passes through an insulating hub in the hole of the core."
+    },
+    "vt_boesning": {
+      "navn": "Threaded bush",
+      "def": "With the threaded bush, a toothed washer and a nut, the variable autotransformer is clamped behind a panel front, so that only the shaft and the knob are exposed."
+    },
+    "vt_klemmer": {
+      "navn": "Terminal block",
+      "def": "Three terminals: one end of the winding, the brush and the other end of the winding, which is common to input and output."
+    },
+    "vt_U1": {
+      "navn": "Input voltage",
+      "def": "The mains is connected to the whole winding, between its two ends.",
+      "enhed": "V"
+    },
+    "vt_U2": {
+      "navn": "Output voltage",
+      "def": "The voltage between the brush and the common end. It grows steadily with the angle of the arm from zero up to the input voltage. Output and input are not galvanically isolated.",
+      "enhed": "V"
+    },
+    "vt_I2": {
+      "navn": "Output current",
+      "def": "The largest current the output may be loaded with.",
+      "enhed": "A"
+    },
+    "vt_flux": {
+      "navn": "Magnetic flux",
+      "def": "The alternating voltage gives a flux that runs round the toroidal core and changes direction in step with the mains; here it is drawn through the winding. All turns enclose the same flux, so the voltage is distributed evenly along the winding."
+    }
+  }
+}

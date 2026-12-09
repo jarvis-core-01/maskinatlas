@@ -1,0 +1,9 @@
+---
+import BegrebFag from '../../../views/BegrebFag.astro';
+import { data } from '../../../i18n/data';
+
+export function getStaticPaths() {
+  return data('en').begrebFag.map((f, nr) => ({ params: { slug: f.slug }, props: { nr } }));
+}
+---
+<BegrebFag sprog="en" nr={Astro.props.nr} />

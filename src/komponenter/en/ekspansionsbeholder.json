@@ -1,0 +1,74 @@
+{
+  "slug": "expansion-vessel",
+  "titel": "Expansion vessel",
+  "beskrivelse": "Closed expansion vessel shown cut open: a diaphragm divides the vessel into a water side and a gas side. When the water in the system heats up and expands, it is pressed into the vessel and compresses the gas, so the pressure rises only slightly.",
+  "kilde": {
+    "model": "Reflex N 50, article 7209400",
+    "udgave": "PR1724en 06-17",
+    "maal": [
+      "The diameter and height of the vessel",
+      "The height of the water connection above the floor and the thread size",
+      "The nominal volume and usable volume, the maximum operating pressure and the pre-charge pressure from the factory",
+      "The diaphragm material (SBR), and that the diaphragm cannot be replaced",
+      "The maximum system and operating temperature"
+    ],
+    "antaget": [
+      "The shape of the shells, the height of the joint and the feet are drawn from the product picture",
+      "The diaphragm is shown in a fixed position with a little water in the vessel; it moves when the amount of water changes",
+      "The gas valve at the top is drawn as an ordinary tyre valve",
+      "The connection is shown as a threaded stub on the outside of the shell; the shell is not shown with a hole"
+    ],
+    "stykliste": "The description in the data sheet (two shells with an epoxy coating, diaphragm to DIN EN 13831, threaded connection)",
+    "bilag": []
+  },
+  "grupper": {
+    "Beholder": "Vessel"
+  },
+  "dele": [
+    "Vessel",
+    "Diaphragm",
+    "Water connection"
+  ],
+  "labels": {
+    "eb_beholder": {
+      "navn": "Vessel",
+      "def": "Two steel shells are joined at the edge around the middle. The vessel is coated with epoxy and built to the European standard for diaphragm expansion vessels."
+    },
+    "eb_membran": {
+      "navn": "Diaphragm",
+      "def": "The rubber diaphragm (SBR) is clamped at the edge between the two shells. It keeps the water and the gas apart and flexes up and down when the amount of water in the vessel changes. It cannot be replaced."
+    },
+    "eb_gas": {
+      "navn": "Gas side",
+      "def": "Above the diaphragm there is nitrogen under pressure. The gas acts like a spring: it is compressed when water comes in and pushes the water out again when the system cools down."
+    },
+    "eb_vand": {
+      "navn": "Water side",
+      "def": "Below the diaphragm is the water of the system. The amount grows when the water heats up and falls when it cools down."
+    },
+    "eb_tilslutning": {
+      "navn": "Water connection",
+      "def": "The vessel is connected to the system with a threaded stub, normally on the return before the pump. The pipe should have an isolating valve with a drain, so the vessel can be checked without emptying the system."
+    },
+    "eb_ventil": {
+      "navn": "Gas valve",
+      "def": "This is where the pre-charge pressure is measured and adjusted while the water side is without pressure. If the pressure has fallen, the vessel can no longer take the expansion, and the safety valve begins to open."
+    },
+    "eb_fod": {
+      "navn": "Feet",
+      "def": "From the medium sizes and up the vessels stand upright on three feet. The smallest ones hang on the wall."
+    },
+    "eb_fortryk": {
+      "navn": "Pre-charge pressure",
+      "def": "The gas pressure when there is no water in the vessel. It is set according to the static height from the vessel to the top of the system, so that there is a little water in the vessel when the system is cold."
+    },
+    "eb_udvidelse": {
+      "navn": "Expansion",
+      "def": "Water takes up more space when it gets hot. The extra water is pressed into the vessel, the gas is compressed, and the pressure in the system rises only slightly instead of rising sharply."
+    },
+    "eb_nytte": {
+      "navn": "Usable volume",
+      "def": "The largest amount of water the vessel can take. It is smaller than the volume of the vessel, because the gas needs room when it is compressed."
+    }
+  }
+}

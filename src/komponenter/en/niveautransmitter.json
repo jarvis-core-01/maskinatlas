@@ -1,0 +1,89 @@
+{
+  "slug": "level-transmitter",
+  "titel": "Level transmitter",
+  "beskrivelse": "Hydrostatic level probe that hangs in its cable at the bottom of a tank. The liquid column above the probe presses on a ceramic diaphragm; the pressure behind the diaphragm is the air pressure, which is led down through a tube in the cable. The difference is the hydrostatic pressure, and the electronics convert it into a signal that follows the liquid level.",
+  "kilde": {
+    "titel": "Level Probe LGC2, Technical Documentation",
+    "model": "LGC2 with outer diameter as version A",
+    "udgave": "TDOCT-0730A, 2017-02",
+    "maal": [
+      "The diameter and length of the probe, the length to the protective cap, the height of the cap and the diameter of the cable (the dimension sketch)",
+      "Housing of stainless steel, ceramic measuring cell, protective cap of plastic, seal and cable insulation (the materials list)",
+      "Dry ceramic measuring cell with pressure equalisation tube through the cable, capacitive measurement and electronics (the measuring principle); clamp, the bending radius of the cable and terminal box with filter (the installation drawing)"
+    ],
+    "antaget": [
+      "The inside of the measuring cell, the electronics and the cap is drawn according to the principle, not according to a sectional drawing",
+      "The height of the probe above the bottom, the dimensions and course of the measuring cell, the O-ring and the pressure equalisation tube, the tank, the liquid, the clamp and the dimensions of the terminal box are assumed"
+    ],
+    "stykliste": "The materials list and the installation drawing",
+    "bilag": []
+  },
+  "grupper": {
+    "Niveausonde": "Level probe",
+    "Installation": "Installation"
+  },
+  "dele": [
+    "Probe housing",
+    "Ceramic measuring cell",
+    "Protective cap",
+    "Seal",
+    "Electronics",
+    "Cable with pressure equalisation tube",
+    "Clamp",
+    "Terminal box with filter"
+  ],
+  "labels": {
+    "nt_hus": {
+      "navn": "Probe housing",
+      "def": "The stainless steel housing is tight and can lie under water all the time. It must hang still; if it moves, it measures wrongly."
+    },
+    "nt_celle": {
+      "navn": "Ceramic measuring cell",
+      "def": "The ceramic diaphragm bends slightly under the pressure. The distance to the electrodes behind it changes, and thereby the capacitance, which the electronics measure."
+    },
+    "nt_haette": {
+      "navn": "Protective cap",
+      "def": "The plastic cap protects the diaphragm against impact and sludge, but lets the liquid through."
+    },
+    "nt_taet": {
+      "navn": "Seal",
+      "def": "An O-ring seals between the measuring cell and the housing, so the liquid does not get in behind the diaphragm."
+    },
+    "nt_elek": {
+      "navn": "Electronics",
+      "def": "The electronics convert the capacitance into a current signal in a two-wire loop, which follows the pressure and thereby the liquid level."
+    },
+    "nt_kabel": {
+      "navn": "Cable",
+      "def": "The cable carries the probe and has conductors and a thin tube that leads the air pressure down behind the diaphragm. The cable must not be kinked, as the tube can then close."
+    },
+    "nt_klemme": {
+      "navn": "Clamp",
+      "def": "The clamp holds the cable, so the probe hangs at the right height above the bottom."
+    },
+    "nt_kasse": {
+      "navn": "Terminal box",
+      "def": "The cable ends in a dry terminal box. A filter lets air reach the tube, but keeps water and dirt out, so the tube does not clog."
+    },
+    "nt_phydr": {
+      "navn": "Hydrostatic pressure",
+      "def": "The liquid column above the diaphragm presses with the density times the acceleration due to gravity times the height.",
+      "enhed": "bar"
+    },
+    "nt_patm": {
+      "navn": "Air pressure",
+      "def": "The air pressure acts both on the liquid surface and, through the tube in the cable, behind the diaphragm. It is therefore subtracted, and the probe measures the gauge pressure, which comes only from the liquid column.",
+      "enhed": "bar"
+    },
+    "nt_h": {
+      "navn": "Level",
+      "def": "The liquid level above the diaphragm is the pressure divided by the density and the acceleration due to gravity. If the density changes, the probe must be set again.",
+      "enhed": "m"
+    },
+    "nt_I": {
+      "navn": "Current signal",
+      "def": "The electronics control the current in the loop between the lowest and highest value, so it follows the level linearly.",
+      "enhed": "mA"
+    }
+  }
+}

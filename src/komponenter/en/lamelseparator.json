@@ -1,0 +1,96 @@
+{
+  "slug": "lamella-separator",
+  "titel": "Lamella separator",
+  "beskrivelse": "Lamella separator (lamella clarifier), cut in half along the middle: a pack of inclined plates gives a large settling area in a small tank. The particles settle on the plates and collect in the sludge hopper at the bottom, and the clarified water is taken off at the top over a serrated weir.",
+  "kilde": {
+    "model": "LC60",
+    "udgave": "EPSS001",
+    "maal": [
+      "Length, width and height, the wider top, the tank, the outlet chamber with sloping bottom, the sludge hopper and the frame (the two dimension drawings)",
+      "Operating water level, settling area, sludge capacity and the ports for inlet, outlet and sludge (the tables)",
+      "Double overflow launder with adjustable serrated weir, sampling point and lifting points (the description and the drawings)"
+    ],
+    "antaget": [
+      "The number, length, inclination and spacing of the plates, the inlet chamber and the dimensions inside the tank are assumed; the plates are drawn fewer and with larger spacing than in reality",
+      "The launders are drawn along both long sides and the outlet under the flat part of the outlet chamber"
+    ],
+    "stykliste": "The data sheet's drawings and description",
+    "bilag": [
+      {
+        "udgave": "E10800 en 6.2026",
+        "brugtTil": "How a lamella separator works: the path of the water through the plate pack and the sludge outlet"
+      }
+    ]
+  },
+  "grupper": {
+    "Vand": "Water",
+    "Slam og stel": "Sludge and frame"
+  },
+  "dele": [
+    "Tank",
+    "Inlet",
+    "Lamella plates",
+    "Double overflow launder with serrated weir",
+    "Outlet",
+    "Sludge hopper",
+    "Sludge outlet",
+    "Sampling point",
+    "Frame with lifting points"
+  ],
+  "labels": {
+    "ls_tank": {
+      "navn": "Tank",
+      "def": "The tank carries the plate pack. A baffle at the inlet leads the water down under the plates, so it does not run directly to the overflow."
+    },
+    "ls_indloeb": {
+      "navn": "Inlet",
+      "def": "The untreated water enters the inlet chamber at the end of the tank, often after a flocculant has been added."
+    },
+    "ls_plader": {
+      "navn": "Lamella plates",
+      "def": "The inclined plates give a large settling area in little space: a particle only has to sink a short distance before it hits a plate, and then it slides down."
+    },
+    "ls_rende": {
+      "navn": "Overflow launders",
+      "def": "The clarified water runs over the serrated edges to a launder on each side. The weir edges are adjustable, so they can be set at the same height all the way along, and the water is distributed evenly."
+    },
+    "ls_udloeb": {
+      "navn": "Outlet",
+      "def": "The launders run to the outlet chamber at the end, and from there the clarified water goes out."
+    },
+    "ls_tragt": {
+      "navn": "Sludge hopper",
+      "def": "The cone-shaped bottom collects the sludge, so it can be drawn off as a thicker sludge."
+    },
+    "ls_slam": {
+      "navn": "Sludge outlet",
+      "def": "At the bottom of the hopper the sludge is taken out, for example with a sludge pump."
+    },
+    "ls_proeve": {
+      "navn": "Sampling point",
+      "def": "Sampling cocks at different heights, so you can see how high the sludge stands and how thick it is."
+    },
+    "ls_stel": {
+      "navn": "Frame",
+      "def": "The frame carries the tank and hopper and has lifting points, so the plant can be moved as one unit."
+    },
+    "ls_vand": {
+      "navn": "Path of the water",
+      "def": "The water goes down under the plates and up between them. The more slowly it rises, the more particles have time to sink down onto the plates."
+    },
+    "ls_slamvej": {
+      "navn": "Path of the sludge",
+      "def": "The sludge slides down the plates against the water flow and collects in the hopper."
+    },
+    "ls_A": {
+      "navn": "Settling area",
+      "def": "The area of the plates seen from straight above, added together. This is what counts for the settling, not the base area of the tank.",
+      "enhed": "m²"
+    },
+    "ls_qA": {
+      "navn": "Surface loading",
+      "def": "The flow divided by the settling area. Particles that sink faster than this velocity are caught on the plates.",
+      "enhed": "m/h"
+    }
+  }
+}

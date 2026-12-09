@@ -1,0 +1,94 @@
+{
+  "slug": "air-circuit-breaker",
+  "titel": "Air circuit breaker (ACB)",
+  "beskrivelse": "Air circuit breaker cut open through the middle pole: the current goes from the upper terminal through the fixed and the moving contact to the lower terminal. On opening, the arc runs up into the arc chute; the closing springs are charged again, so the breaker can be closed in an instant by pressing the button.",
+  "kilde": {
+    "model": "Emax E1 B-N, three poles, fixed version with horizontal rear terminals",
+    "udgave": "1SDC200006D0209",
+    "maal": [
+      "The width, the height and the depth to the front of the frame",
+      "The height of the terminals above the base, their thickness and width, and how far they stick out at the back",
+      "The pole spacing and the width of the front plate"
+    ],
+    "antaget": [
+      "The section in the catalogue has no dimensions: the position and size of the parts are measured on it and set in proportion to the dimension sketch",
+      "The mechanism is simplified to the main shaft with a link to each moving contact, the cam and the closing springs",
+      "The front plate is drawn simply with the buttons and the charging handle, and the current transformer is drawn as a ring around the lower terminal"
+    ],
+    "stykliste": "The parts in the section in the catalogue (p. 1/8): frame, current transformer, pole housing, terminals, fixed and moving main and arcing contacts, arc chute, terminal box, protection unit, operating mechanism and closing springs",
+    "bilag": []
+  },
+  "grupper": {
+    "Strømvej og brydning": "Current path and breaking",
+    "Betjening og beskyttelse": "Operation and protection"
+  },
+  "dele": [
+    "Supporting frame of sheet steel",
+    "Current transformer for the protection unit",
+    "Pole housing of insulating material",
+    "Horizontal rear terminals",
+    "Fixed main and arcing contacts",
+    "Moving main and arcing contacts",
+    "Arc chute",
+    "Terminal box (fixed version)",
+    "Protection unit",
+    "Mechanism for closing and opening",
+    "Closing springs"
+  ],
+  "labels": {
+    "ac_klemme": {
+      "navn": "Rear terminals",
+      "def": "The busbars from the board are bolted to the terminals at the back of the breaker: the supply on the upper one and the outgoing circuit on the lower one."
+    },
+    "ac_fast": {
+      "navn": "Fixed contacts",
+      "def": "The main contact carries the current when the breaker is closed. The arcing contact above it opens last, so the arc forms there and does not burn the main contact."
+    },
+    "ac_bevaeg": {
+      "navn": "Moving contact",
+      "def": "The contact turns about its foot at the lower terminal and is pressed against the fixed contacts by the mechanism. Flexible braids carry the current from it to the terminal."
+    },
+    "ac_kammer": {
+      "navn": "Arc chute",
+      "def": "The arc runs up along the arcing contacts in between the steel plates, where it is split, cooled and extinguished. The gases escape through the top."
+    },
+    "ac_polhus": {
+      "navn": "Pole housing",
+      "def": "Each pole sits in its own compartment of insulating material, so an arc cannot jump to the neighbouring pole."
+    },
+    "ac_trafo": {
+      "navn": "Current transformer",
+      "def": "A current transformer around each terminal measures the current for the protection unit and also gives it power to work with."
+    },
+    "ac_stel": {
+      "navn": "Supporting frame",
+      "def": "A frame of sheet steel carries the poles and the mechanism. The breaker is bolted down in the feet of the frame."
+    },
+    "ac_udloeser": {
+      "navn": "Protection unit",
+      "def": "The electronic protection unit gets the currents from the transformers and trips the breaker according to the set values for overload, short circuit and earth fault."
+    },
+    "ac_mekanisme": {
+      "navn": "Mechanism",
+      "def": "The mechanism turns the main shaft, which opens and closes all poles at the same time. It opens when the protection unit or the stop button trips it."
+    },
+    "ac_fjeder": {
+      "navn": "Closing springs",
+      "def": "The springs are charged with the handle on the front or a motor. When the breaker is closed, the springs release and close the contacts quickly, however fast the button is pressed."
+    },
+    "ac_klemkasse": {
+      "navn": "Terminal box",
+      "def": "The terminal box at the top collects the wires for the auxiliary contacts, the coils and the protection unit."
+    },
+    "ac_dobbelt": {
+      "navn": "Main contact and arcing contact",
+      "def": "When the breaker opens, the main contact lets go first, and the current goes through the arcing contact for a moment. Then the arc forms only on the arcing contact, and the main contact stays clean."
+    },
+    "selektivitet": {
+      "def": "Air circuit breakers sit in the main switchboard. They can be set to wait a moment in a short circuit, so only the breaker nearest the fault trips."
+    },
+    "brydeevne": {
+      "def": "The largest short-circuit current the breaker can break safely. It must be at least as large as the largest short-circuit current in the board."
+    }
+  }
+}

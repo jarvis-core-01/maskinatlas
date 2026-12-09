@@ -1,24 +1,38 @@
 ---
 // "For dig og din AI" er sidens røde tråd. Kassen står på sektionssiderne og siger det samme hver gang:
 // hvilken fil materialet ligger i, og at man gerne må give det til sin AI. Sidens eget tip står i <slot />.
-import { github, githubOffentlig, licens } from '../data/profil';
+// På engelsk peger den på en fil, sitet selv laver med de engelske tekster (src/pages/en/data/), for filen i repoet
+// er på dansk.
+import { github, githubOffentlig, licens, licensEn } from '../data/profil';
+import { sprogFor } from '../i18n/sprog';
 
 interface Props {
-  /** Hvad filen indeholder, i bestemt flertal: "formlerne", "begreberne", "tabellerne". */
+  /** Hvad filen indeholder, i bestemt flertal: "formlerne", "begreberne", "tabellerne" (på engelsk "formulas" osv.). */
   hvad: string;
   /** Stien i repoet, fx src/data/studie/formler.json. */
   fil: string;
+  /** Den engelske udgave: adressen på filen på sitet, fx /en/data/formulas.json. */
+  url?: string;
 }
-const { hvad, fil } = Astro.props;
-const filnavn = fil.split('/').at(-1);
+const { hvad, fil, url } = Astro.props;
+const en = sprogFor(Astro.url.pathname) === 'en';
+const filnavn = (url ?? fil).split('/').at(-1);
 ---
 <aside class="til-ai" data-pagefind-ignore>
-  <p class="label">Til din AI</p>
-  <p>
-    {githubOffentlig ? (
-      <>Alle {hvad} ligger i én fil, <a href={`${github}/blob/main/${fil}`}>{filnavn}</a>, på GitHub. </>
-    ) : null}
-    Du må gerne give dem til din AI, for de er under <a href={licens} rel="license">CC BY-SA 4.0</a>.
-    <slot />
-  </p>
+  <p class="label">{en ? 'For your AI' : 'Til din AI'}</p>
+  {en ? (
+    <p>
+      {url ? <>All the {hvad} are in one file, <a href={url}>{filnavn}</a>. </> : null}
+      You are welcome to give them to your AI, as they are under <a href={licensEn} rel="license">CC BY-SA 4.0</a>.
+      <slot />
+    </p>
+  ) : (
+    <p>
+      {githubOffentlig ? (
+        <>Alle {hvad} ligger i én fil, <a href={`${github}/blob/main/${fil}`}>{filnavn}</a>, på GitHub. </>
+      ) : null}
+      Du må gerne give dem til din AI, for de er under <a href={licens} rel="license">CC BY-SA 4.0</a>.
+      <slot />
+    </p>
+  )}
 </aside>

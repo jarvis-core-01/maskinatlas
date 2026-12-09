@@ -3,6 +3,9 @@
 // og tilstanden vises som en prik i diagrammerne. Punkterne kan gemmes som 1, 2, 3 … og forbindes, fx til et
 // kølekredsløb eller en dampproces.
 // Regnes i browseren med CoolProp (src/lib/stofberegner.ts), som Formelsamlingens stoftabel.
+// Sproget følger siden: teksterne her står i T, og scriptet læser sine fra data-tekster.
+import { sprogFor, visTal } from '../i18n/sprog';
+
 interface Props {
   /** CoolProps navn på stoffet, fx Water eller R717 */
   id: string;
@@ -14,56 +17,112 @@ interface Props {
   tsSvg?: string;
 }
 const { id, Tc, svg, tsSvg } = Astro.props;
+const sprog = sprogFor(Astro.url.pathname);
+const en = sprog === 'en';
 
 // [felt, navn, enhed] – samme rækker som Formelsamlingens tilstand, plus mætningstemperatur og overhedning
-const RAEKKER: [string, string, string][] = [
-  ['T', 'Temperatur t', '°C'], ['p', 'Tryk p', 'bar'], ['h', 'Specifik entalpi h', 'kJ/kg'],
-  ['s', 'Specifik entropi s', 'kJ/(kg·K)'], ['u', 'Specifik indre energi u', 'kJ/kg'], ['v', 'Specifikt volumen v', 'm³/kg'],
-  ['rho', 'Densitet ρ', 'kg/m³'], ['x', 'Dampkvalitet x', '–'], ['Ts', 'Mætningstemperatur ved p', '°C'],
-  ['dT', 'Overhedning', 'K'], ['cp', 'Varmefylde cₚ', 'kJ/(kg·K)'], ['cv', 'Varmefylde cᵥ', 'kJ/(kg·K)'],
-  ['mu', 'Dynamisk viskositet μ', 'Pa·s'], ['lambda', 'Varmeledningsevne λ', 'W/(m·K)'], ['Pr', 'Prandtl-tal Pr', '–'],
-  ['c', 'Lydhastighed c', 'm/s'],
-];
+const RAEKKER: [string, string, string][] = en
+  ? [
+      ['T', 'Temperature t', '°C'], ['p', 'Pressure p', 'bar'], ['h', 'Specific enthalpy h', 'kJ/kg'],
+      ['s', 'Specific entropy s', 'kJ/(kg·K)'], ['u', 'Specific internal energy u', 'kJ/kg'], ['v', 'Specific volume v', 'm³/kg'],
+      ['rho', 'Density ρ', 'kg/m³'], ['x', 'Vapour quality x', '–'], ['Ts', 'Saturation temperature at p', '°C'],
+      ['dT', 'Superheat', 'K'], ['cp', 'Specific heat cₚ', 'kJ/(kg·K)'], ['cv', 'Specific heat cᵥ', 'kJ/(kg·K)'],
+      ['mu', 'Dynamic viscosity μ', 'Pa·s'], ['lambda', 'Thermal conductivity λ', 'W/(m·K)'], ['Pr', 'Prandtl number Pr', '–'],
+      ['c', 'Speed of sound c', 'm/s'],
+    ]
+  : [
+      ['T', 'Temperatur t', '°C'], ['p', 'Tryk p', 'bar'], ['h', 'Specifik entalpi h', 'kJ/kg'],
+      ['s', 'Specifik entropi s', 'kJ/(kg·K)'], ['u', 'Specifik indre energi u', 'kJ/kg'], ['v', 'Specifikt volumen v', 'm³/kg'],
+      ['rho', 'Densitet ρ', 'kg/m³'], ['x', 'Dampkvalitet x', '–'], ['Ts', 'Mætningstemperatur ved p', '°C'],
+      ['dT', 'Overhedning', 'K'], ['cp', 'Varmefylde cₚ', 'kJ/(kg·K)'], ['cv', 'Varmefylde cᵥ', 'kJ/(kg·K)'],
+      ['mu', 'Dynamisk viskositet μ', 'Pa·s'], ['lambda', 'Varmeledningsevne λ', 'W/(m·K)'], ['Pr', 'Prandtl-tal Pr', '–'],
+      ['c', 'Lydhastighed c', 'm/s'],
+    ];
 const vand = id === 'Water';
 // Kondensering 35 °C, dog mindst 5 K under det kritiske punkt (R744: 25 °C)
 const tKond = Math.min(35, Math.floor(Tc - 273.15 - 5));
 // Genveje: [tekst, k1, enhed1, værdi1, k2, enhed2, værdi2]. "psat:t" betyder mætningstrykket ved t °C.
 const GENVEJE: string[][] = vand
   ? [
-      ['Mættet damp ved p', 'p', 'bar', '10', 'x', '', '1'],
-      ['Mættet væske ved t', 'T', 'degC', '20', 'x', '', '0'],
-      ['Overhedet (p, t)', 'p', 'bar', '10', 'T', 'degC', '250'],
-      ['1 atm og 20 °C', 'p', 'bar', '1,01325', 'T', 'degC', '20'],
+      [en ? 'Saturated steam at p' : 'Mættet damp ved p', 'p', 'bar', '10', 'x', '', '1'],
+      [en ? 'Saturated liquid at t' : 'Mættet væske ved t', 'T', 'degC', '20', 'x', '', '0'],
+      [en ? 'Superheated (p, t)' : 'Overhedet (p, t)', 'p', 'bar', '10', 'T', 'degC', '250'],
+      [en ? '1 atm and 20 °C' : '1 atm og 20 °C', 'p', 'bar', visTal(sprog, '1.01325'), 'T', 'degC', '20'],
     ]
   : [
-      ['Mættet damp ved −10 °C', 'T', 'degC', '-10', 'x', '', '1'],
-      [`Mættet væske ved ${tKond} °C`, 'T', 'degC', String(tKond), 'x', '', '0'],
-      ['10 K overhedet ved −10 °C', 'p', 'bar', 'psat:-10', 'T', 'degC', '0'],
+      [en ? 'Saturated vapour at −10 °C' : 'Mættet damp ved −10 °C', 'T', 'degC', '-10', 'x', '', '1'],
+      [en ? `Saturated liquid at ${tKond} °C` : `Mættet væske ved ${tKond} °C`, 'T', 'degC', String(tKond), 'x', '', '0'],
+      [en ? '10 K superheated at −10 °C' : '10 K overhedet ved −10 °C', 'p', 'bar', 'psat:-10', 'T', 'degC', '0'],
     ];
 const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x', '', '1'];
+const T = en
+  ? {
+      titel: tsSvg ? 'State, log p-h and T-s chart' : 'State and log p-h chart', kendt: 'Known state – two properties',
+      stoerrelse: 'Property', vaerdi: 'Value', enhed: 'Unit', genveje: 'Shortcuts:', tilstand: 'State',
+      coolprop: 'The state is calculated with CoolProp in your browser. It is downloaded the first time you use the calculator (about 4 MB).',
+      beregn: 'Calculate', diagram: 'Chart', ph: 'log p-h chart', ts: 'T-s chart',
+      aflaes: 'Move the mouse over the chart to read it. Click to look up the point.',
+      phTekst: 'log p-h: the saturation curve (solid line) with isotherms (dashed) and the critical point.',
+      tsTekst: 'T-s: the saturation curve (solid line) with isobars (dashed), lines of constant vapour quality x and the critical point. Two points at the same pressure are joined along the isobar.',
+      prik: 'The dot with a ring is the state from the calculator; saved points have numbers.',
+      gem: 'Put a dot in the chart', kreds: 'Connect as a cycle', ryd: 'Clear the points', punkt: 'Point', dh: 'Δh from previous', fjern: 'Remove',
+      reference: vand ? 'IAPWS (u = 0 and s = 0 for saturated liquid at the triple point)' : 'IIR (h = 200 kJ/kg and s = 1 kJ/(kg·K) for saturated liquid at 0 °C)',
+      referenceTitel: 'Reference state',
+      forskudt: 'Numbers from other tables may be offset; it is the differences that count. In the saturated region c<sub>p</sub>, viscosity etc. are not defined for the mixture. Look up saturated liquid (x = 0) and saturated vapour (x = 1) separately.',
+      noscript: 'The calculator and the dots in the chart need JavaScript. The tables below work without it.',
+    }
+  : {
+      titel: tsSvg ? 'Tilstand, log p-h- og T-s-diagram' : 'Tilstand og log p-h-diagram', kendt: 'Kendt tilstand – to størrelser',
+      stoerrelse: 'Størrelse', vaerdi: 'Værdi', enhed: 'Enhed', genveje: 'Genveje:', tilstand: 'Tilstand',
+      coolprop: 'Tilstanden regnes med CoolProp i din browser. Den hentes første gang, du bruger beregneren (ca. 4 MB).',
+      beregn: 'Beregn', diagram: 'Diagram', ph: 'log p-h-diagram', ts: 'T-s-diagram',
+      aflaes: 'Før musen over diagrammet for at aflæse det. Klik for at slå punktet op.',
+      phTekst: 'log p-h: mætningskurven (fuld streg) med isotermer (stiplet) og det kritiske punkt.',
+      tsTekst: 'T-s: mætningskurven (fuld streg) med isobarer (stiplet), linjer med konstant dampkvalitet x og det kritiske punkt. To punkter med samme tryk forbindes langs isobaren.',
+      prik: 'Prikken med ring er tilstanden fra beregneren; gemte punkter har numre.',
+      gem: 'Sæt prik i diagrammet', kreds: 'Forbind som kredsløb', ryd: 'Ryd punkterne', punkt: 'Punkt', dh: 'Δh fra forrige', fjern: 'Fjern',
+      reference: vand ? 'IAPWS (u = 0 og s = 0 for mættet væske i trippelpunktet)' : 'IIR (h = 200 kJ/kg og s = 1 kJ/(kg·K) for mættet væske ved 0 °C)',
+      referenceTitel: 'Referencetilstand',
+      forskudt: 'Tal fra andre tabeller kan være forskudt; det er forskellene, der tæller. I det mættede område er c<sub>p</sub>, viskositet m.m. ikke defineret for blandingen. Slå mættet væske (x = 0) og mættet damp (x = 1) op hver for sig.',
+      noscript: 'Beregneren og prikkerne i diagrammet kræver JavaScript. Tabellerne herunder virker uden.',
+    };
+// Teksterne, scriptet selv skriver
+const scriptTekster = en
+  ? {
+      T: 'Temperature t', p: 'Pressure p', x: 'Vapour quality x', h: 'Enthalpy h', s: 'Entropy s', rho: 'Density ρ',
+      underkoelet: 'subcooled', overhedet: 'superheated', maettet: 'saturated', superkritisk: 'supercritical', kritisk: 'critical',
+      henter: 'Fetching CoolProp …', regnet: 'Calculated with CoolProp 8.1 in your browser.', ikkeHentet: 'CoolProp could not be fetched: {fejl}. Try again.',
+      fejl: 'Error: {fejl}', underkoeling: 'Subcooling', overhedning: 'Superheat', gemPunkt: 'Put a dot in the chart (point {n})', fjernPunkt: 'Remove point {n}',
+    }
+  : {
+      T: 'Temperatur t', p: 'Tryk p', x: 'Dampkvalitet x', h: 'Entalpi h', s: 'Entropi s', rho: 'Densitet ρ',
+      underkoelet: 'underkølet', overhedet: 'overhedet', maettet: 'mættet', superkritisk: 'superkritisk', kritisk: 'kritisk',
+      henter: 'Henter CoolProp …', regnet: 'Regnet med CoolProp 8.1 i din browser.', ikkeHentet: 'CoolProp kunne ikke hentes: {fejl}. Prøv igen.',
+      fejl: 'Fejl: {fejl}', underkoeling: 'Underkøling', overhedning: 'Overhedning', gemPunkt: 'Sæt prik i diagrammet (punkt {n})', fjernPunkt: 'Fjern punkt {n}',
+    };
 ---
-<section class="stofberegner" data-stof={id} data-start={JSON.stringify(start)}>
-  <h2 class="label">{tsSvg ? 'Tilstand, log p-h- og T-s-diagram' : 'Tilstand og log p-h-diagram'}</h2>
+<section class="stofberegner" data-stof={id} data-start={JSON.stringify(start)} data-sprog={sprog} data-tekster={JSON.stringify(scriptTekster)}>
+  <h2 class="label">{T.titel}</h2>
   <div class="sb-gitter">
     <div class="sb-venstre kun-js">
       <form class="sb-form" autocomplete="off">
         <fieldset>
-          <legend>Kendt tilstand – to størrelser</legend>
+          <legend>{T.kendt}</legend>
           {[1, 2].map((i) => (
             <div class="sb-input">
-              <select name={`k${i}`} aria-label={`Størrelse ${i}`}></select>
-              <input name={`v${i}`} inputmode="decimal" aria-label={`Værdi ${i}`} />
-              <select name={`u${i}`} aria-label={`Enhed ${i}`}></select>
+              <select name={`k${i}`} aria-label={`${T.stoerrelse} ${i}`}></select>
+              <input name={`v${i}`} inputmode="decimal" aria-label={`${T.vaerdi} ${i}`} />
+              <select name={`u${i}`} aria-label={`${T.enhed} ${i}`}></select>
             </div>
           ))}
         </fieldset>
         <div class="sb-genveje">
-          <span class="meta">Genveje:</span>
+          <span class="meta">{T.genveje}</span>
           {GENVEJE.map(([tekst, ...v]) => <button type="button" class="sb-lille-knap" data-genvej={JSON.stringify(v)}>{tekst}</button>)}
         </div>
       </form>
       <div class="sb-resultat">
-        <div class="sb-hoved"><h3>Tilstand</h3><span class="sb-fase" aria-live="polite" hidden></span></div>
+        <div class="sb-hoved"><h3>{T.tilstand}</h3><span class="sb-fase" aria-live="polite" hidden></span></div>
         <table class="sb-tabel">
           <tbody>
             {RAEKKER.map(([k, l, u]) => (
@@ -72,47 +131,46 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
           </tbody>
         </table>
         <p class="sb-status meta" aria-live="polite">
-          Tilstanden regnes med CoolProp i din browser. Den hentes første gang, du bruger beregneren (ca. 4 MB).
-          <button type="button" class="sb-lille-knap" data-start-knap>Beregn</button>
+          {T.coolprop}
+          <button type="button" class="sb-lille-knap" data-start-knap>{T.beregn}</button>
         </p>
       </div>
     </div>
     <div class="sb-hoejre">
       {tsSvg && (
-        <div class="sb-faner kun-js" role="group" aria-label="Diagram">
-          <button type="button" class="sb-lille-knap" data-fane="ph" aria-pressed="true">log p-h-diagram</button>
-          <button type="button" class="sb-lille-knap" data-fane="Ts" aria-pressed="false">T-s-diagram</button>
+        <div class="sb-faner kun-js" role="group" aria-label={T.diagram}>
+          <button type="button" class="sb-lille-knap" data-fane="ph" aria-pressed="true">{T.ph}</button>
+          <button type="button" class="sb-lille-knap" data-fane="Ts" aria-pressed="false">{T.ts}</button>
         </div>
       )}
-      <p class="sb-aflaes meta kun-js">Før musen over diagrammet for at aflæse det. Klik for at slå punktet op.</p>
+      <p class="sb-aflaes meta kun-js">{T.aflaes}</p>
       <figure class="diagram-ramme sb-diagram" data-diagram="ph">
         <Fragment set:html={svg} />
         <figcaption class="meta">
-          log p-h: mætningskurven (fuld streg) med isotermer (stiplet) og det kritiske punkt. <span class="kun-js">Prikken med ring er tilstanden fra beregneren; gemte punkter har numre.</span>
+          {T.phTekst} <span class="kun-js">{T.prik}</span>
         </figcaption>
       </figure>
       {tsSvg && (
         <figure class="diagram-ramme sb-diagram" data-diagram="Ts">
           <Fragment set:html={tsSvg} />
           <figcaption class="meta">
-            T-s: mætningskurven (fuld streg) med isobarer (stiplet), linjer med konstant dampkvalitet x og det kritiske
-            punkt. To punkter med samme tryk forbindes langs isobaren. <span class="kun-js">Prikken med ring er tilstanden fra beregneren; gemte punkter har numre.</span>
+            {T.tsTekst} <span class="kun-js">{T.prik}</span>
           </figcaption>
         </figure>
       )}
       <div class="sb-punkter kun-js">
         <div class="sb-punkt-knapper">
-          <button type="button" class="knap" data-gem disabled>Sæt prik i diagrammet</button>
-          <label class="meta"><input type="checkbox" data-kreds checked /> Forbind som kredsløb</label>
-          <button type="button" class="sb-lille-knap" data-ryd hidden>Ryd punkterne</button>
+          <button type="button" class="knap" data-gem disabled>{T.gem}</button>
+          <label class="meta"><input type="checkbox" data-kreds checked /> {T.kreds}</label>
+          <button type="button" class="sb-lille-knap" data-ryd hidden>{T.ryd}</button>
         </div>
         <div class="tabel-ramme" hidden>
           <table class="stoftabel sb-punkttabel">
             <thead>
               <tr>
-                <th>Punkt</th><th>t<br /><span class="enhed">°C</span></th><th>p<br /><span class="enhed">bar</span></th>
+                <th>{T.punkt}</th><th>t<br /><span class="enhed">°C</span></th><th>p<br /><span class="enhed">bar</span></th>
                 <th>h<br /><span class="enhed">kJ/kg</span></th><th>s<br /><span class="enhed">kJ/(kg·K)</span></th>
-                <th>x<br /><span class="enhed">–</span></th><th>Δh fra forrige<br /><span class="enhed">kJ/kg</span></th><th><span class="skjult">Fjern</span></th>
+                <th>x<br /><span class="enhed">–</span></th><th>{T.dh}<br /><span class="enhed">kJ/kg</span></th><th><span class="skjult">{T.fjern}</span></th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -122,67 +180,70 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
     </div>
   </div>
   <p class="meta kun-js">
-    Referencetilstand: {vand ? 'IAPWS (u = 0 og s = 0 for mættet væske i trippelpunktet)' : 'IIR (h = 200 kJ/kg og s = 1 kJ/(kg·K) for mættet væske ved 0 °C)'}.
-    Tal fra andre tabeller kan være forskudt; det er forskellene, der tæller. I det mættede område er c<sub>p</sub>,
-    viskositet m.m. ikke defineret for blandingen. Slå mættet væske (x = 0) og mættet damp (x = 1) op hver for sig.
+    {T.referenceTitel}: {T.reference}. <Fragment set:html={T.forskudt} />
   </p>
-  <noscript><p class="meta">Beregneren og prikkerne i diagrammet kræver JavaScript. Tabellerne herunder virker uden.</p></noscript>
+  <noscript><p class="meta">{T.noscript}</p></noscript>
 </section>
 
 <script>
-  import { hentCoolProp, lavStof, StofFejl, FASE_DA, type Stof, type Stoerrelse, type Tilstand } from '../lib/stofberegner';
-  import { fmtDa } from '../lib/tal';
-
-  // Kendte størrelser og deres enheder: [enhed, tekst, til SI]
-  const IND: Record<Stoerrelse, { navn: string; enheder: [string, string, (v: number) => number][] }> = {
-    T: { navn: 'Temperatur t', enheder: [['degC', '°C', (v) => v + 273.15], ['K', 'K', (v) => v]] },
-    p: { navn: 'Tryk p', enheder: [['bar', 'bar', (v) => v * 1e5], ['kPa', 'kPa', (v) => v * 1e3], ['MPa', 'MPa', (v) => v * 1e6]] },
-    x: { navn: 'Dampkvalitet x', enheder: [['', '–', (v) => v]] },
-    h: { navn: 'Entalpi h', enheder: [['kJkg', 'kJ/kg', (v) => v * 1e3]] },
-    s: { navn: 'Entropi s', enheder: [['kJkgK', 'kJ/(kg·K)', (v) => v * 1e3]] },
-    rho: { navn: 'Densitet ρ', enheder: [['kgm3', 'kg/m³', (v) => v]] },
-  };
-  // Visning af resultatet: [felt, fra SI, betydende cifre]
-  const UD: [keyof Tilstand | 'dT', (v: number) => number, number][] = [
-    ['T', (v) => v - 273.15, 6], ['p', (v) => v / 1e5, 6], ['h', (v) => v / 1e3, 6], ['s', (v) => v / 1e3, 6],
-    ['u', (v) => v / 1e3, 6], ['v', (v) => v, 6], ['rho', (v) => v, 6], ['x', (v) => v, 6], ['Ts', (v) => v - 273.15, 6],
-    ['dT', (v) => v, 4], ['cp', (v) => v / 1e3, 6], ['cv', (v) => v / 1e3, 6], ['mu', (v) => v, 5], ['lambda', (v) => v, 5],
-    ['Pr', (v) => v, 5], ['c', (v) => v, 5],
-  ];
-  // Et tomt felt er ikke 0 (Number('') er 0), men "intet tal", så beregneren beder om to tal
-  const tal = (txt: string) => (txt.trim() === '' ? NaN : Number(txt.trim().replace(/\s/g, '').replace('−', '-').replace(',', '.')));
-  // 1,23·10^-5 → 1,23·10<sup>−5</sup> (teksten består kun af tal og tegn fra fmtDa)
-  const html = (t: string) => t.replace(/\^(-?\d+)/, (_, e: string) => `<sup>${e.replace('-', '−')}</sup>`).replace(/^-/, '−');
-  const vis = (v: number, sig: number) => html(fmtDa(v, sig));
-
-  // Aksernes mål fra data-akse på hvert diagram (logPh og tsDiagram i src/lib/diagram.ts)
-  interface Akse {
-    type: 'ph' | 'Ts'; W: number; H: number; l: number; r: number; t: number; b: number;
-    h0: number; h1: number; lp0: number; lp1: number; s0: number; s1: number; t0: number; t1: number;
-  }
-  type XY = [number, number];
-  interface Diagram {
-    svg: SVGSVGElement; A: Akse; gPunkter: SVGGElement; gProces: SVGGElement; sigte: SVGLineElement[];
-    /** Tilstandens sted i diagrammet (SVG-koordinater) */
-    xy(t: Tilstand): XY;
-    /** Linjen fra a til b */
-    sti(a: Tilstand, b: Tilstand): XY[];
-    /** Aflæsningen ved musen */
-    aflaes(x: number, y: number): string;
-    /** Formularens felter efter et klik */
-    klik(x: number, y: number): string[];
-  }
-  const SVGNS = 'http://www.w3.org/2000/svg';
-  // Overhedning eller underkøling [K] under det kritiske tryk. Over den kritiske temperatur kalder CoolProp fasen
-  // superkritisk gas, men under det kritiske tryk er dampen stadig overhedet i forhold til mætningstemperaturen.
-  const overUnder = (t: Tilstand) => (t.Ts === null || t.fase === 'twophase' ? null : Math.abs(t.T - t.Ts));
-  // Fasen i punkttabellen, når der ikke er en dampkvalitet
-  const FASE_KORT: Record<Tilstand['fase'], string> = {
-    liquid: 'underkølet', gas: 'overhedet', twophase: 'mættet', supercritical: 'superkritisk', supercritical_gas: 'superkritisk',
-    supercritical_liquid: 'superkritisk', critical_point: 'kritisk', unknown: '?',
-  };
+  import { hentCoolProp, lavStof, StofFejl, FASE_DA, FASE_EN, type Stof, type Stoerrelse, type Tilstand } from '../lib/stofberegner';
+  import { fmtSprog } from '../lib/tal';
 
   for (const rod of document.querySelectorAll<HTMLElement>('.stofberegner')) {
+    const sprog = rod.dataset.sprog === 'en' ? 'en' : 'da';
+    const tx: Record<string, string> = JSON.parse(rod.dataset.tekster!);
+    const fmt = (v: number, sig: number) => fmtSprog(sprog, v, sig);
+    const FASE = sprog === 'en' ? FASE_EN : FASE_DA;
+
+    // Kendte størrelser og deres enheder: [enhed, tekst, til SI]
+    const IND: Record<Stoerrelse, { navn: string; enheder: [string, string, (v: number) => number][] }> = {
+      T: { navn: tx.T, enheder: [['degC', '°C', (v) => v + 273.15], ['K', 'K', (v) => v]] },
+      p: { navn: tx.p, enheder: [['bar', 'bar', (v) => v * 1e5], ['kPa', 'kPa', (v) => v * 1e3], ['MPa', 'MPa', (v) => v * 1e6]] },
+      x: { navn: tx.x, enheder: [['', '–', (v) => v]] },
+      h: { navn: tx.h, enheder: [['kJkg', 'kJ/kg', (v) => v * 1e3]] },
+      s: { navn: tx.s, enheder: [['kJkgK', 'kJ/(kg·K)', (v) => v * 1e3]] },
+      rho: { navn: tx.rho, enheder: [['kgm3', 'kg/m³', (v) => v]] },
+    };
+    // Visning af resultatet: [felt, fra SI, betydende cifre]
+    const UD: [keyof Tilstand | 'dT', (v: number) => number, number][] = [
+      ['T', (v) => v - 273.15, 6], ['p', (v) => v / 1e5, 6], ['h', (v) => v / 1e3, 6], ['s', (v) => v / 1e3, 6],
+      ['u', (v) => v / 1e3, 6], ['v', (v) => v, 6], ['rho', (v) => v, 6], ['x', (v) => v, 6], ['Ts', (v) => v - 273.15, 6],
+      ['dT', (v) => v, 4], ['cp', (v) => v / 1e3, 6], ['cv', (v) => v / 1e3, 6], ['mu', (v) => v, 5], ['lambda', (v) => v, 5],
+      ['Pr', (v) => v, 5], ['c', (v) => v, 5],
+    ];
+    // Et tomt felt er ikke 0 (Number('') er 0), men "intet tal", så beregneren beder om to tal
+    const tal = (txt: string) => (txt.trim() === '' ? NaN : Number(txt.trim().replace(/\s/g, '').replace('−', '-').replace(',', '.')));
+    // 1,23·10^-5 → 1,23·10<sup>−5</sup> (teksten består kun af tal og tegn fra fmtSprog)
+    const html = (t: string) => t.replace(/\^(-?\d+)/, (_, e: string) => `<sup>${e.replace('-', '−')}</sup>`).replace(/^-/, '−');
+    const vis = (v: number, sig: number) => html(fmt(v, sig));
+
+    // Aksernes mål fra data-akse på hvert diagram (logPh og tsDiagram i src/lib/diagram.ts)
+    interface Akse {
+      type: 'ph' | 'Ts'; W: number; H: number; l: number; r: number; t: number; b: number;
+      h0: number; h1: number; lp0: number; lp1: number; s0: number; s1: number; t0: number; t1: number;
+    }
+    type XY = [number, number];
+    interface Diagram {
+      svg: SVGSVGElement; A: Akse; gPunkter: SVGGElement; gProces: SVGGElement; sigte: SVGLineElement[];
+      /** Tilstandens sted i diagrammet (SVG-koordinater) */
+      xy(t: Tilstand): XY;
+      /** Linjen fra a til b */
+      sti(a: Tilstand, b: Tilstand): XY[];
+      /** Aflæsningen ved musen */
+      aflaes(x: number, y: number): string;
+      /** Formularens felter efter et klik */
+      klik(x: number, y: number): string[];
+    }
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    // Overhedning eller underkøling [K] under det kritiske tryk. Over den kritiske temperatur kalder CoolProp fasen
+    // superkritisk gas, men under det kritiske tryk er dampen stadig overhedet i forhold til mætningstemperaturen.
+    const overUnder = (t: Tilstand) => (t.Ts === null || t.fase === 'twophase' ? null : Math.abs(t.T - t.Ts));
+    // Fasen i punkttabellen, når der ikke er en dampkvalitet
+    const FASE_KORT: Record<Tilstand['fase'], string> = {
+      liquid: tx.underkoelet, gas: tx.overhedet, twophase: tx.maettet, supercritical: tx.superkritisk, supercritical_gas: tx.superkritisk,
+      supercritical_liquid: tx.superkritisk, critical_point: tx.kritisk, unknown: '?',
+    };
+
     const id = rod.dataset.stof!;
     const form = rod.querySelector<HTMLFormElement>('.sb-form')!;
     const felt = (n: string) => form.elements.namedItem(n) as HTMLInputElement & HTMLSelectElement;
@@ -227,10 +288,10 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
           },
           aflaes(x, y) {
             const s = sAf(x), T = TAf(y), ph = stof?.vedTs(T, s) ?? null;
-            return `s = ${fmtDa(s / 1e3, 4)} kJ/(kg·K) · t = ${fmtDa(T - 273.15, 3)} °C` +
-              (ph ? ` · p = ${fmtDa(ph.p / 1e5, 3)} bar · h = ${fmtDa(ph.h / 1e3, 4)} kJ/kg` : '');
+            return `s = ${fmt(s / 1e3, 4)} kJ/(kg·K) · t = ${fmt(T - 273.15, 3)} °C` +
+              (ph ? ` · p = ${fmt(ph.p / 1e5, 3)} bar · h = ${fmt(ph.h / 1e3, 4)} kJ/kg` : '');
           },
-          klik: (x, y) => ['T', 'degC', fmtDa(TAf(y) - 273.15, 4), 's', 'kJkgK', fmtDa(sAf(x) / 1e3, 4)],
+          klik: (x, y) => ['T', 'degC', fmt(TAf(y) - 273.15, 4), 's', 'kJkgK', fmt(sAf(x) / 1e3, 4)],
         };
       }
       // log p-h: h på den vandrette akse, p logaritmisk på den lodrette
@@ -244,9 +305,9 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
         sti: (a, b) => [xy(a), xy(b)], // isobarer og isenthalper er rette linjer i log p-h
         aflaes(x, y) {
           const h = hAf(x), p = pAf(y), T = stof?.TvedPh(p, h) ?? null;
-          return `h = ${fmtDa(h / 1e3, 4)} kJ/kg · p = ${fmtDa(p / 1e5, 3)} bar` + (T === null ? '' : ` · t = ${fmtDa(T - 273.15, 3)} °C`);
+          return `h = ${fmt(h / 1e3, 4)} kJ/kg · p = ${fmt(p / 1e5, 3)} bar` + (T === null ? '' : ` · t = ${fmt(T - 273.15, 3)} °C`);
         },
-        klik: (x, y) => ['p', 'bar', fmtDa(pAf(y) / 1e5, 3), 'h', 'kJkg', fmtDa(hAf(x) / 1e3, 4)],
+        klik: (x, y) => ['p', 'bar', fmt(pAf(y) / 1e5, 3), 'h', 'kJkg', fmt(hAf(x) / 1e3, 4)],
       };
     }
     const diagrammer = [...rod.querySelectorAll<SVGSVGElement>('svg.diagram[data-akse]')].map(lavDiagram);
@@ -276,16 +337,16 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
     // ------------------------------------------------------------ CoolProp
     function start(): Promise<Stof | null> {
       henter ??= (async () => {
-        status.textContent = 'Henter CoolProp …';
+        status.textContent = tx.henter;
         try {
-          stof = lavStof(await hentCoolProp(), id);
+          stof = lavStof(await hentCoolProp(), id, sprog);
           try { localStorage.setItem('stofberegner', '1'); } catch { /* privat tilstand */ }
-          status.textContent = 'Regnet med CoolProp 8.1 i din browser.';
+          status.textContent = tx.regnet;
           gemKnap.disabled = false;
           return stof;
         } catch (e) {
           henter = null;
-          status.textContent = `CoolProp kunne ikke hentes: ${(e as Error).message}. Prøv igen.`;
+          status.textContent = tx.ikkeHentet.replace('{fejl}', (e as Error).message);
           return null;
         }
       })();
@@ -301,12 +362,12 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
       try {
         nu = stof.tilstand(k1, v1, k2, v2);
         visTilstand(nu);
-        status.textContent = 'Regnet med CoolProp 8.1 i din browser.';
+        status.textContent = tx.regnet;
         status.classList.remove('sb-fejl');
       } catch (e) {
         nu = null;
         visTilstand(null);
-        status.textContent = e instanceof StofFejl ? e.message : `Fejl: ${(e as Error).message}`;
+        status.textContent = e instanceof StofFejl ? e.message : tx.fejl.replace('{fejl}', (e as Error).message);
         status.classList.add('sb-fejl');
       }
       gemKnap.disabled = !nu;
@@ -316,12 +377,12 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
     function visTilstand(t: Tilstand | null) {
       faseEl.hidden = !t;
       if (t) {
-        faseEl.textContent = FASE_DA[t.fase];
+        faseEl.textContent = FASE[t.fase];
         faseEl.dataset.fase = t.fase;
       }
       const dT = t ? overUnder(t) : null;
       const dTnavn = rod.querySelector<HTMLElement>('[data-felt="dT"] th')!;
-      dTnavn.textContent = t && t.Ts !== null && t.T < t.Ts ? 'Underkøling' : 'Overhedning';
+      dTnavn.textContent = t && t.Ts !== null && t.T < t.Ts ? tx.underkoeling : tx.overhedning;
       for (const [k, fra, sig] of UD) {
         const v = k === 'dT' ? dT : t ? (t[k] as number | null) : null;
         const tr = rod.querySelector<HTMLElement>(`[data-felt="${k}"]`)!;
@@ -360,16 +421,16 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
     }
     function tegn() {
       diagrammer.forEach(tegnDiagram);
-      gemKnap.textContent = `Sæt prik i diagrammet (punkt ${punkter.length + 1})`;
+      gemKnap.textContent = tx.gemPunkt.replace('{n}', String(punkter.length + 1));
       rydKnap.hidden = punktRamme.hidden = punkter.length === 0;
       punktBody.innerHTML = punkter.map((t, i) => {
         const forrige = i > 0 ? punkter[i - 1] : kreds.checked && punkter.length > 2 ? punkter[punkter.length - 1] : null;
         // Δh på 0,1 kJ/kg; et indtastet tal med færre cifre giver ellers fx −0,0003542 for en drøvling
-        const dh = forrige ? html(fmtDa(Math.round((t.h - forrige.h) / 100) / 10 || 0, 6)) : '–';
-        const x = t.x !== null ? vis(t.x, 4) : t.Ts === null ? FASE_KORT[t.fase] : t.T > t.Ts ? 'overhedet' : 'underkølet';
+        const dh = forrige ? html(fmt(Math.round((t.h - forrige.h) / 100) / 10 || 0, 6)) : '–';
+        const x = t.x !== null ? vis(t.x, 4) : t.Ts === null ? FASE_KORT[t.fase] : t.T > t.Ts ? tx.overhedet : tx.underkoelet;
         return `<tr><td class="sb-nr-celle">${i + 1}</td><td>${vis(t.T - 273.15, 5)}</td><td>${vis(t.p / 1e5, 5)}</td><td>${vis(t.h / 1e3, 5)}</td>` +
           `<td>${vis(t.s / 1e3, 5)}</td><td>${x}</td><td>${dh}</td>` +
-          `<td><button type="button" class="sb-fjern" data-fjern="${i}" aria-label="Fjern punkt ${i + 1}">×</button></td></tr>`;
+          `<td><button type="button" class="sb-fjern" data-fjern="${i}" aria-label="${tx.fjernPunkt.replace('{n}', String(i + 1))}">×</button></td></tr>`;
       }).join('');
     }
 
@@ -401,7 +462,7 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
         const s = stof ?? (await start());
         if (!s) return;
         const p = s.psat(Number(v[psat].slice(5)) + 273.15);
-        v[psat] = p === null ? '' : fmtDa(p / 1e5, 5);
+        v[psat] = p === null ? '' : fmt(p / 1e5, 5);
       }
       saet(v);
       beregn();
@@ -465,4 +526,3 @@ const start = vand ? ['p', 'bar', '10', 'x', '', '1'] : ['T', 'degC', '-10', 'x'
     else tegn();
   }
 </script>
-

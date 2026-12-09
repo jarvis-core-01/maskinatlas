@@ -1,0 +1,87 @@
+{
+  "slug": "stepper-motor",
+  "titel": "Stepper motor",
+  "beskrivelse": "Hybrid stepper motor with two phases, cut open. The rotor has two rings of teeth with a magnet between them, and the stator has eight poles with teeth. Each time the driver switches the current to the next phase, the rotor's teeth are pulled a quarter of a tooth further, so the motor turns in small, fixed steps and can hold its position without a sensor.",
+  "kilde": {
+    "model": "ST5918L3008-A (NEMA 23)",
+    "udgave": "Drawing 20001505 Rev 06, 02.06.2022",
+    "maal": [
+      "The flange's square and corner radius, the hole spacing and the holes, the pilot, the shaft's diameter and projection and the length of the motor (the dimensioned drawing)",
+      "Step angle, holding torque, current, resistance, inductance and the rotor's moment of inertia for the three connections (the specification)",
+      "The cable with eight leads and the connector, the connections and the preload spring at the bearing (the drawing and the connection table)"
+    ],
+    "antaget": [
+      "The lengths of the bearing end caps and the lamination stack, the stator's poles and teeth, the rotor's rings of teeth, the magnet and the windings are drawn according to the usual construction of a hybrid stepper motor; the rotor's number of teeth is calculated from the step angle",
+      "The size of the bearings is assumed, and the cable is shortened; the ends of the windings and the through bolts are not drawn",
+      "The animation shows full steps with one phase at a time"
+    ],
+    "stykliste": "The dimensioned drawing, the bearing drawing and the connection table on the drawing",
+    "bilag": []
+  },
+  "grupper": {
+    "Motor": "Motor"
+  },
+  "dele": [
+    "Rotor with two rings of teeth",
+    "Permanent magnet",
+    "Stator with eight poles",
+    "Windings for phase A and B",
+    "Shaft",
+    "Ball bearings with preload spring",
+    "Bearing end caps with flange and pilot",
+    "Cable with connector"
+  ],
+  "labels": {
+    "sm_rotor": {
+      "navn": "Rotor",
+      "def": "The rotor has two rings of teeth with many small teeth. One ring is offset half a tooth from the other."
+    },
+    "sm_magnet": {
+      "navn": "Permanent magnet",
+      "def": "The magnet between the rings of teeth is magnetised lengthwise, so one ring becomes a north pole and the other a south pole."
+    },
+    "sm_stator": {
+      "navn": "Stator",
+      "def": "The laminated stator has eight poles with teeth. Every second pole belongs to phase A, the others to phase B."
+    },
+    "sm_vikling": {
+      "navn": "Windings",
+      "def": "Each phase has two windings, each with its own pair of leads, so the motor can be connected unipolar, in series or in parallel. The windings that carry current light up."
+    },
+    "sm_aksel": {
+      "navn": "Shaft",
+      "def": "The shaft transmits the torque and has a limit for the axial and radial force."
+    },
+    "sm_leje": {
+      "navn": "Ball bearings",
+      "def": "Two ball bearings carry the rotor. A preload spring at one bearing takes up the axial play."
+    },
+    "sm_flange": {
+      "navn": "Flange",
+      "def": "The front bearing end cap is the flange with four holes and a pilot that fits in the hole of the machine."
+    },
+    "sm_kabel": {
+      "navn": "Cable",
+      "def": "The cable has eight leads, two for each winding, and ends in a connector."
+    },
+    "sm_trin": {
+      "navn": "Step angle",
+      "def": "For every change of the current the rotor turns a fixed angle. With two phases and that ring of teeth, this gives two hundred steps per revolution.",
+      "enhed": "°"
+    },
+    "sm_moment": {
+      "navn": "Holding torque",
+      "def": "The largest torque the motor can hold against at standstill with current in the windings. With series and parallel connection it is greater than with unipolar.",
+      "enhed": "Nm"
+    },
+    "sm_strom": {
+      "navn": "Current per winding",
+      "def": "The current that the driver sends in time with the steps. The permitted current depends on how the windings are connected.",
+      "enhed": "A"
+    },
+    "sm_tand": {
+      "navn": "Tooth offset",
+      "def": "The distance between two poles is not a whole number of the rotor's tooth pitches: it is six and a quarter teeth. When the teeth of one phase line up with the rotor's, the teeth of the next phase are a quarter of a tooth out of line, and when the current switches phase, the rotor is pulled a quarter of a tooth further."
+    }
+  }
+}

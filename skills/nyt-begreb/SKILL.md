@@ -67,6 +67,8 @@ Byg derefter siden i repoet:
 npm run build
 ```
 
+Skriv også den engelske tekst, for sitet findes på engelsk (Machine Atlas, /en/), og bygget stopper, hvis et begreb mangler sin. Den står i `src/data/en/begreber.json` under `begreber` med begrebets id: `t`, `kort` (hvis den danske har en), `d` og `u`, hvis enheden har et dansk ord. Britisk engelsk og decimalpunktum; symbol og formel skrives ikke om. En ny kategori skal også have sit engelske navn under `fag` i samme fil. Har formlens LaTeX ord i `\text{…}`, skal ordene også stå i `src/data/en/tex.json` (dansk → engelsk).
+
 Bygget skal gå igennem uden fejl. Det stopper også, hvis en kategori eller et "se også"-id ikke findes, eller hvis en formel mangler sin LaTeX. Mangler `node_modules`, så kør `npm install` først.
 
 ## Til sidst

@@ -1,0 +1,52 @@
+{
+  "slug": "roller-bearing",
+  "titel": "Roller bearing",
+  "beskrivelse": "Single-row cylindrical roller bearing cut open: an outer ring with two flanges, a smooth inner ring and cylindrical rollers in a cage – a bearing that takes large radial forces and lets the shaft slide lengthwise.",
+  "kilde": {
+    "model": "NU 310 ECP, plastic cage, normal bearing clearance (CN)",
+    "udgave": "product page, viewed December 2026",
+    "maal": [
+      "Bore, outside diameter and width"
+    ],
+    "antaget": [
+      "SKF does not state the diameter of the raceways, the number and size of the rollers or the height of the flanges on the product page; they are set so that the rollers fill the ring height as in a typical bearing of this size",
+      "The cage is drawn as two rings with bars between the rollers"
+    ],
+    "stykliste": "The description on the product page (single row, NU design, two flanges on the outer ring, none on the inner ring, plastic cage)",
+    "bilag": []
+  },
+  "grupper": {},
+  "dele": [
+    "Inner ring",
+    "Outer ring with flanges",
+    "Cylindrical rollers",
+    "Cage"
+  ],
+  "labels": {
+    "rl_inder": {
+      "navn": "Inner ring",
+      "def": "The inner ring has no flanges, so the rollers can slide on it. The shaft can therefore expand lengthwise when it gets warm, without the bearing being squeezed. The bearing is therefore a good floating bearing."
+    },
+    "rl_yder": {
+      "navn": "Outer ring with flanges",
+      "def": "The outer ring has a flange on each side that guides the rollers. The outer ring with the rollers and the cage can be drawn off the inner ring, so the rings can be fitted separately."
+    },
+    "rl_ruller": {
+      "navn": "Cylindrical rollers",
+      "def": "The rollers touch the raceways along a line and not at a point like a ball. The bearing can therefore carry a much larger radial force than a ball bearing of the same size, but almost no axial force."
+    },
+    "rl_bur": {
+      "navn": "Cage",
+      "def": "The plastic cage keeps the rollers evenly spaced and parallel to the shaft. It does not tolerate high temperatures for long."
+    },
+    "rl_bane": {
+      "navn": "Raceways",
+      "def": "The surfaces of the rings on which the rollers run. If the bearing is fitted skew, only one end of the rollers carries the load, and the raceways flake at the edge."
+    },
+    "rl_levetid": {
+      "navn": "Basic rating life",
+      "def": "The number of revolutions that nine out of ten identical bearings survive before fatigue damage occurs. For roller bearings the exponent is ten thirds instead of three as for ball bearings, because the line contact distributes the load better.",
+      "enhed": "million revolutions"
+    }
+  }
+}

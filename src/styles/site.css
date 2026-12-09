@@ -142,6 +142,22 @@ h3.label { margin: 1.75rem 0 .9rem; padding-bottom: .5rem; border-bottom: 1px so
 }
 .tema-knap:hover { color: var(--heading); border-color: var(--line-strong); }
 .tema-knap svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Sprogknappen (EN på de danske sider, DA på de engelske): samme ramme som temaknappen, med to bogstaver */
+.sprog-knap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 .45rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-decoration: none;
+}
+.sprog-knap:hover { color: var(--heading); border-color: var(--line-strong); }
 :root[data-theme='dark'] .ikon-maane, :root:not([data-theme='dark']) .ikon-sol { display: none; }
 .site-header nav a[aria-current='page'] { color: var(--heading); border-bottom-color: var(--accent); }
 
