@@ -15,14 +15,15 @@ import type { Komponent, Model } from './typer';
 const D_T = 150; // T-stykkets diameter (et af målene i faktabladet)
 const GODS = 1;
 const L_FORL = 500; // forlængerrøret
+const D_F = 130; // sidegrenen og forlængerrøret (rengøringsafsnittet)
 // Antaget (målt i forhold til T-stykket på tegningen)
 const R_T = D_T / 2;
-const R_F = 35; // forlængerrørets radius
+const R_F = D_F / 2;
 const Y_GREN = 200; // sidegrenens akse
 const H_T = 400; // T-stykkets højde over skorstenen
 const X_ENDE = -150 - L_FORL; // forlængerrørets ende med dækpladen
-const X_STANG = X_ENDE - 10; // den lodrette del af elektrodeholderen
-const BOKS = { x0: -700, x1: -620, y0: -260, y1: 40 };
+const X_STANG = X_ENDE - 30; // den lodrette del af elektrodeholderen
+const BOKS = { x0: X_STANG - 40, x1: X_STANG + 40, y0: -260, y1: 40 };
 const Y_ISO0 = 60;
 const Y_ISO1 = 150;
 const Y_ELEK1 = -430; // elektrodens nederste ende
@@ -31,7 +32,7 @@ const MUR = { b: 250, y0: -450 };
 export const elektrofilter: Komponent = {
   id: 'elektrofilter',
   titel: 'Elektrofilter',
-  beskrivelse: 'Elektrofilter på toppen af en skorsten, skåret op. En tynd elektrode hænger midt i kanalen og får høj spænding. Den sender elektroner ud i røggassen, støvet bliver ladet og trækkes ud mod skorstenens væg, hvor det sætter sig. Det samme princip bruges i store filtre på kraftværker, bare med mange elektroder og plader.',
+  beskrivelse: 'Elektrofilter på toppen af en skorsten, skåret op. En tynd elektrode hænger midt i kanalen og får høj spænding. Den sender elektroner ud i røggassen, støvet bliver ladet og trækkes ud mod skorstenens væg, hvor det sætter sig. Store elektrofiltre på kraftværker virker efter samme princip.',
   fag: 'Miljøteknik og renseanlæg',
   kilde: {
     titel: 'ePURO Electrostatic Particle Filter for Residential Appliances, Installation, Operation, Maintenance and Servicing Manual',
@@ -40,13 +41,14 @@ export const elektrofilter: Komponent = {
     url: 'https://schiedel.com/downloads/en-GB/Installation%20&%20assembly%20instructions/ePURO-installation-and-operating-instructions-UK.pdf',
     model: 'ePURO (fremstillet af OekoSolve) på muret skorsten med T-stykke 150',
     maal: [
-      'T-stykkets diameter og godstykkelse og forlængerrørets længde (faktabladet og leverancen)',
-      'Elektrodens største spænding, effektforbruget, den største røggastemperatur, kedeleffekten og tryktabet (faktabladet)',
-      'Delene: elektronikboks med fjedre, justermøtrikker og isolator, konsol, fleksibel elektrode med sekskantet holder, temperaturføler, T-stykke, forlængerrør, monteringsbeslag og hætte (leverancen, oversigten og detaljetegningen)',
+      'T-stykkets diameter og godstykkelse, forlængerrørets længde og sidegrenens diameter (faktabladet, leverancen og rengøringsafsnittet)',
+      'Elektrodens største spænding og spændingen ved denne kanaldiameter, effektforbruget, den største røggastemperatur, kedeleffekten og tryktabet (faktabladet og indstillingen af spændingen)',
+      'Delene: elektronikboks med fjedre, justermøtrikker og isolator, konsol, fleksibel elektrode med sekskantet holder, temperaturføler, T-stykke, forlængerrør, monteringsbeslag og terminal (leverancen, oversigten og detaljetegningen); følerens spids stikker lidt ind i sidegrenen (monteringsvejledningen)',
       'Virkemåden, og at elektroden skal hænge midt i kanalen hele vejen ned (princippet og monteringsvejledningen)',
     ],
     antaget: [
-      'Forlængerrørets diameter og isolatorens, kassens og konsollens størrelse er målt i forhold til T-stykket på detaljetegningen',
+      'Isolatorens, kassens og konsollens størrelse og T-stykkets højde er målt i forhold til T-stykket på detaljetegningen; murstokken er antaget',
+      'Dækpladen for enden af forlængerrøret og terminalens form er antaget',
       'Elektrodens længde og de små spidser, der viser, hvor elektronerne sendes ud, er antaget',
       'Skorstenen er vist som en muret stamme med rund kanal; dækslet over kassen er ikke tegnet',
       'Støvet er vist som prikker, der stiger op og trækkes ud mod væggen, og feltet som streger fra elektroden til væggen',
@@ -63,22 +65,22 @@ export const elektrofilter: Komponent = {
     { navn: 'Forlængerrør med dækplade', label: 'ef_forl' },
     { navn: 'Konsol med beslag', label: 'ef_konsol' },
     { navn: 'Skorsten med ankerplade', label: 'ef_skorsten' },
-    { navn: 'Hætte', label: 'ef_haette' },
+    { navn: 'Terminal', label: 'ef_haette' },
   ],
   labels: [
     { id: 'ef_elektrode', lag: 'dele', gruppe: 'Filter', navn: 'Elektrode', def: 'Den fleksible elektrode hænger midt i kanalen og får høj spænding. Den skal hænge helt i midten hele vejen ned, ellers virker filteret ikke ordentligt.' },
     { id: 'ef_holder', lag: 'dele', gruppe: 'Filter', navn: 'Elektrodeholder', def: 'Den sekskantede stang fører spændingen fra isolatoren gennem forlængerrøret ind til elektroden og holder den i midten.' },
-    { id: 'ef_isolator', lag: 'dele', gruppe: 'Filter', navn: 'Isolator', def: 'Isolatoren bærer elektrodeholderen og isolerer den høje spænding fra kassen. Med justermøtrikkerne på fjedrene rettes holderen op, så elektroden hænger i midten. Den rengøres ved eftersynet.' },
-    { id: 'ef_boks', lag: 'dele', gruppe: 'Filter', navn: 'Elektronikboks', def: 'Kassen rummer højspændingsmodulet og styringen. Filteret tænder selv, når røggassen bliver varm, og slukker, når den køler af. En lampe viser driften.' },
+    { id: 'ef_isolator', lag: 'dele', gruppe: 'Filter', navn: 'Isolator', def: 'Isolatoren bærer elektrodeholderen og isolerer den høje spænding fra kassen. Med justermøtrikkerne på fjedrene rettes holderen op, så elektroden hænger i midten. Den rengøres sammen med forlængerrøret med nogle års mellemrum.' },
+    { id: 'ef_boks', lag: 'dele', gruppe: 'Filter', navn: 'Elektronikboks', def: 'Kassen rummer højspændingsmodulet og styringen. Filteret tænder selv, når røggassen bliver varm, og slukker, når den køler af. En lampe viser med grønt og rødt, om filteret kører, eller om der er en fejl.' },
     { id: 'ef_foeler', lag: 'dele', gruppe: 'Filter', navn: 'Temperaturføler', def: 'Føleren i T-stykket måler røggassens temperatur, så filteret kun kører, når der fyres.' },
     { id: 'ef_tstykke', lag: 'dele', gruppe: 'Montage', navn: 'T-stykke', def: 'T-stykket sidder på en ankerplade på toppen af skorstenen. Røggassen går lige igennem, og sidegrenen fører elektrodeholderen ind.' },
     { id: 'ef_forl', lag: 'dele', gruppe: 'Montage', navn: 'Forlængerrør', def: 'Røret fra T-stykkets sidegren fører elektrodeholderen ud til kassen ved siden af skorstenen.' },
     { id: 'ef_konsol', lag: 'dele', gruppe: 'Montage', navn: 'Konsol', def: 'Konsollen hænger med en løkke på forlængerrøret og er skruet fast på skorstenen. Kassen hænger på den.' },
     { id: 'ef_skorsten', lag: 'dele', gruppe: 'Montage', navn: 'Skorsten', def: 'Støvet sætter sig på skorstenens indervæg og klumper sammen til grove flager, som skorstensfejeren fjerner ved eftersynet.' },
-    { id: 'ef_haette', lag: 'dele', gruppe: 'Montage', navn: 'Hætte', def: 'Hætten på toppen af T-stykket holder regnen ude.' },
+    { id: 'ef_haette', lag: 'dele', gruppe: 'Montage', navn: 'Terminal', def: 'Terminalen afslutter T-stykket foroven, og røggassen går ud under den.' },
     { id: 'ef_roeg', lag: 'tryk', navn: 'Røggas', def: 'Røggassen fra ildstedet stiger op gennem skorstenen forbi elektroden. Filteret giver næsten intet tryktab.' },
-    { id: 'ef_U', lag: 'effekt', navn: 'Højspænding', symbol: 'U', enhed: 'kV', def: 'Elektroden får op til tredive tusind volt i forhold til den jordede væg.' },
-    { id: 'ef_felt', lag: 'effekt', navn: 'Elektrisk felt', def: 'Tæt på den tynde elektrode er feltet så stærkt, at den sender elektroner ud. De sætter sig på støvet og giver det ladning.' },
+    { id: 'ef_U', lag: 'effekt', navn: 'Højspænding', symbol: 'U', enhed: 'kV', def: 'Elektroden får høj spænding i forhold til væggen: ved en kanal som denne omkring fireogtyve tusind volt og højst tredive tusind.' },
+    { id: 'ef_felt', lag: 'effekt', navn: 'Elektrisk felt', def: 'Tæt på den tynde elektrode er feltet så stærkt, at den sender elektroner ud. De bevæger sig ud mod væggen, og undervejs bliver støvet ladet og trækkes samme vej.' },
     { id: 'ef_stoev', lag: 'effekt', navn: 'Støv', def: 'Det ladede støv trækkes ud mod væggen og bliver siddende. Filteret fjerner størstedelen af de fine partikler.' },
   ],
   byg(T): Model {
@@ -144,7 +146,7 @@ export const elektrofilter: Komponent = {
     drejY([[0, H_T + 70], [110, H_T + 40], [110, H_T + 37], [0, H_T + 67]], rustfri);
     for (const v of [Math.PI / 2, (7 * Math.PI) / 6, (11 * Math.PI) / 6]) {
       const ben = new T.Mesh(new T.CylinderGeometry(mm(2), mm(2), mm(50), 8), rustfriHel);
-      ben.position.set(mm((R_T - 4) * Math.cos(v)), mm(H_T + 23), mm((R_T - 4) * Math.sin(v)));
+      ben.position.set(mm((R_T + 1) * Math.cos(v)), mm(H_T + 23), mm((R_T + 1) * Math.sin(v)));
       gruppe.add(ben);
     }
     // Sidegrenen, båndet, forlængerrøret og dækpladen med hul til holderen
@@ -212,8 +214,8 @@ export const elektrofilter: Komponent = {
     for (const y of [-250, -60]) kasse(xK + 8, -MUR.b, y, y + 10, -15, 15, stålHel);
     kasse(BOKS.x1, xK, -100, 0, -20, 20, stålHel);
     // Temperaturføleren i sidegrenen med kabel til kassen, og netkablet
-    kasse(-118, -102, Y_GREN + R_F, Y_GREN + R_F + 14, -8, 8, mørk);
-    drejY([[0, Y_GREN + 5], [3, Y_GREN + 5], [3, Y_GREN + R_F], [0, Y_GREN + R_F]], stål, -110);
+    kasse(-118, -102, Y_GREN + R_F - 0.5, Y_GREN + R_F + 14, -8, 8, mørk);
+    drejY([[0, Y_GREN + R_F - GODS - 3], [3, Y_GREN + R_F - GODS - 3], [3, Y_GREN + R_F - 0.5], [0, Y_GREN + R_F - 0.5]], stål, -110); // spidsen stikker lidt ind i grenen
     kabel([[-110, Y_GREN + R_F + 14, 0], [-200, Y_GREN + R_F + 40, -40], [-500, Y_GREN + 60, -60], [BOKS.x1 - 10, BOKS.y1 - 20, -42]], 2.5, mørk);
     kabel([[(BOKS.x0 + BOKS.x1) / 2, BOKS.y0, 0], [(BOKS.x0 + BOKS.x1) / 2, BOKS.y0 - 60, 10], [(BOKS.x0 + BOKS.x1) / 2 + 30, BOKS.y0 - 150, 40]], 3, mørk);
 
@@ -246,7 +248,7 @@ export const elektrofilter: Komponent = {
       return x - Math.floor(x);
     };
     const støv = Array.from({ length: ANTAL }, (_, i) => ({
-      v: -0.25 - 2.65 * tilfældig(i),
+      v: -0.4 - 2.35 * tilfældig(i),
       r0: 8 + 45 * tilfældig(i + 100),
       træf: 0.45 + 0.35 * tilfældig(i + 200),
       fase: i / ANTAL,
