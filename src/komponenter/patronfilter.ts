@@ -6,7 +6,7 @@
 // Donaldsons reservedelsblad F119568-AU. Patronernes placering, renluftkammerets højde, trykluftbeholderen, ventilerne
 // og blæserørene er antaget efter tegningerne.
 // x er bredden, y er op (y = 0 er gulvet), z er dybden med forsiden mod +z. Alt til højre for aksen gennem den højre
-// række patroner (x > X_SNIT) er skåret væk.
+// søjle patroner (x > X_SNIT) er skåret væk.
 import type * as THREE from 'three';
 import { drej, modUret, strømbånd } from './dele';
 import type { Komponent, Model } from './typer';
@@ -29,7 +29,7 @@ const ÅBNING_UD: [number, number] = [528, 914]; // udløbsåbningen
 const L_PATRON = 660;
 const PATRON = 349; // patronens trekantede tværsnit
 // Antaget efter tegningerne
-const X_SNIT = 241; // aksen i den højre række
+const X_SNIT = 241; // aksen i den højre søjle
 const RÆKKER = [1353, 1813]; // patronernes akser
 const SØJLER = [-241, 241];
 const PULS = 3; // sekunder mellem stødene i modellen (databladet angiver et længere interval)
@@ -37,7 +37,7 @@ const PULS = 3; // sekunder mellem stødene i modellen (databladet angiver et l�
 export const patronfilter: Komponent = {
   id: 'patronfilter',
   titel: 'Patronfilter',
-  beskrivelse: 'Patronfilter til støv, skåret op langs den ene række patroner. Den støvholdige luft kommer ind foroven, strømmer ned forbi de liggende patroner og går gennem det foldede medie ind i dem. Den rene luft løber ud gennem patronernes åbne ende til renluftkammeret. Et kort stød af trykluft baglæns ind i én patron ad gangen blæser støvet af, så det falder ned i tragten og støvspanden.',
+  beskrivelse: 'Patronfilter til støv, skåret op gennem den højre søjle af patroner. Den støvholdige luft kommer ind foroven, strømmer ned forbi de liggende patroner og går gennem det foldede medie ind i dem. Den rene luft løber ud gennem patronernes åbne ende til renluftkammeret. Et kort stød af trykluft baglæns ind i én patron ad gangen blæser støvet af, så det falder ned i tragten og støvspanden.',
   fag: 'Miljøteknik og renseanlæg',
   kilde: {
     titel: 'Technical Datasheet, Downflo Evolution Dust Collectors',
@@ -46,14 +46,15 @@ export const patronfilter: Komponent = {
     url: 'https://www.donaldson.com/content/dam/donaldson/dust-fume-mist/literature/emea/equipment/dust-collectors/cartridge/downflo-evolution/data-sheet/eng/Downflo-Evolution-Technical-Datasheet.pdf',
     model: 'DFE 2-4 med påhængt støvspand',
     maal: [
-      'Samlet bredde og højde, husets højde, tragtens højde, frihøjden under tragten og dybden (målskemaet)',
+      'Samlet bredde, højden til husets top, husets højde, tragtens højde, frihøjden under tragten og dybden (målskemaet)',
       'Indløbskammerets mål og indløbets placering, renluftkammerets udløbsflange og åbning og tragtens mål og flange (skemaerne for indløb, udløb og tragt)',
       'Antal patroner og ventiler, filterarealet, vægten, pulsintervallet, trykluftforbruget og trykluftbeholderens tryk (modeloversigten og rensningen)',
       'Patronens trekantede form, mål og åbne ender (bilaget)',
     ],
     antaget: [
-      'Patronernes placering i huset, renluftkammerets højde, trykluftbeholderen, ventilerne, blæserørene, dækslerne, ågene og støvspanden er antaget efter tegningerne',
-      'Folderne er tegnet færre og grovere, end de er',
+      'Patronernes placering i huset, renluftkammerets højde, trykluftbeholderen, ventilernes type, blæserørene, dækslerne, ågene og støvspanden er antaget efter tegningerne; patronens forreste åbne ende er lukket af en endeplade på åget',
+      'Folderne er tegnet færre og grovere, end de er, og tværsnittet som en trekant med afrundede hjørner',
+      'Udløbets runde flange er et af databladets tilvalg',
       'Stødene kommer oftere end med databladets pulsinterval',
     ],
     stykliste: 'Tegningerne og skemaerne i databladet',
@@ -100,7 +101,7 @@ export const patronfilter: Komponent = {
     { id: 'pf_ren', lag: 'tryk', navn: 'Ren luft', def: 'Luften er renset for støv, når den har passeret mediet, og går ud forneden bagtil.' },
     { id: 'pf_puls', lag: 'tryk', navn: 'Trykluftstød', def: 'Et kort stød af trykluft blæses baglæns ind i én patron ad gangen, mens filteret er i drift.' },
     { id: 'pf_areal', lag: 'effekt', navn: 'Filterareal', symbol: 'A', enhed: 'm²', def: 'Det samlede areal af det foldede medie. Jo større areal, jo langsommere går luften gennem mediet, og jo mindre er trykfaldet.' },
-    { id: 'pf_dp', lag: 'effekt', navn: 'Trykfald', symbol: 'Δp', enhed: 'Pa', def: 'Trykfaldet over patronerne stiger, når støvlaget vokser, og falder igen, når patronerne er renset.' },
+    { id: 'pf_dp', lag: 'effekt', navn: 'Trykfald', symbol: 'Δp', enhed: 'Pa', def: 'Trykfaldet over patronerne stiger, når støvlaget vokser, og falder en del igen, når patronerne er renset.' },
     { id: 'pf_interval', lag: 'effekt', navn: 'Pulsinterval', symbol: 't', enhed: 's', def: 'Tiden mellem to stød. Databladet angiver den indstilling, styringen leveres med.' },
   ],
   byg(T): Model {
@@ -214,7 +215,7 @@ export const patronfilter: Komponent = {
     kasse(-hx, hx, Y_HUS1 - 6, Y_HUS1, -hz, Z_IND0, plade);
     kasse(-hx, hx, Y_HUS0, Y_HUS1, hz - 6, hz, plade);
     const Z_PLADE = -hz; // skillevæggens forside
-    pladeZ(rekt(-hx, hx, Y_HUS0, Y_HUS1), SØJLER.flatMap((x) => RÆKKER.map((y) => trekant(RC - KERNE, 96, x, y).pkt.reverse())), Z_PLADE - 6, Z_PLADE, lys);
+    pladeZ(rekt(-BREDDE_REN / 2, BREDDE_REN / 2, Y_HUS0, Y_HUS1), SØJLER.flatMap((x) => RÆKKER.map((y) => trekant(RC - KERNE, 96, x, y).pkt.reverse())), Z_PLADE - 6, Z_PLADE, lys);
     // Indløbskammeret med indløbet på forsiden
     const Y_IND0 = Y_HUS1;
     const Y_IND1 = Y_HUS1 + H_IND;
@@ -351,7 +352,8 @@ export const patronfilter: Komponent = {
     stødGeo.rotateX(Math.PI / 2);
     const stød = new T.Mesh(stødGeo, stødMat);
     const N_STØV = 90;
-    const støv = new T.InstancedMesh(new T.IcosahedronGeometry(mm(9), 0), new T.MeshStandardMaterial({ color: 0x7a5c3c, roughness: 0.9 }), N_STØV);
+    const støv = new T.InstancedMesh(new T.IcosahedronGeometry(mm(9), 0), new T.MeshStandardMaterial({ color: 0x7a5c3c, roughness: 0.9, clippingPlanes: snit }), N_STØV);
+    støv.userData.åben = true;
     let frø = 11;
     const tilfældig = () => ((frø = (frø * 16807) % 2147483647) - 1) / 2147483646;
     const korn = Array.from({ length: N_STØV }, () => ({ vinkel: tilfældig() * 2 * Math.PI, z: zP0 + 40 + tilfældig() * (L_PATRON - 80), fart: 150 + tilfældig() * 250, forsink: tilfældig() * 0.25 }));
@@ -402,12 +404,12 @@ export const patronfilter: Komponent = {
       ankre: {
         pf_indloeb: p(-60, Y_INDLØB + R_IND + 40, hz + 60),
         pf_hus: p(-hx + 6, 1600, 300),
-        pf_patron: p(-241, yR2 + 150, -200),
+        pf_patron: p(X_SNIT, yR2 + 160, -200),
         pf_daeksel: p(-241 - 120, yR1, hz + 24),
         pf_skillevaeg: p(0, 1590, Z_PLADE),
         pf_renluft: p(X_SNIT - 10, 2050, zUd),
         pf_udloeb: p(-ux, Y_HUS0 - 120, zUd),
-        pf_beholder: p(-241, 1600, Z_BEH + 70),
+        pf_beholder: p(X_SNIT, 1700, Z_BEH),
         pf_ventil: p(X_SNIT, yR2 + 85, Z_REN0 - 20),
         pf_blaeseroer: p(X_SNIT, yR1 + 24, Z_REN0 + 200),
         pf_tragt: p(-halvTragt(700)[0], 700, 0),
@@ -418,7 +420,7 @@ export const patronfilter: Komponent = {
         pf_puls: ankerPuls,
         pf_areal: p(X_SNIT, yR1 - 120, 0),
         pf_dp: p(xF, 1700, 250),
-        pf_interval: p(-241, 2050, Z_BEH),
+        pf_interval: p(X_SNIT, 1250, Z_BEH),
       },
       lagObjekter: { tryk: [strømLag] },
       kamera: { position: [9.4, 6.0, 3.6], mål: [0, 3.35, -0.8] },
