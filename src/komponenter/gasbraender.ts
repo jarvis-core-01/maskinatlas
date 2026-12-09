@@ -59,7 +59,7 @@ export const gasbraender: Komponent = {
       'Godstykkelserne, skillevæggen i huset, motorens og ventilatorhjulets størrelse og plads samt styreboksens og trykvagtens plads er antaget; spiralhuset om ventilatorhjulet er ikke tegnet',
       'Luftfordelerens vinger, gashovedets huller, sondens længde og reguleringsstangens føring er antaget ud fra tegningerne',
       'Flangens ydre form, luftindtaget med spjældet på husets side og gastilslutningens størrelse er antaget; gasrampen leveres for sig og er ikke tegnet',
-      'Flammen er vist som en kegle; i afspilningen er forskylningen forkortet',
+      'Flammen er vist som en gennemsigtig form om gashovedet; i afspilningen er forskylningen forkortet, mens sikkerhedstiden med gnist har sin rigtige længde',
     ],
     stykliste: 'Brænderbeskrivelsen i vejledningen (dele et til tretten) og tegningerne af brænderhovedet, elektroden og gashovedet',
   },
@@ -223,7 +223,7 @@ export const gasbraender: Komponent = {
     // Kondensatoren over motoren
     const kond = new T.Mesh(new T.CylinderGeometry(mm(15), mm(15), mm(50), 24), sort);
     kond.rotation.z = Math.PI / 2;
-    kond.position.set(mm(-205), mm(160), mm(-70));
+    kond.position.set(mm(-205), mm(Y_SKILLE - VÆG - 15), mm(-70)); // under skillevæggen
     gruppe.add(kond);
     // Luftspjældet: en klap over indtaget, hængslet foroven og åbnet ind i huset
     const spjæld = new T.Group();
@@ -238,16 +238,16 @@ export const gasbraender: Komponent = {
     reset.rotation.z = Math.PI / 2;
     reset.position.set(mm(X_HUS0 - 3), mm(245), mm(-89));
     gruppe.add(reset);
-    kasse(-170, -135, Y_SKILLE, 222, -118, -88, std(0x3d4248, 0.1, 0.6));
-    kabel([[-152, Y_SKILLE + 2, -100], [-150, 160, -100], [-128, 140, -96]], 2, std(0x9aa0a6, 0.1, 0.6)); // trykslangen ned til ventilatoren
+    kasse(-175, -140, Y_SKILLE, 222, -118, -88, std(0x3d4248, 0.1, 0.6));
+    kabel([[-140, 200, -100], [-137, 185, -100], [-137, 165, -100], [-128, 140, -96]], 2, std(0x9aa0a6, 0.1, 0.6)); // trykslangen ned foran skillevæggen til ventilatoren
 
     // Brænderrøret med konisk ende, flangen med krave og spændeskrue, pakningen
     drejX([[D_RØR / 2 - 3, X_HUS1], [D_RØR / 2, X_HUS1], [D_RØR / 2, 70], [45.5, H], [42.5, H], [D_RØR / 2 - 3, 70]], m.staalSnit);
-    drejX([[D_RØR / 2, -30], [62, -30], [62, -11], [D_RØR / 2, -11]], hus);
+    drejX([[D_RØR / 2 + 0.5, -30], [62, -30], [62, -11], [D_RØR / 2 + 0.5, -11]], hus);
     stang([-20, Y_RØR + 62, 0], [-20, Y_RØR + 72, 0], 4, m.staalSnit);
     stang([-20, Y_RØR + 72, 0], [-20, Y_RØR + 77, 0], 7, m.staalSnit);
     const flangeHuller = () => {
-      const huller = [rund(0, Y_RØR, D_RØR / 2)];
+      const huller = [rund(0, Y_RØR, D_RØR / 2 + 0.5)];
       for (let i = 0; i < 4; i++) {
         const v = Math.PI / 4 + (i * Math.PI) / 2;
         const [u0, v0] = [BOLT_R0 * Math.cos(v), Y_RØR + BOLT_R0 * Math.sin(v)];
@@ -259,16 +259,24 @@ export const gasbraender: Komponent = {
       }
       return huller;
     };
-    const flangeForm = Array.from({ length: 48 }, (_, i) => [96 * Math.cos((2 * Math.PI * i) / 48), Y_RØR + 96 * Math.sin((2 * Math.PI * i) / 48)] as [number, number]);
+    const flangeForm = Array.from({ length: 48 }, (_, i) => [94 * Math.cos((2 * Math.PI * i) / 48), Y_RØR + 94 * Math.sin((2 * Math.PI * i) / 48)] as [number, number]);
     opX(flangeForm, -11, -3, hus, flangeHuller());
     opX(flangeForm, -3, 0, m.pakning, flangeHuller());
 
     // Gasvejen: tilslutningen på toppen, hovedholderen med målestuds, det lodrette rør og gasrøret frem til gashovedet
     opY(firkant(-104, X_HUS1 - 1, -32, 32), B_HUS, 300, hus, [rund(X_GAS, 0, 11)]);
     drejY([[8, Y_RØR + 11], [11, Y_RØR + 11], [11, 313], [8, 313]], messing, X_GAS);
+    // Rørbøjningen fra det lodrette rør til gasrøret (åbne flader, så boringen ses gennem knækket)
+    for (const r of [8, 11]) {
+      const bøjning = new T.Mesh(new T.TorusGeometry(mm(11), mm(r), 16, 24, Math.PI / 2), messing);
+      bøjning.userData.åben = true;
+      bøjning.rotation.z = Math.PI;
+      bøjning.position.set(mm(X_GAS + 11), mm(Y_RØR + 11), 0);
+      gruppe.add(bøjning);
+    }
     drejY([[8, 313], [24, 313], [24, C_TOP], [8, C_TOP]], messing, X_GAS);
     stang([X_GAS, 290, -32], [X_GAS, 290, -44], 4, messing); // målestudsen
-    drejX([[0, -99], [11, -99], [11, X_GASHOVED], [8, X_GASHOVED], [8, -96], [0, -96]], messing);
+    drejX([[8, X_GAS + 11], [11, X_GAS + 11], [11, X_GASHOVED], [8, X_GASHOVED]], messing);
     // Gashovedet med en krans af huller og huller i forsiden
     drejX([[8, X_GASHOVED], [16, X_GASHOVED], [16, 64], [13, 70], [0, 70], [0, 64], [8, 64]], messing);
     for (let i = 0; i < 10; i++) {
@@ -291,7 +299,7 @@ export const gasbraender: Komponent = {
       gruppe.add(g);
     }
     // Reguleringsstangen bag gasrøret med sin føring på skillevæggen
-    drejX([[0, -232], [4, -232], [4, -99], [0, -99]], m.staalSnit);
+    drejX([[0, -232], [4, -232], [4, -91], [0, -91]], m.staalSnit);
     drejX([[4, -232], [10, -232], [10, -222], [4, -222]], hus);
     kasse(-232, -222, Y_SKILLE, Y_RØR - 10, -5, 5, hus);
     // Tændelektroden over og ioniseringssonden under gasrøret, med keramiske isolatorer og holderen på gasrøret
@@ -316,11 +324,12 @@ export const gasbraender: Komponent = {
     gruppe.add(gnistLag);
     const flammeLag = new T.Group();
     const flamme = new T.Group();
-    flamme.position.set(mm(70), mm(Y_RØR), 0);
-    const kegle = new T.Mesh(new T.ConeGeometry(mm(60), mm(180), 32, 1, true), new T.MeshBasicMaterial({ color: 0x5aa0ff, transparent: true, opacity: 0.35, depthWrite: false, side: T.DoubleSide }));
+    flamme.position.set(mm(56), mm(Y_RØR), 0);
+    // Flammen hænger om gashovedet og luftfordeleren, bredest lidt foran hovedet, så sonden står i den
+    const profil = [[18, 0], [34, 20], [42, 55], [52, 110], [42, 160], [0, 200]].map(([r, x]) => new T.Vector2(mm(r), mm(x)));
+    const kegle = new T.Mesh(new T.LatheGeometry(profil, 32), new T.MeshBasicMaterial({ color: 0x5aa0ff, transparent: true, opacity: 0.35, depthWrite: false, side: T.DoubleSide }));
     kegle.userData.åben = true;
-    kegle.rotation.z = Math.PI / 2; // spidsen mod gashovedet
-    kegle.position.x = mm(90);
+    kegle.rotation.z = -Math.PI / 2; // drejeaksen langs x
     flamme.add(kegle);
     flammeLag.add(flamme);
     gruppe.add(flammeLag);
@@ -328,7 +337,7 @@ export const gasbraender: Komponent = {
     const luft = strømbånd(T, [P([[(xI0 + xI1) / 2, 70, -D_SIDE - 40], [(xI0 + xI1) / 2, 70, -90], [-150, 80, -40], [-128, Y_VENT + 20, 0], [-112, 160, 6], [-110, 200, 15], [-92, 228, 20], [X_HUS1, 262, 20], [0, 272, 15], [X_FORD + 8, 266, 10], [75, 255, 8], [140, 245, 6]])], {
       start: TRYKFARVER.lav, slut: TRYKFARVER.midt, radius: mm(5), fart: 0.5, antal: 14, opacitet: 0.9,
     });
-    const gas = strømbånd(T, [P([[X_GAS, C_TOP + 30, 4], [X_GAS, 300, 4], [X_GAS, 248, 4], [-80, 233, 4], [-40, 232, 4], [X_FORD, 232, 4], [52, 233, 4], [56, 244, 4], [62, 254, 4], [95, 262, 4]])], {
+    const gas = strømbånd(T, [P([[X_GAS, C_TOP + 30, 4], [X_GAS, 300, 4], [X_GAS, 246, 4], [-84, 236, 4], [-74, 232, 4], [-40, 232, 4], [X_FORD, 232, 4], [52, 233, 4], [56, 244, 4], [62, 254, 4], [95, 262, 4]])], {
       start: 0xf2c14e, slut: 0xe8a23a, radius: mm(3), fart: 0.45, antal: 10, opacitet: 0.9,
     });
     const gasLag = new T.Group();
@@ -336,12 +345,12 @@ export const gasbraender: Komponent = {
     gruppe.add(luft.gruppe, gasLag);
 
     const p = (x: number, y: number, z = 0) => new T.Vector3(mm(x), mm(y), mm(z));
-    const PERIODE = 14; // forskylning, sikkerhedstid med gnist, drift og stop
+    const PERIODE = 15; // forskylning, sikkerhedstid med gnist, drift og stop
     const stil = (t: number) => {
       const f = ((t % PERIODE) + PERIODE) % PERIODE;
-      const gasPå = f >= 5 && f < 12.5;
+      const gasPå = f >= 5 && f < 13;
       gas.gruppe.visible = gasPå;
-      gnist.visible = f >= 5 && f < 7 && Math.floor(f * 14) % 2 === 0;
+      gnist.visible = f >= 5 && f < 8 && Math.floor(f * 14) % 2 === 0; // sikkerhedstiden
       const s = gasPå ? Math.min(1, (f - 5) / 0.6) : 0;
       flamme.visible = s > 0.02;
       flamme.scale.setScalar(Math.max(s, 0.02));
@@ -355,9 +364,9 @@ export const gasbraender: Komponent = {
         gb_gashoved: p(66, Y_RØR + 10),
         gb_elektrode: p(4, yEl + 4.5),
         gb_sonde: p(70, ySo),
-        gb_gasroer: p(X_GAS, 319),
+        gb_gasroer: p(X_GAS - 16, 319),
         gb_stang: p(-165, Y_RØR + 4),
-        gb_flange: p(-7, Y_RØR + 88),
+        gb_flange: p(-7, Y_RØR + 86),
         gb_hus: p(X_HUS0 + VÆG / 2, 150),
         gb_hjul: p(-93, Y_VENT + R_VENT),
         gb_motor: p(-188, Y_VENT + 46),
@@ -368,7 +377,7 @@ export const gasbraender: Komponent = {
         gb_luft: p(0, 272, 15),
         gb_gas: p(X_GAS, 290, 4),
         gb_gnist: p(xSpids, Y_RØR + 18),
-        gb_flamme: p(180, Y_RØR),
+        gb_flamme: p(170, Y_RØR + 30),
       },
       lagObjekter: { tryk: [luft.gruppe, gasLag, gnistLag, flammeLag] },
       kamera: { position: [3.6, 6.4, 12.2], mål: [0.1, 2.7, 0] },
