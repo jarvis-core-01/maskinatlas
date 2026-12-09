@@ -71,8 +71,8 @@ export const kaedetraek: Komponent = {
       'Taperbøsningens størrelse og boringer (tabellen over taperbøsninger)',
     ],
     antaget: [
-      'Akselafstanden er valgt, så kæden får et lige antal led; rullerne ligger på en cirkel, hvor buelængden mellem tandgabene er én deling, en anelse inden for delekredsen',
-      'Tandformen er tegnet med en tandgabsradius efter standarden for rullekæder; bøsningens diameter, fjederlåsens form, akslerne og taperbøsningens ydre mål er antaget',
+      'Akselafstanden er valgt, så kæden får et lige antal led; rullerne ligger på en cirkel en anelse inden for delekredsen, hvor buelængden mellem tandgabene er én deling, mens tandgabene sidder på delekredsen',
+      'Tandformen er tegnet med en tandgabsradius efter standarden for rullekæder; laskernes form, bøsningens diameter, fjederlåsens form, akslerne, taperbøsningens ydre mål og dens skruer er antaget',
       'Kæden er skåret op forneden uden snitflader, så rullen, bøsningen og bolten ses som rør i hinanden',
     ],
     stykliste: 'Kataloget: kædetabellen, tegningerne af kædeleddene og tabellerne over kædehjul og taperbøsninger',
@@ -90,8 +90,8 @@ export const kaedetraek: Komponent = {
     { navn: 'Aksler', label: 'kd_aksel' },
   ],
   labels: [
-    { id: 'kd_rulle', lag: 'dele', gruppe: 'Kæde', navn: 'Rulle', def: 'Rullen drejer frit på bøsningen og ruller ind i tandgabet, så tanden og kæden slides mindre.' },
-    { id: 'kd_boesning', lag: 'dele', gruppe: 'Kæde', navn: 'Bøsning', def: 'Bøsningen sidder fast i de indvendige lasker. Bolten drejer i den, hver gang leddet bøjer om et hjul, og her slides kæden længere.' },
+    { id: 'kd_rulle', lag: 'dele', gruppe: 'Kæde', navn: 'Rulle', def: 'Rullen drejer frit på bøsningen og ruller ind i tandgabet, når kæden løber ind på hjulet.' },
+    { id: 'kd_boesning', lag: 'dele', gruppe: 'Kæde', navn: 'Bøsning', def: 'Bøsningen sidder fast i de indvendige lasker. Bolten drejer i den, hver gang leddet bøjer om et hjul. Slid mellem bolt og bøsning gør kæden længere, og det måles med en slidmåler.' },
     { id: 'kd_bolt', lag: 'dele', gruppe: 'Kæde', navn: 'Bolt', def: 'Bolten sidder fast i de udvendige lasker og forbinder et udvendigt led med det næste indvendige.' },
     { id: 'kd_indlask', lag: 'dele', gruppe: 'Kæde', navn: 'Indvendig lask', def: 'To indvendige lasker holder bøsningerne med rullerne og danner et indvendigt led.' },
     { id: 'kd_udlask', lag: 'dele', gruppe: 'Kæde', navn: 'Udvendig lask', def: 'To udvendige lasker holder boltene og danner et udvendigt led. Kæden er skiftevis indvendige og udvendige led, så den skal have et lige antal led.' },
@@ -124,7 +124,7 @@ export const kaedetraek: Komponent = {
     const rulleMat = mat(0xb9c0c7, { metalness: 0.7, roughness: 0.3 }, true);
     const kædeBøsMat = mat(0xc9a227, { metalness: 0.6, roughness: 0.35 }, true);
     const boltMat = mat(0x8a929c, { metalness: 0.75, roughness: 0.25 }, true);
-    const låsMat = mat(0x6f9fd0, { metalness: 0.6, roughness: 0.3 });
+    const låsMat = mat(0x6f9fd0, { metalness: 0.6, roughness: 0.3 }, true);
     const gruppe = new T.Group();
 
     const omZ = (profil: [number, number][], m: THREE.Material, far: THREE.Object3D, seg = 64) => {
@@ -349,6 +349,10 @@ export const kaedetraek: Komponent = {
         }
       }
       for (const me of [ruller, bøsninger, bolte, indLasker, udLasker]) me.instanceMatrix.needsUpdate = true;
+      // Tandens label følger den tand på det lille hjul, der står nærmest højre side, hvor kæden ikke ligger
+      const tand0 = lille.rotation.z + Math.PI / Z1;
+      const aTand = tand0 + Math.round(-tand0 / ((2 * Math.PI) / Z1)) * ((2 * Math.PI) / Z1);
+      ankre.kd_tand.set(mm((TOP1 / 2) * Math.cos(aTand)), mm((TOP1 / 2) * Math.sin(aTand)), mm(TAND / 2));
       // Ankre i den opskårne nederste part og på den hele øverste part
       const iR = nærmest(bue1 + ret * 0.3, sk, null);
       const iB = nærmest(bue1 + ret * 0.5, sk, null);
