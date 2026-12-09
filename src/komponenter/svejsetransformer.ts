@@ -22,6 +22,7 @@ const T_SPOLE = 40;
 const L_SPOLE = 150;
 const SHUNT = { x: 70, z: 18, h: 100 };
 const VANDRING = 110; // shuntens vej fra helt ude til helt inde
+const STIGNING = 2.75; // justerskruens gevind
 
 export const svejsetransformer: Komponent = {
   id: 'svejsetransformer',
@@ -36,13 +37,14 @@ export const svejsetransformer: Komponent = {
     model: '235 Amp AC Arc Welder, model 84240',
     maal: [
       'Samlede mål med hjul og håndtag og vægt (tabellen)',
-      'Områdevælger, håndsving, dæksel, kontakt, shuntåg, justerskrue, shunt, håndtag, ventilator, transformer, frontpanel, fod, hjul og aksel, bøsninger og svejsekabler (styklisten og sprængtegningen)',
+      'Områdevælger, håndsving, kontakt, shuntåg, justerskrue, shunt, håndtag, ventilator, transformer, frontpanel, fod, hjul og aksel, bøsninger og svejsekabler (styklisten og sprængtegningen)',
       'Indgangsspænding, svejsestrøm og indkoblingstider (tabellen og diagrammet)',
     ],
     antaget: [
       'Kabinettets proportioner, hjulene og shuntens placering er målt på sprængtegningen',
       'Kernen, spolerne og shunten er tegnet med antagne mål; opbygningen med to ben og en shunt, der skrues ned mellem spolerne, er tolket ud fra sprængtegningen',
-      'Kabinettets højre side er ikke tegnet, så transformeren ses; svejsekablerne er ikke tegnet',
+      'Kabinettets højre side er ikke tegnet, så transformeren ses; svejsekablerne, netkablet, kabelklemmen, sikringsholderen med sikring og dækslet er ikke tegnet',
+      'Typeskiltet på fronten, ventilatormotorens beslag og shuntågets ophæng er antaget',
     ],
     stykliste: 'Styklisten og sprængtegningen',
   },
@@ -60,15 +62,15 @@ export const svejsetransformer: Komponent = {
     { id: 'st_kerne', lag: 'dele', gruppe: 'Svejsetransformer', navn: 'Jernkerne', def: 'Kernen er stablet af tynde blikplader og ligger fladt. Den har to ben med en spole på hvert, og vinduet imellem dem er åbent opad.' },
     { id: 'st_primaer', lag: 'dele', gruppe: 'Svejsetransformer', navn: 'Primærspole', def: 'Primærspolen sluttes til nettet. Den har mange vindinger af tynd tråd.' },
     { id: 'st_sekundaer', lag: 'dele', gruppe: 'Svejsetransformer', navn: 'Sekundærspole', def: 'Sekundærspolen har få vindinger af tykt kobber. Den giver en lav spænding og en stor strøm til lysbuen.' },
-    { id: 'st_shunt', lag: 'dele', gruppe: 'Svejsetransformer', navn: 'Shunt', def: 'Shunten er en blikpakke, der kan skrues ned mellem spolerne. Inde giver den fluxen en genvej uden om sekundærspolen, og svejsestrømmen bliver mindre; trukket op giver den fuld strøm.' },
-    { id: 'st_skrue', lag: 'dele', gruppe: 'Svejsetransformer', navn: 'Justerskrue og håndsving', def: 'Håndsvinget på toppen drejer justerskruen, der går gennem shuntåget og flytter shunten op og ned. Strømmen kan stilles trinløst.' },
-    { id: 'st_ventilator', lag: 'dele', gruppe: 'Svejsetransformer', navn: 'Ventilator', def: 'Ventilatoren i bunden blæser luft gennem spolerne, så de ikke bliver for varme.' },
-    { id: 'st_vaelger', lag: 'dele', gruppe: 'Svejsetransformer', navn: 'Områdevælger', def: 'Vælgeren på fronten skifter mellem to strømområder, og kontakten tænder og slukker. Svejsekablerne sættes i bøsningerne forneden.' },
-    { id: 'st_kabinet', lag: 'dele', gruppe: 'Svejsetransformer', navn: 'Kabinet', def: 'Kabinettet af stålplade har hjul, fod og håndtag, så svejseren kan trækkes rundt på værkstedet.' },
+    { id: 'st_shunt', lag: 'dele', gruppe: 'Svejsetransformer', navn: 'Shunt', def: 'Shunten er en blikpakke, der kan skrues ned mellem spolerne. Skruet ned leder den en del af fluxen fra primærspolen uden om sekundærspolen (spredningsflux), og svejsestrømmen bliver mindre; skruet op giver den fuld strøm.' },
+    { id: 'st_skrue', lag: 'dele', gruppe: 'Svejsetransformer', navn: 'Justerskrue og håndsving', def: 'Håndsvinget på toppen drejer justerskruen, der går gennem shuntåget og flytter shunten op og ned. Strømmen kan stilles jævnt inden for det område, vælgeren står på.' },
+    { id: 'st_ventilator', lag: 'dele', gruppe: 'Svejsetransformer', navn: 'Ventilator', def: 'Ventilatoren i bunden blæser luft gennem kabinettet, så spolerne og kernen ikke bliver for varme.' },
+    { id: 'st_vaelger', lag: 'dele', gruppe: 'Svejsetransformer', navn: 'Områdevælger', def: 'Vælgeren på fronten skifter strømområde, og kontakten på siden tænder og slukker. Svejsekablerne sættes i bøsningerne forneden.' },
+    { id: 'st_kabinet', lag: 'dele', gruppe: 'Svejsetransformer', navn: 'Kabinet', def: 'Kabinettet har hjul, fod og håndtag, så svejseren kan trækkes rundt på værkstedet.' },
     { id: 'st_I', lag: 'effekt', navn: 'Svejsestrøm', symbol: 'I', enhed: 'A', def: 'Strømmen i lysbuen. Den stilles med shunten inden for det område, vælgeren står på.' },
-    { id: 'st_U0', lag: 'effekt', navn: 'Tomgangsspænding', symbol: 'U_0', enhed: 'V', def: 'Spændingen, før lysbuen tænder. Den falder kraftigt, når der går strøm, så strømmen næsten ikke ændrer sig, selv om buens længde gør.' },
+    { id: 'st_U0', lag: 'effekt', navn: 'Tomgangsspænding', symbol: 'U_0', enhed: 'V', def: 'Spændingen uden strøm, før lysbuen tænder. Under svejsning falder spændingen kraftigt med strømmen (faldende karakteristik), så strømmen næsten ikke ændrer sig, når buens længde ændrer sig.' },
     { id: 'st_ED', lag: 'effekt', navn: 'Indkoblingstid', symbol: 'ED', enhed: '%', def: 'Hvor stor en del af ti minutter maskinen må svejse med en given strøm uden at blive for varm. Jo større strøm, jo kortere tid.' },
-    { id: 'st_flux', lag: 'effekt', navn: 'Magnetisk flux', def: 'Hovedfluxen løber rundt i kernen gennem begge spoler. Når shunten er nede, tager en del af den en genvej gennem shunten, og sekundærspolen får mindre.' },
+    { id: 'st_flux', lag: 'effekt', navn: 'Magnetisk flux', def: 'Hovedfluxen løber rundt i kernen gennem begge spoler. Når shunten er nede, går en del af fluxen fra primærspolen gennem shunten uden om sekundærspolen. Den spredningsflux øger reaktansen, og svejsestrømmen falder.' },
   ],
   byg(T): Model {
     const mm = (x: number) => x / 120; // 1 enhed = 120 mm
@@ -98,7 +100,7 @@ export const svejsetransformer: Komponent = {
       return me;
     };
 
-    // Kabinettet: bund, top med ventilationshuller, venstre side, bagside og frontpanel (højre side er væk)
+    // Kabinettet: bund, top, venstre side, bagside og frontpanel med ventilationshuller (højre side er væk)
     const bx = KAB.b / 2;
     const bz = KAB.d / 2;
     kasse(-bx, bx, KAB.y0, KAB.y0 + T_PLADE, -bz, bz, rød);
@@ -111,6 +113,7 @@ export const svejsetransformer: Komponent = {
     cyl(22, 10, sort, -bx + 80, KAB.y1 - 90, bz + 5, 'z');
     kasse(-bx + 76, -bx + 84, KAB.y1 - 112, KAB.y1 - 68, bz + 10, bz + 16, sort);
     cyl(5, 6, mat(0x2fbf5a, { emissive: 0x1d7a3a }), -bx + 80, KAB.y1 - 140, bz + 3, 'z', gruppe, 12);
+    kasse(40, 160, KAB.y1 - 230, KAB.y1 - 170, bz, bz + 1, grå); // typeskiltet
     for (const s of [-1, 1]) {
       cyl(14, 12, sort, s * (bx - 60), KAB.y0 + 70, bz + 6, 'z');
       cyl(6, 14, stål, s * (bx - 60), KAB.y0 + 70, bz + 7, 'z', gruppe, 12);
@@ -128,11 +131,11 @@ export const svejsetransformer: Komponent = {
       new T.Vector3(mm(bx - 30), mm(KAB.y1), mm(zH)),
     ], false, 'catmullrom', 0.2);
     gruppe.add(new T.Mesh(new T.TubeGeometry(håndtag, 64, mm(12), 12, false), grå));
-    const zHjul = -bz + 40;
-    cyl(8, KAB.b + 110, stål, 0, R_HJUL, zHjul, 'x', gruppe, 12); // akslen
+    const zHjul = -bz + 16;
+    cyl(8, KAB.b + 100, stål, 0, R_HJUL, zHjul, 'x', gruppe, 12); // akslen
     for (const s of [-1, 1]) {
-      cyl(R_HJUL, 45, sort, s * (bx + 30), R_HJUL, zHjul, 'x', gruppe, 32);
-      cyl(R_HJUL * 0.55, 47, grå, s * (bx + 30), R_HJUL, zHjul, 'x', gruppe, 24);
+      cyl(R_HJUL, 45, sort, s * (bx + 28), R_HJUL, zHjul, 'x', gruppe, 32);
+      cyl(R_HJUL * 0.55, 47, grå, s * (bx + 28), R_HJUL, zHjul, 'x', gruppe, 24);
     }
     kasse(-bx + 30, bx - 30, 0, KAB.y0, bz - 60, bz - 50, rød);
     kasse(-bx + 30, -bx + 60, 0, 8, bz - 60, bz - 10, rød);
@@ -187,12 +190,14 @@ export const svejsetransformer: Komponent = {
     kasse(-20, 20, SHUNT.h, SHUNT.h + 12, -12, 12, stål, shunt); // møtrikken i shunten
     const yÅg = KAB.y1 - 22; // over shunten, også når den er trukket helt op
     kasse(-60, 60, yÅg, yÅg + 14, -25, 25, stål); // shuntåget
+    for (const s of [-1, 1]) kasse(s > 0 ? 50 : -60, s > 0 ? 60 : -50, yÅg + 14, KAB.y1 - T_PLADE, -25, 25, stål); // ophænget i toppen
+    cyl(14, 10, stål, 0, KAB.y1 + 3, 0, 'y'); // bøsningen i toppen
     const skrue = new T.Group();
     gruppe.add(skrue);
     cyl(8, KAB.y1 + 40 - (k.y0 + k.h), stål, 0, (KAB.y1 + 40 + k.y0 + k.h) / 2, 0, 'y', skrue, 16);
     const gevind = new T.Group();
     gevind.rotation.x = -Math.PI / 2;
-    gevind.add(fjeder(T, mm(8.4), mm(0.9), mm(k.y0 + k.h + 30), mm(yÅg - 10), 40, stål));
+    gevind.add(fjeder(T, mm(8.4), mm(0.9), mm(k.y0 + k.h + 5), mm(yÅg - 10), Math.round((yÅg - 15 - k.y0 - k.h) / STIGNING), stål));
     skrue.add(gevind);
     // Håndsvinget: arm og greb over toppen
     kasse(-8, 90, KAB.y1 + 30, KAB.y1 + 42, -10, 10, grå, skrue);
@@ -200,15 +205,17 @@ export const svejsetransformer: Komponent = {
 
     // Ventilatoren i bunden (drejer)
     cyl(35, 60, grå, 0, KAB.y0 + 110, -60, 'z');
+    kasse(-25, 25, KAB.y0 + T_PLADE, KAB.y0 + 80, -80, -40, grå); // motorens beslag på bunden
     const vinge = new T.Group();
     vinge.position.set(0, mm(KAB.y0 + 110), mm(-20));
     gruppe.add(vinge);
     for (let i = 0; i < 4; i++) {
       const g = new T.Group();
       g.rotation.z = (i * Math.PI) / 2;
-      g.add(kasse(8, 85, -14, 14, -2, 2, sort, g));
+      g.add(kasse(8, 75, -14, 14, -2, 2, sort, g));
       vinge.add(g);
     }
+    cyl(10, 12, grå, 0, 0, -4, 'z', vinge, 16); // navet på motorens aksel
 
     // Fluxen (laget "effekt"): hovedfluxen rundt i kernen og genvejen gennem shunten
     const yF = k.y0 + k.h / 2;
@@ -238,7 +245,7 @@ export const svejsetransformer: Komponent = {
       const inde = 0.5 - 0.5 * Math.cos(0.35 * t);
       const y = k.y0 + k.h + 15 - VANDRING * inde;
       shunt.position.y = mm(y);
-      skrue.rotation.y = -inde * 20 * Math.PI;
+      skrue.rotation.y = (-2 * Math.PI * VANDRING * inde) / STIGNING;
       genvejLag.visible = inde > 0.4;
       vinge.rotation.z = t * 10;
       ankerShunt.y = mm(y + SHUNT.h / 2);
@@ -252,12 +259,12 @@ export const svejsetransformer: Komponent = {
         st_sekundaer: p(L_SPOLE / 2, k.y0 + k.h / 2, zBen + T_SPOLE),
         st_shunt: ankerShunt,
         st_skrue: p(0, yÅg + 14, 25),
-        st_ventilator: p(85, KAB.y0 + 110, -20),
-        st_vaelger: p(-bx + 80, KAB.y1 - 68, bz + 16),
+        st_ventilator: p(75, KAB.y0 + 110, -20),
+        st_vaelger: p(-bx + 102, KAB.y1 - 90, bz + 10),
         st_kabinet: p(-bx, (KAB.y0 + KAB.y1) / 2, bz - 40),
         st_I: p(bx - 60, KAB.y0 + 70, bz + 12),
         st_U0: p(-bx + 60, KAB.y0 + 70, bz + 12),
-        st_ED: p(-bx + 80, KAB.y1 - 140, bz + 6),
+        st_ED: p(100, KAB.y1 - 170, bz + 1),
         st_flux: p(-110, k.y0 + k.h / 2, 0),
       },
       lagObjekter: { effekt: [fluxLag] },
