@@ -55,7 +55,7 @@ export const reluktansmotor: Komponent = {
     ],
     antaget: [
       'Stator- og rotorpakkens mål, antallet af riller og hullernes form og antal er antaget efter katalogets snit',
-      'Lejer, endeskjolde, ventilator og klemkassens placering er antaget, og køleribberne er vist som en glat kappe',
+      'Lejer, endeskjolde, kile, ventilator og klemkassens placering er antaget, og køleribberne er vist som en glat kappe',
       'Feltpilen viser drejefeltets retning forenklet',
     ],
     stykliste: 'Beskrivelsen, snittet af rotoren og måltabellerne i kataloget',
@@ -79,7 +79,7 @@ export const reluktansmotor: Komponent = {
     { id: 'rm_ventilator', lag: 'dele', gruppe: 'Motor', navn: 'Ventilator', def: 'Ventilatoren på akslen blæser luft hen over huset under skærmen.' },
     { id: 'rm_klemkasse', lag: 'dele', gruppe: 'Motor', navn: 'Klemkasse', def: 'Statorviklingen tilsluttes frekvensomformeren i klemkassen.' },
     { id: 'rm_fod', lag: 'dele', gruppe: 'Motor', navn: 'Fod', def: 'Motoren står på fødder med samme mål som en asynkronmotor, så den kan sættes i stedet for en.' },
-    { id: 'rm_rotor', lag: 'dele', gruppe: 'Rotor', navn: 'Rotorblik', def: 'Rotoren er en pakke blikplader uden magneter og uden vikling. Den er lettere end rotoren i en asynkronmotor og har mindre inertimoment.' },
+    { id: 'rm_rotor', lag: 'dele', gruppe: 'Rotor', navn: 'Rotorblik', def: 'Rotoren er en pakke blikplader uden magneter og uden vikling. Den har mindre inertimoment end rotoren i en asynkronmotor af samme størrelse.' },
     { id: 'rm_huller', lag: 'dele', gruppe: 'Rotor', navn: 'Huller', def: 'Hullerne i blikket er luft, som magnetfeltet har svært ved at gå igennem. De gør rotoren magnetisk forskellig i to retninger.' },
     { id: 'rm_dakse', lag: 'effekt', navn: 'Let retning', symbol: 'd', def: 'Retningen langs blikket mellem hullerne, hvor feltet let kan gå. Rotoren drejer sig, så den retning følger drejefeltet.' },
     { id: 'rm_qakse', lag: 'effekt', navn: 'Svær retning', symbol: 'q', def: 'Retningen på tværs af hullerne, hvor feltet skal gennem luft. Forskellen mellem de to retninger giver momentet.' },
@@ -137,20 +137,20 @@ export const reluktansmotor: Komponent = {
     const [xp0, xp1] = X_PAKKE;
 
     // Huset, endeskjoldene, lejerne, ventilatorskærmen og klemkassen
-    ring(95, 320, R_STATOR, R_HUS - 2, hus);
-    dr([[E, 31], [E, R_HUS - 2], [95, R_HUS - 2], [95, 31]], hus);
-    dr([[320, 26], [320, R_HUS - 2], [350, R_HUS - 2], [350, 26]], hus);
+    ring(95, 320, R_STATOR, R_HUS, hus);
+    dr([[E, 31], [E, R_HUS], [95, R_HUS], [95, 31]], hus);
+    dr([[320, 26], [320, R_HUS], [350, R_HUS], [350, 26]], hus);
     for (const [a0, a1, d0, d1] of [[75, 91, 30, 62], [330, 345, 25, 52]]) {
       ring(a0, a1, d0 / 2, d0 / 2 + 4, lejeMat);
       ring(a0, a1, d1 / 2 - 4, d1 / 2, lejeMat);
       ring(a0 + 1.5, a1 - 1.5, d0 / 2 + 4, d1 / 2 - 4, kugler);
     }
-    ring(350, L - 4, R_HUS - 6, R_HUS - 2, std(0x6c7680, 0.4, 0.5));
-    ring(L - 4, L, 20, R_HUS - 2, std(0x6c7680, 0.4, 0.5));
-    kasse(xp0 + 20, xp0 + 20 + LL, H + R_HUS - 10, H + AD, -LL / 2, LL / 2, hus);
+    ring(350, L - 4, R_HUS - 4, R_HUS, std(0x6c7680, 0.4, 0.5));
+    ring(L - 4, L, 20, R_HUS, std(0x6c7680, 0.4, 0.5));
+    kasse(xp0 + 20, xp0 + 20 + LL, H + 80, H + AD, -LL / 2, LL / 2, hus);
     // Fødderne
-    for (const s of [-1, 1]) kasse(E + C - (BB - B) / 2, E + C + B + (BB - B) / 2, 0, HA + 45, s * (AB / 2 - 30) - 15, s * (AB / 2 - 30) + 15, hus);
-    void A;
+    const yFod = H - Math.sqrt(R_HUS ** 2 - (A / 2 - 16) ** 2) + 6; // op til husets underside
+    for (const s of [-1, 1]) kasse(E + C - (BB - B) / 2, E + C + B + (BB - B) / 2, 0, Math.max(yFod, HA), s * A / 2 - (AB - A) / 2, s * A / 2 + (AB - A) / 2, hus); // om fodhullerne
 
     // Statoren: blikpakke med riller og viklingen i rillerne og i enderne
     const rillePkt: [number, number][] = [];
@@ -201,13 +201,13 @@ export const reluktansmotor: Komponent = {
     const akselG = new T.Group();
     akselG.rotation.y = Math.PI / 2;
     rotorDrej.add(akselG);
-    dr([[0, 0], [0, D / 2], [E, D / 2], [E, R_AKSEL], [330, R_AKSEL], [330, 12.5], [372, 12.5], [372, 0]], stål, akselG);
+    dr([[0, 0], [0, D / 2], [E, D / 2], [E, R_AKSEL], [330, R_AKSEL], [330, 12.5], [360, 12.5], [360, 0]], stål, akselG);
     const kilestykke = new T.Mesh(new T.BoxGeometry(mm(45), mm(7), mm(8)), stål);
     kilestykke.position.set(mm(E / 2), mm(D / 2 + 2), 0);
     rotorDrej.add(kilestykke);
     for (let i = 0; i < 8; i++) {
-      const blad = new T.Mesh(new T.BoxGeometry(mm(14), mm(62), mm(3)), plast);
-      blad.position.set(mm(358), mm(14 + 31), 0);
+      const blad = new T.Mesh(new T.BoxGeometry(mm(12), mm(62), mm(3)), plast);
+      blad.position.set(mm(355), mm(14 + 31), 0);
       const hld = new T.Group();
       hld.rotation.x = (2 * Math.PI * i) / 8;
       hld.add(blad);
@@ -254,11 +254,11 @@ export const reluktansmotor: Komponent = {
       rm_ventilator: p(358, H + 60, -10),
       rm_klemkasse: p(xp0 + 20 + LL / 2, H + AD),
       rm_fod: p(E + C, 20, -(AB / 2 - 30)),
-      rm_rotor: pRot(X_SNIT, 40, θd - 0.3),
+      rm_rotor: pRot(X_SNIT, 41, θd),
       rm_huller: pRot(X_SNIT, 26, (3 * Math.PI) / 4),
-      rm_dakse: pRot(X_SNIT, 30, θd),
+      rm_dakse: pRot(X_SNIT, 22, θd),
       rm_qakse: pRot(X_SNIT, 22, (5 * Math.PI) / 4),
-      rm_drejefelt: p(X_SNIT + 4, H + 64),
+      rm_drejefelt: pRot(X_SNIT + 4, 64, θd + 0.35),
       rm_virkningsgrad: p(320, H + R_HUS - 2, -20),
       rm_omformer: p(xp0 + 20 + LL, H + AD - 20, -LL / 2),
     };
