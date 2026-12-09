@@ -58,7 +58,7 @@ export const venturiroer: Komponent = {
         udgiver: 'WIKA (databladet hos forhandleren ICS Schneider)',
         udgave: '08/2023',
         url: 'https://www.ics-schneider.de/wp-content/uploads/2023/07/ds_fl1004_en_co.pdf',
-        brugtTil: 'Diameterforholdets område, de nominelle størrelser og beskrivelsen af keglen, diffusoren og trykgenvindingen',
+        brugtTil: 'Diameterforholdets område og de nominelle størrelser for modellen af stangmateriale og beskrivelsen af keglen, diffusoren og trykgenvindingen',
       },
     ],
   },
@@ -74,14 +74,14 @@ export const venturiroer: Komponent = {
   ],
   labels: [
     { id: 'vr_indloeb', lag: 'dele', gruppe: 'Venturirør', navn: 'Indløbscylinder', def: 'Den lige del før keglen har samme diameter som røret. Her måles trykket før indsnævringen.' },
-    { id: 'vr_kegle', lag: 'dele', gruppe: 'Venturirør', navn: 'Konvergent kegle', def: 'Keglen indsnævrer strømmen jævnt, så vandet accelereres uden hvirvler.' },
+    { id: 'vr_kegle', lag: 'dele', gruppe: 'Venturirør', navn: 'Konvergent kegle', def: 'Keglen indsnævrer strømmen jævnt, så vandet accelereres, uden at strømmen løsriver sig fra væggen.' },
     { id: 'vr_hals', lag: 'dele', gruppe: 'Venturirør', navn: 'Hals', def: 'Den smalleste del. Her er hastigheden størst og det statiske tryk lavest.' },
     { id: 'vr_diffusor', lag: 'dele', gruppe: 'Venturirør', navn: 'Diffusor', def: 'Den lange, svagt udvidende kegle bremser vandet igen, så det meste af trykket genvindes. Derfor er det blivende tryktab lille.' },
     { id: 'vr_kammer', lag: 'dele', gruppe: 'Venturirør', navn: 'Ringkammer', def: 'Flere huller rundt om røret fører til et kammer, så trykket måles som et gennemsnit rundt om omkredsen.' },
     { id: 'vr_tap', lag: 'dele', gruppe: 'Venturirør', navn: 'Trykudtagsrør', def: 'Rørene fører trykket fra kamrene til måleren, her to piezometerrør.' },
     { id: 'vr_piezo', lag: 'dele', gruppe: 'Venturirør', navn: 'Piezometerrør', def: 'Vandet stiger så højt i rørene, som det statiske tryk rækker. Over halsen står søjlen lavere end over indløbet.' },
     { id: 'vr_svejs', lag: 'dele', gruppe: 'Venturirør', navn: 'Svejseender', def: 'Røret svejses ind i rørledningen. Det kan også leveres med flanger.' },
-    { id: 'vr_flow', lag: 'tryk', navn: 'Strømning', def: 'Farven viser det statiske tryk: højt før keglen, lavt i halsen og næsten højt igen efter diffusoren.' },
+    { id: 'vr_flow', lag: 'tryk', navn: 'Statisk tryk', def: 'Farven viser det statiske tryk: højt før keglen, lavt i halsen og næsten højt igen efter diffusoren.' },
     { id: 'vr_dp', lag: 'effekt', navn: 'Differenstryk', symbol: 'Δp', enhed: 'mbar', def: 'Forskellen mellem trykket før keglen og i halsen. Den vokser med strømmen i anden potens.' },
     { id: 'vr_q', lag: 'effekt', navn: 'Volumenstrøm', symbol: 'q_V', enhed: 'm³/h', def: 'Strømmen findes ud fra kvadratroden af differenstrykket, diameterforholdet og udstrømningskoefficienten.' },
     { id: 'vr_beta', lag: 'effekt', navn: 'Diameterforhold', symbol: 'β', def: 'Halsens diameter delt med rørets. Et lille forhold giver stort differenstryk ved samme strøm.' },
@@ -125,14 +125,16 @@ export const venturiroer: Komponent = {
     const kamre: { x: number; r: number }[] = [{ x: X_P1, r: D / 2 + GODS }, { x: X_P2, r: d / 2 + GODS }];
     for (const { x, r } of kamre) {
       omX([[r, x - 15], [r + 16, x - 15], [r + 16, x + 15], [r, x + 15], [r, x + 11], [r + 12, x + 11], [r + 12, x - 11], [r, x - 11]], stålMørk);
-      for (let i = 0; i < 4; i++) {
-        const v = (i * Math.PI) / 2;
+      for (const v of [0, Math.PI, (3 * Math.PI) / 2]) { // hullet mod beskueren er skåret væk
         const hul = new T.Mesh(new T.CylinderGeometry(mm(2), mm(2), mm(GODS + 1), 10), mørk);
         hul.position.set(mm(x), mm((r - GODS / 2) * Math.cos(v)), mm((r - GODS / 2) * Math.sin(v)));
         hul.rotation.x = v;
         gruppe.add(hul);
       }
-      // Trykudtagsrøret op fra kammeret og piezometerrøret af glas
+      // Hullet gennem kammerets skal, trykudtagsrøret op fra kammeret og piezometerrøret af glas
+      const gennem = new T.Mesh(new T.CylinderGeometry(mm(TAP.d / 2 - TAP.s), mm(TAP.d / 2 - TAP.s), mm(5), 12), mørk);
+      gennem.position.set(mm(x), mm(r + 14), 0);
+      gruppe.add(gennem);
       omY([[TAP.d / 2 - TAP.s, r + 16], [TAP.d / 2, r + 16], [TAP.d / 2, H_RØR], [TAP.d / 2 - TAP.s, H_RØR]], stålMørk, x);
       omY([[TAP.d / 2 - TAP.s, H_RØR], [TAP.d / 2 - TAP.s + 2, H_RØR], [TAP.d / 2 - TAP.s + 2, H_RØR + H_GLAS], [TAP.d / 2 - TAP.s, H_RØR + H_GLAS]], glas, x);
     }
@@ -151,7 +153,7 @@ export const venturiroer: Komponent = {
     // Strømmen (laget "tryk") med trykkets farve: højt før keglen, lavt i halsen, næsten højt igen efter diffusoren
     const P = (pkt: number[][]) => pkt.map(([x, y, z]) => [mm(x), mm(y), mm(z)] as [number, number, number]);
     const baner = [-0.5, 0.25].map((f) => P([[x0 - 120, f * 60, 3], [X_KONV, f * 60, 3], [X_HALS, f * 30, 3], [X_DIV, f * 30, 3], [X_UD, f * 60, 3], [X_SLUT + L_SVEJS + 120, f * 60, 3]]));
-    const strøm = strømbånd(T, baner, { start: TRYKFARVER.høj, midt: TRYKFARVER.lav, slut: TRYKFARVER.midt, midtVed: 0.38, radius: mm(4), fart: 0.35, antal: 16, opacitet: 0.9 });
+    const strøm = strømbånd(T, baner, { start: TRYKFARVER.høj, midt: TRYKFARVER.lav, slut: TRYKFARVER.høj, midtVed: 0.5, radius: mm(4), fart: 0.35, antal: 16, opacitet: 0.9 });
     gruppe.add(strøm.gruppe);
 
     const stil = (t: number) => {
@@ -173,7 +175,7 @@ export const venturiroer: Komponent = {
         vr_hals: p(X_DIV - 8, -(d / 2 + GODS / 2)),
         vr_diffusor: p((X_DIV + X_UD) / 2, -((D + d) / 4 + GODS / 2)),
         vr_kammer: p(X_P2 + 13, d / 2 + GODS + 14),
-        vr_tap: p(X_P1, H_RØR - 30, TAP.d / 2 - 1),
+        vr_tap: p(X_P1 - (TAP.d / 2 - TAP.s / 2), H_RØR - 30, 0),
         vr_piezo: p(X_P2, H_RØR + H_GLAS - 40, TAP.d / 2 - TAP.s + 1),
         vr_svejs: p(x0 + 10, -(D / 2 + GODS / 2)),
         vr_flow: p(X_HALS + 10, 8, 3),
