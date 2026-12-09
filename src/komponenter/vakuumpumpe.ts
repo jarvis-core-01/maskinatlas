@@ -37,7 +37,7 @@ const X_SKIVE = B_HJUL / 2; // styreskivernes inderside
 const T_SKIVE = 15;
 const X_HUS1 = X_SKIVE + T_SKIVE + 200; // endehusets yderste del ved lejehuset
 const R_VÆSKE = 300; // væskeringens inderside fra mellemstykkets midte
-const Z_RØR = 300;
+const Z_RØR = 860 / 2; // sugerøret og trykrøret står så langt fra hinanden på målskitsen
 
 export const vakuumpumpe: Komponent = {
   id: 'vakuumpumpe',
@@ -59,10 +59,11 @@ export const vakuumpumpe: Komponent = {
     ],
     antaget: [
       'Endehusenes indre med sugekammer og trykkammer, lejehusene og lejerne er forenklet; sugerørets og trykrørets forløb er tegnet efter målskitsen med antagne bøjninger',
+      'Rørenes ben er sat ned på de forenklede endehuse lidt inden for målskitsens benafstand; flangernes tykkelse er antaget',
       'Styreskivernes slidser, antallet af skovle og væskeringens tykkelse er antaget',
       'Tilslutningerne for driftsvæske, aftapning og manometer er ikke tegnet; driftsvæsken er vist som en strøm ind i bunden af endehusene',
     ],
-    stykliste: 'Snittegningen og materialetabellen i bladet',
+    stykliste: 'Snittegningen og materialetabellen i bladet; lejer, rør og fødder er taget fra snittegningen og målskitsen',
   },
   dele: [
     { navn: 'Skovlhjul', label: 'vp_hjul' },
@@ -79,14 +80,14 @@ export const vakuumpumpe: Komponent = {
   labels: [
     { id: 'vp_hjul', lag: 'dele', gruppe: 'Pumpe', navn: 'Skovlhjul', def: 'Hjulet med lige skovle sidder excentrisk i huset. Det rører ikke huset, så der er ingen metal mod metal i arbejdsrummet og ingen smøring.' },
     { id: 'vp_hus', lag: 'dele', gruppe: 'Pumpe', navn: 'Mellemstykke', def: 'Det runde hus om skovlhjulet. Hjulet sidder højt i det, så afstanden mellem nav og væg skifter rundt om hjulet.' },
-    { id: 'vp_ring', lag: 'dele', gruppe: 'Pumpe', navn: 'Væskering', def: 'Driftsvæsken slynges ud i en ring, der følger husets væg. Ringen tætner cellerne og tager varmen fra kompressionen, så den sker næsten ved samme temperatur.' },
+    { id: 'vp_ring', lag: 'tryk', navn: 'Væskering', def: 'Driftsvæsken slynges ud i en ring, der følger husets væg. Ringen tætner cellerne og tager varmen fra kompressionen, så den sker næsten ved samme temperatur.' },
     { id: 'vp_skive', lag: 'dele', gruppe: 'Pumpe', navn: 'Styreskive', def: 'Skiverne på hver side af hjulet har en sugeslids, hvor cellerne vokser, og en trykslids, hvor de skrumper. De styrer, hvornår hver celle suger og trykker.' },
     { id: 'vp_endehus', lag: 'dele', gruppe: 'Pumpe', navn: 'Endehus', def: 'Endehusene har et sugekammer og et trykkammer, der fører gassen fra sugerøret til sugeslidsen og fra trykslidsen til trykrøret. Gassen kommer ind fra begge sider af hjulet.' },
     { id: 'vp_aksel', lag: 'dele', gruppe: 'Pumpe', navn: 'Aksel', def: 'Akslen går gennem hele pumpen og har en fri ende med kile, så den kan kobles til en motor.' },
-    { id: 'vp_pakning', lag: 'dele', gruppe: 'Pumpe', navn: 'Pakdåse', def: 'Pakningen tætner om akselbøsningen, hvor akslen går ud gennem endehuset. Bøsningen kan skiftes, når den er slidt.' },
+    { id: 'vp_pakning', lag: 'dele', gruppe: 'Pumpe', navn: 'Pakdåse', def: 'Pakningen tætner om akselbøsningen, hvor akslen går ud gennem endehuset.' },
     { id: 'vp_leje', lag: 'dele', gruppe: 'Pumpe', navn: 'Lejer', def: 'Akslen bæres af et leje i hver ende uden for endehusene, så lejerne ikke står i væsken.' },
     { id: 'vp_sugeroer', lag: 'dele', gruppe: 'Rør og fod', navn: 'Sugerør', def: 'Røret fører gassen fra sugeflangen ned til begge endehuse.' },
-    { id: 'vp_trykroer', lag: 'dele', gruppe: 'Rør og fod', navn: 'Trykrør', def: 'Røret samler gassen og den medrevne driftsvæske fra begge endehuse og fører den til trykflangen. Efter pumpen skilles væsken fra gassen.' },
+    { id: 'vp_trykroer', lag: 'dele', gruppe: 'Rør og fod', navn: 'Trykrør', def: 'Røret samler gassen og den medrevne driftsvæske fra begge endehuse og fører den til trykflangen. Efter pumpen kan væsken skilles fra gassen i en væskeudskiller.' },
     { id: 'vp_fod', lag: 'dele', gruppe: 'Rør og fod', navn: 'Fod', def: 'Pumpen står på fødder under endehusene og boltes fast i fundamentet.' },
     { id: 'vp_gas_ind', lag: 'tryk', navn: 'Sugende gas', def: 'Gassen suges ind gennem sugeflangen og deles til begge sider af hjulet.' },
     { id: 'vp_gas_ud', lag: 'tryk', navn: 'Komprimeret gas', def: 'Gassen trykkes ud til trykrøret sammen med lidt driftsvæske.' },
@@ -213,14 +214,26 @@ export const vakuumpumpe: Komponent = {
     omX([[R_AKSELENDE, x2], [190, x2], [190, x2 + 20], [150, x2 + 40], [150, x2 + 150], [R_AKSELENDE, x2 + 150], [R_AKSELENDE, x2 + 120], [135, x2 + 120], [135, x2 + 20], [R_AKSELENDE, x2 + 20]], hus);
     omX([[R_AKSELENDE, -x2], [190, -x2], [190, -x2 - 20], [150, -x2 - 40], [150, -X_VENSTRE + 40], [R_AKSELENDE, -X_VENSTRE + 40], [R_AKSELENDE, -x2 - 120], [135, -x2 - 120], [135, -x2 - 20], [R_AKSELENDE, -x2 - 20]], hus);
     omX([[0, -X_VENSTRE], [150, -X_VENSTRE], [150, -X_VENSTRE + 40], [0, -X_VENSTRE + 40]], hus); // lejedækslet
-    for (const x of [x2 + 70, -x2 - 70]) omX([[R_AKSELENDE, x - 25], [130, x - 25], [130, x + 25], [R_AKSELENDE, x + 25]], sort);
+    for (const x of [x2 + 70, -x2 - 70]) omX([[R_AKSELENDE, x - 25], [135, x - 25], [135, x + 25], [R_AKSELENDE, x + 25]], sort);
 
     // Fødderne under endehusene
     for (const s of [-1, 1]) {
       const xm = s * (x0 + 60);
       kasse(xm - FOD.b / 2, xm + FOD.b / 2, 0, FOD.t, -FOD.z / 2, FOD.z / 2, støbt);
       const [a, b] = s > 0 ? [x0 + 10, x0 + 45] : [-(x0 + 45), -(x0 + 10)];
-      kasse(a, b, FOD.t, Y_A - rU, -300, 300, støbt); // soklen under endehusets fulde radius
+      // Soklen som en sadel, der følger endehusets fulde radius
+      const zs = 300;
+      const ye = Y_A - Math.sqrt(rU ** 2 - zs ** 2);
+      const sadel = new T.Shape();
+      sadel.moveTo(mm(-zs), mm(FOD.t));
+      sadel.lineTo(mm(zs), mm(FOD.t));
+      sadel.lineTo(mm(zs), mm(ye));
+      sadel.absarc(0, mm(Y_A), mm(rU), Math.atan2(ye - Y_A, zs), Math.atan2(ye - Y_A, -zs), true);
+      sadel.lineTo(mm(-zs), mm(FOD.t));
+      const sokkel = new T.Mesh(new T.ExtrudeGeometry(sadel, { depth: mm(b - a), bevelEnabled: false, curveSegments: 32 }), støbt);
+      sokkel.rotation.y = Math.PI / 2;
+      sokkel.position.x = mm(a);
+      gruppe.add(sokkel);
       for (const z of [-FOD.huller / 2, FOD.huller / 2]) {
         const hul = new T.Mesh(new T.CylinderGeometry(mm(FOD.hul / 2), mm(FOD.hul / 2), mm(FOD.t + 1), 16), sort);
         hul.position.set(mm(xm), mm(FOD.t / 2), mm(z));
@@ -229,8 +242,8 @@ export const vakuumpumpe: Komponent = {
     }
 
     // Sugerøret (mod −z) fra sugeflangen ned til begge endehuse og trykrøret (mod +z) fra begge endehuse til trykflangen
-    const xBen = x0 + 95;
-    const rBen = rU - (xBen - x0 - 45) * (208 / 132); // endehusets radius ved rørbenet
+    const xBen = x0 + 60;
+    const rBen = rU - Math.max(0, xBen - x0 - 45) * (208 / 132); // endehusets radius ved rørbenet
     const yBund = Y_A + Math.sqrt(Math.max(0, rBen ** 2 - Z_RØR ** 2)) - 5;
     const ySug = Y_N1 - FLANGE.t - 300;
     tube([[-xBen, yBund, -Z_RØR], [-xBen, ySug - 200, -Z_RØR], [-xBen + 120, ySug - 20, -Z_RØR], [0, ySug, -Z_RØR], [xBen - 120, ySug - 20, -Z_RØR], [xBen, ySug - 200, -Z_RØR], [xBen, yBund, -Z_RØR]], R_RØR, rør);
@@ -240,7 +253,7 @@ export const vakuumpumpe: Komponent = {
       g.position.set(mm(x), mm(y), mm(z));
       if (akse === 'z') g.rotation.x = Math.PI / 2;
       const f = new T.Shape().absarc(0, 0, mm(FLANGE.D / 2), 0, 2 * Math.PI, false);
-      f.holes.push(new T.Path().absarc(0, 0, mm(R_RØR - 8), 0, 2 * Math.PI, true));
+      f.holes.push(new T.Path().absarc(0, 0, mm(R_RØR), 0, 2 * Math.PI, true));
       for (let i = 0; i < FLANGE.n; i++) {
         const v = ((i + 0.5) * 2 * Math.PI) / FLANGE.n;
         f.holes.push(new T.Path().absarc(mm((FLANGE.k / 2) * Math.cos(v)), mm((FLANGE.k / 2) * Math.sin(v)), mm(FLANGE.d2 / 2), 0, 2 * Math.PI, true));
@@ -289,7 +302,7 @@ export const vakuumpumpe: Komponent = {
         vp_gas_ind: p(0, Y_N1 - 150, -Z_RØR),
         vp_gas_ud: p(0, yTryk, Z_N2 + 100),
         vp_vaeske: p(-(x0 + 60), Y_A - 450, -120),
-        vp_p: p(0, Y_N1 + 60, -Z_RØR),
+        vp_p: p(0, Y_N1 - 30, -Z_RØR - R_RØR),
         vp_V: p(-xBen, Y_N1 - 600, -Z_RØR),
       },
       lagObjekter: { tryk: [ind.gruppe, ud.gruppe, driftsvæske.gruppe] },
