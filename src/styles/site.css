@@ -106,6 +106,8 @@ h3.label { margin: 1.75rem 0 .9rem; padding-bottom: .5rem; border-bottom: 1px so
 /* Fast i toppen kun på brede skærme; på mobil fylder den ombrudte menu for meget */
 @media (min-width: 640px) { .site-header { position: sticky; top: 0; z-index: 10; } }
 .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.4rem; margin-left: auto; order: 2; }
+/* Mellemstore skærme: mindre luft mellem menupunkterne, så menuen ikke brydes, og det sidste punkt ryger ned alene */
+@media (min-width: 640px) and (max-width: 1099px) { .site-header nav { gap: .25rem .9rem; } }
 /* Knapperne står efter menuen i DOM'en på skærmen, men før den i kildekoden, så Tab går fra menuknappen ind i menuen. */
 .header-knapper { display: flex; align-items: center; gap: .5rem; order: 3; }
 .menu-knap { display: none; }
