@@ -1,0 +1,335 @@
+---
+// Vektordiagram for 3-faset belastning (/vektordiagram/ og /en/phasor-diagram/): belastningerne skrives ind, og
+// strømmene tegnes i spændingstrekanten med linjestrømme, nulstrøm, effekter og impedanser.
+// Beregning og tegning: src/lib/vektordiagram.ts. Farverne står i site.css under "Vektordiagram".
+// Eksemplerne er mine egne tal, ikke opgaver fra undervisningen.
+import Base from '../layouts/Base.astro';
+import { data } from '../i18n/data';
+import { locale, sti, type Sprog } from '../i18n/sprog';
+import { PILE, VIEWBOX, type Kobling } from '../lib/vektordiagram';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const f = (id: string) => d.formelHref(id);
+
+// [kobling, I, cos φ, kapacitiv]
+type Eksempel = { navn: string; b: [Kobling, number, number, boolean][] };
+const EKSEMPLER: Eksempel[] = [
+  { navn: en ? 'Three single-phase, resistive' : 'Tre 1-fasede, ohmske', b: [['L1N', 5, 1, false], ['L2N', 3, 1, false], ['L3N', 2, 1, false]] },
+  { navn: en ? 'Motor' : 'Motor', b: [['3f', 10, 0.8, false]] },
+  { navn: en ? 'Between phases' : 'Mellem faserne', b: [['L12', 4, 0.9, false], ['L23', 2, 0.6, false]] },
+  { navn: en ? 'Motor and capacitor' : 'Motor og kondensator', b: [['3f', 6, 0.8, false], ['L23', 4, 0, true]] },
+  { navn: en ? 'Compensation in Δ' : 'Kompensering i Δ', b: [['3f', 20, 0.7, false], ['L12', 7, 0, true], ['L23', 7, 0, true], ['L31', 7, 0, true]] },
+  { navn: en ? 'Mixed' : 'Blandet', b: [['L1N', 5, 1, false], ['L23', 6, 0.8, false], ['3f', 8, 0.85, false], ['L31', 3, 0, true]] },
+];
+const START = 3;
+const KOBLINGER: [Kobling, string][] = [
+  ['L1N', 'L1–N'], ['L2N', 'L2–N'], ['L3N', 'L3–N'], ['L12', 'L1–L2'], ['L23', 'L2–L3'], ['L31', 'L3–L1'], ['3f', en ? '3-phase' : '3-faset'],
+];
+
+const T = en
+  ? {
+      titel: 'Phasor diagram for three-phase loads',
+      beskrivelse: 'Draw the phasor diagram for three-phase loads in the voltage triangle and calculate line currents, neutral current, P, Q, S, cos φ and impedances.',
+      fag: 'Electrical calculations',
+      lead: 'Put loads on the network and see the currents in the voltage triangle. Line currents, neutral current, power and impedances are calculated straight away.',
+      eksempler: 'Examples', net: 'Network', kobling: 'Connection', type: 'Type', indre: 'Internal', tilfoej: 'Add load',
+      svgTitel: 'Voltage triangle with the currents of the loads',
+      svgBeskrivelse: 'Equilateral voltage triangle with L1 at the top, L2 bottom right and L3 bottom left. Each current is drawn at the corner of its conductor and added up to the line current.',
+      fx: ['Voltage', 'Current, resistive or inductive', 'Current, capacitive', 'Line current', 'Neutral current', 'Construction'],
+      ind: 'ind', kap: 'cap',
+    }
+  : {
+      titel: 'Vektordiagram for 3-faset belastning',
+      beskrivelse: 'Tegn vektordiagrammet for 3-faset belastning i spændingstrekanten, og regn linjestrømme, nulstrøm, P, Q, S, cos φ og impedanser.',
+      fag: 'Elektriske beregninger',
+      lead: 'Sæt belastninger på nettet, og se strømmene i spændingstrekanten. Linjestrømme, nulstrøm, effekter og impedanser regnes med det samme.',
+      eksempler: 'Eksempler', net: 'Net', kobling: 'Kobling', type: 'Type', indre: 'Indre', tilfoej: 'Tilføj belastning',
+      svgTitel: 'Spændingstrekant med belastningernes strømme',
+      svgBeskrivelse: 'Ligesidet spændingstrekant med L1 øverst, L2 nederst til højre og L3 nederst til venstre. Hver strøm er tegnet i hjørnet for sin leder og lagt sammen til linjestrømmen.',
+      fx: ['Spænding', 'Strøm, ohmsk eller induktiv', 'Strøm, kapacitiv', 'Linjestrøm', 'Nulstrøm', 'Konstruktion'],
+      ind: 'ind', kap: 'kap',
+    };
+// Tekster, som scriptet skriver ind på siden
+const scriptTekster = en
+  ? {
+      drejer: '+ counter-clockwise', fejlI: 'Enter a current above 0 A', fejlCos: 'cos φ must be between 0 and 1', fejlNet: 'Enter a line voltage and a frequency above 0. Until then the page uses 400 V and 50 Hz.',
+      ind: 'ind', kap: 'cap', iFase: 'in phase', prFase: ' per phase', fjern: 'Remove load',
+      P: 'Total P', Q: 'Total Q', S: 'Total S', cos: 'Total cos φ', induktiv: 'inductive', kapacitiv: 'capacitive',
+      stroem: 'Current in ampere for load', cosLabel: 'cos φ for load', kobling: 'Connection of load', type: 'Inductive or capacitive, load', indre: 'Internal connection of load',
+    }
+  : {
+      drejer: '+ drejer mod uret', fejlI: 'Skriv en strøm over 0 A', fejlCos: 'cos φ skal ligge mellem 0 og 1', fejlNet: 'Skriv en linjespænding og en frekvens over 0. Indtil da regnes der med 400 V og 50 Hz.',
+      ind: 'ind', kap: 'kap', iFase: 'i fase', prFase: ' pr. fase', fjern: 'Fjern belastning',
+      P: 'P i alt', Q: 'Q i alt', S: 'S i alt', cos: 'cos φ i alt', induktiv: 'induktiv', kapacitiv: 'kapacitiv',
+      stroem: 'Strøm i ampere for belastning', cosLabel: 'cos φ for belastning', kobling: 'Kobling for belastning', type: 'Induktiv eller kapacitiv, belastning', indre: 'Indre kobling for belastning',
+    };
+const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
+---
+<Base title={T.titel} description={T.beskrivelse} andet={sti(en ? 'da' : 'en', 'vektordiagram')}>
+  <p class="label"><a href={d.fagHref('Elektriske beregninger')}>{T.fag}</a></p>
+  <h1>{T.titel}</h1>
+  <p class="lead">{T.lead}</p>
+
+  <section
+    class="vektordiagram"
+    data-tekster={JSON.stringify(scriptTekster)}
+    data-eksempler={JSON.stringify(EKSEMPLER.map((e) => e.b))}
+    data-koblinger={JSON.stringify(KOBLINGER)}
+    data-start={START}
+    data-locale={locale(sprog)}
+  >
+    <div class="vd-genveje">
+      <span class="meta">{T.eksempler}</span>
+      {EKSEMPLER.map((e, i) => <button type="button" class="sb-lille-knap" data-eksempel={i} aria-pressed={i === START ? 'true' : 'false'}>{e.navn}</button>)}
+    </div>
+    <div class="vd-net">
+      <span class="meta">{T.net}</span>
+      <label>U<sub>L</sub> <input data-ul inputmode="decimal" value="400" aria-label={en ? 'Line voltage in volts' : 'Linjespænding i volt'} /> V</label>
+      <label>f <input data-f inputmode="decimal" value="50" aria-label={en ? 'Frequency in hertz' : 'Frekvens i hertz'} /> Hz</label>
+      <span class="meta">U<sub>f</sub> = <span data-uf>231</span> V</span>
+      <span class="vd-net-fejl" data-net-fejl role="alert"></span>
+    </div>
+    <div class="vd-raekke vd-hoved" aria-hidden="true"><span></span><span>{T.kobling}</span><span>I (A)</span><span>cos φ</span><span>{T.type}</span><span>{T.indre}</span><span></span></div>
+    <div data-raekker></div>
+    <button type="button" class="knap" data-tilfoej>{T.tilfoej}</button>
+
+    <figure class="diagram-ramme vd-figur">
+      <svg viewBox={VIEWBOX} class="vd-svg" role="img" aria-labelledby="vd-titel vd-beskrivelse">
+        <title id="vd-titel">{T.svgTitel}</title>
+        <desc id="vd-beskrivelse">{T.svgBeskrivelse}</desc>
+        <defs set:html={PILE} />
+        <g data-tegning></g>
+      </svg>
+      <figcaption class="meta vd-forklaring">
+        {T.fx.map((t, i) => <span><i class={`vd-fx vd-fx-${FARVER[i]}`} aria-hidden="true"></i>{t}</span>)}
+      </figcaption>
+    </figure>
+    <div class="vd-kort" data-kort></div>
+  </section>
+
+  {en ? (
+    <>
+      <h2 class="label">How it is drawn</h2>
+      <p>
+        The voltage triangle has L1 at the top, L2 bottom right and L3 bottom left. The phase voltages U<sub>10</sub>,
+        U<sub>20</sub> and U<sub>30</sub> run from the centre out to the corners, and the line voltages U<sub>12</sub>,
+        U<sub>23</sub> and U<sub>31</sub> are the sides of the triangle. The diagram rotates counter-clockwise.
+      </p>
+      <p>
+        Each current is drawn at the corner of its conductor, in line with the voltage the load is connected to, and turned
+        by the angle φ: clockwise when the load is inductive and counter-clockwise when it is capacitive. A load between L1
+        and L2 gives I<sub>12</sub> at L1 and −I<sub>12</sub> at L2, and a load between L1 and N gives I<sub>10</sub> at L1
+        and −I<sub>10</sub> in the centre. A balanced three-phase load gives the same current I<sub>M</sub> at all three
+        corners, φ behind the phase voltage, whether the load itself is connected in Y or Δ.
+      </p>
+      <p>
+        The line current is the sum of the currents at the corner; the dashed lines show how they are added. φ for the line
+        current is measured from the extension of the phase voltage. The sum in the centre is the current in the neutral
+        conductor. The currents are scaled so that the longest one fits the drawing, so voltages and currents each have their
+        own scale.
+      </p>
+      <h2 class="label">The calculations</h2>
+      <p>
+        I is the current in the conductor, for a three-phase load the line current. Power is
+        <a href={f('ac-P1')}>P = U·I·cos φ</a> for a single-phase load and <a href={f('ac-P3')}>P = √3·U·I·cos φ</a> for a
+        three-phase load, and <a href={f('ac-Q')}>Q</a> the same with sin φ. Q is positive for an inductive load and negative
+        for a capacitive one, so a capacitor brings the total Q down: that is <a href={f('ac-komp')}>power factor
+        correction</a>. A capacitor is cos φ = 0, capacitive.
+      </p>
+      <p>
+        Z = U/I for the voltage across and the current through one phase of the load, R = Z·cos φ and X = Z·sin φ, with
+        <a href={f('ac-XL')}>X<sub>L</sub> = 2π·f·L</a> and <a href={f('ac-XC')}>X<sub>C</sub> = 1/(2π·f·C)</a>. For a
+        three-phase load, Internal (Y or Δ) only changes Z per phase: in Y the phase carries the line current at
+        U<sub>L</sub>/√3, in Δ it carries I/√3 at U<sub>L</sub>.
+      </p>
+    </>
+  ) : (
+    <>
+      <h2 class="label">Sådan er det tegnet</h2>
+      <p>
+        Spændingstrekanten har L1 øverst, L2 nederst til højre og L3 nederst til venstre. Fasespændingerne U<sub>10</sub>,
+        U<sub>20</sub> og U<sub>30</sub> går fra midten ud til hjørnerne, og linjespændingerne U<sub>12</sub>,
+        U<sub>23</sub> og U<sub>31</sub> er trekantens sider. Diagrammet drejer mod uret.
+      </p>
+      <p>
+        Hver strøm tegnes i hjørnet for sin leder, i forlængelse af den spænding, belastningen sidder på, og drejet vinklen φ:
+        med uret, når belastningen er induktiv, og mod uret, når den er kapacitiv. En belastning mellem L1 og L2 giver
+        I<sub>12</sub> ved L1 og −I<sub>12</sub> ved L2, og en belastning mellem L1 og N giver I<sub>10</sub> ved L1 og
+        −I<sub>10</sub> i midten. En symmetrisk 3-faset belastning giver den samme strøm I<sub>M</sub> i alle tre hjørner, φ
+        efter fasespændingen, hvad enten den selv er koblet i Y eller Δ.
+      </p>
+      <p>
+        Linjestrømmen er summen af strømmene i hjørnet; de stiplede linjer viser, hvordan de er lagt sammen. φ for
+        linjestrømmen måles fra forlængelsen af fasespændingen. Summen i midten er strømmen i nullederen. Strømmene er
+        skaleret, så den længste passer i tegningen, og spændinger og strømme har derfor hver deres skala.
+      </p>
+      <h2 class="label">Beregningerne</h2>
+      <p>
+        I er strømmen i lederen, for en 3-faset belastning linjestrømmen. Effekten er <a href={f('ac-P1')}>P = U·I·cos φ</a>
+        for en 1-faset belastning og <a href={f('ac-P3')}>P = √3·U·I·cos φ</a> for en 3-faset, og <a href={f('ac-Q')}>Q</a>
+        det samme med sin φ. Q er positiv for en induktiv belastning og negativ for en kapacitiv, så en kondensator trækker den
+        samlede Q ned: det er <a href={f('ac-komp')}>fasekompensering</a>. En kondensator er cos φ = 0, kapacitiv.
+      </p>
+      <p>
+        Z = U/I for spændingen over og strømmen gennem én fase af belastningen, R = Z·cos φ og X = Z·sin φ, med
+        <a href={f('ac-XL')}>X<sub>L</sub> = 2π·f·L</a> og <a href={f('ac-XC')}>X<sub>C</sub> = 1/(2π·f·C)</a>. For en
+        3-faset belastning ændrer Indre (Y eller Δ) kun Z pr. fase: i Y går linjestrømmen gennem fasen ved
+        U<sub>L</sub>/√3, i Δ går I/√3 gennem fasen ved U<sub>L</sub>.
+      </p>
+    </>
+  )}
+</Base>
+
+<script>
+  import { beregn, tegn, romertal, type Belastning, type Kobling } from '../lib/vektordiagram';
+
+  for (const rod of document.querySelectorAll<HTMLElement>('.vektordiagram')) {
+    const tx: Record<string, string> = JSON.parse(rod.dataset.tekster!);
+    const eksempler: [Kobling, number, number, boolean][][] = JSON.parse(rod.dataset.eksempler!);
+    const koblinger: [Kobling, string][] = JSON.parse(rod.dataset.koblinger!);
+    const loc = rod.dataset.locale!;
+    const fmt = (n: number, dec: number) =>
+      (Math.abs(n) < 0.5 * 10 ** -dec ? 0 : n).toLocaleString(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    // Kun almindelige decimaltal; Number() tager også fx Infinity og 0x10
+    const tal = (s: string) => {
+      const t = s.trim().replace(/\s/g, '').replace('−', '-').replace(',', '.');
+      return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN;
+    };
+    const visTal = (n: number) => String(n).replace('.', loc === 'da-DK' ? ',' : '.');
+
+    const raekker = rod.querySelector<HTMLElement>('[data-raekker]')!;
+    const tegning = rod.querySelector<SVGGElement>('[data-tegning]')!;
+    const kort = rod.querySelector<HTMLElement>('[data-kort]')!;
+    const ulFelt = rod.querySelector<HTMLInputElement>('[data-ul]')!;
+    const fFelt = rod.querySelector<HTMLInputElement>('[data-f]')!;
+    const ufTekst = rod.querySelector<HTMLElement>('[data-uf]')!;
+    const knapper = [...rod.querySelectorAll<HTMLButtonElement>('[data-eksempel]')];
+
+    // Én række pr. belastning; felterne læses, hver gang der tegnes
+    let loebenr = 0;
+    function nyRaekke(b: [Kobling, number, number, boolean] = ['L1N', 1, 1, false]) {
+      const r = document.createElement('div');
+      r.innerHTML = `<div class="vd-raekke"><span class="vd-nr"></span>
+        <select data-felt="kobling">${koblinger.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>
+        <input data-felt="I" inputmode="decimal">
+        <input data-felt="cos" inputmode="decimal">
+        <select data-felt="kap"><option value="ind">${tx.ind}</option><option value="kap">${tx.kap}</option></select>
+        <select data-felt="indre"><option value="Y">Y</option><option value="D">Δ</option></select>
+        <button type="button" class="vd-fjern" data-fjern>×</button></div><p class="vd-res" data-res></p>`;
+      const felt = <T extends HTMLElement>(n: string) => r.querySelector<T>(`[data-felt="${n}"]`)!;
+      felt<HTMLSelectElement>('kobling').value = b[0];
+      felt<HTMLInputElement>('I').value = visTal(b[1]);
+      felt<HTMLInputElement>('cos').value = visTal(b[2]);
+      felt<HTMLSelectElement>('kap').value = b[3] ? 'kap' : 'ind';
+      const res = r.querySelector<HTMLElement>('[data-res]')!;
+      res.id = `vd-res-${++loebenr}`;
+      for (const n of ['I', 'cos']) felt(n).setAttribute('aria-describedby', res.id);
+      raekker.append(r);
+    }
+    function nummerer() {
+      [...raekker.children].forEach((r, i) => {
+        const nr = romertal(i);
+        r.querySelector('.vd-nr')!.textContent = nr;
+        r.querySelector('[data-fjern]')!.setAttribute('aria-label', `${tx.fjern} ${nr}`);
+        for (const [n, l] of [['kobling', tx.kobling], ['I', tx.stroem], ['cos', tx.cosLabel], ['kap', tx.type], ['indre', tx.indre]])
+          r.querySelector(`[data-felt="${n}"]`)!.setAttribute('aria-label', `${l} ${nr}`);
+      });
+    }
+    function vaelg(i: number) {
+      raekker.replaceChildren();
+      eksempler[i].forEach((b) => nyRaekke(b));
+      knapper.forEach((k, j) => k.setAttribute('aria-pressed', String(i === j)));
+      nummerer();
+      tegnIgen();
+    }
+    const ingenEksempel = () => knapper.forEach((k) => k.setAttribute('aria-pressed', 'false'));
+
+    function tegnIgen() {
+      const ul = tal(ulFelt.value);
+      const f = tal(fFelt.value);
+      const UL = ul > 0 ? ul : 400;
+      const fr = f > 0 ? f : 50;
+      ulFelt.setAttribute('aria-invalid', String(!(ul > 0)));
+      fFelt.setAttribute('aria-invalid', String(!(f > 0)));
+      rod.querySelector('[data-net-fejl]')!.textContent = ul > 0 && f > 0 ? '' : tx.fejlNet;
+      ufTekst.textContent = fmt(UL / Math.sqrt(3), 0);
+
+      // Gyldige belastninger med deres række; de ugyldige får en fejl under rækken og er ikke med i tegningen
+      const gyldige: { b: Belastning; res: HTMLElement }[] = [];
+      for (const r of raekker.children) {
+        const v = (n: string) => r.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-felt="${n}"]`)!.value;
+        const kobling = v('kobling') as Kobling;
+        const indre = r.querySelector<HTMLSelectElement>('[data-felt="indre"]')!;
+        indre.disabled = kobling !== '3f';
+        const res = r.querySelector<HTMLElement>('[data-res]')!;
+        const I = tal(v('I'));
+        const cos = tal(v('cos'));
+        const fejl = !(I > 0) ? tx.fejlI : !(cos >= 0 && cos <= 1) ? tx.fejlCos : '';
+        res.classList.toggle('vd-fejl', !!fejl);
+        r.querySelector('[data-felt="I"]')!.setAttribute('aria-invalid', String(!(I > 0)));
+        r.querySelector('[data-felt="cos"]')!.setAttribute('aria-invalid', String(I > 0 && !(cos >= 0 && cos <= 1)));
+        if (fejl) {
+          res.textContent = fejl;
+          continue;
+        }
+        gyldige.push({ b: { kobling, I, cos, kap: v('kap') === 'kap', indre: indre.value as 'Y' | 'D' }, res });
+      }
+      const r = beregn(gyldige.map((g) => g.b), UL, fr);
+
+      gyldige.forEach(({ b, res }, i) => {
+        const x = r.belastninger[i];
+        let h = `P = ${fmt(x.P, 0)} W · Q = ${fmt(x.Q, 0)} var · Z${b.kobling === '3f' ? tx.prFase : ''} = ${fmt(x.Z, 1)} Ω · R = ${fmt(x.R, 1)} Ω`;
+        if (x.L !== undefined) h += ` · X<sub>L</sub> = ${fmt(x.X, 1)} Ω · L = ${fmt(x.L * 1e3, 1)} mH`;
+        if (x.C !== undefined) h += ` · X<sub>C</sub> = ${fmt(x.X, 1)} Ω · C = ${fmt(x.C * 1e6, 1)} µF`;
+        res.innerHTML = h;
+      });
+      // Numrene i tegningen følger rækkerne, også når en ugyldig række er sprunget over
+      const nr = gyldige.map(({ res }) => [...raekker.children].findIndex((c) => c.contains(res)));
+      for (const liste of Object.values(r.bidrag)) for (const b of liste) b.nr = nr[b.nr];
+      tegning.innerHTML = tegn(r, { drejer: tx.drejer });
+
+      const phiTekst = (p: number | null) =>
+        p === null ? '' : Math.abs(p) < 0.05 ? `φ = 0° (${tx.iFase})` : `φ = ${fmt(Math.abs(p), 1)}° ${p > 0 ? tx.ind : tx.kap}`;
+      const art = (q: number) => (q > 0.5 ? tx.induktiv : q < -0.5 ? tx.kapacitiv : '');
+      const k = (titel: string, vaerdi: string, under = '') =>
+        `<div><p class="vd-under">${titel}</p><p class="vd-tal">${vaerdi}</p>${under ? `<p class="vd-under">${under}</p>` : ''}</div>`;
+      const laengde = (v: [number, number]) => Math.hypot(v[0], v[1]);
+      kort.innerHTML =
+        ([1, 2, 3] as const).map((x) => k(`I<sub>L${x}</sub>`, `${fmt(laengde(r.sum[x]), 2)} A`, phiTekst(r.phi[x]))).join('') +
+        k('I<sub>N</sub>', `${fmt(laengde(r.sum[0]), 2)} A`) +
+        k(tx.P, `${fmt(r.P, 0)} W`) +
+        k(tx.Q, `${fmt(r.Q, 0)} var`, art(r.Q)) +
+        k(tx.S, `${fmt(r.S, 0)} VA`) +
+        k(tx.cos, r.S > 0 ? fmt(r.P / r.S, 2) : '–', r.S > 0 ? art(r.Q) : '');
+    }
+
+    knapper.forEach((k, i) => k.addEventListener('click', () => vaelg(i)));
+    rod.querySelector('[data-tilfoej]')!.addEventListener('click', () => {
+      nyRaekke();
+      nummerer();
+      ingenEksempel();
+      tegnIgen();
+      raekker.lastElementChild?.querySelector<HTMLSelectElement>('[data-felt="kobling"]')?.focus();
+    });
+    raekker.addEventListener('click', (e) => {
+      const knap = (e.target as HTMLElement).closest('[data-fjern]');
+      if (!knap) return;
+      const raekke = knap.closest('[data-raekker] > div')!;
+      const naeste = raekke.nextElementSibling ?? raekke.previousElementSibling;
+      raekke.remove();
+      (naeste?.querySelector<HTMLElement>('[data-fjern]') ?? rod.querySelector<HTMLElement>('[data-tilfoej]'))!.focus();
+      nummerer();
+      ingenEksempel();
+      tegnIgen();
+    });
+    raekker.addEventListener('input', () => {
+      ingenEksempel();
+      tegnIgen();
+    });
+    for (const felt of [ulFelt, fFelt]) felt.addEventListener('input', tegnIgen);
+    vaelg(Number(rod.dataset.start));
+  }
+</script>

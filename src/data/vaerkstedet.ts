@@ -45,6 +45,17 @@ export const tegnebraet: Projekt[] = [
 /** `{antal}` erstattes med antallet af komponentmodeller på sitet. */
 export const vaerksted: Projekt[] = [
   {
+    titel: 'Flere vektordiagrammer',
+    tekst:
+      '1-faset R, L og C, fasekompensering, spændingsfald, transformer, synkrongenerator og asynkronmotor, og kortslutninger og afbrudte faser i 3-faset.',
+    slags: 'Værktøj',
+    en: {
+      titel: 'More phasor diagrams',
+      tekst: 'Single-phase R, L and C, power factor correction, voltage drop, transformer, synchronous generator and induction motor, and short circuits and open phases in three-phase systems.',
+      slags: 'Tool',
+    },
+  },
+  {
     titel: 'ELAU-værktøjer',
     tekst:
       'Regnere til el-opgaver trin for trin: kabel og sikring, kortslutning og fejlbeskyttelse. Tabelværdierne fra DS/HD 60364 må ikke ligge her, så dem slår du selv op.',
@@ -65,6 +76,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-10', titel: 'Vektordiagram for 3-faset belastning: strømmene tegnet i spændingstrekanten', href: '/vektordiagram/', en: { titel: 'Phasor diagram for three-phase loads: the currents drawn in the voltage triangle' } },
   { dato: '2026-12-09', titel: 'Maskinatlas på engelsk: hele sitet som Machine Atlas under /en/', href: '/', en: { titel: 'Machine Atlas in English: the whole site under /en/' } },
   { dato: '2026-12-08', titel: '23 nye komponentmodeller, bl.a. regulator, CP-propel og ottomotor', href: '/modeller/', en: { titel: '23 new component models, including a governor, a CP propeller and a spark-ignition engine' } },
   { dato: '2026-12-08', titel: 'Stoftabeller: T-s-diagram for kølemidlerne, ikke kun for vand', href: '/stoftabeller/', en: { titel: 'Property tables: T-s chart for the refrigerants, not only for water' } },

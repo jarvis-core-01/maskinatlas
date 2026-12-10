@@ -17,7 +17,7 @@ import enFormler from '../data/en/formler.json';
 import enBegreber from '../data/en/begreber.json';
 import enFag from '../data/en/fag.json';
 import enStof from '../data/en/stof.json';
-import { sti, type Sprog } from './sprog';
+import { sti, type Afsnit, type Sprog } from './sprog';
 
 /** Den engelske tekst til én komponent (src/komponenter/en/<id>.json). */
 export interface EnKomponent {
@@ -262,10 +262,16 @@ function byg(s: Sprog): Lok {
   const komponentById = new Map(komponenter.map((k) => [k.id, k]));
   const komponentHref = (id: string) => sti(s, 'komponenter', komponentById.get(id)!.slug);
 
+  // Værktøjer på sitet, som fagene linker til (src/data/fag.ts): afsnittet og den engelske titel.
+  const VAERKTOEJ: Record<string, { afsnit: Afsnit; titel: string }> = {
+    '/vektordiagram/': { afsnit: 'vektordiagram', titel: 'Phasor diagram for three-phase loads' },
+  };
   // Noter under formlerne (content collections): engelsk titel ud fra den danske slug.
   const noteTitler = enFag.noter as Record<string, { slug: string; titel: string }>;
   const lokLink = (l: Link): Link => {
     if (!en) return l;
+    const v = VAERKTOEJ[l.href];
+    if (v) return { href: sti(s, v.afsnit), titel: v.titel, type: 'Tool' };
     const komp = l.href.match(/^\/komponenter\/([^/]+)\/$/);
     if (komp) return { href: komponentHref(komp[1]), titel: komponentById.get(komp[1])!.titel, type: '3D component' };
     const note = l.href.match(/^\/formler\/([^/]+)\/$/);

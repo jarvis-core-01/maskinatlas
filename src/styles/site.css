@@ -632,3 +632,68 @@ html:not(.js) .kun-js { display: none; }
 .leveret li { padding: .55rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; line-height: 1.45; color: var(--text); }
 .leveret li:first-child { padding-top: 0; }
 .leveret time { display: block; color: var(--muted); font-size: .78rem; }
+
+/* Vektordiagram (/vektordiagram/): strømmene i spændingstrekanten. Farverne er valgt, så de kan læses i både lyst og
+   mørkt tema; tegningen laves i src/lib/vektordiagram.ts med klasserne herunder. */
+.vektordiagram { --vd-u: var(--accent); --vd-i: #d43c42; --vd-c: #087a62; --vd-l: #a86200; --vd-n: #6d5fd6; margin-top: 1.5rem; }
+:root[data-theme="dark"] .vektordiagram { --vd-i: #ff6b6b; --vd-c: #3ccfa5; --vd-l: #f0a830; --vd-n: #a99bff; }
+.vd-genveje { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-bottom: 1rem; }
+.vd-genveje .meta { margin-right: .2rem; }
+.vd-genveje [aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.vd-net { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; margin-bottom: 1.2rem; font-size: .92rem; }
+.vd-net label { display: inline-flex; gap: .4rem; align-items: center; }
+.vektordiagram .vd-net input { width: 4.5rem; }
+.vektordiagram input, .vektordiagram select { font: inherit; font-size: .92rem; color: var(--heading); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 6px; padding: .3rem .45rem; min-width: 0; width: 100%; }
+.vektordiagram input { text-align: right; font-variant-numeric: tabular-nums; }
+.vektordiagram input[aria-invalid='true'] { border-color: var(--vd-i); }
+.vektordiagram select:disabled { opacity: .45; }
+.vd-raekke { display: grid; grid-template-columns: 2rem minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, .8fr) 2rem; gap: .4rem; align-items: center; }
+.vd-hoved { font-size: .8rem; color: var(--muted); margin-bottom: .3rem; }
+.vd-nr { font-size: .85rem; color: var(--muted); }
+.vd-fjern { font: inherit; line-height: 1; color: var(--muted); background: none; border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer; padding: .3rem 0; }
+.vd-fjern:hover { color: var(--heading); border-color: var(--accent-dim); }
+.vd-res { font-size: .82rem; line-height: 1.5; color: var(--muted); margin: .25rem 0 .8rem 2.4rem; font-variant-numeric: tabular-nums; }
+.vd-res.vd-fejl, .vd-net-fejl { color: var(--vd-i); }
+.vd-net-fejl { font-size: .85rem; flex-basis: 100%; }
+.vd-net-fejl:empty { display: none; }
+.vd-figur { margin: 1.2rem 0 1rem; }
+.vd-figur svg { display: block; width: 100%; height: auto; }
+.vd-forklaring { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin-top: .4rem; }
+.vd-forklaring span { display: inline-flex; align-items: center; gap: .45rem; }
+.vd-fx { display: inline-block; width: 1.6rem; border-top: 2px solid; }
+.vd-fx-u { border-color: var(--vd-u); } .vd-fx-i { border-color: var(--vd-i); } .vd-fx-c { border-color: var(--vd-c); }
+.vd-fx-l { border-top-width: 3px; border-color: var(--vd-l); } .vd-fx-n { border-top-width: 3px; border-color: var(--vd-n); }
+.vd-fx-k { border-top: 1px dashed var(--muted); }
+.vd-kort { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .6rem; }
+.vd-kort > div { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: .55rem .75rem; }
+.vd-kort p { margin: 0; }
+.vd-tal { font-size: 1.15rem; font-weight: 600; color: var(--heading); font-variant-numeric: tabular-nums; }
+.vd-under { font-size: .8rem; color: var(--muted); }
+.vd-svg line { stroke-linecap: round; }
+.vd-hj { stroke: var(--muted); stroke-width: .6; opacity: .45; }
+.vd-hj-fase { stroke-dasharray: 3 4; }
+.vd-u { stroke: var(--vd-u); stroke-width: 1.5; }
+.vd-i { stroke: var(--vd-i); stroke-width: 1.7; }
+.vd-c { stroke: var(--vd-c); stroke-width: 1.7; }
+.vd-l { stroke: var(--vd-l); stroke-width: 3; }
+.vd-n { stroke: var(--vd-n); stroke-width: 3; }
+.vd-k { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.vd-bue { fill: none; stroke: var(--muted); stroke-width: 1; }
+.vd-midte { fill: var(--muted); }
+.vd-pil { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vd-pil-u { stroke: var(--vd-u); } .vd-pil-i { stroke: var(--vd-i); } .vd-pil-c { stroke: var(--vd-c); }
+.vd-pil-l { stroke: var(--vd-l); } .vd-pil-n { stroke: var(--vd-n); }
+.vd-svg text { font-family: var(--font-sans); font-size: 13px; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.vd-svg .vd-sub { font-size: 10px; }
+.vd-svg .vd-t-sum { font-size: 14px; font-weight: 600; }
+.vd-t-u { fill: var(--vd-u); } .vd-t-i { fill: var(--vd-i); } .vd-t-c { fill: var(--vd-c); }
+.vd-t-l { fill: var(--vd-l); } .vd-t-n { fill: var(--vd-n); } .vd-t-m { fill: var(--muted); }
+.vd-t-hj { fill: var(--heading); font-weight: 600; }
+@media (max-width: 560px) {
+  .vd-raekke { grid-template-columns: 1.3rem minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, .9fr) 1.7rem; gap: .25rem; }
+  .vektordiagram .vd-raekke input, .vektordiagram .vd-raekke select { font-size: .8rem; padding: .25rem .2rem; }
+  .vd-res { margin-left: 1.55rem; }
+  .vd-svg text { font-size: 20px; }
+  .vd-svg .vd-sub { font-size: 15px; }
+  .vd-svg .vd-t-sum { font-size: 21px; }
+}
