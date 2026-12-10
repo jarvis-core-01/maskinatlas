@@ -40,6 +40,10 @@ const T = en
       svgBeskrivelse: 'Equilateral voltage triangle with L1 at the top, L2 bottom right and L3 bottom left. Each current is drawn at the corner of its conductor and added up to the line current.',
       fx: ['Voltage', 'Current, resistive or inductive', 'Current, capacitive', 'Line current', 'Neutral current', 'Construction'],
       ind: 'ind', kap: 'cap',
+      mathcad: 'Copy to Mathcad',
+      kredsTitel: 'Circuit with the loads',
+      kredsBeskrivelse: 'The busbars L1, L2, L3 and N with the loads hanging below, as in a switchboard. Each load shows its current, and the line currents and the neutral current are on the left.',
+      kredsTekst: 'The loads on the busbars, as in a switchboard. Point at a load or a row to see its currents in the phasor diagram.',
     }
   : {
       titel: 'Vektordiagram for 3-faset belastning',
@@ -51,6 +55,10 @@ const T = en
       svgBeskrivelse: 'Ligesidet spændingstrekant med L1 øverst, L2 nederst til højre og L3 nederst til venstre. Hver strøm er tegnet i hjørnet for sin leder og lagt sammen til linjestrømmen.',
       fx: ['Spænding', 'Strøm, ohmsk eller induktiv', 'Strøm, kapacitiv', 'Linjestrøm', 'Nulstrøm', 'Konstruktion'],
       ind: 'ind', kap: 'kap',
+      mathcad: 'Kopiér til Mathcad',
+      kredsTitel: 'Kredsløb med belastningerne',
+      kredsBeskrivelse: 'Skinnerne L1, L2, L3 og N med belastningerne hængende under, som på en tavle. Ved hver belastning står dens strøm, og til venstre står linjestrømmene og nulstrømmen.',
+      kredsTekst: 'Belastningerne på skinnerne, som på en tavle. Peg på en belastning eller en række, så ser du dens strømme i vektordiagrammet.',
     };
 // Tekster, som scriptet skriver ind på siden
 const scriptTekster = en
@@ -58,12 +66,18 @@ const scriptTekster = en
       drejer: '+ counter-clockwise', fejlI: 'Enter a current above 0 A', fejlCos: 'cos φ must be between 0 and 1', fejlNet: 'Enter a line voltage and a frequency above 0. Until then the page uses 400 V and 50 Hz.',
       ind: 'ind', kap: 'cap', iFase: 'in phase', prFase: ' per phase', fjern: 'Remove load',
       P: 'Total P', Q: 'Total Q', S: 'Total S', cos: 'Total cos φ', induktiv: 'inductive', kapacitiv: 'capacitive',
+      kopieret: 'Copied as a picture. Click in Mathcad Prime and press Ctrl+V.',
+      hentet: 'This browser cannot copy pictures, so it was saved as a file. Insert it in Mathcad as a picture.',
+      ikkeKopieret: 'Could not make the picture. Try another browser.',
       stroem: 'Current in ampere for load', cosLabel: 'cos φ for load', kobling: 'Connection of load', type: 'Inductive or capacitive, load', indre: 'Internal connection of load',
     }
   : {
       drejer: '+ drejer mod uret', fejlI: 'Skriv en strøm over 0 A', fejlCos: 'cos φ skal ligge mellem 0 og 1', fejlNet: 'Skriv en linjespænding og en frekvens over 0. Indtil da regnes der med 400 V og 50 Hz.',
       ind: 'ind', kap: 'kap', iFase: 'i fase', prFase: ' pr. fase', fjern: 'Fjern belastning',
       P: 'P i alt', Q: 'Q i alt', S: 'S i alt', cos: 'cos φ i alt', induktiv: 'induktiv', kapacitiv: 'kapacitiv',
+      kopieret: 'Kopieret som billede. Klik i Mathcad Prime, og tryk Ctrl+V.',
+      hentet: 'Browseren kan ikke kopiere billeder, så det er gemt som fil. Sæt det ind i Mathcad som billede.',
+      ikkeKopieret: 'Billedet kunne ikke laves. Prøv en anden browser.',
       stroem: 'Strøm i ampere for belastning', cosLabel: 'cos φ for belastning', kobling: 'Kobling for belastning', type: 'Induktiv eller kapacitiv, belastning', indre: 'Indre kobling for belastning',
     };
 const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
@@ -96,6 +110,18 @@ const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
     <div data-raekker></div>
     <button type="button" class="knap" data-tilfoej>{T.tilfoej}</button>
 
+    <figure class="diagram-ramme vd-figur vd-kreds">
+      <div class="vd-rul">
+        <svg viewBox="0 0 680 275" class="vd-svg" data-kreds role="img" aria-labelledby="vd-kreds-titel vd-kreds-beskrivelse">
+          <title id="vd-kreds-titel">{T.kredsTitel}</title>
+          <desc id="vd-kreds-beskrivelse">{T.kredsBeskrivelse}</desc>
+          <g data-kreds-tegning></g>
+        </svg>
+      </div>
+      <figcaption class="meta">{T.kredsTekst}</figcaption>
+      <div class="vd-kopi"><button type="button" class="mathcad-knap" data-kopier="kreds">{T.mathcad}</button><span class="meta" data-kopi-besked aria-live="polite"></span></div>
+    </figure>
+
     <figure class="diagram-ramme vd-figur">
       <svg viewBox={VIEWBOX} class="vd-svg" role="img" aria-labelledby="vd-titel vd-beskrivelse">
         <title id="vd-titel">{T.svgTitel}</title>
@@ -106,6 +132,7 @@ const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
       <figcaption class="meta vd-forklaring">
         {T.fx.map((t, i) => <span><i class={`vd-fx vd-fx-${FARVER[i]}`} aria-hidden="true"></i>{t}</span>)}
       </figcaption>
+      <div class="vd-kopi"><button type="button" class="mathcad-knap" data-kopier="vektor">{T.mathcad}</button><span class="meta" data-kopi-besked aria-live="polite"></span></div>
     </figure>
     <div class="vd-kort" data-kort></div>
   </section>
@@ -184,7 +211,8 @@ const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
 </Base>
 
 <script>
-  import { beregn, tegn, romertal, type Belastning, type Kobling } from '../lib/vektordiagram';
+  import { beregn, tegn, tegnKredsloeb, romertal, type Belastning, type Kobling } from '../lib/vektordiagram';
+  import { svgTilPng, kopierBillede } from '../lib/svgbillede';
 
   for (const rod of document.querySelectorAll<HTMLElement>('.vektordiagram')) {
     const tx: Record<string, string> = JSON.parse(rod.dataset.tekster!);
@@ -202,6 +230,8 @@ const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
 
     const raekker = rod.querySelector<HTMLElement>('[data-raekker]')!;
     const tegning = rod.querySelector<SVGGElement>('[data-tegning]')!;
+    const kredsSvg = rod.querySelector<SVGSVGElement>('[data-kreds]')!;
+    const kredsTegning = rod.querySelector<SVGGElement>('[data-kreds-tegning]')!;
     const kort = rod.querySelector<HTMLElement>('[data-kort]')!;
     const ulFelt = rod.querySelector<HTMLInputElement>('[data-ul]')!;
     const fFelt = rod.querySelector<HTMLInputElement>('[data-f]')!;
@@ -247,6 +277,29 @@ const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
     }
     const ingenEksempel = () => knapper.forEach((k) => k.setAttribute('aria-pressed', 'false'));
 
+    // Peger man på en belastning (i kredsløbet, i vektordiagrammet eller i rækkerne), dæmpes de andre
+    let fokus: number | null = null;
+    function fremhaev(nr: number | null) {
+      fokus = nr;
+      const grupper = [...rod.querySelectorAll<SVGElement>('svg [data-nr]')];
+      // En ugyldig række er ikke tegnet, og så dæmpes intet
+      const tegnet = grupper.some((el) => Number(el.dataset.nr) === nr);
+      for (const el of grupper) el.classList.toggle('vd-svag', tegnet && Number(el.dataset.nr) !== nr);
+      [...raekker.children].forEach((r, i) => r.classList.toggle('vd-aktiv', i === nr));
+    }
+    const nrFor = (el: Element | null): number | null => {
+      const gren = el?.closest<SVGElement>('svg [data-nr]');
+      if (gren) return Number(gren.dataset.nr);
+      const raekke = el?.closest('[data-raekker] > div');
+      return raekke ? [...raekker.children].indexOf(raekke) : null;
+    };
+    // Mus: det, man peger på. Touch: det, man sidst trykkede på. Tastatur: rækken med fokus.
+    rod.addEventListener('pointerover', (e) => e.pointerType !== 'touch' && fremhaev(nrFor(e.target as Element)));
+    rod.addEventListener('pointerleave', (e) => e.pointerType !== 'touch' && fremhaev(nrFor(document.activeElement)));
+    rod.addEventListener('click', (e) => fremhaev(nrFor(e.target as Element)));
+    rod.addEventListener('focusin', (e) => fremhaev(nrFor(e.target as Element)));
+    rod.addEventListener('focusout', () => queueMicrotask(() => fremhaev(nrFor(document.activeElement))));
+
     function tegnIgen() {
       const ul = tal(ulFelt.value);
       const f = tal(fFelt.value);
@@ -290,6 +343,12 @@ const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
       const nr = gyldige.map(({ res }) => [...raekker.children].findIndex((c) => c.contains(res)));
       for (const liste of Object.values(r.bidrag)) for (const b of liste) b.nr = nr[b.nr];
       tegning.innerHTML = tegn(r, { drejer: tx.drejer });
+      const kreds = tegnKredsloeb(gyldige.map(({ b }, i) => ({ ...b, nr: nr[i] })), r, (n) => fmt(n, 2));
+      kredsTegning.innerHTML = kreds.svg;
+      kredsSvg.setAttribute('viewBox', kreds.viewBox);
+      // Mange belastninger gør tegningen bred; den skrumper højst til det halve og kan så rulles sidelæns
+      kredsSvg.style.minWidth = `${Math.round(Number(kreds.viewBox.split(' ')[2]) / 2)}px`;
+      fremhaev(fokus);
 
       const phiTekst = (p: number | null) =>
         p === null ? '' : Math.abs(p) < 0.05 ? `φ = 0° (${tx.iFase})` : `φ = ${fmt(Math.abs(p), 1)}° ${p > 0 ? tx.ind : tx.kap}`;
@@ -330,6 +389,31 @@ const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
       tegnIgen();
     });
     for (const felt of [ulFelt, fFelt]) felt.addEventListener('input', tegnIgen);
+
+    // Kopiér til Mathcad: tegningen som billede i udklipsholderen. Udklipsholderen kaldes uden ventetid efter klikket,
+    // ellers afviser Safari den.
+    for (const knap of rod.querySelectorAll<HTMLButtonElement>('[data-kopier]')) {
+      knap.addEventListener('click', async () => {
+        const besked = knap.nextElementSibling as HTMLElement;
+        besked.textContent = '';
+        const kreds = knap.dataset.kopier === 'kreds';
+        knap.disabled = true;
+        try {
+          const vektorSvg = tegning.ownerSVGElement!;
+          // Kredsløbets pilespidser ligger i vektordiagrammets <defs>
+          const png = kreds
+            ? svgTilPng(kredsSvg, kredsTegning, vektorSvg.querySelector('defs'))
+            : svgTilPng(vektorSvg, tegning);
+          const svar = await kopierBillede(png, kreds ? 'kredsloeb.png' : 'vektordiagram.png');
+          besked.textContent = tx[svar];
+        } catch {
+          besked.textContent = tx.ikkeKopieret;
+        } finally {
+          knap.disabled = false;
+          knap.focus();
+        }
+      });
+    }
     vaelg(Number(rod.dataset.start));
   }
 </script>

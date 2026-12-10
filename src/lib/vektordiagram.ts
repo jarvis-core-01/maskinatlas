@@ -168,6 +168,13 @@ function tekst(p: Vek, a: number, indhold: string, klasse: string): string {
 export const indeks = (navn: string, sub: string, efter = '') =>
   `${navn}<tspan dy="0.3em" class="vd-sub">${sub}</tspan>${efter ? `<tspan dy="-0.3em">${efter}</tspan>` : ''}`;
 
+/** Navnet på en strøm, fx −I₁₂. Samme indeks på flere belastninger (fx to mellem L2 og L3) får belastningens romertal bag på. */
+function stroemNavn(r: Resultat) {
+  const antal = new Map<string, Set<number>>();
+  for (const x of PUNKTER) for (const b of r.bidrag[x]) antal.set(b.navn, (antal.get(b.navn) ?? new Set()).add(b.nr));
+  return (b: Bidrag) => (b.minus ? '−' : '') + indeks('I', b.navn, antal.get(b.navn)!.size > 1 ? ` (${romertal(b.nr)})` : '');
+}
+
 export function tegn(r: Resultat, tekster: { drejer: string }): string {
   // Strømmene skaleres, så den længste (også undervejs i en sum) bliver STROEM enheder lang
   const laengder: number[] = [];
@@ -180,11 +187,7 @@ export function tegn(r: Resultat, tekster: { drejer: string }): string {
   }
   const maks = Math.max(0, ...laengder);
   const k = maks > 0 ? STROEM / maks : 1;
-  // Samme indeks på flere belastninger (fx to mellem L2 og L3) får belastningens romertal bag på
-  const antal = new Map<string, Set<number>>();
-  for (const x of PUNKTER) for (const b of r.bidrag[x]) antal.set(b.navn, (antal.get(b.navn) ?? new Set()).add(b.nr));
-  const navn = (b: Bidrag) =>
-    (b.minus ? '−' : '') + indeks('I', b.navn, antal.get(b.navn)!.size > 1 ? ` (${romertal(b.nr)})` : '');
+  const navn = stroemNavn(r);
 
   let g = '';
   // Hjælpelinjer: forlængelsen af fasespændingen og af trekantens sider gennem hvert hjørne
@@ -230,11 +233,12 @@ export function tegn(r: Resultat, tekster: { drejer: string }): string {
     for (const b of liste) {
       const spids = flyt(p, b.v, k);
       const farve = b.kap ? 'c' : 'i';
-      g += linje(p, spids, `vd-${farve}`, farve);
+      g += `<g data-nr="${b.nr}">` + linje(p, spids, 'vd-traef') + linje(p, spids, `vd-${farve}`, farve);
       if (liste.length > 1) {
         const a = vinkel(b.v);
         g += tekst(retning(spids, a, 11), a, navn(b), `vd-t-${farve}`);
       }
+      g += '</g>';
     }
     const sum = r.sum[x];
     if (laengde(sum) <= maks * 1e-3) continue;
@@ -259,4 +263,90 @@ export function tegn(r: Resultat, tekster: { drejer: string }): string {
   }
   g += `<text x="640" y="30" text-anchor="end" class="vd-t-m">${tekster.drejer}</text>`;
   return g;
+}
+
+// ---------- Kredsløbet ----------
+// Skinnerne L1, L2, L3 og N med belastningerne hængende under, som på en tavle. Tegningen viser kun rækkerne;
+// strømmene er regnet i beregn(). Hver belastning ligger i <g data-nr>, ligesom dens strømme i vektordiagrammet.
+
+/** En belastning i kredsløbet; nr er rækkens nummer (0 = I), samme nr som i Bidrag. */
+export interface Last {
+  kobling: Kobling;
+  cos: number;
+  kap: boolean;
+  indre: 'Y' | 'D';
+  nr: number;
+}
+
+const SKINNE_Y: Record<Punkt, number> = { 1: 40, 2: 76, 3: 112, 0: 148 };
+const SKINNE_X = 34;
+/** Første belastnings x og afstanden mellem belastningerne */
+const GREN_X = 230, GREN_DX = 100;
+/** Strømpilen på tilledningen (fra og til) og toppen af komponenten og dens højde */
+const PIL_Y = 158, PIL_Y2 = 178, KOMP_Y = 188, KOMP_H = 40;
+const KREDS_H = 275;
+
+const prik = (x: number, y: number) => `<circle cx="${t1(x)}" cy="${y}" r="3" class="vd-prik"/>`;
+const ledning = (punkter: Vek[]) => `<polyline points="${punkter.map((q) => `${t1(q[0])},${t1(q[1])}`).join(' ')}" class="vd-ledning"/>`;
+
+/** Symbolet for en 1-faset belastning mellem y og y + KOMP_H: kondensator, spole eller impedans (kasse). */
+function symbol(x: number, l: Last): string {
+  const y = KOMP_Y;
+  if (l.kap && l.cos === 0) {
+    return ledning([[x, y], [x, y + 17]]) + ledning([[x, y + 23], [x, y + KOMP_H]]) +
+      `<line x1="${x - 11}" y1="${y + 17}" x2="${x + 11}" y2="${y + 17}" class="vd-plade"/><line x1="${x - 11}" y1="${y + 23}" x2="${x + 11}" y2="${y + 23}" class="vd-plade"/>`;
+  }
+  if (!l.kap && l.cos === 0) {
+    return `<path d="M${x} ${y} a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10" class="vd-ledning"/>`;
+  }
+  return `<rect x="${x - 9}" y="${y}" width="18" height="${KOMP_H}" class="vd-komp"/>`;
+}
+
+/** Tegner kredsløbet. tal formaterer strømmene på sidens sprog. */
+export function tegnKredsloeb(laster: Last[], r: Resultat, tal: (n: number) => string): { svg: string; viewBox: string } {
+  const bredde = Math.max(680, GREN_X + laster.length * GREN_DX);
+  const navn = stroemNavn(r);
+  let g = '';
+  for (const x of [1, 2, 3, 0] as Punkt[]) {
+    const y = SKINNE_Y[x];
+    const farve = x === 0 ? 'n' : 'l';
+    const sub = x === 0 ? 'N' : `L${x}`;
+    g += `<line x1="${SKINNE_X}" y1="${y}" x2="${bredde - 12}" y2="${y}" class="vd-skinne"/>`;
+    g += `<text x="${SKINNE_X - 8}" y="${y}" text-anchor="end" dominant-baseline="central" class="vd-t-hj">${x === 0 ? 'N' : `L${x}`}</text>`;
+    g += linje([SKINNE_X + 6, y], [SKINNE_X + 34, y], `vd-${farve}`, farve);
+    g += `<text x="${SKINNE_X + 6}" y="${y - 9}" class="vd-t-${farve}">${indeks('I', sub, ` = ${tal(laengde(r.sum[x]))} A`)}</text>`;
+  }
+  laster.forEach((l, i) => {
+    const x = GREN_X + i * GREN_DX;
+    const bidrag = PUNKTER.flatMap((p) => r.bidrag[p]).find((b) => b.nr === l.nr && !b.minus);
+    if (!bidrag) return;
+    const farve = bidrag.kap ? 'c' : 'i';
+    const pil = (xp: number) => linje([xp, PIL_Y], [xp, PIL_Y2], `vd-${farve}`, farve);
+    let gren = '';
+    let under = romertal(l.nr);
+    if (l.kobling === '3f') {
+      // Tre tilledninger til et symbol: M for en motor, C for et kondensatorbatteri
+      const cy = KOMP_Y + 24, rad = 24;
+      ([1, 2, 3] as Fase[]).forEach((f, j) => {
+        const xf = x + (j - 1) * 18;
+        gren += prik(xf, SKINNE_Y[f]) + ledning([[xf, SKINNE_Y[f]], [xf, cy - Math.sqrt(rad * rad - (xf - x) ** 2)]]) + pil(xf);
+      });
+      gren += `<circle cx="${x}" cy="${cy}" r="${rad}" class="vd-komp"/>`;
+      gren += `<text x="${x}" y="${cy - 5}" text-anchor="middle" dominant-baseline="central" class="vd-t-hj">${bidrag.navn === 'C' ? 'C' : 'M'}</text>`;
+      gren += `<text x="${x}" y="${cy + 10}" text-anchor="middle" dominant-baseline="central" class="vd-t-m">3~</text>`;
+      gren += `<text x="${x - 24}" y="${(PIL_Y + PIL_Y2) / 2}" text-anchor="end" dominant-baseline="central" class="vd-t-${farve}">${navn(bidrag)}</text>`;
+      under += ` · ${l.indre === 'Y' ? 'Y' : 'Δ'}`;
+    } else {
+      // Fra skinnen ned gennem komponenten og tilbage op til den anden skinne (N eller en fase)
+      const fra = Number(l.kobling[1]) as Fase;
+      const til: Punkt = l.kobling.endsWith('N') ? 0 : (Number(l.kobling[2]) as Fase);
+      const bund = KOMP_Y + KOMP_H;
+      gren += prik(x, SKINNE_Y[fra]) + ledning([[x, SKINNE_Y[fra]], [x, KOMP_Y]]) + pil(x) + symbol(x, l);
+      gren += ledning([[x, bund], [x, bund + 12], [x + 30, bund + 12], [x + 30, SKINNE_Y[til]]]) + prik(x + 30, SKINNE_Y[til]);
+      gren += `<text x="${x - 6}" y="${(PIL_Y + PIL_Y2) / 2}" text-anchor="end" dominant-baseline="central" class="vd-t-${farve}">${navn(bidrag)}</text>`;
+    }
+    const traef = `<rect x="${x - 42}" y="${SKINNE_Y[1] - 6}" width="${l.kobling === '3f' ? 84 : 90}" height="${KREDS_H - SKINNE_Y[1]}" class="vd-traef"/>`;
+    g += `<g data-nr="${l.nr}" class="vd-gren">${traef}${gren}<text x="${x + (l.kobling === '3f' ? 0 : 15)}" y="${KREDS_H - 12}" text-anchor="middle" class="vd-t-m">${under}</text></g>`;
+  });
+  return { svg: g, viewBox: `0 0 ${bredde} ${KREDS_H}` };
 }
