@@ -56,11 +56,11 @@ const kontakt = fejlside || path === forside(sprog) || path.startsWith(kontaktSt
 const punkt = (afsnit: Afsnit, label: string, fremhaevet = false) => ({ href: sti(sprog, afsnit), label, fremhaevet });
 const nav = en
   ? [
-      punkt('fag', 'Subjects'), punkt('formler', 'Formulas'), punkt('begreber', 'Concepts'), punkt('stoftabeller', 'Property tables'),
+      punkt('fag', 'Subjects'), punkt('formler', 'Formulas'), punkt('begreber', 'Concepts'), punkt('stoftabeller', 'Property tables'), punkt('vektordiagram', 'Phasors'),
       punkt('modeller', 'Models'), punkt('skills', 'AI', true), punkt('blog', 'Blog'), punkt('om', 'About'), punkt('soeg', 'Search'),
     ]
   : [
-      punkt('fag', 'Fag'), punkt('formler', 'Formler'), punkt('begreber', 'Begreber'), punkt('stoftabeller', 'Stoftabeller'),
+      punkt('fag', 'Fag'), punkt('formler', 'Formler'), punkt('begreber', 'Begreber'), punkt('stoftabeller', 'Stoftabeller'), punkt('vektordiagram', 'Vektordiagram'),
       punkt('modeller', 'Modeller'), punkt('skills', 'AI', true), punkt('blog', 'Blog'), punkt('om', 'Om'), punkt('soeg', 'Søg'),
     ];
 ---
