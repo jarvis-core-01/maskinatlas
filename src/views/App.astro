@@ -1,0 +1,136 @@
+---
+// Appen (/app/): hent Maskinatlas som Android-app. Selve APK'en ligger som udgivelse på GitHub (src/data/app.ts).
+// Siden er også appens privatlivserklæring, så det, den siger om data, skal passe med android/.
+import Base from '../layouts/Base.astro';
+import { apkUrl, appUdgivelser } from '../data/app';
+import { github } from '../data/profil';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const kode = `${github}/tree/main/android`;
+---
+<Base
+  title={en ? 'Machine Atlas as an app' : 'Maskinatlas som app'}
+  description={en
+    ? 'The whole of Machine Atlas as an Android app: formulas with calculator, concepts, property tables, phasor diagram and 3D models, also without internet.'
+    : 'Hele Maskinatlas som app til Android: formler med regner, begreber, stoftabeller, vektordiagram og 3D-modeller, også uden internet.'}
+  andet={sti(en ? 'da' : 'en', 'app')}
+>
+  {en ? (
+    <>
+      <section class="hero">
+        <div class="hero-tekst">
+          <p class="label">Android · free · open source</p>
+          <h1>Machine Atlas as an app</h1>
+          <p class="lead">
+            Subjects, formulas with calculator, concepts, property tables, the phasor diagram, the 3D models and search in
+            one app. It also works without internet, for example in the engine room.
+          </p>
+        </div>
+      </section>
+
+      <p><a class="knap app-hent" href={apkUrl}>Download the app for Android</a></p>
+      <p class="meta">APK file, about 14 MB, for Android 8 and later. <a href={appUdgivelser}>All versions on GitHub</a></p>
+
+      <h2>How to install it</h2>
+      <ol class="app-trin">
+        <li>Tap <strong>Download the app for Android</strong> on your phone, and open the file when it has downloaded.</li>
+        <li>If the phone asks about installing unknown apps, allow it for the browser or the file app, and go back.</li>
+        <li>Tap <strong>Install</strong>. If the phone warns about an unknown app, choose to install anyway.</li>
+      </ol>
+      <p>
+        The phone asks because the app does not come from Google Play yet. A new version is installed the same way, on
+        top of the old one.
+      </p>
+
+      <h2>What is included</h2>
+      <ul>
+        <li>All the material: subjects, formulas with calculator, concepts, property tables with the calculator and the phasor diagram.</li>
+        <li>All the component models in 3D.</li>
+        <li>Search, in English and Danish. The app opens in the phone's language.</li>
+      </ul>
+      <p>
+        The blog, AI skills and contact page are not in the app; they open here on maskinatlas.dk. So do the links to the
+        manufacturers' data sheets.
+      </p>
+
+      <h2>Privacy</h2>
+      <p>
+        The app asks for no permissions, has no statistics and sends nothing anywhere. Everything is inside the app. Only
+        when you tap a link out of the app does the phone's browser open it. Your choices, such as light or dark theme,
+        are stored only on the phone.
+      </p>
+
+      <h2>iPhone</h2>
+      <p>
+        The app is only for Android. On an iPhone you can put maskinatlas.dk on the home screen: open the site in Safari,
+        tap the Share button and choose <strong>Add to Home Screen</strong>. It needs internet.
+      </p>
+
+      <h2>The source code</h2>
+      <p>
+        The app is built from the same code as the site. It is in the <a href={kode}>android</a> folder on GitHub, under
+        the MIT licence like the rest of the code.
+      </p>
+    </>
+  ) : (
+    <>
+      <section class="hero">
+        <div class="hero-tekst">
+          <p class="label">Android · gratis · open source</p>
+          <h1>Maskinatlas som app</h1>
+          <p class="lead">
+            Fag, formler med regner, begreber, stoftabeller, vektordiagrammet, 3D-modellerne og søgningen i én app. Den
+            virker også uden internet, fx i maskinrummet.
+          </p>
+        </div>
+      </section>
+
+      <p><a class="knap app-hent" href={apkUrl}>Hent appen til Android</a></p>
+      <p class="meta">APK-fil, ca. 14 MB, til Android 8 og nyere. <a href={appUdgivelser}>Alle versioner på GitHub</a></p>
+
+      <h2>Sådan installerer du den</h2>
+      <ol class="app-trin">
+        <li>Tryk på <strong>Hent appen til Android</strong> på telefonen, og åbn filen, når den er hentet.</li>
+        <li>Spørger telefonen om at installere ukendte apps, så giv browseren eller Filer lov, og gå tilbage.</li>
+        <li>Tryk <strong>Installer</strong>. Advarer telefonen om en ukendt app, så vælg at installere alligevel.</li>
+      </ol>
+      <p>
+        Telefonen spørger, fordi appen ikke kommer fra Google Play endnu. En ny version installeres på samme måde, oven i
+        den gamle.
+      </p>
+
+      <h2>Hvad er med</h2>
+      <ul>
+        <li>Alt materialet: fag, formler med regner, begreber, stoftabeller med stofberegneren og vektordiagrammet.</li>
+        <li>Alle komponentmodellerne i 3D.</li>
+        <li>Søgning, på dansk og engelsk. Appen åbner på telefonens sprog.</li>
+      </ul>
+      <p>
+        Blog, AI-skills og kontakt er ikke i appen; de åbner her på maskinatlas.dk. Det samme gør links til
+        producenternes datablade.
+      </p>
+
+      <h2>Privatliv</h2>
+      <p>
+        Appen beder ikke om nogen tilladelser, har ingen statistik og sender intet nogen steder hen. Alt ligger i selve
+        appen. Kun når du selv trykker på et link ud af appen, åbner telefonens browser det. Dine valg, fx lyst eller mørkt
+        tema, gemmes kun på telefonen.
+      </p>
+
+      <h2>iPhone</h2>
+      <p>
+        Appen findes kun til Android. På en iPhone kan du lægge maskinatlas.dk på hjemmeskærmen: åbn siden i Safari, tryk
+        på Del-knappen, og vælg <strong>Føj til hjemmeskærm</strong>. Den kræver internet.
+      </p>
+
+      <h2>Kildekoden</h2>
+      <p>
+        Appen er bygget af samme kode som sitet. Den ligger i mappen <a href={kode}>android</a> på GitHub, under
+        MIT-licensen ligesom resten af koden.
+      </p>
+    </>
+  )}
+</Base>

@@ -76,6 +76,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-11', titel: 'Maskinatlas som app til Android, der også virker uden internet', href: '/app/', en: { titel: 'Machine Atlas as an Android app that also works without internet' } },
   { dato: '2026-12-10', titel: 'Vektordiagram for 3-faset belastning: strømmene tegnet i spændingstrekanten', href: '/vektordiagram/', en: { titel: 'Phasor diagram for three-phase loads: the currents drawn in the voltage triangle' } },
   { dato: '2026-12-09', titel: 'Maskinatlas på engelsk: hele sitet som Machine Atlas under /en/', href: '/', en: { titel: 'Machine Atlas in English: the whole site under /en/' } },
   { dato: '2026-12-08', titel: '23 nye komponentmodeller, bl.a. regulator, CP-propel og ottomotor', href: '/modeller/', en: { titel: '23 new component models, including a governor, a CP propeller and a spark-ignition engine' } },

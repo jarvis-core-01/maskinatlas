@@ -93,6 +93,20 @@ export async function kopierBillede(png: Promise<Blob>, filnavn: string): Promis
       // Videre til filen
     }
   }
+  // Android-appen (android/) kan ikke hente filer fra siden. Den giver i stedet MaskinatlasApp.gem, som spørger,
+  // hvor billedet skal gemmes.
+  const app = (window as { MaskinatlasApp?: { gem(base64: string, navn: string, type: string): void } }).MaskinatlasApp;
+  if (app) {
+    const billede = await png;
+    const dataUrl = await new Promise<string>((ok, fejl) => {
+      const laeser = new FileReader();
+      laeser.onload = () => ok(laeser.result as string);
+      laeser.onerror = () => fejl(laeser.error);
+      laeser.readAsDataURL(billede);
+    });
+    app.gem(dataUrl.slice(dataUrl.indexOf(',') + 1), filnavn, 'image/png');
+    return 'hentet';
+  }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(await png);
   a.download = filnavn;

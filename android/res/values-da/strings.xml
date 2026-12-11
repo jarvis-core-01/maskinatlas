@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Telefoner på dansk får Maskinatlas og den danske forside. -->
+<resources>
+    <string name="app_navn">Maskinatlas</string>
+    <string name="start">/</string>
+    <string name="intet_program">Ingen app på telefonen kan åbne linket</string>
+    <string name="gemt">Gemt</string>
+    <string name="ikke_gemt">Filen kunne ikke gemmes</string>
+</resources>

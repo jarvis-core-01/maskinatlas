@@ -26,6 +26,7 @@ export const AFSNIT = {
   kontakt: { da: 'kontakt', en: 'contact' },
   vaerkstedet: { da: 'vaerkstedet', en: 'workshop' },
   vektordiagram: { da: 'vektordiagram', en: 'phasor-diagram' },
+  app: { da: 'app', en: 'app' },
 } as const;
 export type Afsnit = keyof typeof AFSNIT;
 

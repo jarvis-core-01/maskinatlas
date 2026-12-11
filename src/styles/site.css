@@ -717,3 +717,8 @@ html:not(.js) .kun-js { display: none; }
   .vd-kreds .vd-svg text { font-size: 17px; }
   .vd-kreds .vd-svg .vd-sub { font-size: 13px; }
 }
+
+/* Appen (/app/): en stor hent-knap og nummererede trin */
+.app-hent { font-size: 1.05rem; padding: .75rem 1.3rem; background: var(--accent); border-color: var(--accent); color: #fff; }
+.app-hent:hover { border-color: var(--heading); }
+.app-trin li { margin-bottom: .4rem; }

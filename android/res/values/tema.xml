@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sitets mørke baggrund (variablen bg i src/styles/site.css), så der ikke blinker hvidt, mens appen starter. -->
+<resources>
+    <color name="baggrund">#0d1117</color>
+
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/baggrund</item>
+        <item name="android:colorBackground">@color/baggrund</item>
+        <item name="android:statusBarColor">@color/baggrund</item>
+        <item name="android:navigationBarColor">@color/baggrund</item>
+    </style>
+</resources>

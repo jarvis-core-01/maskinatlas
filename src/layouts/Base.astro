@@ -4,6 +4,7 @@ import 'katex/dist/katex.min.css';
 import '@fontsource-variable/bodoni-moda/opsz.css';
 import '../styles/site.css';
 import { temaScript } from '../data/tema';
+import { APP } from '../data/app';
 import { github, githubOffentlig, licens, licensEn } from '../data/profil';
 import { SITENAVN, forside, sprogFor, sti, type Afsnit } from '../i18n/sprog';
 
@@ -101,8 +102,9 @@ const nav = en
     <script is:inline>document.documentElement.classList.add('js');</script>
     {/* Cloudflare Web Analytics: tæller sidevisninger uden cookies og uden at gemme noget hos den besøgende (se /om/).
         Tokenet er offentligt; det står i HTML'en på hver side. Sitet står til "JS Snippet installation" i Cloudflare,
-        fordi den automatiske indsætning ikke virker for sider, som en Worker serverer. Kun i det byggede site. */}
-    {import.meta.env.PROD && (
+        fordi den automatiske indsætning ikke virker for sider, som en Worker serverer. Kun i det byggede site,
+        og ikke i Android-appen, der intet henter fra nettet. */}
+    {import.meta.env.PROD && !APP && (
       <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15e8d56866ff490ca9c2b55aff1f3d85"}'></script>
     )}
   </head>
@@ -129,7 +131,7 @@ const nav = en
       <slot />
     </main>
     <footer class="site-footer">
-      Claus Holgersen · maskinatlas.dk · <a href={kontakt}>{T.kontakt}</a> · <a href="https://atlasvaerk.dk/?kilde=maskinatlas">{T.foredrag}</a>{githubOffentlig && <> · <a href={github}>GitHub</a></>} · <a href={`${sti(sprog, 'om')}#statistik`}>{T.statistik}</a><br />
+      Claus Holgersen · maskinatlas.dk · <a href={kontakt}>{T.kontakt}</a> · <a href="https://atlasvaerk.dk/?kilde=maskinatlas">{T.foredrag}</a>{githubOffentlig && <> · <a href={github}>GitHub</a></>}{!APP && <> · <a href={`${sti(sprog, 'om')}#statistik`}>{T.statistik}</a></>}<br />
       {T.licensFoer} <a href={licensLink} rel="license">CC BY-SA 4.0</a> {T.licensEfter}
     </footer>
     <script is:inline>

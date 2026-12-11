@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "build": "npm run tjek && node scripts/pak-skills.mjs && astro build && pagefind --site dist && node scripts/sitemap.mjs",
     "preview": "astro preview",
+    "app": "node scripts/byg-app.mjs",
     "astro": "astro",
     "tjek": "node scripts/tjek-formler.mjs",
     "hent-studiedata": "node scripts/hent-studiedata.mjs",
