@@ -1,0 +1,28 @@
+---
+// Sider, der kun findes i Android-appen (MASKINATLAS_APP=1): én side pr. formel, Værktøjer og Om appen, på begge sprog.
+// På sitet giver getStaticPaths ingen sider, så intet af det kommer med i dist/.
+import AppFormel from '../views/AppFormel.astro';
+import AppVaerktoejer from '../views/AppVaerktoejer.astro';
+import AppOm from '../views/AppOm.astro';
+import { APP } from '../data/app';
+import { data } from '../i18n/data';
+import { AFSNIT, SPROG, type Sprog } from '../i18n/sprog';
+
+type Side = { sprog: Sprog; side: 'formel' | 'vaerktoejer' | 'omappen'; id?: string };
+export function getStaticPaths() {
+  if (!APP) return [];
+  return SPROG.flatMap((s) => {
+    const foran = s === 'en' ? 'en/' : '';
+    return [
+      { params: { app: `${foran}${AFSNIT.vaerktoejer[s]}` }, props: { sprog: s, side: 'vaerktoejer' } as Side },
+      { params: { app: `${foran}${AFSNIT.omappen[s]}` }, props: { sprog: s, side: 'omappen' } as Side },
+      ...data(s).formler.map((f) => ({
+        params: { app: `${foran}${AFSNIT.formel[s]}/${data(s).formelSlug(f.id)}` },
+        props: { sprog: s, side: 'formel', id: f.id } as Side,
+      })),
+    ];
+  });
+}
+const { sprog, side, id } = Astro.props as Side;
+---
+{side === 'formel' ? <AppFormel sprog={sprog} id={id!} /> : side === 'vaerktoejer' ? <AppVaerktoejer sprog={sprog} /> : <AppOm sprog={sprog} />}

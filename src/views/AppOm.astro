@@ -1,0 +1,63 @@
+---
+// Om appen (kun i Android-appen, under Værktøjer): hvem der har lavet den, version, kildekode, licens og privatliv.
+// Links til sitet og GitHub åbner i browseren, for de sider er ikke med i appen.
+import Base from '../layouts/Base.astro';
+import { appVersion } from '../data/app';
+import { github, licens, licensEn, linkedin } from '../data/profil';
+import { SITENAVN, sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const pil = 'M7 17L17 7M9 7h8v8';
+const links = en
+  ? [
+      { href: github, titel: 'Source code on GitHub', tekst: 'The app and the website are open source' },
+      { href: 'https://maskinatlas.dk/en/about/', titel: 'More about Claus', tekst: 'maskinatlas.dk' },
+      { href: linkedin, titel: 'LinkedIn', tekst: 'Claus Holgersen' },
+      { href: 'https://maskinatlas.dk/en/contact/', titel: 'Contact and corrections', tekst: 'Found an error? Write here' },
+    ]
+  : [
+      { href: github, titel: 'Kildekoden på GitHub', tekst: 'Appen og hjemmesiden er open source' },
+      { href: 'https://maskinatlas.dk/om/', titel: 'Mere om Claus', tekst: 'maskinatlas.dk' },
+      { href: linkedin, titel: 'LinkedIn', tekst: 'Claus Holgersen' },
+      { href: 'https://maskinatlas.dk/kontakt/', titel: 'Kontakt og rettelser', tekst: 'Har du fundet en fejl? Skriv her' },
+    ];
+---
+<Base title={en ? 'About the app' : 'Om appen'} andet={sti(en ? 'da' : 'en', 'omappen')}>
+  <p><img src="/favicon.svg" width="64" height="64" alt="" /></p>
+  <h1>{SITENAVN[sprog]}</h1>
+  <p class="meta">Version {appVersion}</p>
+  {en ? (
+    <p>
+      Made by Claus Holgersen, who is studying to become a marine engineer at Fredericia Maskinmesterskole. The formulas
+      are from his own formula collection from the programme, and the property tables are calculated with CoolProp.
+    </p>
+  ) : (
+    <p>
+      Lavet af Claus Holgersen, der læser til maskinmester på Fredericia Maskinmesterskole. Formlerne er fra hans egen
+      formelsamling fra studiet, og stoftabellerne er regnet med CoolProp.
+    </p>
+  )}
+  <ul class="app-liste">
+    {links.map((l) => (
+      <li><a class="app-raekke" href={l.href}><span>{l.titel}<small>{l.tekst}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>
+    ))}
+  </ul>
+  <h2 class="label">{en ? 'Privacy' : 'Privatliv'}</h2>
+  <p>
+    {en
+      ? 'The app asks for no permissions, counts nothing and sends nothing. It works without internet. Starred and recently used formulas are only kept on your phone.'
+      : 'Appen beder ikke om nogen tilladelser, tæller ingenting og sender ingenting. Den virker uden internet. Stjernemarkerede og senest brugte formler gemmes kun på din telefon.'}
+  </p>
+  <h2 class="label">{en ? 'Licence' : 'Licens'}</h2>
+  <p>
+    {en ? 'The content may be used and shared under' : 'Indholdet må bruges og deles under'} <a href={en ? licensEn : licens} rel="license">CC BY-SA 4.0</a>
+    {en ? '(except the logos), the code under the MIT licence.' : '(undtagen logoerne), koden under MIT-licensen.'}
+  </p>
+  <p class="meta">
+    {en
+      ? 'The calculator works in SI units. Always check the result against your own understanding.'
+      : 'Regneren regner i SI-enheder. Tjek altid resultatet mod din egen forståelse.'}
+  </p>
+</Base>

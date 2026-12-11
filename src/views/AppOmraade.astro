@@ -1,0 +1,42 @@
+---
+// Et formelområde i appen: formlerne som rækker med navn og formel, der hver åbner formlens egen side.
+// Et link til områdets side med et anker (#id, som sitet bruger) sender videre til formlens side.
+import katex from 'katex';
+import Base from '../layouts/Base.astro';
+import { formelTex } from '../lib/formel';
+import { data } from '../i18n/data';
+import { type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog; id: string }
+const { sprog, id } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const o = d.omraadeById.get(id)!;
+const liste = d.formler.filter((f) => f.o === o.id);
+const tex = (s: string) => katex.renderToString(s, { throwOnError: true, strict: 'ignore' });
+const sider = Object.fromEntries(liste.map((f) => [f.id, d.formelSide(f.id)]));
+---
+<Base title={o.navn} description={`${liste.length} ${en ? 'formulas' : 'formler'}: ${o.navn}`} andet={data(en ? 'da' : 'en').omraadeHref(o.id)}>
+  <p class="label">{o.gruppe}</p>
+  <h1>{o.navn}</h1>
+  <p class="meta">{liste.length} {en ? 'formulas' : 'formler'}</p>
+  <ul class="app-liste">
+    {liste.map((f) => (
+      <li>
+        <a class="app-raekke" href={sider[f.id]}>
+          <span>{f.n}<span class="app-tex" set:html={tex(formelTex(f.eq))} /></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <script is:inline type="application/json" id="formel-sider" set:html={JSON.stringify(sider).replace(/</g, '\\u003c')} />
+  <script is:inline>
+    (function () {
+      var sider = JSON.parse(document.getElementById('formel-sider').textContent);
+      var id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) {}
+      if (Object.prototype.hasOwnProperty.call(sider, id)) location.replace(sider[id]);
+    })();
+  </script>
+</Base>

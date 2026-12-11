@@ -1,0 +1,221 @@
+---
+// Appens forside (kun i Android-appen): søg i formler, begreber og resten, stjernemarkerede og senest brugte formler
+// og formelområderne. Søgningen kører i telefonen over data, der står i siden; den kræver ikke Pagefind.
+// Stjerner og seneste ligger i localStorage under "stjerner" og "seneste" (formel-id'er), sat af formelsiden.
+import Base from '../layouts/Base.astro';
+import { formelTex } from '../lib/formel';
+import { data } from '../i18n/data';
+import { SITENAVN, forside, sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const grupper = [...new Set(d.omraader.map((o) => o.gruppe))];
+const antal = (id: string) => d.formler.filter((f) => f.o === id).length;
+
+// Søgedata: [id, navn, adresse, område, ekstra søgeord, LaTeX]. Søgeordene er formlens nøgleord, symboler og
+// variabelnavne. LaTeX'en tegnes først i telefonen (KaTeX), når formlen vises i en liste.
+const formler = d.formler.map((f) => [
+  f.id, f.n, d.formelSide(f.id), d.omraadeById.get(f.o)!.navn,
+  [...(f.t ?? []), ...Object.keys(f.v), ...Object.values(f.v).map((v) => v[0])].join(' '),
+  formelTex(f.eq),
+]);
+const begreber = d.begreber.map((b) => [b.t, b.kort ?? '', d.begrebHref(b.id), [b.s ?? '', b.kat].join(' ')]);
+const andet = [
+  ...d.komponenter.map((k) => [k.titel, en ? '3D model' : '3D-model', d.komponentHref(k.id)]),
+  ...d.stoffer.map((x) => [x.navn, en ? 'Property table' : 'Stoftabel', d.stofHref(x.daSlug)]),
+  [d.stofNavn('fugtig-luft'), en ? 'Property table' : 'Stoftabel', d.stofHref('fugtig-luft')],
+  [en ? 'Phasor diagram' : 'Vektordiagram', en ? 'Tool' : 'Værktøj', sti(sprog, 'vektordiagram')],
+];
+const T = en
+  ? { soeg: 'Search formulas, concepts and more', ryd: 'Clear', stjerner: 'Starred', seneste: 'Recently used', omraader: 'Areas',
+      noter: 'Notes and derivations', noterTekst: 'Longer derivations from the programme', formler: 'formulas',
+      tipStjerne: 'Tap the star on a formula to keep it here.', ingen: 'Nothing found for', alt: 'Search all text', begreber: 'Concepts', andet: 'Other' }
+  : { soeg: 'Søg formler, begreber og mere', ryd: 'Ryd', stjerner: 'Stjernemarkerede', seneste: 'Senest brugt', omraader: 'Områder',
+      noter: 'Noter og udledninger', noterTekst: 'Længere udledninger fra studiet', formler: 'formler',
+      tipStjerne: 'Tryk på stjernen ved en formel for at gemme den her.', ingen: 'Intet fundet for', alt: 'Søg i al tekst', begreber: 'Begreber', andet: 'Andet' };
+const pil = 'M9 5l7 7-7 7';
+---
+<Base title={SITENAVN[sprog]} andet={forside(en ? 'da' : 'en')}>
+  <script is:inline>
+    // Appen åbner på sproget fra den side, man sidst så (Base.astro gemmer det). omdirigerer forhindrer, at
+    // Base.astro gemmer denne sides sprog, mens den skifter, så de to forsider ikke sender hinanden frem og tilbage.
+    (function () {
+      var valgt = null;
+      try { valgt = localStorage.getItem('sprog'); } catch (e) {}
+      var lang = document.documentElement.lang;
+      if ((valgt === 'da' || valgt === 'en') && valgt !== lang) {
+        window.omdirigerer = true;
+        location.replace(valgt === 'en' ? '/en/' : '/');
+      }
+    })();
+  </script>
+  <h1 class="skjult">{SITENAVN[sprog]}</h1>
+  <form class="app-soeg" role="search" action={sti(sprog, 'soeg')} data-pagefind-ignore>
+    <div class="app-soeg-felt">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+      <input id="soeg" name="q" type="search" placeholder={T.soeg} aria-label={T.soeg} autocomplete="off" enterkeyhint="search" />
+      <button class="app-ikon-knap app-ryd" type="button" aria-label={T.ryd}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+  </form>
+
+  <div id="resultater" hidden data-pagefind-ignore></div>
+
+  <div id="hjem">
+    <section id="stjerner" data-pagefind-ignore>
+      <h2 class="label">{T.stjerner}</h2>
+      <ul class="app-liste"></ul>
+      <p class="app-tom">{T.tipStjerne}</p>
+    </section>
+    <section id="seneste" hidden data-pagefind-ignore>
+      <h2 class="label">{T.seneste}</h2>
+      <ul class="app-liste"></ul>
+    </section>
+    {grupper.map((g) => (
+      <section>
+        <h2 class="label">{g}</h2>
+        <ul class="app-liste">
+          {d.omraader.filter((o) => o.gruppe === g).map((o) => (
+            <li><a class="app-raekke" href={d.omraadeHref(o.id)}><span>{o.navn}</span><span class="app-tal">{antal(o.id)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <ul class="app-liste">
+      <li><a class="app-raekke" href={sti(sprog, 'formler')}><span>{T.noter}<small>{T.noterTekst}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>
+    </ul>
+  </div>
+
+  <script type="application/json" id="soeg-data" set:html={JSON.stringify({ formler, begreber, andet }).replace(/</g, '\\u003c')} />
+  <script type="application/json" id="tekster" set:html={JSON.stringify({ ingen: T.ingen, alt: T.alt, formler: T.formler, begreber: T.begreber, andet: T.andet, soegSti: sti(sprog, 'soeg') })} />
+</Base>
+
+<script>
+  import katex from 'katex';
+  type Formel = [string, string, string, string, string, string];
+  type Begreb = [string, string, string, string];
+  type Andet = [string, string, string];
+  const { formler, begreber, andet } = JSON.parse(document.getElementById('soeg-data')!.textContent!) as { formler: Formel[]; begreber: Begreb[]; andet: Andet[] };
+  const T = JSON.parse(document.getElementById('tekster')!.textContent!);
+  const felt = document.getElementById('soeg') as HTMLInputElement;
+  const form = felt.closest('form')!;
+  const resultater = document.getElementById('resultater')!;
+  const hjem = document.getElementById('hjem')!;
+  const TEGN: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => TEGN[c]);
+  const PIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>';
+  // Små bogstaver, uden accenter og med _ som mellemrum, så "delta t" finder Delta_T og "ae" ikke behøves.
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/_/g, ' ');
+  const fIndeks = formler.map((f) => ({ f, navn: norm(f[1]), resten: norm(`${f[3]} ${f[4]}`) }));
+  const bIndeks = begreber.map((b) => ({ b, navn: norm(b[0]), resten: norm(`${b[1]} ${b[3]}`) }));
+  const aIndeks = andet.map((a) => ({ a, navn: norm(a[0]) }));
+  const ordStart = (tekst: string, ord: string) => tekst.startsWith(ord) || tekst.includes(` ${ord}`) || tekst.includes(`(${ord}`);
+
+  // Point: hele søgningen først i navnet, så ord, der starter et ord i navnet, så ord et sted i navnet, så resten.
+  // Alle ord skal findes et sted.
+  function point(navn: string, resten: string, q: string, ord: string[]): number {
+    let p = 0;
+    if (navn === q) p += 200;
+    else if (navn.startsWith(q)) p += 120;
+    else if (navn.includes(q)) p += 60;
+    for (const o of ord) {
+      if (ordStart(navn, o)) p += 20;
+      else if (navn.includes(o)) p += 10;
+      else if (ordStart(resten, o)) p += 4;
+      else if (resten.includes(o)) p += 2;
+      else return 0;
+    }
+    return p;
+  }
+  const raekke = (href: string, titel: string, under: string, ekstra = '') =>
+    `<li><a class="app-raekke" href="${esc(href)}"><span>${esc(titel)}<small>${esc(under)}</small>${ekstra}</span>${PIL}</a></li>`;
+  const texCache = new Map<string, string>();
+  const tex = (f: Formel) => {
+    let html = texCache.get(f[0]);
+    if (html === undefined) {
+      try { html = katex.renderToString(f[5], { throwOnError: true, strict: 'ignore' }); } catch { html = ''; }
+      texCache.set(f[0], html);
+    }
+    return html;
+  };
+  const formelRaekke = (f: Formel) => {
+    const t = tex(f);
+    return raekke(f[2], f[1], f[3], t && `<span class="app-tex">${t}</span>`);
+  };
+
+  function soeg() {
+    const q = norm(felt.value.trim());
+    form.classList.toggle('har-tekst', felt.value.length > 0);
+    try { sessionStorage.setItem('soeg', felt.value); } catch {}
+    if (!q) {
+      resultater.hidden = true;
+      hjem.hidden = false;
+      return;
+    }
+    const ord = q.split(/\s+/);
+    const f = fIndeks.map((x) => ({ x, p: point(x.navn, x.resten, q, ord) })).filter((x) => x.p > 0)
+      .sort((a, b) => b.p - a.p || a.x.navn.length - b.x.navn.length).slice(0, 60);
+    const b = bIndeks.map((x) => ({ x, p: point(x.navn, x.resten, q, ord) })).filter((x) => x.p > 0)
+      .sort((a, b) => b.p - a.p || a.x.navn.length - b.x.navn.length).slice(0, 30);
+    const a = aIndeks.map((x) => ({ x, p: point(x.navn, '', q, ord) })).filter((x) => x.p > 0).sort((a, b) => b.p - a.p).slice(0, 10);
+    let html = '';
+    if (f.length) html += `<h2 class="label">${f.length === 60 ? '60+' : f.length} ${T.formler}</h2><ul class="app-liste">${f.map(({ x }) => formelRaekke(x.f)).join('')}</ul>`;
+    if (b.length) html += `<h2 class="label">${T.begreber}</h2><ul class="app-liste">${b.map(({ x }) => raekke(x.b[2], x.b[0], x.b[1])).join('')}</ul>`;
+    if (a.length) html += `<h2 class="label">${T.andet}</h2><ul class="app-liste">${a.map(({ x }) => raekke(x.a[2], x.a[0], x.a[1])).join('')}</ul>`;
+    const alt = `<p><a href="${esc(T.soegSti)}?q=${encodeURIComponent(felt.value.trim())}">${esc(T.alt)} →</a></p>`;
+    resultater.innerHTML = html ? html + alt : `<p class="app-tom">${esc(T.ingen)} »${esc(felt.value.trim())}«.</p>${alt}`;
+    resultater.hidden = false;
+    hjem.hidden = true;
+  }
+
+  // Stjernemarkerede og senest brugte formler (id'er i localStorage, nyeste først)
+  const hent = (noegle: string): string[] => {
+    try {
+      const v: unknown = JSON.parse(localStorage.getItem(noegle) ?? '[]');
+      return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+    } catch { return []; }
+  };
+  const formelById = new Map(formler.map((f) => [f[0], f]));
+  function visListe(id: string, ids: string[]) {
+    const sektion = document.getElementById(id)!;
+    const fundne = ids.map((i) => formelById.get(i)).filter((f): f is Formel => !!f);
+    sektion.querySelector('ul')!.innerHTML = fundne.map(formelRaekke).join('');
+    return fundne.length;
+  }
+  function visHjem() {
+    const stjerner = hent('stjerner');
+    const n = visListe('stjerner', stjerner);
+    document.querySelector<HTMLElement>('#stjerner .app-tom')!.hidden = n > 0;
+    // De seneste, der ikke allerede står som stjerne, højst fem
+    const seneste = hent('seneste').filter((i) => !stjerner.includes(i)).slice(0, 5);
+    document.getElementById('seneste')!.hidden = visListe('seneste', seneste) === 0;
+  }
+
+  felt.addEventListener('input', soeg);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    felt.blur();
+  });
+  form.querySelector('.app-ryd')!.addEventListener('click', () => {
+    felt.value = '';
+    soeg();
+    felt.focus();
+  });
+  // Tilbage fra en formel står søgningen der stadig; trykker man på fanen Formler, starter man forfra.
+  // Stjerner og seneste tegnes hver gang, for de kan være ændret på formelsiden.
+  const genopret = (tilbage: boolean) => {
+    let gemt = '';
+    try { gemt = (tilbage && sessionStorage.getItem('soeg')) || ''; } catch {}
+    felt.value = gemt;
+    visHjem();
+    soeg();
+  };
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  genopret(navigation?.type === 'back_forward');
+  addEventListener('pageshow', (e) => { if (e.persisted) genopret(true); });
+  // Et tryk ved siden af feltet (på luppen eller kanten) sætter også markøren i det.
+  felt.parentElement!.addEventListener('click', (e) => { if (!(e.target as Element).closest('button')) felt.focus(); });
+</script>

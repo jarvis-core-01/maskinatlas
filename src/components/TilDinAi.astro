@@ -4,6 +4,7 @@
 // På engelsk peger den på en fil, sitet selv laver med de engelske tekster (src/pages/en/data/), for filen i repoet
 // er på dansk.
 import { github, githubOffentlig, licens, licensEn } from '../data/profil';
+import { APP } from '../data/app';
 import { sprogFor } from '../i18n/sprog';
 
 interface Props {
@@ -18,7 +19,8 @@ const { hvad, fil, url } = Astro.props;
 const en = sprogFor(Astro.url.pathname) === 'en';
 const filnavn = (url ?? fil).split('/').at(-1);
 ---
-<aside class="til-ai" data-pagefind-ignore>
+{/* Ikke i appen: den er til at slå op i, og AI-siden er ikke med der. */}
+{!APP && <aside class="til-ai" data-pagefind-ignore>
   <p class="label">{en ? 'For your AI' : 'Til din AI'}</p>
   {en ? (
     <p>
@@ -35,4 +37,4 @@ const filnavn = (url ?? fil).split('/').at(-1);
       <slot />
     </p>
   )}
-</aside>
+</aside>}

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import TilDinAi from '../components/TilDinAi.astro';
+import { APP } from '../data/app';
 import { data } from '../i18n/data';
 import { formelNoter } from '../i18n/indhold';
 import { sti, type Sprog } from '../i18n/sprog';
@@ -20,7 +21,7 @@ const antal = (id: string) => d.formler.filter((f) => f.o === id).length;
 >
   <p class="label">{en ? 'Formula collection' : 'Formelsamling'}</p>
   <h1>{en ? 'Formulas' : 'Formler'}</h1>
-  {en ? (
+  {APP ? null : en ? (
     <>
       <p class="lead">
         {d.formler.length} formulas from my own formula collection, divided into areas. Each formula has an explanation,

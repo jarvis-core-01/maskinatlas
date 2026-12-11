@@ -27,6 +27,10 @@ export const AFSNIT = {
   vaerkstedet: { da: 'vaerkstedet', en: 'workshop' },
   vektordiagram: { da: 'vektordiagram', en: 'phasor-diagram' },
   app: { da: 'app', en: 'app' },
+  // Kun i Android-appen (src/pages/[...app].astro): én side pr. formel, værktøjerne og siden om appen.
+  formel: { da: 'formel', en: 'formula' },
+  vaerktoejer: { da: 'vaerktoejer', en: 'tools' },
+  omappen: { da: 'om-appen', en: 'about-the-app' },
 } as const;
 export type Afsnit = keyof typeof AFSNIT;
 

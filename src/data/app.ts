@@ -4,6 +4,8 @@
 import { github } from './profil';
 
 export const APP = process.env.MASKINATLAS_APP === '1';
+/** Appens versionsnavn, sat af scripts/byg-app.mjs. Står på siden Om appen. */
+export const appVersion = process.env.MASKINATLAS_VERSION ?? 'udvikling';
 
 // APK'en ligger som udgivelse på GitHub (gh release create, se android/README.md). "latest" er altid den nyeste.
 export const apkUrl = `${github}/releases/latest/download/Maskinatlas.apk`;

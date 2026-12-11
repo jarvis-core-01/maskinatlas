@@ -1,0 +1,71 @@
+---
+// Værktøjer-fanen i appen: stoftabeller, fugtig luft, vektordiagram, 3D-komponenter og søgning i al tekst,
+// og indstillingerne (sprog og tema) og siden om appen. Sproget følger den side, man sidst så (Base.astro gemmer
+// det, AppForside.astro bruger det); temaet gemmes under "tema" som på sitet.
+import Base from '../layouts/Base.astro';
+import { data } from '../i18n/data';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const pil = 'M9 5l7 7-7 7';
+const vaerktoejer = en
+  ? [
+      { href: sti(sprog, 'stoftabeller'), titel: 'Property tables', tekst: `Water and ${d.stoffer.length - 1} refrigerants: states, charts and saturation tables` },
+      { href: d.stofHref('fugtig-luft'), titel: d.stofNavn('fugtig-luft'), tekst: 'Mollier h,x chart' },
+      { href: sti(sprog, 'vektordiagram'), titel: 'Phasor diagram', tekst: '3-phase loads drawn as phasors' },
+      { href: sti(sprog, 'komponenter'), titel: '3D components', tekst: `${d.komponenter.length} components drawn from the data sheet` },
+      { href: sti(sprog, 'soeg'), titel: 'Search all text', tekst: 'Subjects, formulas, concepts and models' },
+    ]
+  : [
+      { href: sti(sprog, 'stoftabeller'), titel: 'Stoftabeller', tekst: `Vand og ${d.stoffer.length - 1} kølemidler: tilstande, diagrammer og mætningstabeller` },
+      { href: d.stofHref('fugtig-luft'), titel: d.stofNavn('fugtig-luft'), tekst: 'Mollier h,x-diagram' },
+      { href: sti(sprog, 'vektordiagram'), titel: 'Vektordiagram', tekst: '3-faset belastning tegnet som visere' },
+      { href: sti(sprog, 'komponenter'), titel: '3D-komponenter', tekst: `${d.komponenter.length} komponenter tegnet efter databladet` },
+      { href: sti(sprog, 'soeg'), titel: 'Søg i al tekst', tekst: 'Fag, formler, begreber og modeller' },
+    ];
+---
+<Base title={en ? 'Tools' : 'Værktøjer'} andet={sti(en ? 'da' : 'en', 'vaerktoejer')}>
+  <h1 class="skjult">{en ? 'Tools' : 'Værktøjer'}</h1>
+  <ul class="app-liste">
+    {vaerktoejer.map((v) => (
+      <li><a class="app-raekke" href={v.href}><span>{v.titel}<small>{v.tekst}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>
+    ))}
+  </ul>
+
+  <h2 class="label">{en ? 'Settings' : 'Indstillinger'}</h2>
+  <p class="lille" id="sprog-valg">{en ? 'Language' : 'Sprog'}</p>
+  <div class="app-knapper" role="group" aria-labelledby="sprog-valg">
+    <a href={sti('da', 'vaerktoejer')} lang="da" aria-current={String(!en)}>Dansk</a>
+    <a href={sti('en', 'vaerktoejer')} lang="en" aria-current={String(en)}>English</a>
+  </div>
+  <p class="lille" id="tema-valg">{en ? 'Theme' : 'Tema'}</p>
+  <div class="app-knapper" role="group" aria-labelledby="tema-valg">
+    <button type="button" data-tema="dark" aria-pressed="false">{en ? 'Dark' : 'Mørkt'}</button>
+    <button type="button" data-tema="light" aria-pressed="false">{en ? 'Light' : 'Lyst'}</button>
+  </div>
+
+  <ul class="app-liste" style="margin-top: 1.5rem">
+    <li><a class="app-raekke" href={sti(sprog, 'omappen')}><span>{en ? 'About the app' : 'Om appen'}<small>{en ? 'Who made it, source code and licence' : 'Hvem der har lavet den, kildekode og licens'}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>
+  </ul>
+
+  <script is:inline>
+    (function () {
+      var gem = function (n, v) { try { localStorage.setItem(n, v); } catch (e) {} };
+      var knapper = document.querySelectorAll('[data-tema]');
+      var vis = function () {
+        knapper.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tema === document.documentElement.dataset.theme)); });
+      };
+      knapper.forEach(function (b) {
+        b.addEventListener('click', function () {
+          gem('tema', b.dataset.tema);
+          document.documentElement.dataset.theme = b.dataset.tema;
+          vis();
+        });
+      });
+      vis();
+    })();
+  </script>
+</Base>

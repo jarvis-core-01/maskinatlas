@@ -18,6 +18,8 @@ interface Props {
   fejlside?: boolean;
   /** Samme side på det andet sprog. Uden den går sprogknappen til det andet sprogs forside. */
   andet?: string;
+  /** Kun i appen: teksten i topbjælken. Uden den står fanens navn der (Formler, Begreber osv.). */
+  topTitel?: string;
 }
 // Sproget følger adressen: alt under /en/ er engelsk.
 const path = Astro.url.pathname;
@@ -64,6 +66,19 @@ const nav = en
       punkt('fag', 'Fag'), punkt('formler', 'Formler'), punkt('begreber', 'Begreber'), punkt('stoftabeller', 'Stoftabeller'), punkt('vektordiagram', 'Vektordiagram'),
       punkt('modeller', 'Modeller'), punkt('skills', 'AI', true), punkt('blog', 'Blog'), punkt('om', 'Om'), punkt('soeg', 'Søg'),
     ];
+// Appen har fire faner i bunden i stedet for menuen og sidefoden. En side hører til den fane, hvis adresse den
+// starter med; forsiden kun til sig selv. Fanernes egne sider har ingen tilbage-knap.
+const hjem = forside(sprog);
+const faner = [
+  { href: hjem, label: en ? 'Formulas' : 'Formler', ikon: 'M17 5H7l6 7-6 7h10', omfatter: [hjem, sti(sprog, 'formler'), sti(sprog, 'formel')] },
+  { href: sti(sprog, 'begreber'), label: en ? 'Concepts' : 'Begreber', ikon: 'M5 18V6a2 2 0 0 1 2-2h12v13H7a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12', omfatter: [sti(sprog, 'begreber')] },
+  { href: sti(sprog, 'vaerktoejer'), label: en ? 'Tools' : 'Værktøjer', ikon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    omfatter: (['vaerktoejer', 'stoftabeller', 'vektordiagram', 'modeller', 'komponenter', 'omappen', 'soeg'] as const).map((a) => sti(sprog, a)) },
+  { href: sti(sprog, 'fag'), label: en ? 'Subjects' : 'Fag', ikon: 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5', omfatter: [sti(sprog, 'fag')] },
+];
+const aktivFane = faner.find((f) => f.omfatter.some((p) => (p === hjem ? path === hjem : path.startsWith(p))));
+const erRod = faner.some((f) => f.href === path);
+const topTekst = Astro.props.topTitel ?? (path === hjem ? navn : aktivFane?.label ?? navn);
 ---
 <!doctype html>
 <html lang={sprog} data-theme="dark">
@@ -108,7 +123,18 @@ const nav = en
       <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15e8d56866ff490ca9c2b55aff1f3d85"}'></script>
     )}
   </head>
-  <body>
+  <body class={APP ? 'app' : undefined}>
+    {APP ? (
+      <header class:list={['app-top', { 'app-hjem': path === hjem }]}>
+        {!erRod && (
+          <button class="app-ikon-knap app-tilbage" type="button" aria-label={en ? 'Back' : 'Tilbage'}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+        )}
+        <span class="app-titel">{topTekst}</span>
+        <slot name="top" />
+      </header>
+    ) : (
     <header class="site-header">
       <a class="brand" href={forside(sprog)}>{navn}</a>
       <div class="header-knapper">
@@ -127,14 +153,52 @@ const nav = en
         ))}
       </nav>
     </header>
+    )}
     <main class={wide ? 'wide' : undefined} data-pagefind-body={soegbar ? '' : undefined}>
       <slot />
     </main>
+    {APP ? (
+      <nav class="app-faner" aria-label={T.hovedmenu}>
+        {faner.map((f) => (
+          <a href={f.href} aria-current={f === aktivFane ? 'page' : undefined}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={f.ikon} /></svg>
+            {f.label}
+          </a>
+        ))}
+      </nav>
+      <script is:inline>
+        // Tilbage-knappen går et skridt tilbage, ligesom telefonens egen. Er der intet at gå tilbage til, går den til forsiden.
+        var tilbage = document.querySelector('.app-tilbage');
+        if (tilbage) tilbage.addEventListener('click', function () {
+          if (history.length > 1) history.back();
+          else location.href = document.documentElement.lang === 'en' ? '/en/' : '/';
+        });
+        // Sproget på den side, man sidst har set, er det, appen åbner på næste gang (se AppForside.astro).
+        if (!window.omdirigerer) try { localStorage.setItem('sprog', document.documentElement.lang); } catch (e) {}
+        // Fanerne skjules, mens tastaturet er oppe, så de ikke tager pladsen over det. Appen gør siden lavere, når
+        // tastaturet kommer frem, så når den bliver høj igen (tastaturet lukket med tilbage-knappen, mens feltet
+        // stadig har fokus), kommer fanerne tilbage. En ny bredde er en drejet eller foldet skærm.
+        var skriver = function (t) {
+          return t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !/^(button|checkbox|radio|range|submit)$/.test(t.type)));
+        };
+        var fuld = innerHeight, bredde = innerWidth;
+        document.addEventListener('focusin', function (e) { if (skriver(e.target)) document.body.classList.add('skriver'); });
+        document.addEventListener('focusout', function (e) { if (skriver(e.target)) document.body.classList.remove('skriver'); });
+        addEventListener('resize', function () {
+          if (innerWidth !== bredde) { bredde = innerWidth; fuld = innerHeight; }
+          if (innerHeight >= fuld - 100) {
+            fuld = Math.max(fuld, innerHeight);
+            document.body.classList.remove('skriver');
+          } else if (skriver(document.activeElement)) document.body.classList.add('skriver');
+        });
+      </script>
+    ) : (
     <footer class="site-footer">
       Claus Holgersen · maskinatlas.dk · <a href={kontakt}>{T.kontakt}</a> · <a href="https://atlasvaerk.dk/?kilde=maskinatlas">{T.foredrag}</a>{githubOffentlig && <> · <a href={github}>GitHub</a></>}{!APP && <> · <a href={`${sti(sprog, 'om')}#statistik`}>{T.statistik}</a></>}<br />
       {T.licensFoer} <a href={licensLink} rel="license">CC BY-SA 4.0</a> {T.licensEfter}
     </footer>
-    <script is:inline>
+    )}
+    {!APP && <script is:inline>
       // Knappen er en til/fra-knap for lyst tema; mørkt er standard.
       var temaKnap = document.querySelector('.tema-knap');
       temaKnap.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'light'));
@@ -165,6 +229,6 @@ const nav = en
         if (iMenu) menuKnap.focus();
       });
       matchMedia('(min-width: 640px)').addEventListener('change', function (m) { if (m.matches) saetMenu(false); });
-    </script>
+    </script>}
   </body>
 </html>

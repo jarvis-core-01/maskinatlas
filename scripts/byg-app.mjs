@@ -38,9 +38,15 @@ const UDENFOR = [
 const koer = (fil, args, ekstra = {}) => execFileSync(fil, args, { stdio: 'inherit', cwd: rod, ...ekstra });
 const trin = (tekst) => console.log(`\n== ${tekst}`);
 
-// 1. Sitet i app-udgaven (uden statistik og token-tæller), til dist-app/
+// Versionen er minutter siden 1/1 2026, så den altid stiger. Navnet står også på siden Om appen.
+const nu = new Date();
+const versionKode = Math.floor((nu.getTime() - Date.UTC(2026, 0, 1)) / 60000);
+const commit = execSync('git rev-parse --short HEAD', { cwd: rod }).toString().trim();
+const versionNavn = `${nu.getFullYear()}.${nu.getMonth() + 1}.${nu.getDate()}-${commit}`;
+
+// 1. Sitet i app-udgaven (uden statistik og token-tæller, med appens egne sider), til dist-app/
 trin('Bygger sitet til appen');
-const env = { ...process.env, MASKINATLAS_APP: '1' };
+const env = { ...process.env, MASKINATLAS_APP: '1', MASKINATLAS_VERSION: versionNavn };
 execSync('npm run tjek', { stdio: 'inherit', cwd: rod, env });
 execSync('npx astro build', { stdio: 'inherit', cwd: rod, env });
 
@@ -58,12 +64,8 @@ fs.cpSync(distApp, site, {
 });
 execSync(`npx pagefind --site "${site}"`, { stdio: 'inherit', cwd: rod });
 
-// 3. Ressourcer (ikon, navn, tema) og manifest. Versionen er minutter siden 1/1 2026, så den altid stiger.
+// 3. Ressourcer (ikon, navn, tema) og manifest
 trin('Bygger appen');
-const nu = new Date();
-const versionKode = Math.floor((nu.getTime() - Date.UTC(2026, 0, 1)) / 60000);
-const commit = execSync('git rev-parse --short HEAD', { cwd: rod }).toString().trim();
-const versionNavn = `${nu.getFullYear()}.${nu.getMonth() + 1}.${nu.getDate()}-${commit}`;
 const aapt2 = path.join(vaerktoej, `aapt2${exe}`);
 const gen = path.join(byg, 'gen');
 koer(aapt2, ['compile', '--dir', path.join(android, 'res'), '-o', path.join(byg, 'res.zip')]);

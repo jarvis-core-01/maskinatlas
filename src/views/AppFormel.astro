@@ -1,0 +1,190 @@
+---
+// Én formel pr. skærm (kun i Android-appen): formlen, svaret, hvad der skal findes, felterne og så forklaringen.
+// Regneren er den samme som på sitets formelsider (src/lib/formel.ts); her er den åben fra start, og man vælger,
+// hvad der skal findes, med knapper. Svaret står fast under topbjælken, mens man skriver.
+// Stjernen og "senest brugt" gemmes som formel-id'er i localStorage ("stjerner", "seneste"); forsiden viser dem.
+import katex from 'katex';
+import Base from '../layouts/Base.astro';
+import { prosa } from '../lib/prosa';
+import { formelTex, nameTex, ulbl, standardMaal, enhederGaarOp, type Formel } from '../lib/formel';
+import { data } from '../i18n/data';
+import { visTal, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog; id: string }
+const { sprog, id } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const f: Formel = d.formelById.get(id)!;
+const o = d.omraadeById.get(f.o)!;
+const maal = standardMaal(f);
+const vars = Object.entries(f.v);
+const paaModel = d.komponenter.filter((k) => k.formelLabels?.[f.id]);
+const fagListe = d.fag.filter((x) => x.omraader.some((e) => e.formler?.includes(f.id)));
+const tilMathcad = enhederGaarOp(f);
+const tex = (s: string, display = false) => katex.renderToString(s, { displayMode: display, throwOnError: true, strict: 'ignore' });
+const vis = (x: unknown) => visTal(sprog, x);
+const symTex = Object.fromEntries(vars.map(([s]) => [s, tex(nameTex(s))]));
+const T = en
+  ? { stjerne: 'Star the formula', find: 'What do you want to find?', konstant: 'constant', om: 'About the formula', brugesTil: 'Used for',
+      bemaerk: 'Note:', paaModel: 'See it on the model', fag: 'Used in', alle: `All formulas in ${o.navn}`, mathcad: 'Copy to Mathcad',
+      note: 'The calculator works in SI units. Always check the result against your own understanding.' }
+  : { stjerne: 'Stjernemarkér formlen', find: 'Hvad skal du finde?', konstant: 'konstant', om: 'Om formlen', brugesTil: 'Bruges til',
+      bemaerk: 'Bemærk:', paaModel: 'Se den på modellen', fag: 'Bruges i', alle: `Alle formler i ${o.navn}`, mathcad: 'Kopiér til Mathcad',
+      note: 'Regneren regner i SI-enheder. Tjek altid resultatet mod din egen forståelse.' };
+const regnData = { id: f.id, eq: f.eq, v: f.v, neg: f.neg, chk: f.chk, find: f.find, c: f.c };
+---
+<Base title={f.n} description={f.k} andet={data(en ? 'da' : 'en').formelSide(id)} topTitel={o.navn}>
+  <button slot="top" class="app-ikon-knap af-stjerne" type="button" aria-pressed="false" aria-label={T.stjerne} data-id={f.id}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z" /></svg>
+  </button>
+  <div class="af-formel">
+    <div class="af-regn">
+      <h1>{f.n}</h1>
+      <div class="formel-tex" set:html={tex(formelTex(f.eq), true)} />
+      <output class="af-svar" aria-live="polite" data-pagefind-ignore><small></small><strong>&nbsp;</strong><span class="af-noter"></span></output>
+      <p class="af-sporg" id="af-sporg" data-pagefind-ignore>{T.find}</p>
+      <div class="af-maal" role="group" aria-labelledby="af-sporg" data-pagefind-ignore>
+        {vars.map(([s, [navn]]) => <button type="button" data-sym={s} aria-pressed={String(s === maal)}>{navn}</button>)}
+      </div>
+      <form class="af-felter" autocomplete="off" data-pagefind-ignore>
+        {vars.map(([s, [navn, enhed, ex]]) => (
+          <label class:list={['af-felt', { 'er-maal': s === maal }]} data-sym={s}>
+            <span set:html={symTex[s]} />
+            <span class="af-felt-navn">{navn}{f.c?.includes(s) && <small> ({T.konstant})</small>}</span>
+            <input name={s} inputmode="decimal" enterkeyhint="next" value={s === maal ? '' : vis(ex)} readonly={s === maal} aria-label={navn} />
+            <span class="af-felt-enhed">{ulbl(enhed ?? '', sprog)}</span>
+          </label>
+        ))}
+      </form>
+      {tilMathcad && (
+        <p class="mathcad" data-pagefind-ignore>
+          <button type="button" class="mathcad-knap">{T.mathcad}</button>
+          <span class="meta" aria-live="polite"></span>
+        </p>
+      )}
+    </div>
+    <div class="af-om">
+      <h2 class="label">{T.om}</h2>
+      <p set:html={prosa(f.k)} />
+      {f.brug.length > 0 && (
+        <>
+          <p class="lille">{T.brugesTil}</p>
+          <ul class="brug">{f.brug.map((b) => <li set:html={prosa(b)} />)}</ul>
+        </>
+      )}
+      {f.kilde && <p class="meta">{T.bemaerk} <Fragment set:html={prosa(f.kilde)} /></p>}
+      <ul class="app-liste">
+        {paaModel.map((k) => (
+          <li><a class="app-raekke" href={`${d.komponentHref(k.id)}?formel=${f.id}`}><span>{k.titel}<small>{T.paaModel}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></a></li>
+        ))}
+        {fagListe.map((x) => (
+          <li><a class="app-raekke" href={d.fagHref(x.navn)}><span>{x.navn}<small>{T.fag}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></a></li>
+        ))}
+        <li><a class="app-raekke" href={d.omraadeHref(o.id)}><span>{T.alle}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></a></li>
+      </ul>
+      <p class="meta">{T.note}</p>
+    </div>
+  </div>
+  <script type="application/json" id="regn-data" set:html={JSON.stringify({ f: regnData, symTex }).replace(/</g, '\\u003c')} />
+</Base>
+
+<script>
+  // Regneren: math.js og løseren hentes med det samme, for regneren er det, siden er til.
+  const sprog = document.documentElement.lang === 'en' ? 'en' : 'da';
+  const en = sprog === 'en';
+  const { f, symTex } = JSON.parse(document.getElementById('regn-data')!.textContent!);
+  const kerne = import('../lib/formel');
+  const form = document.querySelector<HTMLFormElement>('.af-felter')!;
+  const felter = [...form.querySelectorAll<HTMLInputElement>('input')];
+  const knapper = [...document.querySelectorAll<HTMLButtonElement>('.af-maal button')];
+  const svar = document.querySelector<HTMLOutputElement>('.af-svar')!;
+  const [svarNavn, svarTal, svarNoter] = [svar.querySelector('small')!, svar.querySelector('strong')!, svar.querySelector('.af-noter')!];
+  let maal = knapper.find((k) => k.getAttribute('aria-pressed') === 'true')!.dataset.sym!;
+
+  // Et regnet resultat vises med 4 cifre, men regnes videre med fuld præcision, til brugeren retter i feltet.
+  const vaerdi = (i: HTMLInputElement) => (i.dataset.fuld && i.value === i.dataset.vist ? i.dataset.fuld : i.value);
+  async function opdater() {
+    const k = await kerne;
+    const vaerdier: Record<string, string> = {};
+    for (const i of felter) {
+      const er = i.name === maal;
+      i.readOnly = er;
+      i.closest('.af-felt')!.classList.toggle('er-maal', er);
+      if (!er) vaerdier[i.name] = vaerdi(i);
+    }
+    const r = k.regn(f, maal, vaerdier, sprog);
+    const maalFelt = felter.find((i) => i.name === maal)!;
+    svarNavn.textContent = f.v[maal][0];
+    svarNoter.textContent = '';
+    if (r.ok) {
+      const x = k.fromSI(r.x!, f.v[maal][1] ?? '');
+      maalFelt.value = maalFelt.dataset.vist = k.fmtSprog(sprog, x, 4);
+      maalFelt.dataset.fuld = String(x);
+      svarTal.innerHTML = `${symTex[maal]} = `;
+      svarTal.append(r.tekst!);
+      const noter = [...(r.alts?.length ? [`${en ? 'Other solutions' : 'Andre løsninger'}: ${r.alts.join('; ')}`] : []), ...r.advarsler, ...r.noter];
+      svarNoter.textContent = noter.join(' ');
+    } else {
+      maalFelt.value = '';
+      delete maalFelt.dataset.fuld;
+      svarTal.textContent = '–';
+      svarNoter.textContent = r.mangler ? `${en ? 'Enter a number in' : 'Skriv et tal i'}: ${r.mangler.join(', ')}` : r.advarsler.join(' ');
+    }
+  }
+  form.addEventListener('input', opdater);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  // Enter (Næste på tastaturet) går til det næste felt, der kan skrives i; i det sidste lukkes tastaturet.
+  form.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const aabne = felter.filter((i) => !i.readOnly);
+    const naeste = aabne[aabne.indexOf(e.target as HTMLInputElement) + 1];
+    if (naeste) naeste.focus();
+    else (e.target as HTMLElement).blur();
+  });
+  for (const b of knapper) {
+    b.addEventListener('click', () => {
+      maal = b.dataset.sym!;
+      for (const x of knapper) x.setAttribute('aria-pressed', String(x === b));
+      const i = felter.find((x) => x.name === maal)!;
+      i.value = '';
+      delete i.dataset.fuld;
+      opdater();
+    });
+  }
+  opdater();
+
+  // Stjerne og senest brugt
+  const hent = (noegle: string): string[] => {
+    try {
+      const v: unknown = JSON.parse(localStorage.getItem(noegle) ?? '[]');
+      return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+    } catch { return []; }
+  };
+  const gem = (noegle: string, ids: string[]) => {
+    try { localStorage.setItem(noegle, JSON.stringify(ids)); } catch {}
+  };
+  gem('seneste', [f.id, ...hent('seneste').filter((i) => i !== f.id)].slice(0, 20));
+  const stjerne = document.querySelector<HTMLButtonElement>('.af-stjerne')!;
+  stjerne.setAttribute('aria-pressed', String(hent('stjerner').includes(f.id)));
+  stjerne.addEventListener('click', () => {
+    const ids = hent('stjerner');
+    const har = ids.includes(f.id);
+    gem('stjerner', har ? ids.filter((i) => i !== f.id) : [f.id, ...ids]);
+    stjerne.setAttribute('aria-pressed', String(!har));
+  });
+
+  // Kopiér til Mathcad: formlen med eksempeltal som Mathcad Prime-tekst (samme som på sitets formelsider)
+  const mathcadKnap = document.querySelector<HTMLButtonElement>('.mathcad-knap');
+  mathcadKnap?.addEventListener('click', async () => {
+    const besked = mathcadKnap.nextElementSibling as HTMLElement;
+    besked.textContent = '';
+    try {
+      const { mathcadXml } = await import('../lib/mathcad');
+      await navigator.clipboard.writeText(mathcadXml(f));
+      besked.textContent = en ? 'Copied. Paste it in Mathcad Prime with Ctrl+V.' : 'Kopieret. Sæt den ind i Mathcad Prime med Ctrl+V.';
+    } catch {
+      besked.textContent = en ? 'Could not copy.' : 'Kunne ikke kopiere.';
+    }
+  });
+</script>
