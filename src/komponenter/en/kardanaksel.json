@@ -1,0 +1,73 @@
+{
+  "slug": "cardan-shaft",
+  "titel": "Cardan shaft",
+  "beskrivelse": "Shaft with a universal joint at each end and a splined shaft that can slide in a sleeve, so the length can change. It carries the torque between two shafts that are not in line. Each joint turns unevenly when it is deflected; with two equal angles, parallel shafts at both ends and the yokes on the intermediate shaft in the same plane the unevenness cancels, so the output shaft turns evenly.",
+  "kilde": {
+    "titel": "Driveshafts for Industrial Applications",
+    "udgiver": "Spicer Gelenkwellenbau (copy at CARiD)",
+    "model": "GWB 687/688.20 in design 0.02 with length compensation and tube",
+    "udgave": "J3314-15, January 2015",
+    "maal": [
+      "The diameter and thickness of the flange, the number, diameter and pitch circle of the bolt holes and the diameter and depth of the centring",
+      "The swing diameter, the distance from the flange to the centre of the joint, the diameter and wall thickness of the tube and the diameter and module of the splined shaft",
+      "The shortest length, the length compensation and the largest deflection angle",
+      "The journal cross assembly: the diameter of the bearing cups and the span of the cross",
+      "The main components: flange yoke, journal cross assembly, tube yoke, tube, sliding muff, yoke shaft and cover tube",
+      "The kinematics: one deflected joint turns unevenly; two joints with equal angles, parallel input and output shafts and the yokes on the intermediate shaft in the same plane turn evenly"
+    ],
+    "antaget": [
+      "The length is set in the middle of the length compensation and the deflection angle to just under half the largest",
+      "The arms and eyes of the yokes, the body and journals of the cross, the diameter and lengths of the sliding muff and the cover tube are drawn from the pictures in the catalogue",
+      "The teeth of the splined shaft are drawn with straight flanks, the needle bearings in the bearing cups are not drawn, and the retaining rings in the eyes and the position of the bolt holes relative to the yoke are assumed"
+    ],
+    "stykliste": "The main components of driveshafts in series six hundred and eighty-seven and eighty-eight in the design section of the catalogue",
+    "bilag": []
+  },
+  "grupper": {
+    "Led": "Joints",
+    "Mellemaksel": "Intermediate shaft"
+  },
+  "dele": [
+    "Flange yokes",
+    "Journal cross assemblies with bearing cups",
+    "Tube yoke",
+    "Tube",
+    "Sliding muff",
+    "Yoke shaft with splined shaft",
+    "Cover tube"
+  ],
+  "labels": {
+    "kd_flange": {
+      "navn": "Flange yoke",
+      "def": "The yoke with the flange that is bolted to the flange of the driving or the driven machine. A recess in the flange fits on the collar of the companion flange, so the shaft is centred."
+    },
+    "kd_kryds": {
+      "navn": "Journal cross assembly",
+      "def": "A cross with four journals and a bearing cup on each journal. The cups sit in the closed eyes of the yokes. The cross lets the two yokes turn together even though the shafts are at an angle."
+    },
+    "kd_rorgaffel": {
+      "navn": "Tube yoke",
+      "def": "The yoke that is fixed to the tube and carries the second cross."
+    },
+    "kd_ror": {
+      "navn": "Tube",
+      "def": "The hollow tube is light and stiff against torsion. Its length sets how far apart the joints are."
+    },
+    "kd_muffe": {
+      "navn": "Sliding muff",
+      "def": "The muff is fixed to the tube and has internal splines. The splined shaft can slide in it, so the shaft gets longer or shorter when the machines move relative to each other."
+    },
+    "kd_not": {
+      "navn": "Yoke shaft with splined shaft",
+      "def": "The yoke at the first cross sits on a shaft with external splines that engage the splines of the muff. The splines carry the torque and let the shaft slide lengthwise. They are plastic-coated, so they slide easily and need little maintenance."
+    },
+    "kd_daekror": {
+      "navn": "Cover tube",
+      "def": "The tube sits on the yoke shaft and covers the splines, so dirt and water do not get to them."
+    },
+    "kd_vinkel": {
+      "navn": "Deflection angle and even running",
+      "def": "In a deflected universal joint the output side alternately runs a little ahead of and a little behind the input side, twice per revolution, and the larger the angle, the more. That is why the intermediate shaft turns unevenly here. With equal angles in both joints, parallel input and output shafts (Z-arrangement as here) and the yokes on the intermediate shaft in the same plane, the two joints cancel each other, and the output flange turns evenly with the input flange."
+    }
+  }
+}
