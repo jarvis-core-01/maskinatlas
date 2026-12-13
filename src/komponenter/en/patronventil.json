@@ -1,0 +1,81 @@
+{
+  "slug": "cartridge-valve",
+  "titel": "Cartridge valve",
+  "beskrivelse": "Two-way slip-in cartridge valve cut open: a poppet in a sleeve, set down into a standardised bore in a block and closed with a control cover. The pressure in A and B lifts the poppet, and the pressure in the control chamber above it closes it; that way one small pilot valve can control a large oil flow. The oil can flow both ways, from A to B or from B to A.",
+  "kilde": {
+    "titel": "2-way cartridge valve, directional function, type LC; LFA (data sheet)",
+    "udgiver": "Bosch Rexroth (copy at Pneu-Hyd)",
+    "model": "LC 16 A with damping nose and the area ratio 2 : 1 under the control cover LFA 16 D",
+    "udgave": "RE 21010, 2014-09",
+    "maal": [
+      "The installation bore to the ISO standard: the diameters and depths of the bores, port A and port B",
+      "The spacing of the cover screws",
+      "The side and height of the control cover, the height of the X port and the height of the screw heads above the cover",
+      "The areas on the poppet: the seat area and the control area, so the diameters of the seat and the poppet can be calculated; the annulus area is the difference",
+      "The stroke of the poppet",
+      "The parts in the section: cover, sleeve, ring, poppet with damping nose and closing spring"
+    ],
+    "antaget": [
+      "The shape of the sleeve, the ring and the poppet, the windows towards port B, the O-rings and the spring are drawn from the section, which is not dimensioned",
+      "The job of the ring and the position of the O-rings are read from the section",
+      "The size of the block and the channel in the cover from the X port down to the spring chamber",
+      "The cover is drawn without name plate and orifice; only the two rear of the four screws are seen, because the front is cut away"
+    ],
+    "stykliste": "The parts in the section on page three: cover, sleeve, ring, poppet with damping nose and closing spring; the poppet is also available without damping nose",
+    "bilag": []
+  },
+  "grupper": {
+    "Blok og dæksel": "Block and cover",
+    "Patron": "Cartridge"
+  },
+  "dele": [
+    "Control cover",
+    "Sleeve",
+    "Ring",
+    "Poppet",
+    "Damping nose",
+    "Closing spring"
+  ],
+  "labels": {
+    "pv_blok": {
+      "navn": "Block with installation bore",
+      "def": "The bore is standardised, so cartridges from different manufacturers fit. Many cartridges sit in one block and together form a compact valve system."
+    },
+    "pv_daeksel": {
+      "navn": "Control cover",
+      "def": "The cover closes the bore and leads the pilot oil from the X port down over the poppet. An orifice can sit in the channel, so the valve closes and opens more softly."
+    },
+    "pv_bolte": {
+      "navn": "Screws",
+      "def": "Four screws hold the cover down against the pressure in the bore."
+    },
+    "pv_boesning": {
+      "navn": "Sleeve",
+      "def": "The sleeve guides the poppet at the top and has the seat at the bottom. In between is a chamber with windows out towards port B."
+    },
+    "pv_ring": {
+      "navn": "Ring",
+      "def": "The ring sits at the top of the bore under the cover and holds the sleeve down."
+    },
+    "pv_kegle": {
+      "navn": "Poppet",
+      "def": "The poppet is hollow and has the spring inside. It closes tightly against the seat, and the damping nose at the bottom reaches down into the seat and damps the movement of the poppet when it opens and closes."
+    },
+    "pv_fjeder": {
+      "navn": "Closing spring",
+      "def": "The spring keeps the poppet closed when there is no pressure. Its force determines the small opening pressure."
+    },
+    "pv_oring": {
+      "navn": "O-rings",
+      "def": "The O-rings seal the ring and the sleeve against the bore, so A, B and the control chamber are kept apart."
+    },
+    "pv_areal": {
+      "navn": "Areas on the poppet",
+      "def": "The pressure in A acts on the seat area and the pressure in B on the annulus area; both try to lift the poppet. The pressure in the control chamber acts on the whole top and closes together with the spring. If the control chamber is relieved, the valve opens. If the pilot pressure is at least as high as the pressure in A and in B, the poppet closes tightly."
+    },
+    "pv_x": {
+      "navn": "Remote control port X",
+      "def": "X leads to the control chamber above the poppet. A pilot valve mounted separately sends pressure to X or relieves it; that way a small valve controls a large flow between A and B."
+    }
+  }
+}
