@@ -239,6 +239,95 @@ export function fjeder(T: typeof THREE, rMidt: number, rTraad: number, z0: numbe
   return gruppe;
 }
 
+/**
+ * Den bageste halvdel af et hus eller en plade, der er skåret over i planet z = 0: snitfladen med boringer, kanaler og
+ * lommer skåret ned i som en højdeflade, siderne og bagsiden. Til huse med kanaler, der ikke kan drejes (porte på tværs,
+ * skrå boringer), når forsiden alligevel er skåret væk; three.js har ingen boolske operationer.
+ * dybde(x, y) er, hvor dybt (mod −z) der er boret ved (x, y), i model-enheder. En dybde på hele tykkelsen betyder, at der
+ * ikke er noget materiale: et gennemgående hul eller uden for husets omrids. En rund boring med radius r langs en linje i
+ * snitplanet har dybden √(r² − a²), hvor a er afstanden til linjen. Delen er ikke skåret af snitplanerne: brug et
+ * materiale uden clippingPlanes (fx m.hus.clone() med clippingPlanes = []), så snitflader.ts lader den være.
+ */
+export function halvblok(
+  T: typeof THREE,
+  o: {
+    x: [number, number];
+    y: [number, number];
+    tykkelse: number;
+    dybde: (x: number, y: number) => number;
+    trin: number;
+    /** Omridset, hvis det ikke er et rektangel: laveste og højeste y ved x. Gitteret lægges ind på det, så kanten bliver ret. */
+    omrids?: (x: number) => [number, number];
+  },
+  mat: THREE.Material,
+) {
+  const gruppe = new T.Group();
+  const [x0, x1] = o.x;
+  const [y0, y1] = o.y;
+  const nx = Math.round((x1 - x0) / o.trin) + 1;
+  const ny = Math.round((y1 - y0) / o.trin) + 1;
+  const hx = (x1 - x0) / (nx - 1);
+  const hy = (y1 - y0) / (ny - 1);
+  const d = (x: number, y: number) => Math.min(o.tykkelse, Math.max(0, o.dybde(x, y)));
+  const top: number[] = [];
+  const bag: number[] = [];
+  const væk: boolean[] = [];
+  // Med et omrids strækkes hver søjle i gitteret mellem omridsets bund og top i stedet for y0 og y1
+  const yAt = (x: number, j: number) => {
+    if (!o.omrids) return y0 + j * hy;
+    const [lo, hi] = o.omrids(x);
+    return lo + ((hi - lo) * j) / (ny - 1);
+  };
+  for (let i = 0; i < nx; i++) {
+    for (let j = 0; j < ny; j++) {
+      const x = x0 + i * hx;
+      const y = yAt(x, j);
+      const dd = d(x, y);
+      top.push(x, y, -dd);
+      bag.push(x, y, -o.tykkelse);
+      væk.push(dd >= o.tykkelse);
+    }
+  }
+  const iTop: number[] = [];
+  const iBag: number[] = [];
+  for (let i = 0; i < nx - 1; i++) {
+    for (let j = 0; j < ny - 1; j++) {
+      const a = i * ny + j;
+      const b = (i + 1) * ny + j;
+      const hjørner = [væk[a], væk[b], væk[a + 1], væk[b + 1]];
+      if (!hjørner.every(Boolean)) iTop.push(a, b, a + 1, b, b + 1, a + 1);
+      if (!hjørner.some(Boolean)) iBag.push(a, a + 1, b, b, a + 1, b + 1);
+    }
+  }
+  for (const [pos, idx] of [[top, iTop], [bag, iBag]] as const) {
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    gruppe.add(new T.Mesh(g, mat));
+  }
+  // Siderne langs omridset: fra bagsiden op til snitfladen (eller til bunden af en boring, der går ud gennem siden)
+  const side = (n: number, punkt: (k: number) => [number, number]) => {
+    const p: number[] = [];
+    const ix: number[] = [];
+    for (let k = 0; k < n; k++) {
+      const [x, y] = punkt(k);
+      p.push(x, y, -o.tykkelse, x, y, -d(x, y));
+      if (k) ix.push(2 * k - 2, 2 * k, 2 * k - 1, 2 * k, 2 * k + 1, 2 * k - 1);
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(p, 3));
+    g.setIndex(ix);
+    g.computeVertexNormals();
+    gruppe.add(new T.Mesh(g, mat));
+  };
+  side(nx, (k) => [x0 + k * hx, yAt(x0 + k * hx, 0)]);
+  side(nx, (k) => [x0 + k * hx, yAt(x0 + k * hx, ny - 1)]);
+  side(ny, (k) => [x0, yAt(x0, k)]);
+  side(ny, (k) => [x1, yAt(x1, k)]);
+  return gruppe;
+}
+
 /** Sekskant (møtrik eller skruehoved) langs z fra z0 til z1 med hjørneradius r og evt. et rundt hul. */
 export function sekskant(T: typeof THREE, r: number, z0: number, z1: number, mat: THREE.Material, hul = 0) {
   const form = new T.Shape();
