@@ -1,0 +1,114 @@
+{
+  "slug": "lobe-pump",
+  "titel": "Lobe pump",
+  "beskrivelse": "Positive displacement pump with two rotors with four lobes each that turn opposite each other without touching. The liquid is carried in the pockets between the lobes and the wall of the casing, from the suction side round to the discharge side. Gears in the gearbox keep the rotors in step. The pump is gentle on the liquid and can be cleaned, so it is used for food, pharmaceuticals and personal care products.",
+  "kilde": {
+    "titel": "Alfa Laval SX Rotary lobe pumps, Instruction Manual",
+    "udgiver": "Alfa Laval",
+    "model": "SX1/005 with horizontal ports and the drive shaft at the top",
+    "udgave": "200007900-5-EN-GB, 2026-09",
+    "maal": [
+      "The diameter and length of the rotors and the clearances to the casing, to the cover, to the back wall and between the rotors",
+      "The displacement per revolution and the bore and connection of the ports",
+      "From the product leaflet: four lobes on each rotor",
+      "From the dimension sketch in the product leaflet: the shaft centre distance, the diameter and length of the shaft end with key, the distance of the ports from the centre, the height and length and the foot with holes",
+      "The parts from the parts list: gearbox, rotor case, cover with dome nuts, rotors, rotor retainers, shafts, bearings with spacer and bearing nut, gears with clamp plates, lip seals, filler plug and foot",
+      "That the bearings are taper roller bearings tightened with the bearing nut, and that one rotor is fitted turned half a lobe relative to the other"
+    ],
+    "antaget": [
+      "The rotor profile: the tips of the lobes are circular arcs, and the root between them is calculated so the two rotors fit into each other; with the diameter and centre distance from Alfa Laval it gives a displacement close to the table",
+      "The outline of the rotor case, the neck and the gearbox, the thickness of the cover and the position of bearings and gears; the dimension sketch in the product leaflet is not to scale",
+      "The size of the bearings, that they sit back to back, and the length of the spacer; the gears are drawn with straight teeth and the mechanical shaft seal as two rings",
+      "The ports end in clamp stubs; the cover is drawn transparent so the rotors can be seen"
+    ],
+    "stykliste": "The parts list and the exploded view for the smallest sizes in the spare parts section of the instruction manual",
+    "bilag": [
+      {
+        "udgave": "Product leaflet, SX",
+        "brugtTil": "Four lobes on the rotors and the dimension sketch for the bare shaft pump with horizontal ports"
+      }
+    ]
+  },
+  "grupper": {
+    "Pumpehoved": "Pump head",
+    "Gearkasse": "Gearbox"
+  },
+  "dele": [
+    "Gearbox",
+    "Gearbox cover",
+    "Rotor case",
+    "Rotor case cover",
+    "Dome nuts",
+    "Rotors",
+    "Rotor retainers",
+    "Drive shaft",
+    "Auxiliary shaft",
+    "Bearings",
+    "Bearing spacers",
+    "Bearing nuts",
+    "Timing gears",
+    "Clamp plates",
+    "Lip seals",
+    "Mechanical shaft seals",
+    "Filler plug",
+    "Foot"
+  ],
+  "labels": {
+    "lp_rotorhus": {
+      "navn": "Rotor case with shaft seals",
+      "def": "The casing with the figure-of-eight chamber the rotors turn in, and the inlet and outlet opposite the middle between them. The wall follows the tips of the lobes with a clearance of a fraction of a millimetre. In the back wall a mechanical shaft seal sits round each shaft: a ring that turns with the shaft slides against a fixed ring. The seals can be changed from the front when the cover and rotors are taken off."
+    },
+    "lp_daeksel": {
+      "navn": "Cover",
+      "def": "The cover closes the chamber at the front and is held by four dome nuts. When the cover and the rotor retainers are taken off, the rotors can be pulled off the shafts for cleaning and inspection. In the model it is transparent so the rotors can be seen."
+    },
+    "lp_rotor": {
+      "navn": "Rotors",
+      "def": "Two stainless steel rotors with four lobes each. They touch neither each other nor the casing, so they can run with liquids that do not lubricate, and they treat the liquid gently."
+    },
+    "lp_moetrik": {
+      "navn": "Rotor retainer",
+      "def": "Holds the rotor on the end of the shaft. A cup seal under it keeps the liquid away from the thread, so no residues are left that cannot be cleaned."
+    },
+    "lp_gearkasse": {
+      "navn": "Gearbox",
+      "def": "The housing with the bearings and the gears. It is filled with oil through the plug on top and closed at the rear with a cover."
+    },
+    "lp_aksel": {
+      "navn": "Shafts",
+      "def": "The motor drives the upper shaft, the drive shaft, with the key at the rear. The lower shaft is driven by the gears. The rotors sit overhung on the front ends of the shafts and are held by the rotor retainers."
+    },
+    "lp_leje": {
+      "navn": "Bearings",
+      "def": "Two taper roller bearings on each shaft with a spacer between them. The bearing nut is tightened until the shaft has no play. The rotors sit outside the bearings, so the bearings must keep the shafts so stiff that the lobes do not hit the casing when the pressure pushes on them."
+    },
+    "lp_tandhjul": {
+      "navn": "Timing gears",
+      "def": "Two gears of the same size make the shafts turn equally fast and opposite each other. They keep the rotors in step so the lobes never touch; the rotors do not drive each other. The gears are clamped to the shafts with clamp plates, so the position of the rotors relative to each other can be adjusted."
+    },
+    "lp_laebe": {
+      "navn": "Lip seals",
+      "def": "Rubber rings with a lip against the shaft. They keep the oil in the gearbox where the shafts go out at the front and at the rear."
+    },
+    "lp_fod": {
+      "navn": "Foot",
+      "def": "The foot is bolted to the gearbox. With another foot fitted at another place on the gearbox, the ports are vertical instead of horizontal."
+    },
+    "lp_sug": {
+      "navn": "Suction side",
+      "def": "Here the lobes come out of mesh, the space between them grows, and the liquid flows into the pockets."
+    },
+    "lp_tryk": {
+      "navn": "Discharge side",
+      "def": "Here the lobes come into mesh again. The space gets smaller, and the liquid is pressed out into the outlet."
+    },
+    "lp_lommer": {
+      "navn": "Pockets",
+      "def": "The liquid is carried in the pockets between two lobes and the wall of the casing, round the outside of the rotors and not through the middle. Each revolution moves a fixed volume, almost independent of the pressure."
+    },
+    "lp_spalter": {
+      "navn": "Clearances",
+      "def": "The clearances to the casing, to the cover and between the rotors are a fraction of a millimetre. Through them a little liquid leaks back from the discharge side; the thinner the liquid and the higher the pressure, the more."
+    }
+  }
+}
