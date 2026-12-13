@@ -5,10 +5,13 @@ Kør altid med -I, fordi PDF'en er hentet udefra:
     python -I datablad.py info  <pdf>
     python -I datablad.py tekst <pdf> <txt>                 hele teksten, med "===== side N =====" før hver side
     python -I datablad.py find  <pdf> <ord> [<ord> ...]     hvilke sider og linjer ordene står på
-    python -I datablad.py side  <pdf> <side> <png> [--dpi N] [--klip x0 y0 x1 y1]
+    python -I datablad.py side  <pdf> <side> <png> [--dpi N] [--klip x0 y0 x1 y1] [--gitter N]
 
 Sider tælles fra 1, som i PDF-læseren. --klip er brøkdele af siden (0 til 1), fx --klip 0.5 0 1 0.5 for øverste
 højre kvart. Billedet kan derefter åbnes med Read-værktøjet, så tegningen kan læses: Read kan ikke selv vise PDF-sider.
+--gitter N tegner et tyndt gitter for hver N pixel med pixeltallet i kanten, så man kan aflæse, hvor på billedet
+hjælpelinjerne til et mål står. Det giver tegningens målestok (pixel pr. mm) til overlay.py. Gitteret gemmes i
+en kopi (<png> med -gitter i navnet); selve <png> er uden gitter og er den, overlay.py skal have.
 """
 
 import sys
@@ -81,7 +84,7 @@ def find(pdf: str, ord_: list[str]) -> None:
                 print(f"side {i}: {' '.join(linje.split())}")
 
 
-def side_billede(pdf: str, nr: int, png: str, dpi: int, klip: list[float] | None) -> None:
+def side_billede(pdf: str, nr: int, png: str, dpi: int, klip: list[float] | None, gitter: int = 0) -> None:
     d = aaben(pdf)
     if not 1 <= nr <= d.page_count:
         sys.exit(f"Siden findes ikke: {nr} (PDF'en har {d.page_count} sider)")
@@ -97,6 +100,23 @@ def side_billede(pdf: str, nr: int, png: str, dpi: int, klip: list[float] | None
         print(f"Advarsel: billedet er {pix.width}×{pix.height}. Brug --klip eller lavere --dpi for at kunne læse målene.")
     pix.save(png)
     print(f"Side {nr} gemt som {png} ({pix.width}×{pix.height})")
+    if gitter:
+        # Gitteret tegnes på siden i hukommelsen (filen røres ikke), så pixeltallene passer med <png> præcist.
+        o = omraade or r
+        skala = dpi / 72
+        for i, px in enumerate(range(0, pix.width, gitter)):
+            x = o.x0 + px / skala
+            farve = (1, 0.2, 0.2) if i % 5 == 0 else (0, 0.6, 1)
+            side.draw_line((x, o.y0), (x, o.y1), color=farve, width=0.3)
+            side.insert_text((x + 1, o.y0 + 6), str(px), fontsize=5, color=(1, 0.2, 0.2))
+        for i, py in enumerate(range(0, pix.height, gitter)):
+            y = o.y0 + py / skala
+            farve = (1, 0.2, 0.2) if i % 5 == 0 else (0, 0.6, 1)
+            side.draw_line((o.x0, y), (o.x1, y), color=farve, width=0.3)
+            side.insert_text((o.x0 + 1, y + 6), str(py), fontsize=5, color=(1, 0.2, 0.2))
+        gsti = str(Path(png).with_name(Path(png).stem + "-gitter" + Path(png).suffix))
+        side.get_pixmap(dpi=dpi, clip=omraade).save(gsti)
+        print(f"Gitter for hver {gitter} pixel: {gsti}")
 
 
 def main(a: list[str]) -> None:
@@ -115,9 +135,9 @@ def main(a: list[str]) -> None:
         find(pdf, a[2:])
     else:
         if len(a) < 4:
-            sys.exit("Brug: side <pdf> <side> <png> [--dpi N] [--klip x0 y0 x1 y1]")
+            sys.exit("Brug: side <pdf> <side> <png> [--dpi N] [--klip x0 y0 x1 y1] [--gitter N]")
         rest = a[4:]
-        dpi, klip = 110, None
+        dpi, klip, gitter = 110, None, 0
         while rest:
             if rest[0] == "--dpi" and len(rest) >= 2:
                 dpi, rest = int(rest[1]), rest[2:]
@@ -126,9 +146,11 @@ def main(a: list[str]) -> None:
                 if not all(0 <= x <= 1 for x in klip) or klip[0] >= klip[2] or klip[1] >= klip[3]:
                     sys.exit("--klip skal være x0 y0 x1 y1 mellem 0 og 1, med x0 < x1 og y0 < y1")
                 rest = rest[5:]
+            elif rest[0] == "--gitter" and len(rest) >= 2:
+                gitter, rest = int(rest[1]), rest[2:]
             else:
                 sys.exit(f"Ukendt valg: {rest[0]}")
-        side_billede(pdf, int(a[2]), a[3], dpi, klip)
+        side_billede(pdf, int(a[2]), a[3], dpi, klip, gitter)
 
 
 if __name__ == "__main__":

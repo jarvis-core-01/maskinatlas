@@ -51,6 +51,38 @@ Tjekket kan ikke se, om en del *ligner* sig selv, eller om et mål er aflæst ri
    - Led efter et dokument, før du antager noget.
    - Det, der alligevel er antaget, står i `kilde.antaget` og i kommentaren ved konstanten.
 
+## Kvalitetsbarren
+
+Laves flere modeller i træk (fx en kø, der kører om natten), gælder barren for hver enkelt model, før den næste påbegyndes. Det er bedre at nå færre modeller end at efterlade mange, der skal laves om.
+
+En model er først færdig, når den består alle punkter herunder. De fleste kan måles med galleriet (trin 7), resten ses på billederne. Gennemgangen af alle modeller i december 2026 viste, at det er netop disse punkter, der går galt, når de ikke tjekkes. Et byg, der går igennem, og ét skærmbillede fra startkameraet er ikke nok.
+
+1. **Den passer med tegningen.** Lagt oven på producentens snittegning i samme målestok (`overlay.py`) følger modellens kanter tegningens. Afvigelsen må højst være cirka 2 % af modellens største mål. Hver position i snittegningen findes i modellen og sidder samme sted.
+2. **Startbilledet viser hele modellen og det vigtige stort.**
+   - Galleriet melder `beskaaret` tom og `fylder` mellem cirka 0,55 og 0,9.
+   - Hovedmekanismen (pumpehjulet, spolen, tandhjulene) ligger midt i billedet og er stor nok til at kunne læses.
+   - Omgivelser, der kun er med for at vise sammenhængen (kanal, skrog, tank, stativ, rør), må ikke dominere. Skær dem korte, nedton dem, eller gør dem delvis gennemsigtige.
+3. **Intet svæver.** Hver del sidder fast på noget, der også er tegnet: en flange, en aksel, et beslag eller en skrue. Hører en del til et større anlæg (turbolader, køler, svinghjul), så tegn den forbundet, eller lad den være ude.
+4. **Ingen kasser, hvor tingen ikke er en kasse.**
+   - Huse, dæksler og blokke tegnes efter tegningens omrids med vægtykkelse, fx som `drej`-profil eller ekstruderet kontur.
+   - Flanger har bolthuller og bolte, og støbte overgange er rundede eller affasede, hvor tegningen viser det.
+   - Spoler, magneter, klemkasser og aktuatorer har deres rigtige form: spolen sine kobbervindinger, klemkassen låg og forskruning, magneten sine poler.
+   - `BoxGeometry` bruges kun til ting, der er kasser.
+5. **Farverne kan skelnes.**
+   - Brug `materialer()` fra `dele.ts`, så samme stof har samme farve i alle modeller (se `references/dele.md`). Roterende dele er orange.
+   - Baggrunden er næsten sort (`#0d1117`). Mørke dele mod baggrunden og mørke dele mod hinanden forsvinder. Gør dem lyse nok til, at kanten kan ses, eller sæt en lys nabo op ad dem.
+   - To dele, der støder op til hinanden, må ikke have næsten samme farve, medmindre de er samme stof.
+6. **Labels kan læses.**
+   - Galleriet melder ingen `skjulte`, `udenfor` eller `loeftet`.
+   - Højst otte labels er synlige ad gangen i hvert lag. Det gælder også tryk og effekt: har modellen flere, så fordel dem på grupper, eller skær ned.
+   - Navnene er korte (højst tre ord), og ankrene er spredt, så stregerne ikke klumper sig.
+   - Et anker sidder på den flade, labelet handler om, ikke i tomt rum.
+7. **Strømmen ses som strøm.**
+   - Strømbåndene løber inde i kanalerne og kommer kun ud ved porte og studse.
+   - Hver vej er sammenhængende fra indløb til udløb.
+   - Radius er stor nok til at ses i startbilledet. Fart og antal er så lave, at båndene ligner en strøm og ikke gnister eller lyn.
+8. **Det, der bevæger sig, gør det rigtigt.** Retning, forhold mellem omdrejningstal og rækkefølge følger databladet. Bevægelsen er langsom nok til at kunne følges.
+
 ## Arbejdsgang
 
 ### 1. Afklar, hvad der skal tegnes
@@ -86,17 +118,20 @@ mkdir -p "$D" && curl -sL -o "$D/<navn>.pdf" "<url>" && file "$D/<navn>.pdf"
 
 ### 3. Læs dokumenterne
 
-Read-værktøjet kan ikke vise PDF-sider. Brug `scripts/datablad.py`, og kør det altid med `python -I`, fordi filen kommer udefra:
+Read-værktøjet kan ikke vise PDF-sider. Brug `scripts/datablad.py` i skillets mappe (i repoet: `skills/komponentmodel/scripts/`), og kør det altid med `python -I`, fordi filen kommer udefra. `-I` slår brugerens pakker fra, så PyMuPDF skal ligge i `scripts/.pylib`; scriptet siger selv, hvordan det installeres første gang.
 
 ```bash
-S="$HOME/.claude/skills/komponentmodel/scripts/datablad.py"
+S="skills/komponentmodel/scripts/datablad.py"     # fra repoets rod
 python -I "$S" info  "$D/x.pdf"                  # forfatter/udgiver, udgave og hvilke sider der har mål og snit
 python -I "$S" tekst "$D/x.pdf" "$D/x.txt"       # al tekst med "===== side N =====" (grep efter størrelsen)
 python -I "$S" find  "$D/x.pdf" "125-400" "seal" # hvilke sider og linjer ordene står på
 python -I "$S" side  "$D/x.pdf" 19 "$D/s19.png" --dpi 160 --klip 0 0.4 1 0.8
+python -I "$S" side  "$D/x.pdf" 19 "$D/snit.png" --dpi 200 --klip … --gitter 50   # også snit-gitter.png med pixeltal
 ```
 
 Åbn PNG'en med Read. Brug `--klip` til at zoome ind på tabelrækken for netop den størrelse. Over cirka 2000 punkter skalerer Read ned, og så forsvinder tallene.
+
+Gem snittegningen og målskitsen med `--gitter 50`. Gitteret viser pixeltallene, så du kan aflæse, hvor hjælpelinjerne til et kendt mål står, og regne tegningens målestok ud (pixel pr. mm). Den skal bruges til overlejringen i trin 7.
 
 Skriv en **måltabel** i scratchpad (`$D/maal.md`) med en linje pr. mål. Den skal bruges i koden og i reviewet:
 
@@ -173,17 +208,26 @@ Ret alle fejl, som tjek.ts melder, og byg igen, indtil bygget går igennem. Type
    ```
 2. Åbn `http://localhost:4321/komponenter/<id>/` i browseren. I Claude-appen: `preview_start {url: "…"}`; `preview_start` med navn virker ikke her.
 3. Læs konsollen (`read_console_messages`). Den skal være uden fejl.
-4. Tag skærmbilleder fra startkameraet og fra mindst to andre vinkler. Drej med musen, eller sæt kameraet via JS til fejlsøgning.
-5. Slå hvert lag til ved at klikke `.komp-chip[data-lag=…]` via `find`/ref eller JS. Klik med koordinater slår nogle gange to gange. Har delene grupper, så klik også hver `.komp-chip[data-gruppe=…]`.
-6. Tjek, at hvert label peger på den rigtige del, og at labels ikke dækker hinanden.
-7. **Læg skærmbilledet ved siden af producentens tegning** (Read begge billeder), og gå dem igennem:
-   - delenes rækkefølge;
-   - proportioner;
-   - studsenes placering;
-   - omløbsretning;
-   - om hver del fra styklisten kan ses og genkendes.
+4. Klik hvert lag og hver gruppe igennem (`.komp-chip[data-lag=…]` og `.komp-chip[data-gruppe=…]` via `find`/ref eller JS; klik med koordinater slår nogle gange to gange), og se, at bevægelsen og båndene opfører sig rigtigt.
 
-   Skriv forskellene ned og ret dem. Gentag til der ikke er flere.
+**Galleriet.** Tegn derefter modellen med galleriet. Det giver faste billeder og målinger, så modellen kan holdes op mod kvalitetsbarren og mod de andre modeller:
+
+```bash
+# fra repoets rod; scriptet starter en server og venter
+node skills/komponentmodel/scripts/galleri.mjs . "<scratchpad>/galleri-<id>" --port 4331 <id>
+```
+
+Åbn `http://localhost:4331/` i browseren (`preview_start {url}` eller en launch.json-post), og hold fanen fremme, til der står "Færdig". Scriptet gemmer `<id>-start.png` (startkameraet med de første labels), `<id>-lag.png` (tryk og effekt), `<id>-forfra.png` (ortografisk lige forfra, uden labels) og `<id>-bag.png` (skråt bagfra), og `galleri.json` med målingerne. Uden id tegnes alle modeller, og der laves kontaktark med seks pr. ark. Det bruges til at se hele samlingen igennem.
+
+1. **Målingerne** i `galleri.json` skal opfylde kvalitetsbarren: `beskaaret` tom, `fylder` cirka 0,55 til 0,9, og ingen `skjulte`, `udenfor` eller `loeftet`. Et skjult anker betyder, at labelet peger på noget, der ikke kan ses fra start: flyt ankeret, eller ret snittet.
+2. **Overlejr tegningen.** Læg producentens snittegning oven på forfra-billedet i samme målestok:
+   ```bash
+   python skills/komponentmodel/scripts/overlay.py "<galleri>/<id>-forfra.png" <pxPrMm> "$D/snit.png" <tegningens px pr. mm> "$D/overlay.png" \
+     --model-mm <x> <y> --midt-mm <forfraMidtMm x> <forfraMidtMm y> --tegning-punkt <px> <py> [--spejl] [--drej 90]
+   ```
+   `pxPrMm` og `forfraMidtMm` står i `galleri.json`. Tegningens målestok regnes ud på gitterbilledet fra trin 3. Vælg et punkt, der findes begge steder, fx akslens midte ved flangen, og giv det i modellens mm og i tegningens pixel. Åbn `overlay.png` med Read: tegningens streger står i magenta oven på modellen. Hvor de ikke følger modellens kanter, er der en fejl. Kræver modellen et andet snit end tegningen (fx en anden side), så brug `--spejl` eller `--drej`.
+3. **Se billederne igennem** med kvalitetsbarren i hånden: svæver noget, er der kasser, der ikke er kasser, kan farverne skelnes, dominerer omgivelserne, er labels læselige, ser båndene ud som strøm? Gå også delene igennem mod styklisten: rækkefølge, studse, omløbsretning, og om hver del kan ses og genkendes.
+4. Skriv forskellene ned, ret dem, og tegn igen, til der ikke er flere.
 
 Kan en del ikke ses fra nogen vinkel, er snittet forkert. Ret snittet, så delen kan ses.
 
@@ -191,7 +235,7 @@ Kan en del ikke ses fra nogen vinkel, er snittet forkert. Ret snittet, så delen
 
 ```bash
 # fra repoets rod
-N="$HOME/.claude/skills/komponentmodel/scripts/naerbillede.mjs"
+N="skills/komponentmodel/scripts/naerbillede.mjs"
 node "$N" . src/komponenter/<id>.ts "<scratchpad>/naer-<id>" && mkdir -p dist/_naer && cp "<scratchpad>/naer-<id>/"* dist/_naer/
 ```
 
@@ -228,6 +272,19 @@ Start en subagent med en billig model (`model: "haiku"`) og kun det nødvendige.
 > Svar med en liste over konkrete fejl med linjenummer. Skriv "ingen fejl", hvis der ikke er nogen.
 
 Ret det, reviewet finder. Er du uenig i et fund, så skriv hvorfor.
+
+**Det visuelle review.** Reviewet ovenfor læser kun kode og tekst, og det fanger ikke en model, der svæver, er beskåret eller ikke kan læses. Start derfor også en subagent, der kun ser på billederne. Brug en model, der er god til billeder (`model: "sonnet"`), og giv den:
+
+> Du vurderer, om en 3D-model af <komponent> til en undervisningsside er tegnet godt nok. Du skal kun se på billederne.
+>
+> Billeder:
+> - galleriets `<id>-start.png`, `<id>-lag.png`, `<id>-forfra.png` og `<id>-bag.png`;
+> - producentens snittegning `<png>`;
+> - overlejringen `overlay.png` (tegningen i magenta oven på modellen).
+>
+> Gå kvalitetsbarren igennem punkt for punkt (indsæt punkt 1 til 8 fra skillet). For hvert punkt: bestået eller ikke bestået, og ved ikke bestået hvad og hvor (beskriv stedet på billedet). Nævn til sidst de tre ting, der ville gøre modellen mest bedre.
+
+Ret fundene, og tegn galleriet igen. Modellen er først færdig, når begge reviews er uden fund, eller når du har skrevet, hvorfor et fund ikke er en fejl.
 
 ### 10. Tjek ophavsretten før push
 
@@ -283,3 +340,13 @@ Stop preview-serveren:
   - Mørke hulrum (lukkede meshes med et mørkt materiale) må ikke omslutte andre dele. Deres stencil-snitflade tegnes efter delenes egne snitflader og dækker dem, så en kegle eller en glider i et mørkt kammer forsvinder. Lav kamre og boringer som rigtige huller (i `drej`-profilet eller som `holes` i en `ExtrudeGeometry`), og brug kun mørke meshes til kanaler, der ikke har dele indeni. Set i reduktionsventilen og magnetventilen.
 - **Kildetekster** må nævne standarder (EN 1092-1, PN 16), men ikke mål med enhed. tjek.ts stopper "42 mm".
 - **Forhandlerkopier af datablade** kan være en anden udgave. Tjek udgaven i `info` og på bagsiden.
+- **Fundet ved gennemgangen af alle modeller (december 2026).** Se `plan/kvalitetsgennemgang.md` for listen pr. model.
+  - *Svævende dele:* svinghjul, turbolader og ladeluftkøler, der hænger løse i luften ved siden af motoren (totakts- og firetaktsmotor); ejektor og cylinder under pladestakken (ferskvandsgenerator); gerotoren over huset (hydraulikmotor). Tegn delen fast på sin plads, eller lad den være ude.
+  - *Kasser i stedet for former:* hus som én blok (trykbegrænsningsventil, strømventil, magnetventil, nåleventil), aktuator som hvid kasse (reguleringsventil), spoler og magneter som sorte klodser. Tegn omridset fra tegningen.
+  - *Omgivelserne dominerer:* kanal (pitotrør), tank (niveautransmitter), skrogsider (bovpropel), stativ (pladevarmeveksler), lange rør ud af billedet (kompensator). Den komponent, siden handler om, skal være det største i billedet.
+  - *Startkameraet:* for tæt på og beskåret (reluktansmotor, ottomotor), eller en lille model langt væk. Hele anlægget i stedet for komponenten (centrifugalpumpen med ventil og manometre) gør pumpen lille.
+  - *Pointen kan ikke ses fra start:* kløerne i en klokobling, de krydsende kanaler i en krydsvarmeveksler, stemplerne i en aksialstempelpumpe. Vælg snit og kamera, så det, komponenten er kendt for, er det første, man ser.
+  - *Labels i klump:* tolv tryk- og effektlabels oven på en lille pumpe (centrifugalpumpe), seks labels samme sted (trykleje, separator, vibrationsdæmper). Spred ankrene, og brug grupper.
+  - *Strømbånd som lyn:* tynde, hurtige bånd, der går uden for huset (kontraventil, magnetventil). Båndene følger kanalerne og ligner en strøm.
+  - *Egne materialer:* knap hver tredje model laver sine egne farver i stedet for `materialer()`, så stål, roterende dele og huse har forskellige farver fra model til model, og mørkegrå dele forsvinder mod baggrunden.
+  - *Elektriske komponenter* viser sjældent, hvor strømmen løber, eller hvor feltet går, selv om det er hele pointen (fejlstrømsafbryder, transformere, motorer, flowmåler). De få, der gør det, bruger trykfarverne eller tilfældige farver. Indtil siden har sit eget lag til strøm og felt, så vis strømvejen med `strømbånd` i en fast farve, der ikke er en af trykfarverne, og skriv i labelet, at det er strøm.

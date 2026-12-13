@@ -90,6 +90,8 @@ Regler for koden:
 
 Materialerne til de indre dele findes allerede: `gummi` (næsten sort), `kul` (mørkegrå), `keramik` (næsten hvid), `fjeder` (fjederstål), `bronze` (gylden), `pakning` (grågrøn), `alu` (blågrå) og `plast` (hvid). Mangler der et stof, så tilføj det i `materialer()` med en kommentar, så alle modeller bruger samme farve til samme stof.
 
+Lav ikke dine egne materialer med `new MeshStandardMaterial` i komponentfilen. Det gjorde knap hver tredje model i december 2026, og resultatet var, at stål, huse og roterende dele havde forskellige farver fra model til model, og at mørkegrå dele forsvandt mod den mørke baggrund. Har du brug for en farve, der ikke findes, så læg den i `materialer()`.
+
 ## 4. Labels og ankre
 
 ```ts
@@ -109,6 +111,9 @@ labels: [
   - Ankre er punkter i **verdenskoordinater**, ét pr. label: `ankre: { hjul: v(0.3, -0.3, -0.05), … }`.
   - Er delene bygget i en roteret `lokal`-gruppe, så regn om: kald først `lokal.updateMatrixWorld(true)`, og brug så `lokal.localToWorld(new T.Vector3(x, y, z))`.
   - Sæt ankeret på en flade, der kan ses fra startkameraet, typisk i snitfladen for indre dele.
+  - Et anker bag en anden del, inde i et lukket hus eller i tomt rum er en fejl: labelet vises alligevel og peger på det forkerte. Galleriet melder skjulte ankre og ankre uden for billedet.
+  - Ankre på dele, der drejer, skal følge med (regn dem om i `opdater`), ellers peger labelet ud i luften, når delen har drejet. Det er ofte nemmere at sætte ankeret på en rund del, der ser ens ud, uanset hvordan den står.
+  - Spred ankrene. Ligger mange tæt, løftes labelene op over hinanden med lange streger, og modellen bliver svær at læse.
 
 ## 5. Kilde, bilag og dele
 
@@ -150,6 +155,8 @@ opdater(t) {                       // t = sekunder, mens bevægelsen kører
 - **Kameraet**
   - Afstanden mellem position og mål skal være mellem 1,5 og 14 (OrbitControls' grænser).
   - Vælg en vinkel, hvor snittet og de vigtigste indre dele ses fra start.
+  - Målet er hovedmekanismen, ikke kassens midte. Hele modellen skal kunne ses, og den skal fylde det meste af billedet (galleriets `fylder` cirka 0,55 til 0,9, `beskaaret` tom). Siden vises både bredt på en computer og smalt på en telefon, så lad der være luft til siderne.
+  - Lidt oppefra (cirka 20 til 35 grader) viser både snittet og oversiden. Lige forfra ser snittet fladt ud; langt oppefra forsvinder snittet.
 - **Bevægelse**
   - Kuglelejers bur løber med cirka 40 % af akslens fart (`drejBur`).
   - Dele med kile står stille; kun det, der ikke er rundt, drejer. Ligger hele tandhjulet i et snit med de generelle snitflader (uden kile), kan det godt dreje: snitfladen følger med.
