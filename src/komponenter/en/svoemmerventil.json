@@ -1,0 +1,93 @@
+{
+  "slug": "float-valve",
+  "titel": "Float valve",
+  "beskrivelse": "Float valve for a refrigeration plant cut open: float housing, float with arm, float orifice and throttle valve – and how the float keeps the liquid level in the evaporator by letting more or less refrigerant in.",
+  "kilde": {
+    "model": "SV 3 with low-pressure function",
+    "udgave": "AI221686430747en-001101, 2021.11",
+    "maal": [
+      "The diameter of the float housing and its length from the balance pipe connections",
+      "The height of the balance pipe connections above and below the axis and their inside diameter",
+      "The diameter of the cover and the height of the throttle valve above the axis",
+      "The distance from the connections to the side of the valve block, the nipple and the pilot connection, and the diameters of the pilot connection"
+    ],
+    "antaget": [
+      "The inside is measured on the section for the low-pressure function, which has the same scale as the dimension sketch: the valve housing, the float orifice, the orifice needle, the float arm, the float, the throttle valve and the bores in the cover",
+      "The wall thickness of the housing and the cover, the flange and the corner radii are assumed; the bolts are shown as heads in the cover",
+      "The link between the float arm and the orifice needle is simplified to a short bar",
+      "The liquid level is shown slightly above the middle of the float, so that the orifice is slightly open"
+    ],
+    "stykliste": "The section and the parts list for the low-pressure function in the data sheet",
+    "bilag": []
+  },
+  "grupper": {
+    "Hus og tilslutninger": "Housing and connections",
+    "Svømmer og ventil": "Float and valve"
+  },
+  "dele": [
+    "Float housing",
+    "Float",
+    "Split pin",
+    "Float arm",
+    "Link",
+    "Pin in the arm bearing",
+    "Valve housing",
+    "O-rings",
+    "Float orifice",
+    "Throttle valve",
+    "Gaskets",
+    "Plug",
+    "Pilot connection",
+    "Orifice needle",
+    "Screws",
+    "Pin in the cover",
+    "Cover",
+    "Spring washer",
+    "Label and sign"
+  ],
+  "labels": {
+    "svv_hus": {
+      "navn": "Float housing",
+      "def": "The housing is connected to the evaporator or the liquid separator through the balance pipes, so that the liquid stands as high in the housing as in the plant. It is made of steel that withstands low temperatures."
+    },
+    "svv_studse": {
+      "navn": "Balance pipe connections",
+      "def": "The connection at the top is joined to the gas space and the connection at the bottom to the liquid space in the evaporator or separator. The liquid let in flows on out into the plant through the bottom one."
+    },
+    "svv_daeksel": {
+      "navn": "Cover",
+      "def": "The cast iron cover is bolted to the flange of the housing with a gasket. The valve housing, the throttle valve and the nipple for the liquid to be let in sit in the cover."
+    },
+    "svv_nippel": {
+      "navn": "Nipple and pilot connection",
+      "def": "This is where the refrigerant liquid comes in from the high-pressure side, for example from the receiver. Usually the valve is used as a pilot valve for a larger main valve, and then the control line is connected here."
+    },
+    "svv_drossel": {
+      "navn": "Throttle valve",
+      "def": "A manual throttle valve that can be connected in parallel or in series with the float orifice. The capacity can then be adjusted, or the valve can be operated by hand."
+    },
+    "svv_svoemmer": {
+      "navn": "Float",
+      "def": "A hollow ball of stainless steel that floats on the refrigerant liquid. If the liquid level falls, the float sinks and opens the orifice, so that more liquid flows in. If it rises, the orifice closes."
+    },
+    "svv_arm": {
+      "navn": "Float arm and link",
+      "def": "The arm turns about a pin at the valve housing and transmits the movement of the float to the orifice needle through a link."
+    },
+    "svv_ventilhus": {
+      "navn": "Valve housing",
+      "def": "The valve housing projects into the float housing from the cover. It holds the float orifice and the orifice needle and is sealed with O-rings."
+    },
+    "svv_dyse": {
+      "navn": "Float orifice and orifice needle",
+      "def": "The orifice needle closes the small float orifice more or less. Through the orifice the pressure falls from the high-pressure side to the evaporating pressure, and part of the liquid immediately boils to vapour."
+    },
+    "koelemiddel": {
+      "def": "The refrigerant evaporates in the evaporator and condenses in the condenser. The float valve lets liquid in from the high-pressure side, so that the evaporator always has the right amount of liquid."
+    },
+    "svv_niveau": {
+      "navn": "Liquid level",
+      "def": "The valve keeps the liquid level in the evaporator or separator fairly constant. The band the level moves within, from fully closed to fully open, is the P band of the valve; it is only a little over three centimetres."
+    }
+  }
+}

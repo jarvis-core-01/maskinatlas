@@ -258,6 +258,11 @@ export function halvblok(
     trin: number;
     /** Omridset, hvis det ikke er et rektangel: laveste og højeste y ved x. Gitteret lægges ind på det, så kanten bliver ret. */
     omrids?: (x: number) => [number, number];
+    /**
+     * Bagsidens dybde ved (x, y), hvis bagsiden ikke er flad: fx √(R² − y²) for et rundt hus om x-aksen, så huset er rundt
+     * set udefra. Højst tykkelse; 0 betyder intet materiale.
+     */
+    bag?: (x: number, y: number) => number;
   },
   mat: THREE.Material,
 ) {
@@ -268,10 +273,12 @@ export function halvblok(
   const ny = Math.round((y1 - y0) / o.trin) + 1;
   const hx = (x1 - x0) / (nx - 1);
   const hy = (y1 - y0) / (ny - 1);
-  const d = (x: number, y: number) => Math.min(o.tykkelse, Math.max(0, o.dybde(x, y)));
+  const b = (x: number, y: number) => (o.bag ? Math.min(o.tykkelse, Math.max(0, o.bag(x, y))) : o.tykkelse);
+  const d = (x: number, y: number) => Math.min(b(x, y), Math.max(0, o.dybde(x, y)));
   const top: number[] = [];
   const bag: number[] = [];
   const væk: boolean[] = [];
+  const rand: boolean[] = []; // intet materiale i hele dybden (randen af en buet bagside)
   // Med et omrids strækkes hver søjle i gitteret mellem omridsets bund og top i stedet for y0 og y1
   const yAt = (x: number, j: number) => {
     if (!o.omrids) return y0 + j * hy;
@@ -284,8 +291,10 @@ export function halvblok(
       const y = yAt(x, j);
       const dd = d(x, y);
       top.push(x, y, -dd);
-      bag.push(x, y, -o.tykkelse);
-      væk.push(dd >= o.tykkelse);
+      const bb = b(x, y);
+      bag.push(x, y, -bb);
+      væk.push(dd >= bb);
+      rand.push(bb <= 0);
     }
   }
   const iTop: number[] = [];
@@ -294,9 +303,11 @@ export function halvblok(
     for (let j = 0; j < ny - 1; j++) {
       const a = i * ny + j;
       const b = (i + 1) * ny + j;
-      const hjørner = [væk[a], væk[b], væk[a + 1], væk[b + 1]];
-      if (!hjørner.every(Boolean)) iTop.push(a, b, a + 1, b, b + 1, a + 1);
-      if (!hjørner.some(Boolean)) iBag.push(a, a + 1, b, b, a + 1, b + 1);
+      const hjørner = [a, b, a + 1, b + 1];
+      if (!hjørner.every((k) => væk[k])) iTop.push(a, b, a + 1, b, b + 1, a + 1);
+      // Bagsiden springes over ved huller, men ikke ved randen af en buet bagside (dybde 0), så randen er lukket
+      const hul = hjørner.some((k) => væk[k] && !rand[k]);
+      if (!hul && !hjørner.every((k) => rand[k])) iBag.push(a, a + 1, b, b, a + 1, b + 1);
     }
   }
   for (const [pos, idx] of [[top, iTop], [bag, iBag]] as const) {
@@ -312,7 +323,7 @@ export function halvblok(
     const ix: number[] = [];
     for (let k = 0; k < n; k++) {
       const [x, y] = punkt(k);
-      p.push(x, y, -o.tykkelse, x, y, -d(x, y));
+      p.push(x, y, -b(x, y), x, y, -d(x, y));
       if (k) ix.push(2 * k - 2, 2 * k, 2 * k - 1, 2 * k, 2 * k + 1, 2 * k - 1);
     }
     const g = new T.BufferGeometry();
