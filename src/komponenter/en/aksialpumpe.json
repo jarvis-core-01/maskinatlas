@@ -1,0 +1,118 @@
+{
+  "slug": "axial-flow-pump",
+  "titel": "Axial flow pump",
+  "beskrivelse": "Submersible propeller pump that hangs in a vertical steel tube. A propeller with four blades pushes the water up along the shaft; guide vanes above the propeller straighten out the swirl, and the water rises further past the motor and cools it. The pump gives a lot of water at low head and is used for drainage and irrigation, stormwater, raw and clean water in waterworks, cooling water in power stations, water intake for industry and against flooding.",
+  "kilde": {
+    "titel": "Amacan P, submersible axial propeller pumps (type series booklet)",
+    "udgiver": "KSB (copy at Motralec)",
+    "model": "Amacan PA4 800-540/100 6 in steel tube",
+    "udgave": "Section 0W 380 600-00 and dimension table 0W 380 856-00",
+    "maal": [
+      "From the dimension table: the heights to the seat, to the top of the diffuser casing, to the motor cover, to the bracket and to the cables and the distance of the cables from the axis",
+      "The diameter of the diffuser casing, the bell, the motor and the cables and the diameter of the propeller",
+      "The steel tube: diameter, wall thickness, the diameter and height of the lower tube and the cone with its slope",
+      "From the description: four blades, two mechanical seals in tandem with an oil chamber, bearings lubricated for life and the materials",
+      "The parts in the section with the parts list: bell, propeller with nut, wear ring, diffuser casing, O-ring, bearing housing, bearings, seals, motor with rotor, shaft, cover, cable entries and bracket"
+    ],
+    "antaget": [
+      "The internal dimensions of the parts are measured on the section, which is not dimensioned; it fits this size within a few percent",
+      "The number of guide vanes and their shape, the angles and thickness of the blades",
+      "The size of the bearings, the shape of the seals and the position of the cable entries and the bracket behind the section plane",
+      "The motor windings are only shown as end windings; the slots in the laminations are not drawn"
+    ],
+    "stykliste": "The parts list with the section in the type series booklet",
+    "bilag": []
+  },
+  "grupper": {
+    "Pumpe": "Pump",
+    "Motor": "Motor"
+  },
+  "dele": [
+    "Inlet bell",
+    "Propeller",
+    "Propeller nut",
+    "Wear ring",
+    "Diffuser casing with guide vanes",
+    "O-ring against the tube",
+    "Bearing housing",
+    "Ball bearings at the bottom",
+    "Roller bearing at the top",
+    "Mechanical seals",
+    "Motor housing with stator and windings",
+    "Rotor",
+    "Shaft",
+    "Connection chamber with cover",
+    "Cable entries and cables",
+    "Bracket"
+  ],
+  "labels": {
+    "ap_klokke": {
+      "navn": "Inlet bell",
+      "def": "The bell leads the water evenly into the propeller from below, so the flow does not separate at the edge and form vortices."
+    },
+    "ap_propel": {
+      "navn": "Propeller",
+      "def": "The propeller has four blades of aluminium bronze (as standard) on a hub that sits on the shaft with a key and is held by a nut. The blades are set at an angle like a screw and push the water up along the shaft."
+    },
+    "ap_slidring": {
+      "navn": "Wear ring",
+      "def": "A stainless steel ring round the propeller. The gap between the blade tips and the ring must be small, otherwise water flows back and the output drops. The ring can be replaced when it is worn."
+    },
+    "ap_ledehus": {
+      "navn": "Diffuser casing with guide vanes",
+      "def": "Above the propeller sit guide vanes that straighten out the swirl of the water, so it turns into pressure instead of being lost. The casing also carries the motor."
+    },
+    "ap_oring": {
+      "navn": "O-ring against the tube",
+      "def": "The pump rests on the cone in the tube by its own weight and centres itself; it is not bolted down. The O-ring seals, so the water above the pump does not run down again."
+    },
+    "ap_ror": {
+      "navn": "Steel tube",
+      "def": "The tube belongs to the installation. The pump is lowered into it by the bracket and can be lifted out again for inspection."
+    },
+    "ap_taetning": {
+      "navn": "Mechanical seals",
+      "def": "Two mechanical seals sit one after the other on the shaft. Between them is an oil chamber that lubricates and cools the seals. A float switch in a leakage chamber signals if liquid gets in."
+    },
+    "ap_leje": {
+      "navn": "Bearings",
+      "def": "At the bottom, ball bearings take the thrust of the propeller along the shaft and the forces across it; at the top a roller bearing guides the shaft. The bearings are lubricated for life, and temperature sensors monitor them."
+    },
+    "ap_motor": {
+      "navn": "Motor",
+      "def": "A three-phase induction motor in a sealed housing. The stator with the windings sits in the housing, and the water flowing up past it cools it. A moisture sensor in the motor space signals if water gets in."
+    },
+    "ap_rotor": {
+      "navn": "Rotor",
+      "def": "The rotor sits on the same shaft as the propeller (monobloc), so the motor drives the propeller directly without a coupling or gear."
+    },
+    "ap_aksel": {
+      "navn": "Shaft",
+      "def": "The stainless steel shaft runs from the propeller through the seals and the bearings up through the rotor."
+    },
+    "ap_kammer": {
+      "navn": "Connection chamber",
+      "def": "At the top sit the terminals where the cables are connected to the windings, under a sealed cover."
+    },
+    "ap_kabel": {
+      "navn": "Cable entries",
+      "def": "The cables enter tightly through the cover. They hang up through the tube to the top, where they are led out."
+    },
+    "ap_bojle": {
+      "navn": "Bracket",
+      "def": "The pump hangs in the bracket when it is lowered into the tube or lifted out."
+    },
+    "ap_sug": {
+      "navn": "Suction side",
+      "def": "Below the pump the water stands in the sump. It must cover the bell by a certain height, otherwise the propeller draws in air and vortices."
+    },
+    "ap_tryk": {
+      "navn": "Discharge side",
+      "def": "Above the pump the water stands in the tube. The pressure difference between the discharge side and the suction side is the head of the pump."
+    },
+    "ap_strom": {
+      "navn": "Flow",
+      "def": "The water enters from below through the bell. The propeller gives it pressure and a swirl that the guide vanes straighten out. Above the pump the water rises up through the tube past the motor to the outlet."
+    }
+  }
+}
