@@ -1,4 +1,6 @@
 ---
 import FagOversigt from '../../views/FagOversigt.astro';
+import AppFag from '../../views/AppFag.astro';
+import { APP } from '../../data/app';
 ---
-<FagOversigt sprog="da" />
+{APP ? <AppFag sprog="da" /> : <FagOversigt sprog="da" />}

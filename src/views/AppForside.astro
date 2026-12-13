@@ -95,6 +95,7 @@ const pil = 'M9 5l7 7-7 7';
 
 <script>
   import katex from 'katex';
+  import { bedste, esc, norm, raekke } from '../lib/appSoeg';
   type Formel = [string, string, string, string, string, string];
   type Begreb = [string, string, string, string];
   type Andet = [string, string, string];
@@ -104,34 +105,9 @@ const pil = 'M9 5l7 7-7 7';
   const form = felt.closest('form')!;
   const resultater = document.getElementById('resultater')!;
   const hjem = document.getElementById('hjem')!;
-  const TEGN: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => TEGN[c]);
-  const PIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>';
-  // Små bogstaver, uden accenter og med _ som mellemrum, så "delta t" finder Delta_T og "ae" ikke behøves.
-  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/_/g, ' ');
   const fIndeks = formler.map((f) => ({ f, navn: norm(f[1]), resten: norm(`${f[3]} ${f[4]}`) }));
   const bIndeks = begreber.map((b) => ({ b, navn: norm(b[0]), resten: norm(`${b[1]} ${b[3]}`) }));
-  const aIndeks = andet.map((a) => ({ a, navn: norm(a[0]) }));
-  const ordStart = (tekst: string, ord: string) => tekst.startsWith(ord) || tekst.includes(` ${ord}`) || tekst.includes(`(${ord}`);
-
-  // Point: hele søgningen først i navnet, så ord, der starter et ord i navnet, så ord et sted i navnet, så resten.
-  // Alle ord skal findes et sted.
-  function point(navn: string, resten: string, q: string, ord: string[]): number {
-    let p = 0;
-    if (navn === q) p += 200;
-    else if (navn.startsWith(q)) p += 120;
-    else if (navn.includes(q)) p += 60;
-    for (const o of ord) {
-      if (ordStart(navn, o)) p += 20;
-      else if (navn.includes(o)) p += 10;
-      else if (ordStart(resten, o)) p += 4;
-      else if (resten.includes(o)) p += 2;
-      else return 0;
-    }
-    return p;
-  }
-  const raekke = (href: string, titel: string, under: string, ekstra = '') =>
-    `<li><a class="app-raekke" href="${esc(href)}"><span>${esc(titel)}<small>${esc(under)}</small>${ekstra}</span>${PIL}</a></li>`;
+  const aIndeks = andet.map((a) => ({ a, navn: norm(a[0]), resten: '' }));
   const texCache = new Map<string, string>();
   const tex = (f: Formel) => {
     let html = texCache.get(f[0]);
@@ -147,7 +123,7 @@ const pil = 'M9 5l7 7-7 7';
   };
 
   function soeg() {
-    const q = norm(felt.value.trim());
+    const q = norm(felt.value).trim();
     form.classList.toggle('har-tekst', felt.value.length > 0);
     try { sessionStorage.setItem('soeg', felt.value); } catch {}
     if (!q) {
@@ -155,16 +131,13 @@ const pil = 'M9 5l7 7-7 7';
       hjem.hidden = false;
       return;
     }
-    const ord = q.split(/\s+/);
-    const f = fIndeks.map((x) => ({ x, p: point(x.navn, x.resten, q, ord) })).filter((x) => x.p > 0)
-      .sort((a, b) => b.p - a.p || a.x.navn.length - b.x.navn.length).slice(0, 60);
-    const b = bIndeks.map((x) => ({ x, p: point(x.navn, x.resten, q, ord) })).filter((x) => x.p > 0)
-      .sort((a, b) => b.p - a.p || a.x.navn.length - b.x.navn.length).slice(0, 30);
-    const a = aIndeks.map((x) => ({ x, p: point(x.navn, '', q, ord) })).filter((x) => x.p > 0).sort((a, b) => b.p - a.p).slice(0, 10);
+    const f = bedste(fIndeks, q, 60);
+    const b = bedste(bIndeks, q, 30);
+    const a = bedste(aIndeks, q, 10);
     let html = '';
-    if (f.length) html += `<h2 class="label">${f.length === 60 ? '60+' : f.length} ${T.formler}</h2><ul class="app-liste">${f.map(({ x }) => formelRaekke(x.f)).join('')}</ul>`;
-    if (b.length) html += `<h2 class="label">${T.begreber}</h2><ul class="app-liste">${b.map(({ x }) => raekke(x.b[2], x.b[0], x.b[1])).join('')}</ul>`;
-    if (a.length) html += `<h2 class="label">${T.andet}</h2><ul class="app-liste">${a.map(({ x }) => raekke(x.a[2], x.a[0], x.a[1])).join('')}</ul>`;
+    if (f.length) html += `<h2 class="label">${f.length === 60 ? '60+' : f.length} ${T.formler}</h2><ul class="app-liste">${f.map((x) => formelRaekke(x.f)).join('')}</ul>`;
+    if (b.length) html += `<h2 class="label">${T.begreber}</h2><ul class="app-liste">${b.map((x) => raekke(x.b[2], x.b[0], x.b[1])).join('')}</ul>`;
+    if (a.length) html += `<h2 class="label">${T.andet}</h2><ul class="app-liste">${a.map((x) => raekke(x.a[2], x.a[0], x.a[1])).join('')}</ul>`;
     const alt = `<p><a href="${esc(T.soegSti)}?q=${encodeURIComponent(felt.value.trim())}">${esc(T.alt)} →</a></p>`;
     resultater.innerHTML = html ? html + alt : `<p class="app-tom">${esc(T.ingen)} »${esc(felt.value.trim())}«.</p>${alt}`;
     resultater.hidden = false;

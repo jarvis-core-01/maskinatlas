@@ -802,3 +802,19 @@ body.skriver .app-faner { display: none; }
   .af-formel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
   .af-om > :first-child { margin-top: .4rem; }
 }
+/* Rækker, der foldes ud (begreberne i et fag, eksamensområderne i et fag). Pilen drejer, når rækken er åben. */
+.app-fold { border-bottom: 1px solid var(--line); scroll-margin-top: 4rem; }
+.app-fold > summary { display: flex; align-items: center; gap: .75rem; min-height: 3.5rem; padding: .55rem 0; color: var(--heading); cursor: pointer; list-style: none; }
+.app-fold > summary::-webkit-details-marker { display: none; }
+.app-fold > summary:active { background: var(--surface-2); }
+.app-fold > summary > span { flex: 1; min-width: 0; }
+.app-fold > summary small { display: block; color: var(--muted); font-size: .85rem; line-height: 1.35; }
+.app-fold > summary::after { content: ''; flex: none; width: .5rem; height: .5rem; margin: 0 .4rem .25rem 0; border-right: 1.8px solid var(--muted); border-bottom: 1.8px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
+.app-fold[open] > summary::after { margin-bottom: -.25rem; transform: rotate(-135deg); }
+.app-fold-indhold { margin: 0 0 1rem .15rem; padding: 0 0 0 .9rem; border-left: 2px solid var(--line-strong); }
+.app-fold-indhold > p:first-child { margin-top: 0; }
+.app-fold-indhold .lille { margin-top: .6rem; }
+.app-fold-indhold .app-raekke { min-height: 3rem; }
+.app-fold-indhold .app-liste:last-child li:last-child .app-raekke { border-bottom: 0; }
+.app-symbol { margin-left: .4rem; color: var(--muted); }
+.app-tom-raekke { color: var(--muted); }
