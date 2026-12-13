@@ -10,6 +10,7 @@ import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { UDENFOR_AFSNIT } from '../src/data/udenfor.mjs';
 
 const udgivelse = process.argv.includes('--udgivelse');
 const rod = path.resolve(import.meta.dirname, '..');
@@ -26,14 +27,8 @@ const MIN_SDK = 26; // Android 8
 // Android 15. Google Play kræver Android 16 (36) af nye apps fra 31. august 2026, så den skal hæves før Play.
 const MAAL_SDK = 35;
 
-// Afsnit, der ikke er med i appen. De åbner på maskinatlas.dk i browseren (se MainActivity.java). Navnene på begge
-// sprog står i AFSNIT i src/i18n/sprog.ts.
-const UDENFOR = [
-  'blog', 'skills', 'om', 'kontakt', 'vaerkstedet', 'app',
-  'en/blog', 'en/ai', 'en/about', 'en/contact', 'en/workshop', 'en/app',
-  // Cloudflares og søgemaskinernes filer
-  '_headers', '_redirects', 'robots.txt', 'sitemap.xml',
-];
+// Afsnit, der ikke er med i appen (src/data/udenfor.mjs), og Cloudflares og søgemaskinernes filer.
+const UDENFOR = [...UDENFOR_AFSNIT, '_headers', '_redirects', 'robots.txt', 'sitemap.xml'];
 
 const koer = (fil, args, ekstra = {}) => execFileSync(fil, args, { stdio: 'inherit', cwd: rod, ...ekstra });
 const trin = (tekst) => console.log(`\n== ${tekst}`);

@@ -38,7 +38,7 @@ const T = en
 const pil = 'M9 5l7 7-7 7';
 ---
 <Base title={SITENAVN[sprog]} andet={forside(en ? 'da' : 'en')}>
-  <script is:inline>
+  <script is:inline define:vars={{ daHjem: forside('da'), enHjem: forside('en') }}>
     // Appen åbner på sproget fra den side, man sidst så (Base.astro gemmer det). omdirigerer forhindrer, at
     // Base.astro gemmer denne sides sprog, mens den skifter, så de to forsider ikke sender hinanden frem og tilbage.
     (function () {
@@ -47,7 +47,7 @@ const pil = 'M9 5l7 7-7 7';
       var lang = document.documentElement.lang;
       if ((valgt === 'da' || valgt === 'en') && valgt !== lang) {
         window.omdirigerer = true;
-        location.replace(valgt === 'en' ? '/en/' : '/');
+        location.replace(valgt === 'en' ? enHjem : daHjem);
       }
     })();
   </script>

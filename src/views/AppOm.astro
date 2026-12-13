@@ -2,7 +2,7 @@
 // Om appen (kun i Android-appen, under Værktøjer): hvem der har lavet den, version, kildekode, licens og privatliv.
 // Links til sitet og GitHub åbner i browseren, for de sider er ikke med i appen.
 import Base from '../layouts/Base.astro';
-import { appVersion } from '../data/app';
+import { appVersion, WEB } from '../data/app';
 import { github, licens, licensEn, linkedin } from '../data/profil';
 import { SITENAVN, sti, type Sprog } from '../i18n/sprog';
 
@@ -46,9 +46,13 @@ const links = en
   </ul>
   <h2 class="label">{en ? 'Privacy' : 'Privatliv'}</h2>
   <p>
-    {en
-      ? 'The app asks for no permissions, counts nothing and sends nothing. It works without internet. Starred and recently used formulas are only kept on your phone.'
-      : 'Appen beder ikke om nogen tilladelser, tæller ingenting og sender ingenting. Den virker uden internet. Stjernemarkerede og senest brugte formler gemmes kun på din telefon.'}
+    {WEB
+      ? en
+        ? 'The web app fetches its pages from maskinatlas.dk and keeps them on your device, so it also works without internet. It counts nothing and uses no cookies. Starred and recently used formulas are only kept on your device.'
+        : 'Webappen henter sine sider fra maskinatlas.dk og gemmer dem på din enhed, så den også virker uden internet. Den tæller ingenting og bruger ingen cookies. Stjernemarkerede og senest brugte formler gemmes kun på din enhed.'
+      : en
+        ? 'The app asks for no permissions, counts nothing and sends nothing. It works without internet. Starred and recently used formulas are only kept on your phone.'
+        : 'Appen beder ikke om nogen tilladelser, tæller ingenting og sender ingenting. Den virker uden internet. Stjernemarkerede og senest brugte formler gemmes kun på din telefon.'}
   </p>
   <h2 class="label">{en ? 'Licence' : 'Licens'}</h2>
   <p>

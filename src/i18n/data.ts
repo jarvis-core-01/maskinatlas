@@ -17,7 +17,7 @@ import enFormler from '../data/en/formler.json';
 import enBegreber from '../data/en/begreber.json';
 import enFag from '../data/en/fag.json';
 import enStof from '../data/en/stof.json';
-import { sti, type Afsnit, type Sprog } from './sprog';
+import { BASE, sti, type Afsnit, type Sprog } from './sprog';
 import { APP } from '../data/app';
 
 /** Den engelske tekst til én komponent (src/komponenter/en/<id>.json). */
@@ -274,7 +274,8 @@ function byg(s: Sprog): Lok {
   // Noter under formlerne (content collections): engelsk titel ud fra den danske slug.
   const noteTitler = enFag.noter as Record<string, { slug: string; titel: string }>;
   const lokLink = (l: Link): Link => {
-    if (!en) return l;
+    // På dansk står adressen fra fag.ts, som den er (i webappen med /webapp foran).
+    if (!en) return BASE ? { ...l, href: BASE + l.href } : l;
     const v = VAERKTOEJ[l.href];
     if (v) return { href: sti(s, v.afsnit), titel: v.titel, type: 'Tool' };
     const komp = l.href.match(/^\/komponenter\/([^/]+)\/$/);
@@ -288,7 +289,8 @@ function byg(s: Sprog): Lok {
     return l;
   };
   const fag: Fag[] = daFag.map((f) => {
-    if (!en) return f;
+    // På dansk er fagene, som de står i fag.ts; i webappen får deres links /webapp foran (lokLink).
+    if (!en) return BASE ? { ...f, omraader: f.omraader.map((o) => (o.links ? { ...o, links: o.links.map(lokLink) } : o)) } : f;
     const e = efag[f.slug];
     const h = `fag.fag.${f.slug}`;
     const titler = liste(`${h}.omraader`, e?.omraader, f.omraader.length);

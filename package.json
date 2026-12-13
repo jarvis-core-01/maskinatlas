@@ -8,7 +8,9 @@
   "scripts": {
     "predev": "node scripts/pak-skills.mjs",
     "dev": "astro dev",
-    "build": "npm run tjek && node scripts/pak-skills.mjs && astro build && pagefind --site dist && node scripts/sitemap.mjs",
+    "build": "npm run tjek && node scripts/pak-skills.mjs && astro build && pagefind --site dist && node scripts/sitemap.mjs && node scripts/byg-webapp.mjs",
+    "webapp": "node scripts/byg-webapp.mjs",
+    "ikoner": "node scripts/lav-ikoner.mjs",
     "preview": "astro preview",
     "app": "node scripts/byg-app.mjs",
     "astro": "astro",

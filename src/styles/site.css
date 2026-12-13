@@ -825,3 +825,17 @@ body.app main.wide { max-width: none; padding: 0; }
 .atlas-maerke { flex: none; width: 1.55em; height: auto; color: var(--heading); }
 .brand { display: inline-flex; align-items: center; gap: .55em; }
 .app-top .atlas-maerke { width: 1.9rem; margin-right: .35rem; }
+/* iPhone (webappen med viewport-fit=cover, se WebappHoved.astro): plads til statuslinjen, hjemknappen og hakket.
+   env() er 0 i Android-appen og i browseren, så der ændrer det intet. */
+body.app {
+  --top-hoejde: calc(3.25rem + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+body.app.skriver { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.app-top { min-height: var(--top-hoejde); padding-top: calc(.25rem + env(safe-area-inset-top, 0px)); }
+.app-faner { padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.app-soeg { top: var(--top-hoejde); }
+.af-svar { top: calc(var(--top-hoejde) + .5rem); }
+.app-fold { scroll-margin-top: calc(var(--top-hoejde) + .75rem); }

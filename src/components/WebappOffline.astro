@@ -1,0 +1,75 @@
+---
+// Webappen uden internet (kun når WEB). Siden registrerer service workeren (BASE/sw.js, src/webapp/sw.js), som gemmer
+// det, man åbner, og viser det gemte, når der ikke er net. Er webappen føjet til hjemmeskærmen (eller har man trykket
+// "Hent alt" under Værktøjer), henter siden desuden alle filer på sit sprog i baggrunden, så hele appen virker uden net.
+// Listen over filerne og en kontrolsum for hver står i BASE/filer.json (scripts/byg-webapp.mjs); kun nye og ændrede
+// filer hentes. Hentningen fortsætter, hvor den slap, når man skifter side (localStorage "offline-filer").
+// Status står i localStorage "offline" ({ hentet, iAlt, version }) og vises under Værktøjer (AppVaerktoejer.astro).
+import { BASE } from '../i18n/sprog';
+---
+<script is:inline define:vars={{ base: BASE }}>
+  (function () {
+    if (!('serviceWorker' in navigator) || !('caches' in window)) return;
+    navigator.serviceWorker.register(base + '/sw.js', { scope: base + '/' }).catch(function () {});
+
+    var CACHE = 'maskinatlas-webapp';
+    var laes = function (n, std) { try { return JSON.parse(localStorage.getItem(n)) || std; } catch (e) { return std; } };
+    var gem = function (n, v) { try { localStorage.setItem(n, JSON.stringify(v)); } catch (e) {} };
+    var kendt = laes('offline-filer', {});
+    var koerer = false;
+
+    async function hent() {
+      if (koerer || navigator.onLine === false) return;
+      koerer = true;
+      try {
+        var svar = await fetch(base + '/filer.json', { cache: 'no-cache' });
+        if (!svar.ok) return;
+        var liste = await svar.json();
+        var sprog = document.documentElement.lang === 'en' ? 'en' : 'da';
+        var filer = Object.assign({}, liste.faelles, liste[sprog]);
+        var alle = Object.assign({}, liste.faelles, liste.da, liste.en);
+        var cache = await caches.open(CACHE);
+        // Det, der faktisk ligger på telefonen (systemet kan have ryddet op uden at sige det)
+        var gemte = {};
+        (await cache.keys()).forEach(function (r) { gemte[new URL(r.url).pathname] = true; });
+        var mangler = Object.keys(filer).filter(function (x) { return kendt[x] !== filer[x] || !gemte[x]; });
+        var iAlt = Object.keys(filer).length, hentet = iAlt - mangler.length, siden = 0, i = 0;
+        var status = function () {
+          gem('offline', { hentet: hentet, iAlt: iAlt, version: liste.version, sprog: sprog });
+          dispatchEvent(new CustomEvent('offline-status'));
+        };
+        status();
+        // Fire ad gangen; et netværk, der falder ud, giver bare et nyt forsøg næste gang appen åbnes
+        var arbejder = async function () {
+          while (i < mangler.length) {
+            var fil = mangler[i++];
+            try {
+              var r = await fetch(fil, { cache: 'no-cache' });
+              if (r.ok) { await cache.put(fil, r); kendt[fil] = filer[fil]; hentet++; }
+            } catch (e) {}
+            if (++siden >= 20) { siden = 0; gem('offline-filer', kendt); status(); }
+          }
+        };
+        await Promise.all([arbejder(), arbejder(), arbejder(), arbejder()]);
+        // Filer, der ikke længere findes i appen, fjernes først, når alt det nye er hentet, så en afbrudt opdatering
+        // ikke efterlader sider, hvis scripts er væk
+        if (hentet >= iAlt) for (var u in kendt) if (!(u in alle)) { await cache.delete(u); delete kendt[u]; }
+        gem('offline-filer', kendt);
+        status();
+      } catch (e) {
+      } finally {
+        koerer = false;
+      }
+    }
+    addEventListener('pagehide', function () { gem('offline-filer', kendt); });
+    window.maskinatlasHent = function () {
+      try { localStorage.setItem('offline-hent', '1'); } catch (e) {}
+      hent();
+    };
+
+    var installeret = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    var valgt = false;
+    try { valgt = localStorage.getItem('offline-hent') === '1'; } catch (e) {}
+    if (installeret || valgt) setTimeout(hent, 1500);
+  })();
+</script>
