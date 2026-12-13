@@ -1,0 +1,66 @@
+{
+  "slug": "uv-disinfection-unit",
+  "titel": "UV disinfection unit",
+  "beskrivelse": "Closed UV reactor in which the water flows past six UV lamps in quartz sleeves. Ultraviolet light around two hundred and fifty-four nanometres damages the genetic material of bacteria and viruses, so they cannot multiply. No chemicals are added.",
+  "kilde": {
+    "titel": "Environmental Technology Verification Report: UV Disinfection For Reuse Applications, Aquionics bersonInLine 4250 UV System",
+    "udgiver": "NSF International and U.S. EPA (ETV)",
+    "model": "bersonInLine 4250 with six medium-pressure lamps",
+    "udgave": "03/11/WQPC-SWP, September 2003",
+    "maal": [
+      "The inside diameter and length of the main pipe and the cross pipe with end plates and the same diameter",
+      "Six lamps in two staggered rows perpendicular to the flow with the spacing between neighbouring lamps, the length of the arc and the diameter and wall thickness of the quartz sleeves",
+      "The flanges: diameter, pitch circle and holes",
+      "Teflon wipers driven along the quartz sleeves by a motor with a lead screw, the UV sensor at the top lamp and the temperature sensor",
+      "The output of the lamps falls with time, and the power is turned up when it has fallen to seventy percent"
+    ],
+    "antaget": [
+      "Wall thicknesses, the thickness of the flanges and end plates and the diameter of the end plates",
+      "The inclination of the row is read from the drawing of the lamp positions; the outer dimensions of the lamps, the wiper plate and the position of the lead screw, the motor and the sensor",
+      "The hatch, the drains and vents and the insert that distributes the water at the inlet are not drawn"
+    ],
+    "stykliste": "The parts of the reactor in the description of the report and on the berson drawings of the reactor and the lamp positions",
+    "bilag": []
+  },
+  "grupper": {
+    "Reaktor": "Reactor"
+  },
+  "dele": [
+    "Reactor housing with cross pipe and end plates",
+    "Flanges",
+    "UV lamps",
+    "Quartz sleeves",
+    "Wipers with lead screw and motor",
+    "UV sensor and temperature sensor"
+  ],
+  "labels": {
+    "uv_hus": {
+      "navn": "Reactor housing",
+      "def": "A stainless steel pipe with flanges that the water flows straight through. A cross pipe of the same diameter carries the lamps, which pass through the end plates and are sealed there."
+    },
+    "uv_lampe": {
+      "navn": "UV lamps",
+      "def": "Medium-pressure mercury vapour lamps. They stand across the flow in two staggered rows, so all the water comes close past a lamp. The connections sit outside the end plates, so a lamp can be changed without emptying the reactor."
+    },
+    "uv_kvarts": {
+      "navn": "Quartz sleeves",
+      "def": "Each lamp sits in a tube of quartz glass that lets most of the UV light through and keeps the water away from the hot lamp."
+    },
+    "uv_visker": {
+      "navn": "Wipers",
+      "def": "Teflon rings run back and forth along the quartz sleeves and wipe off deposits, so the light is not dimmed. A motor drives them with a lead screw."
+    },
+    "uv_foeler": {
+      "navn": "UV sensor",
+      "def": "The sensor measures the light intensity from the top lamp, so the panel can show when the lamps age, the quartz sleeves get dirty or the water is cloudy. A temperature sensor next to it signals if the housing gets too hot."
+    },
+    "uv_strom": {
+      "navn": "Flow",
+      "def": "The water flows across the lamps. The longer it is close to a lamp, the larger the UV dose it gets."
+    },
+    "uv_dosis": {
+      "navn": "UV dose",
+      "def": "The dose is the light intensity times the time the water is in the light. It falls when the water is cloudy, the quartz sleeves are dirty or the lamps age; that is why the lamp power is turned up when the intensity has fallen to seventy percent."
+    }
+  }
+}
