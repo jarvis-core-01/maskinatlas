@@ -34,6 +34,12 @@ Fordeling: C: 16, C/B: 5, B/C: 4, B: 69, A/B: 23, A: 11 (i alt 128).
 
 Galleriet køres igen efter hver bølge, og denne fil bygges igen af dets målinger, så det kan ses, hvad der er tilbage.
 
+## Status 2026-12-13
+
+- Grundlaget: laget "Strøm og felt" (838bfe3) og labels uden for figuren (f8ded54) er på plads; galleriet melder nu `trangt` i stedet for `loeftet`. Kuglelejets bur og forslagene til tjek.ts er ikke lavet endnu.
+- De syv C-modeller med prioritet A er lavet om efter kvalitetsbarren og har bestået galleriet og begge reviews: flowmåler (11b2758), centrifugalpumpe (1c67f82), kontraventil (f1db01d), trykbegrænsningsventil (fbe7e78), aksialstempelpumpe (4c6e25d), strømventil (f9772b9) og spjældventil (a588190). Tabellen herunder viser stadig deres gamle karakter.
+- Ny hjælper `halvblok` i `dele.ts` til huse med kanaler på tværs, skrå boringer og støbte kanaler (bruges af aksialstempelpumpen og strømventilen).
+
 ## Pr. model (dårligste først, inden for karakter efter komponentplanens prioritet)
 
 | Model | Karakter | Prio | Fag | Set på billederne | Målt af galleriet |
