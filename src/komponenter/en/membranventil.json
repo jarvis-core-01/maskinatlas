@@ -1,0 +1,85 @@
+{
+  "slug": "diaphragm-valve",
+  "titel": "Diaphragm valve",
+  "beskrivelse": "Weir-type diaphragm valve cut open: a rubber diaphragm is pressed down onto a weir in the bore of the body and closes. The medium only touches the body and the diaphragm, so the spindle, compressor and bonnet are separated from the fluid.",
+  "kilde": {
+    "model": "DIAVAL W DN 50 flanges PN 10",
+    "udgave": "DS09-W, Ed. 20/12",
+    "maal": [
+      "The face-to-face length to row seven of the EN standard",
+      "The height from the axis of the bore to the top, open and closed, and thus the stroke",
+      "The side of the bonnet and its height above the body flange, open and closed, and the holes for the studs",
+      "The diameter of the handwheel",
+      "The spare diaphragm: hole spacing, holes, thickness and centre stud",
+      "The diameter, thickness, raised face, bolt circle and bolt holes of the flanges",
+      "The parts list: body, diaphragm, compressor, bonnet, spindle, handwheel, pin, studs, nuts, thrust washer and compressor pin"
+    ],
+    "antaget": [
+      "The rest of the inside is measured on the section, which is not to scale, scaled so that the height from the axis to the top fits: the bore, the weir, the thickness of the body flange, the shape of the bonnet, the compressor and the spindle",
+      "The spindle is held in the compressor by the pin in a groove, so it can turn while the compressor stands still",
+      "The diaphragm is drawn as a round dish that follows the compressor; the real diaphragm seals against the whole weir",
+      "The handwheel is drawn with four spokes; the spindle thread is not shown",
+      "The studs in the cut-away front are not shown"
+    ],
+    "stykliste": "The parts list in the data sheet",
+    "bilag": []
+  },
+  "grupper": {
+    "Hus": "Body",
+    "Lukkeelement": "Closing element"
+  },
+  "dele": [
+    "Body",
+    "Diaphragm",
+    "Compressor",
+    "Bonnet",
+    "Spindle",
+    "Handwheel",
+    "Handwheel dowel pin",
+    "Studs",
+    "Nuts",
+    "Thrust washer",
+    "Compressor pin"
+  ],
+  "labels": {
+    "mv_hus": {
+      "navn": "Body with flanges",
+      "def": "The cast iron or ductile iron body has flanges at both ends. It can be lined with rubber or plastic, so it withstands acids, alkalis and sludge."
+    },
+    "mv_sadel": {
+      "navn": "Weir",
+      "def": "A transverse ridge in the bottom of the bore. The medium flows up over the weir and down on the other side; the valve closes when the diaphragm is pressed down onto it."
+    },
+    "mv_overdel": {
+      "navn": "Bonnet",
+      "def": "The bonnet is bolted to the body and clamps the edge of the diaphragm. It guides the spindle and the compressor and is separated from the medium by the diaphragm."
+    },
+    "mv_tappe": {
+      "navn": "Studs and nuts",
+      "def": "Four studs pass through the body flange, the diaphragm and the bonnet. The nuts are tightened evenly, so the diaphragm seals against the body all the way round."
+    },
+    "mv_membran": {
+      "navn": "Diaphragm",
+      "def": "A rubber diaphragm, possibly with a PTFE face towards the medium. It seals both against the weir and to the surroundings, so the valve has no stuffing box. It is a wearing part."
+    },
+    "mv_tryk": {
+      "navn": "Compressor",
+      "def": "The compressor presses the diaphragm down onto the weir and lifts it again, because the centre stud of the diaphragm is screwed into it. The spindle turns against a nylon thrust washer and is held by a pin, so the compressor does not turn with it."
+    },
+    "mv_spindel": {
+      "navn": "Spindle",
+      "def": "The spindle is threaded and goes up through the bonnet. It is fixed in the handwheel, so the handwheel rises when the valve opens; this shows how open it is."
+    },
+    "mv_haandhjul": {
+      "navn": "Handwheel",
+      "def": "The handwheel is fixed to the spindle with a pin. The valve closes when the wheel is turned clockwise."
+    },
+    "kv": {
+      "def": "The flow of water that runs through the fully open valve at a pressure drop of one bar. The data sheet gives Kv for each size; the valve can also throttle, because the flow falls evenly as the diaphragm is lowered."
+    },
+    "mv_slam": {
+      "navn": "Smooth bore without a seat",
+      "def": "The bore has no pockets or gaps where sludge and solids can settle, and the diaphragm seals directly against the weir without an actual valve seat. That is why the valve is used for sludge and chemicals in treatment plants."
+    }
+  }
+}
