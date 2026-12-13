@@ -6,6 +6,8 @@ export const LAG = {
   dele: 'Dele',
   tryk: 'Tryk og flow',
   effekt: 'Effekt og tab',
+  /** Elektriske komponenter: hvor strømmen løber, og hvor magnetfeltet går. Vises kun, når modellen har labels i laget. */
+  strom: 'Strøm og felt',
 } as const;
 export type Lag = keyof typeof LAG;
 

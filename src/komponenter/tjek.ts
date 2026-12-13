@@ -175,6 +175,10 @@ export function tjekKomponent(k: Komponent): string[] {
     for (const lag of Object.keys(model.lagObjekter ?? {})) {
       if (!(lag in LAG)) fejl.push(`lagObjekter har ukendt lag "${lag}"`);
     }
+    // Laget "strom" har kun knap, når der er labels i det (KomponentSide.astro); ellers kan strømmen aldrig ses.
+    if (model.lagObjekter?.strom?.length && !k.labels.some((l) => l.lag === 'strom')) {
+      fejl.push('lagObjekter.strom kræver mindst ét label i laget "strom", ellers får siden ingen knap til strøm og felt');
+    }
     // Tilslutninger: flangerne skal ligge på modellen og pege ud af den
     const tilslutninger = Object.entries(model.tilslutninger ?? {});
     if (tilslutninger.length && !(model.enhedPrMm && model.enhedPrMm > 0)) fejl.push('modellen har tilslutninger, men ingen enhedPrMm (skalaen)');

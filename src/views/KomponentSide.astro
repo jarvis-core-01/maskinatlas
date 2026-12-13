@@ -17,7 +17,7 @@ const { sprog, id } = Astro.props;
 const en = sprog === 'en';
 const d = data(sprog);
 const k = d.komponentById.get(id)!;
-const LAG_EN: Record<Lag, string> = { dele: 'Parts', tryk: 'Pressure and flow', effekt: 'Power and losses' };
+const LAG_EN: Record<Lag, string> = { dele: 'Parts', tryk: 'Pressure and flow', effekt: 'Power and losses', strom: 'Current and field' };
 const lagNavn = (l: Lag) => (en ? LAG_EN[l] : LAG[l]);
 
 const labels: VistLabel[] = visteLabels(k.id, k.labels, k.formelLabels, d);
@@ -48,7 +48,8 @@ const kk = k.kilde;
 const formelOmr = k.formler ? d.omraader.find((o) => `/formler/${o.id}/` === k.formler) : undefined;
 if (k.formler && !formelOmr) throw new Error(`${k.id}: ukendt formelside ${k.formler}`);
 const formlerHref = formelOmr ? d.omraadeHref(formelOmr.id) : undefined;
-const lag = Object.keys(LAG) as Lag[];
+// Laget "strom" har kun knap på de elektriske komponenter, der bruger det (har labels i det).
+const lag = (Object.keys(LAG) as Lag[]).filter((l) => l !== 'strom' || labels.some((x) => x.lag === 'strom'));
 // Grupperne i laget "dele" i den rækkefølge, de første gang optræder (se Label.gruppe i typer.ts).
 const grupper = [...new Set(labels.flatMap((l) => (l.lag === 'dele' && l.gruppe ? [l.gruppe] : [])))];
 // Teksten under modellen: de samme forklaringer som panelet viser ved klik, men skrevet ud i HTML'en, så de kan

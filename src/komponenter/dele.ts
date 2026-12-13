@@ -27,7 +27,7 @@ export function materialer(T: typeof THREE, snit: { x?: THREE.Plane[]; z?: THREE
     ramme: std(0x434955, { roughness: 0.5 }),
     viser: std(0xd2453b),
     olie: std(0x2f6fe0, { roughness: 0.4, transparent: true, opacity: 0.85 }),
-    gummi: std(0x232528, { roughness: 0.9, clippingPlanes: z }),
+    gummi: std(0x32363c, { roughness: 0.9, clippingPlanes: z }), // næsten sort, men lys nok til at kunne ses mod den mørke baggrund
     kul: std(0x5b616c, { roughness: 0.75, clippingPlanes: z }),
     keramik: std(0xeeeeea, { roughness: 0.3, clippingPlanes: z }),
     fjeder: std(0x8c96a3, { metalness: 0.7, roughness: 0.3, clippingPlanes: z }),
@@ -35,6 +35,8 @@ export function materialer(T: typeof THREE, snit: { x?: THREE.Plane[]; z?: THREE
     pakning: std(0x55604f, { roughness: 0.95, clippingPlanes: z }),
     alu: std(0xaebac8, { roughness: 0.5, metalness: 0.15, clippingPlanes: z }),
     plast: std(0xf0eee4, { roughness: 0.8, clippingPlanes: z }),
+    kobber: std(0xc0773f, { metalness: 0.6, roughness: 0.4, clippingPlanes: z }), // viklinger og ledere
+    jern: std(0x707985, { metalness: 0.55, roughness: 0.45, clippingPlanes: z }), // elektroblik, polsko og åg
   };
 }
 export type Materialer = ReturnType<typeof materialer>;
@@ -462,3 +464,101 @@ export function strømbånd(
 
 /** Farverne til strømbånd: lavt tryk → højt tryk. */
 export const TRYKFARVER = { lav: 0x2f6fe0, midt: 0x22a6a0, høj: 0xe0a52b } as const;
+
+/**
+ * Farverne i laget "strom" (Strøm og felt). De må ikke forveksles med trykfarverne: strømmen er citrongul, feltet violet.
+ */
+export const STRØMFARVER = { strøm: 0xffe14d, felt: 0xb07cff } as const;
+
+/**
+ * Fælles for elstrøm og feltlinjer: en tynd, lysende linje langs hver kurve og små figurer, der vandrer langs den.
+ * styrke i opdater(t, styrke) er mellem −1 og 1: fortegnet er retningen (vekselstrøm skifter), størrelsen lysstyrken.
+ */
+function linjeMedFigurer(
+  T: typeof THREE,
+  kurver: [number, number, number][][],
+  lukket: boolean,
+  farve: number,
+  figur: THREE.BufferGeometry,
+  figurFarve: number,
+  o: { radius?: number; fart?: number; afstand?: number; opacitet?: number },
+) {
+  const gruppe = new T.Group();
+  const radius = o.radius ?? 0.02;
+  const fart = o.fart ?? 0.25; // brøkdel af kurven pr. sekund ved fuld styrke
+  const linjeMat = new T.MeshBasicMaterial({ color: farve, transparent: true, opacity: o.opacitet ?? 0.6, depthWrite: false });
+  const figurMat = new T.MeshBasicMaterial({ color: figurFarve, transparent: true, opacity: 0.95, depthWrite: false });
+  const kurveObj = kurver.map((pk) => new T.CatmullRomCurve3(pk.map(([x, y, z]) => new T.Vector3(x, y, z)), lukket, 'catmullrom', 0.3));
+  const frø: { k: number; u0: number }[] = [];
+  kurveObj.forEach((kurve, k) => {
+    const længde = kurve.getLength();
+    const rør = new T.Mesh(new T.TubeGeometry(kurve, Math.max(24, Math.round(rørSegmenter(længde, radius))), radius, 8, lukket), linjeMat);
+    rør.userData.åben = true;
+    rør.renderOrder = 3;
+    gruppe.add(rør);
+    const n = Math.max(lukket ? 4 : 3, Math.round(længde / (o.afstand ?? radius * 14)));
+    for (let i = 0; i < n; i++) frø.push({ k, u0: i / n });
+  });
+  const figurer = new T.InstancedMesh(figur, figurMat, Math.max(1, frø.length));
+  figurer.renderOrder = 4;
+  figurer.frustumCulled = false;
+  gruppe.add(figurer);
+  const p = new T.Vector3();
+  const tan = new T.Vector3();
+  const op = new T.Vector3(0, 1, 0);
+  const q = new T.Quaternion();
+  const s = new T.Vector3(1, 1, 1);
+  const m4 = new T.Matrix4();
+  let sidst = 0;
+  let fase = 0;
+  function opdater(t: number, styrke = 1) {
+    const dt = Math.max(0, Math.min(0.1, t - sidst));
+    sidst = t;
+    fase = (fase + dt * fart * styrke) % 1;
+    const lys = Math.min(1, Math.abs(styrke));
+    linjeMat.opacity = (o.opacitet ?? 0.6) * (0.25 + 0.75 * lys);
+    figurMat.opacity = 0.95 * lys;
+    frø.forEach((f, i) => {
+      const u = (((f.u0 + fase) % 1) + 1) % 1;
+      const kurve = kurveObj[f.k];
+      kurve.getPoint(u, p);
+      kurve.getTangent(u, tan).normalize();
+      if (styrke < 0) tan.negate();
+      q.setFromUnitVectors(op, tan);
+      const k = lukket ? 1 : Math.min(1, Math.sin(u * Math.PI) * 4); // åbne ledere: figurerne dukker op og forsvinder i enderne
+      s.setScalar(k);
+      m4.compose(p, q, s);
+      figurer.setMatrixAt(i, m4);
+    });
+    figurer.instanceMatrix.needsUpdate = true;
+  }
+  opdater(0);
+  return { gruppe, opdater };
+}
+
+function rørSegmenter(længde: number, radius: number) {
+  return Math.min(400, længde / (radius * 2));
+}
+
+/**
+ * Strøm i en leder (laget "strom"): en citrongul linje langs lederens midte og lyse ladninger, der vandrer i strømmens
+ * retning. kurver er lister af [x, y, z] langs lederne, fra den ende, strømmen går ind (positiv styrke); en vikling eller
+ * en anden sluttet kreds tegnes med lukket: true (det første punkt gentages ikke). radius er
+ * linjens tykkelse; tegn den lidt foran snittet eller inde i en gennemsigtig leder, så den ses. Læg gruppen i
+ * lagObjekter.strom, og kald opdater(t, styrke) med styrke = strømmen i forhold til den største (−1 til 1).
+ */
+export function elstrøm(T: typeof THREE, kurver: [number, number, number][][], o: { radius?: number; fart?: number; afstand?: number; opacitet?: number; lukket?: boolean } = {}) {
+  const r = o.radius ?? 0.02;
+  return linjeMedFigurer(T, kurver, o.lukket ?? false, STRØMFARVER.strøm, new T.SphereGeometry(r * 1.9, 10, 8), 0xffffff, o);
+}
+
+/**
+ * Magnetfelt (laget "strom"): lukkede violette feltlinjer med pile i feltets retning. løkker er lister af [x, y, z]
+ * rundt om løkken (det første punkt gentages ikke). Feltlinjer er altid lukkede: de går gennem jernet og tilbage gennem
+ * luften eller kernen. Kald opdater(t, styrke) med feltets størrelse og retning (−1 til 1).
+ */
+export function feltlinjer(T: typeof THREE, løkker: [number, number, number][][], o: { radius?: number; fart?: number; afstand?: number; opacitet?: number } = {}) {
+  const r = o.radius ?? 0.015;
+  const pil = new T.ConeGeometry(r * 3.2, r * 9, 10);
+  return linjeMedFigurer(T, løkker, true, STRØMFARVER.felt, pil, 0xe2ccff, { fart: 0.08, afstand: r * 40, ...o });
+}

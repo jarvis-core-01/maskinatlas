@@ -87,6 +87,9 @@ Regler for koden:
 | `manometer(T, m, punkt, stud, front, str = 1)` | Manometer på et målepunkt. Returnerer `{ gruppe, midt }`; `midt` bruges som anker for p₁/p₂. Brug `str` > 1 på små modeller. |
 | `strømbånd(T, kurver, { start, midt?, slut?, midtVed?, radius?, fart?, antal?, opacitet? })` | Væsken som bånd langs kurver (lister af `[x, y, z]`). Returnerer `{ gruppe, opdater(t) }`. Læg gruppen i `lagObjekter.tryk`, så den følger laget "Tryk og flow". |
 | `TRYKFARVER` | `lav` (blå), `midt` (turkis), `høj` (guld). Sugeside starter `lav`, trykside slutter `høj`. |
+| `elstrøm(T, kurver, { radius?, fart?, afstand?, opacitet? })` | Strøm i ledere (laget `strom`): en citrongul linje langs hver leder og hvide ladninger, der vandrer i strømmens retning fra kurvens første punkt. Returnerer `{ gruppe, opdater(t, styrke) }`; `styrke` er −1 til 1 (fortegnet er retningen, vekselstrøm skifter fortegn). Læg gruppen i `lagObjekter.strom`. |
+| `feltlinjer(T, løkker, { radius?, fart?, afstand?, opacitet? })` | Magnetfelt (laget `strom`): lukkede violette løkker med pile i feltets retning. En feltlinje er altid lukket: gennem jernet og tilbage. Samme `opdater(t, styrke)`. |
+| `STRØMFARVER` | `strøm` (citrongul) og `felt` (violet), så strøm og felt ikke forveksles med trykfarverne. |
 
 Materialerne til de indre dele findes allerede: `gummi` (næsten sort), `kul` (mørkegrå), `keramik` (næsten hvid), `fjeder` (fjederstål), `bronze` (gylden), `pakning` (grågrøn), `alu` (blågrå) og `plast` (hvid). Mangler der et stof, så tilføj det i `materialer()` med en kommentar, så alle modeller bruger samme farve til samme stof.
 

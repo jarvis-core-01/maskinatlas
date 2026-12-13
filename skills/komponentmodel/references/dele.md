@@ -166,3 +166,5 @@ Brug de samme farver til de samme stoffer i alle modeller, så de kan genkendes 
 | Bronze (bøsninger) | Gyldenbrun. |
 | Aluminium (fx lejebøsninger i tandhjulspumper) | Blågrå. |
 | Plast (støtteelementer, bur) | Hvid. |
+| Kobber (viklinger, ledere, skinner) | Kobberbrun, let blank (`kobber`). |
+| Elektroblik og blødt jern (kerner, polsko, åg) | Mørk blågrå, let blank (`jern`). |

@@ -43,6 +43,7 @@ Tjekket kan ikke se, om en del *ligner* sig selv, eller om et mål er aflæst ri
    - Mål står kun som kommentarer i koden.
    - Kildeteksterne beskriver målene uden tal ("Akslens diameter og længde").
 4. **Væske og gas vises som strømbånd** (`strømbånd` i `dele.ts`). Farven går fra blå over turkis til guld efter trykket (`TRYKFARVER`). Det er sitets faste udtryk for væske og gas; brug ikke partikler.
+   **Strøm og magnetfelt vises i laget `strom`** ("Strøm og felt") med `elstrøm` (citrongule ledere med ladninger, der vandrer i strømmens retning) og `feltlinjer` (lukkede violette løkker med pile). En elektrisk komponent skal vise, hvor strømmen løber, og, hvor det er pointen, hvor feltet går. Laget får kun en knap, når modellen har mindst ét label i det.
 5. **Egne ord, intet kopieret.**
    - Ingen tekst, tegninger, fotos eller logoer fra producenter, lærebøger eller undervisere.
    - Mål er fakta og må bruges. Tegningen genskabes ud fra målene, den kopieres ikke.
@@ -177,7 +178,7 @@ Det vigtigste:
   - Hver antaget konstant står under overskriften `// Antaget`.
 - **Snit:** indre dele skal kunne ses. Brug clipping-planer, der skærer huset over, men ikke de dele, der skal ses hele.
 - **Labels**
-  - Lag `dele` bruges til delene, `tryk` til tryk, flow og løftehøjde, `effekt` til effekt, tab og virkningsgrad.
+  - Lag `dele` bruges til delene, `tryk` til tryk, flow og løftehøjde, `effekt` til effekt, tab og virkningsgrad, og `strom` til strøm, spænding og magnetfelt i elektriske komponenter.
   - Har modellen mange dele (fx en pumpe med ventil), så giv hvert dele-label en `gruppe` ("Akseltætning", "Ventilhus og kegle" …). Siden viser så én gruppe ad gangen. Hold hver gruppe på højst otte labels, så de ikke stables op over modellen. Enten har alle dele-labels en gruppe, eller ingen har.
   - Brug et `begreb` fra `src/data/studie/begreber.json`, når det passer (`grep '"id"' …`). Ellers skriver du selv `navn` og `def`.
   - Ret ikke begreber.json uden at spørge.
@@ -349,4 +350,4 @@ Stop preview-serveren:
   - *Labels i klump:* tolv tryk- og effektlabels oven på en lille pumpe (centrifugalpumpe), seks labels samme sted (trykleje, separator, vibrationsdæmper). Spred ankrene, og brug grupper.
   - *Strømbånd som lyn:* tynde, hurtige bånd, der går uden for huset (kontraventil, magnetventil). Båndene følger kanalerne og ligner en strøm.
   - *Egne materialer:* knap hver tredje model laver sine egne farver i stedet for `materialer()`, så stål, roterende dele og huse har forskellige farver fra model til model, og mørkegrå dele forsvinder mod baggrunden.
-  - *Elektriske komponenter* viser sjældent, hvor strømmen løber, eller hvor feltet går, selv om det er hele pointen (fejlstrømsafbryder, transformere, motorer, flowmåler). De få, der gør det, bruger trykfarverne eller tilfældige farver. Indtil siden har sit eget lag til strøm og felt, så vis strømvejen med `strømbånd` i en fast farve, der ikke er en af trykfarverne, og skriv i labelet, at det er strøm.
+  - *Elektriske komponenter* viste sjældent, hvor strømmen løber, eller hvor feltet går, selv om det er hele pointen (fejlstrømsafbryder, transformere, motorer, flowmåler). De få, der gjorde det, brugte trykfarverne eller tilfældige farver. Brug laget `strom` med `elstrøm` og `feltlinjer`, og flyt strøm, der ligger i laget `tryk`, derover, når modellen alligevel rettes.
