@@ -123,8 +123,8 @@
       "def": "Replaceable rings in the volute casing and in the seal housing facing the front and back of the impeller. The gap between ring and impeller is small, so only a little liquid flows back from the discharge side to the suction side. If the rings wear, the gap grows, the internal leakage rises and the efficiency falls."
     },
     "fastgoerelse": {
-      "navn": "Impeller key, washer and lock nut",
-      "def": "The key transmits the torque from the shaft to the impeller. The washer and the lock nut on the end of the shaft hold the impeller on the shaft."
+      "navn": "Impeller fastening",
+      "def": "The impeller key, the washer and the lock nut. The key transmits the torque from the shaft to the impeller. The washer and the lock nut on the end of the shaft hold the impeller on the shaft."
     },
     "afstandsring": {
       "navn": "Spacer ring",

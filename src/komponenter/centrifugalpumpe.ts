@@ -220,7 +220,7 @@ export const centrifugalpumpe: Komponent = {
     { id: 'sugestuds', lag: 'dele', gruppe: PUMPE, navn: 'Sugestuds', def: 'Indløbet. Væsken løber ind langs akslen og rammer pumpehjulets øje.' },
     { id: 'trykstuds', lag: 'dele', gruppe: PUMPE, navn: 'Trykstuds', def: 'Udløbet. Her forlader væsken spiralhuset med højere tryk. På denne pumpe sidder udløbet lodret over akslens centerlinje.' },
     { id: 'slidringe', lag: 'dele', gruppe: PUMPE, navn: 'Slidringe', def: 'Udskiftelige ringe i spiralhuset og i tætningshuset ud for pumpehjulets for- og bagkant. Spalten mellem ring og hjul er lille, så kun lidt væske løber tilbage fra tryksiden til sugesiden. Bliver ringene slidt, vokser spalten, den indre lækage stiger, og virkningsgraden falder.' },
-    { id: 'fastgoerelse', lag: 'dele', gruppe: PUMPE, navn: 'Pumpehjulskile, spændskive og låsemøtrik', def: 'Kilen overfører drejningsmomentet fra akslen til pumpehjulet. Spændskiven og låsemøtrikken på akselenden holder hjulet fast på akslen.' },
+    { id: 'fastgoerelse', lag: 'dele', gruppe: PUMPE, navn: 'Hjulets fastgørelse', def: 'Pumpehjulskilen, spændskiven og låsemøtrikken. ' +'Kilen overfører drejningsmomentet fra akslen til pumpehjulet. Spændskiven og låsemøtrikken på akselenden holder hjulet fast på akslen.' },
     { id: 'afstandsring', lag: 'dele', gruppe: TAETNING, navn: 'Afstandsring', def: 'Ring på akslen mellem pumpehjulet og akseltætningen. Den giver tætningen den rigtige plads på akslen, så fjederen trykker glideringen mod sædet med den rigtige kraft.' },
     { id: 'taetningshus', lag: 'dele', gruppe: TAETNING, navn: 'Tætningshus', def: 'Lukker spiralhuset bagud og danner kammeret, akseltætningen sidder i. En boring fører væske fra pumpen ind til tætningsfladerne, så de bliver kølet og skyllet. Tætningshuset trækkes ud bagud sammen med lejebuk, aksel, pumpehjul og tætning, uden at spiralhuset skal af rørene.' },
     {
@@ -569,7 +569,7 @@ export function bygPumpe(T: typeof THREE, o: { medVentil: boolean }): Model {
   const ankre: Record<string, THREE.Vector3> = {
     hjul: v(0, 0.4, -B2 / 2 - T_SKIVE / 2),
     spiralhus: v(-rUd(Math.PI) - VAEG, -0.05, -0.08),
-    sugestuds: v(0, R_SUG + RØR_V / 2, A_SUG - 0.05),
+    sugestuds: v(0, R_FL_SUG - 0.03, A_SUG - 0.02),
     trykstuds: v(0, (Y_RØR + H2) / 2, R_TRYK + RØR_V / 2),
     slidringe: v(0, 0.217, 0.155),
     fastgoerelse: v(0, mm(22), 0.07),
@@ -585,13 +585,16 @@ export function bygPumpe(T: typeof THREE, o: { medVentil: boolean }): Model {
     lejebuk: v(0, R_BUK - 0.015, -0.7),
     akselende: v(0, KILE_TOP, -F + mm(55)),
     fod: v(-FOD_X, -H1 + FOD_C, 0),
-    propper: lokal.localToWorld(primPunkt.clone().add(new T.Vector3(Math.cos(vPrim), Math.sin(vPrim), 0).multiplyScalar(mm(10)))),
+    // Udluftningsproppens inderste ende i spiralhusets væg: den ses indefra gennem snittet (ydersiden vender bort)
+    propper: lokal.localToWorld(primPunkt.clone().add(new T.Vector3(Math.cos(vPrim), Math.sin(vPrim), 0).multiplyScalar(-VAEG * 0.95))),
     p1: lokal.localToWorld(p1.midt.clone()),
     p2: lokal.localToWorld(p2.midt.clone()),
     ...ventil?.ankre,
-    flow: v(0, Y_RØR - 0.05, 0),
-    H: v(-0.5, -0.45, 0),
-    npsh: v(0, -R_SUG, A_SUG - 0.05),
+    // Tryk og effekt spredt ud til de steder, de handler om: flow og NPSH ved sugestudsen, løftehøjden på spiralhuset,
+    // den hydrauliske effekt ved trykflangen og akseleffekt og omdrejningstal ved akselenden
+    flow: v(0, R_SUG * 0.35, A_SUG - 0.03),
+    H: v(0, 0.6, -B + 0.02),
+    npsh: v(0, -R_SUG * 0.35, A_SUG - 0.12),
     kavitation: v(0, 0.2, 0.03),
     n: v(0, -R_AKSEL, -F + mm(30)),
     Paksel: v(0, -R_AKSEL, -F + mm(90)),
@@ -603,7 +606,8 @@ export function bygPumpe(T: typeof THREE, o: { medVentil: boolean }): Model {
     gruppe,
     ankre,
     lagObjekter: { tryk: [sug.gruppe, spiral.gruppe, ...(ventil ? [ventil.strøm.gruppe] : [])] },
-    kamera: { position: [0.7, 2.5, 5.9], mål: [-0.4, 0.95, 0] },
+    // Lidt oppefra og fra sugesiden: så ses ind i kvartsnittet, og ventilen ovenpå fylder mindre i højden
+    kamera: { position: [-0.2, 3.2, 4.4], mål: [-0.45, 0.55, 0] },
     opdater(t) {
       const vinkel = (OMEGA * t) % (2 * Math.PI);
       hjul.rotation.z = vinkel;
