@@ -1,0 +1,70 @@
+{
+  "slug": "planetary-gear",
+  "titel": "Planetary gear",
+  "beskrivelse": "Single-stage planetary gear cut open: the sun gear of the motor drives three planet gears that roll round inside a fixed ring gear. The planet gears sit on a carrier which is the output shaft, so it turns slowly with a large torque.",
+  "kilde": {
+    "model": "AM-32GPA with the ratio 25/6",
+    "udgave": "2020 Edition, p. 95",
+    "maal": [
+      "The diameter and length of the housing for one stage, the centring spigot and the threaded holes in the front",
+      "The diameter, length and flat of the output shaft",
+      "The module, pressure angle and number of teeth of the input gear and the diameter of the motor shaft",
+      "The number of teeth of the ring gear, calculated from the absolute ratios for one stage",
+      "The materials and the ball bearing at the output"
+    ],
+    "antaget": [
+      "The number of teeth and number of the planet gears: the numbers of teeth do not add up, so the gears are really profile shifted; here the centre distance is placed midway",
+      "The face width, the thickness of the adapter plate, the planet carrier with pins, the size of the bearing and the position of the parts in the housing",
+      "The teeth are straight (not helical) as in the data sheet, but drawn with straight flanks instead of involutes",
+      "The ring gear is drawn as teeth cut directly in the housing; in the data sheet it is a separate stainless steel part"
+    ],
+    "stykliste": "The gearbox characteristics in the data sheet: output shaft, main gear, ring gear, adapter plate and ball bearing, and the input gear",
+    "bilag": []
+  },
+  "grupper": {
+    "Tandhjul": "Gears",
+    "Hus og aksel": "Housing and shaft"
+  },
+  "dele": [
+    "Output shaft",
+    "Main gear",
+    "Ring gear",
+    "Adapter plate",
+    "Ball bearing at the output",
+    "Input gear"
+  ],
+  "labels": {
+    "pg_sol": {
+      "navn": "Sun gear",
+      "def": "The small gear in the middle sits on the motor shaft and drives the planet gears. With fewer teeth on the sun gear the ratio becomes larger."
+    },
+    "pg_planet": {
+      "navn": "Planet gears",
+      "def": "Three planet gears mesh with both the sun gear and the ring gear. They turn on their own pins and at the same time roll round inside the ring gear. With three gears the force is shared, and the shaft is not loaded unevenly."
+    },
+    "pg_ring": {
+      "navn": "Ring gear",
+      "def": "A gear with the teeth on the inside. It stands still in the housing, so the planet gears have to roll round in it."
+    },
+    "pg_baerer": {
+      "navn": "Planet carrier and output shaft",
+      "def": "The pins of the planet gears sit in the carrier, which is part of the output shaft. The carrier turns at the speed at which the planet gears roll round."
+    },
+    "pg_adapter": {
+      "navn": "Adapter plate",
+      "def": "The stainless steel plate on the motor side holds the gearbox on the motor and centres it, so the motor shaft with the sun gear goes straight in between the planet gears."
+    },
+    "pg_leje": {
+      "navn": "Ball bearing",
+      "def": "The ball bearing at the output takes the forces from what is mounted on the shaft."
+    },
+    "pg_udveksling": {
+      "navn": "Ratio",
+      "def": "With a fixed ring gear the ratio is one plus the number of teeth of the ring gear divided by that of the sun gear. The output shaft turns that many times slower than the motor, and the torque becomes correspondingly larger, minus the loss in the teeth."
+    },
+    "pg_virkningsgrad": {
+      "navn": "Efficiency",
+      "def": "The data sheet gives the efficiency for each number of stages. Each stage loses a little in the meshing of the teeth and in the bearings, so a gearbox with more stages has a lower efficiency."
+    }
+  }
+}
