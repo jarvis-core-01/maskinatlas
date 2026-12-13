@@ -40,6 +40,9 @@ export function materialer(T: typeof THREE, snit: { x?: THREE.Plane[]; z?: THREE
     jern: std(0x707985, { metalness: 0.55, roughness: 0.45, clippingPlanes: z }), // elektroblik, polsko og åg
     skum: std(0xd9b44a, { roughness: 0.95, metalness: 0, clippingPlanes: z }), // PUR-skum og anden skumisolering: okkergul og mat
     kappe: std(0x555b63, { roughness: 0.55, metalness: 0.05, clippingPlanes: z }), // kapperør af PE-HD og andre sorte plastkapper: mørkegrå, så formen kan ses mod baggrunden
+    uld: std(0xeadf9a, { roughness: 1, metalness: 0, clippingPlanes: z }), // mineraluld og glasuld: lys gul og mat (lysere end PUR-skum)
+    glas: std(0xd6eef5, { roughness: 0.08, metalness: 0, transparent: true, opacity: 0.22, depthWrite: false, clippingPlanes: z }), // glas: næsten klart, så det, der ligger bag, kan ses
+    absorber: std(0x22407f, { roughness: 0.55, metalness: 0.2, clippingPlanes: z }), // selektiv absorberflade i solfangere: mørkeblå og mat
   };
 }
 export type Materialer = ReturnType<typeof materialer>;

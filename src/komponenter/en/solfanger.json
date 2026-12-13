@@ -1,0 +1,91 @@
+{
+  "slug": "solar-collector",
+  "titel": "Solar collector",
+  "beskrivelse": "Flat plate solar collector with one corner cut away: under the glass a blue, selective absorber plate is welded onto a harp of copper tubes. The solar fluid flows into one header, through the absorber tubes and out of the other, while insulation and glass keep the heat in.",
+  "kilde": {
+    "model": "Green Planet Delta 2.0",
+    "udgave": "21COL1590OEM04/1, 31.07.2023",
+    "maal": [
+      "The length, width and height of the collector and the aperture",
+      "The aluminium frame and back sheet and the four copper pipe connections",
+      "The absorber: aluminium sheet welded onto copper tubes as a harp, the thickness of the sheet and the size, number and spacing of the absorber tubes",
+      "The size of the header tubes",
+      "The thickness of the glass and the prismatic surface on the inside",
+      "The glass wool behind the absorber and at the sides and its thickness",
+      "The efficiency at zero temperature difference and the heat loss coefficient"
+    ],
+    "antaget": [
+      "The shape and wall thickness of the frame profile: an outer wall with a bottom flange, a ledge under the glass and a lip over the edge of the glass, so wide that the aperture fits",
+      "The sealing strips above and below the glass",
+      "The cutaway: the glass is removed in one corner and the absorber plate in a smaller corner, so the tubes lie free",
+      "The height of the tubes, the absorber and the glass in the frame: the tubes lie just above the insulation, and the glass lies under the lip of the frame",
+      "The distance of the header tubes from the ends and how far the connections stick out",
+      "The height of the side insulation"
+    ],
+    "stykliste": "The description of the collector in the test report",
+    "bilag": []
+  },
+  "grupper": {
+    "Kasse": "Casing",
+    "Absorber": "Absorber"
+  },
+  "dele": [
+    "Frame",
+    "Back sheet",
+    "Connections",
+    "Absorber plate",
+    "Absorber tubes",
+    "Header tubes",
+    "Transparent cover",
+    "Thermal insulation at the back and at the sides"
+  ],
+  "labels": {
+    "sf_ramme": {
+      "navn": "Frame and back sheet",
+      "def": "The frame of aluminium profiles is riveted together, and the aluminium back sheet closes the box at the back. The lip of the frame holds the glass in place and bounds the aperture: the part of the glass through which the sun can reach the absorber."
+    },
+    "sf_glas": {
+      "navn": "Solar glass",
+      "def": "Tempered glass with very little iron, so it lets almost all the sunlight through. It keeps the warm air in above the absorber and stops most of the thermal radiation the absorber emits. The inside is prismatic."
+    },
+    "sf_isolering": {
+      "navn": "Insulation",
+      "def": "Glass wool behind the absorber and along the sides keeps the heat in. It must withstand the high temperature the absorber reaches when the system stands still in sunshine."
+    },
+    "sf_absorber": {
+      "navn": "Absorber plate",
+      "def": "A thin aluminium sheet with a blue, selective coating. It absorbs almost all of the sunlight but emits only little thermal radiation, and it conducts the heat on to the tubes it is laser welded onto."
+    },
+    "sf_absorberroer": {
+      "navn": "Absorber tubes",
+      "def": "Thin copper tubes under the plate that run in parallel between the two header tubes like the strings of a harp. The solar fluid divides between them and picks up the heat from the plate."
+    },
+    "sf_samleroer": {
+      "navn": "Header tubes",
+      "def": "A thicker copper tube at each end distributes the solar fluid to the absorber tubes and collects it again. They end in the connections in the sides of the frame."
+    },
+    "sf_tilslutning": {
+      "navn": "Connections",
+      "def": "The header tubes stick out through the frame in all four corners. That way several collectors can be connected side by side, and the free ends are closed or connected to the flow and return."
+    },
+    "sf_solvaeske": {
+      "navn": "Solar fluid",
+      "def": "A mixture of water and antifreeze, so the system withstands frost. It comes in cold in one header tube, is heated in the absorber tubes and flows out hot from the other. The inlet is at the bottom when the collector is mounted."
+    },
+    "sf_stagnation": {
+      "navn": "Stagnation temperature",
+      "def": "If the pump stands still in full sun, the absorber gets so hot that the solar fluid boils. The system must have an expansion vessel that can take the steam."
+    },
+    "solindstraaling": {
+      "def": "The power from the sun that hits the collector per square metre. It consists of direct radiation from the sun and diffuse radiation from the sky."
+    },
+    "sf_virkningsgrad": {
+      "navn": "Optical efficiency",
+      "def": "The part of the solar irradiance the collector delivers to the solar fluid when the fluid has the same temperature as the air. The glass and the absorber each take a small part."
+    },
+    "sf_varmetab": {
+      "navn": "Heat loss coefficient",
+      "def": "How much heat the collector loses per square metre and per degree the solar fluid on average is warmer than the air. The hotter the solar fluid has to be, the larger the loss, and the lower the efficiency."
+    }
+  }
+}

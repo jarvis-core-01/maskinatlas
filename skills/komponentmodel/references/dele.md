@@ -171,3 +171,6 @@ Brug de samme farver til de samme stoffer i alle modeller, så de kan genkendes 
 | Elektroblik og blødt jern (kerner, polsko, åg) | Mørk blågrå, let blank (`jern`). |
 | PUR-skum og anden skumisolering | Okkergul og mat (`skum`). |
 | Kapperør af PE-HD og andre sorte plastkapper | Mørkegrå, lys nok til at ses mod baggrunden (`kappe`). |
+| Mineraluld og glasuld | Lys gul og mat (`uld`), lysere end PUR-skum. |
+| Glas (dæk, skueglas) | Næsten klart og gennemsigtigt (`glas`). |
+| Selektiv absorberflade (solfangere) | Mørkeblå og mat (`absorber`). |
