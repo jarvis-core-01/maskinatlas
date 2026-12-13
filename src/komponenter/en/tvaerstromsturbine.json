@@ -1,0 +1,78 @@
+{
+  "slug": "cross-flow-turbine",
+  "titel": "Cross-flow turbine",
+  "beskrivelse": "Water turbine in which the water passes twice through the same runner: a flat jet from the nozzle strikes the blades at the top, flows in through them, crosses the empty space in the middle and flows out through the blades at the bottom. It is simple to build and has a flat efficiency curve, so it is used in small hydropower plants.",
+  "kilde": {
+    "titel": "A Novel Design and Performance Optimization Methodology for Hydraulic Cross-Flow Turbines using Successive Numerical Simulations",
+    "udgiver": "G. Mehr, M. Durali, M. H. Khakrand and H. Hoghooghi (arXiv)",
+    "model": "The final turbine with D1 300 mm and 35 blades",
+    "udgave": "arXiv:1702.07043v4 (preprint, 2021)",
+    "maal": [
+      "The diameter and length of the runner, the diameter ratio and the number of blades",
+      "The inlet and outlet angle of the blades; the radius and central angle of the blades are calculated with the formulas of the paper",
+      "The angle of attack of the nozzle and the admission arc in the final turbine; the height of the nozzle is calculated with the formula of the paper",
+      "The construction: nozzle with one pivoting regulating vane that can close completely, runner with a shaft through the middle and housing"
+    ],
+    "antaget": [
+      "The thickness of the blades and the end discs and the diameter of the discs; the blades are circular arcs as in the starting point of the paper, while the optimized runner has an airfoil profile",
+      "The shape of the nozzle and the regulating vane is sketched from the figure in the paper without dimensions, and the nozzle is as wide as the runner; the housing, the shaft diameter and the bearings are assumed",
+      "The admission arc is placed at the top, and the front side plate and end disc are drawn transparent so the runner can be seen"
+    ],
+    "stykliste": "The parts in the figure of a cross-flow turbine in the paper: nozzle, regulating vane, runner and housing; the transition from the round pipe to the nozzle is not drawn",
+    "bilag": []
+  },
+  "grupper": {
+    "Løber": "Runner",
+    "Hus og dyse": "Housing and nozzle"
+  },
+  "dele": [
+    "Runner with end discs",
+    "Blades",
+    "Nozzle",
+    "Regulating vane",
+    "Housing with side plates",
+    "Shaft and bearings"
+  ],
+  "labels": {
+    "tt_lober": {
+      "navn": "Runner",
+      "def": "Two end discs with the blades between them like a drum wheel. The shaft runs through the middle of the space the water crosses."
+    },
+    "tt_skovl": {
+      "navn": "Blades",
+      "def": "Curved blades, here drawn as circular arcs as in the starting point of the paper; the optimized runner has an airfoil profile. At the outer edge they are inclined, so the water slides in along them; at the inner edge they point straight out from the centre. The angles are calculated so the water meets the blade without shock at nominal operation."
+    },
+    "tt_aksel": {
+      "navn": "Shaft and bearings",
+      "def": "The shaft runs through the runner and turns in bearings outside the side plates of the housing."
+    },
+    "tt_dyse": {
+      "navn": "Nozzle",
+      "def": "The nozzle has a rectangular cross-section and turns the water into a flat jet that strikes the runner over part of the circumference at a small angle to the circumference."
+    },
+    "tt_reg": {
+      "navn": "Regulating vane",
+      "def": "A pivoting vane in the nozzle. It regulates the flow of water and can close the nozzle completely, so the turbine can be stopped."
+    },
+    "tt_hus": {
+      "navn": "Housing",
+      "def": "The housing holds the nozzle and leads the water down into the outlet below the runner."
+    },
+    "tt_trin1": {
+      "navn": "First pass",
+      "def": "The jet strikes the blades at the outer edge and flows inwards between them. Here the water gives up a large part of its energy."
+    },
+    "tt_midte": {
+      "navn": "The space in the middle",
+      "def": "The water crosses the space in the runner as a free jet. With large admission arcs part of it hits the shaft, and that costs efficiency."
+    },
+    "tt_trin2": {
+      "navn": "Second pass",
+      "def": "At the bottom the water flows out through the blades again, now from the inside out, and gives the rest of its energy to the runner before it falls into the outlet."
+    },
+    "tt_dellast": {
+      "navn": "Part load",
+      "def": "The efficiency is almost flat over a large range of flow. With a runner divided into two cells, one third and two thirds of the width, the turbine can keep a good efficiency from about one sixth to the design flow."
+    }
+  }
+}
