@@ -1,0 +1,74 @@
+{
+  "slug": "fluid-coupling",
+  "titel": "Fluid coupling",
+  "beskrivelse": "Hydrodynamic coupling with two chambers, in which the torque is carried through water without a mechanical connection. The pump wheels on the input shaft fling the water outwards and over into the turbine wheels on the output shaft, which are driven round. By changing the filling the torque the coupling can transmit can be changed, and the motor can start without load.",
+  "kilde": {
+    "titel": "Numerical simulation of transient cavitation characteristics of valve-controlled liquid-filled hydrodynamic coupling",
+    "udgiver": "Cui et al., Frontiers in Energy Research",
+    "model": "Valve-controlled water-filled coupling with two chambers and circuit D 575 mm",
+    "udgave": "Frontiers in Energy Research 11, 2023, doi 10.3389/fenrg.2023.1235277",
+    "maal": [
+      "The outer and inner diameter of the working circuit",
+      "The diameter and thickness of the baffle",
+      "The number of blades on the pump and turbine wheel and the minimum blade thickness; the wheels are aluminium",
+      "The construction with two pump wheels at the outside and two turbine wheels back to back on the output shaft, and how the filling changes the flow"
+    ],
+    "antaget": [
+      "The profile is drawn as a circle between the diameters of the circuit, and the blades as flat plates that stand radially; the blades nearest the section are left out so you can see into the wheels",
+      "Wall thicknesses, the gap between the wheels, the shafts, the hubs and the shell that connects the pump wheels, and the place of the baffle on the turbine wheel; the housing with the filling valves is not drawn",
+      "The amount of water in the flow layer is an example of a partial filling as in the figure of the paper; the calculations of the paper are with full filling",
+      "The colours show which shaft the parts belong to: orange on the input side and grey on the output side; all wheels are aluminium"
+    ],
+    "stykliste": "The parts in the figure of the construction of the coupling in the paper (input shaft, left and right pump wheel, the turbine wheels and output shaft) and in the table (blades and baffle); the shell is assumed",
+    "bilag": []
+  },
+  "grupper": {
+    "Kobling": "Coupling"
+  },
+  "dele": [
+    "Pump wheels",
+    "Turbine wheels",
+    "Blades",
+    "Baffles",
+    "Shell",
+    "Input and output shaft"
+  ],
+  "labels": {
+    "vk_pumpe": {
+      "navn": "Pump wheels",
+      "def": "The two outer wheels turn with the motor: the left one sits on the input shaft, and the right one is driven via the shell. The blades fling the water outwards, so it gains speed and energy."
+    },
+    "vk_turbine": {
+      "navn": "Turbine wheels",
+      "def": "The two middle wheels sit back to back on the output shaft. The water from the pump wheels strikes their blades and pulls them round."
+    },
+    "vk_skovle": {
+      "navn": "Blades",
+      "def": "The blades stand radially in the wheels and divide the circuit into cells. The pump wheel has one blade more than the turbine wheel; different numbers are typically used so the blades do not all face each other at the same time."
+    },
+    "vk_skaerm": {
+      "navn": "Baffle",
+      "def": "A flat ring at the inside of the circuit. Such a baffle typically slows the flow at large slip, so the torque at start does not become too large."
+    },
+    "vk_kappe": {
+      "navn": "Shell",
+      "def": "The shell connects the two pump wheels round the turbine wheels and keeps the water in."
+    },
+    "vk_aksel": {
+      "navn": "Shafts",
+      "def": "The input shaft from the motor drives the pump wheels; the output shaft runs from the turbine wheels through the right pump wheel out to the machine."
+    },
+    "vk_kreds": {
+      "navn": "Working circuit",
+      "def": "The water runs in a ring: outwards in the pump wheel, over into the turbine wheel at the outer diameter, inwards in the turbine wheel and back to the pump wheel at the inner."
+    },
+    "vk_fyld": {
+      "navn": "Filling",
+      "def": "When the coupling turns with partial filling, the water collects at the outside, and there is air at the inside. The more water there is, the larger the torque the coupling can transmit, and the valves change the filling during operation. At large slip the water can cavitate, and the vapour collects at the inside of the circuit."
+    },
+    "vk_slip": {
+      "navn": "Slip",
+      "def": "The turbine wheels turn slower than the pump wheels; the difference is largest at start, when the turbine stands still. Without a difference in speed the water does not run round, and no torque is transmitted. The loss from the slip becomes heat in the water."
+    }
+  }
+}
