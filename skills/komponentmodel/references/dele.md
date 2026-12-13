@@ -160,6 +160,7 @@ Brug de samme farver til de samme stoffer i alle modeller, så de kan genkendes 
 | Støbejern og stål (huse) | Lysegrå. Snitfladen kan være lidt mørkere. |
 | Roterende dele | Orange. Det er sitets markering af, hvad der drejer. |
 | Gummi (bælg, O-ring, læbe) | Næsten sort og mat. |
+| Gummiforing og andre store gummiflader | Mørkegrå og mat (`foring`), så en boring ikke bliver et sort hul. |
 | Kul/grafit | Mørkegrå og mat. |
 | Siliciumkarbid/keramik | Næsten hvid og let blank. |
 | Fjederstål og lejestål | Mellemgrå og blank. |

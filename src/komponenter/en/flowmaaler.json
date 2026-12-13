@@ -1,65 +1,106 @@
 {
   "slug": "electromagnetic-flowmeter",
   "titel": "Electromagnetic flowmeter",
-  "beskrivelse": "Electromagnetic flowmeter cut open: the measuring tube with liner, the magnet coils and the electrodes – and how the liquid itself makes the voltage that shows the flow.",
+  "beskrivelse": "Electromagnetic flowmeter cut open lengthways. The coils above and below the tube create a magnetic field across the liquid, and when the conducting liquid flows through the field, a voltage arises between the two electrodes in the sides of the tube. The voltage is proportional to the velocity and therefore to the flow. The tube is narrower in the middle, so the liquid flows faster past the electrodes.",
   "kilde": {
     "model": "MAG 5100 W, 7ME6520, DN 125, PN 16, EPDM liner, remote-mounted transmitter",
     "udgave": "FI 01 · 2023",
     "maal": [
-      "The face-to-face length between the flanges",
-      "The diameter of the housing between the flanges",
-      "The height from the axis of the pipe to the top of the terminal box and the width of the terminal box"
+      "The face-to-face length between the flanges, the diameter of the housing, the height from the axis of the tube to the top of the terminal box and the width of the terminal box (the dimension table)",
+      "Lifting lugs on the flanges, the neck under the terminal box and the cable gland on its side (the dimensional drawing)",
+      "Coned sensor in this size, flanges to EN 1092-1, measuring and earthing electrodes of Hastelloy, measuring tube of stainless steel, housing and flanges of carbon steel and terminal box of glass-fibre reinforced polyamide (the description and the materials list)"
     ],
     "antaget": [
-      "Siemens does not show a sectional drawing: the conical shape of the measuring tube, the liner, the coils, the cores and the electrodes are drawn after the measuring principle and the data sheet’s information about a conical liner, and their dimensions are assumed",
-      "The diameter and thickness of the flanges are taken from EN 1092-1, PN 16, which the data sheet refers to",
-      "The height and depth of the terminal box and the neck under it are scaled from the drawing; the lifting lugs on the flanges are not drawn",
+      "Siemens does not show the inside: the cone of the measuring tube, the liner, the saddle coils, the pole shoes, the yoke, the insulation and nuts of the electrodes and the wires are drawn after the measuring principle, and their dimensions are assumed",
+      "The dimensional drawing is shared by several sizes and not to scale; the height and depth of the terminal box, the neck, the lifting lugs and the wall thickness of the housing are scaled from it",
+      "The dimensions of the flanges are taken from EN 1092-1, PN 16, which the catalogue refers to; the bolts are not drawn",
+      "The coil current is reversed slowly here so it can be followed; the real rate is given in the catalogue",
       "The transmitter sits elsewhere (remote-mounted) and is not drawn"
     ],
-    "stykliste": "The materials list in the data sheet (housing and flanges, measuring tube, liner, measuring and earthing electrode and terminal box)",
+    "stykliste": "The materials list and the dimensional drawing in the catalogue (housing and flanges, measuring tube, liner, measuring and earthing electrodes, terminal box and lifting lugs)",
     "bilag": []
   },
-  "grupper": {},
+  "grupper": {
+    "Rør og hus": "Tube and housing",
+    "Spoler og elektroder": "Coils and electrodes"
+  },
   "dele": [
     "Housing and flanges",
+    "Lifting lugs",
     "Measuring tube",
     "Liner",
+    "Terminal box",
+    "Neck and base",
+    "Cable gland",
+    "Magnet coils",
+    "Pole shoes and yoke",
     "Measuring electrodes",
-    "Earthing electrode",
-    "Terminal box"
+    "Earthing electrode"
   ],
   "labels": {
     "f_hus": {
       "navn": "Housing and flanges",
       "def": "The housing of carbon steel encloses the coils and keeps moisture out. The flanges are bolted into the pipeline like an ordinary pipe spool."
     },
+    "f_loefte": {
+      "navn": "Lifting lugs",
+      "def": "The lugs on the flanges are used when the meter is lifted into place, so the neck and the terminal box are not loaded."
+    },
     "f_maaleroer": {
       "navn": "Measuring tube",
-      "def": "The tube of stainless steel that the liquid flows through. It is non-magnetic, so that the magnetic field from the coils can pass through it. On this meter the tube is narrower in the middle, so that the liquid flows faster past the electrodes, and the measurement becomes more accurate at low flows."
+      "def": "The tube of stainless steel that the liquid flows through. It is non-magnetic, so the field from the coils passes through it, and it is narrower in the middle, so there is room for the coils inside the housing."
     },
     "f_foring": {
       "navn": "Liner",
-      "def": "A layer of rubber on the inside of the measuring tube. It insulates the electrodes from the metal, so that the voltage is not short-circuited through the tube, and it protects the tube against the liquid."
-    },
-    "f_spoler": {
-      "navn": "Magnet coils",
-      "def": "Two coils above and below the tube make a magnetic field across the tube. The current in the coils is reversed all the time, so that disturbances from electrochemical voltages at the electrodes can be subtracted."
-    },
-    "f_elektroder": {
-      "navn": "Measuring electrodes",
-      "def": "Two electrodes of Hastelloy sit in the wall of the tube on each side, at right angles to the magnetic field. They are in contact with the liquid and measure the voltage that arises across the tube."
-    },
-    "f_jord": {
-      "navn": "Earthing electrode",
-      "def": "An extra electrode that connects the liquid to earth, so that the measurement has a fixed reference point."
+      "def": "A layer of rubber on the inside of the measuring tube and out over the flanges. It insulates the electrodes from the metal, so the voltage is not short-circuited through the tube, and it protects the tube against the liquid."
     },
     "f_klemkasse": {
       "navn": "Terminal box",
-      "def": "This is where the cables to the coils and the electrodes are connected. The transmitter, which converts the voltage into flow, sits elsewhere and is connected with cables."
+      "def": "The cables to the coils and the electrodes are connected here. The transmitter, which converts the voltage into flow, sits elsewhere and is connected by cables through the cable gland."
+    },
+    "f_hals": {
+      "navn": "Neck and base",
+      "def": "A tube from the housing up to the terminal box. The wires from the coils and the electrodes run up through it, and the base carries the terminal box."
+    },
+    "f_forskruning": {
+      "navn": "Cable gland",
+      "def": "The cable to the transmitter is led in through the cable gland, which seals around the cable and holds it in place."
+    },
+    "f_spoler": {
+      "navn": "Magnet coils",
+      "def": "Two coils lying like saddles above and below the tube create a magnetic field across the liquid."
+    },
+    "f_aag": {
+      "navn": "Pole shoes and yoke",
+      "def": "Plates of soft iron under the coils and a band of iron around them guide the field, so it passes evenly through the liquid and closes around the outside."
+    },
+    "f_elektroder": {
+      "navn": "Measuring electrodes",
+      "def": "Two electrodes of Hastelloy sit in the sides of the tube, at right angles to the field. They are in contact with the liquid, insulated from the tube, and measure the voltage across the tube."
+    },
+    "f_jord": {
+      "navn": "Earthing electrode",
+      "def": "An extra electrode at the bottom that connects the liquid to earth, so the measurement has a fixed reference point."
+    },
+    "f_kegle": {
+      "navn": "Velocity in the cone",
+      "def": "The tube is narrower in the middle. The liquid therefore flows faster past the electrodes, and small flows can be measured more accurately."
+    },
+    "f_spolestroem": {
+      "navn": "Coil current",
+      "def": "The transmitter sends current through the coils and reverses it at a fixed rate. The field reverses with it, so disturbing voltages at the electrodes can be subtracted. Here the current is reversed slowly."
+    },
+    "f_felt": {
+      "navn": "Magnetic field",
+      "def": "The field passes vertically through the liquid between the two coils and closes through the iron around the tube."
+    },
+    "f_spaending": {
+      "navn": "Measuring voltage",
+      "def": "The voltage between the electrodes grows with the velocity of the liquid and changes sign every time the field reverses. It is carried in a screened cable to the transmitter."
     },
     "f_princip": {
       "navn": "Measuring principle",
-      "def": "The liquid is an electrical conductor moving through the magnetic field. Then a voltage arises across the tube that is proportional to the mean velocity of the liquid: U = k · B · v · d, where B is the magnetic field, v the velocity and d the distance between the electrodes. With the cross-section of the tube, the velocity gives the flow. The liquid must be able to conduct current, but the meter has no parts that protrude into the flow, so it gives almost no pressure loss."
+      "def": "The liquid is an electrical conductor moving through the magnetic field. A voltage then arises across the tube that is proportional to the mean velocity of the liquid: U = k · B · v · d, where d is the distance between the electrodes and k a constant found by calibration."
     }
   }
 }

@@ -35,6 +35,7 @@ export function materialer(T: typeof THREE, snit: { x?: THREE.Plane[]; z?: THREE
     pakning: std(0x55604f, { roughness: 0.95, clippingPlanes: z }),
     alu: std(0xaebac8, { roughness: 0.5, metalness: 0.15, clippingPlanes: z }),
     plast: std(0xf0eee4, { roughness: 0.8, clippingPlanes: z }),
+    foring: std(0x4a5058, { roughness: 0.85, clippingPlanes: z }), // gummiforinger og andre store gummiflader: lysere end gummi, så formen kan ses
     kobber: std(0xc0773f, { metalness: 0.6, roughness: 0.4, clippingPlanes: z }), // viklinger og ledere
     jern: std(0x707985, { metalness: 0.55, roughness: 0.45, clippingPlanes: z }), // elektroblik, polsko og åg
   };
