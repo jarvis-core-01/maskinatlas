@@ -1,0 +1,85 @@
+{
+  "slug": "linear-motor",
+  "titel": "Linear motor",
+  "beskrivelse": "Tubular linear motor cut open: a stator with coils in two phases and a slider that is a stainless steel tube filled with magnets. The current in the coils changes in step with the position of the slider, so the magnetic field pulls the slider forward or back without gears or a spindle.",
+  "kilde": {
+    "model": "P01-23x160 with the stator PS01-23x160-R and the slider PL01-12x230/190",
+    "udgave": "0185-1001-E 1V1",
+    "maal": [
+      "The diameter and length of the stator and the width and height of the connector housing with the connector",
+      "The diameter and length of the slider and the thread in the ends",
+      "The magnetic period",
+      "The two phases and the sensors for sine, cosine and temperature (the connector pins)",
+      "The force constant and the largest force"
+    ],
+    "antaget": [
+      "The coils, the plain bearings and the wall thickness of the stator tube: four coils per magnetic period, alternately phase A, phase B and the two phases reversed",
+      "The total length of the magnets is derived from the designation of the slider; they are drawn as discs half a period long, alternately facing each other",
+      "The slider runs back and forth a little within the standard stroke",
+      "The sensors are shown as a small circuit board at the rear of the stator",
+      "The shape of the connector housing is simplified from the dimensions in the section"
+    ],
+    "stykliste": "The stator and slider with connector in the data sheet, and the installation guide's description of the slider and the plain bearing",
+    "bilag": [
+      {
+        "udgave": "0185-0001-E 5V12",
+        "brugtTil": "The construction of the slider (stainless steel tube with neodymium magnets), the plastic plain bearing, the phases and the sensors in the connector"
+      }
+    ]
+  },
+  "grupper": {
+    "Stator": "Stator",
+    "Glider": "Slider"
+  },
+  "dele": [
+    "Stator",
+    "Coils in two phases",
+    "Sensors for sine, cosine and temperature",
+    "Connector",
+    "Slider",
+    "Neodymium magnets",
+    "Plain bearing"
+  ],
+  "labels": {
+    "lm_stator": {
+      "navn": "Stator",
+      "def": "A tube with the coils inside. Here it stands still while the slider moves through it; the motor can also be mounted the other way round, so the stator moves."
+    },
+    "lm_spoler": {
+      "navn": "Coils in two phases",
+      "def": "Ring-shaped coils sit in a long row around the slider. They are connected in two phases, so the current can be controlled according to where the magnets are."
+    },
+    "lm_sensor": {
+      "navn": "Position sensors",
+      "def": "Two sensors measure the field of the magnets and give a sine and a cosine. From them the controller knows exactly where the slider is and how the current must be fed."
+    },
+    "lm_stik": {
+      "navn": "Connector",
+      "def": "The connector carries the two phases, the supply and signals of the sensors and the temperature sensor out to the servo drive."
+    },
+    "lm_leje": {
+      "navn": "Plain bearing",
+      "def": "The slider runs in a plastic bearing with a thin film of grease. There are no teeth or balls to wear."
+    },
+    "lm_glider": {
+      "navn": "Slider",
+      "def": "A thin-walled stainless steel tube with the magnets inside. The load is screwed onto the thread in the front end."
+    },
+    "lm_magnet": {
+      "navn": "Neodymium magnets",
+      "def": "Strong magnets, alternately facing each other, so the field goes out through the coils and back with a fixed period."
+    },
+    "lm_fasestroem": {
+      "navn": "Phase current",
+      "def": "The servo drive sends current through the two phases. One follows a sine and the other a cosine of the position of the slider, so the force always pulls the desired way."
+    },
+    "lm_felt": {
+      "navn": "Magnetic field",
+      "def": "The field from the magnets goes out through the coils and in again half a period further on. It moves with the slider."
+    },
+    "lm_kraft": {
+      "navn": "Force",
+      "def": "The force on the slider is the current times the force constant of the motor. The largest force is limited by the voltage of the drive and by how hot the coils may get."
+    }
+  }
+}

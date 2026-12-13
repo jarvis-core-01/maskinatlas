@@ -174,3 +174,4 @@ Brug de samme farver til de samme stoffer i alle modeller, så de kan genkendes 
 | Mineraluld og glasuld | Lys gul og mat (`uld`), lysere end PUR-skum. |
 | Glas (dæk, skueglas) | Næsten klart og gennemsigtigt (`glas`). |
 | Selektiv absorberflade (solfangere) | Mørkeblå og mat (`absorber`). |
+| Permanentmagneter (neodym, ferrit) | Mørk blågrå, mørkere end stål og jern (`magnet`). |

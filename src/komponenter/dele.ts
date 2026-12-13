@@ -43,6 +43,7 @@ export function materialer(T: typeof THREE, snit: { x?: THREE.Plane[]; z?: THREE
     uld: std(0xeadf9a, { roughness: 1, metalness: 0, clippingPlanes: z }), // mineraluld og glasuld: lys gul og mat (lysere end PUR-skum)
     glas: std(0xd6eef5, { roughness: 0.08, metalness: 0, transparent: true, opacity: 0.22, depthWrite: false, clippingPlanes: z }), // glas: næsten klart, så det, der ligger bag, kan ses
     absorber: std(0x22407f, { roughness: 0.55, metalness: 0.2, clippingPlanes: z }), // selektiv absorberflade i solfangere: mørkeblå og mat
+    magnet: std(0x5f6a80, { roughness: 0.4, metalness: 0.35, clippingPlanes: z }), // permanentmagneter (fx neodym): mørk blågrå, mørkere end stål og jern
   };
 }
 export type Materialer = ReturnType<typeof materialer>;
