@@ -3,33 +3,39 @@
   "titel": "Pressure relief valve",
   "beskrivelse": "Direct-operated pressure relief valve cut open: plug, seat, spring and adjusting screw in a cartridge screwed into a body with P and T ports – and how it keeps the pressure in the system down.",
   "kilde": {
-    "model": "DBDS 10 G1X, threaded connection, adjusting device with hexagon screw and protective cap",
+    "model": "DBDS 10 G1X with threaded connection and adjustment type S",
     "udgave": "RE 25402, 2026-10",
     "maal": [
-      "The length, height and depth of the housing and the position, size and flat faces of the ports",
-      "The length of the cartridge inside the housing and outside the housing, the diameter of the cap and the spanner sizes"
+      "The length, height and depth of the housing, the position, size and flat faces of the ports, the thread depth and the mounting holes (dimension sketch for threaded connection)",
+      "The bore for the cartridge: thread, sealing diameter, steps, depths and the diameters of the T and P channels (installation bore)",
+      "The diameter of the cap, its height above the housing and the spanner sizes (dimension sketch of the cartridge)"
     ],
     "antaget": [
-      "The section in the data sheet is not dimensioned: the bore in the housing, the inside of the bush, the spring, the plug with damping piston, the seat and the adjusting screw are scaled from it",
-      "The channels from the ports in to the cartridge are drawn as straight bores; the mounting holes and the nameplate are not drawn",
+      "The section in the data sheet is not dimensioned: the inside of the bush, the spring, the plug with damping piston, the seat insert and the adjusting device are drawn from it and fitted into the dimensions of the bore",
+      "The channels from the ports in to the bore are drawn as straight bores in the middle of the ports; the tapped holes in the end face are not drawn, and the nameplate is on the back, because the front, where the dimension sketch shows it, is cut away",
+      "The inlets in the seat insert are shown as an inclined gap all the way round, as they look in the section",
       "The plug is shown slightly open, so that one can see where the oil flows when the valve limits the pressure"
     ],
-    "stykliste": "The section of the cartridge in the data sheet (bush, spring, plug with damping piston, adjusting device and stamping) and the dimension sketch of the housing",
+    "stykliste": "The section of the cartridge in the data sheet (bush, spring, plug with damping piston, adjusting device and embossing) and the dimension sketches of the housing and the cartridge",
     "bilag": []
   },
   "grupper": {},
   "dele": [
     "Body for threaded connection",
+    "Nameplate",
     "Bush",
+    "O-rings",
     "Spring",
     "Plug with damping piston",
+    "Seat insert",
+    "Nose with embossing (stroke limiter)",
     "Adjusting device (adjusting screw, lock nut and protective cap)",
-    "Stamping (stroke limiter)"
+    "Plug screw in the additional P port"
   ],
   "labels": {
     "dbd_hus": {
       "navn": "Valve body",
-      "def": "The housing with P port and T port, which the pipes are screwed into. The cartridge with all the moving parts is screwed in from the end, so that it can be replaced without taking the pipes off."
+      "def": "The housing with P port and T port, which the pipes are screwed into. The cartridge with all the moving parts is screwed in from the end, so that it can be replaced without taking the pipes off. The housing is bolted down through the four through holes."
     },
     "dbd_boesning": {
       "navn": "Bush",
@@ -37,7 +43,7 @@
     },
     "dbd_saede": {
       "navn": "Seat",
-      "def": "The plug closes against the seat. The pressure in P acts on the area of the plug in the seat and pushes it against the spring. A stamping limits how far the plug can lift."
+      "def": "The plug closes against the seat. The pressure in P acts on the area of the plug in the seat and pushes it against the spring. An embossing limits how far the plug can lift."
     },
     "dbd_kegle": {
       "navn": "Plug with damping piston",
@@ -50,6 +56,10 @@
     "dbd_stil": {
       "navn": "Adjusting screw and cap",
       "def": "The adjusting screw compresses the spring, and so sets the opening pressure. The lock nut holds the setting, and the cap protects against anyone changing it by accident."
+    },
+    "dbd_prop": {
+      "navn": "Additional P port",
+      "def": "An additional port to P at the end of the housing, for example for a pressure gauge, so that one can measure the pressure the valve holds. It is closed with a plug screw when it is not used, and it is not available for the highest pressure rating."
     },
     "dbd_varme": {
       "navn": "Pressure loss becomes heat",
