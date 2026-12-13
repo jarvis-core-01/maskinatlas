@@ -1,11 +1,12 @@
 // Strømventil (2-vejs strømreguleringsventil med trykvægt) Bosch Rexroth 2FRM 6 B…-3X, tegnet efter Rexroth's datablad
 // RE 28163 (udgave 2025-05): målene for pladeopspænding (s. 9–10) og snittegningen med funktionsbeskrivelsen (s. 4).
-// Boringen, kanalerne og delene inde i huset er ikke vist med mål og er tegnet efter snittegningen; det står i
-// kilde.antaget.
-// Ventilens akse er lodret (y). y = 0 er husets underside (pladefladen); porte A og B ligger i snitplanet. Forsiden
-// (z > 0) er skåret væk.
+// Boringen, kanalerne og delene inde i huset er ikke vist med mål; de er målt op på snittegningen, der passer med
+// husets mål (se kilde.antaget).
+// Ventilens akse er lodret (y). y = 0 er husets underside (pladefladen); porte A og B og kanalerne ligger i snitplanet
+// z = 0, og forsiden (z > 0) er skåret væk. Huset er bygget som den bageste halvdel med kanalerne skåret ned i en
+// højdeflade (halvblok), så de buede, støbte kanaler ses som på snittegningen.
 import type * as THREE from 'three';
-import { drej, fjeder, materialer, oring, sekskant, strømbånd, TRYKFARVER, type Kile } from './dele';
+import { drej, fjeder, halvblok, materialer, oring, strømbånd, TRYKFARVER, type Kile } from './dele';
 import type { Komponent, Model } from './typer';
 
 // Fra databladet (RE 28163, 2FRM 6 B, indstilling 7). Mål i mm.
@@ -14,27 +15,57 @@ const DYB = 45; // husets dybde
 const HUS_H = 67; // husets højde
 const LOMME_H = 22; // bunden af lommerne til boltene
 const KNAP_H = 111; // pladefladen → drejeknappens top
-const KNAP_D = 40; // drejeknappens største diameter
+const KNAP_D = 40; // drejeknappens største diameter (skalaringen)
+const GREB_D = 38; // drejeknappens greb
 const KANT = 9.75; // husets kant → første bolthul
 const PORT_D = 8; // portene A, B, P og T
 const PORT_SÆDE = 12.3; // tætningernes plads i portene
-const HUL_D = 5.5; // bolthuller (4 × Ø5,5)
 // Portmønster ISO 4401-03, målt fra det første bolthul
 const F1_X = -BRED / 2 + KANT;
 const A_X = F1_X + 12.7;
 const B_X = F1_X + 30.2;
-const PT_X = F1_X + 21.5;
-const PT_Z = 10.4;
-const HUL_X = 40.5;
 const DN = 6;
 
-// Antaget (efter snittegningen)
-const R_BOR = 10; // ventilboringen
-const Y_BUND = 15; // boringens bund
-const LOMME_X = 15.5;
+// Antaget: målt op på snittegningen (s. 4), der passer med husets bredde og højde
+const LOMME_X = 15.5; // lommerne til boltene i hjørnerne
 const LOMME_Z = 13;
+const FOR_TYK = DYB / 2 - LOMME_Z; // husets forreste skive, uden lommer
+const Y_BUND = 15.3; // boringens bund
 const Y_STRUBE = 49.5; // strubestedet ud for kanal A
-const Y_KANT = 31; // trykvægtens styrekant ud for kanal B
+const Y_KANT = 31.5; // trykvægtens styrekant ud for ringkanalen til B
+const R_TRYKVÆGT = 8.3; // boringen til trykvægten
+const R_BØSNING = 9.2; // boringen til strubebøsningen
+const R_GEVIND = 10.7; // bøsningens gevind foroven
+const KANAL_A: [number, number][] = [[A_X, 0], [A_X, 5.9], [-13.7, 11], [-18.8, 17.8], [-18.8, 41.6], [-16.3, 48.4], [-11.2, 50.1], [-8.6, Y_STRUBE]];
+const KANAL_B: [number, number][] = [[B_X, 0], [B_X, 5.9], [14.4, 11], [19.4, 17.8], [19.4, 28.9], [16.9, 33.1], [11, Y_KANT + 0.6], [7.6, Y_KANT + 0.3]];
+const DYSE: [number, number][] = [[-12.5, 10], [-3, 14.6]];
+const LØFT = 0; // trykvægten er vist i reguleringsstilling, med styrekanten midt for ringkanalen
+
+/** Afstand fra (x, y) til en polylinje. */
+function afstand(pkt: [number, number][], x: number, y: number) {
+  let d = Infinity;
+  for (let i = 0; i + 1 < pkt.length; i++) {
+    const [ax, ay] = pkt[i];
+    const [bx, by] = pkt[i + 1];
+    const vx = bx - ax;
+    const vy = by - ay;
+    const t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy)));
+    d = Math.min(d, Math.hypot(x - ax - t * vx, y - ay - t * vy));
+  }
+  return d;
+}
+const rund = (r: number, a: number) => (Math.abs(a) < r ? Math.sqrt(r * r - a * a) : 0);
+
+/** Hvor dybt der er boret fra snitfladen ved (x, y): boringen, kanalerne, dysen og portenes tætningsplads. */
+function dybde(x: number, y: number) {
+  let d = 0;
+  if (y > Y_BUND) d = rund(y < 29 ? R_TRYKVÆGT : y > 54 ? R_GEVIND : R_BØSNING, x);
+  if (y > 29 && y < 35) d = Math.max(d, rund(12.5, x)); // ringkanalen om trykvægtens styrekant
+  d = Math.max(d, rund(3, afstand(KANAL_A, x, y)), rund(3.4, afstand(KANAL_B, x, y)), rund(1, afstand(DYSE, x, y)));
+  if (y > 44.4 && y < 51.6 && x > 0 && x < 25.8) d = Math.max(d, rund(3.6, y - Y_STRUBE + 1.5)); // blind kanal mod højre
+  for (const px of [A_X, B_X]) if (y < 2.2) d = Math.max(d, rund(PORT_SÆDE / 2, x - px));
+  return d;
+}
 
 export const stroemventil: Komponent = {
   id: 'stroemventil',
@@ -53,8 +84,9 @@ export const stroemventil: Komponent = {
       'Portmønsteret, portenes og tætningernes diameter, bolthullerne og afstanden fra kanten til det første bolthul',
     ],
     antaget: [
-      'Boringen, kanalerne, strubebøsningen, trykvægten, fjederen og dysen er tegnet efter snittegningen uden mål',
-      'Lommernes størrelse og drejeknappens form er tegnet efter måltegningen uden mål',
+      'Boringen, kanalerne, strubebøsningen, trykvægten, fjederen, dysen og drejeknappens form er målt op på snittegningen, som passer med husets bredde og højde',
+      'Lommernes størrelse er taget fra måltegningen uden mål; bolthullerne gennem bunden og portene P og T, der ikke ligger i snitplanet, er ikke tegnet',
+      'Trykvægten er vist i reguleringsstilling, hvor styrekanten står midt for ringkanalen til B',
     ],
     stykliste: 'Snittegningen og funktionsbeskrivelsen i databladet (s. 4)',
   },
@@ -66,9 +98,10 @@ export const stroemventil: Komponent = {
     { navn: 'Strubested', label: 'sv_strube' },
     { navn: 'Trykfjeder', label: 'sv_fjeder' },
     { navn: 'Dyse', label: 'sv_dyse' },
+    { navn: 'O-ringe i portene', label: 'sv_porte' },
   ],
   labels: [
-    { id: 'sv_hus', lag: 'dele', gruppe: 'Ventil', navn: 'Hus', def: 'Huset boltes på en plade med standardiseret portmønster. Kun porte A og B bruges; olien løber fra A til B. Skal der reguleres begge veje, sættes en plade med kontraventiler ind under ventilen.' },
+    { id: 'sv_hus', lag: 'dele', gruppe: 'Ventil', navn: 'Hus', def: 'Huset boltes på en plade med standardiseret portmønster. Kun porte A og B bruges; olien løber fra A til B gennem støbte kanaler. Skal der reguleres begge veje, sættes en plade med kontraventiler ind under ventilen.' },
     { id: 'sv_knap', lag: 'dele', gruppe: 'Ventil', navn: 'Drejeknap', def: 'Med knappen drejes strubebøsningen, så åbningen bliver større eller mindre. Skalaen viser indstillingen, og en version med lås forhindrer, at den bliver ændret.' },
     { id: 'sv_boesning', lag: 'dele', gruppe: 'Ventil', navn: 'Strubebøsning', def: 'Bøsningen har en åbning, der lægger sig mere eller mindre for kanalen fra port A, når den drejes. Det er strubens tværsnit.' },
     { id: 'sv_strube', lag: 'dele', gruppe: 'Ventil', navn: 'Strubested', def: 'Her strubes olien. Flowet afhænger af tværsnittet og af trykfaldet over struben; derfor er trykvægten nødvendig for at få et fast flow.' },
@@ -86,125 +119,109 @@ export const stroemventil: Komponent = {
     const FOR: Kile = [Math.PI, 2 * Math.PI]; // med lodret akse: fjerner z > 0
     const gruppe = new T.Group();
     const lod = new T.Group();
-    lod.rotation.x = -Math.PI / 2; // lokal z → verdens y
+    lod.rotation.x = -Math.PI / 2; // lokal z → verdens y; lokal y → verdens −z
     gruppe.add(lod);
-    const dr = (pkt: [number, number][], mat: THREE.Material) => drej(T, pkt.map(([r, y]) => [mm(r), mm(y)] as [number, number]), mat, { kile: FOR });
-    const mørk = new T.MeshStandardMaterial({ color: 0x1b1f26, roughness: 0.9, clippingPlanes: snit, side: T.DoubleSide });
+    const dr = (pkt: [number, number][], mat: THREE.Material, kile: Kile = FOR) => drej(T, pkt.map(([r, y]) => [mm(r), mm(y)] as [number, number]), mat, { kile, segmenter: 64 });
 
-    // Huset: lag langs y (formens x er verdens x, formens y er verdens −z). Bunden er hel med bolthuller; foroven er der
-    // lommer i hjørnerne til boltene og boringen til ventilen.
-    const rektangel = (lommer: boolean) => {
-      const f = new T.Shape();
-      const bx = BRED / 2;
-      const bz = DYB / 2;
-      if (!lommer) {
-        f.moveTo(mm(-bx), mm(-bz));
-        f.lineTo(mm(bx), mm(-bz));
-        f.lineTo(mm(bx), mm(bz));
-        f.lineTo(mm(-bx), mm(bz));
-      } else {
-        const lx = bx - LOMME_X;
-        const lz = bz - LOMME_Z;
-        const pkt: [number, number][] = [[-lx, -bz], [lx, -bz], [lx, -lz], [bx, -lz], [bx, lz], [lx, lz], [lx, bz], [-lx, bz], [-lx, lz], [-bx, lz], [-bx, -lz], [-lx, -lz]];
-        pkt.forEach(([x, z], i) => (i === 0 ? f.moveTo(mm(x), mm(z)) : f.lineTo(mm(x), mm(z))));
-      }
-      f.closePath();
-      return f;
-    };
-    const lag = (f: THREE.Shape, y0: number, y1: number, huller: [number, number, number][]) => {
-      for (const [x, z, r] of huller) f.holes.push(new T.Path().absarc(mm(x), mm(-z), mm(r), 0, 2 * Math.PI, true));
-      const s = new T.Mesh(new T.ExtrudeGeometry(f, { depth: mm(y1 - y0), bevelEnabled: false, curveSegments: 32 }), m.hus);
-      s.rotation.x = -Math.PI / 2; // formens y → verdens −z, ekstrudering → verdens y
-      s.position.y = mm(y0);
-      return s;
-    };
-    const bolte: [number, number, number][] = [[F1_X, -15.5, HUL_D / 2], [F1_X + HUL_X, -16.25, HUL_D / 2], [F1_X + HUL_X, 16.25, HUL_D / 2], [F1_X, 15.5, HUL_D / 2]];
-    const hus = new T.Group();
-    hus.add(lag(rektangel(false), 0, Y_BUND, bolte));
-    hus.add(lag(rektangel(false), Y_BUND, LOMME_H, [...bolte, [0, 0, R_BOR]]));
-    hus.add(lag(rektangel(true), LOMME_H, HUS_H, [[0, 0, R_BOR]]));
+    // Huset: den forreste skive gennem snitplanet med boringen og kanalerne, og bag den resten med lommerne til boltene
+    const husMat = m.hus.clone();
+    husMat.clippingPlanes = [];
+    const hb = (tyk: number, trin: number, dyb: (x: number, y: number) => number, omrids?: (x: number) => [number, number]) =>
+      halvblok(T, {
+        x: [mm(-BRED / 2), mm(BRED / 2)], y: [0, mm(HUS_H)], tykkelse: mm(tyk), trin: mm(trin),
+        dybde: (u, v) => mm(dyb(u / mm(1), v / mm(1))),
+        omrids: omrids && ((u) => omrids(u / mm(1)).map(mm) as [number, number]),
+      }, husMat);
+    gruppe.add(hb(FOR_TYK, 0.35, dybde));
+    const bag = hb(LOMME_Z, 0.7, (x, y) => Math.max(0, dybde(x, y) - FOR_TYK), (x) => [0, Math.abs(x) > BRED / 2 - LOMME_X ? LOMME_H : HUS_H]);
+    bag.position.z = -mm(FOR_TYK);
+    gruppe.add(bag);
 
-    // Kanalerne i snitplanet: A op langs venstre side ind til struben, B fra trykvægtens styrekant ned til port B,
-    // dysen fra kanal A ind under trykvægten, og P og T som korte boringer (P bruges kun i version A)
-    // Lukkede stykker (cylindre og kugler i leddene), så kanalerne får deres egen mørke snitflade oven på husets
-    const kanal = (pkt: [number, number][], r: number) => {
-      const c = new T.CatmullRomCurve3(pkt.map(([x, y]) => new T.Vector3(mm(x), mm(y), 0)), false, 'catmullrom', 0.3);
-      const punkter = c.getSpacedPoints(32);
+    // Strubebøsning (3): sidder i boringen fra trykvægtens fjederrum og op i drejeknappen. Strubeåbningen ud for
+    // kanal A er et vindue i bøsningens væg på venstre side.
+    const vindue: Kile = [Math.PI - 0.42, 2 * Math.PI];
+    // Trykfjederen sidder inde i bøsningen og ligger foroven an mod en skulder lige over strubevinduet
+    lod.add(dr([[5.6, 37.5], [R_BØSNING - 0.1, 37.5], [R_BØSNING - 0.1, 47.6], [5.6, 47.6]], m.lejeSnit)); // bøsningen er mørkere stål, trykvægten lyst
+    lod.add(dr([[5.6, 47.6], [R_BØSNING - 0.1, 47.6], [R_BØSNING - 0.1, 51.4], [5.6, 51.4]], m.lejeSnit, vindue));
+    lod.add(dr([[4, 51.4], [R_BØSNING - 0.1, 51.4], [R_BØSNING - 0.1, 54], [R_GEVIND - 0.1, 54], [R_GEVIND - 0.1, 70], [3.6, 70], [3.6, 60], [4, 60]], m.lejeSnit));
+    // O-ringe på bøsningen mod boringen
+    for (const y of [41, 57]) lod.add(oring(T, mm(y > 54 ? R_GEVIND - 0.9 : R_BØSNING - 0.9), mm(0.8), mm(y), m.gummi, FOR));
+    // Trykvægt (4): stempel med kegle mod dysen forneden og styrekant foroven, og en stang med fjedertallerken op i
+    // bøsningen, som fjederen trykker ned på
+    const kx = LØFT;
+    lod.add(dr([
+      [0.01, Y_BUND + 0.6 + kx], [2.8, Y_BUND + 2.8 + kx], [R_TRYKVÆGT - 0.15, Y_BUND + 2.8 + kx], [R_TRYKVÆGT - 0.15, Y_KANT + kx],
+      [2.8, Y_KANT + kx], [2.8, 36.4 + kx], [4.6, 36.4 + kx], [4.6, 37.6 + kx], [0.01, 37.6 + kx],
+    ], m.staalSnit));
+    // Trykfjeder (6) fra tallerkenen op til skulderen i bøsningen
+    const fjBund = 37.6 + kx + 0.85;
+    const fjTop = 51.4 - 0.85;
+    lod.add(fjeder(T, mm(4.4), mm(0.85), mm(fjBund), mm(fjTop), 8, m.fjeder, FOR));
+    // O-ringe i portene A og B mod pladen
+    for (const px of [A_X, B_X]) {
+      const r = oring(T, mm((PORT_SÆDE + PORT_D) / 4), mm(1), mm(1.1), m.gummi, FOR);
       const g = new T.Group();
-      const kugle = new T.SphereGeometry(mm(r), 16, 12);
-      punkter.forEach((v, i) => {
-        const k = new T.Mesh(kugle, mørk);
-        k.position.copy(v);
-        g.add(k);
-        if (i === 0) return;
-        const u = punkter[i - 1];
-        const cyl = new T.Mesh(new T.CylinderGeometry(mm(r), mm(r), u.distanceTo(v), 16), mørk);
-        cyl.position.copy(u).add(v).multiplyScalar(0.5);
-        cyl.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), v.clone().sub(u).normalize());
-        g.add(cyl);
-      });
-      return g;
-    };
-    const kanalA: [number, number][] = [[A_X, 3], [A_X, 5], [-14, 11], [-19, 20], [-19.5, 40], [-16.5, Y_STRUBE - 1], [-R_BOR, Y_STRUBE]];
-    const kanalB: [number, number][] = [[R_BOR, Y_KANT], [16, Y_KANT], [19, 25], [17.5, 13], [B_X + 1, 5], [B_X, 3]];
-    const kanaler = new T.Group();
-    // Kanalerne er smallere end portene, så de passer ind ved strubestedet og styrekanten
-    kanaler.add(kanal(kanalA, 2.5), kanal(kanalB, 2.5), kanal([[-15.5, 12], [-9, 14.5], [-3, Y_BUND + 0.5]], 0.8));
-    for (const z of [PT_Z, -PT_Z]) {
-      const b = new T.Mesh(new T.CylinderGeometry(mm(PORT_D / 2), mm(PORT_D / 2), mm(6), 20), mørk);
-      b.position.set(mm(PT_X), mm(2.9), mm(z));
-      kanaler.add(b);
-    }
-    // O-ringe i portene
-    const ringe = new T.Group();
-    for (const [x, z] of [[A_X, 0], [B_X, 0], [PT_X, PT_Z], [PT_X, -PT_Z]] as const) {
-      const g = new T.Group();
+      g.position.x = mm(px);
       g.rotation.x = -Math.PI / 2;
-      g.position.set(mm(x), 0, mm(z));
-      g.add(oring(T, mm(PORT_SÆDE / 2 - 1.2), mm(1), mm(1), m.gummi, z === 0 ? FOR : undefined)); // P og T ligger uden for snittet
-      ringe.add(g);
+      g.add(r);
+      gruppe.add(g);
     }
 
-    // Trykvægten (4) i bunden af boringen, fjederen (6) over den og strubebøsningen (3) med strubestedet (5)
-    const trykvægt = dr([[0.01, Y_BUND + 1], [R_BOR - 0.1, Y_BUND + 1], [R_BOR - 0.1, Y_KANT - 3], [7, Y_KANT - 3], [7, Y_BUND + 9], [0.01, Y_BUND + 9]], m.staalSnit);
-    const fj = fjeder(T, mm(5.5), mm(0.9), mm(Y_BUND + 9.9), mm(37), 5, m.fjeder, FOR);
-    const tallerken = dr([[3, 37], [8.5, 37], [8.5, 38], [3, 38]], m.staalSnit);
-    const bøsning = new T.Group();
-    bøsning.add(dr([[7, 38], [R_BOR - 0.1, 38], [R_BOR - 0.1, Y_STRUBE - 2.5], [7, Y_STRUBE - 2.5]], m.staalSnit));
-    bøsning.add(dr([[7, Y_STRUBE + 2.5], [R_BOR - 0.1, Y_STRUBE + 2.5], [R_BOR - 0.1, HUS_H], [13, HUS_H], [13, HUS_H + 3], [7, HUS_H + 3]], m.staalSnit));
-    const stamme = dr([[0.01, Y_STRUBE + 3], [3, Y_STRUBE + 3], [3, HUS_H + 14], [0.01, HUS_H + 14]], m.staal);
-    const møtrik = sekskant(T, mm(5.5), mm(56), mm(62), m.staalSnit, mm(3));
-    // Drejeknappen (2) på en holder over huset
-    const knap = new T.Group();
-    knap.add(dr([[3, HUS_H], [23, HUS_H], [23, HUS_H + 8], [3, HUS_H + 8]], m.hus));
-    knap.add(dr([[3, HUS_H + 8], [17, HUS_H + 8], [16, HUS_H + 13], [KNAP_D / 2, HUS_H + 18], [KNAP_D / 2, KNAP_H - 3], [KNAP_D / 2 - 3, KNAP_H], [3, KNAP_H]], m.kul));
-    lod.add(trykvægt, fj, tallerken, bøsning, stamme, møtrik, knap);
-    gruppe.add(hus, kanaler, ringe);
+    // Drejeknap (2) med skalaring forneden og et greb med riller; hul indeni med stilleakslen ned til bøsningen
+    lod.add(dr([[R_GEVIND + 0.3, HUS_H], [KNAP_D / 2, HUS_H], [KNAP_D / 2, 73], [R_GEVIND + 0.3, 73]], m.alu));
+    lod.add(dr([
+      [12, 73], [14.5, 74.5], [15.4, 79], [17.5, 86], [17.5, 108.5], [15, 110], [3.5, 110], [3.5, 107], [13.6, 107],
+      [13.6, 86], [12.6, 80], [10, 76], [10, 73],
+    ], m.foring));
+    const greb = new T.Shape();
+    const RIFLER = 10;
+    for (let i = 0; i <= 120; i++) {
+      const v = (2 * Math.PI * i) / 120;
+      const r = mm(GREB_D / 2 - 1.6 * Math.pow(Math.abs(Math.cos((RIFLER * v) / 2)), 6));
+      if (i === 0) greb.moveTo(r * Math.cos(v), r * Math.sin(v));
+      else greb.lineTo(r * Math.cos(v), r * Math.sin(v));
+    }
+    greb.holes.push(new T.Path().absarc(0, 0, mm(17.4), 0, 2 * Math.PI, true));
+    const grebGeo = new T.ExtrudeGeometry(greb, { depth: mm(108.5 - 86), bevelEnabled: false });
+    grebGeo.translate(0, 0, mm(86));
+    const grebMat = m.foring.clone(); // grebet er ikke drejet, så det skal skæres af snitplanet som de andre dele
+    grebMat.clippingPlanes = snit;
+    const grebMesh = new T.Mesh(grebGeo, grebMat);
+    lod.add(grebMesh);
+    lod.add(dr([[0.01, 110], [15, 110], [GREB_D / 2 - 0.6, 110.4], [GREB_D / 2 - 1.2, KNAP_H], [0.01, KNAP_H]], m.foring));
+    lod.add(dr([[0.01, 60], [3.4, 60], [3.4, 107], [0.01, 107]], m.staalSnit)); // stilleakslen fra knappen til bøsningen
 
-    // Olien: ind i A, op til struben, ned gennem bøsningen og fjederrummet, ud ved trykvægtens styrekant og ned til B
-    const P = (pkt: number[][]) => pkt.map(([x, y]) => [mm(x), mm(y), 0] as [number, number, number]);
-    const olie = strømbånd(T, [P([[A_X, -30], ...kanalA, [-3, Y_STRUBE - 1], [-2, 40], [-2, Y_KANT + 2], [R_BOR - 2, Y_KANT], ...kanalB.slice(1), [B_X, -30]])], { start: TRYKFARVER.høj, midt: TRYKFARVER.midt, slut: TRYKFARVER.lav, radius: mm(2.2), fart: 0.3, antal: 18, opacitet: 0.9 });
-    gruppe.add(olie.gruppe);
+    // Olien: fra port A op gennem kanal A, ind gennem strubevinduet, ned gennem bøsningen og forbi trykvægtens styrekant
+    // ud i ringkanalen og kanal B til port B. Båndene ligger lige under snitfladen, inde i kanalerne; inde i bøsningen
+    // ligger de lidt foran snitplanet, så fjederen og stangen ikke skjuler dem.
+    const ind: [number, number, number?][] = [[A_X, -14], ...KANAL_A, [-5, 48.5, -2], [-2.6, 44, -2.5], [-2.6, 40, -2.5], [-5.1, 37.2, -2], [-5.4, 34.5, -1]];
+    const ud: [number, number, number?][] = [[4.2, 34.5, -1], [6.5, 33.2], [8.8, Y_KANT + 0.4], ...KANAL_B.slice().reverse(), [B_X, -14]];
+    const vej = (pkt: [number, number, number?][], z: number) => pkt.map(([x, y, zz]) => [mm(x), mm(y), -mm(zz ?? z)] as [number, number, number]);
+    const strube = strømbånd(T, [vej(ind, 1.2)], { start: TRYKFARVER.høj, slut: TRYKFARVER.midt, midtVed: 0.8, radius: mm(1.3), fart: 0.22, antal: 24, opacitet: 0.85 });
+    const efter = strømbånd(T, [vej(ud, 1.2)], { start: TRYKFARVER.midt, slut: TRYKFARVER.lav, midtVed: 0.25, radius: mm(1.4), fart: 0.22, antal: 24, opacitet: 0.85 });
+    gruppe.add(strube.gruppe, efter.gruppe);
 
+    gruppe.updateMatrixWorld(true);
     const p = (x: number, y: number, z = 0) => new T.Vector3(mm(x), mm(y), mm(z));
     return {
       gruppe,
       ankre: {
         sv_hus: p(-26, 45),
-        sv_knap: p(-KNAP_D / 2 + 2, 95),
-        sv_boesning: p(-8.5, 60),
-        sv_strube: p(-R_BOR, Y_STRUBE),
-        sv_trykvaegt: p(-8, Y_BUND + 5),
-        sv_fjeder: p(-5, 31),
-        sv_dyse: p(-9, 14.5),
-        sv_porte: p(B_X, 1),
-        'hyd-tryk': p(-19.5, 30),
-        sv_dp: p(-6, Y_STRUBE),
+        sv_knap: p(-GREB_D / 2 + 0.8, 97, -1),
+        sv_boesning: p(R_BØSNING - 1.5, 44),
+        sv_strube: p(-R_BØSNING + 0.5, Y_STRUBE),
+        sv_trykvaegt: p(-6, Y_BUND + 7),
+        sv_fjeder: p(4.4, fjBund + (fjTop - fjBund) / 2),
+        sv_dyse: p(-7.8, 12.3, -0.3),
+        sv_porte: p(B_X + 4.5, 1.1),
+        'hyd-tryk': p(-18.8, 30, -1.5),
+        sv_dp: p(-6.5, Y_STRUBE + 2, -1),
       },
-      lagObjekter: { tryk: [olie.gruppe] },
-      kamera: { position: [0.5, 1.3, 2.7], mål: [0, 0.6, 0] },
+      lagObjekter: { tryk: [strube.gruppe, efter.gruppe] },
+      kamera: { position: [0.66, 1.5, 2.6], mål: [0, 0.68, -0.05] },
       opdater(t) {
-        olie.opdater(t);
+        strube.opdater(t);
+        efter.opdater(t);
       },
       enhedPrMm: mm(1),
       tilslutninger: {

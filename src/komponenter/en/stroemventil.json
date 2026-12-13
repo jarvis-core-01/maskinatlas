@@ -11,8 +11,9 @@
       "The port pattern, the diameter of the ports and the seals, the bolt holes and the distance from the edge to the first bolt hole"
     ],
     "antaget": [
-      "The bore, the channels, the throttle sleeve, the pressure compensator, the spring and the nozzle are drawn from the sectional drawing without dimensions",
-      "The size of the pockets and the shape of the rotary knob are drawn from the dimensional drawing without dimensions"
+      "The bore, the channels, the throttle sleeve, the pressure compensator, the spring, the nozzle and the shape of the rotary knob are measured on the sectional drawing, which matches the width and height of the body",
+      "The size of the pockets is taken from the dimensional drawing without dimensions; the bolt holes through the base and the ports P and T, which do not lie in the plane of the section, are not drawn",
+      "The pressure compensator is shown in the controlling position, with the control edge in the middle of the annular channel to B"
     ],
     "stykliste": "The sectional drawing and the functional description in the data sheet (p. 4)",
     "bilag": []
@@ -27,12 +28,13 @@
     "Pressure compensator",
     "Throttling point",
     "Compression spring",
-    "Nozzle"
+    "Nozzle",
+    "O-rings in the ports"
   ],
   "labels": {
     "sv_hus": {
       "navn": "Body",
-      "def": "The body is bolted onto a plate with a standardised port pattern. Only ports A and B are used; the oil flows from A to B. If regulation is needed in both directions, a plate with non-return valves is fitted under the valve."
+      "def": "The body is bolted onto a plate with a standardised port pattern. Only ports A and B are used; the oil flows from A to B through cast channels. If regulation is needed in both directions, a plate with non-return valves is fitted under the valve."
     },
     "sv_knap": {
       "navn": "Rotary knob",
