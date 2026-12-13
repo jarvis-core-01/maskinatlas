@@ -169,3 +169,5 @@ Brug de samme farver til de samme stoffer i alle modeller, så de kan genkendes 
 | Plast (støtteelementer, bur) | Hvid. |
 | Kobber (viklinger, ledere, skinner) | Kobberbrun, let blank (`kobber`). |
 | Elektroblik og blødt jern (kerner, polsko, åg) | Mørk blågrå, let blank (`jern`). |
+| PUR-skum og anden skumisolering | Okkergul og mat (`skum`). |
+| Kapperør af PE-HD og andre sorte plastkapper | Mørkegrå, lys nok til at ses mod baggrunden (`kappe`). |

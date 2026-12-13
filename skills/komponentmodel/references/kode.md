@@ -91,7 +91,7 @@ Regler for koden:
 | `feltlinjer(T, løkker, { radius?, fart?, afstand?, opacitet? })` | Magnetfelt (laget `strom`): lukkede violette løkker med pile i feltets retning. En feltlinje er altid lukket: gennem jernet og tilbage. Samme `opdater(t, styrke)`. |
 | `STRØMFARVER` | `strøm` (citrongul) og `felt` (violet), så strøm og felt ikke forveksles med trykfarverne. |
 
-Materialerne til de indre dele findes allerede: `gummi` (næsten sort), `kul` (mørkegrå), `keramik` (næsten hvid), `fjeder` (fjederstål), `bronze` (gylden), `pakning` (grågrøn), `alu` (blågrå) og `plast` (hvid). Mangler der et stof, så tilføj det i `materialer()` med en kommentar, så alle modeller bruger samme farve til samme stof.
+Materialerne til de indre dele findes allerede: `gummi` (næsten sort), `kul` (mørkegrå), `keramik` (næsten hvid), `fjeder` (fjederstål), `bronze` (gylden), `pakning` (grågrøn), `alu` (blågrå), `plast` (hvid), `foring` (mørkegrå gummi), `kobber`, `jern` (elektroblik), `skum` (okkergul PUR-isolering) og `kappe` (mørkegrå PE-HD-kapperør). Mangler der et stof, så tilføj det i `materialer()` med en kommentar, så alle modeller bruger samme farve til samme stof.
 
 Lav ikke dine egne materialer med `new MeshStandardMaterial` i komponentfilen. Det gjorde knap hver tredje model i december 2026, og resultatet var, at stål, huse og roterende dele havde forskellige farver fra model til model, og at mørkegrå dele forsvandt mod den mørke baggrund. Har du brug for en farve, der ikke findes, så læg den i `materialer()`.
 

@@ -1,0 +1,71 @@
+{
+  "slug": "pre-insulated-district-heating-pipe",
+  "titel": "Pre-insulated district heating pipe",
+  "beskrivelse": "Pre-insulated district heating pipe with a wedge cut out so you can look inside: a steel service pipe, rigid PUR foam and a PE-HD casing pipe bonded into one pipe. Two alarm wires in the foam reveal moisture, and the bare pipe end is ready to be welded.",
+  "kilde": {
+    "model": "PREMANT UNO DN 100 insulation thickness two",
+    "udgave": "PRE_GB_BRG_juni26, 15.06.2026",
+    "maal": [
+      "The outside diameter and wall thickness of the service pipe and the outside diameter of the casing pipe for insulation thickness two (the table for the UNO pipe)",
+      "The bare pipe end without insulation (the dimension sketch for the UNO pipe)",
+      "The minimum wall thickness of the casing pipe (the table of PE-HD casing pipes)",
+      "The monitoring wires in the Nordic system: a bare and a tinned copper wire and their cross-section"
+    ],
+    "antaget": [
+      "The position of the wires: at ten and two o'clock and in the middle of the foam; the data sheet does not give their position",
+      "The welding bevel is drawn to the standard the data sheet refers to",
+      "The pipe is shown as a short piece; it is delivered six, twelve or sixteen metres long",
+      "The wires stick out of the foam a little at the pipe end, ready to be connected in the joint"
+    ],
+    "stykliste": "The system description: service pipe, thermal insulation, casing pipe and monitoring wires",
+    "bilag": []
+  },
+  "grupper": {
+    "Opbygning": "Construction"
+  },
+  "dele": [
+    "Service pipe",
+    "Thermal insulation",
+    "Casing pipe",
+    "Monitoring wires"
+  ],
+  "labels": {
+    "fjv_staal": {
+      "navn": "Service pipe",
+      "def": "A welded steel pipe of boiler steel that carries the district heating water. It takes the pressure and the forces that arise when the pipe gets hot and wants to expand but is held by the soil through the foam and the casing pipe."
+    },
+    "fjv_pur": {
+      "navn": "PUR insulation",
+      "def": "Rigid polyurethane foam, blown with cyclopentane between the service pipe and the casing pipe. The foam insulates and bonds the two pipes together, so they move as one pipe in the ground."
+    },
+    "fjv_kappe": {
+      "navn": "Casing pipe",
+      "def": "The PE-HD casing pipe keeps water and soil out and protects the foam. The friction between the casing pipe and the soil holds the pipe in place when the service pipe wants to expand."
+    },
+    "fjv_traad": {
+      "navn": "Alarm wires",
+      "def": "Two copper wires, one bare and one tinned, are foamed in along the whole length of the pipe. At every joint they are connected, so they form a loop through the whole line."
+    },
+    "fjv_ende": {
+      "navn": "Bare pipe end",
+      "def": "At the end the service pipe has no insulation and has a welding bevel, so the pipes can be welded together. Afterwards the joint is closed with a sleeve that is filled with PUR foam on site and shrunk or welded tight."
+    },
+    "fjernvarme": {
+      "def": "Hot water from the plant flows out to the consumers in the supply pipe and back in the return pipe. The colder the return, the more heat each litre of water has delivered."
+    },
+    "fjv_varmetab": {
+      "navn": "Heat loss",
+      "def": "Heat flows from the hot water out through the foam and the casing pipe to the soil. The loss per metre of pipe is smaller with thicker insulation, which is why the pipe comes with three insulation thicknesses."
+    },
+    "varmeledningsevne": {
+      "def": "How well a material conducts heat. The PUR foam conducts heat very poorly because it mostly consists of small closed cells of gas. If the foam gets wet, it conducts much better and the heat loss rises."
+    },
+    "fjv_alarm": {
+      "navn": "Alarm loop",
+      "def": "A monitoring instrument sends a small measuring current out along one wire and home along the other. That way it can see whether a wire is broken, and with a pulse it can find the place where the foam has become wet."
+    },
+    "isolationsmaaling": {
+      "def": "The instrument measures the resistance between the wires and the service pipe. Dry foam insulates well; if water gets in through a leaking joint or a crack in the casing pipe, the resistance falls and an alarm is given."
+    }
+  }
+}

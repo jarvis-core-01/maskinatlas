@@ -38,6 +38,8 @@ export function materialer(T: typeof THREE, snit: { x?: THREE.Plane[]; z?: THREE
     foring: std(0x4a5058, { roughness: 0.85, clippingPlanes: z }), // gummiforinger og andre store gummiflader: lysere end gummi, så formen kan ses
     kobber: std(0xc0773f, { metalness: 0.6, roughness: 0.4, clippingPlanes: z }), // viklinger og ledere
     jern: std(0x707985, { metalness: 0.55, roughness: 0.45, clippingPlanes: z }), // elektroblik, polsko og åg
+    skum: std(0xd9b44a, { roughness: 0.95, metalness: 0, clippingPlanes: z }), // PUR-skum og anden skumisolering: okkergul og mat
+    kappe: std(0x555b63, { roughness: 0.55, metalness: 0.05, clippingPlanes: z }), // kapperør af PE-HD og andre sorte plastkapper: mørkegrå, så formen kan ses mod baggrunden
   };
 }
 export type Materialer = ReturnType<typeof materialer>;
