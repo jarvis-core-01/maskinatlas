@@ -1,20 +1,23 @@
 {
   "slug": "non-return-valve",
   "titel": "Non-return valve",
-  "beskrivelse": "Spring-loaded lift check valve for fitting between two flanges, cut open: body with guide bush, plug and spring – and how it closes when the flow reverses.",
+  "beskrivelse": "Spring-loaded lift check valve clamped between two pipe flanges, cut open: body with guide bush, plug and spring – and how it closes when the flow reverses.",
   "kilde": {
-    "model": "BOA-RVK, PN 16, EN-GJL-250, DN 125 (between flanges)",
+    "model": "BOA-RVK DN 125 PN 16 in EN-GJL-250 (between flanges)",
     "udgave": "7119.1/17-EN",
     "maal": [
       "The face-to-face length between the flanges",
-      "The largest diameter of the body and the centring diameter for PN 16, where the body rests against the flange bolts",
-      "The diameter of the inlet and the outlet"
+      "The largest diameter of the body over the lugs and the centring diameter for PN 16",
+      "The diameter of the inlet and the outlet",
+      "The outside diameter, bolt circle and bolt holes of the pipe flanges to EN 1092-1 for PN 16"
     ],
     "antaget": [
-      "The wall thickness of the body, the chamber, the seat, the shape of the plug, the spindle, the guide bush and the spring are scaled from the sectional drawing, which applies to several sizes",
+      "The body profile, the chamber, the seat, the plug, the spindle, the guide bush and the spring are measured on the sectional drawing, which applies to several sizes, and scaled with the face-to-face length",
+      "The sectional drawing shows the body cut through a lug on one side and through a groove on the other. The model has eight lugs with a groove for each bolt; the number and the shape of the grooves are assumed",
+      "That the seat and the guide bush are cast in one piece with the body is inferred from the parts list, which for these sizes only has body, plug and spring",
       "The guide bush is drawn held by three ribs; the sectional drawing does not show how many there are",
-      "The outer contour of the body is simplified to a round arc; the centring against the bolts is shown as the outer diameter of the body",
-      "The plug is shown lifted while liquid is flowing; the wire and number of coils of the spring are assumed"
+      "The plug is shown lifted while liquid is flowing; the lift and the wire and coils of the spring are assumed",
+      "The pipe flanges are drawn as plate flanges; their thickness, the pipes, the gaskets and the length of the stud bolts are assumed"
     ],
     "stykliste": "The sectional drawing and the parts list in the booklet (DN 125–200, PN 6/10/16)",
     "bilag": []
@@ -23,12 +26,15 @@
   "dele": [
     "Body",
     "Valve plug",
-    "Spring"
+    "Spring",
+    "Pipe flanges",
+    "Gaskets",
+    "Stud bolts and nuts"
   ],
   "labels": {
     "rvk_hus": {
       "navn": "Valve body",
-      "def": "The body is cast in one piece with the seat and the guide bush. It is clamped between two pipe flanges, and the flange bolts hold it in the centre, so that the valve takes up very little space in the pipeline."
+      "def": "The body is cast in one piece with the seat and the guide bush. It has no flanges of its own but is clamped between the flanges of the pipe. On the outside of the body there are lugs with grooves between them, and the bolts lie in the grooves and hold the body in the centre of the pipe. That is why the valve takes up very little space in the pipeline."
     },
     "rvk_saede": {
       "navn": "Seat",
@@ -45,6 +51,10 @@
     "rvk_fjeder": {
       "navn": "Spring",
       "def": "The spring of stainless steel presses the plug against the seat. That is why the valve closes before the flow reverses, so that there is no pressure surge. It also means that the valve can be installed in any position."
+    },
+    "rvk_flanger": {
+      "navn": "Pipe flanges and bolts",
+      "def": "The valve is clamped between the two flanges of the pipe with long stud bolts, and there is a flat gasket on each side. The bolts pass outside the body and lie in the grooves between the lugs."
     },
     "rvk_aabning": {
       "navn": "Opening pressure",
