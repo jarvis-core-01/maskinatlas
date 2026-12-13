@@ -1,0 +1,78 @@
+{
+  "slug": "lithium-ion-cell",
+  "titel": "Lithium-ion cell",
+  "beskrivelse": "Cylindrical lithium-ion cell cut open: a negative and a positive electrode with separators in between are rolled into a spiral and sit in a steel can. The top is the positive terminal with a safety vent, and the can is the negative.",
+  "kilde": {
+    "titel": "Product specification, Lithium Ion INR21700 M50 18.2Wh",
+    "udgiver": "LG Chem (copy at Conrad)",
+    "model": "LG INR21700 50T / M50",
+    "udgave": "LRB-PS-CY18.2Wh-M50, rev. 0, 2017-09-22 (Conrad data sheet 2114679)",
+    "maal": [
+      "The diameter and height of the cell",
+      "The length and width of the electrodes, the thickness of the current collectors and coatings and the thickness of the separator (measured on a disassembled cell)",
+      "The materials of the electrodes: NMC on aluminium and graphite with silicon oxide on copper"
+    ],
+    "antaget": [
+      "The number of windings is calculated from the thickness of the layers and the space in the can; the electrodes then become almost a tenth longer than the measured ones, so the layers probably lie closer in the real cell",
+      "The hole in the middle of the winding and the height position of the winding",
+      "The top with lid, gasket, safety vent and insulating disc, the current tabs and the wall thickness of the can are drawn to the usual construction of cylindrical cells",
+      "The separators are too thin to be seen; they are only drawn where they stick out beyond the electrodes at the top and bottom"
+    ],
+    "stykliste": "The construction from the disassembly: positive and negative electrode with current collectors, separator and can with top",
+    "bilag": [
+      {
+        "udgave": "2020, 167 080534",
+        "udgiver": "Chen et al., Journal of The Electrochemical Society (open copy at the University of Warwick)",
+        "brugtTil": "Table II: the length and width of the electrodes and the thickness of current collectors, coatings and separator in a disassembled LG M50, and the chemistry of the electrodes"
+      }
+    ]
+  },
+  "grupper": {
+    "Elektroder": "Electrodes",
+    "Dåse og top": "Can and top"
+  },
+  "dele": [
+    "Positive electrode",
+    "Negative electrode",
+    "Current tabs",
+    "Separator",
+    "Can with top"
+  ],
+  "labels": {
+    "lc_positiv": {
+      "navn": "Positive electrode",
+      "def": "An aluminium foil coated on both sides with a lithium oxide of nickel, manganese and cobalt (NMC) with a lot of nickel. When the cell is discharged, it takes up lithium ions."
+    },
+    "lc_negativ": {
+      "navn": "Negative electrode",
+      "def": "A copper foil coated on both sides with graphite and silicon oxide. When the cell is charged, lithium ions are stored in the graphite and the silicon oxide."
+    },
+    "lc_separator": {
+      "navn": "Separator",
+      "def": "A very thin, porous plastic film between the electrodes. The ions can pass through it in the electrolyte, but it keeps the electrodes apart, so they do not short-circuit."
+    },
+    "lc_fane": {
+      "navn": "Current tabs",
+      "def": "Narrow strips welded onto the foils carry the current out: from the positive electrode to the top and from the negative to the bottom of the can."
+    },
+    "lc_daase": {
+      "navn": "Can",
+      "def": "The nickel-plated steel can is the negative terminal of the cell and holds the winding together. On the outside sits a thin insulating sleeve."
+    },
+    "lc_top": {
+      "navn": "Top with safety vent",
+      "def": "The top is the positive terminal. Under it sits a current interrupt device that breaks the current if the pressure in the cell rises, and a safety vent that opens and lets the gas out, so the cell does not burst."
+    },
+    "lc_pakning": {
+      "navn": "Gasket",
+      "def": "A plastic gasket insulates the top from the can and seals the cell when the edge of the can is pressed in over it."
+    },
+    "batteri": {
+      "def": "The capacity is the charge the cell can deliver, measured in ampere-hours. It depends on how much electrode there is room for, and falls at large currents and low temperature."
+    },
+    "lc_ioner": {
+      "navn": "Current and ions",
+      "def": "When the cell is discharged, lithium ions go through the separator from the negative to the positive electrode, and the electrons go the same way round, through the load. The current is taken to come out of the top, the positive terminal."
+    }
+  }
+}
