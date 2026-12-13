@@ -116,7 +116,8 @@ labels: [
   - Sæt ankeret på en flade, der kan ses fra startkameraet, typisk i snitfladen for indre dele.
   - Et anker bag en anden del, inde i et lukket hus eller i tomt rum er en fejl: labelet vises alligevel og peger på det forkerte. Galleriet melder skjulte ankre og ankre uden for billedet.
   - Ankre på dele, der drejer, skal følge med (regn dem om i `opdater`), ellers peger labelet ud i luften, når delen har drejet. Det er ofte nemmere at sætte ankeret på en rund del, der ser ens ud, uanset hvordan den står.
-  - Spred ankrene. Ligger mange tæt, løftes labelene op over hinanden med lange streger, og modellen bliver svær at læse.
+  - Ankeret er kun prikken: teksten står ude ved siden af modellen med en streg ind til prikken (`labelplacering.ts`, fælles for viseren og galleriet). Læg derfor aldrig et anker et sted for at få teksten et bestemt sted hen; læg det på delen.
+  - Spred ankrene. Ligger mange tæt, krydser stregerne hinanden, og det er svært at se, hvilken tekst der hører til hvilken prik.
 
 ## 5. Kilde, bilag og dele
 

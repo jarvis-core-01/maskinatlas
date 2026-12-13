@@ -73,10 +73,11 @@ En model er først færdig, når den består alle punkter herunder. De fleste ka
    - Brug `materialer()` fra `dele.ts`, så samme stof har samme farve i alle modeller (se `references/dele.md`). Roterende dele er orange.
    - Baggrunden er næsten sort (`#0d1117`). Mørke dele mod baggrunden og mørke dele mod hinanden forsvinder. Gør dem lyse nok til, at kanten kan ses, eller sæt en lys nabo op ad dem.
    - To dele, der støder op til hinanden, må ikke have næsten samme farve, medmindre de er samme stof.
-6. **Labels kan læses.**
-   - Galleriet melder ingen `skjulte`, `udenfor` eller `loeftet`. Det gælder alle labels, også dem i andre grupper og lag: de vises fra samme startkamera, når man slår gruppen eller laget til. Galleriet ser ikke gennemsigtige dele (olie, glas) som noget, der dækker.
+6. **Labels kan læses, og ingen tekst ligger inde i figuren.**
+   - Prikken sidder på delen; teksten står ude ved siden af modellen (kolonner til siden, på en telefon rækker over og under) med en tynd streg ind til prikken. Det gør viseren selv (`src/komponenter/labelplacering.ts`), og den trækker kameraet tilbage, så der er plads. Modellen skal derfor ikke selv lave plads til tekster: startkameraet sættes efter modellen alene.
+   - Galleriet melder ingen `skjulte`, `udenfor` eller `trangt` (`trangt`: et label, der ikke kunne stå frit, oven i et andet eller inde over modellen). Det gælder alle labels, også dem i andre grupper og lag: de vises fra samme startkamera, når man slår gruppen eller laget til. Galleriet ser ikke gennemsigtige dele (olie, glas) som noget, der dækker.
    - Højst otte labels er synlige ad gangen i hvert lag. Det gælder også tryk og effekt: har modellen flere, så fordel dem på grupper, eller skær ned.
-   - Navnene er korte (højst tre ord), og ankrene er spredt, så stregerne ikke klumper sig.
+   - Navnene er korte (højst tre ord): de står i en kolonne, og et langt navn gør kolonnen bred og modellen mindre. Ankrene er spredt, så prikkerne ikke klumper sig, og stregerne ikke krydser hinanden.
    - Et anker sidder på den flade, labelet handler om, ikke i tomt rum.
 7. **Strømmen ses som strøm.**
    - Strømbåndene løber inde i kanalerne og kommer kun ud ved porte og studse.
@@ -218,9 +219,9 @@ Ret alle fejl, som tjek.ts melder, og byg igen, indtil bygget går igennem. Type
 node skills/komponentmodel/scripts/galleri.mjs . "<scratchpad>/galleri-<id>" --port 4331 <id>
 ```
 
-Åbn `http://localhost:4331/` i browseren (`preview_start {url}` eller en launch.json-post), og hold fanen fremme, til der står "Færdig". Scriptet gemmer `<id>-start.png` (startkameraet med de første labels), `<id>-lag.png` (tryk og effekt), `<id>-forfra.png` (ortografisk lige forfra, uden labels) og `<id>-bag.png` (skråt bagfra), og `galleri.json` med målingerne. Uden id tegnes alle modeller, og der laves kontaktark med seks pr. ark. Det bruges til at se hele samlingen igennem.
+Åbn `http://localhost:4331/` i browseren (`preview_start {url}` eller en launch.json-post), og hold fanen fremme, til der står "Færdig". Scriptet gemmer `<id>-start.png` (som siden viser modellen først: kameraet trukket tilbage og teksterne ved siden af), `<id>-lag.png` (tryk og effekt), `<id>-forfra.png` (ortografisk lige forfra, uden labels) og `<id>-bag.png` (skråt bagfra), og `galleri.json` med målingerne. Uden id tegnes alle modeller, og der laves kontaktark med seks pr. ark. Det bruges til at se hele samlingen igennem.
 
-1. **Målingerne** i `galleri.json` skal opfylde kvalitetsbarren: `beskaaret` tom, `fylder` cirka 0,55 til 0,9, og ingen `skjulte`, `udenfor` eller `loeftet`. Et skjult anker betyder, at labelet peger på noget, der ikke kan ses fra start: flyt ankeret, eller ret snittet.
+1. **Målingerne** i `galleri.json` skal opfylde kvalitetsbarren: `beskaaret` tom, `fylder` cirka 0,55 til 0,9 (begge målt fra modellens eget startkamera, uden plads til tekster), og ingen `skjulte`, `udenfor` eller `trangt`. Et skjult anker betyder, at labelet peger på noget, der ikke kan ses fra start: flyt ankeret, eller ret snittet.
 2. **Overlejr tegningen.** Læg producentens snittegning oven på forfra-billedet i samme målestok:
    ```bash
    python skills/komponentmodel/scripts/overlay.py "<galleri>/<id>-forfra.png" <pxPrMm> "$D/snit.png" <tegningens px pr. mm> "$D/overlay.png" \
@@ -347,7 +348,7 @@ Stop preview-serveren:
   - *Omgivelserne dominerer:* kanal (pitotrør), tank (niveautransmitter), skrogsider (bovpropel), stativ (pladevarmeveksler), lange rør ud af billedet (kompensator). Den komponent, siden handler om, skal være det største i billedet.
   - *Startkameraet:* for tæt på og beskåret (reluktansmotor, ottomotor), eller en lille model langt væk. Hele anlægget i stedet for komponenten (centrifugalpumpen med ventil og manometre) gør pumpen lille.
   - *Pointen kan ikke ses fra start:* kløerne i en klokobling, de krydsende kanaler i en krydsvarmeveksler, stemplerne i en aksialstempelpumpe. Vælg snit og kamera, så det, komponenten er kendt for, er det første, man ser.
-  - *Labels i klump:* tolv tryk- og effektlabels oven på en lille pumpe (centrifugalpumpe), seks labels samme sted (trykleje, separator, vibrationsdæmper). Spred ankrene, og brug grupper.
+  - *Labels i klump:* tolv tryk- og effektlabels oven på en lille pumpe (centrifugalpumpe), seks labels samme sted (trykleje, separator, vibrationsdæmper). Spred ankrene, og brug grupper. (Siden 2026-12-13 står teksterne uden for figuren; klumpede ankre giver nu krydsende streger i stedet for stablede tekster.)
   - *Strømbånd som lyn:* tynde, hurtige bånd, der går uden for huset (kontraventil, magnetventil). Båndene følger kanalerne og ligner en strøm.
   - *Egne materialer:* knap hver tredje model laver sine egne farver i stedet for `materialer()`, så stål, roterende dele og huse har forskellige farver fra model til model, og mørkegrå dele forsvinder mod baggrunden.
   - *Elektriske komponenter* viste sjældent, hvor strømmen løber, eller hvor feltet går, selv om det er hele pointen (fejlstrømsafbryder, transformere, motorer, flowmåler). De få, der gjorde det, brugte trykfarverne eller tilfældige farver. Brug laget `strom` med `elstrøm` og `feltlinjer`, og flyt strøm, der ligger i laget `tryk`, derover, når modellen alligevel rettes.

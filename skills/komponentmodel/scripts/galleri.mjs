@@ -8,18 +8,20 @@
 // gemt. Den kører også i en skjult fane, men hurtigst, når fanen er fremme.
 //
 // For hver model gemmes:
-//   <id>-start.png   startkameraet med de labels, siden viser først (laget dele, første gruppe)
-//   <id>-lag.png     startkameraet med lagene tryk og effekt slået til (kun hvis modellen har dem)
+//   <id>-start.png   som siden viser modellen først (laget dele, første gruppe): startkameraet trukket tilbage, så
+//                    teksterne kan stå ved siden af modellen med en streg ind til prikken på delen (labelplacering.ts)
+//   <id>-lag.png     samme kamera med lagene tryk, effekt og strøm slået til (kun hvis modellen har dem)
 //   <id>-forfra.png  lige forfra mod snittet uden labels, ortografisk i kendt målestok (pxPrMm i galleri.json):
 //                    læg producentens snittegning ovenpå med overlay.py og se, om proportionerne passer
 //   <id>-bag.png     skråt bagfra og oppefra uden labels: ydersiden, som ikke er skåret væk
 // og kontaktark med seks modeller pr. ark (ark-start-NN.png, ark-lag-NN.png), som kan læses med Read.
 // galleri.json har målingerne pr. model:
-//   beskaaret   hvilke kanter af startbilledet modellen rører (tom liste: intet er skåret af)
-//   fylder      hvor stor en del af billedets bredde eller højde den tegnede model fylder (under cirka 0,5 er den lille)
+//   beskaaret   hvilke kanter modellen rører set fra modellens eget startkamera (tom liste: intet er skåret af)
+//   fylder      hvor stor en del af billedets bredde eller højde den tegnede model fylder fra samme kamera (under
+//               cirka 0,5 er den lille). Begge måles uden plads til tekster; siden trækker selv kameraet tilbage.
 //   skjulte     labels, hvis ankerpunkt ligger bag en anden del set fra startkameraet (sidens labels vises alligevel)
 //   udenfor     labels, hvis ankerpunkt ligger uden for billedet
-//   loeftet     labels, der måtte løftes mere end tre labelhøjder for ikke at dække andre (trængsel)
+//   trangt      labels, der ikke kunne stå frit i startbilledet: oven i et andet label eller inde over modellen
 //   dele, trekanter, materialer: hvor detaljeret modellen er
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -42,6 +44,7 @@ const indgang = `
 import * as THREE from 'three';
 import { komponenter } from '${sti('src/komponenter/index.ts')}';
 import { lukSnitflader } from '${sti('src/komponenter/snitflader.ts')}';
+import { kasseSet, modelPunkter, placer, tilpasMedLabels } from '${sti('src/komponenter/labelplacering.ts')}';
 import begrebsdata from '${sti('src/data/studie/begreber.json')}';
 const VALGTE = ${JSON.stringify(valgte)};
 const W = 960, H = 720;
@@ -71,38 +74,41 @@ function navnPå(l) {
 }
 
 // Labels tegnes som på siden: en prik ved ankeret, en streg op og en boks; overlapper en boks en anden, løftes den.
-function tegnLabels(model, labels, kam) {
+// Som .komp-label på siden: .8rem (12,8 px), polstring .5rem i hver side og en kant på 1 px
+const LABEL_H = 24;
+const SKRIFT = '12.8px system-ui, sans-serif';
+const labelBredde = (l) => { tegn.font = SKRIFT; return tegn.measureText(navnPå(l)).width + 18; };
+
+// Labels tegnes som på siden (labelplacering.ts): en prik på delen, teksten ude ved siden af modellen og en streg
+// imellem. Returnerer, hvor mange labels der ikke kunne stå frit: oven i et andet label eller inde over modellen.
+function tegnLabels(model, labels, kam, punkter) {
+  const maxB = Math.max(0, ...labels.map(labelBredde));
   const p = new THREE.Vector3();
-  const synlige = [];
+  const ankre = [];
   for (const l of labels) {
     p.copy(model.ankre[l.id]).project(kam);
     if (p.z > 1) continue;
-    synlige.push({ l, x: ((p.x + 1) / 2) * W, y: ((1 - p.y) / 2) * H });
+    ankre.push({ id: l.id, x: ((p.x + 1) / 2) * W, y: ((1 - p.y) / 2) * H, b: labelBredde(l), h: LABEL_H });
   }
-  synlige.sort((a, c) => c.y - a.y);
-  tegn.font = '600 15px system-ui, sans-serif';
-  const placeret = [];
-  let løftet = 0;
-  for (const s of synlige) {
-    const tekst = navnPå(s.l);
-    const bredde = tegn.measureText(tekst).width + 16, højde = 24;
-    const v = s.x - bredde / 2, hø = s.x + bredde / 2;
-    let bund = s.y - 12;
-    for (let i = 0; i < 20; i++) {
-      const ramt = placeret.find((r) => v < r.h + 4 && hø > r.v - 4 && bund > r.o - 4 && bund - højde < r.n + 4);
-      if (!ramt) break;
-      bund = ramt.o - 4;
-    }
-    if (s.y - 12 - bund > 3 * højde) løftet++;
-    placeret.push({ v, h: hø, o: bund - højde, n: bund });
-    tegn.strokeStyle = '#6ea8fe'; tegn.lineWidth = 1.5;
-    tegn.beginPath(); tegn.moveTo(s.x, s.y); tegn.lineTo(s.x, bund); tegn.stroke();
-    tegn.fillStyle = '#6ea8fe'; tegn.beginPath(); tegn.arc(s.x, s.y, 4, 0, 7); tegn.fill();
-    tegn.fillStyle = 'rgba(13,17,23,0.92)'; tegn.strokeStyle = '#3a4250';
-    tegn.beginPath(); tegn.roundRect(v, bund - højde, bredde, højde, 6); tegn.fill(); tegn.stroke();
-    tegn.fillStyle = '#e6edf3'; tegn.fillText(tekst, v + 8, bund - 7);
+  const kasse = kasseSet(punkter, kam, { b: W, h: H }) ?? { v: W / 2, h: W / 2, o: H / 2, n: H / 2 };
+  const placeret = placer(ankre, kasse, { b: W, h: H }, maxB);
+  const boks = (pl) => { const a = ankre.find((x) => x.id === pl.id); return { v: pl.x, h: pl.x + a.b, o: pl.y, n: pl.y + a.h }; };
+  const ind = (r, s, luft) => r.v < s.h - luft && r.h > s.v + luft && r.o < s.n - luft && r.n > s.o + luft;
+  let trangt = 0;
+  tegn.font = SKRIFT;
+  for (const pl of placeret) {
+    const a = ankre.find((x) => x.id === pl.id);
+    const r = boks(pl);
+    if (ind(r, kasse, 4) || placeret.some((q) => q !== pl && ind(r, boks(q), 1))) trangt++;
+    tegn.strokeStyle = '#8b949e'; tegn.lineWidth = 1;
+    tegn.beginPath(); tegn.moveTo(pl.sx, pl.sy); tegn.lineTo(a.x, a.y); tegn.stroke();
+    tegn.fillStyle = '#6ea8fe'; tegn.strokeStyle = '#0d1117'; tegn.lineWidth = 1.5;
+    tegn.beginPath(); tegn.arc(a.x, a.y, 4, 0, 7); tegn.fill(); tegn.stroke();
+    tegn.fillStyle = 'rgba(13,17,23,0.92)'; tegn.strokeStyle = '#3a4250'; tegn.lineWidth = 1;
+    tegn.beginPath(); tegn.roundRect(r.v, r.o, a.b, a.h, 6); tegn.fill(); tegn.stroke();
+    tegn.fillStyle = '#e6edf3'; tegn.fillText(navnPå(labels.find((l) => l.id === pl.id)), r.v + 8, r.n - 7);
   }
-  return løftet;
+  return trangt;
 }
 
 // Er ankeret skjult bag en anden del? Stråle fra kameraet; træf i den bortskårne del tæller ikke.
@@ -186,24 +192,36 @@ async function kør() {
     const deleLabels = k.labels.filter((l) => l.lag === 'dele' && (!grupper.length || l.gruppe === grupper[0]));
     const lagLabels = k.labels.filter((l) => l.lag !== 'dele');
 
-    let pixel = null;
     const billede = async (navn, labels, lag, kamera = kam) => {
       visLag(lag);
       renderer.render(scene, kamera);
       tegn.clearRect(0, 0, W, H);
       tegn.drawImage(lærred, 0, 0);
-      if (navn === 'start') pixel = tegnetKasse();
-      const løftet = labels ? tegnLabels(model, labels, kam) : 0;
+      const trangt = labels ? tegnLabels(model, labels, kamera, punkter) : 0;
       await send(k.id + '-' + navn + '.png', ark);
-      return løftet;
+      return trangt;
     };
 
-    // Startkameraet
+    // Startkameraet, som modellen angiver det: her måles, om modellen er beskåret, og hvor meget den fylder
     kam.position.set(...model.kamera.position);
     kam.lookAt(new THREE.Vector3(...model.kamera.mål));
     kam.updateMatrixWorld(true);
-    const løftet = await billede('start', deleLabels, []);
-    if (lagLabels.length || Object.keys(lagObj).length) await billede('lag', lagLabels, Object.keys(lagObj));
+    visLag([]);
+    renderer.render(scene, kam);
+    tegn.clearRect(0, 0, W, H);
+    tegn.drawImage(lærred, 0, 0);
+    const pixel = tegnetKasse();
+    // Start- og lagbilledet tages som på siden: kameraet trukket tilbage, så der er plads til teksterne ved siden af
+    const punkter = modelPunkter(model);
+    // Som på siden sættes kameraet efter de labels, der er vist på billedet
+    const sidenFor = (ls) => {
+      const c = kam.clone();
+      tilpasMedLabels(c, new THREE.Vector3(...model.kamera.mål), punkter, { b: W, h: H }, ls.map((l) => ({ p: model.ankre[l.id], b: labelBredde(l) })), LABEL_H);
+      return c;
+    };
+    const siden = sidenFor(deleLabels);
+    const trangt = await billede('start', deleLabels, [], siden);
+    if (lagLabels.length || Object.keys(lagObj).length) await billede('lag', lagLabels, Object.keys(lagObj), sidenFor(lagLabels));
     // Målinger i startkameraet (lagene slået fra, som når siden åbner)
     visLag([]);
     // Kun synlige dele: setFromObject tager også de skjulte lag (strømbånd uden for huset) med.
@@ -218,9 +236,10 @@ async function kør() {
     for (const l of k.labels) {
       const a = model.ankre[l.id];
       if (!a) continue;
-      const pr = a.clone().project(kam);
+      // Fra kameraet i startbilledet (som siden sætter det), ikke modellens eget
+      const pr = a.clone().project(siden);
       if (Math.abs(pr.x) > 1 || Math.abs(pr.y) > 1) udenfor.push(l.id);
-      else if (skjult(model, a, kam)) skjulte.push(l.id);
+      else if (skjult(model, a, siden)) skjulte.push(l.id);
     }
     let dele = 0, trekanter = 0;
     const materialer = new Set();
@@ -248,7 +267,7 @@ async function kør() {
     kam.position.copy(midt).add(new THREE.Vector3(-0.55, 0.55, -0.63).normalize().multiplyScalar(afst2)); kam.lookAt(midt); kam.updateMatrixWorld(true);
     await billede('bag', null, []);
 
-    mål.push({ id: k.id, titel: k.titel, fag: k.fag, beskaaret: pixel.kanter, fylder: pixel.fylder, skjulte, udenfor, loeftet: løftet, labels: k.labels.length, pxPrMm, forfraMidtMm, dele, trekanter: Math.round(trekanter), materialer: materialer.size, lag: Object.keys(lagObj), harLag: Boolean(lagLabels.length || Object.keys(lagObj).length) });
+    mål.push({ id: k.id, titel: k.titel, fag: k.fag, beskaaret: pixel.kanter, fylder: pixel.fylder, skjulte, udenfor, trangt, labels: k.labels.length, pxPrMm, forfraMidtMm, dele, trekanter: Math.round(trekanter), materialer: materialer.size, lag: Object.keys(lagObj), harLag: Boolean(lagLabels.length || Object.keys(lagObj).length) });
     } catch (e) {
       mål.push({ id: k.id, fejl: String(e) });
     } finally {

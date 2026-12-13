@@ -340,9 +340,12 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 .komp-scene { position: relative; overflow: hidden; }
 .komp-laerred { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 .komp-labels { position: absolute; inset: 0; pointer-events: none; }
-.komp-label { position: absolute; left: 0; top: 0; translate: -50% calc(-100% - 12px - var(--loeft, 0px)); pointer-events: auto; white-space: nowrap; font: inherit; font-size: .8rem; line-height: 1.2; padding: .2rem .5rem; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--heading); cursor: pointer; box-shadow: 0 1px 4px rgb(0 0 0 / .15); }
-.komp-label::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: calc(12px + var(--loeft, 0px)); background: var(--muted); }
-.komp-label::before { content: ""; position: absolute; left: calc(50% - 3px); top: calc(100% + 9px + var(--loeft, 0px)); width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+/* Teksten står ude ved siden af modellen (viser.ts sætter transform); prikken på delen og stregen derind er SVG */
+.komp-streger { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.komp-streger line { stroke: var(--muted); stroke-width: 1; }
+.komp-streger circle { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.komp-streger .valgt line { stroke: var(--accent); stroke-width: 1.5; }
+.komp-label { position: absolute; left: 0; top: 0; pointer-events: auto; white-space: nowrap; font: inherit; font-size: .8rem; line-height: 1.2; padding: .2rem .5rem; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--heading); cursor: pointer; box-shadow: 0 1px 4px rgb(0 0 0 / .15); }
 .komp-label[data-lag="tryk"] { border-color: #3b82c4; }
 .komp-label[data-lag="effekt"] { border-color: #c47a3b; }
 .komp-label.valgt { background: var(--accent); border-color: var(--accent); color: #fff; z-index: 1; }

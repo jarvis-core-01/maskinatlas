@@ -1,7 +1,9 @@
-// Den fælles 3D-viser til komponenterne. Kører i browseren: tegner modellen, placerer labels oven på den,
-// og viser navn, symbol, enhed og definition, når man klikker på et label.
+// Den fælles 3D-viser til komponenterne. Kører i browseren: tegner modellen, sætter en prik på hver del og labelens
+// tekst ude ved siden af modellen med en streg ind til prikken (labelplacering.ts), og viser navn, symbol, enhed og
+// definition, når man klikker på et label.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { kasseSet, modelPunkter, placer, tilpasMedLabels, type Anker } from './labelplacering';
 import { lukSnitflader } from './snitflader';
 import type { Komponent, Lag } from './typer';
 
@@ -26,7 +28,7 @@ export interface VistFormel {
   symboler: Record<string, string>;
 }
 
-const STREG = 12; // px fra ankerpunkt til label (som i site.css)
+const SVG = 'http://www.w3.org/2000/svg';
 // Viserens egne tekster på sidens sprog (<html lang>); labelenes tekster kommer færdige fra siden.
 const EN = typeof document !== 'undefined' && document.documentElement.lang === 'en';
 
@@ -61,19 +63,25 @@ export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>
   styring.enableDamping = true;
   styring.minDistance = 1.5;
   styring.maxDistance = 14;
-  const nulstil = () => {
-    kamera.position.set(...model.kamera.position);
-    styring.target.set(...model.kamera.mål);
-    styring.update();
-  };
-  nulstil();
 
-  // Labels: en knap pr. label, placeret over sit ankerpunkt hvert billede
+  // Labels: en knap pr. label ude ved siden af modellen og en prik på delen med en streg ind til den
   for (const l of labels) {
     if (!model.ankre[l.id]) throw new Error(`${komponent.id}: label "${l.id}" har intet ankerpunkt i modellen`);
   }
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.classList.add('komp-streger');
+  svg.setAttribute('aria-hidden', 'true');
+  lagDiv.appendChild(svg);
+  const streger = new Map<string, { g: SVGGElement; linje: SVGLineElement; prik: SVGCircleElement }>();
   const knapper = new Map<string, HTMLButtonElement>();
   for (const l of labels) {
+    const g = document.createElementNS(SVG, 'g');
+    const linje = document.createElementNS(SVG, 'line');
+    const prik = document.createElementNS(SVG, 'circle');
+    prik.setAttribute('r', '3.5');
+    g.append(linje, prik);
+    svg.appendChild(g);
+    streger.set(l.id, { g, linje, prik });
     const k = document.createElement('button');
     k.type = 'button';
     k.className = 'komp-label';
@@ -87,10 +95,40 @@ export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>
     knapper.set(l.id, k);
   }
 
+  // Kameraet: modellens eget startkamera, trukket tilbage og flyttet, så der er plads til teksterne ved siden af.
+  // Bredden af alle labels (også dem i lag, der er slået fra) huskes, så pladsen ikke skifter, når man slår lag til.
+  const punkter = modelPunkter(model);
+  const bredder = new Map<string, number>();
+  let labelHøjde = 24;
+  const mål = () => {
+    for (const [id, k] of knapper) if (!k.hidden && k.offsetWidth) bredder.set(id, Math.max(k.offsetWidth, bredder.get(id) ?? 0));
+    for (const k of knapper.values()) if (!k.hidden && k.offsetHeight) labelHøjde = k.offsetHeight;
+  };
+  let rørt = false; // har brugeren drejet eller zoomet, siden kameraet blev sat?
+  styring.addEventListener('start', () => (rørt = true));
+  const nulstil = () => {
+    kamera.position.set(...model.kamera.position);
+    styring.target.set(...model.kamera.mål);
+    const lærredMål = { b: lærred.clientWidth, h: lærred.clientHeight };
+    // Pladsen regnes efter de labels, der er vist nu (lag og gruppe), så modellen bliver så stor som muligt
+    const viste = labels.filter((l) => !knapper.get(l.id)!.hidden);
+    if (lærredMål.b && lærredMål.h && viste.length) {
+      mål();
+      tilpasMedLabels(kamera, styring.target, punkter, lærredMål, viste.map((l) => ({ p: model.ankre[l.id], b: bredder.get(l.id) ?? 0 })), labelHøjde);
+    } else {
+      kamera.clearViewOffset();
+    }
+    // Kameraet kan være trukket langt tilbage på en lille skærm: lad zoomen nå mindst dertil
+    styring.maxDistance = Math.max(14, 1.5 * kamera.position.distanceTo(styring.target));
+    styring.update();
+    rørt = false;
+  };
+
   let valgt: string | null = null;
   function vælg(id: string | null) {
     valgt = id;
     for (const [lid, k] of knapper) k.classList.toggle('valgt', lid === id);
+    for (const [lid, s] of streger) s.g.classList.toggle('valgt', lid === id);
     const l = labels.find((x) => x.id === id);
     if (!l) {
       panel.innerHTML = EN
@@ -125,6 +163,8 @@ export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>
     for (const [lag, objekter] of Object.entries(model.lagObjekter ?? {})) {
       for (const o of objekter ?? []) o.visible = aktive.has(lag as Lag);
     }
+    // Andre labels kræver anden plads: sæt kameraet igen, medmindre man selv har drejet eller zoomet
+    if (!rørt) nulstil();
   }
   for (const k of lagKnapper) {
     k.addEventListener('click', () => {
@@ -150,6 +190,7 @@ export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>
       vælg(l.id);
     });
   }
+  mål(); // alle labels er synlige endnu: husk deres bredde, før lagene skjuler nogle af dem
   visLag();
 
   // Bevægelse
@@ -171,11 +212,19 @@ export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>
     const { clientWidth: b, clientHeight: h } = lærred;
     if (!b || !h) return;
     renderer.setSize(b, h, false);
-    kamera.aspect = b / h;
-    kamera.updateProjectionMatrix();
+    const v = kamera.view;
+    if (v?.enabled) {
+      // Forskydningen (fra tilpasKamera) står i pixel: skalér den med lærredet
+      kamera.setViewOffset(b, h, (v.offsetX / v.fullWidth) * b, (v.offsetY / v.fullHeight) * h, b, h);
+    } else {
+      kamera.aspect = b / h;
+      kamera.updateProjectionMatrix();
+    }
+    if (!rørt) nulstil(); // skifter skærmen størrelse, før man har drejet modellen, sættes kameraet igen
   };
   new ResizeObserver(tilpas).observe(lærred);
   tilpas();
+  nulstil();
 
   const ur = new THREE.Clock();
   const p = new THREE.Vector3();
@@ -187,31 +236,35 @@ export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>
     renderer.render(scene, kamera);
     const b = lærred.clientWidth;
     const h = lærred.clientHeight;
-    // Placér labels nedefra og op; overlapper et label et andet, løftes det op over det med en længere streg.
-    const synlige: { k: HTMLButtonElement; x: number; y: number }[] = [];
+    // Prikken på delen, teksten ude ved siden af modellen og en streg imellem (labelplacering.ts)
+    const synlige: Anker[] = [];
     for (const [id, k] of knapper) {
-      if (k.hidden) continue;
+      const s = streger.get(id)!;
+      if (k.hidden) {
+        s.g.style.display = 'none';
+        continue;
+      }
       p.copy(model.ankre[id]).project(kamera);
       const bag = p.z > 1;
       k.style.visibility = bag ? 'hidden' : '';
-      if (!bag) synlige.push({ k, x: ((p.x + 1) / 2) * b, y: ((1 - p.y) / 2) * h });
+      s.g.style.display = bag ? 'none' : '';
+      // Bredderne er målt én gang (mål()); at læse offsetWidth her ville tvinge siden til at regne layout pr. label
+      if (!bag) synlige.push({ id, x: ((p.x + 1) / 2) * b, y: ((1 - p.y) / 2) * h, b: bredder.get(id) ?? 120, h: labelHøjde });
     }
-    synlige.sort((a, c) => c.y - a.y);
-    const placeret: { v: number; h: number; o: number; n: number }[] = [];
-    for (const s of synlige) {
-      const bredde = s.k.offsetWidth;
-      const højde = s.k.offsetHeight;
-      const v = s.x - bredde / 2;
-      const hø = s.x + bredde / 2;
-      let bund = s.y - STREG;
-      for (let forsøg = 0; forsøg < 20; forsøg++) {
-        const ramt = placeret.find((r) => v < r.h + 4 && hø > r.v - 4 && bund > r.o - 4 && bund - højde < r.n + 4);
-        if (!ramt) break;
-        bund = ramt.o - 4;
-      }
-      placeret.push({ v, h: hø, o: bund - højde, n: bund });
-      s.k.style.transform = `translate(${s.x}px, ${s.y}px)`;
-      s.k.style.setProperty('--loeft', `${s.y - STREG - bund}px`);
+    const lærredMål = { b, h };
+    const kasse = kasseSet(punkter, kamera, lærredMål) ?? { v: b / 2, h: b / 2, o: h / 2, n: h / 2 };
+    // Kolonner eller rækker vælges efter de viste labels, som da kameraet blev sat i nulstil
+    const maxB = Math.max(0, ...[...knapper].filter(([, k]) => !k.hidden).map(([id]) => bredder.get(id) ?? 0));
+    for (const pl of placer(synlige, kasse, lærredMål, maxB)) {
+      const a = synlige.find((x) => x.id === pl.id)!;
+      const s = streger.get(pl.id)!;
+      knapper.get(pl.id)!.style.transform = `translate(${pl.x}px, ${pl.y}px)`;
+      s.linje.setAttribute('x1', String(pl.sx));
+      s.linje.setAttribute('y1', String(pl.sy));
+      s.linje.setAttribute('x2', String(a.x));
+      s.linje.setAttribute('y2', String(a.y));
+      s.prik.setAttribute('cx', String(a.x));
+      s.prik.setAttribute('cy', String(a.y));
     }
   });
 }
