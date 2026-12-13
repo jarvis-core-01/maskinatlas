@@ -1,0 +1,39 @@
+---
+// Stoftabellerne i appen: vand, fugtig luft og kølemidlerne som rækker.
+import Base from '../layouts/Base.astro';
+import stof from '../data/studie/stof.json';
+import { data } from '../i18n/data';
+import { fmtTal, sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const kritisk = new Map(stof.stoffer.map((s) => [s.id, s]));
+const pil = 'M9 5l7 7-7 7';
+const T = en
+  ? { titel: 'Property tables', vandOgLuft: 'Water and air', vand: 'State, charts and saturation tables', luft: 'Moist air', luftTekst: 'Mollier h,x chart and saturation table', koel: 'Refrigerants', kritisk: 'Critical point' }
+  : { titel: 'Stoftabeller', vandOgLuft: 'Vand og luft', vand: 'Tilstand, diagrammer og mætningstabeller', luft: 'Fugtig luft', luftTekst: 'Mollier h,x-diagram og mætningstabel', koel: 'Kølemidler', kritisk: 'Kritisk punkt' };
+const raekke = (href: string, titel: string, under: string) => ({ href, titel, under });
+const vandOgLuft = [
+  ...d.stoffer.filter((s) => s.id === 'Water').map((s) => raekke(sti(sprog, 'stoftabeller', s.slug), s.navn, T.vand)),
+  raekke(d.stofHref('fugtig-luft'), T.luft, T.luftTekst),
+];
+const koel = d.stoffer.filter((s) => s.id !== 'Water').map((s) => {
+  const k = kritisk.get(s.id)!;
+  return raekke(sti(sprog, 'stoftabeller', s.slug), s.navn, `${T.kritisk} ${fmtTal(sprog, k.Tcrit - 273.15, 4)} °C · ${fmtTal(sprog, k.pcrit / 1e5, 4)} bar`);
+});
+---
+<Base title={T.titel} andet={sti(en ? 'da' : 'en', 'stoftabeller')} topTitel={T.titel}>
+  <h1 class="skjult">{T.titel}</h1>
+  {[[T.vandOgLuft, vandOgLuft], [T.koel, koel]].map(([overskrift, liste]) => (
+    <section>
+      <h2 class="label">{overskrift as string}</h2>
+      <ul class="app-liste">
+        {(liste as ReturnType<typeof raekke>[]).map((r) => (
+          <li><a class="app-raekke" href={r.href}><span>{r.titel}<small>{r.under}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

@@ -4,6 +4,8 @@
 // Beregning og tegning: src/lib/vektordiagram.ts. Farverne står i site.css under "Vektordiagram".
 // Eksemplerne er mine egne tal, ikke opgaver fra undervisningen.
 import Base from '../layouts/Base.astro';
+import AppFold from '../components/AppFold.astro';
+import { APP } from '../data/app';
 import { data } from '../i18n/data';
 import { locale, sti, type Sprog } from '../i18n/sprog';
 import { PILE, VIEWBOX, type Kobling } from '../lib/vektordiagram';
@@ -82,10 +84,10 @@ const scriptTekster = en
     };
 const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
 ---
-<Base title={T.titel} description={T.beskrivelse} andet={sti(en ? 'da' : 'en', 'vektordiagram')}>
-  <p class="label"><a href={d.fagHref('Elektriske beregninger')}>{T.fag}</a></p>
+<Base title={T.titel} description={T.beskrivelse} andet={sti(en ? 'da' : 'en', 'vektordiagram')} topTitel={en ? 'Phasor diagram' : 'Vektordiagram'}>
+  {!APP && <p class="label"><a href={d.fagHref('Elektriske beregninger')}>{T.fag}</a></p>}
   <h1>{T.titel}</h1>
-  <p class="lead">{T.lead}</p>
+  {!APP && <p class="lead">{T.lead}</p>}
 
   <section
     class="vektordiagram"
@@ -139,7 +141,7 @@ const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
 
   {en ? (
     <>
-      <h2 class="label">How it is drawn</h2>
+      <AppFold titel="How it is drawn">
       <p>
         The voltage triangle has L1 at the top, L2 bottom right and L3 bottom left. The phase voltages U<sub>10</sub>,
         U<sub>20</sub> and U<sub>30</sub> run from the centre out to the corners, and the line voltages U<sub>12</sub>,
@@ -158,7 +160,8 @@ const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
         conductor. The currents are scaled so that the longest one fits the drawing, so voltages and currents each have their
         own scale.
       </p>
-      <h2 class="label">The calculations</h2>
+      </AppFold>
+      <AppFold titel="The calculations">
       <p>
         I is the current in the conductor, for a three-phase load the line current. Power is
         <a href={f('ac-P1')}>P = U·I·cos φ</a> for a single-phase load and <a href={f('ac-P3')}>P = √3·U·I·cos φ</a> for a
@@ -172,10 +175,11 @@ const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
         three-phase load, Internal (Y or Δ) only changes Z per phase: in Y the phase carries the line current at
         U<sub>L</sub>/√3, in Δ it carries I/√3 at U<sub>L</sub>.
       </p>
+      </AppFold>
     </>
   ) : (
     <>
-      <h2 class="label">Sådan er det tegnet</h2>
+      <AppFold titel="Sådan er det tegnet">
       <p>
         Spændingstrekanten har L1 øverst, L2 nederst til højre og L3 nederst til venstre. Fasespændingerne U<sub>10</sub>,
         U<sub>20</sub> og U<sub>30</sub> går fra midten ud til hjørnerne, og linjespændingerne U<sub>12</sub>,
@@ -193,7 +197,8 @@ const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
         linjestrømmen måles fra forlængelsen af fasespændingen. Summen i midten er strømmen i nullederen. Strømmene er
         skaleret, så den længste passer i tegningen, og spændinger og strømme har derfor hver deres skala.
       </p>
-      <h2 class="label">Beregningerne</h2>
+      </AppFold>
+      <AppFold titel="Beregningerne">
       <p>
         I er strømmen i lederen, for en 3-faset belastning linjestrømmen. Effekten er <a href={f('ac-P1')}>P = U·I·cos φ</a>
         for en 1-faset belastning og <a href={f('ac-P3')}>P = √3·U·I·cos φ</a> for en 3-faset, og <a href={f('ac-Q')}>Q</a>
@@ -206,6 +211,7 @@ const FARVER = ['u', 'i', 'c', 'l', 'n', 'k'];
         3-faset belastning ændrer Indre (Y eller Δ) kun Z pr. fase: i Y går linjestrømmen gennem fasen ved
         U<sub>L</sub>/√3, i Δ går I/√3 gennem fasen ved U<sub>L</sub>.
       </p>
+      </AppFold>
     </>
   )}
 </Base>

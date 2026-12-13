@@ -2,6 +2,7 @@
 // Søgning med Pagefind. Indekset bygges efter Astro (npm run build), så søgningen virker kun i det byggede site.
 // Pagefind laver et indeks pr. sprog ud fra <html lang>, så den engelske side kun finder engelske sider.
 import Base from '../layouts/Base.astro';
+import { APP } from '../data/app';
 import { sti, type Sprog } from '../i18n/sprog';
 
 interface Props { sprog: Sprog }
@@ -11,9 +12,9 @@ const tekst = en
   ? 'Search subjects, formulas, concepts, property tables, models, the AI page and blog posts.'
   : 'Søg i fag, formler, begreber, stoftabeller, modeller, AI-siden og blogindlæg.';
 ---
-<Base title={en ? 'Search' : 'Søg'} description={tekst} soegbar={false} andet={sti(en ? 'da' : 'en', 'soeg')}>
-  <h1>{en ? 'Search' : 'Søg'}</h1>
-  <p class="lead">{tekst}</p>
+<Base title={en ? 'Search' : 'Søg'} description={tekst} soegbar={false} andet={sti(en ? 'da' : 'en', 'soeg')} topTitel={en ? 'Search all text' : 'Søg i al tekst'}>
+  <h1 class={APP ? 'skjult' : undefined}>{en ? 'Search' : 'Søg'}</h1>
+  {!APP && <p class="lead">{tekst}</p>}
   <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
   <div id="soeg"></div>
   <noscript><p>{en ? 'The search needs JavaScript.' : 'Søgningen kræver JavaScript.'}</p></noscript>

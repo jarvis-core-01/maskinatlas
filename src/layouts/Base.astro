@@ -4,6 +4,7 @@ import 'katex/dist/katex.min.css';
 import '@fontsource-variable/bodoni-moda/opsz.css';
 import '../styles/site.css';
 import { temaScript } from '../data/tema';
+import AtlasMaerke from '../components/AtlasMaerke.astro';
 import { APP } from '../data/app';
 import { github, githubOffentlig, licens, licensEn } from '../data/profil';
 import { SITENAVN, forside, sprogFor, sti, type Afsnit } from '../i18n/sprog';
@@ -131,12 +132,13 @@ const topTekst = Astro.props.topTitel ?? (path === hjem ? navn : aktivFane?.labe
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           </button>
         )}
+        {path === hjem && <AtlasMaerke />}
         <span class="app-titel">{topTekst}</span>
         <slot name="top" />
       </header>
     ) : (
     <header class="site-header">
-      <a class="brand" href={forside(sprog)}>{navn}</a>
+      <a class="brand" href={forside(sprog)}><AtlasMaerke />{navn}</a>
       <div class="header-knapper">
         <a class="sprog-knap" href={andet} hreflang={T.sprogLang} lang={T.sprogLang} aria-label={T.sprogLabel} title={T.sprogLabel}>{T.sprogKnap}</a>
         <button class="tema-knap" type="button" aria-label={T.tema} aria-pressed="false" title={T.temaTitel}>

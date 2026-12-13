@@ -1,0 +1,79 @@
+---
+// 3D-komponenterne i appen: et søgefelt og én række pr. komponent med billede, navn og fag. Søgningen sorterer
+// rækkerne efter, hvor godt de passer (navn først, så beskrivelse og fag), og skjuler resten.
+import Base from '../layouts/Base.astro';
+import { komponentBillede } from '../lib/komponentBillede';
+import { data } from '../i18n/data';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const T = en
+  ? { titel: '3D components', soeg: `Search ${d.komponenter.length} components`, ryd: 'Clear', ingen: 'No components match.' }
+  : { titel: '3D-komponenter', soeg: `Søg i ${d.komponenter.length} komponenter`, ryd: 'Ryd', ingen: 'Ingen komponenter passer.' };
+const pil = 'M9 5l7 7-7 7';
+---
+<Base title={T.titel} andet={sti(en ? 'da' : 'en', 'komponenter')} topTitel={T.titel}>
+  <h1 class="skjult">{T.titel}</h1>
+  <form class="app-soeg" role="search" data-pagefind-ignore>
+    <div class="app-soeg-felt">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+      <input id="soeg" type="search" placeholder={T.soeg} aria-label={T.soeg} autocomplete="off" enterkeyhint="search" />
+      <button class="app-ikon-knap app-ryd" type="button" aria-label={T.ryd}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+  </form>
+  <ul class="app-liste" id="komponenter">
+    {d.komponenter.map((k) => {
+      const billede = komponentBillede(k.id);
+      const fag = d.fagFor(k.fag).navn;
+      return (
+        <li data-navn={k.titel} data-resten={`${k.beskrivelse} ${fag}`}>
+          <a class="app-raekke" href={d.komponentHref(k.id)}>
+            {billede && <img class="app-billede" src={billede} alt="" width="48" height="48" loading="lazy" decoding="async" />}
+            <span>{k.titel}<small>{fag}</small></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="app-tom" id="ingen" hidden>{T.ingen}</p>
+</Base>
+
+<script>
+  import { norm, point } from '../lib/appSoeg';
+  const felt = document.getElementById('soeg') as HTMLInputElement;
+  const form = felt.closest('form')!;
+  const liste = document.getElementById('komponenter')!;
+  const ingen = document.getElementById('ingen')!;
+  const raekker = [...liste.children] as HTMLElement[];
+  const indeks = raekker.map((li, i) => ({ li, i, navn: norm(li.dataset.navn!), resten: norm(li.dataset.resten!) }));
+  function soeg() {
+    const q = norm(felt.value).trim();
+    form.classList.toggle('har-tekst', felt.value.length > 0);
+    const hits = q
+      ? indeks.map((x) => ({ x, p: point(x.navn, x.resten, q) })).filter((x) => x.p > 0).sort((a, b) => b.p - a.p || a.x.i - b.x.i).map((x) => x.x)
+      : indeks;
+    const vis = new Set(hits.map((x) => x.li));
+    for (const li of raekker) li.hidden = !vis.has(li);
+    liste.append(...hits.map((x) => x.li));
+    ingen.hidden = hits.length > 0;
+  }
+  felt.addEventListener('input', soeg);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    felt.blur();
+  });
+  form.querySelector('.app-ryd')!.addEventListener('click', () => {
+    felt.value = '';
+    soeg();
+    felt.focus();
+  });
+  felt.parentElement!.addEventListener('click', (e) => { if (!(e.target as Element).closest('button')) felt.focus(); });
+  // Tilbage fra en komponent kan browseren have sat den gamle tekst i feltet igen.
+  addEventListener('pageshow', soeg);
+</script>

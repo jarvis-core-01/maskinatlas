@@ -1,4 +1,6 @@
 ---
 import KomponentOversigt from '../../../views/KomponentOversigt.astro';
+import AppKomponenter from '../../../views/AppKomponenter.astro';
+import { APP } from '../../../data/app';
 ---
-<KomponentOversigt sprog="en" />
+{APP ? <AppKomponenter sprog="en" /> : <KomponentOversigt sprog="en" />}

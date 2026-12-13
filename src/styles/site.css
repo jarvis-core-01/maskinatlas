@@ -818,3 +818,10 @@ body.skriver .app-faner { display: none; }
 .app-fold-indhold .app-liste:last-child li:last-child .app-raekke { border-bottom: 0; }
 .app-symbol { margin-left: .4rem; color: var(--muted); }
 .app-tom-raekke { color: var(--muted); }
+.app-billede { flex: none; width: 3rem; height: 3rem; border-radius: 8px; object-fit: cover; background: #eef0f4; }
+/* Sider, der bruger hele bredden (3D-modellerne), gør det også i appen */
+body.app main.wide { max-width: none; padding: 0; }
+/* Atlasværk's A-mærke foran navnet i sidens og appens hoved (src/components/AtlasMaerke.astro) */
+.atlas-maerke { flex: none; width: 1.55em; height: auto; color: var(--heading); }
+.brand { display: inline-flex; align-items: center; gap: .55em; }
+.app-top .atlas-maerke { width: 1.9rem; margin-right: .35rem; }
