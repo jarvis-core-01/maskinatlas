@@ -1,0 +1,56 @@
+{
+  "slug": "shaft-coupling",
+  "titel": "Shaft coupling (flange coupling)",
+  "beskrivelse": "Rigid flange coupling cut open: two halves with hub and flange are each mounted on a shaft with a parallel key and bolted together with fitted bolts. The coupling transmits the torque without backlash but tolerates no misalignment between the shafts.",
+  "kilde": {
+    "titel": "Drehstarre Kupplungen DIN 115 / DIN 116 (catalogue)",
+    "udgiver": "REEL-Antriebstechnik (copy at the University of Patras)",
+    "model": "Flange coupling DIN 116 type A size 50",
+    "udgave": "Flange couplings DIN 116, standard design, pp. 6–7",
+    "maal": [
+      "The bore and its tolerance (interference fit), the diameter of the hub and the flange and the bolt holes",
+      "The overall length, the length of the halves, the thickness of the flange and the chamfer",
+      "The fitted bolts: thread, length and number",
+      "The material: grey cast iron or steel"
+    ],
+    "antaget": [
+      "The pitch circle of the bolts and the gap between the halves are measured on the drawing, which is to scale for this size",
+      "The shank, head and nut of the fitted bolts are drawn to the standard for fitted bolts, and the width and depth of the keyway to the standard for parallel keys",
+      "The centring between the halves is not shown; the halves are centred by the fitted bolts",
+      "The nuts are ordinary hexagon nuts; the catalogue only mentions the fitted bolts"
+    ],
+    "stykliste": "The table in the catalogue: coupling halves and hexagon fitted bolts",
+    "bilag": []
+  },
+  "grupper": {
+    "Kobling": "Coupling"
+  },
+  "dele": [
+    "Coupling halves",
+    "Hexagon fitted bolts",
+    "Nuts"
+  ],
+  "labels": {
+    "ak_halvdel": {
+      "navn": "Coupling half",
+      "def": "Each half has a hub that sits on the shaft and a flange that is bolted to the other half. The hub has a keyway for the parallel key; the bore is made with an interference fit."
+    },
+    "ak_bolt": {
+      "navn": "Fitted bolts",
+      "def": "The fitted bolts have a ground shank that fits the holes precisely and are tightened with nuts. They keep the halves centred and transmit the torque as shear in the shank, in addition to the friction between the flanges."
+    },
+    "ak_not": {
+      "navn": "Keyway for parallel key",
+      "def": "The parallel key sits in a keyway in both shaft and hub and transmits the torque between them. The shafts must be aligned precisely, because the coupling cannot take up any angular or offset misalignment."
+    },
+    "kraftmoment": {
+      "def": "The torque goes from one shaft through the parallel key in the keyway to the hub, out into the flange, through the bolts to the other flange and back through hub and parallel key to the other shaft."
+    },
+    "spaending": {
+      "def": "The fitted bolts are loaded in shear in the gap between the flanges, and the parallel key in shear and surface pressure. The largest torque of the coupling is set so that none of the parts is overloaded."
+    },
+    "massetraeghed": {
+      "def": "The catalogue gives the moment of inertia of the coupling. It is added to that of the motor and the machine when calculating start-up and vibrations."
+    }
+  }
+}
