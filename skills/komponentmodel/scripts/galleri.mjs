@@ -153,6 +153,8 @@ function frigiv(o) {
 }
 
 async function kør() {
+  const ukendte = VALGTE.filter((id) => !komponenter.some((k) => k.id === id));
+  if (ukendte.length) throw new Error('Ukendte id: ' + ukendte.join(', '));
   const liste = VALGTE.length ? komponenter.filter((k) => VALGTE.includes(k.id)) : komponenter;
   const mål = [];
   for (const [i, k] of liste.entries()) {
@@ -173,6 +175,8 @@ async function kør() {
     scene.add(model.gruppe);
     const flader = lukSnitflader(model.gruppe);
     scene.add(flader);
+    // Fejler noget for én model, noteres det, og galleriet går videre med de andre.
+    try {
     model.opdater(1.7);
     model.gruppe.updateMatrixWorld(true);
     const kam = new THREE.PerspectiveCamera(35, W / H, 0.05, 100);
@@ -202,7 +206,14 @@ async function kør() {
     if (lagLabels.length || Object.keys(lagObj).length) await billede('lag', lagLabels, Object.keys(lagObj));
     // Målinger i startkameraet (lagene slået fra, som når siden åbner)
     visLag([]);
-    const kasse = new THREE.Box3().setFromObject(model.gruppe);
+    // Kun synlige dele: setFromObject tager også de skjulte lag (strømbånd uden for huset) med.
+    const kasse = new THREE.Box3();
+    model.gruppe.traverse((o) => {
+      if (!o.isMesh || !o.geometry) return;
+      for (let x = o; x; x = x.parent) if (!x.visible) return;
+      o.geometry.computeBoundingBox();
+      kasse.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));
+    });
     const skjulte = [], udenfor = [];
     for (const l of k.labels) {
       const a = model.ankre[l.id];
@@ -238,8 +249,12 @@ async function kør() {
     await billede('bag', null, []);
 
     mål.push({ id: k.id, titel: k.titel, fag: k.fag, beskaaret: pixel.kanter, fylder: pixel.fylder, skjulte, udenfor, loeftet: løftet, labels: k.labels.length, pxPrMm, forfraMidtMm, dele, trekanter: Math.round(trekanter), materialer: materialer.size, lag: Object.keys(lagObj), harLag: Boolean(lagLabels.length || Object.keys(lagObj).length) });
-    scene.remove(model.gruppe); scene.remove(flader);
-    frigiv(model.gruppe); frigiv(flader);
+    } catch (e) {
+      mål.push({ id: k.id, fejl: String(e) });
+    } finally {
+      scene.remove(model.gruppe); scene.remove(flader);
+      frigiv(model.gruppe); frigiv(flader);
+    }
   }
 
   // Kontaktark: seks modeller pr. ark (3 × 2), hver nedskaleret og med id under
@@ -303,6 +318,10 @@ const server = createServer((req, svar) => {
     req.on('end', () => {
       const data = Buffer.concat(dele);
       if (url.pathname === '/gem') {
+        if (!url.searchParams.get('navn')) {
+          svar.statusCode = 400;
+          return svar.end('navn mangler');
+        }
         writeFileSync(join(ud, url.searchParams.get('navn').replace(/[^\w.-]/g, '')), data);
         svar.end('ok');
       } else if (url.pathname === '/faerdig') {
@@ -317,4 +336,4 @@ const server = createServer((req, svar) => {
   svar.statusCode = 404;
   svar.end();
 });
-server.listen(port, () => console.log(`Galleri klar: åbn http://localhost:${port}/`));
+server.listen(port, '127.0.0.1', () => console.log(`Galleri klar: åbn http://localhost:${port}/`)); // kun denne computer

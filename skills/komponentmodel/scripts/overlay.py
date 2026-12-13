@@ -15,7 +15,8 @@ Uden punkter lægges billedernes midter oven i hinanden. --spejl vender tegninge
 vandret, og --drej drejer den (mod uret), hvis den er tegnet fra den anden side eller lodret.
 
 Resultatet viser modellen nedtonet med tegningens streger i magenta ovenpå. Åbn det med Read. Hvor stregerne ikke
-følger modellens kanter, er der en afvigelse; mål den på gitteret (hver tiende mm er markeret i hjørnet).
+følger modellens kanter, er der en afvigelse. Den gule streg nederst til venstre er ti mm, så afvigelsen kan
+måles på billedet.
 """
 
 import sys

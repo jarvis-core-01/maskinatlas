@@ -57,10 +57,10 @@ Laves flere modeller i træk (fx en kø, der kører om natten), gælder barren f
 
 En model er først færdig, når den består alle punkter herunder. De fleste kan måles med galleriet (trin 7), resten ses på billederne. Gennemgangen af alle modeller i december 2026 viste, at det er netop disse punkter, der går galt, når de ikke tjekkes. Et byg, der går igennem, og ét skærmbillede fra startkameraet er ikke nok.
 
-1. **Den passer med tegningen.** Lagt oven på producentens snittegning i samme målestok (`overlay.py`) følger modellens kanter tegningens. Afvigelsen må højst være cirka 2 % af modellens største mål. Hver position i snittegningen findes i modellen og sidder samme sted.
+1. **Den passer med tegningen.** Lagt oven på producentens tegning i samme målestok (`overlay.py`) følger modellens kanter tegningens. Brug snittegningen, hvis der er en, ellers målskitsen. Mål tegningens målestok på to forskellige mål, så en aflæsningsfejl opdages. En kant må højst ligge cirka 2 % af det mål, den hører til, fra tegningens (fx 3 mm på en længde på 150 mm). Hver position i snittegningen findes i modellen og sidder samme sted.
 2. **Startbilledet viser hele modellen og det vigtige stort.**
    - Galleriet melder `beskaaret` tom og `fylder` mellem cirka 0,55 og 0,9.
-   - Hovedmekanismen (pumpehjulet, spolen, tandhjulene) ligger midt i billedet og er stor nok til at kunne læses.
+   - Hovedmekanismen (pumpehjulet, spolen, tandhjulene) ligger midt i billedet og fylder mindst cirka en fjerdedel af billedets bredde eller højde.
    - Omgivelser, der kun er med for at vise sammenhængen (kanal, skrog, tank, stativ, rør), må ikke dominere. Skær dem korte, nedton dem, eller gør dem delvis gennemsigtige.
 3. **Intet svæver.** Hver del sidder fast på noget, der også er tegnet: en flange, en aksel, et beslag eller en skrue. Hører en del til et større anlæg (turbolader, køler, svinghjul), så tegn den forbundet, eller lad den være ude.
 4. **Ingen kasser, hvor tingen ikke er en kasse.**
@@ -73,14 +73,14 @@ En model er først færdig, når den består alle punkter herunder. De fleste ka
    - Baggrunden er næsten sort (`#0d1117`). Mørke dele mod baggrunden og mørke dele mod hinanden forsvinder. Gør dem lyse nok til, at kanten kan ses, eller sæt en lys nabo op ad dem.
    - To dele, der støder op til hinanden, må ikke have næsten samme farve, medmindre de er samme stof.
 6. **Labels kan læses.**
-   - Galleriet melder ingen `skjulte`, `udenfor` eller `loeftet`.
+   - Galleriet melder ingen `skjulte`, `udenfor` eller `loeftet`. Det gælder alle labels, også dem i andre grupper og lag: de vises fra samme startkamera, når man slår gruppen eller laget til. Galleriet ser ikke gennemsigtige dele (olie, glas) som noget, der dækker.
    - Højst otte labels er synlige ad gangen i hvert lag. Det gælder også tryk og effekt: har modellen flere, så fordel dem på grupper, eller skær ned.
    - Navnene er korte (højst tre ord), og ankrene er spredt, så stregerne ikke klumper sig.
    - Et anker sidder på den flade, labelet handler om, ikke i tomt rum.
 7. **Strømmen ses som strøm.**
    - Strømbåndene løber inde i kanalerne og kommer kun ud ved porte og studse.
    - Hver vej er sammenhængende fra indløb til udløb.
-   - Radius er stor nok til at ses i startbilledet. Fart og antal er så lave, at båndene ligner en strøm og ikke gnister eller lyn.
+   - Radius er mindst cirka 1 % af modellens største mål, så båndet ses i startbilledet. Fart og antal er så lave, at båndene ligner en strøm og ikke gnister eller lyn (fart højst cirka 0,3).
 8. **Det, der bevæger sig, gør det rigtigt.** Retning, forhold mellem omdrejningstal og rækkefølge følger databladet. Bevægelsen er langsom nok til at kunne følges.
 
 ## Arbejdsgang
@@ -225,7 +225,7 @@ node skills/komponentmodel/scripts/galleri.mjs . "<scratchpad>/galleri-<id>" --p
    python skills/komponentmodel/scripts/overlay.py "<galleri>/<id>-forfra.png" <pxPrMm> "$D/snit.png" <tegningens px pr. mm> "$D/overlay.png" \
      --model-mm <x> <y> --midt-mm <forfraMidtMm x> <forfraMidtMm y> --tegning-punkt <px> <py> [--spejl] [--drej 90]
    ```
-   `pxPrMm` og `forfraMidtMm` står i `galleri.json`. Tegningens målestok regnes ud på gitterbilledet fra trin 3. Vælg et punkt, der findes begge steder, fx akslens midte ved flangen, og giv det i modellens mm og i tegningens pixel. Åbn `overlay.png` med Read: tegningens streger står i magenta oven på modellen. Hvor de ikke følger modellens kanter, er der en fejl. Kræver modellen et andet snit end tegningen (fx en anden side), så brug `--spejl` eller `--drej`.
+   `pxPrMm` og `forfraMidtMm` står i `galleri.json`. De er tomme, hvis modellen ikke har `enhedPrMm`: sæt `enhedPrMm: mm(1)` i modellen. `overlay.py` bruger Pillow (`python -m pip install pillow`) og køres derfor uden `-I`; den læser kun billeder, du selv har lavet. Tegningens målestok regnes ud på gitterbilledet fra trin 3. Vælg et punkt, der findes begge steder, fx akslens midte ved flangen, og giv det i modellens mm og i tegningens pixel. Åbn `overlay.png` med Read: tegningens streger står i magenta oven på modellen. Hvor de ikke følger modellens kanter, er der en fejl. Kræver modellen et andet snit end tegningen (fx en anden side), så brug `--spejl` eller `--drej`.
 3. **Se billederne igennem** med kvalitetsbarren i hånden: svæver noget, er der kasser, der ikke er kasser, kan farverne skelnes, dominerer omgivelserne, er labels læselige, ser båndene ud som strøm? Gå også delene igennem mod styklisten: rækkefølge, studse, omløbsretning, og om hver del kan ses og genkendes.
 4. Skriv forskellene ned, ret dem, og tegn igen, til der ikke er flere.
 
@@ -273,7 +273,7 @@ Start en subagent med en billig model (`model: "haiku"`) og kun det nødvendige.
 
 Ret det, reviewet finder. Er du uenig i et fund, så skriv hvorfor.
 
-**Det visuelle review.** Reviewet ovenfor læser kun kode og tekst, og det fanger ikke en model, der svæver, er beskåret eller ikke kan læses. Start derfor også en subagent, der kun ser på billederne. Brug en model, der er god til billeder (`model: "sonnet"`), og giv den:
+**Det visuelle review.** Reviewet ovenfor (med `haiku`) læser kun kode og tekst, og det fanger ikke en model, der svæver, er beskåret eller ikke kan læses. Start derfor også en subagent, der kun ser på billederne. Brug en model, der er god til billeder (`model: "sonnet"`), og giv den:
 
 > Du vurderer, om en 3D-model af <komponent> til en undervisningsside er tegnet godt nok. Du skal kun se på billederne.
 >
