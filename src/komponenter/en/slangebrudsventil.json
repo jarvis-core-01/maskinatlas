@@ -1,0 +1,64 @@
+{
+  "slug": "hose-rupture-valve",
+  "titel": "Hose rupture valve",
+  "beskrivelse": "Hose rupture valve cut open: a plate is held clear by a spring, so the oil can flow both ways. If the hose bursts, the oil flows out of the cylinder so fast that the plate snaps shut against the holes in the cartridge, and the load stays where it is.",
+  "kilde": {
+    "model": "LB 3 G with the cartridge LB 3 C",
+    "udgave": "D 6990, 12-2026, 1.4",
+    "maal": [
+      "The thread of the cartridge, its overall length and thread length, the diameter of the plate, the number, diameter and pitch circle of the holes and the width across flats of the lock nuts",
+      "The thread, length, thread depth and width across flats of the housing",
+      "The mounting hole for the cartridge: the diameter of the bore and the depth to the end of the thread and to the end of the bore",
+      "The gap between cartridge and plate in the example for the adjustment"
+    ],
+    "antaget": [
+      "The spring, the thickness of the plate and the position of the nuts on the bolt are measured on the cartridge drawing, which is to scale",
+      "The bore between the chamber and the B port and the hexagon of the housing without chamfers",
+      "The threads are shown as smooth bores with the outside diameter of the thread to the ISO standard for pipe threads",
+      "The bolt through the cartridge is assumed to fit the nuts (metric four mm) and has a low head on the front of the cartridge",
+      "The plate is shown without the small orifice that one variant has"
+    ],
+    "stykliste": "The description of the valve in the data sheet: housing, cartridge, plate, spring and lock nuts",
+    "bilag": []
+  },
+  "grupper": {
+    "Ventil": "Valve"
+  },
+  "dele": [
+    "Housing",
+    "Screw-in cartridge",
+    "Plate",
+    "Spring",
+    "Lock nuts"
+  ],
+  "labels": {
+    "slb_hus": {
+      "navn": "Housing",
+      "def": "The steel housing is screwed in between the cylinder and the hose. B faces the cylinder, F the hose. The valve sits as close to the cylinder as possible, so it protects the whole line up to the directional valve."
+    },
+    "slb_patron": {
+      "navn": "Cartridge with holes",
+      "def": "The cartridge is screwed into the housing. The oil flows through a ring of holes, and the back of the cartridge is the seat the plate closes against."
+    },
+    "slb_plade": {
+      "navn": "Plate",
+      "def": "A thin plate that can slide on the bolt. Normally it stands with a narrow gap opposite the holes, so the oil can flow past in both directions."
+    },
+    "slb_fjeder": {
+      "navn": "Spring",
+      "def": "The spring holds the plate clear of the cartridge. Only when the oil flows so fast that the force on the plate becomes larger than the spring force does it close."
+    },
+    "slb_moetrik": {
+      "navn": "Lock nuts",
+      "def": "Two nuts tightened against each other set the gap. The nuts are loosened, the gap is set with two identical feeler gauges, the nuts are tightened lightly, the gauges are removed and the nuts are locked against each other. A larger gap gives a larger trigger flow."
+    },
+    "slb_udloes": {
+      "navn": "Trigger flow",
+      "def": "The flow from the cylinder at which the plate snaps shut. It is set to about one and a half times the largest return flow with manually operated directional valves and about twice with solenoid valves. Otherwise a pressure surge when the directional valve switches can close it by mistake."
+    },
+    "slb_brud": {
+      "navn": "Hose rupture",
+      "def": "If the hose bursts, the pressure on the F side falls and the oil from the cylinder flows out at a large flow. The plate closes at once, and the cylinder and the load stand still. The valve is not made to close again and again: after a rupture it must be inspected and replaced if the pressure surge may have damaged it."
+    }
+  }
+}
