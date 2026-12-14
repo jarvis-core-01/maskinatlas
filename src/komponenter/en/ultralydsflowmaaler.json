@@ -1,0 +1,74 @@
+{
+  "slug": "clamp-on-ultrasonic-flowmeter",
+  "titel": "Ultrasonic flowmeter (clamp-on)",
+  "beskrivelse": "Flowmeter that is clamped onto the outside of the pipe, cut open. Two transducers alternately send ultrasound at an angle through the pipe wall and the liquid. The sound travels faster with the flow than against it, and the difference in transit time is a measure of the flow velocity. The pipe does not have to be opened, and nothing protrudes into the liquid.",
+  "kilde": {
+    "model": "Transducer pair FSM-LNNN (technical type CDM2LZ1, 1 MHz) in V mounting on a steel pipe DN 100",
+    "udgave": "TS_CxxxxxxV6-2EN, 2026-01-01",
+    "maal": [
+      "The length, width and height of the transducers, the frequency and the pipe range (the table for shear wave transducers)",
+      "The housing of PEEK with a stainless steel cover and the contact surface of PEEK (the table)",
+      "That the transducers are mounted with a fixture of the type Variofix (the footnotes)",
+      "That the distance between the transducers depends on the dimensions and material of the pipe, the sound velocity of the liquid and the mounting (the appendix)"
+    ],
+    "antaget": [
+      "The pipe: steel DN 100 schedule 40",
+      "The angle in the liquid and the sound velocities in steel and water; the angle in the steel and the distance are calculated with Snell's law",
+      "The shape of the fixture as a rail, the tension straps and their material, and the coupling layer",
+      "The sound pulses and the flow are shown slowly in the animation"
+    ],
+    "stykliste": "The specification's parts: two transducers with cable and a fixture (Variofix); tension straps and coupling layer are assumed",
+    "bilag": [
+      {
+        "titel": "Ultrasonic Flowmeter Calculation Sensor Spacing Manual",
+        "udgave": "Manual for website",
+        "brugtTil": "What the distance between the transducers depends on in Fuji's calculation: the outside diameter, material and wall thickness of the pipe, lining, the sound velocity of the liquid and V or Z mounting"
+      }
+    ]
+  },
+  "dele": [
+    "Transducers",
+    "Mounting rail",
+    "Tension straps",
+    "Coupling layer",
+    "Pipe"
+  ],
+  "labels": {
+    "ul_trans": {
+      "navn": "Transducers",
+      "def": "Two sound heads that alternately send and receive ultrasound. They sit at an angle, so the sound enters the pipe obliquely."
+    },
+    "ul_skinne": {
+      "navn": "Mounting rail",
+      "def": "The rail holds the transducers at the distance that is calculated from the pipe dimensions, the material and the sound velocity of the liquid."
+    },
+    "ul_baand": {
+      "navn": "Tension straps",
+      "def": "The straps clamp the rail onto the pipe, so the transducers lie tightly against it."
+    },
+    "ul_kobling": {
+      "navn": "Coupling layer",
+      "def": "A thin layer, for example a foil or paste, between transducer and pipe removes the air, so the sound gets into the pipe wall."
+    },
+    "ul_roer": {
+      "navn": "Pipe",
+      "def": "The sound is refracted when it passes from the transducer into the steel and on into the liquid. Deposits and air bubbles in the pipe weaken the signal."
+    },
+    "ul_v": {
+      "navn": "Flow velocity",
+      "def": "The liquid flows fastest in the middle of the pipe. The meter measures the mean velocity along the sound path and converts it to the mean velocity over the whole cross section with a profile factor that depends on the Reynolds number."
+    },
+    "ul_lyd": {
+      "navn": "Sound pulses",
+      "def": "The sound travels at an angle down through the liquid, is reflected at the bottom of the pipe and goes up to the other transducer, alternately with and against the flow."
+    },
+    "ul_dt": {
+      "navn": "Transit time difference",
+      "def": "The sound is slightly faster with the flow than against it. The difference in transit time is proportional to the flow velocity."
+    },
+    "ul_c": {
+      "navn": "Sound velocity",
+      "def": "The sound velocity in the liquid determines the angle in the liquid and thereby the distance between the transducers. It depends on the liquid and its temperature."
+    }
+  }
+}
