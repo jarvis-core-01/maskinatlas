@@ -1,0 +1,60 @@
+{
+  "slug": "turbine-flowmeter",
+  "titel": "Turbine flowmeter",
+  "beskrivelse": "Flowmeter for liquid where the flow drives a rotor with inclined blades, cut open. The rotor speed is proportional to the flow velocity. Pickoffs above the blade tips give a pulse for each blade that passes, and each pulse corresponds to a small fixed volume.",
+  "kilde": {
+    "model": "Series 1500 with blade type rotor, DN 50, ASME flanges class 150 with raised face",
+    "udgave": "DAN-1500-LIQ-TM-PG-0122 Rev1, October 2025",
+    "maal": [
+      "The length between the flanges (A) and the height from the pipe axis up to the top of the electronics enclosure (C) in the dimension table for DN 50",
+      "The parts of the internals, seen in the direction of flow: hanger, upstream cone, thrust washer, rotor, thrust washer, downstream cone and hanger on a through shaft, and two pickoffs (the exploded view of the meter with blade type rotor)",
+      "That the blade angle is between twenty and forty degrees to the flow (the technical guide)"
+    ],
+    "antaget": [
+      "The flanges according to ASME B16.5 class 150 for two inches",
+      "The bore as a schedule 40 pipe, the outside diameter of the body",
+      "The hub diameter of the rotor, the number of blades and their chord after the proportions of the exploded view; the blade angle set to thirty degrees, in the middle of the range",
+      "The dimensions of the hangers, the cones and the shaft and the position of the pickoffs",
+      "The shape of the electronics enclosure after the photo of the meter"
+    ],
+    "stykliste": "The cross section and the exploded view of the meter with blade type rotor: meter body, hangers with hanger blades, upstream and downstream cone, thrust washers, blade rotor, shaft, two pickoffs, mounting pad and electronics enclosure",
+    "bilag": [
+      {
+        "titel": "Liquid Turbine Meter Technical Guide",
+        "udgave": "DAN-LIQ-TM-TG-0122, October 2025",
+        "brugtTil": "The cross section of the internals of the meter, the blade angle, the floating rotor between the cones, pickoffs, the preamplifier and the requirement for back pressure"
+      }
+    ]
+  },
+  "grupper": {
+    "Indmad": "Internals",
+    "Hus og elektronik": "Body and electronics"
+  },
+  "dele": [
+    "Rotor",
+    "Hangers",
+    "Upstream cone",
+    "Downstream cone",
+    "Pickoffs",
+    "Meter body",
+    "Flanges",
+    "Electronics enclosure"
+  ],
+  "labels": {
+    "tm_rotor": { "navn": "Rotor", "def": "A rotor with inclined blades that turns on cemented carbide journal bearings. A steeper angle gives more revolutions, but a larger axial thrust." },
+    "tm_ophaeng": { "navn": "Hanger", "def": "The hanger blades hold the shaft in the middle of the pipe and straighten the flow, so it runs parallel to the axis onto the rotor." },
+    "tm_kegle_op": { "navn": "Upstream cone", "def": "The cone guides the liquid out towards the blades. The sharp edge gives a small pressure drop that pulls the rotor slightly against the flow." },
+    "tm_kegle_ned": { "navn": "Downstream cone", "def": "The cone after the rotor. It is slightly smaller than the hub, so the flow strikes the hub and pushes the rotor slightly back." },
+    "tm_pickoff": { "navn": "Pickoffs", "def": "Two pickoff coils in the mounting pad above the blade tips. Each blade that passes changes the magnetic field and gives a voltage pulse." },
+    "tm_hus": { "navn": "Meter body", "def": "The body is a pipe with flanges. The internals sit in it as one assembly, carried by the hangers at both ends." },
+    "tm_flange": { "navn": "Flanges", "def": "Flanges according to the American flange standard with a raised face. The meter is bolted between the flanges in the pipeline." },
+    "tm_lme": { "navn": "Electronics enclosure", "def": "The enclosure on top contains the preamplifier, which amplifies the pulses from the pickoffs and sends them on to a flow computer." },
+    "tm_q": { "navn": "Volume flow", "def": "The liquid runs through the ring between the hub and the body and drives the blades round." },
+    "tm_modtryk": { "navn": "Back pressure", "def": "The pressure after the meter must be high enough, otherwise the liquid can flash or cavitate in the meter, so it reads too much and is damaged." },
+    "tm_n": { "navn": "Rotor speed", "enhed": "rpm", "def": "The rotor speed is proportional to the velocity of the liquid through the meter." },
+    "tm_k": { "navn": "K-factor", "enhed": "pulses/m³", "def": "Number of pulses per volume. It is found by calibration and is almost constant over the range of the meter." },
+    "tm_svaev": { "navn": "Floating rotor", "def": "The pressure difference across the blades pushes the rotor against the flow, and the flow onto the hub pushes it back. The rotor floats between the cones and hardly touches the thrust washers." },
+    "tm_puls": { "navn": "Pulse signal", "def": "The coil in the pickoff gives an alternating voltage with one period for each blade that passes. The frequency is proportional to the flow." },
+    "tm_felt": { "navn": "Magnetic field", "def": "The magnet in the pickoff sends its field through the blade tips. Each blade that passes deflects the field, and that gives a voltage pulse in the coil." }
+  }
+}
