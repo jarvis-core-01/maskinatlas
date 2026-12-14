@@ -1,0 +1,93 @@
+---
+// Begreber-fanen i appen: søg i alle begreber, og fagene som rækker. Et hit åbner begrebet på fagets side
+// (AppBegrebFag.astro), hvor det er foldet ud. Søgningen kører i telefonen over data, der står i siden.
+import Base from '../layouts/Base.astro';
+import { data } from '../i18n/data';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const antal = new Map(d.begrebFag.map((f) => [f, d.begreber.filter((b) => d.begrebFagFor(b) === f).length]));
+// Søgedata: [navn, kort forklaring, adresse, symbol, kategori og fag]
+const begreber = d.begreber.map((b) => [b.t, b.kort ?? '', d.begrebHref(b.id), [b.s ?? '', b.kat, d.begrebFagFor(b).navn].join(' ')]);
+const T = en
+  ? { titel: 'Concepts', soeg: `Search ${d.begreber.length} concepts`, ryd: 'Clear', fag: 'Subjects', begreber: 'concepts', fundet: 'concepts', ingen: 'Nothing found for', alt: 'Search all text' }
+  : { titel: 'Begreber', soeg: `Søg i ${d.begreber.length} begreber`, ryd: 'Ryd', fag: 'Fag', begreber: 'begreber', fundet: 'begreber', ingen: 'Intet fundet for', alt: 'Søg i al tekst' };
+const pil = 'M9 5l7 7-7 7';
+---
+<Base title={T.titel} andet={sti(en ? 'da' : 'en', 'begreber')}>
+  <h1 class="skjult">{T.titel}</h1>
+  <form class="app-soeg" role="search" action={sti(sprog, 'soeg')} data-pagefind-ignore>
+    <div class="app-soeg-felt">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+      <input id="soeg" name="q" type="search" placeholder={T.soeg} aria-label={T.soeg} autocomplete="off" enterkeyhint="search" />
+      <button class="app-ikon-knap app-ryd" type="button" aria-label={T.ryd}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+  </form>
+  <div id="resultater" hidden data-pagefind-ignore></div>
+  <div id="hjem">
+    <h2 class="label">{T.fag}</h2>
+    <ul class="app-liste">
+      {d.begrebFag.map((f) => (
+        <li><a class="app-raekke" href={d.begrebFagHref(f)}><span>{f.navn}<small>{f.sem}</small></span><span class="app-tal">{antal.get(f)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>
+      ))}
+    </ul>
+  </div>
+  <script type="application/json" id="soeg-data" set:html={JSON.stringify(begreber).replace(/</g, '\\u003c')} />
+  <script type="application/json" id="tekster" set:html={JSON.stringify({ fundet: T.fundet, ingen: T.ingen, alt: T.alt, soegSti: sti(sprog, 'soeg') }).replace(/</g, '\\u003c')} />
+</Base>
+
+<script>
+  import { bedste, esc, norm, raekke } from '../lib/appSoeg';
+  type Begreb = [string, string, string, string];
+  const begreber: Begreb[] = JSON.parse(document.getElementById('soeg-data')!.textContent!);
+  const T = JSON.parse(document.getElementById('tekster')!.textContent!);
+  const felt = document.getElementById('soeg') as HTMLInputElement;
+  const form = felt.closest('form')!;
+  const resultater = document.getElementById('resultater')!;
+  const hjem = document.getElementById('hjem')!;
+  const indeks = begreber.map((b) => ({ b, navn: norm(b[0]), resten: norm(`${b[1]} ${b[3]}`) }));
+
+  function soeg() {
+    const q = norm(felt.value).trim();
+    form.classList.toggle('har-tekst', felt.value.length > 0);
+    try { sessionStorage.setItem('soeg-begreber', felt.value); } catch {}
+    if (!q) {
+      resultater.hidden = true;
+      hjem.hidden = false;
+      return;
+    }
+    const hits = bedste(indeks, q, 80);
+    const alt = `<p><a href="${esc(T.soegSti)}?q=${encodeURIComponent(felt.value.trim())}">${esc(T.alt)} →</a></p>`;
+    resultater.innerHTML = hits.length
+      ? `<h2 class="label">${hits.length === 80 ? '80+' : hits.length} ${esc(T.fundet)}</h2><ul class="app-liste">${hits.map((x) => raekke(x.b[2], x.b[0], x.b[1])).join('')}</ul>${alt}`
+      : `<p class="app-tom">${esc(T.ingen)} »${esc(felt.value.trim())}«.</p>${alt}`;
+    resultater.hidden = false;
+    hjem.hidden = true;
+  }
+  felt.addEventListener('input', soeg);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    felt.blur();
+  });
+  form.querySelector('.app-ryd')!.addEventListener('click', () => {
+    felt.value = '';
+    soeg();
+    felt.focus();
+  });
+  felt.parentElement!.addEventListener('click', (e) => { if (!(e.target as Element).closest('button')) felt.focus(); });
+  // Tilbage fra et begreb står søgningen der stadig; trykker man på fanen, starter man forfra.
+  const genopret = (tilbage: boolean) => {
+    let gemt = '';
+    try { gemt = (tilbage && sessionStorage.getItem('soeg-begreber')) || ''; } catch {}
+    felt.value = gemt;
+    soeg();
+  };
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  genopret(navigation?.type === 'back_forward');
+  addEventListener('pageshow', (e) => { if (e.persisted) genopret(true); });
+</script>

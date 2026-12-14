@@ -5,6 +5,8 @@
 // Regnes i browseren med CoolProp (src/lib/stofberegner.ts), som Formelsamlingens stoftabel.
 // Sproget følger siden: teksterne her står i T, og scriptet læser sine fra data-tekster.
 import { sprogFor, visTal } from '../i18n/sprog';
+import AppFold from './AppFold.astro';
+import { APP } from '../data/app';
 
 interface Props {
   /** CoolProps navn på stoffet, fx Water eller R717 */
@@ -86,6 +88,11 @@ const T = en
       forskudt: 'Tal fra andre tabeller kan være forskudt; det er forskellene, der tæller. I det mættede område er c<sub>p</sub>, viskositet m.m. ikke defineret for blandingen. Slå mættet væske (x = 0) og mættet damp (x = 1) op hver for sig.',
       noscript: 'Beregneren og prikkerne i diagrammet kræver JavaScript. Tabellerne herunder virker uden.',
     };
+// I appen ligger CoolProp i telefonen: den regner med det samme, og der er ingen mus at føre over diagrammet.
+if (APP) {
+  T.coolprop = en ? 'Starting CoolProp …' : 'Starter CoolProp …';
+  T.aflaes = en ? 'Tap the chart to look up the point.' : 'Tryk i diagrammet for at slå punktet op.';
+}
 // Teksterne, scriptet selv skriver
 const scriptTekster = en
   ? {
@@ -100,8 +107,12 @@ const scriptTekster = en
       henter: 'Henter CoolProp …', regnet: 'Regnet med CoolProp 8.1 i din browser.', ikkeHentet: 'CoolProp kunne ikke hentes: {fejl}. Prøv igen.',
       fejl: 'Fejl: {fejl}', underkoeling: 'Underkøling', overhedning: 'Overhedning', gemPunkt: 'Sæt prik i diagrammet (punkt {n})', fjernPunkt: 'Fjern punkt {n}',
     };
+if (APP) {
+  scriptTekster.regnet = en ? 'Calculated with CoolProp 8.1.' : 'Regnet med CoolProp 8.1.';
+  scriptTekster.ikkeHentet = en ? 'CoolProp could not start: {fejl}.' : 'CoolProp kunne ikke starte: {fejl}.';
+}
 ---
-<section class="stofberegner" data-stof={id} data-start={JSON.stringify(start)} data-sprog={sprog} data-tekster={JSON.stringify(scriptTekster)}>
+<section class="stofberegner" data-stof={id} data-start={JSON.stringify(start)} data-sprog={sprog} data-tekster={JSON.stringify(scriptTekster)} data-app={APP ? '' : undefined}>
   <h2 class="label">{T.titel}</h2>
   <div class="sb-gitter">
     <div class="sb-venstre kun-js">
@@ -132,7 +143,7 @@ const scriptTekster = en
         </table>
         <p class="sb-status meta" aria-live="polite">
           {T.coolprop}
-          <button type="button" class="sb-lille-knap" data-start-knap>{T.beregn}</button>
+          {!APP && <button type="button" class="sb-lille-knap" data-start-knap>{T.beregn}</button>}
         </p>
       </div>
     </div>
@@ -179,9 +190,11 @@ const scriptTekster = en
       </div>
     </div>
   </div>
+  <AppFold titel={en ? 'About the calculation' : 'Om beregningen'} under={T.referenceTitel} overskrift={false}>
   <p class="meta kun-js">
     {T.referenceTitel}: {T.reference}. <Fragment set:html={T.forskudt} />
   </p>
+  </AppFold>
   <noscript><p class="meta">{T.noscript}</p></noscript>
 </section>
 
@@ -522,7 +535,7 @@ const scriptTekster = en
     // Har man brugt beregneren før, er CoolProp i browserens cache, og den starter med det samme.
     let brugtFoer = false;
     try { brugtFoer = localStorage.getItem('stofberegner') === '1'; } catch { /* privat tilstand */ }
-    if (brugtFoer) beregn();
+    if (brugtFoer || rod.dataset.app !== undefined) beregn();
     else tegn();
   }
 </script>

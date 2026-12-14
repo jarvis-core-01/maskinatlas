@@ -1,4 +1,6 @@
 ---
 import StofOversigt from '../../views/StofOversigt.astro';
+import AppStoftabeller from '../../views/AppStoftabeller.astro';
+import { APP } from '../../data/app';
 ---
-<StofOversigt sprog="da" />
+{APP ? <AppStoftabeller sprog="da" /> : <StofOversigt sprog="da" />}

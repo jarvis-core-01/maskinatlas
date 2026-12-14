@@ -1,9 +1,11 @@
 ---
 import FormelOmraade from '../../views/FormelOmraade.astro';
+import AppOmraade from '../../views/AppOmraade.astro';
+import { APP } from '../../data/app';
 import { data } from '../../i18n/data';
 
 export function getStaticPaths() {
   return data('da').omraader.map((o) => ({ params: { omr: o.slug }, props: { id: o.id } }));
 }
 ---
-<FormelOmraade sprog="da" id={Astro.props.id} />
+{APP ? <AppOmraade sprog="da" id={Astro.props.id} /> : <FormelOmraade sprog="da" id={Astro.props.id} />}

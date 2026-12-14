@@ -6,8 +6,18 @@ import { fmtNum } from '../lib/tal.ts';
 export type Sprog = 'da' | 'en';
 export const SPROG: Sprog[] = ['da', 'en'];
 
+/**
+ * Hvor sitet ligger: '' på maskinatlas.dk og i Android-appen, '/webapp' i webappen (base i astro.config.mjs).
+ * Alle adresser til sider laves med sti() og forside() herunder, så de får det med. (Uden for Vite, fx i et script,
+ * der kører filen direkte i Node, er import.meta.env der ikke.)
+ */
+export const BASE = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
+
 /** Sproget for en adresse: alt under /en/ er engelsk. */
-export const sprogFor = (sti: string): Sprog => (sti === '/en' || sti.startsWith('/en/') ? 'en' : 'da');
+export const sprogFor = (sti: string): Sprog => {
+  const s = BASE && sti.startsWith(BASE) ? sti.slice(BASE.length) : sti;
+  return s === '/en' || s.startsWith('/en/') ? 'en' : 'da';
+};
 
 export const SITENAVN: Record<Sprog, string> = { da: 'Maskinatlas', en: 'Machine Atlas' };
 
@@ -25,15 +35,21 @@ export const AFSNIT = {
   soeg: { da: 'soeg', en: 'search' },
   kontakt: { da: 'kontakt', en: 'contact' },
   vaerkstedet: { da: 'vaerkstedet', en: 'workshop' },
+  vektordiagram: { da: 'vektordiagram', en: 'phasor-diagram' },
+  app: { da: 'app', en: 'app' },
+  // Kun i Android-appen (src/pages/[...app].astro): én side pr. formel, værktøjerne og siden om appen.
+  formel: { da: 'formel', en: 'formula' },
+  vaerktoejer: { da: 'vaerktoejer', en: 'tools' },
+  omappen: { da: 'om-appen', en: 'about-the-app' },
 } as const;
 export type Afsnit = keyof typeof AFSNIT;
 
 /** Forsiden på sproget. */
-export const forside = (s: Sprog) => (s === 'en' ? '/en/' : '/');
+export const forside = (s: Sprog) => `${BASE}${s === 'en' ? '/en/' : '/'}`;
 
 /** Adressen på et afsnit, evt. med en side under det: sti('en', 'formler', 'pumps') → /en/formulas/pumps/. */
 export function sti(s: Sprog, afsnit: Afsnit, ...dele: string[]): string {
-  return `${s === 'en' ? '/en' : ''}/${AFSNIT[afsnit][s]}/${dele.map((d) => `${d}/`).join('')}`;
+  return `${BASE}${s === 'en' ? '/en' : ''}/${AFSNIT[afsnit][s]}/${dele.map((d) => `${d}/`).join('')}`;
 }
 
 /** Et afsnits danske adresse (/ eller /formler/ osv.) på sproget. Andre adresser stopper bygget. */

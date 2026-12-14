@@ -1,0 +1,27 @@
+---
+// En forklaring eller tabel, der i Android-appen står som en række, man folder ud (lukket fra start), så værktøjet
+// selv står øverst. På sitet står indholdet, som det altid har gjort, med titlen som <h2 class="label"> foran
+// (uden den, hvis sitet ikke har en overskrift der: overskrift={false}).
+import { APP } from '../data/app';
+
+interface Props {
+  titel: string;
+  /** Kun i appen: en kort tekst under titlen. */
+  under?: string;
+  /** Sitet viser titlen som <h2 class="label"> (true), som almindelig <h2> ('h2') eller slet ikke (false). */
+  overskrift?: boolean | 'h2';
+}
+const { titel, under, overskrift = true } = Astro.props;
+---
+{APP ? (
+  <details class="app-fold">
+    <summary><span>{titel}{under && <small>{under}</small>}</span></summary>
+    <div class="app-fold-indhold"><slot /></div>
+  </details>
+) : overskrift === 'h2' ? (
+  <><h2>{titel}</h2><slot /></>
+) : overskrift ? (
+  <><h2 class="label">{titel}</h2><slot /></>
+) : (
+  <slot />
+)}

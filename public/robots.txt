@@ -3,5 +3,7 @@
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
+# Webappen er de samme sider en gang til (appens udgave); søgemaskinerne skal bruge sitets egne.
+Disallow: /webapp/
 
 Sitemap: https://maskinatlas.dk/sitemap.xml

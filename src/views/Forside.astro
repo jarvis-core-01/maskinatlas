@@ -4,6 +4,7 @@
 // Hvem der står bag kommer lige efter materialet; bloggen og token-tælleren til sidst. CV'et ligger på /om/.
 import Base from '../layouts/Base.astro';
 import TokenTaeller from '../components/TokenTaeller.astro';
+import { APP } from '../data/app';
 import AtlasvaerkLogo from '../components/AtlasvaerkLogo.astro';
 import { skills } from '../data/skills';
 import stof from '../data/studie/stof.json';
@@ -89,6 +90,9 @@ const om = sti(sprog, 'om');
       </li>
     ))}
   </ul>
+  {!APP && (
+    <p class="meta"><a href={sti(sprog, 'app')}>{en ? 'Machine Atlas as an app for Android, also without internet →' : 'Maskinatlas som app til Android, også uden internet →'}</a></p>
+  )}
   {githubOffentlig ? (
     en ? (
       <p class="meta">
@@ -200,7 +204,7 @@ const om = sti(sprog, 'om');
     </>
   )}
 
-  <TokenTaeller />
+  {!APP && <TokenTaeller />}
 </Base>
 
 <script>

@@ -17,7 +17,8 @@ import enFormler from '../data/en/formler.json';
 import enBegreber from '../data/en/begreber.json';
 import enFag from '../data/en/fag.json';
 import enStof from '../data/en/stof.json';
-import { sti, type Sprog } from './sprog';
+import { BASE, sti, type Afsnit, type Sprog } from './sprog';
+import { APP } from '../data/app';
 
 /** Den engelske tekst til én komponent (src/komponenter/en/<id>.json). */
 export interface EnKomponent {
@@ -66,7 +67,11 @@ export interface Lok {
   stofNavn: (daSlug: string) => string;
   /** Faget ud fra dets navn på et af sprogene (komponenter og noter skriver det danske navn). */
   fagFor: (navn: string) => Fag;
+  /** Hvor en formel står: på sitet ankeret på områdets side, i appen formlens egen side. */
   formelHref: (id: string) => string;
+  /** Formlens egen side i appen (src/pages/[...app].astro) og dens navn i adressen. */
+  formelSide: (id: string) => string;
+  formelSlug: (id: string) => string;
   begrebHref: (id: string) => string;
   stofHref: (daSlug: string) => string;
   omraadeHref: (id: string) => string;
@@ -262,10 +267,17 @@ function byg(s: Sprog): Lok {
   const komponentById = new Map(komponenter.map((k) => [k.id, k]));
   const komponentHref = (id: string) => sti(s, 'komponenter', komponentById.get(id)!.slug);
 
+  // Værktøjer på sitet, som fagene linker til (src/data/fag.ts): afsnittet og den engelske titel.
+  const VAERKTOEJ: Record<string, { afsnit: Afsnit; titel: string }> = {
+    '/vektordiagram/': { afsnit: 'vektordiagram', titel: 'Phasor diagram for three-phase loads' },
+  };
   // Noter under formlerne (content collections): engelsk titel ud fra den danske slug.
   const noteTitler = enFag.noter as Record<string, { slug: string; titel: string }>;
   const lokLink = (l: Link): Link => {
-    if (!en) return l;
+    // På dansk står adressen fra fag.ts, som den er (i webappen med /webapp foran).
+    if (!en) return BASE ? { ...l, href: BASE + l.href } : l;
+    const v = VAERKTOEJ[l.href];
+    if (v) return { href: sti(s, v.afsnit), titel: v.titel, type: 'Tool' };
     const komp = l.href.match(/^\/komponenter\/([^/]+)\/$/);
     if (komp) return { href: komponentHref(komp[1]), titel: komponentById.get(komp[1])!.titel, type: '3D component' };
     const note = l.href.match(/^\/formler\/([^/]+)\/$/);
@@ -277,7 +289,8 @@ function byg(s: Sprog): Lok {
     return l;
   };
   const fag: Fag[] = daFag.map((f) => {
-    if (!en) return f;
+    // På dansk er fagene, som de står i fag.ts; i webappen får deres links /webapp foran (lokLink).
+    if (!en) return BASE ? { ...f, omraader: f.omraader.map((o) => (o.links ? { ...o, links: o.links.map(lokLink) } : o)) } : f;
     const e = efag[f.slug];
     const h = `fag.fag.${f.slug}`;
     const titler = liste(`${h}.omraader`, e?.omraader, f.omraader.length);
@@ -343,6 +356,18 @@ function byg(s: Sprog): Lok {
 
   const omraadeById = new Map(omraader.map((o) => [o.id, o]));
   const formelById = new Map(formler.map((f) => [f.id, f]));
+  // Formlens side i appen hedder id'et med små bogstaver, for Windows skelner ikke mellem store og små bogstaver i
+  // filnavne. Skiller to id'er sig kun ved det (kl-Q0 og kl-q0), får den sidste -2 (og en tredje -3).
+  const formelSlugs = new Map<string, string>();
+  const brugte = new Set<string>();
+  for (const f of formler) {
+    const grund = f.id.toLowerCase();
+    let slug = grund;
+    for (let n = 2; brugte.has(slug); n++) slug = `${grund}-${n}`;
+    brugte.add(slug);
+    formelSlugs.set(f.id, slug);
+  }
+  const formelSide = (id: string) => sti(s, 'formel', formelSlugs.get(id)!);
   const omraadeHref = (id: string) => sti(s, 'formler', omraadeById.get(id)!.slug);
   const begrebFagHref = (f: LokBegrebFag) => sti(s, 'begreber', f.slug);
   return {
@@ -362,7 +387,9 @@ function byg(s: Sprog): Lok {
     stoffer,
     stofNavn,
     fagFor,
-    formelHref: (id) => `${omraadeHref(formelById.get(id)!.o)}#${id}`,
+    formelHref: (id) => (APP ? formelSide(id) : `${omraadeHref(formelById.get(id)!.o)}#${id}`),
+    formelSide,
+    formelSlug: (id) => formelSlugs.get(id)!,
     begrebHref: (id) => `${begrebFagHref(begrebFagFor(begrebById.get(id)!))}#${id}`,
     stofHref: (daSlug) => sti(s, 'stoftabeller', stofSlug(daSlug)),
     omraadeHref,

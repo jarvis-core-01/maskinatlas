@@ -1,4 +1,6 @@
 ---
 import Forside from '../views/Forside.astro';
+import AppForside from '../views/AppForside.astro';
+import { APP } from '../data/app';
 ---
-<Forside sprog="da" />
+{APP ? <AppForside sprog="da" /> : <Forside sprog="da" />}

@@ -4,6 +4,8 @@
 // fejl (se ruterne). På engelsk kommer teksterne fra src/komponenter/en/<id>.json (src/i18n/data.ts).
 import katex from 'katex';
 import Base from '../layouts/Base.astro';
+import AppFold from '../components/AppFold.astro';
+import { APP } from '../data/app';
 import { LAG, type Lag } from '../komponenter/typer';
 import type { VistFormel, VistLabel } from '../komponenter/viser';
 import { visteLabels } from '../komponenter/visteLabels';
@@ -79,6 +81,7 @@ const T = en
       begreberIkkeTal: 'The model shows the concepts, not the numbers.',
       styring: 'Drag to rotate, scroll to zoom, right-click and drag to move.', forklaret: `${k.titel} explained`,
       enhed: 'Unit', indgaar: 'Used in the formulas', andre: `Other components in ${fag.navn}`, alle: 'All components →',
+      begreber: 'concepts on the model', komponenter: '3D components',
     }
   : {
       visBegreber: 'Vis begreber', stop: 'Stop bevægelsen', nulstil: 'Nulstil visning', visDele: 'Vis dele fra', alleDele: 'Alle dele',
@@ -90,9 +93,15 @@ const T = en
       begreberIkkeTal: 'Modellen viser begreberne, ikke tallene.',
       styring: 'Træk for at dreje, rul for at zoome, højreklik og træk for at flytte.', forklaret: `${k.titel} forklaret`,
       enhed: 'Enhed', indgaar: 'Indgår i formlerne', andre: `Andre komponenter i ${fag.navn}`, alle: 'Alle komponenter →',
+      begreber: 'begreber på modellen', komponenter: '3D-komponenter',
     };
+// I appen styres modellen med fingrene (OrbitControls: én finger drejer, to fingre zoomer og flytter).
+if (APP) {
+  T.styring = en ? 'Drag with one finger to rotate; pinch with two fingers to zoom and move.' : 'Træk med én finger for at dreje, og knib med to fingre for at zoome og flytte.';
+  T.laerred = en ? `3D model of a ${k.titel.toLowerCase()}. Drag to rotate, pinch to zoom.` : `3D-model af ${k.titel.toLowerCase()}. Træk for at dreje, knib for at zoome.`;
+}
 ---
-<Base title={k.titel} description={k.beskrivelse} wide andet={data(en ? 'da' : 'en').komponentHref(k.id)}>
+<Base title={k.titel} description={k.beskrivelse} wide andet={data(en ? 'da' : 'en').komponentHref(k.id)} topTitel={T.komponenter}>
   <div class="komp" data-id={k.id} data-labels={JSON.stringify(labels)} data-formler={JSON.stringify(Object.fromEntries(formelBokse.map((b) => [b.id, b.vist])))}>
     <div class="model-bar">
       <h1>{k.titel}</h1>
@@ -172,7 +181,7 @@ const T = en
       </aside>
     </div>
     <section class="komp-tekst">
-      <h2>{T.forklaret}</h2>
+      <AppFold titel={T.forklaret} under={`${labels.length} ${T.begreber}`} overskrift="h2">
       {tekstLag.map((t) => (
         <>
           <h3>{t.navn}</h3>
@@ -198,6 +207,7 @@ const T = en
           ))}
         </>
       ))}
+      </AppFold>
       <nav class="komp-andre" aria-label={T.andre}>
         {andre.length > 0 && (
           <>

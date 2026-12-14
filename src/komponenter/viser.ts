@@ -131,9 +131,11 @@ export function start(rod: HTMLElement, komponent: Pick<Komponent, 'id' | 'byg'>
     for (const [lid, s] of streger) s.g.classList.toggle('valgt', lid === id);
     const l = labels.find((x) => x.id === id);
     if (!l) {
+      // I Android-appen (body.app, se Base.astro) trykker man i stedet for at klikke.
+      const app = document.body.classList.contains('app');
       panel.innerHTML = EN
-        ? '<p class="meta">Click a label to see what it is and which unit it is measured in.</p>'
-        : '<p class="meta">Klik på et label for at se, hvad det er, og hvilken enhed det måles i.</p>';
+        ? `<p class="meta">${app ? 'Tap' : 'Click'} a label to see what it is and which unit it is measured in.</p>`
+        : `<p class="meta">${app ? 'Tryk' : 'Klik'} på et label for at se, hvad det er, og hvilken enhed det måles i.</p>`;
       return;
     }
     panel.innerHTML = `

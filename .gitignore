@@ -1,5 +1,9 @@
 # build output
 dist/
+# Android-appen: sitet i app-udgaven og selve bygget (npm run app)
+dist-app/
+dist-web/
+android/build/
 # zip-filer til /skills/ (laves af scripts/pak-skills.mjs)
 public/skills/
 # generated types

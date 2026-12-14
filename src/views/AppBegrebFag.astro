@@ -1,0 +1,72 @@
+---
+// Begreberne i ét fag i appen: én række pr. begreb med navn, symbol og kort forklaring, der foldes ud med
+// definition, formel, enhed og "se også". Et link med #id (fra søgningen, formler og andre fag) folder begrebet ud.
+import Base from '../layouts/Base.astro';
+import { begrebFormelHtml, begrebSymbolHtml, tjekBegrebFormler, visSymbol } from '../lib/begrebHtml';
+import { prosa } from '../lib/prosa';
+import { begrebKatId, data } from '../i18n/data';
+import { type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog; nr: number }
+const { sprog, nr } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const f = d.begrebFag[nr];
+const andet = data(en ? 'da' : 'en');
+const liste = d.begreber.filter((b) => d.begrebFagFor(b) === f);
+const iKat = (kat: string) => liste.filter((b) => b.kat === kat).sort((a, b) => a.t.localeCompare(b.t, sprog));
+tjekBegrebFormler(liste);
+// "Se også" i samme fag bliver på siden; ellers til det andet fags side.
+const seHref = (id: string) => (d.begrebFagFor(d.begrebById.get(id)!) === f ? `#${id}` : d.begrebHref(id));
+const T = en
+  ? { titel: `Concepts: ${f.navn}`, begreber: 'concepts', enhed: 'Unit', se: 'See also' }
+  : { titel: `Begreber: ${f.navn}`, begreber: 'begreber', enhed: 'Enhed', se: 'Se også' };
+---
+<Base title={T.titel} description={`${liste.length} ${T.begreber}: ${f.navn}`} andet={andet.begrebFagHref(andet.begrebFag[nr])}>
+  <h1>{f.navn}</h1>
+  <p class="meta">{f.sem} · {liste.length} {T.begreber}</p>
+  {f.kat.map((k) => (
+    <section>
+      <h2 class="label" id={begrebKatId(k)}>{k}</h2>
+      {iKat(k).map((b) => (
+        <details class="app-fold" id={b.id}>
+          <summary>
+            <span>
+              {b.t}{visSymbol(b) && <span class="app-symbol" set:html={begrebSymbolHtml(b.s!)} />}
+              {b.kort && <small>{b.kort}</small>}
+            </span>
+          </summary>
+          <div class="app-fold-indhold">
+            <p set:html={prosa(b.d)} />
+            {b.f && <p class="begreb-formel" set:html={begrebFormelHtml(b.id, sprog)} />}
+            {b.u && <p class="meta">{T.enhed}: {b.u}</p>}
+            {b.se.length > 0 && (
+              <p class="meta">{T.se}: {b.se.map((id, i) => <>{i > 0 && ', '}<a href={seHref(id)}>{d.begrebById.get(id)!.t}</a></>)}</p>
+            )}
+          </div>
+        </details>
+      ))}
+    </section>
+  ))}
+  <script is:inline>
+    // Begrebet i adressen (#id) foldes ud og rulles frem, også når man trykker på "se også" på samme side.
+    (function () {
+      var aabn = function () {
+        var id = location.hash.slice(1);
+        try { id = decodeURIComponent(id); } catch (e) {}
+        var el = id && document.getElementById(id);
+        if (el && el.tagName === 'DETAILS') {
+          el.open = true;
+          el.scrollIntoView({ block: 'start' });
+        }
+      };
+      aabn();
+      addEventListener('hashchange', aabn);
+      // Et link til det begreb, der allerede står i adressen, giver ingen hashchange; så foldes det ud her.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a && a.getAttribute('href') === location.hash) setTimeout(aabn);
+      });
+    })();
+  </script>
+</Base>

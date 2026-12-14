@@ -1,4 +1,6 @@
 ---
 import BegreberOversigt from '../../views/BegreberOversigt.astro';
+import AppBegreber from '../../views/AppBegreber.astro';
+import { APP } from '../../data/app';
 ---
-<BegreberOversigt sprog="da" />
+{APP ? <AppBegreber sprog="da" /> : <BegreberOversigt sprog="da" />}

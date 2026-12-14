@@ -40,6 +40,8 @@ type FagData = Omit<Fag, 'modul'>;
 
 const note = (slug: string, titel: string): Link => ({ href: `/formler/${slug}/`, titel, type: 'Formelsamling' });
 const komponent = (id: string, titel: string): Link => ({ href: `/komponenter/${id}/`, titel, type: '3D-komponent' });
+// Værktøjer på sitet; den engelske titel står i VAERKTOEJ i src/i18n/data.ts
+const VEKTORDIAGRAM: Link = { href: '/vektordiagram/', titel: 'Vektordiagram for 3-faset belastning', type: 'Værktøj' };
 
 const tm: FagData[] = [
   {
@@ -221,7 +223,7 @@ const el: FagData[] = [
         begreber: ['resistivitet'],
       },
       { titel: '1-faset vekselspænding og -strøm', formler: ['ac-eff', 'ac-XL', 'ac-XC', 'ac-Z', 'ac-cos', 'ac-res', 'ac-P1', 'ac-trekant', 'ac-Q'], begreber: ['effekt', 'cosphi'] },
-      { titel: '3-faset vekselspænding og -strøm', formler: ['ac-stjerne', 'ac-trekantI', 'ac-P3', 'ac-S3', 'ac-nul', 'ac-komp', 'ac-kompC'], begreber: ['effekt', 'cosphi', 'N'] },
+      { titel: '3-faset vekselspænding og -strøm', formler: ['ac-stjerne', 'ac-trekantI', 'ac-P3', 'ac-S3', 'ac-nul', 'ac-komp', 'ac-kompC'], begreber: ['effekt', 'cosphi', 'N'], links: [VEKTORDIAGRAM] },
       { titel: 'Målinger i laboratoriet', formler: ['ek-maaleusik', 'ek-relfejl', 'ek-usiksum'] },
     ],
   },
@@ -263,6 +265,7 @@ const el: FagData[] = [
         titel: '3-fasede belastninger',
         formler: ['ac-P3', 'ac-S3', 'ac-Q', 'ac-nul', 'in-ufald1', 'in-ufald3', 'in-tvaersnit', 'in-maxLufald', 'in-tab'],
         begreber: ['effekt', 'cosphi', 'spfald', 'resistivitet', 'energitab'],
+        links: [VEKTORDIAGRAM],
       },
     ],
   },

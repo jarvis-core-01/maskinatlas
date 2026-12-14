@@ -1,0 +1,82 @@
+---
+// Ét fag i appen: formelområderne og så eksamensområderne (emnerne), hvert som en række, der foldes ud med
+// materiale, formler, begreber og stoftabeller. Et område uden indhold står som "under opbygning".
+import Base from '../layouts/Base.astro';
+import { data } from '../i18n/data';
+import { sti, visTal, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog; nr: number }
+const { sprog, nr } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const f = d.fag[nr];
+const andet = data(en ? 'da' : 'en').fag[nr];
+const m = d.moduler[f.modul];
+const semTekst = f.semestre.map((s) => `${s.sem}${s.del ? ` (${s.del})` : ''}: ${visTal(sprog, s.ects)} ECTS`).join(' · ');
+const pil = 'M9 5l7 7-7 7';
+const antal = (n: number, et: string, flere: string) => `${n} ${n === 1 ? et : flere}`;
+const T = en
+  ? { formler: 'Formulas', begreber: 'Concepts', stof: 'Property tables', materiale: 'Material', opbygning: 'Under construction',
+      f: ['formula', 'formulas'], b: ['concept', 'concepts'], s: ['property table', 'property tables'], l: ['material', 'materials'] }
+  : { formler: 'Formler', begreber: 'Begreber', stof: 'Stoftabeller', materiale: 'Materiale', opbygning: 'Under opbygning',
+      f: ['formel', 'formler'], b: ['begreb', 'begreber'], s: ['stoftabel', 'stoftabeller'], l: ['materiale', 'materialer'] };
+---
+<Base title={f.navn} description={`${f.navn} (${m.navn})`} andet={sti(en ? 'da' : 'en', 'fag', andet.slug)}>
+  <h1>{f.navn}</h1>
+  <p class="meta">{m.navn} · {semTekst}</p>
+
+  {f.formelOmraader.length > 0 && (
+    <>
+      <h2 class="label">{T.formler}</h2>
+      <ul class="app-liste">
+        {f.formelOmraader.map((o) => (
+          <li><a class="app-raekke" href={d.omraadeHref(o)}><span>{d.omraadeById.get(o)!.navn}</span><span class="app-tal">{d.formler.filter((x) => x.o === o).length}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <h2 class="label">{m.omraadeNavn}</h2>
+  {f.omraader.map((e) => {
+    const dele = [
+      e.formler?.length && antal(e.formler.length, T.f[0], T.f[1]),
+      e.begreber?.length && antal(e.begreber.length, T.b[0], T.b[1]),
+      e.stof?.length && antal(e.stof.length, T.s[0], T.s[1]),
+      e.links?.length && antal(e.links.length, T.l[0], T.l[1]),
+    ].filter(Boolean);
+    return dele.length === 0 ? (
+      <div class="app-raekke app-tom-raekke"><span>{e.titel}<small>{T.opbygning}</small></span></div>
+    ) : (
+      <details class="app-fold">
+        <summary><span>{e.titel}<small>{dele.join(' · ')}</small></span></summary>
+        <div class="app-fold-indhold">
+          {e.links?.length ? (
+            <>
+              <p class="lille">{T.materiale}</p>
+              <ul class="app-liste">{e.links.map((l) => <li><a class="app-raekke" href={l.href}><span>{l.titel}<small>{l.type}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>)}</ul>
+            </>
+          ) : null}
+          {e.formler?.length ? (
+            <>
+              <p class="lille">{T.formler}</p>
+              <ul class="app-liste">{e.formler.map((id) => <li><a class="app-raekke" href={d.formelHref(id)}><span>{d.formelById.get(id)!.n}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>)}</ul>
+            </>
+          ) : null}
+          {e.begreber?.length ? (
+            <>
+              <p class="lille">{T.begreber}</p>
+              <ul class="app-liste">{e.begreber.map((id) => <li><a class="app-raekke" href={d.begrebHref(id)}><span>{d.begrebById.get(id)!.t}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>)}</ul>
+            </>
+          ) : null}
+          {e.stof?.length ? (
+            <>
+              <p class="lille">{T.stof}</p>
+              <ul class="app-liste">{e.stof.map((s) => <li><a class="app-raekke" href={d.stofHref(s)}><span>{d.stofNavn(s)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>)}</ul>
+            </>
+          ) : null}
+        </div>
+      </details>
+    );
+  })}
+  <p class="meta" style="margin-top: 1.5rem">{m.fodnote}</p>
+</Base>

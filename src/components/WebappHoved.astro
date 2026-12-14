@@ -1,0 +1,13 @@
+---
+// Webappens ekstra linjer i <head> (kun når WEB): manifestet, så den kan føjes til hjemmeskærmen og åbner uden
+// browserens bjælker, iPhones navn og statuslinje (gennemsigtig; siden lægger selv afstand, se site.css) og
+// noindex, så søgemaskiner holder sig til sitets egne sider.
+import { BASE } from '../i18n/sprog';
+---
+<link rel="manifest" href={`${BASE}/manifest.webmanifest`} />
+<meta name="theme-color" content="#0d1117" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Maskinatlas" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="robots" content="noindex" />

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Engelsk er standard; dansk står i values-da. "start" er den side, appen åbner på: /en/ er Machine Atlas. -->
+<resources>
+    <string name="app_navn">Machine Atlas</string>
+    <string name="start">/en/</string>
+    <string name="intet_program">No app on the phone can open this link</string>
+    <string name="gemt">Saved</string>
+    <string name="ikke_gemt">Could not save the file</string>
+</resources>
