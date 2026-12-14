@@ -1,0 +1,50 @@
+{
+  "slug": "eddy-current-brake",
+  "titel": "Eddy current brake",
+  "beskrivelse": "Electromagnetic retarder for the propeller shaft of a truck, cut open. Coils on eight poles in the fixed stator make a magnetic field, through which the rotors on both sides turn. The field induces eddy currents in the rotors, which brake them without wear and turn the braking energy into heat.",
+  "kilde": {
+    "model": "AC 61-60",
+    "udgave": "OC442079/a, 10/2002",
+    "maal": [
+      "The diameter of the rotors, the length between the pole shoes, the overall length and the outside dimensions of the stator (the dimension drawing)",
+      "The air gap between pole shoe and rotor and the holes for the mounting in the sides of the stator (the dimension drawing)",
+      "The parts: rotors, stator, poles with pole shoes, coils, shaft, tapered roller bearings, seals, coupling flanges, hub and air escape tube (the cross section)",
+      "That each pole has a coil at both ends, that the poles alternate between north and south, and that the coils are connected in four stages (the cross section and the electrical specifications)"
+    ],
+    "antaget": [
+      "The number and position of the poles, the cross section of the cores and coils and the size of the pole shoes after the proportions of the cross section",
+      "The thickness of the rotor ring, the number and shape of the cooling fins and the hub of the rotor",
+      "The dimensions of the shaft and bearings and the coupling flanges",
+      "The shape of the stator between the cores"
+    ],
+    "stykliste": "The parts list of the cross section: front and rear rotor, stator, shaft, bearings, seals, coupling flanges, grease nipple, air escape tube, coils, poles, hub, circlips, pole shoes and deflectors",
+    "bilag": []
+  },
+  "grupper": {
+    "Roterende": "Rotating",
+    "Stator": "Stator"
+  },
+  "dele": [
+    "Rotors",
+    "Cooling fins",
+    "Shaft and bearings",
+    "Coupling flanges",
+    "Coils",
+    "Poles with pole shoes",
+    "Stator"
+  ],
+  "labels": {
+    "hb_rotor": { "navn": "Rotor", "def": "An iron disc on each side of the stator. It turns with the propeller shaft close past the pole shoes, and the eddy currents in it brake it." },
+    "hb_ribbe": { "navn": "Cooling fins", "def": "Curved fins on the outside of the rotor. They blow air past the rotor, so the heat from the eddy currents is carried away." },
+    "hb_aksel": { "navn": "Shaft and bearings", "def": "The shaft carries both rotors and runs in two tapered roller bearings in the hub of the stator." },
+    "hb_flange": { "navn": "Coupling flanges", "def": "The retarder sits in the propeller shaft with a flange at each end, so the whole drive torque passes through its shaft." },
+    "hb_spole": { "navn": "Coils", "def": "Each pole has a coil at both ends. The coils are connected in four stages, so the driver can choose four strengths of the brake." },
+    "hb_pol": { "navn": "Poles with pole shoes", "def": "Iron cores through the stator with pole shoes at both ends. Neighbouring poles have opposite polarity, and there is an air gap of just over a millimetre to the rotor." },
+    "hb_stator": { "navn": "Stator", "def": "The stator holds the cores and coils and is bolted to the vehicle frame with brackets on the sides. It does not turn." },
+    "hb_m": { "navn": "Braking torque", "def": "The torque grows with the coil current and with the speed until it levels out. At standstill there is no torque, so the retarder cannot hold the vehicle still." },
+    "hb_varme": { "navn": "Heat", "def": "All the braking power becomes heat in the rotors, not in the brake linings, which are therefore spared on long descents." },
+    "hb_i": { "navn": "Coil current", "def": "Direct current from the vehicle battery through the coils. Each stage switches in more coils, so the current and the field grow." },
+    "hb_hvirvel": { "navn": "Eddy currents", "def": "When the rotor turns through the field of the poles, closed currents are induced in it. They create a field that opposes the motion, and they heat the rotor." },
+    "hb_felt": { "navn": "Magnetic field", "def": "The field goes from a pole across the air gap into the rotor, round to the neighbouring pole with opposite polarity, through its core to the other rotor and back." }
+  }
+}
