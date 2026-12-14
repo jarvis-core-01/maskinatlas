@@ -1,0 +1,96 @@
+{
+  "slug": "oval-gear-meter",
+  "titel": "Oval gear meter",
+  "beskrivelse": "Positive displacement meter with two oval gears in a measuring chamber, cut open. The liquid pushes the gears round and on each revolution carries a fixed quantity with it in the pockets between the gears and the chamber wall. Magnets in the gears give pulses, and the number of pulses is a measure of the volume.",
+  "kilde": {
+    "model": "OM025S with flanges (DN 25), with electronics housing EB10 (GRN housing)",
+    "udgave": "OM Series data sheet",
+    "maal": [
+      "The length between the flanges, the cover diameter and the height to the cover and to the electronics housing (the dimension tables)",
+      "The largest recommended pressure loss and that the largest flow must be reduced at higher viscosity (the specifications)",
+      "Two oval gears in a measuring chamber with magnets counted by a Hall sensor or reed switch (the appendix)"
+    ],
+    "antaget": [
+      "The axes of the gears, the number of teeth and the height, the chamber and the distance between the shafts",
+      "The shape of the body, the flanges according to EN 1092-1 for DN 25 PN 16, the cover thickness and the bolts",
+      "The position of the magnets and the sensor and the shape of the electronics housing; that the heights in the table are measured from the bottom of the body",
+      "The gears turn at equal angular speed in the animation; in reality it varies slightly over a revolution"
+    ],
+    "stykliste": "The data sheet's drawing: body with flanges, cover with bolts and electronics housing; the appendix's description: two oval gears, measuring chamber, magnets and sensor",
+    "bilag": [
+      {
+        "titel": "Positive Displacement Oval Gear Flow Meter DON, data sheet",
+        "udgave": "DON data sheet",
+        "brugtTil": "The measuring principle: two oval gears in a precisely machined measuring chamber, a fixed volume per revolution and magnets in the rotors for the pulse output"
+      }
+    ]
+  },
+  "grupper": {
+    "Målekammer": "Measuring chamber",
+    "Hus og elektronik": "Body and electronics"
+  },
+  "dele": [
+    "Oval gears",
+    "Measuring chamber",
+    "Body with flanges",
+    "Cover",
+    "Magnets",
+    "Sensor",
+    "Electronics housing"
+  ],
+  "labels": {
+    "ov_hjul": {
+      "navn": "Oval gears",
+      "def": "Two oval gears mesh with each other and turn in opposite directions. The teeth keep them in step, so the liquid cannot slip past in the middle."
+    },
+    "ov_kammer": {
+      "navn": "Measuring chamber",
+      "def": "A precisely machined chamber of two circles. The small gap between the gears and the wall determines how much leaks past."
+    },
+    "ov_magnet": {
+      "navn": "Magnets",
+      "def": "Magnets in one gear pass the sensor in the cover and give a pulse on each pass."
+    },
+    "ov_hus": {
+      "navn": "Body with flanges",
+      "def": "The stainless steel body with flanges at both ends. The meter should have a strainer in front, because particles can block the gears."
+    },
+    "ov_daek": {
+      "navn": "Cover",
+      "def": "The cover closes the chamber at the top and carries the sensor and the electronics housing."
+    },
+    "ov_sensor": {
+      "navn": "Sensor",
+      "def": "A reed switch or Hall sensor in the cover. It senses the magnets through the cover, so the chamber does not have to be penetrated."
+    },
+    "ov_elektronik": {
+      "navn": "Electronics housing",
+      "def": "The housing counts the pulses and shows volume and flow or passes a signal on."
+    },
+    "ov_q": {
+      "navn": "Volume flow",
+      "def": "The quantity of liquid passing through the meter per unit of time. The liquid divides and is carried round in the pockets along the chamber wall on both sides and joins at the outlet."
+    },
+    "ov_lomme": {
+      "navn": "Pocket",
+      "def": "Between the gear and the wall there is a closed pocket with a fixed volume, which is carried from the inlet to the outlet."
+    },
+    "ov_dp": {
+      "navn": "Pressure loss",
+      "def": "The pressure difference across the meter drives the gears. It grows with the flow and the viscosity and should be kept below about one bar."
+    },
+    "ov_k": {
+      "navn": "K-factor",
+      "enhed": "pulses/l",
+      "def": "Number of pulses per litre. It is almost independent of the viscosity within the range of the meter, because the meter displaces a fixed volume; with very thin liquids the leakage past the gears gives a larger error."
+    },
+    "ov_visk": {
+      "navn": "Viscosity",
+      "def": "Thick liquids leak less past the gears and are therefore measured more accurately, but the largest flow must be reduced, because the pressure loss grows."
+    },
+    "ov_puls": {
+      "navn": "Pulse signal",
+      "def": "The sensor sends a pulse to the electronics each time a magnet passes."
+    }
+  }
+}
