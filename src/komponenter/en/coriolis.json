@@ -1,0 +1,99 @@
+{
+  "slug": "coriolis-flowmeter",
+  "titel": "Coriolis flowmeter",
+  "beskrivelse": "Mass flowmeter with two curved measuring tubes, cut open. A driver makes the tubes vibrate towards each other. When something flows through the tubes, the Coriolis force twists them, so the inlet and outlet legs vibrate slightly offset in time. The offset is proportional to the mass flow, and the vibration frequency gives the density.",
+  "kilde": {
+    "model": "F100 with weld neck flanges DN 25 PN 40 (EN 1092-1, type B1)",
+    "udgave": "PS-001864, Rev G, June 2020",
+    "maal": [
+      "The number of measuring tubes, their inside diameter and length (the table of the flow tubes)",
+      "The length between the flanges and the weight for the size with flanges (the table of the process connections)",
+      "The flanges according to EN 1092-1 for DN and PN"
+    ],
+    "antaget": [
+      "The shape of the tubes as a bow below the line; its depth is calculated so the tube length matches the data sheet",
+      "The wall thickness and spacing of the tubes, the manifolds, the brace bars, the housing and the junction box",
+      "The position and shape of the driver and the pickoffs and the temperature sensor",
+      "The vibration and the twist are exaggerated and slow in the animation"
+    ],
+    "stykliste": "The data sheet's description of the sensor with two measuring tubes, process connections, housing and junction box; driver, pickoffs and temperature sensor as in all Coriolis meters with two tubes",
+    "bilag": []
+  },
+  "grupper": {
+    "Målerør": "Measuring tubes",
+    "Hus og tilslutning": "Housing and connection"
+  },
+  "dele": [
+    "Measuring tubes",
+    "Manifolds",
+    "Node plates",
+    "Driver",
+    "Pickoffs",
+    "Temperature sensor",
+    "Housing",
+    "Junction box",
+    "Flanges"
+  ],
+  "labels": {
+    "cm_roer": {
+      "navn": "Measuring tubes",
+      "def": "Two identical tubes into which the liquid divides. They vibrate towards each other like a tuning fork, so outside vibrations cancel out. Deposits or air bubbles in the tubes cause errors."
+    },
+    "cm_fordeler": {
+      "navn": "Manifold",
+      "def": "One manifold divides the flow equally between the two tubes, and the other one joins it again."
+    },
+    "cm_knude": {
+      "navn": "Node plates",
+      "def": "Plates between the tubes close to the manifolds hold the tubes together, so only the part between the plates vibrates and the pipeline does not affect the measurement."
+    },
+    "cm_driver": {
+      "navn": "Driver",
+      "def": "A coil on one tube and a magnet on the other keep the tubes vibrating at their natural frequency."
+    },
+    "cm_pickoff": {
+      "navn": "Pickoffs",
+      "def": "A coil and a magnet on each leg measure the movement of the tubes. The time offset between the two signals is the measure of the mass flow."
+    },
+    "cm_rtd": {
+      "navn": "Temperature sensor",
+      "def": "Measures the tube temperature, because the stiffness of the tubes changes with temperature and must be compensated."
+    },
+    "cm_hus": {
+      "navn": "Housing",
+      "def": "The housing encloses the tubes and protects them against knocks and dirt from outside."
+    },
+    "cm_klem": {
+      "navn": "Junction box",
+      "def": "The cable to the transmitter is connected here; the transmitter drives the tubes and converts the signals into mass flow and density."
+    },
+    "cm_flange": {
+      "navn": "Flanges",
+      "def": "Weld neck flanges according to the European flange standard with a raised face. The meter is bolted directly between the flanges in the pipeline."
+    },
+    "cm_qm": {
+      "navn": "Mass flow",
+      "def": "The flow divides into the two tubes and joins again. The meter measures the mass directly, not the volume."
+    },
+    "cm_dp": {
+      "navn": "Pressure loss",
+      "def": "The narrow, long tubes cause a pressure loss, which grows with the flow and the viscosity."
+    },
+    "cm_coriolis": {
+      "navn": "Coriolis force",
+      "def": "The liquid flowing in a vibrating tube gets a sideways force that acts in opposite directions in the inlet and the outlet leg. This twists the tubes slightly."
+    },
+    "cm_dt": {
+      "navn": "Time offset",
+      "def": "The twist makes the two pickoffs pass the middle offset in time. The time offset is proportional to the mass flow."
+    },
+    "cm_rho": {
+      "navn": "Density",
+      "def": "The natural frequency of the tubes falls when the liquid in them is heavier. That is why the meter also measures density."
+    },
+    "cm_idrv": {
+      "navn": "Drive current",
+      "def": "The transmitter sends an alternating current through the driver coil in step with the vibration of the tubes."
+    }
+  }
+}
