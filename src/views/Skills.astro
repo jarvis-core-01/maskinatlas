@@ -85,6 +85,26 @@ const bidrag = skills.filter((s) => s.slags === 'bidrag');
     <h2 class="label">What they cannot do</h2>
     <SkillKanIkke />
 
+    <h2 class="label" id="tjekliste">How a skill gets in</h2>
+    <p>
+      Every skill for the tasks above goes through the same checklist before it comes on the site, whether we made it
+      ourselves or someone else did:
+    </p>
+    <ol class="tjekliste">
+      <li>It solves a task from the marine engineer's work: operation, maintenance, design or documentation.</li>
+      <li>It is tested on tasks from the field, both with and without the skill, and the result is on its page.</li>
+      <li>It makes the answer better than the AI on its own on at least one thing that matters, and worse on nothing that matters.</li>
+      <li>It says what it cannot do.</li>
+      <li>It has an open licence, so you may use it, change it and pass it on.</li>
+      <li>It uses Danish or European units and standards, or it says clearly that it does not.</li>
+    </ol>
+    {githubOffentlig && (
+      <p class="meta">
+        Before we run someone else's skill, we read through its code, and we test it in a sandbox. You download the exact
+        version we tested. The whole list is in <a href={`${github}/blob/main/CONTRIBUTING.md#skills`}>CONTRIBUTING.md</a>.
+      </p>
+    )}
+
     <h2 class="label">Skill for the 3D models</h2>
     <p>
       The component models under <a href={sti(sprog, 'modeller')}>Models</a> are made with Claude Code and the skill below.
@@ -99,7 +119,8 @@ const bidrag = skills.filter((s) => s.slags === 'bidrag');
         <p>
           Do you have an idea for a skill, or have you caught one of them making a mistake? The skills are in the
           <a href={github}>GitHub repository</a> together with the tasks they are tested on. Open an issue or send a pull
-          request with a new skill and a few test tasks.
+          request with a new skill and a few test tasks. Have you found a good skill someone else made? Send a link, and
+          we will put it through the checklist.
         </p>
         <p>
           If you want to add a formula or a concept to the site, clone the repository and use the two skills below in
@@ -182,6 +203,26 @@ const bidrag = skills.filter((s) => s.slags === 'bidrag');
     <h2 class="label">Det kan de ikke</h2>
     <SkillKanIkke />
 
+    <h2 class="label" id="tjekliste">Sådan kommer en skill med</h2>
+    <p>
+      Alle skills til opgaverne ovenfor skal igennem den samme tjekliste, før de kommer på siden, uanset om vi har lavet
+      dem selv, eller andre har:
+    </p>
+    <ol class="tjekliste">
+      <li>Den løser en opgave fra maskinmesterens arbejde: drift, vedligehold, projektering eller dokumentation.</li>
+      <li>Den er testet på opgaver fra faget, både med og uden skill, og resultatet står på dens side.</li>
+      <li>Den gør svaret bedre end AI'en alene på mindst ét punkt, der betyder noget, og dårligere på intet, der betyder noget.</li>
+      <li>Den siger, hvad den ikke kan.</li>
+      <li>Den har en åben licens, så du må bruge den, ændre den og dele den.</li>
+      <li>Den bruger danske eller europæiske enheder og standarder, eller den siger tydeligt, at den ikke gør.</li>
+    </ol>
+    {githubOffentlig && (
+      <p class="meta">
+        Før vi kører en skill, som andre har lavet, læser vi koden igennem, og vi tester den i en sandkasse. Du henter
+        præcis den version, vi har testet. Hele listen står i <a href={`${github}/blob/main/CONTRIBUTING.md#skills`}>CONTRIBUTING.md</a>.
+      </p>
+    )}
+
     <h2 class="label">Skill til 3D-modellerne</h2>
     <p>
       Komponentmodellerne under <a href={sti(sprog, 'modeller')}>Modeller</a> er lavet med Claude Code og skill'en herunder. Skill'en
@@ -196,6 +237,7 @@ const bidrag = skills.filter((s) => s.slags === 'bidrag');
         <p>
           Har du en idé til en skill, eller har du fanget en af dem i en fejl? Skillene ligger i <a href={github}>GitHub-repoet</a> sammen
           med de opgaver, de er testet på. Opret et issue eller send en pull request med en ny skill og et par testopgaver.
+          Har du fundet en god skill, som andre har lavet? Send et link, så tager vi den gennem tjeklisten.
         </p>
         <p>
           Vil du lægge en formel eller et begreb ind på siden, så klon repoet, og brug de to skills herunder i Claude Code.

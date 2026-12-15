@@ -45,6 +45,17 @@ export const tegnebraet: Projekt[] = [
 /** `{antal}` erstattes med antallet af komponentmodeller på sitet. */
 export const vaerksted: Projekt[] = [
   {
+    titel: 'En skill, der tegner P&ID',
+    tekst:
+      "Scott Duncans open source P&ID-generator, testet på tre opgaver fra faget, med og uden skill. Den kommer på siden, når den tegner bedre end AI'en alene. I dag trækker de amerikanske enheder og symboler ned.",
+    slags: 'Skill',
+    en: {
+      titel: 'A skill that draws P&IDs',
+      tekst: "Scott Duncan's open source P&ID generator, tested on three tasks from the field, with and without the skill. It comes on the site when it draws better than the AI on its own. Today the American units and symbols pull it down.",
+      slags: 'Skill',
+    },
+  },
+  {
     titel: 'Flere vektordiagrammer',
     tekst:
       '1-faset R, L og C, fasekompensering, spændingsfald, transformer, synkrongenerator og asynkronmotor, og kortslutninger og afbrudte faser i 3-faset.',
@@ -76,6 +87,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-15', titel: "Tjeklisten for, hvornår en skill kommer med, også skills lavet af andre", href: '/skills/', en: { titel: 'The checklist for when a skill gets in, including skills made by others' } },
   { dato: '2026-12-15', titel: 'AI-skills ordnet efter arbejdsopgave, med en side til hver skill og de opgaver, den er testet på', href: '/skills/', en: { titel: 'AI skills sorted by task, with a page for each skill and the tasks it is tested on' } },
   { dato: '2026-12-11', titel: 'Maskinatlas som app til Android, der også virker uden internet', href: '/app/', en: { titel: 'Machine Atlas as an Android app that also works without internet' } },
   { dato: '2026-12-10', titel: 'Vektordiagram for 3-faset belastning: strømmene tegnet i spændingstrekanten', href: '/vektordiagram/', en: { titel: 'Phasor diagram for three-phase loads: the currents drawn in the voltage triangle' } },

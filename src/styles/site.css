@@ -591,7 +591,7 @@ h2.label[id] { scroll-margin-top: 5rem; }
 .skill-tekst { max-height: 32rem; white-space: pre-wrap; font-size: .82rem; margin: .5rem 0 0; }
 .installation dt { font-weight: 600; color: var(--heading); margin-top: .8rem; }
 .installation dd { margin: .2rem 0 0; }
-.kan-ikke li { margin-bottom: .3rem; }
+.kan-ikke li, .tjekliste li { margin-bottom: .3rem; }
 
 /* "Til din AI": samme kasse på sektionssiderne (src/components/TilDinAi.astro) */
 .til-ai { margin: 1.5rem 0 0; padding: .9rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; }

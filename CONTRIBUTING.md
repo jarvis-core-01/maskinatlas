@@ -68,6 +68,42 @@ modellen, og det, der er antaget, står i `kilde.antaget`. Bygget stopper, hvis 
 En ny skill ligger i `skills/<navn>/SKILL.md` med et par testopgaver i `skills/<navn>/evals/` og en kort omtale i
 `src/data/skills.ts`.
 
+### Tjeklisten
+
+Skillene til maskinmesterens opgaver skal igennem den samme tjekliste, uanset om vi har lavet dem selv eller andre
+har. De seks første punkter står kort på [maskinatlas.dk/skills/](https://maskinatlas.dk/skills/#tjekliste).
+
+1. **Opgaven.** Den løser en opgave fra maskinmesterens arbejde: drift, vedligehold, projektering eller dokumentation.
+   En studerende skal kunne bruge den samme skill til en opgave på studiet.
+2. **Testet med og uden.** Den er kørt på mindst to opgaver fra faget, både med og uden skill og med samme prompt. Svaret
+   bedømmes mod det, opgaven forventer, og resultatet står på skill'ens side, også det, der gik galt.
+3. **Bedre end AI'en alene.** Med skill er svaret bedre på mindst ét punkt, der betyder noget (fx sikkerhed,
+   kontrol af tallene eller kilder), og dårligere på intet, der betyder noget. Er AI'en lige så god eller bedre uden,
+   kommer skill'en ikke med.
+4. **Begrænsninger.** Omtalen siger, hvad den kræver, og hvad den ikke kan.
+5. **Åben licens.** Den må bruges, ændres og deles (fx MIT, Apache 2.0 eller CC BY).
+6. **Enheder og standarder.** Danske eller europæiske enheder og standarder, eller en tydelig note om, at den ikke
+   bruger dem.
+7. **Ophavsret.** Intet i testopgaver, billeder eller omtale er kopieret fra lærebøger, standarder eller
+   undervisningsmateriale. Skaberens logo bruges kun med skriftlig tilladelse.
+
+### Andres skills
+
+En skill, som andre har lavet, skal også igennem det her:
+
+8. **Fast version.** Vi linker til ét bestemt commit, ikke til main, så det, man henter, er det, vi har testet. Det
+   ligger i skaberens repo eller i vores egen fork på GitHub, hvis vi har rettet fejl i den. Der lægges ingen kopi i
+   dette repo. Kommer der en ny version, testes den igen, før linket flyttes.
+9. **Kodegennemgang før kørsel.** Læs skill'en og dens scripts igennem, før de køres første gang: hvad de kører, om de
+   går på nettet, og hvilke filer de skriver. En skill, der sender data ud, installerer noget uden at sige det eller
+   skriver uden for sin egen mappe, kommer ikke med.
+10. **Sandkasse.** Hver testkørsel sker i en frisk kopi i en midlertidig mappe, aldrig i dette repo.
+11. **Kreditering.** Skaberens navn, et link og licensen står på kortet og på skill'ens side.
+12. **Godkendelse.** Til sidst ser jeg den igennem og siger ja eller nej.
+
+Har du fundet en god skill, som andre har lavet, så opret et issue med et link til den. Så tester jeg den efter
+listen her.
+
 Bruger du Claude Code, kan skill'ene [ny-formel](skills/ny-formel/SKILL.md) og [nyt-begreb](skills/nyt-begreb/SKILL.md)
 lægge en formel eller et begreb ind efter reglerne her og bygge siden bagefter.
 
