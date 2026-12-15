@@ -12,21 +12,21 @@ const d = data(sprog);
 <Base
   title={en ? 'Components' : 'Komponenter'}
   description={en
-    ? "3D models of individual machine components, drawn from the manufacturer's data sheet, with concepts, units and definitions placed on them."
-    : '3D-modeller af enkelte maskinkomponenter, tegnet efter producentens datablad, med begreber, enheder og definitioner lagt på.'}
+    ? '3D sketches of individual machine components, with concepts, units and definitions placed on them. They are not finished and may contain errors.'
+    : '3D-skitser af enkelte maskinkomponenter med begreber, enheder og definitioner lagt på. De er ikke færdige, og der kan være fejl i dem.'}
   andet={sti(en ? 'da' : 'en', 'komponenter')}
 >
   <p class="label"><a href={sti(sprog, 'modeller')}>{en ? 'Models' : 'Modeller'}</a> · {en ? 'Thermal machinery and plants' : 'Termiske maskiner og anlæg'}</p>
   <h1>{en ? 'Components' : 'Komponenter'}</h1>
   {en ? (
     <p class="lead">
-      One component at a time in 3D, drawn from the manufacturer's data sheet. Click a label to see what the concept
-      means and which unit it is measured in.
+      One component at a time, sketched in 3D. The sketches are not finished and may contain errors. Click a label to
+      see what the concept means and which unit it is measured in.
     </p>
   ) : (
     <p class="lead">
-      Én komponent ad gangen i 3D, tegnet efter producentens datablad. Klik på et label for at se, hvad begrebet betyder,
-      og hvilken enhed det måles i.
+      Én komponent ad gangen, skitseret i 3D. Skitserne er ikke færdige, og der kan være fejl i dem. Klik på et label for
+      at se, hvad begrebet betyder, og hvilken enhed det måles i.
     </p>
   )}
   <ul class="cards to-kolonner komp-kort">

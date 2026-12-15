@@ -88,8 +88,8 @@ const bidrag = skills.filter((s) => s.slags === 'bidrag');
     <h2 class="label">Skill for the 3D models</h2>
     <p>
       The component models under <a href={sti(sprog, 'modeller')}>Models</a> are made with Claude Code and the skill below.
-      It makes sure that everything is drawn from the manufacturer's data sheet, that all parts from the parts list are
-      included, and that what is assumed is stated on the page.
+      The skill tells the AI to work from the manufacturer's data sheet, to include all parts from the parts list and to
+      state on the page what it assumes. The models are still sketches: they are not finished and may contain errors.
     </p>
     <ul class="skill-liste" role="list">{model.map((s) => <SkillKort s={s} />)}</ul>
 
@@ -115,12 +115,6 @@ const bidrag = skills.filter((s) => s.slags === 'bidrag');
         and pass them on.
       </p>
     )}
-
-    <h2 class="label">Talks and workshops</h2>
-    <p>
-      Do you teach, or does your company want to get started with AI? I give talks and workshops on how to use and steer
-      AI yourself, with what I have built here as the example. See <a href="https://atlasvaerk.dk/?kilde=maskinatlas">Atlasværk</a>.
-    </p>
   </Base>
 ) : (
   <Base title="AI-skills" description="AI-skills til maskinmesterens arbejdsopgaver: beregninger, datablade, fejlfinding og dokumentation. Hver skill er testet på opgaver fra faget, viser resultatet og kan hentes direkte." andet={sti('en', 'skills')}>
@@ -190,9 +184,9 @@ const bidrag = skills.filter((s) => s.slags === 'bidrag');
 
     <h2 class="label">Skill til 3D-modellerne</h2>
     <p>
-      Komponentmodellerne under <a href={sti(sprog, 'modeller')}>Modeller</a> er lavet med Claude Code og skill'en herunder. Den sørger
-      for, at alt tegnes efter producentens datablad, at alle dele fra styklisten kommer med, og at det, der er antaget,
-      står på siden.
+      Komponentmodellerne under <a href={sti(sprog, 'modeller')}>Modeller</a> er lavet med Claude Code og skill'en herunder. Skill'en
+      beder AI'en om at arbejde ud fra producentens datablad, tage alle dele fra styklisten med og skrive på siden, hvad
+      den antager. Modellerne er stadig skitser: de er ikke færdige, og der kan være fejl i dem.
     </p>
     <ul class="skill-liste" role="list">{model.map((s) => <SkillKort s={s} />)}</ul>
 
@@ -216,11 +210,5 @@ const bidrag = skills.filter((s) => s.slags === 'bidrag');
         gamle. Indtil da er de under samme licens som resten af siden: brug dem, ret i dem, og del dem videre.
       </p>
     )}
-
-    <h2 class="label">Foredrag og workshops</h2>
-    <p>
-      Underviser du, eller vil din virksomhed i gang med AI? Jeg holder foredrag og workshops om, hvordan man selv bruger
-      og styrer AI, med det, jeg har bygget her, som eksempel. Se <a href="https://atlasvaerk.dk/?kilde=maskinatlas">Atlasværk</a>.
-    </p>
   </Base>
 )}

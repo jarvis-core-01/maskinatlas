@@ -68,9 +68,9 @@ export const vaerksted: Projekt[] = [
   },
   {
     titel: 'Flere komponentmodeller',
-    tekst: 'Tegnet efter producentens datablad. {antal} er færdige indtil nu.',
+    tekst: '{antal} skitser i 3D indtil nu. De er ikke færdige, og der kan være fejl i dem.',
     slags: 'Modeller',
-    en: { titel: 'More component models', tekst: "Drawn from the manufacturer's data sheet. {antal} are finished so far.", slags: 'Models' },
+    en: { titel: 'More component models', tekst: '{antal} sketches in 3D so far. They are not finished and may contain errors.', slags: 'Models' },
   },
 ];
 
@@ -88,6 +88,6 @@ export const iDrift: Leveret[] = [
   { dato: '2026-12-07', titel: 'Formler: knap, der kopierer en formel til Mathcad Prime', href: '/formler/', en: { titel: 'Formulas: a button that copies a formula to Mathcad Prime' } },
   { dato: '2026-12-07', titel: 'El og automation: formler, begreber og el-fagene', href: '/fag/', en: { titel: 'Electrical and automation: formulas, concepts and the electrical subjects' } },
   { dato: '2026-12-07', titel: 'Søgning uden LaTeX-kode i resultaterne', href: '/soeg/', en: { titel: 'Search without LaTeX code in the results' } },
-  { dato: '2026-12-07', titel: 'Komponenter i 3D, tegnet efter datablade', href: '/modeller/', en: { titel: 'Components in 3D, drawn from data sheets' } },
+  { dato: '2026-12-07', titel: 'Skitser i 3D af komponenter', href: '/modeller/', en: { titel: 'Sketches of components in 3D' } },
   { dato: '2026-12-07', titel: 'Repoet er offentligt: alt materialet kan hentes på GitHub', en: { titel: 'The repository is public: all the material can be downloaded on GitHub' } },
 ];

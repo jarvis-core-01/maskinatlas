@@ -34,7 +34,7 @@ const T = {
     billedAlt: 'Maskinatlas: AI-skills til maskinmestre, testet på opgaver fra faget',
     tema: 'Lyst tema', temaTitel: 'Skift mellem lyst og mørkt tema', menu: 'Menu', hovedmenu: 'Hovedmenu',
     sprogKnap: 'EN', sprogLabel: 'Read this page in English', sprogLang: 'en',
-    kontakt: 'Kontakt', foredrag: 'Foredrag', statistik: 'Statistik uden cookies',
+    kontakt: 'Kontakt', statistik: 'Statistik uden cookies',
     licensFoer: 'Indholdet må bruges og deles under', licensEfter: '(undtagen portrætfotoet og logoerne), koden under MIT-licensen.',
   },
   en: {
@@ -42,7 +42,7 @@ const T = {
     billedAlt: 'Machine Atlas: AI skills for marine engineers, tested on tasks from the field',
     tema: 'Light theme', temaTitel: 'Switch between light and dark theme', menu: 'Menu', hovedmenu: 'Main menu',
     sprogKnap: 'DA', sprogLabel: 'Læs siden på dansk', sprogLang: 'da',
-    kontakt: 'Contact', foredrag: 'Talks', statistik: 'Statistics without cookies',
+    kontakt: 'Contact', statistik: 'Statistics without cookies',
     licensFoer: 'The content may be used and shared under', licensEfter: '(except the portrait photo and the logos), the code under the MIT licence.',
   },
 }[sprog];
@@ -200,7 +200,7 @@ const topTekst = Astro.props.topTitel ?? (path === hjem ? navn : aktivFane?.labe
       {WEB && <WebappOffline />}
     </>) : (
     <footer class="site-footer">
-      Claus Holgersen · maskinatlas.dk · <a href={kontakt}>{T.kontakt}</a> · <a href="https://atlasvaerk.dk/?kilde=maskinatlas">{T.foredrag}</a>{githubOffentlig && <> · <a href={github}>GitHub</a></>}{!APP && <> · <a href={`${sti(sprog, 'om')}#statistik`}>{T.statistik}</a></>}<br />
+      Claus Holgersen · maskinatlas.dk · <a href={kontakt}>{T.kontakt}</a>{githubOffentlig && <> · <a href={github}>GitHub</a></>}{!APP && <> · <a href={`${sti(sprog, 'om')}#statistik`}>{T.statistik}</a></>}<br />
       {T.licensFoer} <a href={licensLink} rel="license">CC BY-SA 4.0</a> {T.licensEfter}
     </footer>
     )}

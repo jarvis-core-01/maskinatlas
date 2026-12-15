@@ -126,7 +126,7 @@ const omtale: Record<string, Omtale> = {
     titel: 'Komponentmodel',
     slags: 'model',
     kort:
-      'Får Claude til at tegne en 3D-model af en komponent til siden her: efter producentens offentlige datablad og snittegning, med alle dele fra styklisten, labels uden tal og væsken som strømbånd. Den læser målene direkte i PDF\'en, skriver det, den antager, bygger modellen, ser på den i browseren og får den gennemgået med friske øjne, før den er færdig.',
+      'Får Claude til at skitsere en komponent i 3D til siden her ud fra producentens offentlige datablad og snittegning, med labels uden tal og væsken som strømbånd. Den læser målene i PDF\'en, skriver det, den antager, bygger modellen, ser på den i browseren og får den gennemgået med friske øjne. Resultatet er en skitse, og der kan være fejl i den.',
     brug: 'Kræver Claude Code og en klon af GitHub-repoet. Pak zip-filen ud i ~/.claude/skills/, og bed så Claude om en model, fx "lav en model af en kuglehane".',
     testet:
       'Brugt til at tegne centrifugalpumpen (Grundfos NK) og tandhjulspumpen (Bosch Rexroth AZPF) under Komponenter. Den er ikke kørt på testopgaver med og uden skill som de andre. Til gengæld stopper sitets build en model, hvis en del fra styklisten ikke er tegnet, hvis der står tal i teksterne, eller hvis kilden er ufuldstændig.',

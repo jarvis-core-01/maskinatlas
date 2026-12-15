@@ -15,17 +15,16 @@ const d = data(sprog);
 const skills = skillsFor(sprog);
 ---
 {en ? (
-  <Base title="Models" description="Components in 3D, drawn from the manufacturer's data sheet: pumps, valves, motors and much more, running directly in the browser." andet={sti('da', 'modeller')}>
+  <Base title="Models" description="Sketches of components in 3D: pumps, valves, motors and much more, running directly in the browser. They are not finished and may contain errors." andet={sti('da', 'modeller')}>
     <p class="label">Thermal machinery and plants</p>
     <h1>Models</h1>
     <p class="lead">
-      Components in 3D, drawn from the manufacturer's data sheet. Everything runs directly in the browser, so you can
-      rotate, zoom and see how it fits together.
+      Sketches of components in 3D. They are not finished and may contain errors. Everything runs directly in the
+      browser, so you can rotate, zoom and see how it fits together.
     </p>
     <h2 class="label">Components</h2>
     <p>
-      One component at a time, drawn from the manufacturer's data sheet, with all the parts and with concepts, units and
-      definitions placed on the model.
+      One component at a time, with concepts, units and definitions placed on the model.
     </p>
     <ul class="cards to-kolonner komp-kort">
       {d.komponenter.map((k) => <KomponentKort k={k} d={d} />)}
@@ -40,17 +39,16 @@ const skills = skillsFor(sprog);
     </ul>
   </Base>
 ) : (
-  <Base title="Modeller" description="Komponenter i 3D, tegnet efter producentens datablad: pumper, ventiler, motorer og meget mere, der kører direkte i browseren." andet={sti('en', 'modeller')}>
+  <Base title="Modeller" description="Skitser i 3D af komponenter: pumper, ventiler, motorer og meget mere, der kører direkte i browseren. De er ikke færdige, og der kan være fejl i dem." andet={sti('en', 'modeller')}>
     <p class="label">Termiske maskiner og anlæg</p>
     <h1>Modeller</h1>
     <p class="lead">
-      Komponenter i 3D, tegnet efter producentens datablad. Det hele kører direkte i browseren, så du kan dreje, zoome
-      og se, hvordan det hænger sammen.
+      Skitser i 3D af komponenter. De er ikke færdige, og der kan være fejl i dem. Det hele kører direkte i browseren,
+      så du kan dreje, zoome og se, hvordan det hænger sammen.
     </p>
     <h2 class="label">Komponenter</h2>
     <p>
-      Én komponent ad gangen, tegnet efter producentens datablad, med alle dele og med begreber, enheder og definitioner
-      lagt på modellen.
+      Én komponent ad gangen, med begreber, enheder og definitioner lagt på modellen.
     </p>
     <ul class="cards to-kolonner komp-kort">
       {d.komponenter.map((k) => <KomponentKort k={k} d={d} />)}
