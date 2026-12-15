@@ -6,7 +6,6 @@
 import Base from '../layouts/Base.astro';
 import TokenTaeller from '../components/TokenTaeller.astro';
 import { APP } from '../data/app';
-import AtlasvaerkLogo from '../components/AtlasvaerkLogo.astro';
 import SkillGrupper from '../components/SkillGrupper.astro';
 import { skills } from '../data/skills';
 import stof from '../data/studie/stof.json';
@@ -43,7 +42,7 @@ const materiale = en
       { href: sti(sprog, 'formler'), tal: d.formler.length, navn: 'formulas', tekst: 'With explanation, units and a calculator that finds the variable you are missing.' },
       { href: sti(sprog, 'begreber'), tal: d.begreber.length, navn: 'concepts', tekst: 'Briefly explained, with symbol, unit and formula.' },
       { href: sti(sprog, 'stoftabeller'), tal: stof.stoffer.length + FUGTIG_LUFT, navn: 'property tables', tekst: 'Water, refrigerants and humid air, with log p-h and Mollier charts.' },
-      { href: sti(sprog, 'modeller'), tal: d.komponenter.length, navn: 'models', tekst: "Components in 3D, drawn from the manufacturer's data sheet, that you can rotate and zoom." },
+      { href: sti(sprog, 'modeller'), tal: d.komponenter.length, navn: 'models', tekst: 'Sketches of components in 3D that you can rotate and zoom. They are not finished and may contain errors.' },
     ]
   : [
       { href: sti(sprog, 'skills'), tal: skills.length, navn: 'AI-skills', tekst: 'Til beregninger, datablade, fejlfinding og dokumentation. Hver enkelt er testet på opgaver fra faget og kan hentes direkte.' },
@@ -51,7 +50,7 @@ const materiale = en
       { href: sti(sprog, 'formler'), tal: d.formler.length, navn: 'formler', tekst: 'Med forklaring, enheder og en regner, der finder den variabel, du mangler.' },
       { href: sti(sprog, 'begreber'), tal: d.begreber.length, navn: 'begreber', tekst: 'Kort forklaret, med symbol, enhed og formel.' },
       { href: sti(sprog, 'stoftabeller'), tal: stof.stoffer.length + FUGTIG_LUFT, navn: 'stoftabeller', tekst: 'Vand, kølemidler og fugtig luft, med log p-h- og Mollier-diagram.' },
-      { href: sti(sprog, 'modeller'), tal: d.komponenter.length, navn: 'modeller', tekst: 'Komponenter i 3D, tegnet efter producentens datablad, som du kan dreje og zoome i.' },
+      { href: sti(sprog, 'modeller'), tal: d.komponenter.length, navn: 'modeller', tekst: 'Skitser i 3D af komponenter, som du kan dreje og zoome i. De er ikke færdige, og der kan være fejl i dem.' },
     ];
 const om = sti(sprog, 'om');
 ---
@@ -157,17 +156,6 @@ const om = sti(sprog, 'om');
       )}
     </div>
   </div>
-
-  <h2 class="label">{en ? 'Talks and workshops' : 'Foredrag og workshops'}</h2>
-  <a class="atlasvaerk-kort" href="https://atlasvaerk.dk/?kilde=maskinatlas">
-    <span class="atlasvaerk-kort-logo"><AtlasvaerkLogo /></span>
-    <span class="atlasvaerk-kort-tekst">
-      {en
-        ? 'I give talks and workshops on AI for teachers and companies: where it helps, where it makes things up, and how to steer it.'
-        : 'Jeg holder foredrag og workshops om AI for lærere og virksomheder: hvor den hjælper, hvor den digter, og hvordan man styrer den.'}
-      <span class="atlasvaerk-kort-pil">{en ? 'Read about Atlasværk →' : 'Læs om Atlasværk →'}</span>
-    </span>
-  </a>
 
   <h2 class="label">{en ? 'Models' : 'Modeller'}</h2>
   {raekker.map((r) => (
