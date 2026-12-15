@@ -1,21 +1,40 @@
-// AI-skills til /skills/. Selve skillene ligger i skills/<navn>/SKILL.md, og scripts/pak-skills.mjs pakker dem
-// som public/skills/<navn>.zip. Her står kun det, siden skal vise om dem.
+// AI-skills til /skills/ og en side pr. skill (/skills/<navn>/). Selve skillene ligger i skills/<navn>/SKILL.md, og
+// scripts/pak-skills.mjs pakker dem som public/skills/<navn>.zip. Her står kun det, siden skal vise om dem.
 import { existsSync } from 'node:fs';
 
 const filer = import.meta.glob<string>('../../skills/*/SKILL.md', { query: '?raw', import: 'default', eager: true });
-const tests = Object.keys(import.meta.glob('../../skills/*/evals/*/case.yaml'));
+const caseFiler = import.meta.glob<string>('../../skills/*/evals/*/case.yaml', { query: '?raw', import: 'default', eager: true });
+const promptFiler = import.meta.glob<string>('../../skills/*/evals/*/prompt.md', { query: '?raw', import: 'default', eager: true });
+
+/** Opgavegrupperne på /skills/, i den rækkefølge de vises. En gruppe uden skills vises ikke. */
+export const GRUPPER = [
+  { id: 'beregning', da: 'Beregning og tjek', en: 'Calculation and checking',
+    tekst: { da: 'Tjek en beregning, og slå tal op med en kilde, du kan finde igen.', en: 'Check a calculation, and look up numbers with a source you can find again.' } },
+  { id: 'tegninger', da: 'Tegninger og diagrammer', en: 'Drawings and diagrams',
+    tekst: { da: 'Tegn og læs P&ID, el-diagrammer og skitser.', en: 'Draw and read P&IDs, wiring diagrams and sketches.' } },
+  { id: 'komponenter', da: 'Komponenter og datablade', en: 'Components and data sheets',
+    tekst: { da: 'Læs typeskilte, datablade og pumpekurver, og regn videre på tallene.', en: 'Read rating plates, data sheets and pump curves, and calculate on from the numbers.' } },
+  { id: 'drift', da: 'Fejlfinding og drift', en: 'Troubleshooting and operation',
+    tekst: { da: 'Find fejlen på anlægget: sikkert, systematisk og med det billigste tjek først.', en: 'Find the fault in the plant: safely, systematically and with the cheapest check first.' } },
+  { id: 'dokumentation', da: 'Dokumentation og rapport', en: 'Documentation and reports',
+    tekst: { da: 'Skriv det, så det holder: fakta, krav og kilder, man kan slå op.', en: 'Write it so it holds: facts, requirements and sources you can look up.' } },
+  { id: 'studiet', da: 'Til studiet', en: 'For your studies',
+    tekst: { da: 'Træn til eksamen, løs opgaven selv, og få feedback på rapporten.', en: 'Train for the exam, solve the problem yourself, and get feedback on your report.' } },
+] as const;
+export type Gruppe = (typeof GRUPPER)[number]['id'];
 
 // Tekst til siden. Skillens egen beskrivelse er skrevet til AI'en og passer ikke som overskrift.
-// slags: 'studie' er skills til opgaver i studiet (på /skills/ under Skills); 'bidrag' er skills til at lægge formler
-// og begreber ind på siden (på /skills/ under Bidrag); 'model' er skill'en, som 3D-modellerne på siden er lavet med
-// (på /skills/ og øverst på /modeller/). brug vises under teksten, hvis den kræver noget særligt.
-type Omtale = { titel: string; kort: string; testet: string; slags: 'studie' | 'bidrag' | 'model'; brug?: string };
+// slags: 'studie' er skills til maskinmesterens opgaver (på /skills/ i deres gruppe); 'bidrag' er skills til at lægge
+// formler og begreber ind på siden (på /skills/ under Bidrag); 'model' er skill'en, som 3D-modellerne på siden er lavet
+// med (på /skills/ og nederst på /modeller/). gruppe skal sættes for 'studie'. brug vises, hvis den kræver noget særligt.
+type Omtale = { titel: string; kort: string; testet: string; slags: 'studie' | 'bidrag' | 'model'; gruppe?: Gruppe; brug?: string };
 const kraeverRepo = (eksempel: string) =>
   `Kræver Claude Code og en klon af GitHub-repoet. Pak zip-filen ud i ~/.claude/skills/, og bed så Claude om det, fx "${eksempel}".`;
 const omtale: Record<string, Omtale> = {
   formeltjek: {
     titel: 'Formeltjek',
     slags: 'studie',
+    gruppe: 'beregning',
     kort:
       'Får AI\'en til at tjekke en beregning trin for trin: formelvalg, enheder, omregning til SI, genberegning, baglæns kontrol og om resultatet er realistisk. Svaret starter med en dom ("Rigtigt", "Fejl" eller "Kan ikke afgøres") og siger, hvad der ikke er tjekket.',
     testet:
@@ -24,6 +43,7 @@ const omtale: Record<string, Omtale> = {
   'kilder-og-fakta': {
     titel: 'Kilder og fakta',
     slags: 'studie',
+    gruppe: 'dokumentation',
     kort:
       'Får AI\'en til at skelne mellem fakta, krav, tommelfingerregler og egne vurderinger, at henvise til kilder, man faktisk kan slå op, og at sige "det ved jeg ikke" i stedet for at opfinde sidetal og paragraffer.',
     testet:
@@ -32,6 +52,7 @@ const omtale: Record<string, Omtale> = {
   eksamenstraener: {
     titel: 'Eksamenstræner',
     slags: 'studie',
+    gruppe: 'studiet',
     kort:
       'Får AI\'en til at spille censor til mundtlig eksamen: ét spørgsmål ad gangen inden for dit fag, opfølgning med "hvorfor?" og "hvad sker der, hvis …?", kort feedback på hvert svar og til sidst en opsamling af, hvad der sad, og hvad du skal læse op. Vælg eksamens-tilstand, hvis feedbacken først skal komme til sidst.',
     testet:
@@ -40,6 +61,7 @@ const omtale: Record<string, Omtale> = {
   vejleder: {
     titel: 'Vejleder uden facit',
     slags: 'studie',
+    gruppe: 'studiet',
     kort:
       'Får AI\'en til at hjælpe dig med at løse opgaven selv: den finder ud af, hvor du sidder fast, giver ét hint ad gangen og peger på fejlen i dit forsøg uden at rette den for dig. Facit får du først, når du har prøvet og beder om det, og så med en lille opgave bagefter, så du kan mærke, om du har forstået det.',
     testet:
@@ -48,6 +70,7 @@ const omtale: Record<string, Omtale> = {
   'maskinatlas-tal': {
     titel: 'Maskinatlas\' tal',
     slags: 'studie',
+    gruppe: 'beregning',
     kort:
       'Får AI\'en til at slå formler, begreber og damp- og kølemiddeltabeller op i Maskinatlas\' egne, gennemregnede data i stedet for at huske dem, og til at skrive kilden, så du kan slå den op. Står værdien ikke i tabellen (fx overhedet damp), siger den det og regner med CoolProp i stedet for at gætte.',
     brug: 'Kræver kodeudførelse: opslagene sker med et lille Python-script, og Maskinatlas\' formler, begreber og stoftabeller ligger i zip-filen.',
@@ -57,6 +80,7 @@ const omtale: Record<string, Omtale> = {
   fejlfinding: {
     titel: 'Fejlfinding',
     slags: 'studie',
+    gruppe: 'drift',
     kort:
       'Får AI\'en til at fejlfinde som en erfaren maskinmester: sikkerheden først, så "hvad er ændret?", de mest sandsynlige årsager med hvad du skal måle, og hvad du forventer at se, en fremgangsmåde, der starter med det billigste tjek, og til sidst rodårsagen, så fejlen ikke kommer igen.',
     testet:
@@ -65,6 +89,7 @@ const omtale: Record<string, Omtale> = {
   datablad: {
     titel: 'Datablad og typeskilt',
     slags: 'studie',
+    gruppe: 'komponenter',
     kort:
       'Får AI\'en til at læse typeskilte, datablade og pumpekurver rigtigt: for hvert tal står der, hvor det kommer fra, og om det er aflæst, interpoleret, beregnet eller antaget. Den regner fx optaget effekt, slip, moment, motorværnets indstilling og trykfald ud fra Kv, og den opfinder aldrig en værdi, der ikke står der.',
     testet:
@@ -73,6 +98,7 @@ const omtale: Record<string, Omtale> = {
   rapporttjek: {
     titel: 'Rapporttjek',
     slags: 'studie',
+    gruppe: 'studiet',
     kort:
       'Får AI\'en til at give feedback på din rapport uden at skrive den om: om problemformuleringen bliver besvaret, om konklusionen følger af resultaterne, om beregninger, enheder og antagelser holder, og om kilderne kan slås op. De vigtigste punkter kommer først, med hvor i teksten, hvorfor det er et problem, og hvordan du kan rette det.',
     testet:
@@ -107,8 +133,15 @@ const omtale: Record<string, Omtale> = {
   },
 };
 
+/** En testopgave fra skills/<navn>/evals/<test>/: opgaven, som AI'en fik den, og det, svaret skal have med. */
+export type Test = { navn: string; opgave: string; forventet: string };
+
 // filer: skill'en har references/, scripts/ eller assets/, som teksten henviser til, og som kun er med i zip-filen.
-export type Skill = Omtale & { navn: string; antalTests: number; filer: boolean; tekst: string; zip: string };
+// id: mappens danske navn, det samme på begge sprog (testopgaverne ligger i skills/<id>/evals/). slug: sidens adresse
+// (/skills/<slug>/ og /en/ai/<slug>/), dvs. mappens navn på sidens sprog.
+export type Skill = Omtale & {
+  id: string; navn: string; slug: string; antalTests: number; tests: Test[]; filer: boolean; tekst: string; zip: string;
+};
 
 // filer nedenfor tjekkes med stier i forhold til den mappe, bygget køres fra.
 if (!existsSync('skills')) throw new Error('Mappen skills/ findes ikke: byg fra repoets rod');
@@ -116,16 +149,49 @@ if (!existsSync('skills')) throw new Error('Mappen skills/ findes ikke: byg fra 
 // Uden frontmatter, så teksten kan sættes direkte ind som instruks i en anden AI.
 const udenFrontmatter = (raa: string) => raa.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n+/, '').trim();
 
+// expected_outcome er en blok (expected_outcome: |) med indrykkede linjer i case.yaml.
+function forventet(yaml: string, sti: string): string {
+  const m = yaml.match(/^expected_outcome: \|\r?\n((?:[ \t]+.*(?:\r?\n|$)|\r?\n)+)/m);
+  if (!m) throw new Error(`${sti}: mangler expected_outcome: | (en blok med indrykkede linjer)`);
+  return m[1].split(/\r?\n/).map((l) => l.trim()).filter(Boolean).join(' ');
+}
+
+// Testopgaver, hvor brugeren sætter et afsnit ind og siger, at det er fra en lærebog. Afsnittet er skrevet til testen,
+// men siden viser det ikke, så intet på sitet ligner tekst kopieret fra en lærebog. Citatet (»…«) erstattes af en note.
+const SKJUL_CITAT = new Set(['nyt-begreb/kvs-kopieret-tekst', 'nyt-begreb/ventilautoritet-kopieret-tekst']);
+const udenCitat = (opgave: string) => opgave.replace(/»[^«]*«/g, '[afsnittet fra lærebogen vises ikke her]');
+
+function testsFor(navn: string): Test[] {
+  const mappe = `../../skills/${navn}/evals/`;
+  return Object.entries(caseFiler)
+    .filter(([sti]) => sti.startsWith(mappe))
+    .map(([sti, yaml]) => {
+      const test = sti.split('/').at(-2)!;
+      const prompt = promptFiler[`${mappe}${test}/prompt.md`];
+      if (!prompt) throw new Error(`skills/${navn}/evals/${test}/prompt.md mangler`);
+      const opgave = udenFrontmatter(prompt);
+      return { navn: test, opgave: SKJUL_CITAT.has(`${navn}/${test}`) ? udenCitat(opgave) : opgave, forventet: forventet(yaml, sti) };
+    })
+    .sort((a, b) => a.navn.localeCompare(b.navn, 'da'));
+}
+
 export const skills: Skill[] = Object.entries(filer)
   .map(([sti, raa]) => {
     const navn = sti.split('/').at(-2)!;
     const o = omtale[navn];
     if (!o) throw new Error(`skills/${navn} mangler omtale i src/data/skills.ts`);
     if (!raa.includes(`name: ${navn}`)) throw new Error(`skills/${navn}/SKILL.md: name passer ikke med mappen`);
+    if (o.slags === 'studie' && !GRUPPER.some((g) => g.id === o.gruppe)) {
+      throw new Error(`skills/${navn} mangler gruppe i src/data/skills.ts (en af ${GRUPPER.map((g) => g.id).join(', ')})`);
+    }
+    const tests = testsFor(navn);
     return {
+      id: navn,
       navn,
       ...o,
-      antalTests: tests.filter((t) => t.includes(`/skills/${navn}/evals/`)).length,
+      slug: navn,
+      tests,
+      antalTests: tests.length,
       // Bygget køres fra repoets rod, så stien er i forhold til den.
       filer: ['references', 'scripts', 'assets'].some((d) => existsSync(`skills/${navn}/${d}`)),
       tekst: udenFrontmatter(raa),
@@ -163,6 +229,7 @@ function lavEnSkills(): Skill[] {
       ...omtale,
       brug: o.brug,
       navn: o.navn,
+      slug: o.navn,
       filer: ['references', 'scripts', 'assets'].some((d) => existsSync(`skills/en/${o.navn}/${d}`)),
       tekst: udenFrontmatter(raa),
       zip: `/skills/en/${o.navn}.zip`,

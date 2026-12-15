@@ -1,0 +1,10 @@
+---
+import SkillSide from '../../../views/SkillSide.astro';
+import { skillsFor } from '../../../data/skills';
+
+export function getStaticPaths() {
+  // skillsFor('en') stopper bygget, hvis en engelsk skill eller omtale mangler (src/data/skills.ts).
+  return skillsFor('en').map((s) => ({ params: { slug: s.slug }, props: { id: s.id } }));
+}
+---
+<SkillSide sprog="en" id={Astro.props.id} />

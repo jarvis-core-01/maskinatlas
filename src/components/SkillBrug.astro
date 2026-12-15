@@ -1,0 +1,47 @@
+---
+// Sådan bruger man en skill i Claude, Claude Code og andre AI'er. På /skills/ og på hver skills side; eksempel er
+// mappens navn i stien (fx formeltjek), så vejledningen passer til den skill, siden handler om.
+import { sprogFor } from '../i18n/sprog';
+interface Props { eksempel: string }
+const { eksempel } = Astro.props;
+const en = sprogFor(Astro.url.pathname) === 'en';
+---
+{en ? (
+  <dl class="installation">
+    <dt>Claude (app and claude.ai)</dt>
+    <dd>
+      First turn on code execution under Settings → Capabilities ("Create and edit files"). Then go to Customize →
+      Skills, press +, choose "Upload a skill", and upload the zip file. The menus may move, so also see
+      <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Anthropic's guide</a>.
+    </dd>
+    <dt>Claude Code</dt>
+    <dd>
+      Unzip the file into <code>~/.claude/skills/</code> (on Windows <code>%USERPROFILE%\.claude\skills\</code>), so that
+      there is <code>~/.claude/skills/{eksempel}/SKILL.md</code>. Then Claude finds it by itself.
+    </dd>
+    <dt>Other AIs</dt>
+    <dd>
+      Copy the text on the skill's page, and paste it in as custom instructions, in a project or at the top of the chat.
+      There you have to ask for the skill yourself, because only Claude finds it on its own.
+    </dd>
+  </dl>
+) : (
+  <dl class="installation">
+    <dt>Claude (app og claude.ai)</dt>
+    <dd>
+      Slå først kodeudførelse til under Settings → Capabilities ("Create and edit files"). Gå så til Customize → Skills,
+      tryk +, vælg "Upload a skill", og upload zip-filen. Menuerne kan flytte sig, så se også
+      <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Anthropics vejledning</a>.
+    </dd>
+    <dt>Claude Code</dt>
+    <dd>
+      Pak zip-filen ud i <code>~/.claude/skills/</code> (på Windows <code>%USERPROFILE%\.claude\skills\</code>), så der
+      ligger <code>~/.claude/skills/{eksempel}/SKILL.md</code>. Så finder Claude den selv.
+    </dd>
+    <dt>Andre AI'er</dt>
+    <dd>
+      Kopiér teksten på skill'ens side, og sæt den ind som brugerdefinerede instruktioner, i et projekt eller øverst i
+      chatten. Der skal du selv bede om skill'en, for kun Claude finder den af sig selv.
+    </dd>
+  </dl>
+)}

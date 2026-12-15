@@ -1,0 +1,20 @@
+---
+// Det, ingen af skillene kan. På /skills/ og på hver skills side.
+import { sprogFor } from '../i18n/sprog';
+const en = sprogFor(Astro.url.pathname) === 'en';
+---
+{en ? (
+  <ul class="kan-ikke">
+    <li>They do not make the AI cleverer. They make it work more carefully and show what it has checked.</li>
+    <li>They can still be wrong. "Correct" from the AI is not the answer key, but one more check. You are still the one responsible for what you use it for.</li>
+    <li>They cannot read books and standards the AI has no access to. You have to look up references yourself.</li>
+    <li>They do not replace your school's or your company's rules for AI, and that includes exams.</li>
+  </ul>
+) : (
+  <ul class="kan-ikke">
+    <li>De gør ikke AI'en klogere. De får den til at arbejde mere ordentligt og vise, hvad den har tjekket.</li>
+    <li>De kan stadig tage fejl. "Rigtigt" fra AI'en er ikke et facit, men et tjek mere. Det er stadig dig, der står inde for det, du bruger det til.</li>
+    <li>De kan ikke læse bøger og standarder, AI'en ikke har adgang til. Kildehenvisninger skal du selv slå op.</li>
+    <li>De erstatter ikke skolens eller virksomhedens regler for AI, heller ikke til eksamen.</li>
+  </ul>
+)}

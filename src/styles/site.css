@@ -212,7 +212,7 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
    Mindre, kursiv og grå, så den står som en note og ikke som en del af præsentationen. */
 #statistik { scroll-margin-top: 5rem; font-size: .9rem; font-style: italic; color: var(--muted); }
 .hero h1 { overflow-wrap: anywhere; hyphens: manual; text-wrap: balance; }
-/* Forsidens salgslinje: "for dig og din AI" på sin egen linje i accentfarven, så den ikke rives over midt i */
+/* Forsidens overskrift: "testet på opgaver fra faget" på sin egen linje i accentfarven, så den ikke rives over midt i */
 .hero-linje { display: block; color: var(--accent-text); }
 .intro { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; margin-top: 1.5rem; }
 .intro .portraet { width: 92px; }
@@ -568,7 +568,7 @@ html:not(.js) .kun-js { display: none; }
   * { transition: none !important; }
 }
 
-/* /skills/: tre regler, skill-kort og installationsguide */
+/* /skills/: tre regler, skill-kort og installationsguide; skill-siderne nedenfor */
 .regler { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); counter-reset: regel; }
 .regler li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; counter-increment: regel; }
 .regler h3 { margin: 0 0 .35rem; font-size: 1.08rem; color: var(--heading); }
@@ -577,15 +577,28 @@ html:not(.js) .kun-js { display: none; }
 .skill-liste { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .9rem; }
 .skill-liste li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; }
 .skill-liste h3 { margin: 0 0 .35rem; font-size: 1.15rem; color: var(--heading); }
-.skill-liste details { margin-top: .6rem; }
-.skill-liste summary { cursor: pointer; color: var(--accent-text); font-weight: 600; font-size: .92rem; }
-.skill-liste details p { color: var(--muted); }
-.skill-liste pre { max-height: 24rem; white-space: pre-wrap; font-size: .82rem; margin: .5rem 0 0; }
 .skill-knapper { margin: .6rem 0 0; }
 .knap, .kopier { display: inline-block; font: inherit; font-size: .92rem; font-weight: 600; padding: .4rem .9rem; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--heading); text-decoration: none; cursor: pointer; }
 .knap:hover, .kopier:hover { border-color: var(--accent-dim); }
 .kopier { margin-top: .5rem; font-size: .85rem; }
 .kopier-status { margin-left: .6rem; color: var(--muted); font-size: .85rem; }
+.skill-liste h3 a { color: var(--heading); text-decoration: none; }
+.skill-liste h3 a:hover { color: var(--accent-text); }
+.skill-se { margin-left: .8rem; font-size: .92rem; font-weight: 600; }
+/* Opgavegrupperne som links: under forsidens hero og øverst på /skills/ */
+.grupper { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.grupper a { display: inline-block; padding: .35rem .8rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--heading); text-decoration: none; font-size: .92rem; font-weight: 600; }
+.grupper a:hover { border-color: var(--accent-dim); background: var(--surface-2); }
+.hero .grupper, .om-mig + .grupper { margin-top: 1.2rem; }
+h2.label[id] { scroll-margin-top: 5rem; }
+/* Én skills side (/skills/<navn>/) */
+.skill-side .label a { color: inherit; }
+.skill-tests summary { cursor: pointer; color: var(--accent-text); font-weight: 600; }
+.skill-tests ol { padding-left: 1.3rem; }
+.skill-tests li { margin: 1rem 0 1.4rem; }
+.skill-tests li p { margin: .3rem 0; }
+.opgave { white-space: pre-line; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent-dim); border-radius: 8px; padding: .6rem .9rem; font-size: .95rem; }
+.skill-tekst { max-height: 32rem; white-space: pre-wrap; font-size: .82rem; margin: .5rem 0 0; }
 .installation dt { font-weight: 600; color: var(--heading); margin-top: .8rem; }
 .installation dd { margin: .2rem 0 0; }
 .kan-ikke li { margin-bottom: .3rem; }

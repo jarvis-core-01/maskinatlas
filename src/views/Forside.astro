@@ -1,11 +1,13 @@
 ---
-// Forsiden: salgslinjen først ("Rigtige tal til maskinmestre – for dig og din AI"), så materialet og modellerne.
-// Salgslinjen er sidens røde tråd: hvert afsnit siger, hvad du selv får, og hvad du kan give din AI.
+// Forsiden: overskriften først ("AI-skills til maskinmestre, testet på opgaver fra faget") med links til opgavegrupperne,
+// så materialet (skills først, som i menuen) og modellerne. Formler, begreber og stoftabeller er opslagsværket, skillene
+// regner med.
 // Hvem der står bag kommer lige efter materialet; bloggen og token-tælleren til sidst. CV'et ligger på /om/.
 import Base from '../layouts/Base.astro';
 import TokenTaeller from '../components/TokenTaeller.astro';
 import { APP } from '../data/app';
 import AtlasvaerkLogo from '../components/AtlasvaerkLogo.astro';
+import SkillGrupper from '../components/SkillGrupper.astro';
 import { skills } from '../data/skills';
 import stof from '../data/studie/stof.json';
 import { github, githubOffentlig, licens, licensEn } from '../data/profil';
@@ -36,45 +38,50 @@ const raekker = [
 // Samme rækkefølge som menuen (Base.astro).
 const materiale = en
   ? [
+      { href: sti(sprog, 'skills'), tal: skills.length, navn: 'AI skills', tekst: 'For calculations, data sheets, troubleshooting and documentation. Each one is tested on tasks from the field and can be downloaded directly.' },
       { href: sti(sprog, 'fag'), tal: d.fag.length, navn: 'subjects', tekst: 'Thermal machinery and plants and Electrical engineering from BM4 to BM7, with exam areas and links to what belongs to them.' },
       { href: sti(sprog, 'formler'), tal: d.formler.length, navn: 'formulas', tekst: 'With explanation, units and a calculator that finds the variable you are missing.' },
       { href: sti(sprog, 'begreber'), tal: d.begreber.length, navn: 'concepts', tekst: 'Briefly explained, with symbol, unit and formula.' },
       { href: sti(sprog, 'stoftabeller'), tal: stof.stoffer.length + FUGTIG_LUFT, navn: 'property tables', tekst: 'Water, refrigerants and humid air, with log p-h and Mollier charts.' },
       { href: sti(sprog, 'modeller'), tal: d.komponenter.length, navn: 'models', tekst: "Components in 3D, drawn from the manufacturer's data sheet, that you can rotate and zoom." },
-      { href: sti(sprog, 'skills'), tal: skills.length, navn: 'AI skills', tekst: 'Make the AI check calculations, look up numbers with a source, quiz you for the exam and troubleshoot like a marine engineer.' },
     ]
   : [
+      { href: sti(sprog, 'skills'), tal: skills.length, navn: 'AI-skills', tekst: 'Til beregninger, datablade, fejlfinding og dokumentation. Hver enkelt er testet på opgaver fra faget og kan hentes direkte.' },
       { href: sti(sprog, 'fag'), tal: d.fag.length, navn: 'fag', tekst: 'TM og Elektroteknik fra BM4 til BM7, med eksamensområder og links til det, der hører til.' },
       { href: sti(sprog, 'formler'), tal: d.formler.length, navn: 'formler', tekst: 'Med forklaring, enheder og en regner, der finder den variabel, du mangler.' },
       { href: sti(sprog, 'begreber'), tal: d.begreber.length, navn: 'begreber', tekst: 'Kort forklaret, med symbol, enhed og formel.' },
       { href: sti(sprog, 'stoftabeller'), tal: stof.stoffer.length + FUGTIG_LUFT, navn: 'stoftabeller', tekst: 'Vand, kølemidler og fugtig luft, med log p-h- og Mollier-diagram.' },
       { href: sti(sprog, 'modeller'), tal: d.komponenter.length, navn: 'modeller', tekst: 'Komponenter i 3D, tegnet efter producentens datablad, som du kan dreje og zoome i.' },
-      { href: sti(sprog, 'skills'), tal: skills.length, navn: 'AI-skills', tekst: "Får AI'en til at tjekke beregninger, slå tal op med kilde, høre dig til eksamen og fejlfinde som en maskinmester." },
     ];
 const om = sti(sprog, 'om');
 ---
-<Base title={SITENAVN[sprog]} description={en ? 'Real numbers for marine engineers – for you and your AI. Fully worked formulas, property tables and AI skills from the marine engineering programme. All open source: download, use, correct and share.' : 'Rigtige tal til maskinmestre – for dig og din AI. Gennemregnede formler, stoftabeller og AI-skills fra maskinmesterstudiet. Alt sammen open source: hent, brug, ret og del.'} andet={forside(en ? 'da' : 'en')}>
+<Base title={SITENAVN[sprog]} description={en ? 'AI skills for marine engineers, tested on tasks from the field. Find a ready-made instruction for your AI for the task in front of you, with formulas, concepts and property tables that the skills calculate with. All open source: download, use, correct and share.' : 'AI-skills til maskinmestre, testet på opgaver fra faget. Find en færdig instruks til din AI til den opgave, du står med, med formler, begreber og stoftabeller, som skillene regner med. Alt sammen open source: hent, brug, ret og del.'} andet={forside(en ? 'da' : 'en')}>
   <section class="hero">
     <div class="hero-tekst">
       {en ? (
         <>
           <p class="label">Machine Atlas · open source</p>
-          <h1>Real numbers for marine engineers <span class="hero-linje">for you and your&nbsp;AI</span></h1>
+          <h1>AI skills for marine engineers <span class="hero-linje">tested on tasks from the&nbsp;field</span></h1>
           <p class="lead">
-            Fully worked formulas, property tables and AI skills from the marine engineering programme.<br />
+            Find a ready-made instruction for your AI for the task in front of you. Each skill has been tried out with and
+            without the skill on tasks from the field, and you can see the tasks and the result yourself. With formulas,
+            concepts and property tables that the skills calculate with.<br />
             All open source: download, use, correct and&nbsp;share.
           </p>
         </>
       ) : (
         <>
           <p class="label">Maskinatlas · open source</p>
-          <h1>Rigtige tal til maskin&shy;mestre <span class="hero-linje">for dig og din&nbsp;AI</span></h1>
+          <h1>AI-skills til maskin&shy;mestre <span class="hero-linje">testet på opgaver fra&nbsp;faget</span></h1>
           <p class="lead">
-            Gennemregnede formler, stoftabeller og AI-skills fra maskinmesterstudiet.<br />
+            Find en færdig instruks til din AI til den opgave, du står med. Hver skill er afprøvet med og uden skill på
+            opgaver fra faget, og du kan selv se opgaverne og resultatet. Med formler, begreber og stoftabeller, som
+            skillene regner med.<br />
             Alt sammen open source: hent, brug, ret og&nbsp;del.
           </p>
         </>
       )}
+      <SkillGrupper />
     </div>
   </section>
 

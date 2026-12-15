@@ -33,7 +33,7 @@ const skills = skillsFor(sprog);
     <h2 class="label">Make a model yourself</h2>
     <p>
       The components above are made with Claude Code and the skill below. Download it, or copy the text. You will find
-      more skills under <a href={sti(sprog, 'skills')}>AI in your studies</a>.
+      more skills under <a href={sti(sprog, 'skills')}>AI skills</a>.
     </p>
     <ul class="skill-liste" role="list">
       {skills.filter((s) => s.slags === 'model').map((s) => <SkillKort s={s} />)}
@@ -58,7 +58,7 @@ const skills = skillsFor(sprog);
     <h2 class="label">Lav selv en model</h2>
     <p>
       Komponenterne ovenfor er lavet med Claude Code og skill'en her. Hent den, eller kopiér teksten. Flere skills finder
-      du under <a href={sti(sprog, 'skills')}>AI i studiet</a>.
+      du under <a href={sti(sprog, 'skills')}>AI-skills</a>.
     </p>
     <ul class="skill-liste" role="list">
       {skills.filter((s) => s.slags === 'model').map((s) => <SkillKort s={s} />)}

@@ -1,0 +1,12 @@
+---
+// Links til de opgavegrupper, der har skills (/skills/#<gruppe>). Under forsidens hero og øverst på /skills/.
+import { GRUPPER, skillsFor } from '../data/skills';
+import { sprogFor, sti } from '../i18n/sprog';
+const sprog = sprogFor(Astro.url.pathname);
+const skills = skillsFor(sprog);
+const grupper = GRUPPER.filter((g) => skills.some((s) => s.slags === 'studie' && s.gruppe === g.id));
+const oversigt = sti(sprog, 'skills');
+---
+<ul class="grupper" role="list" aria-label={sprog === 'en' ? 'Skills by task' : 'Skills efter opgave'}>
+  {grupper.map((g) => <li><a href={`${oversigt}#${g.id}`}>{g[sprog]}</a></li>)}
+</ul>

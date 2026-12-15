@@ -1,7 +1,7 @@
 # maskinatlas.dk
 
-Rigtige tal til maskinmestre – for dig og din AI: formler med regner, begreber, stoftabeller, 3D-modeller og AI-skills
-fra maskinmesterstudiet, som alle må hente, bruge, rette i og dele videre. Plus en blog om studie, job og små projekter.
+AI-skills til maskinmestre, testet på opgaver fra faget: skills til maskinmesterens arbejdsopgaver, i drift og i studiet,
+plus formler med regner, begreber, stoftabeller og 3D-modeller, som alle må hente, bruge, rette i og dele videre. Plus en blog om studie, job og små projekter.
 Siden er bygget med Astro og hostes på Cloudflare Workers som statiske filer plus et lille API til token-tælleren.
 
 ## Hent materialet

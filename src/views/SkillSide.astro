@@ -1,0 +1,103 @@
+---
+// Én side pr. skill (/skills/<navn>/ og /en/ai/<name>/). Den svarer på fem ting: hvilken opgave, hvor den virker,
+// hvad den er testet på, hvad den ikke kan, og hvordan man henter og bruger den. Testopgaverne læses fra
+// skills/<id>/evals/ (src/data/skills.ts) og vises kun på dansk, for de findes kun på dansk.
+import Base from '../layouts/Base.astro';
+import SkillBrug from '../components/SkillBrug.astro';
+import SkillKanIkke from '../components/SkillKanIkke.astro';
+import SkillTekst from '../components/SkillTekst.astro';
+import { GRUPPER, skillsFor } from '../data/skills';
+import { github, githubOffentlig } from '../data/profil';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog; id: string }
+const { sprog, id } = Astro.props;
+const en = sprog === 'en';
+const s = skillsFor(sprog).find((x) => x.id === id)!;
+const andet = en ? sti('da', 'skills', s.id) : sti('en', 'skills', skillsFor('en').find((x) => x.id === id)!.slug);
+const oversigt = sti(sprog, 'skills');
+const zipNavn = s.zip.split('/').at(-1);
+const testMappe = `${github}/tree/main/skills/${s.id}/evals`;
+
+// Hvor skill'en hører til: dens opgavegruppe, Bidrag eller 3D-modellerne.
+const gruppe = GRUPPER.find((g) => g.id === s.gruppe);
+const hjem = gruppe
+  ? { href: `${oversigt}#${gruppe.id}`, navn: en ? gruppe.en : gruppe.da }
+  : s.slags === 'model'
+    ? { href: sti(sprog, 'modeller'), navn: en ? 'Models' : 'Modeller' }
+    : { href: `${oversigt}#bidrag`, navn: en ? 'Contribute' : 'Bidrag' };
+
+// Hvor den virker, udledt af skill'en selv: de skills, der arbejder i repoet, siger det selv i brug.
+const hvor = s.slags !== 'studie'
+  ? [s.brug!]
+  : [
+      s.filer
+        ? (en
+          ? 'Best in Claude with the zip file, because it looks things up in files that are only in the zip file. As text in other AIs it lacks those files.'
+          : "Bedst i Claude med zip-filen, for den slår op i filer, der kun er med i zip-filen. Som tekst i andre AI'er mangler den de filer.")
+        : (en
+          ? 'In Claude, ChatGPT, Copilot and other AIs. In Claude you download the zip file; in the others you paste the text in as an instruction.'
+          : "I Claude, ChatGPT, Copilot og andre AI'er. I Claude henter du zip-filen; i de andre sætter du teksten ind som instruks."),
+      ...(s.brug ? [s.brug] : []),
+    ];
+
+const T = en
+  ? { alle: 'All skills', hent: `Download ${zipNavn}`, hvor: 'Where does it work?', testet: 'What has it been tested on?',
+      stikproeve: 'One run per task with and without the skill, with Claude in December 2026. It is a sample, not a guarantee.',
+      kanIkke: 'What can it not do?', hentBrug: 'Download and use', tekst: 'The text' }
+  : { alle: 'Alle skills', hent: `Hent ${zipNavn}`, hvor: 'Hvor virker den?', testet: 'Hvad er den testet på?',
+      stikproeve: 'Én kørsel pr. opgave med og uden skill, med Claude i december 2026. Det er en stikprøve, ikke en garanti.',
+      kanIkke: 'Hvad kan den ikke?', hentBrug: 'Hent og brug', tekst: 'Teksten' };
+---
+<Base title={s.titel} description={s.kort} andet={andet}>
+  <article class="skill-side">
+    <p class="label"><a href={oversigt}>{en ? 'AI skills' : 'AI-skills'}</a> · <a href={hjem.href}>{hjem.navn}</a></p>
+    <h1>{s.titel}</h1>
+    <p class="lead">{s.kort}</p>
+    <p class="skill-knapper"><a class="knap" href={s.zip} download>{T.hent}</a></p>
+
+    <h2 class="label">{T.hvor}</h2>
+    {hvor.map((t) => <p>{t}</p>)}
+
+    <h2 class="label">{T.testet}</h2>
+    <p>{s.testet}</p>
+    {s.antalTests > 0 && <p class="meta">{T.stikproeve}</p>}
+    {s.antalTests > 0 && (en ? (
+      githubOffentlig && (
+        <p class="meta">
+          The {s.antalTests} test tasks and how the answers are assessed are in Danish in the <a href={testMappe}>GitHub repository</a>.
+        </p>
+      )
+    ) : (
+      <>
+        <details class="skill-tests">
+          <summary>Se de {s.antalTests} testopgaver</summary>
+          <ol>
+            {s.tests.map((t) => (
+              <li>
+                <p class="meta">Opgaven, som AI'en fik den</p>
+                <div class="opgave">{t.opgave}</div>
+                <p><strong>Svaret skal have med:</strong> {t.forventet}</p>
+              </li>
+            ))}
+          </ol>
+        </details>
+        {githubOffentlig && (
+          <p class="meta">Testopgaverne og bedømmelsen af svarene ligger i <a href={testMappe}>GitHub-repoet</a>.</p>
+        )}
+      </>
+    ))}
+
+    <h2 class="label">{T.kanIkke}</h2>
+    <SkillKanIkke />
+
+    <h2 class="label">{T.hentBrug}</h2>
+    <p class="skill-knapper"><a class="knap" href={s.zip} download>{T.hent}</a></p>
+    <SkillBrug eksempel={s.navn} />
+
+    <h3 class="label">{T.tekst}</h3>
+    <SkillTekst s={s} />
+
+    <p class="meta"><a href={oversigt}>← {T.alle}</a></p>
+  </article>
+</Base>

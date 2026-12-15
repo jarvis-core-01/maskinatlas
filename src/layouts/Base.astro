@@ -30,16 +30,16 @@ const sprog = sprogFor(path);
 const en = sprog === 'en';
 const T = {
   da: {
-    beskrivelse: 'Rigtige tal til maskinmestre – for dig og din AI: formler, begreber, stoftabeller, 3D-modeller og AI-skills fra maskinmesterstudiet, som alle må hente og bruge.',
-    billedAlt: 'Maskinatlas: Rigtige tal til maskinmestre, for dig og din AI',
+    beskrivelse: 'AI-skills til maskinmestre, testet på opgaver fra faget – og formler, begreber, stoftabeller og 3D-modeller, som alle må hente og bruge.',
+    billedAlt: 'Maskinatlas: AI-skills til maskinmestre, testet på opgaver fra faget',
     tema: 'Lyst tema', temaTitel: 'Skift mellem lyst og mørkt tema', menu: 'Menu', hovedmenu: 'Hovedmenu',
     sprogKnap: 'EN', sprogLabel: 'Read this page in English', sprogLang: 'en',
     kontakt: 'Kontakt', foredrag: 'Foredrag', statistik: 'Statistik uden cookies',
     licensFoer: 'Indholdet må bruges og deles under', licensEfter: '(undtagen portrætfotoet og logoerne), koden under MIT-licensen.',
   },
   en: {
-    beskrivelse: 'Real numbers for marine engineers – for you and your AI: formulas, concepts, property tables, 3D models and AI skills from the marine engineering programme, free for everyone to download and use.',
-    billedAlt: 'Machine Atlas: Real numbers for marine engineers, for you and your AI',
+    beskrivelse: 'AI skills for marine engineers, tested on tasks from the field – and formulas, concepts, property tables and 3D models, free for everyone to download and use.',
+    billedAlt: 'Machine Atlas: AI skills for marine engineers, tested on tasks from the field',
     tema: 'Light theme', temaTitel: 'Switch between light and dark theme', menu: 'Menu', hovedmenu: 'Main menu',
     sprogKnap: 'DA', sprogLabel: 'Læs siden på dansk', sprogLang: 'da',
     kontakt: 'Contact', foredrag: 'Talks', statistik: 'Statistics without cookies',
@@ -62,12 +62,12 @@ const kontakt = fejlside || path === forside(sprog) || path.startsWith(kontaktSt
 const punkt = (afsnit: Afsnit, label: string, fremhaevet = false) => ({ href: sti(sprog, afsnit), label, fremhaevet });
 const nav = en
   ? [
-      punkt('fag', 'Subjects'), punkt('formler', 'Formulas'), punkt('begreber', 'Concepts'), punkt('stoftabeller', 'Property tables'), punkt('vektordiagram', 'Phasors'),
-      punkt('modeller', 'Models'), punkt('skills', 'AI', true), punkt('blog', 'Blog'), punkt('om', 'About'), punkt('soeg', 'Search'),
+      punkt('skills', 'Skills', true), punkt('fag', 'Subjects'), punkt('formler', 'Formulas'), punkt('begreber', 'Concepts'), punkt('stoftabeller', 'Property tables'),
+      punkt('vektordiagram', 'Phasors'), punkt('modeller', 'Models'), punkt('blog', 'Blog'), punkt('om', 'About'), punkt('soeg', 'Search'),
     ]
   : [
-      punkt('fag', 'Fag'), punkt('formler', 'Formler'), punkt('begreber', 'Begreber'), punkt('stoftabeller', 'Stoftabeller'), punkt('vektordiagram', 'Vektordiagram'),
-      punkt('modeller', 'Modeller'), punkt('skills', 'AI', true), punkt('blog', 'Blog'), punkt('om', 'Om'), punkt('soeg', 'Søg'),
+      punkt('skills', 'Skills', true), punkt('fag', 'Fag'), punkt('formler', 'Formler'), punkt('begreber', 'Begreber'), punkt('stoftabeller', 'Stoftabeller'),
+      punkt('vektordiagram', 'Vektordiagram'), punkt('modeller', 'Modeller'), punkt('blog', 'Blog'), punkt('om', 'Om'), punkt('soeg', 'Søg'),
     ];
 // Appen har fire faner i bunden i stedet for menuen og sidefoden. En side hører til den fane, hvis adresse den
 // starter med; forsiden kun til sig selv. Fanernes egne sider har ingen tilbage-knap.

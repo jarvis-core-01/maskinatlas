@@ -1,0 +1,9 @@
+---
+import SkillSide from '../../views/SkillSide.astro';
+import { skillsFor } from '../../data/skills';
+
+export function getStaticPaths() {
+  return skillsFor('da').map((s) => ({ params: { slug: s.slug }, props: { id: s.id } }));
+}
+---
+<SkillSide sprog="da" id={Astro.props.id} />
