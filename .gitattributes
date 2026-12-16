@@ -1,0 +1,2 @@
+# Shell-scripts skal have LF, også når repoet tjekkes ud på Windows: ellers kan bash ikke køre dem.
+*.sh text eol=lf
