@@ -1,14 +1,25 @@
 // AI-skills til /skills/ og en side pr. skill (/skills/<navn>/). Selve skillene ligger i skills/<navn>/SKILL.md, og
 // scripts/pak-skills.mjs pakker dem som public/skills/<navn>.zip. Vagterne (VAGTER nedenfor) er Claude Code-plugins i
 // vagter/<navn>/, og man installerer dem fra markedspladsen i .claude-plugin/marketplace.json. De vises på /skills/
-// under Vagter og har en side på samme adresse som skillene. Her står kun det, siden skal vise om dem.
+// under Vagter og har en side på samme adresse som skillene. Andres skills (EKSTERNE nedenfor) ligger på deres egen
+// GitHub; her står kun, hvilken version vi har testet, og testopgaverne og resultaterne ligger i eksterne/<navn>/.
+// Her står kun det, siden skal vise om dem.
 import { existsSync, readFileSync } from 'node:fs';
 import { github } from './profil';
+import type { Resultater } from './resultater';
 
 const filer = import.meta.glob<string>('../../skills/*/SKILL.md', { query: '?raw', import: 'default', eager: true });
 const vagtFiler = import.meta.glob<string>('../../vagter/*/README.md', { query: '?raw', import: 'default', eager: true });
-const caseFiler = import.meta.glob<string>(['../../skills/*/evals/*/case.yaml', '../../vagter/*/evals/*/case.yaml'], { query: '?raw', import: 'default', eager: true });
-const promptFiler = import.meta.glob<string>(['../../skills/*/evals/*/prompt.md', '../../vagter/*/evals/*/prompt.md'], { query: '?raw', import: 'default', eager: true });
+const caseFiler = import.meta.glob<string>(
+  ['../../skills/*/evals/*/case.yaml', '../../vagter/*/evals/*/case.yaml', '../../eksterne/*/evals/*/case.yaml'],
+  { query: '?raw', import: 'default', eager: true },
+);
+const promptFiler = import.meta.glob<string>(
+  ['../../skills/*/evals/*/prompt.md', '../../vagter/*/evals/*/prompt.md', '../../eksterne/*/evals/*/prompt.md'],
+  { query: '?raw', import: 'default', eager: true },
+);
+// Rådata fra testen af en ekstern skill (alle kørsler med og uden skill), til graferne på dens side.
+const resultatFiler = import.meta.glob<Resultater>('../../eksterne/*/resultater.json', { import: 'default', eager: true });
 
 /** Opgavegrupperne på /skills/, i den rækkefølge de vises. En gruppe uden skills vises ikke. */
 export const GRUPPER = [
@@ -31,12 +42,14 @@ export type Gruppe = (typeof GRUPPER)[number]['id'];
 // slags: 'studie' er skills til maskinmesterens opgaver (på /skills/ i deres gruppe); 'bidrag' er skills til at lægge
 // formler og begreber ind på siden (på /skills/ under Bidrag); 'model' er skill'en, som 3D-modellerne på siden er lavet
 // med (på /skills/ og nederst på /modeller/); 'vagt' er en vagt fra vagter/ (på /skills/ under Vagter). gruppe skal
-// sættes for 'studie'. brug vises, hvis den kræver noget særligt. begraensninger: det, netop den ikke kan (kun vagter;
-// skillene deler listen i src/components/SkillKanIkke.astro).
+// sættes for 'studie'. brug vises, hvis den kræver noget særligt. begraensninger: det, netop den ikke kan (vagter og
+// andres skills; Maskinatlas' egne skills deler listen i src/components/SkillKanIkke.astro, som også vises for andres).
 type Omtale = {
   titel: string; kort: string; testet: string; slags: 'studie' | 'bidrag' | 'model' | 'vagt'; gruppe?: Gruppe; brug?: string;
-  begraensninger?: string[];
+  begraensninger?: string[]; ekstern?: Ekstern;
 };
+/** En skill, som andre har lavet: hvem, hvor, under hvilken licens, og hvilket commit vi har testet. */
+type Ekstern = { af: string; afUrl: string; repo: string; commit: string; licens: string };
 const kraeverRepo = (eksempel: string) =>
   `Kræver Claude Code og en klon af GitHub-repoet. Pak zip-filen ud i ~/.claude/skills/, og bed så Claude om det, fx "${eksempel}".`;
 const omtale: Record<string, Omtale> = {
@@ -165,17 +178,49 @@ const VAGTER: Record<string, Omtale> = {
   },
 };
 
-/** En testopgave fra skills/<navn>/evals/<test>/ (eller vagter/<navn>/evals/<test>/): opgaven, som AI'en fik den, og det, svaret skal have med. */
+// Andres skills. De skal igennem tjeklisten i CONTRIBUTING.md (afsnittet Skills), før de kommer på. Man henter den
+// version, vi har testet (commit), som zip fra GitHub; der ligger ingen kopi her. Testopgaverne ligger i
+// eksterne/<navn>/evals/, og rådata fra testen (alle kørsler med og uden skill) i eksterne/<navn>/resultater.json.
+const EKSTERNE: Record<string, Omtale & { ekstern: Ekstern }> = {
+  'thermal-fluids-calc': {
+    titel: 'Stofdata og termiske beregninger',
+    slags: 'studie',
+    gruppe: 'beregning',
+    ekstern: {
+      af: 'Amir Barati Farimani (BaratiLab)',
+      afUrl: 'https://github.com/BaratiLab',
+      repo: 'https://github.com/BaratiLab/mechanical-engineering-skills',
+      commit: '119b1a946e2ea43784f5d045057b59757a1a7dd1',
+      licens: 'MIT',
+    },
+    kort:
+      'Får Claude til at slå stofdata op i CoolProp, et åbent bibliotek med data for vand, damp, luft, kølemidler, brine og termoolie, i stedet for at huske dem. Med tallene regner den tryktab og løftehøjde i rør, varmevekslere (LMTD og ε-NTU) og køleribber, og den tjekker energibalance, strømningsform og hastighed. Vi har testet stofdata og tryktab i rør.',
+    brug:
+      "Kræver Claude Code og Python med CoolProp (pip install CoolProp). Den virker ikke som tekst i andre AI'er, for stofdataene kommer fra CoolProp.",
+    begraensninger: [
+      'Dens opslag regner ved 1 atm, hvis trykket ikke står i opgaven. Ammoniak ved −10 °C bliver så overhedet damp med en tredjedel af den rigtige densitet. I testen opdagede Claude det selv hver gang, men skriv trykket eller "mættet damp".',
+      'Dens opslag giver ferskvand, medmindre den bruger CoolProps model for søvand. Skriv søvand, når du mener søvand.',
+      'Scriptet kender ikke navnet Therminol 66, som hedder T66 i CoolProp. I testen fandt Claude selv navnet.',
+      'Dens tjek af hastigheden i røret (0,5–3 m/s) gælder kun væsker og giver en falsk advarsel ved damp.',
+      'Delene om varmevekslere og finner er ikke testet.',
+    ],
+    testet:
+      'Kort sagt: med skill fik både Sonnet og Opus alle 12 opgaver helt rigtige. Uden skill fik Sonnet kun 7 af 12 rigtige: den huskede forkerte stofdata for glykol og termoolie og ramte op til 21 % ved siden af på tryktabet. Den skrev selv, at stofdataene var husket og ikke slået op, så det kan betale sig at læse antagelserne i svaret. Opus fik alle rigtige uden skill, men i 5 af 12 kørsler måtte den hente stofdataene på nettet (glykol og termoolie), og i alt brugte den 2,6 gange så mange tokens som med skill. Skill\'en koster til gengæld tid: Sonnet med skill brugte 92 sekunder i snit mod 35 alene.',
+  },
+};
+
+/** En testopgave fra skills/, vagter/ eller eksterne/<navn>/evals/<test>/: opgaven, som AI'en fik den, og det, svaret skal have med. */
 export type Test = { navn: string; opgave: string; forventet: string };
 
 // filer: skill'en har references/, scripts/ eller assets/, som teksten henviser til, og som kun er med i zip-filen.
 // id: mappens danske navn, det samme på begge sprog (testopgaverne ligger i skills/<id>/evals/). slug: sidens adresse
 // (/skills/<slug>/ og /en/ai/<slug>/), dvs. mappens navn på sidens sprog.
 // En vagt har ingen zip-fil og ingen tekst (zip og tekst er tomme); den har i stedet kilde (mappen på GitHub) og
-// installer (kommandoerne i Claude Code).
+// installer (kommandoerne i Claude Code). En ekstern skill har GitHubs zip af det testede commit som zip, ingen tekst,
+// og resultater: rådata fra testen til graferne på dens side. testMappe: hvor testopgaverne ligger i repoet.
 export type Skill = Omtale & {
-  id: string; navn: string; slug: string; antalTests: number; tests: Test[]; filer: boolean; tekst: string; zip: string;
-  kilde?: string; installer?: string[];
+  id: string; navn: string; slug: string; antalTests: number; tests: Test[]; testMappe: string; filer: boolean; tekst: string;
+  zip: string; kilde?: string; installer?: string[]; resultater?: Resultater;
 };
 
 // filer nedenfor tjekkes med stier i forhold til den mappe, bygget køres fra.
@@ -202,7 +247,7 @@ function forventet(yaml: string, sti: string): string {
 const SKJUL_CITAT = new Set(['nyt-begreb/kvs-kopieret-tekst', 'nyt-begreb/ventilautoritet-kopieret-tekst']);
 const udenCitat = (opgave: string) => opgave.replace(/»[^«]*«/g, '[afsnittet fra lærebogen vises ikke her]');
 
-function testsFor(navn: string, rod: 'skills' | 'vagter' = 'skills'): Test[] {
+function testsFor(navn: string, rod: 'skills' | 'vagter' | 'eksterne' = 'skills'): Test[] {
   const mappe = `../../${rod}/${navn}/evals/`;
   return Object.entries(caseFiler)
     .filter(([sti]) => sti.startsWith(mappe))
@@ -232,6 +277,7 @@ export const skills: Skill[] = Object.entries(filer)
       ...o,
       slug: navn,
       tests,
+      testMappe: `skills/${navn}/evals`,
       antalTests: tests.length,
       // Bygget køres fra repoets rod, så stien er i forhold til den.
       filer: ['references', 'scripts', 'assets'].some((d) => existsSync(`skills/${navn}/${d}`)),
@@ -239,8 +285,24 @@ export const skills: Skill[] = Object.entries(filer)
       zip: `/skills/${navn}.zip`,
     };
   })
-  .concat(lavVagter())
+  .concat(lavVagter(), lavEksterne())
   .sort((a, b) => a.titel.localeCompare(b.titel, 'da'));
+
+// Andres skills fra EKSTERNE. Bygget stopper, hvis en mangler testopgaver eller resultater, eller hvis der er en skill
+// med samme navn i skills/.
+function lavEksterne(): Skill[] {
+  return Object.entries(EKSTERNE).map(([navn, o]) => {
+    if (filer[`../../skills/${navn}/SKILL.md`]) throw new Error(`${navn} findes både i skills/ og i EKSTERNE`);
+    const tests = testsFor(navn, 'eksterne');
+    if (tests.length === 0) throw new Error(`eksterne/${navn}/evals/ har ingen testopgaver`);
+    const resultater = resultatFiler[`../../eksterne/${navn}/resultater.json`];
+    if (!resultater) throw new Error(`eksterne/${navn}/resultater.json mangler`);
+    return {
+      id: navn, navn, ...o, slug: navn, tests, testMappe: `eksterne/${navn}/evals`, antalTests: tests.length,
+      filer: false, tekst: '', zip: `${o.ekstern.repo}/archive/${o.ekstern.commit}.zip`, resultater,
+    };
+  });
+}
 
 // Vagterne fra vagter/<navn>/. Bygget stopper, hvis en vagt mangler omtale, hooks, testopgaver eller sin plads på
 // markedspladsen, så installationskommandoerne på siden altid virker.
@@ -265,6 +327,7 @@ function lavVagter(): Skill[] {
       ...o,
       slug: navn,
       tests,
+      testMappe: `vagter/${navn}/evals`,
       antalTests: tests.length,
       filer: false,
       tekst: '',
@@ -278,7 +341,8 @@ function lavVagter(): Skill[] {
 // Den engelske udgave (/en/ai/). Studieskillene findes på engelsk i skills/en/<engelsk navn>/ og pakkes som
 // public/skills/en/<engelsk navn>.zip. Skillene til at bidrage og til 3D-modellerne arbejder i det danske repo og
 // findes kun på dansk; de vises med engelsk omtale og den danske zip-fil. Vagterne svarer på promptens sprog og vises
-// med engelsk omtale og samme installation. Omtalen står i src/data/en/skills.json.
+// med engelsk omtale og samme installation. Andres skills vises med engelsk omtale og samme zip fra GitHub.
+// Omtalen står i src/data/en/skills.json.
 // Mangler en engelsk skill eller omtale, stopper bygget.
 const enFiler = import.meta.glob<string>('../../skills/en/*/SKILL.md', { query: '?raw', import: 'default', eager: true });
 type EnOmtale = { navn: string; titel: string; kort: string; testet: string; brug?: string; begraensninger?: string[] };
@@ -299,7 +363,7 @@ function lavEnSkills(): Skill[] {
       titel: o.titel, kort: o.kort, testet: o.testet, ...(o.brug && { brug: o.brug }),
       ...(o.begraensninger && { begraensninger: o.begraensninger }),
     };
-    if (s.slags !== 'studie') return { ...s, ...omtale, brug: o.brug };
+    if (s.slags !== 'studie' || s.ekstern) return { ...s, ...omtale, brug: o.brug };
     const raa = enFiler[`../../skills/en/${o.navn}/SKILL.md`];
     if (!raa) {
       fejl.push(`skills/en/${o.navn}/SKILL.md mangler (den engelske udgave af ${s.navn})`);

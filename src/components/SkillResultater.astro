@@ -1,0 +1,146 @@
+---
+// Testen af en ekstern skill som tre grafer, til en lærer eller studerende, der vil vide, om de kan stole på AI'en:
+// 1. hvilke opgaver hver opsætning fik helt rigtige, 2. hvor langt fra det rigtige tal de forkerte svar lå, og 3. hvad
+// det kostede i tokens og tid. Tallene regnes ved bygget fra eksterne/<navn>/resultater.json (src/data/resultater.ts),
+// så graferne er almindelig HTML uden JavaScript og virker i begge temaer.
+import { grafer, type Resultater } from '../data/resultater';
+import { sprogFor } from '../i18n/sprog';
+interface Props { r: Resultater }
+const { r } = Astro.props;
+const sprog = sprogFor(Astro.url.pathname);
+const en = sprog === 'en';
+const g = grafer(r, sprog);
+const fmt = (v: number) => new Intl.NumberFormat(en ? 'en-GB' : 'da-DK').format(v);
+
+// Skalaen i graf 2 går symmetrisk ud til nærmeste 10 % over den største afvigelse.
+const maks = Math.max(10, Math.ceil(Math.max(...g.fejl.map((f) => Math.abs(f.procent))) / 10) * 10);
+const x = (p: number) => 50 + (p / maks) * 50;
+const alleRigtige = g.opsummering.filter((o) => o.rigtige === o.resultater);
+const liste = (navne: string[]) => navne.length < 2 ? navne.join('') : `${navne.slice(0, -1).join(', ')} ${en ? 'and' : 'og'} ${navne.at(-1)}`;
+const mest = { tokens: Math.max(...g.opsummering.map((o) => o.tokens)), sek: Math.max(...g.opsummering.map((o) => o.sek)) };
+const net = g.opsummering.filter((o) => !o.med && o.net > 0);
+const modeller = liste(Object.values(r.modeller));
+const maaned = new Date(r.dato).toLocaleDateString(en ? 'en-GB' : 'da-DK', { month: 'long', year: 'numeric' });
+---
+<div class="resultater">
+  {en ? (
+    <p>
+      We gave Claude the six tasks below, where the fluid properties are not in the task, and asked for the numbers. Each
+      task was run twice in four set-ups: Sonnet and Opus, with and without the skill ({g.koersler} answers, {modeller},
+      {maaned}). With the skill means the skill and CoolProp installed. A number is right if it is within {g.tolerance} %
+      of CoolProp or an independent source, such as the manufacturer's data sheet.
+    </p>
+  ) : (
+    <p>
+      Vi gav Claude de seks opgaver nedenfor, hvor stofdataene ikke står i opgaven, og bad om tallene. Hver opgave er kørt
+      to gange i fire opsætninger: Sonnet og Opus, med og uden skill ({g.koersler} svar, {modeller}, {maaned}). Med skill
+      betyder skill'en og CoolProp installeret. Et tal er rigtigt, hvis det ligger inden for {g.tolerance} % af CoolProp
+      eller en uafhængig kilde, fx producentens datablad.
+    </p>
+  )}
+
+  <h3 class="res-spg">{en ? '1. Can I trust the answer?' : '1. Kan jeg stole på svaret?'}</h3>
+  <div class="res-ramme">
+    <table class="res-gitter">
+      <caption class="sr-only">
+        {en ? 'Each task with each set-up, two runs: right or wrong.' : 'Hver opgave med hver opsætning, to kørsler: rigtigt eller forkert.'}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{en ? 'Task' : 'Opgave'}</th>
+          {g.opsummering.map((o) => <th scope="col">{o.navn}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {g.gitter.map((raekke) => (
+          <tr>
+            <th scope="row">{raekke.navn}</th>
+            {raekke.celler.map((koersler) => (
+              <td>
+                {koersler.map((k, i) => k.ok ? (
+                  <span class="res-maerke ok" title={en ? 'All numbers right' : 'Alle tal rigtige'}>
+                    <span aria-hidden="true">✓</span><span class="sr-only">{en ? `Run ${i + 1}: right.` : `Kørsel ${i + 1}: rigtigt.`}</span>
+                  </span>
+                ) : (
+                  <span class="res-maerke fejl" title={k.forkert.join('\n')}>
+                    <span aria-hidden="true">✗</span><span class="sr-only">{en ? `Run ${i + 1}: wrong` : `Kørsel ${i + 1}: forkert`}: {k.forkert.join('; ')}.</span>
+                  </span>
+                ))}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">{en ? 'Fully right' : 'Helt rigtige'}</th>
+          {g.opsummering.map((o) => <td>{o.hele} {en ? 'of' : 'af'} {o.koersler}</td>)}
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <p class="meta">
+    {en
+      ? '✓ all the numbers right, ✗ at least one number wrong. Each mark is one run. The wrong numbers are shown below.'
+      : '✓ alle tal rigtige, ✗ mindst ét tal forkert. Hvert mærke er én kørsel. De forkerte tal står nedenfor.'}
+  </p>
+
+  <h3 class="res-spg">{en ? '2. How far off were the wrong numbers?' : '2. Hvor langt fra det rigtige tal lå de forkerte?'}</h3>
+  <ol class="res-fejl">
+    {g.fejl.map((f) => (
+      <li>
+        <p class="res-fejl-tekst">
+          <span>{f.opgave} · {f.navn}</span>
+          <strong>{f.tekst}</strong>
+        </p>
+        <p class="res-fejl-svar">{f.opsaetning}: {f.svar}, {en ? 'right' : 'rigtigt'} {f.rigtigt}</p>
+        <div class="res-spor" aria-hidden="true">
+          <span class="res-baand" style={`left:${x(-g.tolerance)}%;width:${x(g.tolerance) - x(-g.tolerance)}%`}></span>
+          <span class="res-nul"></span>
+          <span class="res-bar" style={`left:${Math.min(50, x(f.procent))}%;width:${Math.abs(x(f.procent) - 50)}%`}></span>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="res-akse meta" aria-hidden="true"><span>−{maks} %</span><span>0</span><span>+{maks} %</span></p>
+  <p class="meta">
+    {en
+      ? `The bar shows how far the answer was from the nearest right number, CoolProp or a source. The band in the middle is ±${g.tolerance} %, which counts as right.`
+      : `Baren viser, hvor langt svaret lå fra det nærmeste rigtige tal, CoolProp eller en kilde. Båndet i midten er ±${g.tolerance} %, som tæller som rigtigt.`}
+    {alleRigtige.length > 0 && (en
+      ? ` ${liste(alleRigtige.map((o) => o.navn))} had all ${alleRigtige[0].resultater} numbers within ${g.tolerance} %.`
+      : ` ${liste(alleRigtige.map((o) => o.navn))} havde alle ${alleRigtige[0].resultater} tal inden for ${g.tolerance} %.`)}
+    {g.udenSvar > 0 && (en ? ` ${g.udenSvar} wrong results had no number at all and are not shown.` : ` ${g.udenSvar} forkerte resultater havde slet intet tal og er ikke vist.`)}
+  </p>
+
+  <h3 class="res-spg">{en ? '3. What does it cost?' : '3. Hvad koster det?'}</h3>
+  <p class="res-forklaring">
+    <span><span class="res-prik alene"></span>{en ? 'AI alone' : "AI'en alene"}</span>
+    <span><span class="res-prik med"></span>{en ? 'With the skill' : 'Med skill'}</span>
+  </p>
+  <div class="res-koster">
+    {([
+      ['tokens', en ? 'Tokens out per answer, average' : 'Tokens ud pr. svar, i snit', (v: number) => fmt(v)],
+      ['sek', en ? 'Time per answer, average' : 'Tid pr. svar, i snit', (v: number) => `${v} s`],
+    ] as const).map(([felt, titel, vis]) => (
+      <figure>
+        <figcaption>{titel}</figcaption>
+        {g.opsummering.map((o) => (
+          <div class="res-raekke">
+            <span>{o.navn}</span>
+            <span class="res-spor-lille"><span class={`res-soejle ${o.med ? 'med' : 'alene'}`} style={`width:${(o[felt] / mest[felt]) * 100}%`}></span></span>
+            <span class="res-vaerdi">{vis(o[felt])}</span>
+          </div>
+        ))}
+      </figure>
+    ))}
+  </div>
+  <p class="meta">
+    {en
+      ? 'Tokens out are everything the AI writes along the way, including code. Tokens in are not measured.'
+      : "Tokens ud er alt, AI'en skriver undervejs, også kode. Tokens ind er ikke målt."}
+    {net.map((o) => en
+      ? ` ${o.navn} went on the web in ${o.net} of ${o.koersler} runs to find the properties.`
+      : ` ${o.navn} gik på nettet i ${o.net} af ${o.koersler} kørsler for at finde stofdataene.`)}
+  </p>
+</div>

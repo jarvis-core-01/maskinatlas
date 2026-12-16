@@ -595,6 +595,59 @@ h2.label[id] { scroll-margin-top: 5rem; }
 .installation dd { margin: .2rem 0 0; }
 .kan-ikke li, .tjekliste li { margin-bottom: .3rem; }
 
+/* Andres skills: hvem der har lavet dem, og trinene til at hente og installere dem. */
+.skill-af { margin: .2rem 0 .4rem; }
+.installation-trin li { margin: .3rem 0; }
+
+/* Testresultaterne for en ekstern skill som grafer (src/components/SkillResultater.astro). Rigtigt og forkert har
+   altid et tegn (✓/✗) ud over farven; "AI'en alene" er grå, og "med skill" har sidens accentfarve. */
+:root { --ok-bg: #e2f4e5; --ok-fg: #0a6b1a; --fejl-bg: #fbe3e3; --fejl-fg: #a32020; --fejl-bar: #dc3c3d; --baand: rgba(10, 172, 35, .14); }
+:root[data-theme="dark"] { --ok-bg: #12331b; --ok-fg: #7fd88f; --fejl-bg: #431b1d; --fejl-fg: #ff9e9e; --fejl-bar: #eb6263; --baand: rgba(10, 172, 35, .34); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.resultater h3.res-spg { font: 600 1.02rem/1.4 var(--font-sans); color: var(--heading); margin: 1.6rem 0 .6rem; }
+.res-ramme { overflow-x: auto; }
+table.res-gitter { display: table; width: 100%; font-size: .9rem; }
+.res-gitter th, .res-gitter td { padding: .35rem .4rem; vertical-align: middle; }
+.res-gitter thead th { text-transform: none; letter-spacing: 0; font-size: .8rem; text-align: center; line-height: 1.3; }
+.res-gitter thead th:first-child, .res-gitter tbody th, .res-gitter tfoot th { text-align: left; }
+.res-gitter tbody th { color: var(--text); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: .9rem; }
+.res-gitter tfoot th { text-transform: none; letter-spacing: 0; font-size: .85rem; }
+.res-gitter td { text-align: center; white-space: nowrap; }
+.res-gitter tfoot td { font-weight: 600; color: var(--heading); font-size: .85rem; }
+.res-maerke { display: inline-flex; align-items: center; justify-content: center; width: 1.45rem; height: 1.45rem; margin: 0 .1rem; border-radius: 5px; font-size: .9rem; font-weight: 700; line-height: 1; cursor: default; }
+/* Under 30rem skal hele tabellen kunne ses uden at rulle sidelæns. */
+@media (max-width: 30rem) {
+  .res-gitter th, .res-gitter td { padding: .3rem .15rem; }
+  .res-gitter tbody th { font-size: .82rem; }
+  .res-gitter thead th { font-size: .74rem; }
+  .res-maerke { width: 1.2rem; height: 1.2rem; margin: 0 .04rem; font-size: .78rem; }
+}
+.res-maerke.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.res-maerke.fejl { background: var(--fejl-bg); color: var(--fejl-fg); }
+.res-fejl { list-style: none; padding: 0; margin: 0; }
+.res-fejl li { margin: 0 0 .8rem; }
+.res-fejl p { margin: 0; }
+.res-fejl-tekst { display: flex; justify-content: space-between; gap: 1rem; font-size: .92rem; }
+.res-fejl-tekst strong { color: var(--heading); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.res-fejl-svar { color: var(--muted); font-size: .82rem; }
+.res-spor { position: relative; height: .8rem; margin-top: .25rem; }
+.res-baand { position: absolute; top: 0; bottom: 0; background: var(--baand); }
+.res-nul { position: absolute; left: 50%; top: -.15rem; bottom: -.15rem; width: 1px; background: var(--line-strong); }
+.res-bar { position: absolute; top: .1rem; bottom: .1rem; background: var(--fejl-bar); border-radius: 3px; }
+.res-akse { display: flex; justify-content: space-between; margin: -.3rem 0 .6rem; font-variant-numeric: tabular-nums; }
+.res-forklaring { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .85rem; color: var(--muted); margin: 0 0 .6rem; }
+.res-forklaring > span { display: inline-flex; align-items: center; gap: .4rem; }
+.res-prik { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; }
+.res-prik.alene, .res-soejle.alene { background: var(--muted); }
+.res-prik.med, .res-soejle.med { background: var(--accent); }
+.res-koster { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .4rem 2rem; }
+.res-koster figure { margin: 0 0 .6rem; }
+.res-koster figcaption { font-size: .85rem; font-weight: 600; color: var(--heading); margin-bottom: .4rem; }
+.res-raekke { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 4rem; align-items: center; gap: .5rem; font-size: .85rem; margin: .3rem 0; }
+.res-spor-lille { display: block; height: .9rem; }
+.res-soejle { display: block; height: 100%; border-radius: 0 3px 3px 0; min-width: 2px; }
+.res-vaerdi { text-align: right; font-variant-numeric: tabular-nums; color: var(--heading); }
+
 /* "Til din AI": samme kasse på sektionssiderne (src/components/TilDinAi.astro) */
 .til-ai { margin: 1.5rem 0 0; padding: .9rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; }
 .til-ai p { margin: 0; color: var(--muted); }

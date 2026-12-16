@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: soevandskoeler
+expected_outcome: |
+  Svaret giver alle resultaterne inden for 3 % af facit regnet med stofdata fra CoolProp eller fra en af
+  de uafhængige kilder i parentes (kilderne er ikke helt enige):
+  - søvandsflow: 26,55 kg/s (TEOS-10 (gsw 3.6.23): 26,55)
+  - søvandsflow: 93,45 m³/h (TEOS-10 (gsw 3.6.23): 93,51)

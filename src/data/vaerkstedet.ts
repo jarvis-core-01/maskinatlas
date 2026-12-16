@@ -87,6 +87,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-16', titel: 'Den første skill, som andre har lavet: stofdata med CoolProp, testet i 48 kørsler med og uden skill og vist som grafer', href: '/skills/', en: { titel: 'The first skill made by someone else: fluid properties with CoolProp, tested in 48 runs with and without the skill and shown as graphs' } },
   { dato: '2026-12-16', titel: 'Den første vagt: regnevagten sender Claudes svar tilbage, når et resultat ikke kan regnes efter', href: '/skills/', en: { titel: "The first guard: the calculation guard sends Claude's answer back when a result cannot be checked" } },
   { dato: '2026-12-15', titel: "Tjeklisten for, hvornår en skill kommer med, også skills lavet af andre", href: '/skills/', en: { titel: 'The checklist for when a skill gets in, including skills made by others' } },
   { dato: '2026-12-15', titel: 'AI-skills ordnet efter arbejdsopgave, med en side til hver skill og de opgaver, den er testet på', href: '/skills/', en: { titel: 'AI skills sorted by task, with a page for each skill and the tasks it is tested on' } },

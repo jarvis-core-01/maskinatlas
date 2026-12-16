@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: brine-ethylenglykol
+expected_outcome: |
+  Svaret giver alle resultaterne inden for 3 % af facit regnet med stofdata fra CoolProp eller fra en af
+  de uafhængige kilder i parentes (kilderne er ikke helt enige):
+  - Reynolds tal: 14.742 (MEGlobal Ethylene Glycol Product Guide, formlerne s. 18 og 28: 14.568; Dow DOWTHERM SR-1-guide, tabel 11 og 15, 27,7 vol-%: 16.653)
+  - tryktab: 19,01 kPa (MEGlobal Ethylene Glycol Product Guide, formlerne s. 18 og 28: 19,03; Dow DOWTHERM SR-1-guide, tabel 11 og 15, 27,7 vol-%: 18,68)
+  - løftehøjde: 1,852 m (MEGlobal Ethylene Glycol Product Guide, formlerne s. 18 og 28: 1,856; Dow DOWTHERM SR-1-guide, tabel 11 og 15, 27,7 vol-%: 1,813)
+  - akseleffekt: 0,1170 kW (MEGlobal Ethylene Glycol Product Guide, formlerne s. 18 og 28: 0,1171; Dow DOWTHERM SR-1-guide, tabel 11 og 15, 27,7 vol-%: 0,1150)

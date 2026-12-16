@@ -4,9 +4,13 @@
 // skills/<id>/evals/ (src/data/skills.ts) og vises kun på dansk, for de findes kun på dansk.
 // En vagt (slags 'vagt', fra vagter/<id>/) får samme side, men med installationskommandoer og et link til koden i
 // stedet for zip-fil og tekst, og med sine egne begrænsninger.
+// En skill, som andre har lavet (s.ekstern, fra EKSTERNE), hentes fra sin egen GitHub i den version, vi har testet, og
+// har ingen tekst at kopiere. Dens side viser, hvem der har lavet den, testen som grafer (SkillResultater) og sine egne
+// begrænsninger før den fælles liste.
 import Base from '../layouts/Base.astro';
 import SkillBrug from '../components/SkillBrug.astro';
 import SkillKanIkke from '../components/SkillKanIkke.astro';
+import SkillResultater from '../components/SkillResultater.astro';
 import SkillTekst from '../components/SkillTekst.astro';
 import { GRUPPER, skillsFor } from '../data/skills';
 import { github, githubOffentlig } from '../data/profil';
@@ -20,7 +24,9 @@ const andet = en ? sti('da', 'skills', s.id) : sti('en', 'skills', skillsFor('en
 const oversigt = sti(sprog, 'skills');
 const zipNavn = s.zip.split('/').at(-1);
 const vagt = s.slags === 'vagt';
-const testMappe = `${github}/tree/main/${vagt ? 'vagter' : 'skills'}/${s.id}/evals`;
+const testMappe = `${github}/tree/main/${s.testMappe}`;
+const x = s.ekstern;
+const commitUrl = x && `${x.repo}/tree/${x.commit}`;
 
 // Hvor skill'en hører til: dens opgavegruppe, Vagter, Bidrag eller 3D-modellerne.
 const gruppe = GRUPPER.find((g) => g.id === s.gruppe);
@@ -33,7 +39,7 @@ const hjem = gruppe
       : { href: `${oversigt}#bidrag`, navn: en ? 'Contribute' : 'Bidrag' };
 
 // Hvor den virker, udledt af skill'en selv: de skills, der arbejder i repoet, siger det selv i brug.
-const hvor = s.slags !== 'studie'
+const hvor = s.slags !== 'studie' || x
   ? [s.brug!]
   : [
       s.filer
@@ -47,13 +53,17 @@ const hvor = s.slags !== 'studie'
     ];
 
 const T = en
-  ? { alle: 'All skills', hent: `Download ${zipNavn}`, hvor: 'Where does it work?', testet: 'What has it been tested on?',
+  ? { alle: 'All skills', hent: x ? 'Download the tested version (GitHub)' : `Download ${zipNavn}`, hvor: 'Where does it work?',
+      testet: 'What has it been tested on?',
+      lavetAf: 'Made by', licens: 'Licence', version: 'Tested version', testetAf: 'Tested by Machine Atlas. We have not changed the skill.',
       stikproeve: vagt
         ? 'Two runs per task with each model, with Claude Opus 5.5 and Sonnet 5.5 in December 2026. Without the guard is the first answer, with the guard the last. It is a sample, not a guarantee.'
         : 'One run per task with and without the skill, with Claude in December 2026. It is a sample, not a guarantee.',
       kanIkke: 'What can it not do?', hentBrug: 'Download and use', tekst: 'The text',
       installer: 'Install in Claude Code', installerBrug: 'Install and use', kode: 'The code' }
-  : { alle: 'Alle skills', hent: `Hent ${zipNavn}`, hvor: 'Hvor virker den?', testet: 'Hvad er den testet på?',
+  : { alle: 'Alle skills', hent: x ? 'Hent den testede version (GitHub)' : `Hent ${zipNavn}`, hvor: 'Hvor virker den?',
+      testet: 'Hvad er den testet på?',
+      lavetAf: 'Lavet af', licens: 'Licens', version: 'Testet version', testetAf: "Testet af Maskinatlas. Vi har ikke ændret i skill'en.",
       stikproeve: vagt
         ? 'To kørsler pr. opgave med hver model, med Claude Opus 5.5 og Sonnet 5.5 i december 2026. Uden vagt er det første svar, med vagt det sidste. Det er en stikprøve, ikke en garanti.'
         : 'Én kørsel pr. opgave med og uden skill, med Claude i december 2026. Det er en stikprøve, ikke en garanti.',
@@ -67,8 +77,16 @@ const pluginId = s.installer?.at(-1)?.split(' ').at(-1);
     <p class="label"><a href={oversigt}>{en ? 'AI skills' : 'AI-skills'}</a> · <a href={hjem.href}>{hjem.navn}</a></p>
     <h1>{s.titel}</h1>
     <p class="lead">{s.kort}</p>
+    {x && (
+      <p class="meta skill-af">
+        {T.lavetAf} <a href={x.afUrl}>{x.af}</a> · {T.licens}: {x.licens} · {T.version}:{' '}
+        <a href={commitUrl}><code>{x.commit.slice(0, 7)}</code></a>. {T.testetAf}
+      </p>
+    )}
     <p class="skill-knapper">
-      {vagt ? <a class="knap" href="#installer">{T.installer}</a> : <a class="knap" href={s.zip} download>{T.hent}</a>}
+      {vagt ? <a class="knap" href="#installer">{T.installer}</a>
+        : x ? <a class="knap" href="#hent">{T.hentBrug}</a>
+        : <a class="knap" href={s.zip} download>{T.hent}</a>}
     </p>
 
     <h2 class="label">{T.hvor}</h2>
@@ -76,7 +94,8 @@ const pluginId = s.installer?.at(-1)?.split(' ').at(-1);
 
     <h2 class="label">{T.testet}</h2>
     <p>{s.testet}</p>
-    {s.antalTests > 0 && <p class="meta">{T.stikproeve}</p>}
+    {s.resultater && <SkillResultater r={s.resultater} />}
+    {s.antalTests > 0 && !s.resultater && <p class="meta">{T.stikproeve}</p>}
     {s.antalTests > 0 && (en ? (
       githubOffentlig && (
         <p class="meta">
@@ -104,7 +123,8 @@ const pluginId = s.installer?.at(-1)?.split(' ').at(-1);
     ))}
 
     <h2 class="label">{T.kanIkke}</h2>
-    {vagt ? <ul class="kan-ikke">{s.begraensninger!.map((b) => <li>{b}</li>)}</ul> : <SkillKanIkke />}
+    {s.begraensninger && <ul class="kan-ikke">{s.begraensninger.map((b) => <li>{b}</li>)}</ul>}
+    {!vagt && <SkillKanIkke />}
 
     {vagt ? (
       <>
@@ -141,6 +161,26 @@ const pluginId = s.installer?.at(-1)?.split(' ').at(-1);
             og den sender intet over nettet. Læs koden, før du installerer den: <a href={s.kilde}>vagter/{s.id} på GitHub</a>.
           </p>
         )}
+      </>
+    ) : x ? (
+      <>
+        <h2 class="label" id="hent">{T.hentBrug}</h2>
+        {en ? (
+          <ol class="installation-trin">
+            <li>Download the zip file and unzip it. It is the whole repository from {x.af} in the version we tested, so it does not change under you.</li>
+            <li>Copy the folder <code>skills/{s.id}</code> to <code>~/.claude/skills/</code>.</li>
+            <li>Install CoolProp: <code>pip install CoolProp</code>.</li>
+            <li>Ask Claude in Claude Code, as in the test tasks. Write the pressure, and write seawater when you mean seawater.</li>
+          </ol>
+        ) : (
+          <ol class="installation-trin">
+            <li>Hent zip-filen, og pak den ud. Det er hele repoet fra {x.af} i den version, vi har testet, så den ændrer sig ikke under dig.</li>
+            <li>Kopiér mappen <code>skills/{s.id}</code> til <code>~/.claude/skills/</code>.</li>
+            <li>Installér CoolProp: <code>pip install CoolProp</code>.</li>
+            <li>Spørg Claude i Claude Code, som i testopgaverne. Skriv trykket, og skriv søvand, når du mener søvand.</li>
+          </ol>
+        )}
+        <p class="skill-knapper"><a class="knap" href={s.zip}>{T.hent}</a></p>
       </>
     ) : (
       <>

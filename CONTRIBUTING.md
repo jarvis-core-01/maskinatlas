@@ -101,6 +101,10 @@ En skill, som andre har lavet, skal også igennem det her:
 11. **Kreditering.** Skaberens navn, et link og licensen står på kortet og på skill'ens side.
 12. **Godkendelse.** Til sidst ser jeg den igennem og siger ja eller nej.
 
+Omtalen, krediteringen og det testede commit står i `EKSTERNE` i `src/data/skills.ts`. Testopgaverne ligger i
+`eksterne/<navn>/evals/`, og rådata fra testen (ét svar pr. kørsel, med og uden skill) i
+`eksterne/<navn>/resultater.json`. Skill'ens side viser dem som grafer.
+
 Har du fundet en god skill, som andre har lavet, så opret et issue med et link til den. Så tester jeg den efter
 listen her.
 

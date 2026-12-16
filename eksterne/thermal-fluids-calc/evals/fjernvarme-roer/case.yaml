@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: fjernvarme-roer
+expected_outcome: |
+  Svaret giver alle resultaterne inden for 3 % af facit regnet med stofdata fra CoolProp eller fra en af
+  de uafhængige kilder i parentes (kilderne er ikke helt enige):
+  - Reynolds tal: 239.223 (IAPWS-95 (iapws 1.5.5): 239.223)
+  - tryktab: 54,52 kPa (IAPWS-95 (iapws 1.5.5): 54,52)

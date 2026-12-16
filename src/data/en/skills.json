@@ -83,5 +83,19 @@
       "It does not make Claude cleverer. You are still the one responsible for the numbers."
     ],
     "testet": "Ten calculation tasks from the field, in Danish: five easy ones (pump and motor current, heat exchanger, boiler, voltage drop in a cable and refrigeration plant) and five hard ones (polytropic compressor, pipe friction with Colebrook, present value of a frequency converter, insulation of a steam pipe and heating a tank with a steam coil). Each task was run twice with Opus and twice with Sonnet, 40 runs in all. Opus calculated in code every time, got all the numbers right and was never stopped. Sonnet calculated in its head in 13 of its 20 runs and made one calculation error: the technical power of the compressor came out as 30.4 kW instead of 30.08 kW. The guard sent the answer back, and Sonnet calculated in code and corrected the number. So without the guard one of Sonnet's numbers was wrong, and with the guard all were right. In all, the guard stopped 7 times: once it caught the error, and 6 times the answer was right but calculated in the head. A stop without an error costs an extra round in which Claude recalculates. The stops are counted with the current version of the guard, replayed on the same answers. Finally, the guard has been tried in a real session in the desktop app on Windows."
+  },
+  "thermal-fluids-calc": {
+    "navn": "thermal-fluids-calc",
+    "titel": "Fluid properties and thermal calculations",
+    "kort": "Makes Claude look up fluid properties in CoolProp, an open library with data for water, steam, air, refrigerants, brine and thermal oil, instead of remembering them. With the numbers it calculates pressure drop and head in pipes, heat exchangers (LMTD and ε-NTU) and cooling fins, and it checks the energy balance, flow regime and velocity. We have tested fluid properties and pressure drop in pipes.",
+    "brug": "Requires Claude Code and Python with CoolProp (pip install CoolProp). It does not work as text in other AIs, because the fluid properties come from CoolProp.",
+    "begraensninger": [
+      "Its look-up works at 1 atm if the pressure is not in the task. Ammonia at −10 °C then becomes superheated vapour with a third of the right density. In the test Claude noticed it itself every time, but write the pressure or \"saturated vapour\".",
+      "Its look-up gives fresh water unless it uses CoolProp's model for seawater. Write seawater when you mean seawater.",
+      "The script does not know the name Therminol 66, which is called T66 in CoolProp. In the test Claude found the name itself.",
+      "Its check of the velocity in the pipe (0.5–3 m/s) only applies to liquids and gives a false warning for vapour.",
+      "The parts on heat exchangers and fins have not been tested."
+    ],
+    "testet": "In short: with the skill both Sonnet and Opus got all 12 tasks fully right. Without the skill Sonnet got only 7 of 12 right: it remembered wrong properties for glycol and thermal oil and was up to 21 % off on the pressure drop. It wrote itself that the properties were remembered and not looked up, so it pays to read the assumptions in the answer. Opus got all right without the skill, but in 5 of 12 runs it had to fetch the properties from the web (glycol and thermal oil), and in all it used 2.6 times as many tokens as with the skill. The skill costs time, though: Sonnet with the skill took 92 seconds on average against 35 alone."
   }
 }

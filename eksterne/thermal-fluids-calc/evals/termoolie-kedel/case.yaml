@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: termoolie-kedel
+expected_outcome: |
+  Svaret giver alle resultaterne inden for 3 % af facit regnet med stofdata fra CoolProp eller fra en af
+  de uafhængige kilder i parentes (kilderne er ikke helt enige):
+  - Reynolds tal: 184.914 (Eastman Therminol 66-bulletin s. 4: 181.357)
+  - tryktab: 75,32 kPa (Eastman Therminol 66-bulletin s. 4: 75,43)

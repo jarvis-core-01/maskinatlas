@@ -2,7 +2,7 @@
 // Ét skill-kort med link til skillens egen side og download. Bruges på /skills/ og /modeller/.
 // Kortet er et <li>, så det skal ligge i en <ul class="skill-liste">. Sproget følger siden. Testopgaverne og teksten
 // står på skillens side (src/views/SkillSide.astro). En vagt har ingen zip-fil; knappen fører til installationen på
-// dens side.
+// dens side. En skill, som andre har lavet, viser, hvem der har lavet den, og hentes fra GitHub.
 import type { Skill } from '../data/skills';
 import { sprogFor, sti } from '../i18n/sprog';
 interface Props { s: Skill }
@@ -12,18 +12,22 @@ const en = sprog === 'en';
 const side = sti(sprog, 'skills', s.slug);
 const vagt = s.slags === 'vagt';
 const zipNavn = s.zip.split('/').at(-1);
+const x = s.ekstern;
 const T = en
-  ? { hent: vagt ? 'Install in Claude Code' : `Download ${zipNavn}`,
-      se: vagt ? 'See how it was tested, and the code →' : s.antalTests > 0 ? 'See how it was tested, and the text →' : 'See how it was tried out, and the text →' }
-  : { hent: vagt ? 'Installér i Claude Code' : `Hent ${zipNavn}`,
-      se: vagt ? `Se de ${s.antalTests} testopgaver og koden →` : s.antalTests > 0 ? `Se de ${s.antalTests} testopgaver og teksten →` : 'Se, hvordan den er afprøvet, og teksten →' };
+  ? { hent: vagt ? 'Install in Claude Code' : x ? 'Download and install' : `Download ${zipNavn}`, af: 'By', testetAf: 'tested by Machine Atlas',
+      se: vagt ? 'See how it was tested, and the code →' : x ? 'See the test in graphs →' : s.antalTests > 0 ? 'See how it was tested, and the text →' : 'See how it was tried out, and the text →' }
+  : { hent: vagt ? 'Installér i Claude Code' : x ? 'Hent og installér' : `Hent ${zipNavn}`, af: 'Af', testetAf: 'testet af Maskinatlas',
+      se: vagt ? `Se de ${s.antalTests} testopgaver og koden →` : x ? 'Se testen i grafer →' : s.antalTests > 0 ? `Se de ${s.antalTests} testopgaver og teksten →` : 'Se, hvordan den er afprøvet, og teksten →' };
 ---
 <li id={s.navn}>
   <h3><a href={side}>{s.titel}</a></h3>
+  {x && <p class="meta skill-af">{T.af} <a href={x.afUrl}>{x.af}</a> · {T.testetAf}</p>}
   <p>{s.kort}</p>
   {s.brug && <p class="meta">{s.brug}</p>}
   <p class="skill-knapper">
-    {vagt ? <a class="knap" href={`${side}#installer`}>{T.hent}</a> : <a class="knap" href={s.zip} download>{T.hent}</a>}
+    {vagt ? <a class="knap" href={`${side}#installer`}>{T.hent}</a>
+      : x ? <a class="knap" href={`${side}#hent`}>{T.hent}</a>
+      : <a class="knap" href={s.zip} download>{T.hent}</a>}
     <a class="skill-se" href={side}>{T.se}</a>
   </p>
 </li>
