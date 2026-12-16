@@ -1,0 +1,14 @@
+{
+  "name": "maskinatlas",
+  "owner": { "name": "Claus Holgersen", "url": "https://maskinatlas.dk" },
+  "metadata": {
+    "description": "Vagter fra Maskinatlas: kontroller, der kører hver gang, Claude Code arbejder."
+  },
+  "plugins": [
+    {
+      "name": "regnevagt",
+      "source": "./vagter/regnevagt",
+      "description": "Stopper et svar, når et regnet resultat ikke kommer fra en beregning, Claude har kørt, og beder Claude regne det med kode."
+    }
+  ]
+}
