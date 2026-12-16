@@ -27,7 +27,8 @@ ikke. Hvis scriptet selv fejler, lukker det svaret igennem.
 Vagten kan ikke se, om en formel er den rigtige. Den kan kun se, om tallene er regnet. Har Claude kørt kode,
 fanger den heller ikke et tal, der er skrevet forkert af fra kørslen uden et regnestykke foran. Det er valgt
 for at undgå falske alarmer: i testen var de tal, vagten ikke kunne finde efter en kørsel, næsten altid små
-mellemregninger, der passede.
+mellemregninger, der passede. Et resultat uden `=` eller `≈` foran, fx et svar, der kun lyder "11,7 A", ser
+vagten slet ikke.
 
 ## Krav
 
