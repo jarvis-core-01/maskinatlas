@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: damproer-isolering
+expected_outcome: |
+  Svaret giver alle resultaterne inden for 1 % af facit, regnet med Python:
+  - varmetab pr. meter: 59,04 W/m
+  - overfladetemperatur: 28,03 °C
+  - årligt varmetab: 21,18 MWh
+  - årlig udgift: 11.016 kr.
+  - besparelse med 120 mm: 2.588 kr.

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: kompressor-polytrop
+expected_outcome: |
+  Svaret giver alle resultaterne inden for 1 % af facit, regnet med Python:
+  - temperatur efter kompression: 214,5 °C
+  - massestrøm: 0,1293 kg/s
+  - teknisk effekt: 30,08 kW
+  - fjernet varme: 4,56 kW

@@ -12,14 +12,22 @@ Vagten er tre hooks, der kører det samme script, `scripts/regnevagt.py`:
 - **Når du skriver en prompt**, gemmer vagten tallene i den. De er input og ikke resultater.
 - **Når Claude kører en kommando** (Bash eller PowerShell), gemmer vagten tallene i koden og i outputtet.
 - **Når Claude er færdig med svaret**, læser vagten de tal, der står efter `=`, `≈` eller `\approx` uden for
-  kodeblokke. Hvert tal skal passe med et tal fra en kørsel eller fra prompten, med den præcision svaret viser
-  (±1 på sidste ciffer). Det gælder også efter de almindelige omregninger: ×/÷ 1000, 10⁶, 3600, 60 og 100.
-  Passer et tal ikke, sender vagten Claude tilbage med en liste over tallene.
+  kodeblokke. Et tal er regnet, når regnestykket lige før lighedstegnet giver det (vagten regner selv efter,
+  fx `ΔT = 56,2 − 34,8 = 21,4` eller `LMTD = 7,8 / ln(31,3/23,5) ≈ 27,2`), eller når det passer med et tal fra
+  en kørsel eller fra prompten, med den præcision svaret viser. Det gælder også efter de almindelige
+  omregninger: ×/÷ 1000, 10⁶, 3600, 60 og 100.
+  - **Har Claude ikke kørt nogen beregning i turen**, sendes svaret tilbage, hvis der står resultater i det, som
+    vagten ikke kan regne efter.
+  - **Har Claude kørt kode**, sendes svaret kun tilbage, hvis et regnestykke i svaret giver noget andet end det,
+    der står. Beskeden siger, hvad regnestykket giver.
 
 Vagten stopper højst to gange i en tur og nævner hvert tal én gang. Små hele tal (fx "= 2 pumper") tæller
 ikke. Hvis scriptet selv fejler, lukker det svaret igennem.
 
-Vagten kan ikke se, om en formel er den rigtige. Den kan kun se, om tallene er regnet.
+Vagten kan ikke se, om en formel er den rigtige. Den kan kun se, om tallene er regnet. Har Claude kørt kode,
+fanger den heller ikke et tal, der er skrevet forkert af fra kørslen uden et regnestykke foran. Det er valgt
+for at undgå falske alarmer: i testen var de tal, vagten ikke kunne finde efter en kørsel, næsten altid små
+mellemregninger, der passede.
 
 ## Krav
 
@@ -38,7 +46,8 @@ Vagten kan ikke se, om en formel er den rigtige. Den kan kun se, om tallene er r
 ## Test
 
 - `python -m pytest vagter/regnevagt/tests` kører vagtens egne tests.
-- `evals/` har fem beregningsopgaver fra maskinmesterfaget med facit, som er regnet med Python.
+- `evals/` har ti beregningsopgaver fra maskinmesterfaget med facit, som er regnet med Python. Fem er lette, og
+  fem er svære, så hovedregning kan gå galt: brudne potenser, logaritmer, iteration og nutidsværdi.
 
 ## Licens
 

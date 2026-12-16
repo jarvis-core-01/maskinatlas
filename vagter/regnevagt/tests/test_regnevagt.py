@@ -1,6 +1,7 @@
 """Tests af regnevagten: python -m pytest vagter/regnevagt/tests"""
 import importlib.util
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -46,15 +47,82 @@ def test_tvetydigt_tal_har_begge_laesninger():
     assert {1234.0, 1.234} <= set(rv.tal_i("1,234"))
 
 
+@pytest.mark.parametrize("tekst, ventet", [
+    ("0,4631", [0.4631]),
+    ("0.46305", [0.46305]),
+    ("391.4663480000001", [391.4663480000001]),
+    ("1.234.5678", []),             # ikke et tal: læses ikke som 1.234.567 og 8
+])
+def test_mange_decimaler_er_ikke_tusinder(tekst, ventet):
+    if ventet:
+        assert rv.tal_i(tekst) == ventet
+    else:
+        assert 1234567.0 not in rv.tal_i(tekst)
+
+
+def test_tre_gange_hundrede_er_ikke_en_eksponent():
+    assert {3.0, 100.0} <= set(rv.tal_i("3 · 100 = 300"))
+    assert 1.2e5 in rv.tal_i("1,2 · 10^5") and 1.2e5 in rv.tal_i("1,2·10⁵")
+
+
 def test_resultater_efter_lighedstegn_og_cirka():
     svar = "Q = m·c·ΔT = 2,5 · 4,18 · 15 = **156,8 kW**, og $\\Delta T_{lm} \\approx 39{,}2$ K, η ≈ ca. 0,87."
-    fundet = [s for s, _ in rv.resultater(svar)]
-    assert fundet == ["2,5", "156,8", "39,2", "0,87"]
+    fundet = [(s, None if st is None else round(st, 2)) for s, _, st, _ in rv.resultater(svar)]
+    # 2,5 står foran en regneoperator: starten på et regnestykke, ikke et resultat
+    assert fundet == [("156,8", 156.75), ("39,2", None), ("0,87", None)]
 
 
 def test_sma_hele_tal_og_kode_er_ikke_resultater():
     svar = "Der er n = 2 pumper.\n```python\nP = 15234.5\n```\nog `x = 99.9`."
     assert rv.resultater(svar) == []
+
+
+@pytest.mark.parametrize("tekst, ventet", [
+    ("56,2 − 34,8", 21.4),
+    ("√3 · 137", math.sqrt(3) * 137),
+    (" (31,3 − 23,5) / ln(31,3/23,5) ", 7.8 / math.log(31.3 / 23.5)),
+    ("\\frac{7,8}{\\ln(31,3/23,5)}", 7.8 / math.log(31.3 / 23.5)),
+    ("6.850 kg/h · (2.778,1 − 441,6) kJ/kg", 6850 * (2778.1 - 441.6)),
+    ("4,37 kg/s · 4,186 kJ/(kg·K) · 21,4 K", 4.37 * 4.186 * 21.4),
+    ("391 466 W / (2 740 W/(m²·K) · 27,21 K)", 391466 / (2740 * 27.21)),
+    ("10,378 / 73,8 %", 10.378 / 0.738),
+    ("3 · 137² · 0,0431", 3 * 137 ** 2 * 0.0431),
+    ("96.324 kWh · 1,87 kr./kWh", 96324 * 1.87),
+    ("293 · (8,5/1,013)^(0,32/1,32)", 293 * (8.5 / 1.013) ** (0.32 / 1.32)),
+    ("**152 − 140 · exp(−7200/27178)**", 152 - 140 * math.exp(-7200 / 27178)),
+    ("ca. 4,37 x 4,186", 4.37 * 4.186),
+])
+def test_regnestykke_regnes_efter(tekst, ventet):
+    assert rv.regnestykke(tekst) == pytest.approx(ventet, rel=1e-9)
+
+
+@pytest.mark.parametrize("tekst", ["P_aksel / η_m", "87,4", "ρ·g·Q·H", "12,34 og B", "__import__('os')", "2 ** 999"])
+def test_ikke_et_regnestykke(tekst):
+    assert rv.regnestykke(tekst) is None
+
+
+def test_tal_foran_en_operator_er_ikke_et_resultat():
+    fundet = rv.resultater("ΔU = √3 · 137 · 0,04 = 237,29 · 0,04 = 9,49 V")
+    assert [(s, round(st, 3)) for s, _, st, _ in fundet] == [("9,49", 9.492)]
+    # også med en enhed mellem tallet og operatoren
+    fundet = rv.resultater("A = Q / (k·LMTD) = 391.474 W / (2740 · 27,21) ≈ 5,25 m²")
+    assert [s for s, *_ in fundet] == ["5,25"]
+
+
+@pytest.mark.parametrize("linje, ventet, hel", [
+    ("- Olie: 423,07 × 5.200 ≈ 2.200.000 kg", 423.07 * 5200, False),
+    ("Den samlede virkningsgrad er 0,738 · 0,927 ≈ 68,4 %.", 0.738 * 0.927, False),
+    ("Det isentropiske COP er 143,5/27,3 = 5,26", 143.5 / 27.3, False),
+    ("ΔT = 56,2 − 34,8 = 21,4 K", 56.2 - 34.8, True),
+])
+def test_regnestykke_bag_tekst(linje, ventet, hel):
+    (_, _, st, h), = rv.resultater(linje)
+    assert st == pytest.approx(ventet) and h == hel
+
+
+def test_hale_begynder_ikke_midt_i_et_udtryk():
+    (_, _, st, _), = rv.resultater("Q = m · 4,186 · 21,4 = 391,5 kW")
+    assert st is None
 
 
 def test_praecision_og_omregning():
@@ -83,6 +151,60 @@ def test_regnet_med_kode_gaar_igennem():
     assert ud is None
 
 
+def test_regnestykke_i_svaret_gaar_igennem_uden_kode():
+    assert tur("Regn ΔT.", svar="ΔT = 56,2 − 34,8 = 21,4 K, og LMTD = (31,3 − 23,5) / ln(31,3/23,5) = 27,2 K.") is None
+    assert tur("Regn LMTD.", svar="$LMTD = \\frac{31{,}3 - 23{,}5}{\\ln(31{,}3/23{,}5)} \\approx 27{,}2$ K") is None
+
+
+def test_forkert_regnestykke_meldes_med_det_rigtige_tal():
+    ud = tur("Regn ΔT.", svar="ΔT = 56,2 − 34,8 = 21,5 K")
+    assert ud["decision"] == "block"
+    assert "21,5 (giver 21,4" in ud["reason"] and "giver noget andet" in ud["reason"]
+
+
+def test_regnestykke_bag_tekst_og_omregning_gaar_igennem():
+    svar = ("- Olie: 423,07 × 5.200 ≈ 2.200.000 kg, dvs. ca. 2.200 ton/år.\n"
+            "- P_tab = 3 · I² · R = 3 · 137² · 0,0431 ≈ 2,42 kW.\n"
+            "Den samlede virkningsgrad er 0,738 · 0,927 ≈ 68,4 %.")
+    assert tur("Regn.", svar=svar) is None
+
+
+def test_efterregnet_resultat_er_kendt_senere_i_svaret():
+    svar = ("Qk = 0,331 · 181,95 = 60,23 kW (kontrol: Q_e + P = 60,23 kW).\n"
+            "Brændsel: 16.005.025 / 0,887 = 18.044.000 kJ/h (≈ 5.012 kW).")
+    assert tur("Regn.", svar=svar) is None
+
+
+def test_hale_med_forkert_tal_meldes_uden_giver():
+    ud = tur("Regn.", svar="- Olie: 423,07 × 5.200 ≈ 2.300.000 kg")
+    assert "2.300.000" in ud["reason"] and "(giver" not in ud["reason"]
+
+
+def test_punkt_i_liste_er_ikke_et_fortegn():
+    assert rv.ikke_regnet("- 56,2 − 34,8 = 21,4 K", {}) == []
+    assert rv.ikke_regnet("* 10,5 + 5,5 = 16,0", {}) == []
+    assert rv.ikke_regnet("- 56,2 − 34,8 = 21,5 K", {}) == [("21,5", "21,40")]
+
+
+@pytest.mark.parametrize("svar", [
+    "Pris: 200 + 15 % = 230 kr.",            # procent af et tal, ikke 200 + 0,15
+    "2x + 3 = 11",                            # en ligning
+    "cp = 1.005 · 196,5 = 197,5 kJ/kg",       # 1.005 kan være 1005 på dansk
+])
+def test_tvivlsomme_stykker_meldes_ikke_som_forkerte(svar):
+    assert all(g is None for _, g in rv.ikke_regnet(svar, {}))
+
+
+def test_procent_minus_procent_regnes_stadig_efter():
+    assert rv.ikke_regnet("η = 100 % − 26,2 % = 73,8 %", {}) == []
+
+
+@pytest.mark.parametrize("svar", ["x = " + "9" * 400, "x = 1" + "0" * 400, "y = 1,5·10^" + "9" * 5000])
+def test_kaempetal_vaelter_ikke_vagten(svar):
+    rv.ikke_regnet(svar, {})
+    rv.tal_i(svar)
+
+
 def test_input_og_omregning_af_input_er_ikke_resultater():
     ud = tur("Flowet er 50 m³/h.", svar="Q = 50 m³/h = 0,0139 m³/s.")
     assert ud is None
@@ -94,10 +216,14 @@ def test_konstant_i_koden_taeller():
     assert ud is None
 
 
-def test_forkert_tal_trods_kode_stoppes():
-    ud = tur("Vandflow 2,5 kg/s opvarmes 15 K.", [("print(2.5*4.18*15)", "156.75\n")], "Q = 165,8 kW.")
-    assert ud["decision"] == "block" and "165,8" in ud["reason"]
+def test_med_kode_stoppes_kun_forkerte_regnestykker():
+    kode = [("print(2.5*4.18*15)", "156.75\n")]
+    ud = tur("Vandflow 2,5 kg/s opvarmes 15 K. Regn effekten.", kode, "Q = 2,5 · 4,18 · 15 = 165,8 kW.")
+    assert ud["decision"] == "block" and "165,8 (giver 156,75)" in ud["reason"]
     assert "ikke kørt nogen beregning" not in ud["reason"]
+    # Et tal, vagten ikke kan regne efter, går igennem, når der er kørt kode, også et forkert afskrevet tal.
+    # Det er prisen for færre falske alarmer (se README).
+    assert tur("Vandflow 2,5 kg/s opvarmes 15 K.", kode, "Q = 165,8 kW og ΔT_lm = 21,4 K.") is None
 
 
 def test_engelsk_prompt_giver_engelsk_besked():
