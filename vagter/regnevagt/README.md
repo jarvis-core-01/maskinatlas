@@ -1,7 +1,7 @@
 # Regnevagten
 
-En vagt til Claude Code. Den stopper et svar, når et regnet resultat ikke kommer fra en beregning, Claude
-har kørt, og beder Claude regne det med kode.
+En vagt til Claude Code. Den sender Claudes svar tilbage, når et regnet resultat ikke kan regnes efter, og
+beder Claude regne det med kode.
 
 En skill er en vejledning, som AI'en kan springe over. En vagt er en kontrol, der kører hver gang.
 
@@ -22,7 +22,9 @@ Vagten er tre hooks, der kører det samme script, `scripts/regnevagt.py`:
     der står. Beskeden siger, hvad regnestykket giver.
 
 Vagten stopper højst to gange i en tur og nævner hvert tal én gang. Små hele tal (fx "= 2 pumper") tæller
-ikke. Hvis scriptet selv fejler, lukker det svaret igennem.
+ikke. Hvis scriptet selv fejler, lukker det svaret igennem, og finder det ingen Python 3, gør det ingenting.
+Vagten gemmer kun tal og tællere i `<temp>/regnevagt/<session-id>.json`, ikke teksten fra prompt, kørsler eller svar,
+og den sender intet over nettet.
 
 Vagten kan ikke se, om en formel er den rigtige. Den kan kun se, om tallene er regnet. Har Claude kørt kode,
 fanger den heller ikke et tal, der er skrevet forkert af fra kørslen uden et regnestykke foran. Det er valgt

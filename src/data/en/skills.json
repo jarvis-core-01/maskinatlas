@@ -68,5 +68,20 @@
     "kort": "Makes Claude sketch a component in 3D for this site from the manufacturer's public data sheet and sectional drawing, with labels without numbers and the fluid as flow ribbons. It reads the dimensions in the PDF, writes down what it assumes, builds the model, looks at it in the browser and has it reviewed with fresh eyes. The result is a sketch and may contain errors.",
     "brug": "Requires Claude Code and a clone of the GitHub repository. Unzip the zip file into ~/.claude/skills/, and then ask Claude for a model, e.g. \"make a model of a ball valve\". The skill itself is written in Danish, like the repository, and Claude follows it in any language.",
     "testet": "Used to draw the centrifugal pump (Grundfos NK) and the gear pump (Bosch Rexroth AZPF) under Components. It has not been run on test tasks with and without the skill like the others. On the other hand, the site's build stops a model if a part from the parts list is not drawn, if there are numbers in the texts, or if the source is incomplete."
+  },
+  "regnevagt": {
+    "navn": "regnevagt",
+    "titel": "Calculation guard",
+    "kort": "Sends Claude's answer back when it contains a calculated result that cannot be checked. The guard reads the numbers after = and ≈, recalculates the expression in front of them itself and compares with the numbers in the task and the calculations Claude has run. If an expression gives something other than what is written, or Claude has calculated in its head without showing the expression, the guard asks Claude to calculate it in code and correct the answer.",
+    "brug": "Works in Claude Code: in the terminal, in an IDE and in the desktop app. Not in the chat on claude.ai and not in other AIs, because the guard is built on hooks in Claude Code. Requires Python 3 and bash; on Windows, bash comes with Git for Windows. The guard writes to Claude in Danish or English, following your prompt.",
+    "begraensninger": [
+      "It cannot see whether the formula is the right one. It can only see whether the numbers have been calculated.",
+      "It only reads numbers after = and ≈. An answer that only says \"11.7 A\" goes unseen.",
+      "If Claude has run code, it does not catch a number copied wrongly from the run without an expression in front of it.",
+      "It also stops right answers when they are calculated in the head without an expression it can check. It stops at most twice per turn, so it never goes round in circles.",
+      "If it finds no Python 3, it does nothing, and it does not say so.",
+      "It does not make Claude cleverer. You are still the one responsible for the numbers."
+    ],
+    "testet": "Ten calculation tasks from the field, in Danish: five easy ones (pump and motor current, heat exchanger, boiler, voltage drop in a cable and refrigeration plant) and five hard ones (polytropic compressor, pipe friction with Colebrook, present value of a frequency converter, insulation of a steam pipe and heating a tank with a steam coil). Each task was run twice with Opus and twice with Sonnet, 40 runs in all. Opus calculated in code every time, got all the numbers right and was never stopped. Sonnet calculated in its head in 13 of its 20 runs and made one calculation error: the technical power of the compressor came out as 30.4 kW instead of 30.08 kW. The guard sent the answer back, and Sonnet calculated in code and corrected the number. So without the guard one of Sonnet's numbers was wrong, and with the guard all were right. In all, the guard stopped 7 times: once it caught the error, and 6 times the answer was right but calculated in the head. A stop without an error costs an extra round in which Claude recalculates. The stops are counted with the current version of the guard, replayed on the same answers. Finally, the guard has been tried in a real session in the desktop app on Windows."
   }
 }

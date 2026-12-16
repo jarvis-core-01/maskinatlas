@@ -589,6 +589,8 @@ h2.label[id] { scroll-margin-top: 5rem; }
 .skill-tests li p { margin: .3rem 0; }
 .opgave { white-space: pre-line; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent-dim); border-radius: 8px; padding: .6rem .9rem; font-size: .95rem; }
 .skill-tekst { max-height: 32rem; white-space: pre-wrap; font-size: .82rem; margin: .5rem 0 0; }
+/* Installationskommandoerne for en vagt: brydes på smalle skærme i stedet for at rulle sidelæns. */
+.kommandoer { white-space: pre-wrap; overflow-wrap: anywhere; }
 .installation dt { font-weight: 600; color: var(--heading); margin-top: .8rem; }
 .installation dd { margin: .2rem 0 0; }
 .kan-ikke li, .tjekliste li { margin-bottom: .3rem; }

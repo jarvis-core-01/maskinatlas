@@ -1,7 +1,7 @@
 {
   "name": "regnevagt",
   "version": "0.1.0",
-  "description": "Regnevagten fra Maskinatlas: stopper Claudes svar, når et regnet resultat ikke kommer fra en beregning, Claude har kørt, og beder Claude regne det med kode. Kræver Python 3.",
+  "description": "Regnevagten fra Maskinatlas: sender Claudes svar tilbage, når et regnet resultat ikke kan regnes efter, og beder Claude regne det med kode. Kræver Python 3.",
   "author": { "name": "Claus Holgersen", "url": "https://maskinatlas.dk" },
   "homepage": "https://maskinatlas.dk/skills/regnevagt/",
   "repository": "https://github.com/jarvis-core-01/maskinatlas",

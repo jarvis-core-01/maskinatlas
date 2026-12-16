@@ -20,6 +20,8 @@ const { sprog } = Astro.props;
 const en = sprog === 'en';
 const d = data(sprog);
 const posts = (await blogIndlaeg(sprog)).slice(0, 3);
+// Kortet tæller skills, man kan hente; vagterne installeres i Claude Code og står i deres eget afsnit på /skills/.
+const antalSkills = skills.filter((s) => s.slags !== 'vagt').length;
 const fmt = datoLang(sprog);
 const tal = heltal(sprog);
 const FUGTIG_LUFT = 1; // fugtig luft har sin egen side ved siden af stofferne i stof.json
@@ -37,7 +39,7 @@ const raekker = [
 // Samme rækkefølge som menuen (Base.astro).
 const materiale = en
   ? [
-      { href: sti(sprog, 'skills'), tal: skills.length, navn: 'AI skills', tekst: 'For calculations, data sheets, troubleshooting and documentation. Each one is tested on tasks from the field and can be downloaded directly.' },
+      { href: sti(sprog, 'skills'), tal: antalSkills, navn: 'AI skills', tekst: 'For calculations, data sheets, troubleshooting and documentation. Each one is tested on tasks from the field and can be downloaded directly.' },
       { href: sti(sprog, 'fag'), tal: d.fag.length, navn: 'subjects', tekst: 'Thermal machinery and plants and Electrical engineering from BM4 to BM7, with exam areas and links to what belongs to them.' },
       { href: sti(sprog, 'formler'), tal: d.formler.length, navn: 'formulas', tekst: 'With explanation, units and a calculator that finds the variable you are missing.' },
       { href: sti(sprog, 'begreber'), tal: d.begreber.length, navn: 'concepts', tekst: 'Briefly explained, with symbol, unit and formula.' },
@@ -45,7 +47,7 @@ const materiale = en
       { href: sti(sprog, 'modeller'), tal: d.komponenter.length, navn: 'models', tekst: 'Sketches of components in 3D that you can rotate and zoom. They are not finished and may contain errors.' },
     ]
   : [
-      { href: sti(sprog, 'skills'), tal: skills.length, navn: 'AI-skills', tekst: 'Til beregninger, datablade, fejlfinding og dokumentation. Hver enkelt er testet på opgaver fra faget og kan hentes direkte.' },
+      { href: sti(sprog, 'skills'), tal: antalSkills, navn: 'AI-skills', tekst: 'Til beregninger, datablade, fejlfinding og dokumentation. Hver enkelt er testet på opgaver fra faget og kan hentes direkte.' },
       { href: sti(sprog, 'fag'), tal: d.fag.length, navn: 'fag', tekst: 'TM og Elektroteknik fra BM4 til BM7, med eksamensområder og links til det, der hører til.' },
       { href: sti(sprog, 'formler'), tal: d.formler.length, navn: 'formler', tekst: 'Med forklaring, enheder og en regner, der finder den variabel, du mangler.' },
       { href: sti(sprog, 'begreber'), tal: d.begreber.length, navn: 'begreber', tekst: 'Kort forklaret, med symbol, enhed og formel.' },

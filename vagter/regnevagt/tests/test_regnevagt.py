@@ -231,6 +231,17 @@ def test_engelsk_prompt_giver_engelsk_besked():
     assert "calculation guard" in ud["reason"]
 
 
+def test_prompten_gemmes_ikke():
+    hemmelig = "Kunden hedder Hansen. Pumpen giver 50 m3/h ved 30 m. Regn effekten."
+    kor("prompt", prompt=hemmelig)
+    d = rv.laes(rv.tilstand_sti("test"))
+    assert "Hansen" not in json.dumps(d, ensure_ascii=False)
+    assert d["dansk"] is True and 50.0 in d["givet"]
+    # Beskeden følger stadig promptens sprog, selv om prompten ikke er gemt
+    ud = kor("stop", last_assistant_message="P = 5.84 kW", stop_hook_active=False)
+    assert "Regnevagten" in ud["reason"]
+
+
 def test_hvert_tal_meldes_en_gang_og_hoejst_to_stop():
     ud1 = tur("Regn det.", svar="A = 12,34 og B = 56,78")
     assert ud1 and "12,34" in ud1["reason"]

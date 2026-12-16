@@ -1,7 +1,8 @@
 ---
 // Ét skill-kort med link til skillens egen side og download. Bruges på /skills/ og /modeller/.
 // Kortet er et <li>, så det skal ligge i en <ul class="skill-liste">. Sproget følger siden. Testopgaverne og teksten
-// står på skillens side (src/views/SkillSide.astro).
+// står på skillens side (src/views/SkillSide.astro). En vagt har ingen zip-fil; knappen fører til installationen på
+// dens side.
 import type { Skill } from '../data/skills';
 import { sprogFor, sti } from '../i18n/sprog';
 interface Props { s: Skill }
@@ -9,17 +10,20 @@ const { s } = Astro.props;
 const sprog = sprogFor(Astro.url.pathname);
 const en = sprog === 'en';
 const side = sti(sprog, 'skills', s.slug);
+const vagt = s.slags === 'vagt';
 const zipNavn = s.zip.split('/').at(-1);
 const T = en
-  ? { hent: `Download ${zipNavn}`, se: s.antalTests > 0 ? 'See how it was tested, and the text →' : 'See how it was tried out, and the text →' }
-  : { hent: `Hent ${zipNavn}`, se: s.antalTests > 0 ? `Se de ${s.antalTests} testopgaver og teksten →` : 'Se, hvordan den er afprøvet, og teksten →' };
+  ? { hent: vagt ? 'Install in Claude Code' : `Download ${zipNavn}`,
+      se: vagt ? 'See how it was tested, and the code →' : s.antalTests > 0 ? 'See how it was tested, and the text →' : 'See how it was tried out, and the text →' }
+  : { hent: vagt ? 'Installér i Claude Code' : `Hent ${zipNavn}`,
+      se: vagt ? `Se de ${s.antalTests} testopgaver og koden →` : s.antalTests > 0 ? `Se de ${s.antalTests} testopgaver og teksten →` : 'Se, hvordan den er afprøvet, og teksten →' };
 ---
 <li id={s.navn}>
   <h3><a href={side}>{s.titel}</a></h3>
   <p>{s.kort}</p>
   {s.brug && <p class="meta">{s.brug}</p>}
   <p class="skill-knapper">
-    <a class="knap" href={s.zip} download>{T.hent}</a>
+    {vagt ? <a class="knap" href={`${side}#installer`}>{T.hent}</a> : <a class="knap" href={s.zip} download>{T.hent}</a>}
     <a class="skill-se" href={side}>{T.se}</a>
   </p>
 </li>

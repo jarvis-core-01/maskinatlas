@@ -1,6 +1,7 @@
 ---
 // AI-skills: kataloget over skills til maskinmesterens arbejdsopgaver, ordnet efter opgavegruppe (GRUPPER i
 // src/data/skills.ts). Hver skill har sin egen side med testopgaver og tekst (src/views/SkillSide.astro).
+// Vagterne (Claude Code-plugins fra vagter/) står i deres eget afsnit, før tjeklisten, som de også skal igennem.
 // Skillene ligger i skills/ (de engelske i skills/en/) og pakkes som zip af scripts/pak-skills.mjs (en del af npm run build).
 import Base from '../layouts/Base.astro';
 import SkillBrug from '../components/SkillBrug.astro';
@@ -18,6 +19,7 @@ const skills = skillsFor(sprog);
 const grupper = GRUPPER.map((g) => ({ ...g, skills: skills.filter((s) => s.slags === 'studie' && s.gruppe === g.id) })).filter((g) => g.skills.length > 0);
 const model = skills.filter((s) => s.slags === 'model');
 const bidrag = skills.filter((s) => s.slags === 'bidrag');
+const vagter = skills.filter((s) => s.slags === 'vagt');
 ---
 {en ? (
   <Base title="AI skills" description="AI skills for marine engineers' tasks: calculations, data sheets, troubleshooting and documentation. Each skill is tested on tasks from the field, shows the result and can be downloaded directly." andet={sti('da', 'skills')}>
@@ -85,14 +87,27 @@ const bidrag = skills.filter((s) => s.slags === 'bidrag');
     <h2 class="label">What they cannot do</h2>
     <SkillKanIkke />
 
-    <h2 class="label" id="tjekliste">How a skill gets in</h2>
+    {vagter.length > 0 && (
+      <>
+        <h2 class="label" id="vagter">Guards: checks on the AI</h2>
+        <p>
+          A skill is guidance: the AI reads it and follows it, but it can skip a step. A guard is a check that runs every
+          time. It looks at the AI's answer when it is done and sends the AI back to work if something is missing. Guards
+          work in Claude Code, because they are built on its hooks, and they are tested the same way as the skills: with
+          and without the guard.
+        </p>
+        <ul class="skill-liste" role="list">{vagter.map((s) => <SkillKort s={s} />)}</ul>
+      </>
+    )}
+
+    <h2 class="label" id="tjekliste">How a skill or guard gets in</h2>
     <p>
-      Every skill for the tasks above goes through the same checklist before it comes on the site, whether we made it
-      ourselves or someone else did:
+      Every skill and guard for the tasks above goes through the same checklist before it comes on the site, whether we
+      made it ourselves or someone else did:
     </p>
     <ol class="tjekliste">
       <li>It solves a task from the marine engineer's work: operation, maintenance, design or documentation.</li>
-      <li>It is tested on tasks from the field, both with and without the skill, and the result is on its page.</li>
+      <li>It is tested on tasks from the field, both with and without the skill or guard, and the result is on its page.</li>
       <li>It makes the answer better than the AI on its own on at least one thing that matters, and worse on nothing that matters.</li>
       <li>It says what it cannot do.</li>
       <li>It has an open licence, so you may use it, change it and pass it on.</li>
@@ -203,14 +218,27 @@ const bidrag = skills.filter((s) => s.slags === 'bidrag');
     <h2 class="label">Det kan de ikke</h2>
     <SkillKanIkke />
 
-    <h2 class="label" id="tjekliste">Sådan kommer en skill med</h2>
+    {vagter.length > 0 && (
+      <>
+        <h2 class="label" id="vagter">Vagter: kontrol på AI'en</h2>
+        <p>
+          En skill er en vejledning: AI'en læser den og følger den, men den kan springe et trin over. En vagt er en
+          kontrol, der kører hver gang. Den ser på AI'ens svar, når det er færdigt, og sender AI'en tilbage til arbejdet,
+          hvis noget mangler. Vagter virker i Claude Code, fordi de bygger på dens hooks, og de bliver testet på samme
+          måde som skillene: med og uden vagt.
+        </p>
+        <ul class="skill-liste" role="list">{vagter.map((s) => <SkillKort s={s} />)}</ul>
+      </>
+    )}
+
+    <h2 class="label" id="tjekliste">Sådan kommer en skill eller vagt med</h2>
     <p>
-      Alle skills til opgaverne ovenfor skal igennem den samme tjekliste, før de kommer på siden, uanset om vi har lavet
-      dem selv, eller andre har:
+      Alle skills og vagter til opgaverne ovenfor skal igennem den samme tjekliste, før de kommer på siden, uanset om vi
+      har lavet dem selv, eller andre har:
     </p>
     <ol class="tjekliste">
       <li>Den løser en opgave fra maskinmesterens arbejde: drift, vedligehold, projektering eller dokumentation.</li>
-      <li>Den er testet på opgaver fra faget, både med og uden skill, og resultatet står på dens side.</li>
+      <li>Den er testet på opgaver fra faget, både med og uden skill eller vagt, og resultatet står på dens side.</li>
       <li>Den gør svaret bedre end AI'en alene på mindst ét punkt, der betyder noget, og dårligere på intet, der betyder noget.</li>
       <li>Den siger, hvad den ikke kan.</li>
       <li>Den har en åben licens, så du må bruge den, ændre den og dele den.</li>

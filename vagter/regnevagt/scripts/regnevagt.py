@@ -404,7 +404,9 @@ def haendelse(navn: str, inp: dict) -> dict | None:
     d = laes(sti)
     if navn == "prompt":
         prompt = _tekst(inp.get("prompt"))
-        d.update(prompt=prompt, koersler=0, stop=0, meldt=[],
+        # Selve prompten gemmes ikke: kun dens tal og om den er på dansk (sproget i vagtens besked).
+        d.pop("prompt", None)
+        d.update(dansk=bool(_DANSK.search(prompt)) if prompt.strip() else None, koersler=0, stop=0, meldt=[],
                  givet=(list(d.get("givet") or []) + tal_i(prompt))[-MAKS_TAL:])
         gem(sti, d)
         return None
@@ -419,7 +421,9 @@ def haendelse(navn: str, inp: dict) -> dict | None:
         if not isinstance(svar, str) or not svar.strip():
             return None
         svar = svar[:MAKS_TEKST]
-        dansk = bool(_DANSK.search(d.get("prompt") or svar))
+        dansk = d.get("dansk")
+        if dansk is None:
+            dansk = bool(_DANSK.search(svar))
         meldt = list(d.get("meldt") or [])
         mangler = [(t, g) for t, g in ikke_regnet(svar, d, dansk) if t not in meldt]
         if int(d.get("koersler") or 0):

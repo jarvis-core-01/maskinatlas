@@ -1,10 +1,14 @@
 // AI-skills til /skills/ og en side pr. skill (/skills/<navn>/). Selve skillene ligger i skills/<navn>/SKILL.md, og
-// scripts/pak-skills.mjs pakker dem som public/skills/<navn>.zip. Her står kun det, siden skal vise om dem.
-import { existsSync } from 'node:fs';
+// scripts/pak-skills.mjs pakker dem som public/skills/<navn>.zip. Vagterne (VAGTER nedenfor) er Claude Code-plugins i
+// vagter/<navn>/, og man installerer dem fra markedspladsen i .claude-plugin/marketplace.json. De vises på /skills/
+// under Vagter og har en side på samme adresse som skillene. Her står kun det, siden skal vise om dem.
+import { existsSync, readFileSync } from 'node:fs';
+import { github } from './profil';
 
 const filer = import.meta.glob<string>('../../skills/*/SKILL.md', { query: '?raw', import: 'default', eager: true });
-const caseFiler = import.meta.glob<string>('../../skills/*/evals/*/case.yaml', { query: '?raw', import: 'default', eager: true });
-const promptFiler = import.meta.glob<string>('../../skills/*/evals/*/prompt.md', { query: '?raw', import: 'default', eager: true });
+const vagtFiler = import.meta.glob<string>('../../vagter/*/README.md', { query: '?raw', import: 'default', eager: true });
+const caseFiler = import.meta.glob<string>(['../../skills/*/evals/*/case.yaml', '../../vagter/*/evals/*/case.yaml'], { query: '?raw', import: 'default', eager: true });
+const promptFiler = import.meta.glob<string>(['../../skills/*/evals/*/prompt.md', '../../vagter/*/evals/*/prompt.md'], { query: '?raw', import: 'default', eager: true });
 
 /** Opgavegrupperne på /skills/, i den rækkefølge de vises. En gruppe uden skills vises ikke. */
 export const GRUPPER = [
@@ -26,8 +30,13 @@ export type Gruppe = (typeof GRUPPER)[number]['id'];
 // Tekst til siden. Skillens egen beskrivelse er skrevet til AI'en og passer ikke som overskrift.
 // slags: 'studie' er skills til maskinmesterens opgaver (på /skills/ i deres gruppe); 'bidrag' er skills til at lægge
 // formler og begreber ind på siden (på /skills/ under Bidrag); 'model' er skill'en, som 3D-modellerne på siden er lavet
-// med (på /skills/ og nederst på /modeller/). gruppe skal sættes for 'studie'. brug vises, hvis den kræver noget særligt.
-type Omtale = { titel: string; kort: string; testet: string; slags: 'studie' | 'bidrag' | 'model'; gruppe?: Gruppe; brug?: string };
+// med (på /skills/ og nederst på /modeller/); 'vagt' er en vagt fra vagter/ (på /skills/ under Vagter). gruppe skal
+// sættes for 'studie'. brug vises, hvis den kræver noget særligt. begraensninger: det, netop den ikke kan (kun vagter;
+// skillene deler listen i src/components/SkillKanIkke.astro).
+type Omtale = {
+  titel: string; kort: string; testet: string; slags: 'studie' | 'bidrag' | 'model' | 'vagt'; gruppe?: Gruppe; brug?: string;
+  begraensninger?: string[];
+};
 const kraeverRepo = (eksempel: string) =>
   `Kræver Claude Code og en klon af GitHub-repoet. Pak zip-filen ud i ~/.claude/skills/, og bed så Claude om det, fx "${eksempel}".`;
 const omtale: Record<string, Omtale> = {
@@ -133,14 +142,40 @@ const omtale: Record<string, Omtale> = {
   },
 };
 
-/** En testopgave fra skills/<navn>/evals/<test>/: opgaven, som AI'en fik den, og det, svaret skal have med. */
+// Vagterne. En vagt er et Claude Code-plugin i vagter/<navn>/ (hooks/hooks.json, scripts/, README.md og testopgaver i
+// evals/), og den skal stå i .claude-plugin/marketplace.json. Den skal igennem samme tjekliste som skillene.
+const VAGTER: Record<string, Omtale> = {
+  regnevagt: {
+    titel: 'Regnevagten',
+    slags: 'vagt',
+    kort:
+      `Sender Claudes svar tilbage, når der står et regnet resultat i det, som ikke kan regnes efter. Vagten læser tallene efter = og ≈, regner selv regnestykket foran efter og sammenligner med tallene i opgaven og de beregninger, Claude har kørt. Giver et regnestykke noget andet end det, der står, eller har Claude regnet i hovedet uden at vise regnestykket, beder vagten Claude regne det med kode og rette svaret.`,
+    brug:
+      `Virker i Claude Code: i terminalen, i en IDE og i desktop-appen. Ikke i chatten på claude.ai og ikke i andre AI'er, for vagten bygger på hooks i Claude Code. Kræver Python 3 og bash; på Windows følger bash med Git for Windows. Vagten skriver til Claude på dansk eller engelsk, efter din prompt.`,
+    begraensninger: [
+      'Den kan ikke se, om formlen er den rigtige. Den kan kun se, om tallene er regnet.',
+      `Den læser kun tal efter = og ≈. Et svar, der kun lyder "11,7 A", ser den ikke.`,
+      'Har Claude kørt kode, fanger den ikke et tal, der er skrevet forkert af fra kørslen uden et regnestykke foran.',
+      'Den stopper også rigtige svar, når de er regnet i hovedet uden et regnestykke, den kan regne efter. Den stopper højst to gange i en tur, så den aldrig kører i ring.',
+      'Finder den ingen Python 3, gør den ingenting, og den siger det ikke.',
+      'Den gør ikke Claude klogere. Det er stadig dig, der står inde for tallene.',
+    ],
+    testet:
+      'Ti regneopgaver fra faget: fem lette (pumpe og motorstrøm, varmeveksler, kedel, spændingsfald i et kabel og køleanlæg) og fem svære (polytrop kompressor, rørfriktion med Colebrook, nutidsværdi af en frekvensomformer, isolering af et damprør og opvarmning af en tank med dampspiral). Hver opgave er kørt to gange med Opus og to gange med Sonnet, 40 kørsler i alt. Opus regnede med kode hver gang, havde alle tal rigtige og blev aldrig stoppet. Sonnet regnede i hovedet i 13 af sine 20 kørsler og lavede én regnefejl: den tekniske effekt for kompressoren blev 30,4 kW i stedet for 30,08 kW. Vagten sendte svaret tilbage, og Sonnet regnede med kode og rettede tallet. Uden vagt var ét af Sonnets tal altså forkert, med vagt var alle rigtige. I alt stoppede vagten 7 gange: én gang fangede den fejlen, og 6 gange var svaret rigtigt, men regnet i hovedet. Et stop uden fejl koster en ekstra runde, hvor Claude regner efter. Stoppene er talt med den nuværende udgave af vagten, genspillet på de samme svar. Til sidst er vagten prøvet i en rigtig session i desktop-appen på Windows.',
+  },
+};
+
+/** En testopgave fra skills/<navn>/evals/<test>/ (eller vagter/<navn>/evals/<test>/): opgaven, som AI'en fik den, og det, svaret skal have med. */
 export type Test = { navn: string; opgave: string; forventet: string };
 
 // filer: skill'en har references/, scripts/ eller assets/, som teksten henviser til, og som kun er med i zip-filen.
 // id: mappens danske navn, det samme på begge sprog (testopgaverne ligger i skills/<id>/evals/). slug: sidens adresse
 // (/skills/<slug>/ og /en/ai/<slug>/), dvs. mappens navn på sidens sprog.
+// En vagt har ingen zip-fil og ingen tekst (zip og tekst er tomme); den har i stedet kilde (mappen på GitHub) og
+// installer (kommandoerne i Claude Code).
 export type Skill = Omtale & {
   id: string; navn: string; slug: string; antalTests: number; tests: Test[]; filer: boolean; tekst: string; zip: string;
+  kilde?: string; installer?: string[];
 };
 
 // filer nedenfor tjekkes med stier i forhold til den mappe, bygget køres fra.
@@ -149,11 +184,17 @@ if (!existsSync('skills')) throw new Error('Mappen skills/ findes ikke: byg fra 
 // Uden frontmatter, så teksten kan sættes direkte ind som instruks i en anden AI.
 const udenFrontmatter = (raa: string) => raa.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n+/, '').trim();
 
-// expected_outcome er en blok (expected_outcome: |) med indrykkede linjer i case.yaml.
+// expected_outcome er en blok (expected_outcome: |) med indrykkede linjer i case.yaml. Punkter ("- …") bliver til en
+// liste i sætningen, adskilt af semikolon.
 function forventet(yaml: string, sti: string): string {
   const m = yaml.match(/^expected_outcome: \|\r?\n((?:[ \t]+.*(?:\r?\n|$)|\r?\n)+)/m);
   if (!m) throw new Error(`${sti}: mangler expected_outcome: | (en blok med indrykkede linjer)`);
-  return m[1].split(/\r?\n/).map((l) => l.trim()).filter(Boolean).join(' ');
+  let tekst = '';
+  for (const l of m[1].split(/\r?\n/).map((x) => x.trim()).filter(Boolean)) {
+    if (!l.startsWith('- ')) tekst += (tekst ? ' ' : '') + l;
+    else tekst += (tekst.endsWith(':') || !tekst ? ' ' : '; ') + l.slice(2);
+  }
+  return tekst.trim();
 }
 
 // Testopgaver, hvor brugeren sætter et afsnit ind og siger, at det er fra en lærebog. Afsnittet er skrevet til testen,
@@ -161,14 +202,14 @@ function forventet(yaml: string, sti: string): string {
 const SKJUL_CITAT = new Set(['nyt-begreb/kvs-kopieret-tekst', 'nyt-begreb/ventilautoritet-kopieret-tekst']);
 const udenCitat = (opgave: string) => opgave.replace(/»[^«]*«/g, '[afsnittet fra lærebogen vises ikke her]');
 
-function testsFor(navn: string): Test[] {
-  const mappe = `../../skills/${navn}/evals/`;
+function testsFor(navn: string, rod: 'skills' | 'vagter' = 'skills'): Test[] {
+  const mappe = `../../${rod}/${navn}/evals/`;
   return Object.entries(caseFiler)
     .filter(([sti]) => sti.startsWith(mappe))
     .map(([sti, yaml]) => {
       const test = sti.split('/').at(-2)!;
       const prompt = promptFiler[`${mappe}${test}/prompt.md`];
-      if (!prompt) throw new Error(`skills/${navn}/evals/${test}/prompt.md mangler`);
+      if (!prompt) throw new Error(`${rod}/${navn}/evals/${test}/prompt.md mangler`);
       const opgave = udenFrontmatter(prompt);
       return { navn: test, opgave: SKJUL_CITAT.has(`${navn}/${test}`) ? udenCitat(opgave) : opgave, forventet: forventet(yaml, sti) };
     })
@@ -198,14 +239,49 @@ export const skills: Skill[] = Object.entries(filer)
       zip: `/skills/${navn}.zip`,
     };
   })
+  .concat(lavVagter())
   .sort((a, b) => a.titel.localeCompare(b.titel, 'da'));
+
+// Vagterne fra vagter/<navn>/. Bygget stopper, hvis en vagt mangler omtale, hooks, testopgaver eller sin plads på
+// markedspladsen, så installationskommandoerne på siden altid virker.
+function lavVagter(): Skill[] {
+  const markedsplads = JSON.parse(readFileSync('.claude-plugin/marketplace.json', 'utf8')) as { name: string; plugins: { name: string }[] };
+  const repo = github.replace('https://github.com/', '');
+  const mapper = Object.keys(vagtFiler).map((sti) => sti.split('/').at(-2)!);
+  for (const navn of [...Object.keys(VAGTER), ...markedsplads.plugins.map((p) => p.name)]) {
+    if (!mapper.includes(navn)) throw new Error(`${navn} står i VAGTER eller marketplace.json, men vagter/${navn}/README.md findes ikke`);
+  }
+  return Object.keys(vagtFiler).map((sti) => {
+    const navn = sti.split('/').at(-2)!;
+    const o = VAGTER[navn];
+    if (!o) throw new Error(`vagter/${navn} mangler omtale i VAGTER i src/data/skills.ts`);
+    if (!existsSync(`vagter/${navn}/hooks/hooks.json`)) throw new Error(`vagter/${navn}/hooks/hooks.json mangler`);
+    if (!markedsplads.plugins.some((p) => p.name === navn)) throw new Error(`vagter/${navn} står ikke i .claude-plugin/marketplace.json`);
+    const tests = testsFor(navn, 'vagter');
+    if (tests.length === 0) throw new Error(`vagter/${navn}/evals/ har ingen testopgaver`);
+    return {
+      id: navn,
+      navn,
+      ...o,
+      slug: navn,
+      tests,
+      antalTests: tests.length,
+      filer: false,
+      tekst: '',
+      zip: '',
+      kilde: `${github}/tree/main/vagter/${navn}`,
+      installer: [`/plugin marketplace add ${repo}`, `/plugin install ${navn}@${markedsplads.name}`],
+    };
+  });
+}
 
 // Den engelske udgave (/en/ai/). Studieskillene findes på engelsk i skills/en/<engelsk navn>/ og pakkes som
 // public/skills/en/<engelsk navn>.zip. Skillene til at bidrage og til 3D-modellerne arbejder i det danske repo og
-// findes kun på dansk; de vises med engelsk omtale og den danske zip-fil. Omtalen står i src/data/en/skills.json.
+// findes kun på dansk; de vises med engelsk omtale og den danske zip-fil. Vagterne svarer på promptens sprog og vises
+// med engelsk omtale og samme installation. Omtalen står i src/data/en/skills.json.
 // Mangler en engelsk skill eller omtale, stopper bygget.
 const enFiler = import.meta.glob<string>('../../skills/en/*/SKILL.md', { query: '?raw', import: 'default', eager: true });
-type EnOmtale = { navn: string; titel: string; kort: string; testet: string; brug?: string };
+type EnOmtale = { navn: string; titel: string; kort: string; testet: string; brug?: string; begraensninger?: string[] };
 const enOmtale = import.meta.glob<Record<string, EnOmtale>>('./en/skills.json', { import: 'default', eager: true })['./en/skills.json'] ?? {};
 let enSkills: Skill[] | null = null;
 function lavEnSkills(): Skill[] {
@@ -216,7 +292,13 @@ function lavEnSkills(): Skill[] {
       fejl.push(`src/data/en/skills.json mangler omtalen af ${s.navn}`);
       return s;
     }
-    const omtale = { titel: o.titel, kort: o.kort, testet: o.testet, ...(o.brug && { brug: o.brug }) };
+    if (s.begraensninger && o.begraensninger?.length !== s.begraensninger.length) {
+      fejl.push(`src/data/en/skills.json: begraensninger for ${s.navn} skal have lige så mange punkter som på dansk`);
+    }
+    const omtale = {
+      titel: o.titel, kort: o.kort, testet: o.testet, ...(o.brug && { brug: o.brug }),
+      ...(o.begraensninger && { begraensninger: o.begraensninger }),
+    };
     if (s.slags !== 'studie') return { ...s, ...omtale, brug: o.brug };
     const raa = enFiler[`../../skills/en/${o.navn}/SKILL.md`];
     if (!raa) {

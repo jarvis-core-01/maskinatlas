@@ -107,6 +107,18 @@ listen her.
 Bruger du Claude Code, kan skill'ene [ny-formel](skills/ny-formel/SKILL.md) og [nyt-begreb](skills/nyt-begreb/SKILL.md)
 lægge en formel eller et begreb ind efter reglerne her og bygge siden bagefter.
 
+### Vagter
+
+En vagt er et Claude Code-plugin i `vagter/<navn>/`: hooks i `hooks/hooks.json`, scripts i `scripts/`, en README og
+testopgaver i `vagter/<navn>/evals/`. Den skal stå i `.claude-plugin/marketplace.json` og have en omtale i `VAGTER` i
+`src/data/skills.ts`; ellers stopper bygget. Den skal igennem tjeklisten ovenfor (læs "skill" som "vagt"), og desuden:
+
+- **Prøvet i en rigtig session.** Ud over testopgaverne skal den være kørt i en rigtig Claude Code-session, så det er
+  vist, at hooks kører, og at den læser de rigtige felter.
+- **Stopper ikke arbejdet ved egne fejl.** Fejler vagten selv, lukker den svaret igennem, og den stopper højst et fast
+  antal gange i en tur, så den aldrig kører i ring.
+- **Intet over nettet.** Den sender intet over nettet og bruger helst kun sprogets standardbibliotek.
+
 ## Sprog
 
 Dansk, korte sætninger og decimalkomma. Fagene skrives med samme navn som i `src/data/fag.ts`.

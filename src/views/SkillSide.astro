@@ -2,6 +2,8 @@
 // Én side pr. skill (/skills/<navn>/ og /en/ai/<name>/). Den svarer på fem ting: hvilken opgave, hvor den virker,
 // hvad den er testet på, hvad den ikke kan, og hvordan man henter og bruger den. Testopgaverne læses fra
 // skills/<id>/evals/ (src/data/skills.ts) og vises kun på dansk, for de findes kun på dansk.
+// En vagt (slags 'vagt', fra vagter/<id>/) får samme side, men med installationskommandoer og et link til koden i
+// stedet for zip-fil og tekst, og med sine egne begrænsninger.
 import Base from '../layouts/Base.astro';
 import SkillBrug from '../components/SkillBrug.astro';
 import SkillKanIkke from '../components/SkillKanIkke.astro';
@@ -17,15 +19,18 @@ const s = skillsFor(sprog).find((x) => x.id === id)!;
 const andet = en ? sti('da', 'skills', s.id) : sti('en', 'skills', skillsFor('en').find((x) => x.id === id)!.slug);
 const oversigt = sti(sprog, 'skills');
 const zipNavn = s.zip.split('/').at(-1);
-const testMappe = `${github}/tree/main/skills/${s.id}/evals`;
+const vagt = s.slags === 'vagt';
+const testMappe = `${github}/tree/main/${vagt ? 'vagter' : 'skills'}/${s.id}/evals`;
 
-// Hvor skill'en hører til: dens opgavegruppe, Bidrag eller 3D-modellerne.
+// Hvor skill'en hører til: dens opgavegruppe, Vagter, Bidrag eller 3D-modellerne.
 const gruppe = GRUPPER.find((g) => g.id === s.gruppe);
 const hjem = gruppe
   ? { href: `${oversigt}#${gruppe.id}`, navn: en ? gruppe.en : gruppe.da }
-  : s.slags === 'model'
-    ? { href: sti(sprog, 'modeller'), navn: en ? 'Models' : 'Modeller' }
-    : { href: `${oversigt}#bidrag`, navn: en ? 'Contribute' : 'Bidrag' };
+  : vagt
+    ? { href: `${oversigt}#vagter`, navn: en ? 'Guards' : 'Vagter' }
+    : s.slags === 'model'
+      ? { href: sti(sprog, 'modeller'), navn: en ? 'Models' : 'Modeller' }
+      : { href: `${oversigt}#bidrag`, navn: en ? 'Contribute' : 'Bidrag' };
 
 // Hvor den virker, udledt af skill'en selv: de skills, der arbejder i repoet, siger det selv i brug.
 const hvor = s.slags !== 'studie'
@@ -43,18 +48,28 @@ const hvor = s.slags !== 'studie'
 
 const T = en
   ? { alle: 'All skills', hent: `Download ${zipNavn}`, hvor: 'Where does it work?', testet: 'What has it been tested on?',
-      stikproeve: 'One run per task with and without the skill, with Claude in December 2026. It is a sample, not a guarantee.',
-      kanIkke: 'What can it not do?', hentBrug: 'Download and use', tekst: 'The text' }
+      stikproeve: vagt
+        ? 'Two runs per task with each model, with Claude Opus 5.5 and Sonnet 5.5 in December 2026. Without the guard is the first answer, with the guard the last. It is a sample, not a guarantee.'
+        : 'One run per task with and without the skill, with Claude in December 2026. It is a sample, not a guarantee.',
+      kanIkke: 'What can it not do?', hentBrug: 'Download and use', tekst: 'The text',
+      installer: 'Install in Claude Code', installerBrug: 'Install and use', kode: 'The code' }
   : { alle: 'Alle skills', hent: `Hent ${zipNavn}`, hvor: 'Hvor virker den?', testet: 'Hvad er den testet på?',
-      stikproeve: 'Én kørsel pr. opgave med og uden skill, med Claude i december 2026. Det er en stikprøve, ikke en garanti.',
-      kanIkke: 'Hvad kan den ikke?', hentBrug: 'Hent og brug', tekst: 'Teksten' };
+      stikproeve: vagt
+        ? 'To kørsler pr. opgave med hver model, med Claude Opus 5.5 og Sonnet 5.5 i december 2026. Uden vagt er det første svar, med vagt det sidste. Det er en stikprøve, ikke en garanti.'
+        : 'Én kørsel pr. opgave med og uden skill, med Claude i december 2026. Det er en stikprøve, ikke en garanti.',
+      kanIkke: 'Hvad kan den ikke?', hentBrug: 'Hent og brug', tekst: 'Teksten',
+      installer: 'Installér i Claude Code', installerBrug: 'Installér og brug', kode: 'Koden' };
+// Vagtens id på markedspladsen (fx regnevagt@maskinatlas), til at slå den fra eller fjerne den igen.
+const pluginId = s.installer?.at(-1)?.split(' ').at(-1);
 ---
 <Base title={s.titel} description={s.kort} andet={andet}>
   <article class="skill-side">
     <p class="label"><a href={oversigt}>{en ? 'AI skills' : 'AI-skills'}</a> · <a href={hjem.href}>{hjem.navn}</a></p>
     <h1>{s.titel}</h1>
     <p class="lead">{s.kort}</p>
-    <p class="skill-knapper"><a class="knap" href={s.zip} download>{T.hent}</a></p>
+    <p class="skill-knapper">
+      {vagt ? <a class="knap" href="#installer">{T.installer}</a> : <a class="knap" href={s.zip} download>{T.hent}</a>}
+    </p>
 
     <h2 class="label">{T.hvor}</h2>
     {hvor.map((t) => <p>{t}</p>)}
@@ -89,14 +104,54 @@ const T = en
     ))}
 
     <h2 class="label">{T.kanIkke}</h2>
-    <SkillKanIkke />
+    {vagt ? <ul class="kan-ikke">{s.begraensninger!.map((b) => <li>{b}</li>)}</ul> : <SkillKanIkke />}
 
-    <h2 class="label">{T.hentBrug}</h2>
-    <p class="skill-knapper"><a class="knap" href={s.zip} download>{T.hent}</a></p>
-    <SkillBrug eksempel={s.navn} />
+    {vagt ? (
+      <>
+        <h2 class="label" id="installer">{T.installerBrug}</h2>
+        {en ? (
+          <p>
+            Type the two commands in Claude Code. The first adds Machine Atlas as a marketplace for plugins, and the second
+            installs the guard.
+          </p>
+        ) : (
+          <p>
+            Skriv de to kommandoer i Claude Code. Den første tilføjer Maskinatlas som markedsplads for plugins, og den anden
+            installerer vagten.
+          </p>
+        )}
+        <pre class="kommandoer"><code>{s.installer!.join('\n')}</code></pre>
+        {en ? (
+          <p>Turn it off with <code>/plugin disable {pluginId}</code>, or remove it with <code>/plugin uninstall {pluginId}</code>.</p>
+        ) : (
+          <p>Slå den fra med <code>/plugin disable {pluginId}</code>, eller fjern den med <code>/plugin uninstall {pluginId}</code>.</p>
+        )}
 
-    <h3 class="label">{T.tekst}</h3>
-    <SkillTekst s={s} />
+        <h3 class="label">{T.kode}</h3>
+        {en ? (
+          <p>
+            The guard is a Python script that uses only Python's own standard library. It reads your prompt, the
+            commands Claude runs and the answer, but it only stores the numbers in a small file in your temp folder, not
+            the text, and it sends nothing over the network. Read the code before you install it: <a href={s.kilde}>vagter/{s.id} on GitHub</a>.
+          </p>
+        ) : (
+          <p>
+            Vagten er et Python-script, der kun bruger Pythons eget standardbibliotek. Den læser din prompt, de
+            kommandoer, Claude kører, og svaret, men den gemmer kun tallene i en lille fil i din temp-mappe, ikke teksten,
+            og den sender intet over nettet. Læs koden, før du installerer den: <a href={s.kilde}>vagter/{s.id} på GitHub</a>.
+          </p>
+        )}
+      </>
+    ) : (
+      <>
+        <h2 class="label">{T.hentBrug}</h2>
+        <p class="skill-knapper"><a class="knap" href={s.zip} download>{T.hent}</a></p>
+        <SkillBrug eksempel={s.navn} />
+
+        <h3 class="label">{T.tekst}</h3>
+        <SkillTekst s={s} />
+      </>
+    )}
 
     <p class="meta"><a href={oversigt}>← {T.alle}</a></p>
   </article>
