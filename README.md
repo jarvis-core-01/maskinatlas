@@ -1,7 +1,9 @@
 # maskinatlas.dk
 
-AI-skills til maskinmestre, testet på opgaver fra faget: skills til maskinmesterens arbejdsopgaver, i drift og i studiet,
-plus formler med regner, begreber, stoftabeller og 3D-modeller, som alle må hente, bruge, rette i og dele videre. Plus en blog om studie, job og små projekter.
+Hvad kan AI for maskinmestre? Maskinatlas måler, hvad AI kan og ikke kan i maskinmesteruddannelsens fag, og hvor den er
+farlig: fag for fag, på opgaver fra faget, med og uden skill, og igen, når der kommer nye modeller. Hertil AI-skills til
+maskinmesterens arbejdsopgaver, i drift og i studiet, plus formler med regner, begreber, stoftabeller og skitser af
+komponenter i 3D, som alle må hente, bruge, rette i og dele videre. Plus en blog om studie, job og små projekter.
 Siden er bygget med Astro og hostes på Cloudflare Workers som statiske filer plus et lille API til token-tælleren.
 
 ## Hent materialet
@@ -14,7 +16,7 @@ Alt ligger som almindelige filer i repoet, så du kan bruge det uden siden:
 | Begreber med definition og formel | `src/data/studie/begreber.json` (LaTeX i `src/data/begreb-tex.ts`) |
 | Stoftabeller (vand, kølemidler, fugtig luft) | `src/data/studie/stof.json` |
 | Fag og eksamensområder | `src/data/fag.ts` |
-| Komponentmodeller, tegnet efter producentens datablad | `src/komponenter/<navn>.ts` |
+| Komponentmodeller: skitser i 3D efter datablad, ikke færdige, og der kan være fejl i dem | `src/komponenter/<navn>.ts` |
 | AI-skills | `skills/<navn>/SKILL.md` |
 
 Download det hele som zip under **Code → Download ZIP**, eller `git clone`.
@@ -42,10 +44,11 @@ npm run preview    # viser det byggede site
 
 | Hvad | Hvor | URL |
 |---|---|---|
+| Målinger: hvad AI kan og ikke kan, fag for fag (kun vores egne tal og fund, aldrig lærernes opgaver) | `src/data/maalinger.ts`, `src/views/Maalinger.astro` | `/maalinger/` |
 | Blogindlæg (markdown, KaTeX med `$…$`) | `src/content/blog/*.md` | `/blog/<fil>/` |
 | Værkstedet: det, der er planlagt, i gang og sat i drift | `src/data/vaerkstedet.ts` | `/vaerkstedet/` |
 | Formelsamlinger (markdown, KaTeX) | `src/content/formler/*.md` | `/formler/<fil>/` |
-| Komponentmodeller (three.js, tegnet efter datablad med skill'en `komponentmodel`) | `src/komponenter/<navn>.ts` + en linje i `src/komponenter/index.ts` | `/komponenter/<navn>/` |
+| Komponentmodeller (three.js, skitser efter datablad, lavet med skill'en `komponentmodel`) | `src/komponenter/<navn>.ts` + en linje i `src/komponenter/index.ts` | `/komponenter/<navn>/` |
 | Fag (TM og Elektroteknik) med eksamensområder | `src/data/fag.ts` | `/fag/<fag>/` |
 | Formler med regner (fra Formelsamlingen) | `src/data/studie/formler.json` | `/formler/<område>/` |
 | Begrebsordbog | `src/data/studie/begreber.json` | `/begreber/` |

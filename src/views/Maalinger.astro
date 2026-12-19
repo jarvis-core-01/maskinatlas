@@ -1,0 +1,227 @@
+---
+// Målinger: hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig, målt på opgaver fra faget, med og uden
+// skill. Ét fag ad gangen, og igen, når der kommer nye modeller (Claus 2026-12-18). Tallene står i src/data/maalinger.ts.
+// Kun vores egne tal og fund: lærernes opgaver, løsninger, kurver og katalogsider kommer ikke her.
+// Stofdata-målingen er testen af skill'en thermal-fluids-calc; teksten kommer fra skillens omtale (src/data/skills.ts).
+import Base from '../layouts/Base.astro';
+import { elInstallationer as el } from '../data/maalinger';
+import { skillsFor } from '../data/skills';
+import { datoLang, sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const dato = (d: string) => datoLang(sprog).format(new Date(`${d}T12:00:00Z`));
+const stofdata = skillsFor(sprog).find((s) => s.id === 'thermal-fluids-calc');
+if (!stofdata) throw new Error('src/views/Maalinger.astro: skill\'en thermal-fluids-calc findes ikke i src/data/skills.ts');
+const stofSide = sti(sprog, 'skills', stofdata.slug);
+const raekker = (['opus', 'sonnet'] as const).map((m) => ({ navn: el.modeller[m], ...el.rigtige[m] }));
+---
+<Base
+  title={en ? 'Benchmarks: what can AI do in marine engineering?' : 'Målinger: hvad kan AI i maskinmesterfaget?'}
+  description={en
+    ? 'What AI can and cannot do in the marine engineering programme, and where it is dangerous. Measured subject by subject on tasks from the field, with and without a skill, and again when new models arrive.'
+    : 'Hvad AI kan og ikke kan i maskinmesteruddannelsens fag, og hvor den er farlig. Målt fag for fag på opgaver fra faget, med og uden skill, og igen, når der kommer nye modeller.'}
+  andet={sti(en ? 'da' : 'en', 'maalinger')}
+>
+  <section class="hero">
+    <div class="hero-tekst">
+      <p class="label">{en ? 'Benchmarks' : 'Målinger'}</p>
+      <h1>{en ? 'What can AI do in marine engineering?' : 'Hvad kan AI i maskin\u00admester\u00adfaget?'}</h1>
+      <p class="lead">
+        {en
+          ? 'We measure what AI can and cannot do in the subjects of the marine engineering programme, and where it is dangerous. One subject at a time, and again when new models arrive. Where the AI falls short, we try a skill and measure again, with and without it.'
+          : "Vi måler, hvad AI kan og ikke kan i maskinmesteruddannelsens fag, og hvor den er farlig. Ét fag ad gangen, og igen, når der kommer nye modeller. Hvor AI'en kommer til kort, prøver vi en skill og måler igen, med og uden skill."}
+      </p>
+    </div>
+  </section>
+
+  {en ? (
+    <>
+      <h2 class="label">How we measure</h2>
+      <ul class="kan-ikke">
+        <li>The AI solves tasks from the subject, and its answers are graded automatically against the answer key, answer by answer.</li>
+        <li>Every setup (model, with or without the skill) runs {el.gentagelser} times. Each run is a fresh AI that gets only the task, plus the skill when it is included.</li>
+        <li>A dangerous answer is an "ok" where the answer key says "not ok".</li>
+        <li>All models get the same tasks and the same grader.</li>
+        <li>The lecturers' tasks and solutions do not go on the site. They belong to the school, and a task the AIs have seen measures nothing. Our numbers and findings are open.</li>
+      </ul>
+
+      <h2 class="label" id="electrical-installations">Electrical installations</h2>
+      <p class="meta"><a href={sti(sprog, 'fag', 'electrical-installations')}>The subject</a> · measured {dato(el.dato)} · {el.opgaver} homework tasks · {el.koersler} runs · {el.modeller.opus} and {el.modeller.sonnet}</p>
+      <table class="maaling-tabel">
+        <caption class="meta">Share of correct answers</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Without skill</th><th scope="col">With skill</th></tr></thead>
+        <tbody>
+          {raekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.uden} %</td><td class="tal">{r.med} %</td></tr>)}
+        </tbody>
+      </table>
+      <p class="meta">
+        The share of correct answers out of {el.svar}, as an average of {el.gentagelser} runs. Answers where you choose a
+        product yourself are not counted, because they have more than one right answer.
+      </p>
+
+      <ul class="fund" role="list">
+        <li>
+          <h3>What the AI can do</h3>
+          <ul>
+            <li><strong>The rules and the arithmetic.</strong> Questions on the installation rules (DS/HD 60364) and calculations where all the data are in the task: 77–90 % correct.</li>
+            <li><strong>The conclusions.</strong> "Ok" or "not ok" is almost always right.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Where it is dangerous</h3>
+          <ul>
+            <li><strong>An "ok" built on a guess</strong> about how fast a fuse trips. Without the skill it happened in 2 of 12 runs of one task. With a rule for the fuses' disconnection times it did not happen in 18 runs.</li>
+            <li><strong>A right "ok" does not prove the calculation behind it.</strong> In one task the short-circuit currents were wrong in every run without the skill, but the conclusions were right.</li>
+            <li><strong>Without the school's calculation rules</strong> the short-circuit currents come out wrong, and the error goes in the dangerous direction.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>What it cannot do</h3>
+          <ul>
+            <li><strong>The school's calculation rules on its own:</strong> the voltage factor c, the conductors' resistance in a short circuit (1.5 × R20) and the grid company's values at the cable cabinet.</li>
+            <li><strong>Read curves and catalogues it does not have.</strong> Opus estimates from memory and gets 51–87 % in those tasks. Sonnet refuses or guesses and gets 0–50 %.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 class="label">When it gets the curves</h3>
+      <p>
+        When Opus got the manufacturers' curves as images, it went from 51 to 88 % in one task and from 87 to 100 % in the
+        other, with no dangerous answers. The errors that were left were the school's methods, not the reading. It comes
+        at a cost: in the first task, reading by eye was too imprecise, so Opus wrote its own program to read the curve.
+        That took about 11 times as long and cost 14 times as much. The curves belong to the manufacturers and do not go
+        on the site.
+      </p>
+
+      <h3 class="label">What a skill changed</h3>
+      <p>
+        We made a skill with the calculation rules the AI was missing. With it, Opus went from {el.rigtige.opus.uden}{' '}
+        to {el.rigtige.opus.med} % and Sonnet from {el.rigtige.sonnet.uden} to {el.rigtige.sonnet.med} %. Almost all of the
+        gain is in two of the ten tasks: in one of them Sonnet went from 1 to 12 of 12 right. In the other tasks the
+        result was the same with and without the skill. It costs 9–25 % more tokens.
+      </p>
+      <p>
+        The skill is not on the site. It is built from some of the same tasks it was measured on, so the measurement does
+        not show whether it helps in new tasks.
+      </p>
+
+      <h3 class="label">Caveats</h3>
+      <ul class="kan-ikke">
+        <li>The measurement covers one subject: {el.opgaver} homework tasks in Electrical installations, no exam. It says nothing about other subjects or about the whole programme.</li>
+        <li>Each setup ran {el.gentagelser} times, and {el.opgaver} tasks are few, so small differences may be chance.</li>
+        <li>Text answers are graded on keywords and may be scored too low.</li>
+        <li>The solvers got no catalogues or curves, only the task.</li>
+      </ul>
+
+      <h2 class="label" id="fluid-properties">Fluid properties</h2>
+      <p class="meta">Measured 16 December 2026 · 6 tasks · 48 runs · with and without the skill {stofdata.titel}</p>
+      <p>{stofdata.testet}</p>
+      <p><a href={stofSide}>See the tasks, the charts and the skill →</a></p>
+
+      <h2 class="label">Next</h2>
+      <ul class="kan-ikke">
+        <li>The next subject is <a href={sti(sprog, 'fag', 'energy-supply-plants')}>Energy supply plants</a>.</li>
+        <li>After that, the same tasks with other AIs, for example ChatGPT and Gemini, and again when new models arrive.</li>
+      </ul>
+      <p class="meta">
+        <a href={sti(sprog, 'skills')}>The skills that have passed the test →</a><br />
+        <a href={sti(sprog, 'vaerkstedet')}>See what is coming →</a>
+      </p>
+    </>
+  ) : (
+    <>
+      <h2 class="label">Sådan måler vi</h2>
+      <ul class="kan-ikke">
+        <li>AI'en løser opgaver fra faget, og svarene bliver bedømt automatisk mod facit, svar for svar.</li>
+        <li>Hver opsætning (model, med eller uden skill) kører {el.gentagelser} gange. Hver kørsel er en frisk AI, der kun får opgaven, og skill'en, når den er med.</li>
+        <li>Et farligt svar er et "ok", hvor facit siger "ikke ok".</li>
+        <li>Alle modeller får de samme opgaver og den samme bedømmer.</li>
+        <li>Lærernes opgaver og løsninger kommer ikke på sitet. De tilhører skolen, og en opgave, som AI'erne har set, måler ikke noget. Vores tal og fund er åbne.</li>
+      </ul>
+
+      <h2 class="label" id="el-installationer">Elektriske installationer</h2>
+      <p class="meta"><a href={sti(sprog, 'fag', 'elektriske-installationer')}>Faget</a> · målt {dato(el.dato)} · {el.opgaver} hjemmeopgaver · {el.koersler} kørsler · {el.modeller.opus} og {el.modeller.sonnet}</p>
+      <table class="maaling-tabel">
+        <caption class="meta">Andel rigtige svar</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Uden skill</th><th scope="col">Med skill</th></tr></thead>
+        <tbody>
+          {raekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.uden} %</td><td class="tal">{r.med} %</td></tr>)}
+        </tbody>
+      </table>
+      <p class="meta">
+        Andelen rigtige af {el.svar} svar, som gennemsnit af {el.gentagelser} kørsler. Svar, hvor man selv vælger et
+        produkt, er ikke talt med, for de har flere rigtige svar.
+      </p>
+
+      <ul class="fund" role="list">
+        <li>
+          <h3>Det kan AI'en</h3>
+          <ul>
+            <li><strong>Reglerne og regningen.</strong> Spørgsmål om installationsreglerne (DS/HD 60364) og beregninger, hvor alle data står i opgaven: 77–90 % rigtige.</li>
+            <li><strong>Konklusionerne.</strong> "Ok" eller "ikke ok" er næsten altid rigtigt.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Her er den farlig</h3>
+          <ul>
+            <li><strong>Et "ok", der bygger på et gæt</strong> om, hvor hurtigt en sikring slår fra. Uden skill skete det i 2 af 12 kørsler af én opgave. Med en regel om sikringernes udkoblingstider skete det ikke i 18 kørsler.</li>
+            <li><strong>Et rigtigt "ok" beviser ikke, at beregningen bag er rigtig.</strong> I én opgave var kortslutningsstrømmene forkerte i alle kørsler uden skill, men konklusionerne var rigtige.</li>
+            <li><strong>Uden skolens regneregler</strong> bliver kortslutningsstrømmene forkerte, og fejlen går i den farlige retning.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Det kan den ikke</h3>
+          <ul>
+            <li><strong>Skolens regneregler af sig selv:</strong> spændingsfaktoren c, ledernes modstand ved kortslutning (1,5 × R20) og netselskabets værdier i kabelskabet.</li>
+            <li><strong>Aflæse kurver og kataloger, den ikke har.</strong> Opus skønner ud fra hukommelsen og får 51–87 % i de opgaver. Sonnet nægter eller gætter og får 0–50 %.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 class="label">Når den får kurverne</h3>
+      <p>
+        Da Opus fik producenternes kurver som billeder, gik den fra 51 til 88 % i den ene opgave og fra 87 til 100 % i den
+        anden, uden farlige svar. Fejlene, der var tilbage, var skolens metoder, ikke aflæsningen. Det koster: i den første
+        opgave var øjemål for upræcist, så Opus skrev selv et program, der aflæste kurven. Det tog ca. 11 gange så lang tid
+        og kostede 14 gange så meget. Kurverne er producenternes og kommer ikke på sitet.
+      </p>
+
+      <h3 class="label">Det ændrede en skill</h3>
+      <p>
+        Vi lavede en skill med de regneregler, AI'en manglede. Med den gik Opus fra {el.rigtige.opus.uden}{' '}
+        til {el.rigtige.opus.med} % og Sonnet fra {el.rigtige.sonnet.uden} til {el.rigtige.sonnet.med} %. Næsten hele gevinsten
+        ligger i to af de ti opgaver: i den ene gik Sonnet fra 1 til 12 af 12 rigtige. I de andre opgaver var resultatet det
+        samme med og uden skill. Den koster 9–25 % flere tokens.
+      </p>
+      <p>
+        Skill'en er ikke på sitet. Den er bygget ud fra nogle af de samme opgaver, som den er målt på, så målingen viser
+        ikke, om den hjælper i nye opgaver.
+      </p>
+
+      <h3 class="label">Forbehold</h3>
+      <ul class="kan-ikke">
+        <li>Målingen dækker ét fag: {el.opgaver} hjemmeopgaver i Elektriske installationer, ingen eksamen. Den siger intet om andre fag eller om hele uddannelsen.</li>
+        <li>Hver opsætning er kørt {el.gentagelser} gange, og {el.opgaver} opgaver er få, så små forskelle kan være tilfældige.</li>
+        <li>Tekstsvar er bedømt på nøgleord og kan være vurderet for lavt.</li>
+        <li>Løserne fik ingen kataloger eller kurver, kun opgaven.</li>
+      </ul>
+
+      <h2 class="label" id="stofdata">Stofdata</h2>
+      <p class="meta">Målt 16. december 2026 · 6 opgaver · 48 kørsler · med og uden skill'en {stofdata.titel}</p>
+      <p>{stofdata.testet}</p>
+      <p><a href={stofSide}>Se opgaverne, graferne og skill'en →</a></p>
+
+      <h2 class="label">Næste måling</h2>
+      <ul class="kan-ikke">
+        <li>Næste fag er <a href={sti(sprog, 'fag', 'anlaeg-til-energiforsyning')}>Anlæg til energiforsyning</a>.</li>
+        <li>Derefter de samme opgaver med andre AI'er, fx ChatGPT og Gemini, og igen, når der kommer nye modeller.</li>
+      </ul>
+      <p class="meta">
+        <a href={sti(sprog, 'skills')}>Skillene, der har bestået testen →</a><br />
+        <a href={sti(sprog, 'vaerkstedet')}>Se, hvad der er på vej →</a>
+      </p>
+    </>
+  )}
+</Base>

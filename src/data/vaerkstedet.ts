@@ -23,6 +23,16 @@ export interface Leveret {
 
 export const tegnebraet: Projekt[] = [
   {
+    titel: "Samme målinger med andre AI'er",
+    tekst: "De samme opgaver med fx ChatGPT og Gemini, og igen, når der kommer nye modeller. Alle får de samme opgaver og den samme bedømmer.",
+    slags: 'Måling',
+    en: {
+      titel: 'The same benchmarks with other AIs',
+      tekst: 'The same tasks with, for example, ChatGPT and Gemini, and again when new models arrive. All get the same tasks and the same grader.',
+      slags: 'Benchmark',
+    },
+  },
+  {
     titel: 'Flere formler', tekst: 'Matematik, fysik, økonomi, energi og skib.', slags: 'Formler',
     en: { titel: 'More formulas', tekst: 'Mathematics, physics, economics, energy and ships.', slags: 'Formulas' },
   },
@@ -44,6 +54,16 @@ export const tegnebraet: Projekt[] = [
 
 /** `{antal}` erstattes med antallet af komponentmodeller på sitet. */
 export const vaerksted: Projekt[] = [
+  {
+    titel: 'Næste fag: Anlæg til energiforsyning',
+    tekst: "Hvad AI kan og ikke kan i faget, målt på samme måde som Elektriske installationer. De fleste af opgaverne kræver damptabeller.",
+    slags: 'Måling',
+    en: {
+      titel: 'Next subject: Energy supply plants',
+      tekst: 'What AI can and cannot do in the subject, measured the same way as Electrical installations. Most of the tasks need steam tables.',
+      slags: 'Benchmark',
+    },
+  },
   {
     titel: 'En skill, der tegner P&ID',
     tekst:
@@ -87,6 +107,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-19', titel: "Målinger: hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig, først i Elektriske installationer", href: '/maalinger/', en: { titel: 'Benchmarks: what AI can and cannot do in the marine engineering subjects, and where it is dangerous, starting with Electrical installations' } },
   { dato: '2026-12-16', titel: 'Den første skill, som andre har lavet: stofdata med CoolProp, testet i 48 kørsler med og uden skill og vist som grafer', href: '/skills/', en: { titel: 'The first skill made by someone else: fluid properties with CoolProp, tested in 48 runs with and without the skill and shown as graphs' } },
   { dato: '2026-12-16', titel: 'Den første vagt: regnevagten sender Claudes svar tilbage, når et resultat ikke kan regnes efter', href: '/skills/', en: { titel: "The first guard: the calculation guard sends Claude's answer back when a result cannot be checked" } },
   { dato: '2026-12-15', titel: "Tjeklisten for, hvornår en skill kommer med, også skills lavet af andre", href: '/skills/', en: { titel: 'The checklist for when a skill gets in, including skills made by others' } },

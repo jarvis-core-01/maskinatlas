@@ -1,7 +1,7 @@
 # Til AI-agenter
 
-Repoet bag maskinatlas.dk: formler, begreber, stoftabeller, 3D-modeller og AI-skills fra maskinmesterstudiet,
-bygget med Astro. Indholdet er under CC BY-SA 4.0, koden under MIT.
+Repoet bag maskinatlas.dk: målinger af, hvad AI kan og ikke kan i maskinmesterens fag, AI-skills, formler, begreber,
+stoftabeller og 3D-skitser fra maskinmesterstudiet, bygget med Astro. Indholdet er under CC BY-SA 4.0, koden under MIT.
 
 ## Regler
 
@@ -14,7 +14,10 @@ bygget med Astro. Indholdet er under CC BY-SA 4.0, koden under MIT.
   commit, ellers stopper bygget med en liste over det, der mangler: formler og begreber i `src/data/en/`, komponenter
   i `src/komponenter/en/<id>.json`, blogindlæg og noter i `src/content/en/`, punkter på Værkstedet i deres `en`-felt,
   og sidernes egne tekster i `src/views/`. Britisk engelsk og decimalpunktum; ret dansk og engelsk samtidig.
-- Komponentmodeller: følg [skills/komponentmodel/SKILL.md](skills/komponentmodel/SKILL.md).
+- Målinger (`src/data/maalinger.ts`): kun vores egne tal og fund. Lærernes opgaver og løsninger, kurver og
+  katalogsider kommer aldrig i repoet, heller ikke som citat.
+- Komponentmodeller: følg [skills/komponentmodel/SKILL.md](skills/komponentmodel/SKILL.md). De er skitser: skriv aldrig,
+  at de er "tegnet efter producentens datablad".
 - Nye eller rettede formler og begreber: følg [skills/ny-formel/SKILL.md](skills/ny-formel/SKILL.md) og
   [skills/nyt-begreb/SKILL.md](skills/nyt-begreb/SKILL.md).
 - Går et projekt på Værkstedet i gang eller bliver færdigt, så flyt det i `src/data/vaerkstedet.ts` i samme commit.

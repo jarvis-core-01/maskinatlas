@@ -1,13 +1,14 @@
 ---
-// Forsiden: overskriften først ("AI-skills til maskinmestre, testet på opgaver fra faget") med links til opgavegrupperne,
-// så materialet (skills først, som i menuen) og modellerne. Formler, begreber og stoftabeller er opslagsværket, skillene
-// regner med.
+// Forsiden: overskriften først ("Hvad kan AI for maskinmestre? Målt på opgaver fra faget", Claus 2026-12-18: løbende
+// målinger af, hvad AI kan i forhold til maskinmesteruddannelsen, og hvor faldgruberne ligger) med det første fags tal og
+// et link til /maalinger/, så materialet (målingerne og skills først, som i menuen) og modellerne. Formler, begreber og
+// stoftabeller er opslagsværket, skillene regner med.
 // Hvem der står bag kommer lige efter materialet; bloggen og token-tælleren til sidst. CV'et ligger på /om/.
 import Base from '../layouts/Base.astro';
 import TokenTaeller from '../components/TokenTaeller.astro';
 import { APP } from '../data/app';
-import SkillGrupper from '../components/SkillGrupper.astro';
 import { skills } from '../data/skills';
+import { antalMaalinger, elInstallationer as el } from '../data/maalinger';
 import stof from '../data/studie/stof.json';
 import { github, githubOffentlig, licens, licensEn } from '../data/profil';
 import { komponentBillede } from '../lib/komponentBillede';
@@ -39,6 +40,7 @@ const raekker = [
 // Samme rækkefølge som menuen (Base.astro).
 const materiale = en
   ? [
+      { href: sti(sprog, 'maalinger'), tal: antalMaalinger, navn: 'benchmarks', tekst: 'What AI can and cannot do, subject by subject, with and without a skill: so far Electrical installations and fluid properties.' },
       { href: sti(sprog, 'skills'), tal: antalSkills, navn: 'AI skills', tekst: 'For calculations, data sheets, troubleshooting and documentation. Each one is tested on tasks from the field and can be downloaded directly.' },
       { href: sti(sprog, 'fag'), tal: d.fag.length, navn: 'subjects', tekst: 'Thermal machinery and plants and Electrical engineering from BM4 to BM7, with exam areas and links to what belongs to them.' },
       { href: sti(sprog, 'formler'), tal: d.formler.length, navn: 'formulas', tekst: 'With explanation, units and a calculator that finds the variable you are missing.' },
@@ -47,6 +49,7 @@ const materiale = en
       { href: sti(sprog, 'modeller'), tal: d.komponenter.length, navn: 'models', tekst: 'Sketches of components in 3D that you can rotate and zoom. They are not finished and may contain errors.' },
     ]
   : [
+      { href: sti(sprog, 'maalinger'), tal: antalMaalinger, navn: 'målinger', tekst: 'Hvad AI kan og ikke kan, fag for fag, med og uden skill: indtil nu Elektriske installationer og stofdata.' },
       { href: sti(sprog, 'skills'), tal: antalSkills, navn: 'AI-skills', tekst: 'Til beregninger, datablade, fejlfinding og dokumentation. Hver enkelt er testet på opgaver fra faget og kan hentes direkte.' },
       { href: sti(sprog, 'fag'), tal: d.fag.length, navn: 'fag', tekst: 'TM og Elektroteknik fra BM4 til BM7, med eksamensområder og links til det, der hører til.' },
       { href: sti(sprog, 'formler'), tal: d.formler.length, navn: 'formler', tekst: 'Med forklaring, enheder og en regner, der finder den variabel, du mangler.' },
@@ -55,34 +58,48 @@ const materiale = en
       { href: sti(sprog, 'modeller'), tal: d.komponenter.length, navn: 'modeller', tekst: 'Skitser i 3D af komponenter, som du kan dreje og zoome i. De er ikke færdige, og der kan være fejl i dem.' },
     ];
 const om = sti(sprog, 'om');
+const maalinger = sti(sprog, 'maalinger');
 ---
-<Base title={SITENAVN[sprog]} description={en ? 'AI skills for marine engineers, tested on tasks from the field. Find a ready-made instruction for your AI for the task in front of you, with formulas, concepts and property tables that the skills calculate with. All open source: download, use, correct and share.' : 'AI-skills til maskinmestre, testet på opgaver fra faget. Find en færdig instruks til din AI til den opgave, du står med, med formler, begreber og stoftabeller, som skillene regner med. Alt sammen open source: hent, brug, ret og del.'} andet={forside(en ? 'da' : 'en')}>
+<Base title={SITENAVN[sprog]} description={en ? 'What can AI do for marine engineers? Machine Atlas measures what AI can and cannot do in the marine engineering subjects, and where it is dangerous, subject by subject and with and without a skill. With AI skills, formulas, concepts and property tables. All open source: download, use, correct and share.' : 'Hvad kan AI for maskinmestre? Maskinatlas måler, hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig, fag for fag og med og uden skill. Med AI-skills, formler, begreber og stoftabeller. Alt sammen open source: hent, brug, ret og del.'} andet={forside(en ? 'da' : 'en')}>
   <section class="hero">
     <div class="hero-tekst">
       {en ? (
         <>
           <p class="label">Machine Atlas · open source</p>
-          <h1>AI skills for marine engineers <span class="hero-linje">tested on tasks from the&nbsp;field</span></h1>
+          <h1>What can AI do for marine engineers? <span class="hero-linje">measured on tasks from the&nbsp;field</span></h1>
           <p class="lead">
-            Find a ready-made instruction for your AI for the task in front of you. Each skill has been tried out with and
-            without the skill on tasks from the field, and you can see the tasks and the result yourself. With formulas,
-            concepts and property tables that the skills calculate with.<br />
+            Machine Atlas measures what AI can and cannot do in the marine engineer's subjects, and where it is dangerous.
+            Subject by subject, and again when new models arrive. Where the AI falls short, we try a skill and measure
+            again, with and without it. With formulas, concepts and property tables that the skills calculate with.<br />
             All open source: download, use, correct and&nbsp;share.
+          </p>
+          <p class="hero-maaling">
+            <a href={maalinger}>
+              <span class="lille">First subject · Electrical installations</span>
+              Without help, Opus got {el.rigtige.opus.uden} % right and Sonnet {el.rigtige.sonnet.uden} %. With a skill,{' '}
+              {el.rigtige.opus.med} and {el.rigtige.sonnet.med} %. <span class="videre">See the benchmarks →</span>
+            </a>
           </p>
         </>
       ) : (
         <>
           <p class="label">Maskinatlas · open source</p>
-          <h1>AI-skills til maskin&shy;mestre <span class="hero-linje">testet på opgaver fra&nbsp;faget</span></h1>
+          <h1>Hvad kan AI for maskin&shy;mestre? <span class="hero-linje">målt på opgaver fra&nbsp;faget</span></h1>
           <p class="lead">
-            Find en færdig instruks til din AI til den opgave, du står med. Hver skill er afprøvet med og uden skill på
-            opgaver fra faget, og du kan selv se opgaverne og resultatet. Med formler, begreber og stoftabeller, som
-            skillene regner med.<br />
+            Maskinatlas måler, hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig. Fag for fag, og igen,
+            når der kommer nye modeller. Hvor AI'en kommer til kort, prøver vi en skill og måler igen, med og uden. Med
+            formler, begreber og stoftabeller, som skillene regner med.<br />
             Alt sammen open source: hent, brug, ret og&nbsp;del.
+          </p>
+          <p class="hero-maaling">
+            <a href={maalinger}>
+              <span class="lille">Første fag · Elektriske installationer</span>
+              Uden hjælp fik Opus {el.rigtige.opus.uden} % rigtige og Sonnet {el.rigtige.sonnet.uden} %. Med en skill{' '}
+              {el.rigtige.opus.med} og {el.rigtige.sonnet.med} %. <span class="videre">Se målingerne →</span>
+            </a>
           </p>
         </>
       )}
-      <SkillGrupper />
     </div>
   </section>
 
@@ -126,8 +143,9 @@ const om = sti(sprog, 'om');
         <>
           <p>
             My name is Claus, and I am studying to become a marine engineer (maskinmester) at Fredericia Maskinmesterskole
-            in Denmark. Alongside my studies I work as a service technician. Machine Atlas collects free AI skills for
-            marine engineers, tested on tasks from the field, and I have built it alongside the programme.
+            in Denmark. Alongside my studies I work as a service technician. Machine Atlas measures what AI can do for
+            marine engineers and collects free AI skills, tested on tasks from the field. I have built it alongside the
+            programme.
           </p>
           <p>
             All the material is under <a href={licensEn} rel="license">CC BY-SA 4.0</a>: use it as you like, say where it
@@ -143,8 +161,8 @@ const om = sti(sprog, 'om');
         <>
           <p>
             Jeg hedder Claus og læser til maskinmester på Fredericia Maskinmesterskole. Ved siden af arbejder jeg som
-            servicetekniker. Maskinatlas.dk samler gratis AI-skills til maskinmestre, testet på opgaver fra faget, og jeg
-            har bygget det sideløbende med studiet.
+            servicetekniker. Maskinatlas.dk måler, hvad AI kan for maskinmestre, og samler gratis AI-skills, testet på
+            opgaver fra faget. Jeg har bygget det sideløbende med studiet.
           </p>
           <p>
             Alt materialet er under <a href={licens} rel="license">CC BY-SA 4.0</a>: brug det, som du vil, nævn hvor det kommer

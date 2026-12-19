@@ -23,6 +23,7 @@ export const SITENAVN: Record<Sprog, string> = { da: 'Maskinatlas', en: 'Machine
 
 /** Afsnittenes navne i adressen. */
 export const AFSNIT = {
+  maalinger: { da: 'maalinger', en: 'benchmarks' },
   fag: { da: 'fag', en: 'subjects' },
   formler: { da: 'formler', en: 'formulas' },
   begreber: { da: 'begreber', en: 'concepts' },

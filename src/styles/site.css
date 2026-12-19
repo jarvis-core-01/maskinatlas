@@ -125,10 +125,15 @@ h3.label { margin: 1.75rem 0 .9rem; padding-bottom: .5rem; border-bottom: 1px so
   .js .site-header.menu-aaben nav a[aria-current='page'] { color: var(--heading); border-bottom-color: var(--accent); }
 }
 .site-header nav a { color: var(--muted); text-decoration: none; font-size: .92rem; padding: .2rem 0; border-bottom: 1px solid transparent; }
-/* AI er det, sitet skiller sig ud med, så punktet står med fed og blå skrift. Hold det til ét punkt.
+/* Målingerne af, hvad AI kan, er det, sitet skiller sig ud med, så punktet står med fed og blå skrift. Hold det til ét punkt.
    Står før :hover og aria-current, så de stadig giver samme farve som på de andre punkter. */
 .site-header nav a.fremhaevet { color: var(--accent-text); font-weight: 700; }
 .site-header nav a:hover { color: var(--heading); }
+/* Med Målinger i menuen er der et punkt mere: lidt mindre skrift og luft op til 1439 px, så menuen og knapperne
+   stadig står på én linje fra 1100 px på dansk og fra 1280 px på engelsk. */
+@media (min-width: 640px) and (max-width: 1439px) { .site-header nav a { font-size: .875rem; } }
+@media (min-width: 640px) and (max-width: 1099px) { .site-header nav { gap: .25rem .6rem; } }
+@media (min-width: 1100px) and (max-width: 1439px) { .site-header nav { gap: .25rem 1rem; } }
 /* Temaknap: månen vises i lyst tema, solen i mørkt */
 .tema-knap {
   display: inline-grid;
@@ -900,3 +905,20 @@ body.app.skriver { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .app-soeg { top: var(--top-hoejde); }
 .af-svar { top: calc(var(--top-hoejde) + .5rem); }
 .app-fold { scroll-margin-top: calc(var(--top-hoejde) + .75rem); }
+
+/* /maalinger/: tallene og fundene for hvert fag, og forsidens henvisning til dem */
+.maaling-tabel { max-width: 34rem; margin: .5rem 0 .4rem; }
+.maaling-tabel caption { text-align: left; caption-side: top; margin-bottom: .3rem; }
+.maaling-tabel th[scope='row'] { color: var(--heading); font-size: .95rem; letter-spacing: 0; text-transform: none; }
+.maaling-tabel .tal { font: 800 1.5rem/1.1 var(--font-display); font-variant-numeric: lining-nums; color: var(--heading); }
+.fund { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: .9rem; }
+.fund > li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; }
+.fund h3 { margin: 0 0 .5rem; font-size: 1.08rem; color: var(--heading); }
+.fund ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .95rem; }
+.fund ul li { margin-bottom: .45rem; }
+.fund strong { color: var(--heading); }
+.hero-maaling { margin: 1.2rem 0 0; }
+.hero-maaling a { display: block; padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent-text); border-radius: 10px; color: var(--text); text-decoration: none; }
+.hero-maaling a:hover { border-color: var(--accent-dim); border-left-color: var(--accent-text); background: var(--surface-2); }
+.hero-maaling .lille { display: block; margin: 0 0 .25rem; }
+.hero-maaling .videre { color: var(--accent-text); font-weight: 600; white-space: nowrap; }
