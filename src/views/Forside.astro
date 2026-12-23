@@ -1,6 +1,6 @@
 ---
 // Forsiden: overskriften først ("Hvad kan AI for maskinmestre? Målt på opgaver fra faget", Claus 2026-12-18: løbende
-// målinger af, hvad AI kan i forhold til maskinmesteruddannelsen, og hvor faldgruberne ligger) med det første fags tal og
+// målinger af, hvad AI kan i forhold til maskinmesteruddannelsen, og hvor faldgruberne ligger) med de målte fags tal og
 // et link til /maalinger/, så materialet (målingerne og skills først, som i menuen) og modellerne. Formler, begreber og
 // stoftabeller er opslagsværket, skillene regner med.
 // Hvem der står bag kommer lige efter materialet; bloggen og token-tælleren til sidst. CV'et ligger på /om/.
@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
 import TokenTaeller from '../components/TokenTaeller.astro';
 import { APP } from '../data/app';
 import { skills } from '../data/skills';
-import { antalMaalinger, elInstallationer as el } from '../data/maalinger';
+import { antalMaalinger, elInstallationer as el, energiforsyning as ef } from '../data/maalinger';
 import stof from '../data/studie/stof.json';
 import { github, githubOffentlig, licens, licensEn } from '../data/profil';
 import { komponentBillede } from '../lib/komponentBillede';
@@ -40,7 +40,7 @@ const raekker = [
 // Samme rækkefølge som menuen (Base.astro).
 const materiale = en
   ? [
-      { href: sti(sprog, 'maalinger'), tal: antalMaalinger, navn: 'benchmarks', tekst: 'What AI can and cannot do, subject by subject, with and without a skill: so far Electrical installations and fluid properties.' },
+      { href: sti(sprog, 'maalinger'), tal: antalMaalinger, navn: 'benchmarks', tekst: 'What AI can and cannot do, subject by subject: so far Electrical installations, Energy supply plants and fluid properties.' },
       { href: sti(sprog, 'skills'), tal: antalSkills, navn: 'AI skills', tekst: 'For calculations, data sheets, troubleshooting and documentation. Each one is tested on tasks from the field and can be downloaded directly.' },
       { href: sti(sprog, 'fag'), tal: d.fag.length, navn: 'subjects', tekst: 'Thermal machinery and plants and Electrical engineering from BM4 to BM7, with exam areas and links to what belongs to them.' },
       { href: sti(sprog, 'formler'), tal: d.formler.length, navn: 'formulas', tekst: 'With explanation, units and a calculator that finds the variable you are missing.' },
@@ -49,7 +49,7 @@ const materiale = en
       { href: sti(sprog, 'modeller'), tal: d.komponenter.length, navn: 'models', tekst: 'Sketches of components in 3D that you can rotate and zoom. They are not finished and may contain errors.' },
     ]
   : [
-      { href: sti(sprog, 'maalinger'), tal: antalMaalinger, navn: 'målinger', tekst: 'Hvad AI kan og ikke kan, fag for fag, med og uden skill: indtil nu Elektriske installationer og stofdata.' },
+      { href: sti(sprog, 'maalinger'), tal: antalMaalinger, navn: 'målinger', tekst: 'Hvad AI kan og ikke kan, fag for fag: indtil nu Elektriske installationer, Anlæg til energiforsyning og stofdata.' },
       { href: sti(sprog, 'skills'), tal: antalSkills, navn: 'AI-skills', tekst: 'Til beregninger, datablade, fejlfinding og dokumentation. Hver enkelt er testet på opgaver fra faget og kan hentes direkte.' },
       { href: sti(sprog, 'fag'), tal: d.fag.length, navn: 'fag', tekst: 'TM og Elektroteknik fra BM4 til BM7, med eksamensområder og links til det, der hører til.' },
       { href: sti(sprog, 'formler'), tal: d.formler.length, navn: 'formler', tekst: 'Med forklaring, enheder og en regner, der finder den variabel, du mangler.' },
@@ -75,9 +75,10 @@ const maalinger = sti(sprog, 'maalinger');
           </p>
           <p class="hero-maaling">
             <a href={maalinger}>
-              <span class="lille">First subject · Electrical installations</span>
-              Without help, Opus got {el.rigtige.opus.uden} % right and Sonnet {el.rigtige.sonnet.uden} %. With a skill,{' '}
-              {el.rigtige.opus.med} and {el.rigtige.sonnet.med} %. <span class="videre">See the benchmarks →</span>
+              <span class="lille">Two subjects measured so far</span>
+              Energy supply plants: Opus got {ef.rigtige.opus.alle}&nbsp;% right and Sonnet {ef.rigtige.sonnet.alle}&nbsp;%.
+              Electrical installations, where the AI lacked catalogues, curves and the school's calculation
+              rules: {el.rigtige.opus.uden} and {el.rigtige.sonnet.uden}&nbsp;%. <span class="videre">See the benchmarks →</span>
             </a>
           </p>
         </>
@@ -93,9 +94,10 @@ const maalinger = sti(sprog, 'maalinger');
           </p>
           <p class="hero-maaling">
             <a href={maalinger}>
-              <span class="lille">Første fag · Elektriske installationer</span>
-              Uden hjælp fik Opus {el.rigtige.opus.uden} % rigtige og Sonnet {el.rigtige.sonnet.uden} %. Med en skill{' '}
-              {el.rigtige.opus.med} og {el.rigtige.sonnet.med} %. <span class="videre">Se målingerne →</span>
+              <span class="lille">To fag målt indtil nu</span>
+              Anlæg til energiforsyning: Opus fik {ef.rigtige.opus.alle}&nbsp;% rigtige og Sonnet {ef.rigtige.sonnet.alle}&nbsp;%.
+              Elektriske installationer, hvor AI'en manglede kataloger, kurver og skolens
+              regneregler: {el.rigtige.opus.uden} og {el.rigtige.sonnet.uden}&nbsp;%. <span class="videre">Se målingerne →</span>
             </a>
           </p>
         </>

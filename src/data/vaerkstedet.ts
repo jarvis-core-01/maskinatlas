@@ -55,16 +55,6 @@ export const tegnebraet: Projekt[] = [
 /** `{antal}` erstattes med antallet af komponentmodeller på sitet. */
 export const vaerksted: Projekt[] = [
   {
-    titel: 'Næste fag: Anlæg til energiforsyning',
-    tekst: "Hvad AI kan og ikke kan i faget, målt på samme måde som Elektriske installationer. De fleste af opgaverne kræver damptabeller.",
-    slags: 'Måling',
-    en: {
-      titel: 'Next subject: Energy supply plants',
-      tekst: 'What AI can and cannot do in the subject, measured the same way as Electrical installations. Most of the tasks need steam tables.',
-      slags: 'Benchmark',
-    },
-  },
-  {
     titel: 'En skill, der tegner P&ID',
     tekst:
       "Scott Duncans open source P&ID-generator, testet på tre opgaver fra faget, med og uden skill. Den kommer på siden, når den tegner bedre end AI'en alene. I dag trækker de amerikanske enheder og symboler ned.",
@@ -107,6 +97,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-23', titel: 'Målinger: Anlæg til energiforsyning, 12 opgaver løst uden damptabel', href: '/maalinger/', en: { titel: 'Benchmarks: Energy supply plants, 12 tasks solved without steam tables' } },
   { dato: '2026-12-22', titel: "Målinger: hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig, først i Elektriske installationer", href: '/maalinger/', en: { titel: 'Benchmarks: what AI can and cannot do in the marine engineering subjects, and where it is dangerous, starting with Electrical installations' } },
   { dato: '2026-12-16', titel: 'Den første skill, som andre har lavet: stofdata med CoolProp, testet i 48 kørsler med og uden skill og vist som grafer', href: '/skills/', en: { titel: 'The first skill made by someone else: fluid properties with CoolProp, tested in 48 runs with and without the skill and shown as graphs' } },
   { dato: '2026-12-16', titel: 'Den første vagt: regnevagten sender Claudes svar tilbage, når et resultat ikke kan regnes efter', href: '/skills/', en: { titel: "The first guard: the calculation guard sends Claude's answer back when a result cannot be checked" } },

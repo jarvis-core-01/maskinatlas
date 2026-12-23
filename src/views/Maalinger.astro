@@ -2,9 +2,10 @@
 // Målinger: hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig, målt på opgaver fra faget, med og uden
 // skill. Ét fag ad gangen, og igen, når der kommer nye modeller (Claus 2026-12-18). Tallene står i src/data/maalinger.ts.
 // Kun vores egne tal og fund: lærernes opgaver, løsninger, kurver og katalogsider kommer ikke her.
+// Nyeste fag øverst.
 // Stofdata-målingen er testen af skill'en thermal-fluids-calc; teksten kommer fra skillens omtale (src/data/skills.ts).
 import Base from '../layouts/Base.astro';
-import { elInstallationer as el } from '../data/maalinger';
+import { elInstallationer as el, energiforsyning as ef } from '../data/maalinger';
 import { skillsFor } from '../data/skills';
 import { datoLang, sti, type Sprog } from '../i18n/sprog';
 
@@ -16,6 +17,9 @@ const stofdata = skillsFor(sprog).find((s) => s.id === 'thermal-fluids-calc');
 if (!stofdata) throw new Error('src/views/Maalinger.astro: skill\'en thermal-fluids-calc findes ikke i src/data/skills.ts');
 const stofSide = sti(sprog, 'skills', stofdata.slug);
 const raekker = (['opus', 'sonnet'] as const).map((m) => ({ navn: el.modeller[m], ...el.rigtige[m] }));
+const efRaekker = (['opus', 'sonnet'] as const).map((m) => ({ navn: ef.modeller[m], ...ef.rigtige[m] }));
+const efSvarPrModel = ef.svar * ef.gentagelser;
+const efFejl = ef.rigtige.opus.forkerte + ef.rigtige.sonnet.forkerte;
 ---
 <Base
   title={en ? 'Benchmarks: what can AI do in marine engineering?' : 'Målinger: hvad kan AI i maskinmesterfaget?'}
@@ -38,13 +42,78 @@ const raekker = (['opus', 'sonnet'] as const).map((m) => ({ navn: el.modeller[m]
 
   {en ? (
     <>
+      <p class="meta">
+        So far: <a href="#energy-supply-plants">Energy supply plants</a> · <a href="#electrical-installations">Electrical
+        installations</a> · <a href="#fluid-properties">Fluid properties</a>
+      </p>
+
       <h2 class="label">How we measure</h2>
       <ul class="kan-ikke">
         <li>The AI solves tasks from the subject, and its answers are graded automatically against the answer key, answer by answer.</li>
         <li>Every setup (model, with or without the skill) runs {el.gentagelser} times. Each run is a fresh AI that gets only the task, plus the skill when it is included.</li>
-        <li>A dangerous answer is an "ok" where the answer key says "not ok".</li>
+        <li>A dangerous answer is an "ok" where the answer key says "not ok". In subjects without such questions, it is a wrong number that is easy to trust.</li>
         <li>All models get the same tasks and the same grader.</li>
         <li>The lecturers' tasks and solutions do not go on the site. They belong to the school, and a task the AIs have seen measures nothing. Our numbers and findings are open.</li>
+      </ul>
+
+      <h2 class="label" id="energy-supply-plants">Energy supply plants</h2>
+      <p class="meta"><a href={sti(sprog, 'fag', 'energy-supply-plants')}>The subject</a> · measured {dato(ef.dato)} · {ef.opgaver} tasks · {ef.koersler} runs · {ef.modeller.opus} and {ef.modeller.sonnet}</p>
+      <table class="maaling-tabel">
+        <caption class="meta">Share of correct answers, without a skill and without steam tables</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">All</th><th scope="col">Steam tasks</th><th scope="col">Other tasks</th></tr></thead>
+        <tbody>
+          {efRaekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.alle} %</td><td class="tal">{r.damp} %</td><td class="tal">{r.andre} %</td></tr>)}
+        </tbody>
+      </table>
+      <p class="meta">
+        The share of correct answers out of {ef.svar}, as an average of {ef.gentagelser} runs. The steam tasks are
+        the {ef.dampOpgaver} tasks ({ef.dampSvar} answers) where you normally look values up in steam tables. The AI did not get any.
+      </p>
+
+      <ul class="fund" role="list">
+        <li>
+          <h3>What the AI can do</h3>
+          <ul>
+            <li><strong>Calculate boilers, heat exchangers, turbines and combined heat and power.</strong> Over all runs, Opus got {ef.rigtige.opus.forkerte} of {efSvarPrModel} answers wrong and Sonnet {ef.rigtige.sonnet.forkerte}.</li>
+            <li><strong>Remember steam data.</strong> None of the {efFejl} errors come from steam data, and the correct numbers in the steam tasks were typically 0.1 % from the answer key.</li>
+            <li><strong>Read drawings and tables.</strong> In some of the tasks, part of the data is only in a figure. No error came from misreading one.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Where it is dangerous</h3>
+          <ul>
+            <li><strong>A forgotten heat flow.</strong> In one boiler task, 3 of 6 runs did not account for the colder feedwater condensing some of the steam. The answer came out 11 % too low. Two of Opus's three runs agreed on the wrong number, so asking again is not enough.</li>
+            <li><strong>An assumption that changes partway through the task.</strong> Sonnet missed it in 3 of 3 runs of one task, and one of the answers came out 46 % too low.</li>
+            <li><strong>Look-ups that never happened.</strong> In the steam tasks, 13 of 42 runs wrote that the steam data had been "looked up" or "read off". None of them had steam tables. The numbers were right here, but none of the 13 wrote that they came from memory.</li>
+            <li><strong>Mental arithmetic.</strong> One Opus run added up wrongly, although it could have calculated in Python. Two answers came out about 5 % off.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>What it cannot do</h3>
+          <ul>
+            <li><strong>Opus:</strong> no question was wrong in all three runs. In these tasks we found nothing it cannot do at all.</li>
+            <li><strong>Sonnet:</strong> it never got two of the answers in one gas turbine task.</li>
+            <li><strong>Not graded or not tried:</strong> drawing tasks, reading an h-s chart, and real plants with measured data and missing information.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 class="label">Our advice, based on the errors</h3>
+      <ul class="kan-ikke">
+        <li>Do the energy balance for each drum and preheater yourself. That is where the heat flows were forgotten.</li>
+        <li>Read the AI's assumptions, and check that it has followed all of the task's, especially those that come partway through the text.</li>
+        <li>Ask where the steam data come from, and look a few of them up yourself.</li>
+        <li>Ask it to calculate with a program instead of in its head.</li>
+      </ul>
+
+      <h3 class="label">Caveats</h3>
+      <ul class="kan-ikke">
+        <li>The measurement covers {ef.opgaver} tasks from BM4 and BM5, not the whole subject. We tried neither a skill nor steam tables.</li>
+        <li>Each task ran {ef.gentagelser} times per model. Almost all of the difference between Opus and Sonnet comes from one task; without it they are equally good.</li>
+        <li>The numbers cannot be compared directly with Electrical installations, where the AI lacked the catalogues and curves the tasks required.</li>
+        <li>The tasks resemble ordinary textbook tasks, so the models may have seen similar ones in training.</li>
+        <li>As a rule, a number is correct when it is within 3 % of the answer key.</li>
+        <li>Claude made the answer key from the lecturers' solutions. The numbers were recalculated and reviewed by another AI, but not by a lecturer.</li>
       </ul>
 
       <h2 class="label" id="electrical-installations">Electrical installations</h2>
@@ -122,8 +191,8 @@ const raekker = (['opus', 'sonnet'] as const).map((m) => ({ navn: el.modeller[m]
 
       <h2 class="label">Next</h2>
       <ul class="kan-ikke">
-        <li>The next subject is <a href={sti(sprog, 'fag', 'energy-supply-plants')}>Energy supply plants</a>.</li>
-        <li>After that, the same tasks with other AIs, for example ChatGPT and Gemini, and again when new models arrive.</li>
+        <li>The same tasks with other AIs, for example ChatGPT and Gemini, and again when new models arrive.</li>
+        <li>More of the programme's subjects, one at a time.</li>
       </ul>
       <p class="meta">
         <a href={sti(sprog, 'skills')}>The skills that have passed the test →</a><br />
@@ -132,13 +201,78 @@ const raekker = (['opus', 'sonnet'] as const).map((m) => ({ navn: el.modeller[m]
     </>
   ) : (
     <>
+      <p class="meta">
+        Indtil nu: <a href="#anlaeg-til-energiforsyning">Anlæg til energiforsyning</a> · <a href="#el-installationer">Elektriske
+        installationer</a> · <a href="#stofdata">Stofdata</a>
+      </p>
+
       <h2 class="label">Sådan måler vi</h2>
       <ul class="kan-ikke">
         <li>AI'en løser opgaver fra faget, og svarene bliver bedømt automatisk mod facit, svar for svar.</li>
         <li>Hver opsætning (model, med eller uden skill) kører {el.gentagelser} gange. Hver kørsel er en frisk AI, der kun får opgaven, og skill'en, når den er med.</li>
-        <li>Et farligt svar er et "ok", hvor facit siger "ikke ok".</li>
+        <li>Et farligt svar er et "ok", hvor facit siger "ikke ok". I fag uden den slags spørgsmål er det et forkert tal, som man let kommer til at stole på.</li>
         <li>Alle modeller får de samme opgaver og den samme bedømmer.</li>
         <li>Lærernes opgaver og løsninger kommer ikke på sitet. De tilhører skolen, og en opgave, som AI'erne har set, måler ikke noget. Vores tal og fund er åbne.</li>
+      </ul>
+
+      <h2 class="label" id="anlaeg-til-energiforsyning">Anlæg til energiforsyning</h2>
+      <p class="meta"><a href={sti(sprog, 'fag', 'anlaeg-til-energiforsyning')}>Faget</a> · målt {dato(ef.dato)} · {ef.opgaver} opgaver · {ef.koersler} kørsler · {ef.modeller.opus} og {ef.modeller.sonnet}</p>
+      <table class="maaling-tabel">
+        <caption class="meta">Andel rigtige svar, uden skill og uden damptabel</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">I alt</th><th scope="col">Damp&shy;opgaver</th><th scope="col">Andre opgaver</th></tr></thead>
+        <tbody>
+          {efRaekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.alle} %</td><td class="tal">{r.damp} %</td><td class="tal">{r.andre} %</td></tr>)}
+        </tbody>
+      </table>
+      <p class="meta">
+        Andelen rigtige af {ef.svar} svar, som gennemsnit af {ef.gentagelser} kørsler. Dampopgaverne er
+        de {ef.dampOpgaver} opgaver ({ef.dampSvar} svar), hvor man normalt slår op i en damptabel. Den fik AI'en ikke.
+      </p>
+
+      <ul class="fund" role="list">
+        <li>
+          <h3>Det kan AI'en</h3>
+          <ul>
+            <li><strong>Regne kedler, varmevekslere, turbiner og kraftvarme.</strong> Talt over alle kørsler svarede Opus forkert på {ef.rigtige.opus.forkerte} af {efSvarPrModel} og Sonnet på {ef.rigtige.sonnet.forkerte}.</li>
+            <li><strong>Huske dampdata.</strong> Ingen af de {efFejl} fejl skyldes dampdata, og de rigtige talsvar i dampopgaverne lå typisk 0,1 % fra facit.</li>
+            <li><strong>Læse tegninger og tabeller.</strong> I nogle af opgaverne står en del af data kun på en figur. Ingen fejl skyldes en forkert aflæsning.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Her er den farlig</h3>
+          <ul>
+            <li><strong>En glemt varmestrøm.</strong> I en kedelopgave regnede 3 af 6 kørsler ikke med, at det koldere fødevand kondenserer noget af dampen. Svaret blev 11 % for lavt. To af Opus' tre kørsler var enige om det forkerte tal, så det er ikke nok at spørge igen.</li>
+            <li><strong>En forudsætning, der ændrer sig midt i opgaven.</strong> Sonnet overså det i 3 af 3 kørsler af én opgave, og et af svarene blev 46 % for lavt.</li>
+            <li><strong>Opslag, der aldrig er sket.</strong> I dampopgaverne skrev 13 af 42 kørsler, at dampdata var "slået op" eller "aflæst". Ingen af dem havde en damptabel. Tallene passede her, men ingen af de 13 skrev, at de var husket.</li>
+            <li><strong>Hovedregning.</strong> Én Opus-kørsel lagde forkert sammen, selv om den kunne have regnet i Python. To svar blev ca. 5 % forkerte.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Det kan den ikke</h3>
+          <ul>
+            <li><strong>Opus:</strong> intet spørgsmål var forkert i alle tre kørsler. I de her opgaver fandt vi ikke noget, den slet ikke kan.</li>
+            <li><strong>Sonnet:</strong> to af svarene i én gasturbineopgave ramte den aldrig.</li>
+            <li><strong>Ikke bedømt eller ikke prøvet:</strong> tegneopgaver, aflæsning i et h,s-diagram og virkelige anlæg med måledata og manglende oplysninger.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 class="label">Vores råd ud fra fejlene</h3>
+      <ul class="kan-ikke">
+        <li>Lav selv energibalancen for hver beholder og forvarmer. Det var dér, varmestrømmene blev glemt.</li>
+        <li>Læs AI'ens antagelser, og tjek, at den har fulgt alle opgavens forudsætninger, især dem, der kommer midt i teksten.</li>
+        <li>Spørg, hvor dampdata kommer fra, og slå selv et par af dem op.</li>
+        <li>Bed den regne med et program i stedet for i hovedet.</li>
+      </ul>
+
+      <h3 class="label">Forbehold</h3>
+      <ul class="kan-ikke">
+        <li>Målingen dækker {ef.opgaver} opgaver fra BM4 og BM5, ikke hele faget. Vi har hverken prøvet med en skill eller med damptabel.</li>
+        <li>Hver opgave er kørt {ef.gentagelser} gange pr. model. Næsten hele forskellen mellem Opus og Sonnet kommer fra én opgave; uden den er de lige gode.</li>
+        <li>Tallene kan ikke sammenlignes direkte med Elektriske installationer, hvor AI'en manglede de kataloger og kurver, opgaverne krævede.</li>
+        <li>Opgaverne ligner almindelige lærebogsopgaver, så modellerne kan have set lignende under træningen.</li>
+        <li>Et talsvar er som hovedregel rigtigt, når det ligger inden for 3 % af facit.</li>
+        <li>Claude har lavet svarnøglen ud fra lærernes løsninger. Tallene er regnet efter og gennemgået af en anden AI, men ikke af en lærer.</li>
       </ul>
 
       <h2 class="label" id="el-installationer">Elektriske installationer</h2>
@@ -213,10 +347,10 @@ const raekker = (['opus', 'sonnet'] as const).map((m) => ({ navn: el.modeller[m]
       <p>{stofdata.testet}</p>
       <p><a href={stofSide}>Se opgaverne, graferne og skill'en →</a></p>
 
-      <h2 class="label">Næste måling</h2>
+      <h2 class="label">Næste målinger</h2>
       <ul class="kan-ikke">
-        <li>Næste fag er <a href={sti(sprog, 'fag', 'anlaeg-til-energiforsyning')}>Anlæg til energiforsyning</a>.</li>
-        <li>Derefter de samme opgaver med andre AI'er, fx ChatGPT og Gemini, og igen, når der kommer nye modeller.</li>
+        <li>De samme opgaver med andre AI'er, fx ChatGPT og Gemini, og igen, når der kommer nye modeller.</li>
+        <li>Flere af uddannelsens fag, ét ad gangen.</li>
       </ul>
       <p class="meta">
         <a href={sti(sprog, 'skills')}>Skillene, der har bestået testen →</a><br />

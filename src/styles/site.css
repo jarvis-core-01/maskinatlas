@@ -910,7 +910,7 @@ body.app.skriver { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .maaling-tabel { max-width: 34rem; margin: .5rem 0 .4rem; }
 .maaling-tabel caption { text-align: left; caption-side: top; margin-bottom: .3rem; }
 .maaling-tabel th[scope='row'] { color: var(--heading); font-size: .95rem; letter-spacing: 0; text-transform: none; }
-.maaling-tabel .tal { font: 800 1.5rem/1.1 var(--font-display); font-variant-numeric: lining-nums; color: var(--heading); }
+.maaling-tabel .tal { font: 800 1.5rem/1.1 var(--font-display); white-space: nowrap; font-variant-numeric: lining-nums; color: var(--heading); }
 .fund { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: .9rem; }
 .fund > li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; }
 .fund h3 { margin: 0 0 .5rem; font-size: 1.08rem; color: var(--heading); }
