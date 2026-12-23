@@ -49,5 +49,32 @@ export const energiforsyning: FagMaaling<{ alle: number; damp: number; andre: nu
   rigtige: { opus: { alle: 98, damp: 99, andre: 98, forkerte: 4 }, sonnet: { alle: 95, damp: 98, andre: 90, forkerte: 11 } },
 };
 
-/** Antal målinger på siden: de to fag og stofdata (skill'en thermal-fluids-calc). */
-export const antalMaalinger = 3;
+// Elektroteknik på BM4 (fagene Elektriske beregninger og Elektriske maskiner): 31 eksamensopgaver, målingen 2026-12-23.
+// Uden skill: løserne fik opgaven og dens figur, klippet ud og forstørret. `trefaset` er de 61 svar i de 8 trefasede
+// opgaver, og `andre` de 147 svar i de 23 andre. Tegningerne er ikke bedømt.
+export const elektroteknik: FagMaaling<{
+  alle: number;
+  trefaset: number;
+  andre: number;
+  forkerte: number;
+  /** Svar på de ubedømte spørgsmål (tegninger og begrundelser), og hvor mange af dem der havde en klar fejl. */
+  ubedoemte: number;
+  ubedoemteFejl: number;
+}> & { trefasedeOpgaver: number; trefasedeSvar: number } = {
+  dato: '2026-12-23',
+  opgaver: 31,
+  trefasedeOpgaver: 8,
+  svar: 208,
+  trefasedeSvar: 61,
+  koersler: 186,
+  gentagelser: 3,
+  modeller: { opus: 'Claude Opus 5.5', sonnet: 'Claude Sonnet 5.5' },
+  // forkerte: af alle svar i de tre gentagelser, 3 × 208 = 624. Sonnets 11 er 9 trefasede og 2 i jævnstrøm.
+  rigtige: {
+    opus: { alle: 100, trefaset: 100, andre: 100, forkerte: 0, ubedoemte: 71, ubedoemteFejl: 3 },
+    sonnet: { alle: 98, trefaset: 95, andre: 99.5, forkerte: 11, ubedoemte: 64, ubedoemteFejl: 12 },
+  },
+};
+
+/** Antal målinger på siden: de tre fag og stofdata (skill'en thermal-fluids-calc). */
+export const antalMaalinger = 4;
