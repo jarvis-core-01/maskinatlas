@@ -82,7 +82,7 @@ const efFejl = ef.rigtige.opus.forkerte + ef.rigtige.sonnet.forkerte;
         <li>
           <h3>Where it is dangerous</h3>
           <ul>
-            <li><strong>A forgotten heat flow.</strong> In one boiler task, 3 of 6 runs did not account for the colder feedwater condensing some of the steam. The answer came out 11 % too low. Two of Opus's three runs agreed on the wrong number, so asking again is not enough.</li>
+            <li><strong>A forgotten heat flow.</strong> In one task, 3 of 6 runs left a heat flow out of the energy balance, and the answer came out 11 % too low. Two of Opus's three runs agreed on the wrong number, so asking again is not enough.</li>
             <li><strong>An assumption that changes partway through the task.</strong> Sonnet missed it in 3 of 3 runs of one task, and one of the answers came out 46 % too low.</li>
             <li><strong>Look-ups that never happened.</strong> In the steam tasks, 13 of 42 runs wrote that the steam data had been "looked up" or "read off". None of them had steam tables. The numbers were right here, but none of the 13 wrote that they came from memory.</li>
             <li><strong>Mental arithmetic.</strong> One Opus run added up wrongly, although it could have calculated in Python. Two answers came out about 5 % off.</li>
@@ -100,7 +100,7 @@ const efFejl = ef.rigtige.opus.forkerte + ef.rigtige.sonnet.forkerte;
 
       <h3 class="label">Our advice, based on the errors</h3>
       <ul class="kan-ikke">
-        <li>Do the energy balance for each drum and preheater yourself. That is where the heat flows were forgotten.</li>
+        <li>Do the energy balance for each part of the plant yourself, and check that every heat flow is included.</li>
         <li>Read the AI's assumptions, and check that it has followed all of the task's, especially those that come partway through the text.</li>
         <li>Ask where the steam data come from, and look a few of them up yourself.</li>
         <li>Ask it to calculate with a program instead of in its head.</li>
@@ -241,7 +241,7 @@ const efFejl = ef.rigtige.opus.forkerte + ef.rigtige.sonnet.forkerte;
         <li>
           <h3>Her er den farlig</h3>
           <ul>
-            <li><strong>En glemt varmestrøm.</strong> I en kedelopgave regnede 3 af 6 kørsler ikke med, at det koldere fødevand kondenserer noget af dampen. Svaret blev 11 % for lavt. To af Opus' tre kørsler var enige om det forkerte tal, så det er ikke nok at spørge igen.</li>
+            <li><strong>En glemt varmestrøm.</strong> I én opgave manglede der en varmestrøm i energibalancen i 3 af 6 kørsler, og svaret blev 11 % for lavt. To af Opus' tre kørsler var enige om det forkerte tal, så det er ikke nok at spørge igen.</li>
             <li><strong>En forudsætning, der ændrer sig midt i opgaven.</strong> Sonnet overså det i 3 af 3 kørsler af én opgave, og et af svarene blev 46 % for lavt.</li>
             <li><strong>Opslag, der aldrig er sket.</strong> I dampopgaverne skrev 13 af 42 kørsler, at dampdata var "slået op" eller "aflæst". Ingen af dem havde en damptabel. Tallene passede her, men ingen af de 13 skrev, at de var husket.</li>
             <li><strong>Hovedregning.</strong> Én Opus-kørsel lagde forkert sammen, selv om den kunne have regnet i Python. To svar blev ca. 5 % forkerte.</li>
@@ -259,7 +259,7 @@ const efFejl = ef.rigtige.opus.forkerte + ef.rigtige.sonnet.forkerte;
 
       <h3 class="label">Vores råd ud fra fejlene</h3>
       <ul class="kan-ikke">
-        <li>Lav selv energibalancen for hver beholder og forvarmer. Det var dér, varmestrømmene blev glemt.</li>
+        <li>Lav selv energibalancen for hver del af anlægget, og tjek, at alle varmestrømme er med.</li>
         <li>Læs AI'ens antagelser, og tjek, at den har fulgt alle opgavens forudsætninger, især dem, der kommer midt i teksten.</li>
         <li>Spørg, hvor dampdata kommer fra, og slå selv et par af dem op.</li>
         <li>Bed den regne med et program i stedet for i hovedet.</li>
