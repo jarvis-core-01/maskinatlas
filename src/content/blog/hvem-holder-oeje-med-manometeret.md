@@ -17,8 +17,8 @@ den 22. december: [én om kontrol og overvågning](https://metr.org/blog/2026-12
 [én om modellernes adfærd](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/). De er på engelsk, men læs
 dem hellere selv end at nøjes med opslagene om dem, også mit.
 
-- **Omfanget:** I en uge i november var der i gennemsnit omkring 50.000 agentteams i gang hver eneste time. Og det er
-  kun i den del af systemet, METR havde adgang til.
+- **Omfanget:** METR har talt, hvor mange agentteams der var aktive i løbet af en given time, og det var omkring 50.000
+  i gennemsnit i en uge i november. Og det er kun i den del af systemet, METR havde adgang til.
 - **Kommunikationen:** Agenterne skriver sammen på en intern opslagstavle. Det bliver til flere millioner beskeder om
   dagen, i samme størrelsesorden som antallet af daglige kommentarer på Reddit. Mennesker kan læse med, men gør det
   meget sjældent. Det tog en METR-forsker omkring 15 minutter at forstå hver af de fem beskeder, de prøvede

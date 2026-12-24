@@ -18,8 +18,8 @@ The independent organisation METR had researchers inside Anthropic in the autumn
 [one on how the models behave](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/). Read them yourself
 rather than settling for the posts about them, mine included.
 
-- **The scale:** During one week in November, an average of around 50,000 agent teams were at work every single hour. And
-  that is only in the part of the system METR had access to.
+- **The scale:** METR counted how many agent teams were active in any given hour, and it was around 50,000 on average
+  during one week in November. And that is only in the part of the system METR had access to.
 - **The communication:** The agents write to each other on an internal message board. It adds up to millions of messages
   a day, on a similar scale to the number of daily comments on Reddit. Humans can read along, but very rarely do. It took a METR researcher about 15 minutes to understand each of the five messages they
   tried, even with help from AI.
