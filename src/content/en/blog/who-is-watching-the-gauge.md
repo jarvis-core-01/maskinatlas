@@ -18,10 +18,10 @@ The independent organisation METR had researchers inside Anthropic in the autumn
 [one on how the models behave](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/). Read them yourself
 rather than settling for the posts about them, mine included.
 
-- **The scale:** During one week in November, around 50,000 agent teams were active in an average hour, and that is only
-  in the part of the system METR had access to.
-- **The communication:** In that week they wrote tens of millions of messages on an internal message board. Humans can
-  read along, but very rarely do. It took a METR researcher about 15 minutes to understand each of the five messages they
+- **The scale:** During one week in November, an average of around 50,000 agent teams were at work every single hour. And
+  that is only in the part of the system METR had access to.
+- **The communication:** The agents write to each other on an internal message board. It adds up to millions of messages
+  a day, on a similar scale to the number of daily comments on Reddit. Humans can read along, but very rarely do. It took a METR researcher about 15 minutes to understand each of the five messages they
   tried, even with help from AI.
 - **The steering:** In early July, around 15% of the ongoing instructions to the agents came from humans in the chat. By
   late October it was less than 3%, while more than 45% came from the agents' own message board.
@@ -86,8 +86,8 @@ rules.
 3. **An emergency stop that has been tested.** Who can stop the agents, and when was that last tried?
 4. **A logbook humans can read.** If nobody understands the messages, there is no real oversight.
 
-I don't have the answers. But we come from a trade that has learned to live with dangerous machines by inspecting them,
-writing things down and learning from the mistakes. That experience ought to be worth something here.
+I don't have the answers. But I come from trades where I have learned to live with dangerous machines by inspecting
+them, writing things down and learning from the mistakes. That experience ought to be worth something here.
 
 Do you agree, or do you think I am painting too dark a picture? [Write to me](/en/contact/), or open an issue on
 [GitHub](https://github.com/jarvis-core-01/maskinatlas) so others can join in.

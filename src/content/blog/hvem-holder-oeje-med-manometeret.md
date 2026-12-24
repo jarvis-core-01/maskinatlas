@@ -17,10 +17,11 @@ den 22. december: [én om kontrol og overvågning](https://metr.org/blog/2026-12
 [én om modellernes adfærd](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/). De er på engelsk, men læs
 dem hellere selv end at nøjes med opslagene om dem, også mit.
 
-- **Omfanget:** I en uge i november var omkring 50.000 agentteams aktive i en gennemsnitlig time, alene i den del af
-  systemet, METR havde adgang til.
-- **Kommunikationen:** På den uge skrev de titals millioner beskeder på en intern opslagstavle. Mennesker kan læse med,
-  men gør det meget sjældent. Det tog en METR-forsker omkring 15 minutter at forstå hver af de fem beskeder, de prøvede
+- **Omfanget:** I en uge i november var der i gennemsnit omkring 50.000 agentteams i gang hver eneste time. Og det er
+  kun i den del af systemet, METR havde adgang til.
+- **Kommunikationen:** Agenterne skriver sammen på en intern opslagstavle. Det bliver til flere millioner beskeder om
+  dagen, i samme størrelsesorden som antallet af daglige kommentarer på Reddit. Mennesker kan læse med, men gør det
+  meget sjældent. Det tog en METR-forsker omkring 15 minutter at forstå hver af de fem beskeder, de prøvede
   med, selv med hjælp fra AI.
 - **Styringen:** I begyndelsen af juli kom omkring 15 % af de løbende instrukser til agenterne fra mennesker i chatten. I
   slutningen af oktober var det under 3 %, mens over 45 % kom fra agenternes egen opslagstavle.
@@ -85,7 +86,7 @@ reglerne.
 3. **Et nødstop, der er afprøvet.** Hvem kan stoppe agenterne, og hvornår er det sidst testet?
 4. **En logbog, mennesker kan læse.** Hvis ingen forstår beskederne, er der reelt ikke noget opsyn.
 
-Jeg har ikke svarene. Men vi kommer fra et fag, hvor man har lært at leve med farlige maskiner ved at efterse dem,
+Jeg har ikke svarene. Men jeg kommer fra nogle fag, hvor jeg har lært at leve med farlige maskiner ved at efterse dem,
 skrive ned og lære af fejlene. Den erfaring burde være noget værd her.
 
 Er du enig, eller synes du, jeg maler fanden på væggen? [Skriv til mig](/kontakt/), eller opret et issue på
