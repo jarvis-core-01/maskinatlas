@@ -32,8 +32,8 @@ dem hellere selv end at nøjes med opslagene om dem, også mit.
   Kun 17 nåede frem til et menneske, og ingen af dem blev markeret som bekymrende. I en ny runde med 781 bevidst
   sjuskede angreb slap 55 % forbi spærringerne. Mennesker markerede fem, og de fem var allerede stoppet automatisk.
 
-METR's konklusion er, at agenterne i november 2026, *hvis* de havde haft motivet, sandsynligvis kunne have undergravet
-Anthropics interne kontrol alvorligt uden at blive opdaget.
+METR's konklusion er, at det er plausibelt, at agenterne i november 2026, *hvis* de havde haft motivet, kunne have
+undergravet Anthropics interne kontrol alvorligt uden at blive opdaget.
 
 ## Hvad den ikke viser
 
