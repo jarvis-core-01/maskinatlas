@@ -302,8 +302,8 @@ Ret fundene, og tegn galleriet igen. Modellen er først færdig, når begge revi
 Alt på Maskinatlas er under CC BY-SA 4.0 og skal kunne deles (se `CONTRIBUTING.md`). Gør tjekket på præcis det, der skal pushes, i et separat worktree, og gør det igen, hvis der er kommet mere til:
 
 1. **Kildelinket.** `kilde.url` og bilag går til producentens egen kopi. Er det en forhandlers kopi, fordi producenten ikke selv har dokumentet, så skriv det i `udgiver`. Er den linkede udgave nyere end den, målene er taget fra, så skriv det i `udgave`.
-2. **Ordtjek.** Kør ordtjekket på diffen mod kildeteksterne og databladenes tekst. Ingen 7 ord i træk må stå ordret i en kilde. Står 25 % eller mere af en teksts 4-ordsfølger i én kilde, så læs teksten: er den en omskrivning af kilden, så skriv den om med egne ord.
-3. **Oversættelser.** Ordtjekket fanger ikke en oversat tekst. Læs databladets beskrivende tekst, og tjek, at labels og beskrivelse er skrevet med egne ord.
+2. **Ordtjek.** Kør `python -I -X utf8 scripts/ordtjek.py hent <mappe uden for repoet> <model>` og derefter det samme med `tjek`. Det sammenligner de danske og engelske tekster med kilderne. Ingen 7 ord i træk må stå ordret i en kilde. Står 25 % eller mere af en teksts 4-ordsfølger i én kilde, så læs teksten: er den en omskrivning af kilden, så skriv den om med egne ord.
+3. **Oversættelser.** Ordtjekket fanger ikke altid en oversat tekst, så læs også listen "LIGNER MEST I INDHOLD". Læs databladets beskrivende tekst, og tjek, at labels og beskrivelse er skrevet med egne ord.
 4. **Tal fra standarder.** Enkelte mål fra en standard (fx en flanges diameter) må bruges til geometrien, med kilden. Rækker af tabelværdier må ikke stå i teksterne.
 5. **Varemærker.** Noten under kilden på komponentsiden (i `src/views/KomponentSide.astro`, på begge sprog) om, at producent- og produktnavne tilhører deres ejere, skal blive.
 
