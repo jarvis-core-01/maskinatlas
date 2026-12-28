@@ -25,7 +25,7 @@ KABEL = {"S": "tværsnit i mm²", "mat": '"Cu" eller "Al"', "l": "længde i m", 
 STRAEK = {"navn": "navn", "metode": 'nummer fra A.52.3 eller et ord: "stige", "bakke", "væg", "loft", "rør i mur", "jord" …', "ref": 'eller referencemetoden direkte: "C", "E", "B2" …',
           "temp": "omgivelsens temperatur, °C (luft 30, jord 20)", "samlet": "antal kredse, der ligger sammen, inkl. din egen", "andre_S": "de andre kablers tværsnit, fx [10, 16]",
           "under30": "antal af dem, der er højst 30 % belastet", "bakker": "antal bakker over hinanden", "afstand": 'i jord: "berørende", "1 De", "0,125 m", "0,25 m", "0,5 m"',
-          "rho": "jordens termiske modstand, K·m/W (2,5)", "jord70": "true: PEX i jord regnes for 70 °C", "k_iso": "faktor for termisk isolering", "ks": "k_s, du selv har slået op",
+          "rho": "jordens termiske modstand, K·m/W (2,5)", "jord70": "false: PEX i jord regnes for 90 °C som i ældre løsninger (ellers 70 °C)", "k_iso": "faktor for termisk isolering", "ks": "k_s, du selv har slået op",
           "kt": "k_t, du selv har slået op", "ktm": "k_tm, du selv har slået op", "Iz_tabel": 'aflæste strømværdier, fx {"16": 76, "25": 96}'}
 FAELLES = {"Un": "spænding mellem faserne (400)", "c_maks": "1,1", "c_min": "0,9", "r_varm": "faktor på r ved kortslutning (1,5)"}
 KRAV = {"gruppe": "true = krav 0,4 s, false = forsyningskreds, 5 s", "stikkontakt": "true: kredsen har stikkontakter", "t_krav": "krævet tid i s, hvis den er givet"}
@@ -57,7 +57,7 @@ FELTER = {
     "udloeser": {"In_relae": "relæets mærkestrøm", "I_start": "startstrøm", "I_inrush": "indkoblingsspids", "IB": "belastning (bruges, hvis starten er ukendt)", "Ik_min": "mindste kortslutningsstrøm i A", "trin": "trin (0,5)", "maks": "største trin (10)", "tolerance": "0,2"},
     "fald": {"Un": "400", "enfaset": "true for enfaset", "I": "strøm", "cos": "cos φ", "laster": [LAST], "r_drift": "faktor på r (1,25)", "maks": "grænse i %", "foer_pct": "fald før kablet i %", **{k: v for k, v in KABEL.items() if not k.startswith("pe")}},
     "motorstart": {"Un": "400", "I_start": "startstrøm", "cos_start": "0,3", "I_oevrig": "øvrig last", "cos_oevrig": "0,9", "Ik3_kA": "kortslutningsstrøm i forsyningspunktet", **VINKEL, "c_maks": "1,1", "r_drift": "1", "foede": KABEL, "motorkabel": KABEL, "maks": "grænse i %"},
-    "kompensering": {"Un": "400", "P_kW": "effekt", "S_kVA": "eller tilsyneladende effekt", "I": "eller strøm", "cos1": "før", "cos2": "efter"},
+    "kompensering": {"Un": "400", "P_kW": "effekt", "S_kVA": "eller tilsyneladende effekt", "I": "eller strøm", "cos1": "før", "cos2": "efter", "batteri_kvar": "størrelsen på ét batteri; så findes antallet"},
     "tab": {"IB": "strøm", "Iz": "kablets rettede strømværdi", "S": "tværsnit", "mat": "metal", "flex": "true", "l": "m", "n": "parallelle", "r": "Ω/km", "timer": "driftstimer", "t_ref": "30", "t_maks": "90", "rk": "eller fast faktor på r"},
     "stoedstroem": {"Ik3_kA": "kortslutningsstrøm", **VINKEL, "Ipk_kA": "tavlens mærkestødstrøm", "cutoff_kA": "spidsstrøm efter begrænsning", "t": "tid i s for varmevirkningen"},
     "nul": {"I": "[L1, L2, L3] i A", "cos": "[…]", "kapacitiv": "[…]", "h3_pct": "3. harmoniske i %"},

@@ -471,13 +471,6 @@ def kabel(o, ud):
     S = float(S)
     if len(valg) > 1:
         ud(f"Største tværsnit bestemmer: {kom(S)} mm²")
-    andre = [x for q in o.get("straekninger", []) for x in q.get("andre_S", [])]
-    if andre:                                        # samlet fremføring gælder kabler af nogenlunde samme størrelse
-        t = D.TVAERSNIT
-        mindst = t[max(0, t.index(max(andre)) - 2)]
-        if S < mindst:
-            ud(f"Kablerne i gruppen skal ligge inden for tre nabotværsnit, for at k_s gælder. Med {kom(max(andre))} mm² i gruppen er det mindste {kom(mindst)} mm²" + ("" if S_v else f" → {kom(mindst)} mm²"))
-            S = S if S_v else float(mindst)
     res["S"] = S
     # PE-leder
     pe_S, pe_mat = o.get("pe_S"), o.get("pe_mat", mat)
@@ -554,7 +547,7 @@ def _straekning(o, ud, s, q, i_dim, iso, mat, bel, kh, n, bes, S_v):
         return k_t, fak, i_dim * (n if bes.get("pr_kabel") else 1) / (fak * n)
 
     koel = jord and iso == "XLPE"
-    iso_t = "PVC" if koel and s.get("jord70") else iso
+    iso_t = "PVC" if koel and s.get("jord70", True) else iso
     k_t, fak, iz_min = krav(iso_t)
     try:
         raek, tab = D.iz_raekke(ref, iso_t, bel, mat, s.get("Iz_tabel"))
@@ -578,6 +571,16 @@ def _straekning(o, ud, s, q, i_dim, iso, mat, bel, kh, n, bes, S_v):
         v = (S_v, iz)
     else:
         v = vaelg(raek, iz_min)
+        if v and s.get("andre_S") and antal > 1 and not jord:
+            t = D.TVAERSNIT                          # faktorerne gælder for kabler inden for tre nabotværsnit (B.52.5.1)
+            nr = [t.index(x) for x in (*s["andre_S"], v[0])]
+            f = 1 / math.sqrt(antal)
+            if max(nr) - min(nr) > 2 and f < k_s:
+                ud(f"  Kablerne i gruppen spænder over mere end tre nabotværsnit ({kom(t[min(nr)])}-{kom(t[max(nr)])} mm²). Så gælder k_s ikke, og der regnes med F = 1/√n = 1/√{antal} = {kom(f)} (B.52.5.1)")
+                k_s = f
+                k_t, fak, iz_min = krav(iso_t)
+                ud(f"  I_z,min = {kom(iz_min, 4)} A pr. kabel")
+                v = vaelg(raek, iz_min)
         if not v:
             raise ValueError(f"intet tværsnit i {tab} klarer {kom(iz_min)} A; prøv n = {n + 1} parallelle kabler")
         ud(f"  → {kom(v[0])} mm² {mat} med I_z = {kom(v[1])} A, i alt {kom(v[1] * fak * n, 4)} A her")
@@ -593,7 +596,9 @@ def _straekning(o, ud, s, q, i_dim, iso, mat, bel, kh, n, bes, S_v):
             v7 = vaelg(r7, i7)
             ud(f"    Med tabellen for {'70' if iso_t == 'XLPE' else '90'} °C: {kom(v7[0]) + ' mm²' if v7 else 'intet tværsnit er stort nok'}")
         if iso_t == "XLPE":
-            ud("    Standarden nævner 70 °C som en måde at undgå, at jorden tørrer ud omkring et PEX-kabel (note til B.52.6.1). Vælg den med \"jord70\": true.")
+            ud("    Nyere løsninger regner PEX i jord for 70 °C, så jorden ikke tørrer ud (note 2 til B.52.6.1 d).")
+        else:
+            ud("    PEX i jord er her regnet for 70 °C, så jorden ikke tørrer ud (note 2 til B.52.6.1 d). Ældre løsninger bruger 90 °C-tabellen; vælg den med \"jord70\": false.")
     return v[0], v[1], fak
 
 
@@ -1032,6 +1037,11 @@ def kompensering(o, ud):
     i1, i2 = p * 1e3 / (W3 * un * c1), p * 1e3 / (W3 * un * c2)
     ud(f"Q_C = P·(tan φ1 − tan φ2) = {kom(p, 4)}·({kom(math.tan(math.acos(c1)))} − {kom(math.tan(math.acos(c2)))}) = {kom(q, 4)} kvar")
     ud(f"I_C = Q_C/(√3·U_n) = {kom(q * 1e3 / (W3 * un), 4)} A. Strømmen falder fra {kom(i1, 4)} til {kom(i2, 4)} A")
+    if o.get("batteri_kvar"):
+        n = math.ceil(q / o["batteri_kvar"] - 1e-9)
+        i = cmath.rect(i1, -math.acos(c1)) + 1j * n * o["batteri_kvar"] * 1e3 / (W3 * un)
+        ud(f"Batterier à {kom(o['batteri_kvar'])} kvar: {kom(q, 4)}/{kom(o['batteri_kvar'])} → {n} stk. Strømmen efter er {pol(i)} A, cos φ = {kom(math.cos(cmath.phase(i)))}, S = {kom(W3 * un * abs(i) / 1e3, 4)} kVA")
+        return dict(Q=q, I1=i1, I2=abs(i), antal=n)
     cd = q * 1e3 / (3 * un ** 2 * 2 * math.pi * 50)
     ud(f"Kondensator pr. gren: {kom(cd * 1e6)} µF i trekant, {kom(3 * cd * 1e6)} µF i stjerne")
     return dict(Q=q, I1=i1, I2=i2, C_delta=cd)
