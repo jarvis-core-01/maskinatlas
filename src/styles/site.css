@@ -292,6 +292,10 @@ main.wide { max-width: none; padding: 0; display: flex; flex-direction: column; 
 .model-gruppe[hidden], .model-net [hidden], .grupper[hidden] { display: none; }
 @media (max-width: 640px) { .model-soeg + .skjult + .grupper { gap: .35rem; } .model-soeg + .skjult + .grupper a { padding: .2rem .6rem; font-size: .8rem; } }
 @media (max-width: 420px) { .model-net { grid-template-columns: repeat(3, 1fr); gap: .5rem; } .model-titel { padding: .35rem .45rem .45rem; font-size: .78rem; } }
+/* Forsiden: seks modeller i én række, tre og tre på telefonen */
+.model-raekke { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.model-raekke .model-titel { hyphens: auto; }
+@media (min-width: 640px) { .model-raekke { grid-template-columns: repeat(6, 1fr); } .model-raekke .model-titel { font-size: .8rem; } }
 
 /* /projekter/: Atlas øverst med en tegning af opstillingen, og de andre projekter som kort */
 .projekt-stor { margin: 2rem 0; padding: 1.4rem clamp(1.1rem, 4vw, 1.8rem) 1.2rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 14px; scroll-margin-top: 5rem; }
