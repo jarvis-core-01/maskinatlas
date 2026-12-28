@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: udloeser-tolerance
+expected_outcome: |
+  Holder kortslutningsudløseren inden for vinduet med 20 % tolerance og vælger et trin i det.

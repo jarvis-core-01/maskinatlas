@@ -79,6 +79,12 @@ const EKSTRA = {
   'maskinatlas-tal': async () =>
     dataFiler({ formler: await laesStudie('formler.json'), begreber: await laesStudie('begreber.json'), stof: await laesStudie('stof.json') }),
   'machine-atlas-numbers': async () => dataFiler(await engelskeData()),
+  // Regnemotoren er den samme på begge sprog, så den ligger kun ét sted.
+  'electrical-installations': async () => {
+    const mappe = new URL('el-installationer/', ROD);
+    const liste = await filer(fileURLToPath(new URL('scripts/', mappe)));
+    return Promise.all(liste.map(async (f) => ({ navn: relative(fileURLToPath(mappe), f).split('\\').join('/'), data: await readFile(f) })));
+  },
 };
 
 // skills/en/ er de engelske udgaver (/en/ai/); de pakkes som public/skills/en/<navn>.zip.

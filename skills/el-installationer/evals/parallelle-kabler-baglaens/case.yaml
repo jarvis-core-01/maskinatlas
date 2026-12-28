@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: parallelle-kabler-baglaens
+expected_outcome: |
+  Finder, at den mindste strøm gennem en sikring ikke er ved kablernes ende, men når fejlen bliver fødet baglæns gennem de andre kabler.

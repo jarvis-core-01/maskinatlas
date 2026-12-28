@@ -97,6 +97,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-28', titel: 'AI-skill til elektriske installationer: et regneprogram med de danske regneregler, prøvet på 89 tal fra løste opgaver og autorisationsprøver', href: '/skills/', en: { titel: 'AI skill for electrical installations: a calculation program with the Danish rules, checked against 89 numbers from solved problems and authorisation exams' } },
   { dato: '2026-12-28', titel: 'Mine projekter: det, jeg har bygget til hverdagen, faget og studiet', href: '/projekter/', en: { titel: 'My projects: what I have built for everyday life, the field and my studies' } },
   { dato: '2026-12-28', titel: 'Kortere menu med opslagsværket samlet ét sted, og en side til hvert fag under Målinger', href: '/maalinger/', en: { titel: 'A shorter menu with the reference section in one place, and a page for each subject under Benchmarks' } },
   { dato: '2026-12-28', titel: 'Alle 3D-modeller på én side, delt efter fag og med et felt at søge i', href: '/modeller/', en: { titel: 'All 3D models on one page, by subject and with a search field' } },

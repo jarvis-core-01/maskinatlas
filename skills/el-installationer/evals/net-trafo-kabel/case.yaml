@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: net-trafo-kabel
+expected_outcome: |
+  Regner med c = 1,1 og 0,9, varme kabler til den mindste strøm og vinkler på impedanserne, og får 9,4 kA og 4,3 kA i A1 og 0,76 kA ved stikkontakten.

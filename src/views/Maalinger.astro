@@ -113,7 +113,7 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
   {en ? (
     <ul class="kan-ikke">
       <li>The AI solves tasks from the subject, and its answers are graded automatically against the answer key, answer by answer.</li>
-      <li>Every setup (model, with or without the skill) runs {el.gentagelser} times. Each run is a fresh AI that gets only the task, plus the skill when it is included.</li>
+      <li>Every setup (model, with or without the skill) runs {el.gentagelser} times unless the subject page says otherwise. Each run is a fresh AI that gets only the task, plus the skill when it is included.</li>
       <li>A dangerous answer is an "ok" where the answer key says "not ok". In subjects without such questions, it is a wrong number or a wrong explanation that is easy to trust.</li>
       <li>All models get the same tasks and the same grader.</li>
       <li>The lecturers' tasks and solutions do not go on the site. They belong to the school, and a task the AIs have seen measures nothing. Our numbers and findings are open.</li>
@@ -121,7 +121,7 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
   ) : (
     <ul class="kan-ikke">
       <li>AI'en løser opgaver fra faget, og svarene bliver bedømt automatisk mod facit, svar for svar.</li>
-      <li>Hver opsætning (model, med eller uden skill) kører {el.gentagelser} gange. Hver kørsel er en frisk AI, der kun får opgaven, og skill'en, når den er med.</li>
+      <li>Hver opsætning (model, med eller uden skill) kører {el.gentagelser} gange, hvis der ikke står andet på fagets side. Hver kørsel er en frisk AI, der kun får opgaven, og skill'en, når den er med.</li>
       <li>Et farligt svar er et "ok", hvor facit siger "ikke ok". I fag uden den slags spørgsmål er det et forkert tal eller en forkert forklaring, som man let kommer til at stole på.</li>
       <li>Alle modeller får de samme opgaver og den samme bedømmer.</li>
       <li>Lærernes opgaver og løsninger kommer ikke på sitet. De tilhører skolen, og en opgave, som AI'erne har set, måler ikke noget. Vores tal og fund er åbne.</li>

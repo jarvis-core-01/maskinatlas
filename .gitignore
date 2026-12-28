@@ -34,3 +34,9 @@ pnpm-debug.log*
 
 # flyttede filer (intet slettes)
 _archive/
+
+# Egne tabeller, kurver og kataloger til skills/el-installationer (standarder og producenters materiale må ikke deles)
+skills/**/privat/
+
+# Python
+__pycache__/

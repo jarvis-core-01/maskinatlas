@@ -9,8 +9,9 @@ interface Props { sprog: Sprog }
 const { sprog } = Astro.props;
 const en = sprog === 'en';
 const dato = (d: string) => datoLang(sprog).format(new Date(`${d}T12:00:00Z`));
+const ny = el.opus56.nySkill;
 const raekker: { navn: string; uden: number; med?: number }[] = [
-  { navn: el.opus56.navn, uden: el.opus56.uden },
+  { navn: el.opus56.navn, uden: el.opus56.uden, med: ny.offentlig },
   ...(['opus', 'sonnet'] as const).map((m) => ({ navn: el.modeller[m], ...el.rigtige[m] })),
 ];
 ---
@@ -18,11 +19,11 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
   <Fragment slot="meta">
     {en ? (
       <>
-        <p class="meta"><a href={sti(sprog, 'fag', 'electrical-installations')}>See the subject</a> · measured {dato(el.dato)} · {el.opgaver} homework tasks · {el.koersler} runs · {el.modeller.opus} and {el.modeller.sonnet} · {el.opus56.navn} measured {dato(el.opus56.dato)}, {el.opus56.koersler} runs</p>
+        <p class="meta"><a href={sti(sprog, 'fag', 'electrical-installations')}>See the subject</a> · measured {dato(el.dato)} · {el.opgaver} homework tasks · {el.koersler} runs · {el.modeller.opus} and {el.modeller.sonnet} · {el.opus56.navn} measured {dato(el.opus56.dato)}, {el.opus56.koersler} runs, and with the new skill {dato(ny.dato)}, {ny.koersler} runs</p>
       </>
     ) : (
       <>
-        <p class="meta"><a href={sti(sprog, 'fag', 'elektriske-installationer')}>Se faget</a> · målt {dato(el.dato)} · {el.opgaver} hjemmeopgaver · {el.koersler} kørsler · {el.modeller.opus} og {el.modeller.sonnet} · {el.opus56.navn} målt {dato(el.opus56.dato)}, {el.opus56.koersler} kørsler</p>
+        <p class="meta"><a href={sti(sprog, 'fag', 'elektriske-installationer')}>Se faget</a> · målt {dato(el.dato)} · {el.opgaver} hjemmeopgaver · {el.koersler} kørsler · {el.modeller.opus} og {el.modeller.sonnet} · {el.opus56.navn} målt {dato(el.opus56.dato)}, {el.opus56.koersler} kørsler, og med den nye skill {dato(ny.dato)}, {ny.koersler} kørsler</p>
       </>
     )}
   </Fragment>
@@ -39,6 +40,10 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
         <p class="meta">
           The share of correct answers out of {el.svar}, as an average of {el.gentagelser} runs. Answers where you choose a
           product yourself are not counted, because they have more than one right answer.
+        </p>
+        <p class="meta">
+          Opus 5.6 had <a href="/en/ai/electrical-installations/">the new skill</a>, and the 5.5 models an earlier one. With our
+          own tables, curves and catalogues as well, Opus 5.6 got {ny.privat} %, but that was run only once per task.
         </p>
         <p class="meta">
           Corrected {dato(el.rettet)}: the grader misread some numbers, for example "1.5 million" as 1.5. All the runs have
@@ -58,6 +63,10 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
         <p class="meta">
           Andelen rigtige af {el.svar} svar, som gennemsnit af {el.gentagelser} kørsler. Svar, hvor man selv vælger et
           produkt, er ikke talt med, for de har flere rigtige svar.
+        </p>
+        <p class="meta">
+          Opus 5.6 havde <a href="/skills/el-installationer/">den nye skill</a>, og 5.5-modellerne en tidligere. Med vores egne
+          tabeller, kurver og kataloger oveni fik Opus 5.6 {ny.privat} %, men det er kun kørt én gang pr. opgave.
         </p>
         <p class="meta">
           Rettet {dato(el.rettet)}: bedømmeren læste nogle tal forkert, fx "1,5 mio." som 1,5. Alle kørsler er gennemgået
@@ -121,6 +130,39 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
     )}
   </Fragment>
   <Fragment slot="mere">
+    <Fold titel={en ? 'Opus 5.6 with the new skill' : 'Opus 5.6 med den nye skill'} under={en ? `From ${el.opus56.uden} to ${ny.offentlig} %, and to ${ny.privat} % with our own tables and curves` : `Fra ${el.opus56.uden} til ${ny.offentlig} %, og til ${ny.privat} % med vores egne tabeller og kurver`}>
+      {en ? (
+        <>
+          <p>
+            The new skill calculates with a program instead of in the AI's head. We measured two versions. The public one on
+            the site got {ny.offentlig} % right. The other also had our own tables, curves and catalogues, which we may not share, and
+            got {ny.privat} %. Neither gave a dangerous answer.
+          </p>
+          <ul class="kan-ikke">
+            <li><strong>It helps when the task leaves out assumptions.</strong> Almost all of the gain is in three tasks. In the one that does not mention the voltage factor c, Opus 5.6 went from 11 to 100 %. In the other seven tasks there is no certain difference.</li>
+            <li><strong>It does not replace curves and catalogues.</strong> 48 of the public version's 79 wrong answers, over three runs, lacked them. Almost all of those were marked as estimates, but two catalogue values were wrong in all three runs without any warning.</li>
+            <li><strong>With the tables, 8 of the 158 answers were wrong.</strong> They came from the choice of method or cable, missing keywords and doubtful cases, not from the arithmetic.</li>
+            <li><strong>The gain is uncertain.</strong> It is 11 percentage points, but with only {el.opgaver} tasks it could be anything from about 1 to 28.</li>
+            <li><strong>The figures may be a little too high.</strong> The skill was developed on other tasks and exams in the same subject. The tables come from a program that had earlier been checked against solutions, including some of the ten tasks.</li>
+          </ul>
+        </>
+      ) : (
+        <>
+          <p>
+            Den nye skill regner med et program i stedet for i hovedet på AI'en. Vi målte to udgaver. Den offentlige, der ligger på
+            sitet, fik {ny.offentlig} % rigtige. Den anden havde også vores egne tabeller, kurver og kataloger, som vi ikke må dele, og
+            fik {ny.privat} %. Ingen af dem gav et farligt svar.
+          </p>
+          <ul class="kan-ikke">
+            <li><strong>Den hjælper, når opgaven mangler forudsætninger.</strong> Næsten hele gevinsten ligger i tre opgaver. I den, der ikke nævner spændingsfaktoren c, gik Opus 5.6 fra 11 til 100 %. I de syv andre er der ingen sikker forskel.</li>
+            <li><strong>Den erstatter ikke kurver og kataloger.</strong> 48 af den offentlige udgaves 79 forkerte svar i de tre kørsler manglede dem. Næsten alle var mærket som skøn, men to katalogværdier var forkerte i alle tre kørsler uden forbehold.</li>
+            <li><strong>Med tabellerne var 8 af de 158 svar forkerte.</strong> De skyldtes valg af metode eller kabel, manglende nøgleord og tvivlstilfælde, ikke regnefejl.</li>
+            <li><strong>Gevinsten er usikker.</strong> Den er på 11 procentpoint, men med kun {el.opgaver} opgaver kan den ligge fra ca. 1 til 28.</li>
+            <li><strong>Tallene kan være lidt for høje.</strong> Skillen er udviklet på andre opgaver og prøver i samme fag. Tabellerne kommer fra et program, der tidligere er kontrolleret mod løsninger, også til nogle af de ti opgaver.</li>
+          </ul>
+        </>
+      )}
+    </Fold>
     <Fold titel={en ? 'Opus 5.6 against Opus 5.5' : 'Opus 5.6 mod Opus 5.5'} under={en ? `Both got ${el.opus56.uden} % right without the skill` : `Begge fik ${el.opus56.uden} % rigtige uden skill`}>
       {en ? (
         <>
@@ -172,18 +214,19 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
         </>
       )}
     </Fold>
-    <Fold titel={en ? 'What a skill changed' : 'Det ændrede en skill'} under={en ? `Opus 5.5 from ${el.rigtige.opus.uden} to ${el.rigtige.opus.med} % and Sonnet 5.5 from ${el.rigtige.sonnet.uden} to ${el.rigtige.sonnet.med} %` : `Opus 5.5 fra ${el.rigtige.opus.uden} til ${el.rigtige.opus.med} % og Sonnet 5.5 fra ${el.rigtige.sonnet.uden} til ${el.rigtige.sonnet.med} %`}>
+    <Fold titel={en ? 'What the first skill changed' : 'Det ændrede den første skill'} under={en ? `Opus 5.5 from ${el.rigtige.opus.uden} to ${el.rigtige.opus.med} % and Sonnet 5.5 from ${el.rigtige.sonnet.uden} to ${el.rigtige.sonnet.med} %` : `Opus 5.5 fra ${el.rigtige.opus.uden} til ${el.rigtige.opus.med} % og Sonnet 5.5 fra ${el.rigtige.sonnet.uden} til ${el.rigtige.sonnet.med} %`}>
       {en ? (
         <>
           <p>
             We made a skill with the calculation rules the AI was missing. With it, Opus 5.5 went from {el.rigtige.opus.uden}{' '}
             to {el.rigtige.opus.med} % and Sonnet 5.5 from {el.rigtige.sonnet.uden} to {el.rigtige.sonnet.med} %. Almost all of the
             gain is in two of the ten tasks: in one of them Sonnet went from 1 to 12 of 12 right. Taken together, the
-            other eight tasks gave almost the same result with and without the skill. It costs 9–25 % more tokens. Opus 5.6 has not been measured with the skill.
+            other eight tasks gave almost the same result with and without the skill. It costs 9–25 % more tokens. Opus 5.6 has not been measured with that skill.
           </p>
           <p>
-            The skill is not on the site. It is built from some of the same tasks it was measured on, so the measurement does
-            not show whether it helps in new tasks.
+            That skill is not on the site. It is built from some of the same tasks it was measured on, so the measurement does
+            not show whether it helps in new tasks. The <a href="/en/ai/electrical-installations/">new skill</a>{' '}
+            has replaced it.
           </p>
         </>
       ) : (
@@ -192,11 +235,12 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
             Vi lavede en skill med de regneregler, AI'en manglede. Med den gik Opus 5.5 fra {el.rigtige.opus.uden}{' '}
             til {el.rigtige.opus.med} % og Sonnet 5.5 fra {el.rigtige.sonnet.uden} til {el.rigtige.sonnet.med} %. Næsten hele gevinsten
             ligger i to af de ti opgaver: i den ene gik Sonnet fra 1 til 12 af 12 rigtige. Lagt sammen var resultatet i de
-            andre otte opgaver næsten det samme med og uden skill. Den koster 9–25 % flere tokens. Opus 5.6 er ikke målt med skill'en.
+            andre otte opgaver næsten det samme med og uden skill. Den koster 9–25 % flere tokens. Opus 5.6 er ikke målt med den skill.
           </p>
           <p>
-            Skill'en er ikke på sitet. Den er bygget ud fra nogle af de samme opgaver, som den er målt på, så målingen viser
-            ikke, om den hjælper i nye opgaver.
+            Den skill er ikke på sitet. Den er bygget ud fra nogle af de samme opgaver, som den er målt på, så målingen viser
+            ikke, om den hjælper i nye opgaver. Den er afløst af <a href="/skills/el-installationer/">den nye
+            skill</a>.
           </p>
         </>
       )}
@@ -207,18 +251,18 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
       <>
         <ul>
           <li>The measurement covers one subject: {el.opgaver} homework tasks in Electrical installations, no exam. It says nothing about other subjects or about the whole programme.</li>
-          <li>Each setup ran {el.gentagelser} times, and {el.opgaver} tasks are few, so small differences may be chance.</li>
+          <li>Each setup ran {el.gentagelser} times, but Opus 5.6 with our own tables only once, and {el.opgaver} tasks are few, so small differences may be chance.</li>
           <li>Text answers are graded on keywords and may be scored too low.</li>
-          <li>The solvers got no catalogues or curves, only the task.</li>
+          <li>The solvers got no catalogues or curves, only the task. The exception is the {ny.privat} % with our own tables.</li>
         </ul>
       </>
     ) : (
       <>
         <ul>
           <li>Målingen dækker ét fag: {el.opgaver} hjemmeopgaver i Elektriske installationer, ingen eksamen. Den siger intet om andre fag eller om hele uddannelsen.</li>
-          <li>Hver opsætning er kørt {el.gentagelser} gange, og {el.opgaver} opgaver er få, så små forskelle kan være tilfældige.</li>
+          <li>Hver opsætning er kørt {el.gentagelser} gange, men Opus 5.6 med vores egne tabeller kun én gang, og {el.opgaver} opgaver er få, så små forskelle kan være tilfældige.</li>
           <li>Tekstsvar er bedømt på nøgleord og kan være vurderet for lavt.</li>
-          <li>Løserne fik ingen kataloger eller kurver, kun opgaven.</li>
+          <li>Løserne fik ingen kataloger eller kurver, kun opgaven. Undtagelsen er de {ny.privat} % med vores egne tabeller.</li>
         </ul>
       </>
     )}
