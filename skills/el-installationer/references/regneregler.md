@@ -65,13 +65,14 @@ Er PE en leder i kablet med samme tværsnit, er I_ef,min den samme som I_k1,min.
 3. Hver strækning har sin egen metode og sine egne faktorer. Den værste bestemmer tværsnittet.
 4. I_z,min = I_n/(k_t·k_s·…). Faktorerne ganges i nævneren.
 
-- **Oplægning:** stige, perforeret bakke og fri luft er metode E. Direkte på væg, loft, uperforeret bakke eller i murværk er C. Rør i mur, beton eller fundament er B2. Isoleret væg er A2. Rør i jord er D1, og direkte i jord D2. `opslag metode` viser resten.
+- **Oplægning:** stige, perforeret bakke og fri luft er metode E. Direkte på væg, loft, uperforeret bakke eller i murværk er C. Rør i mur, beton eller fundament er B2. Isoleret væg er A2 i rør og A1 for et kabel lagt direkte. Rør i jord er D1, og direkte i jord D2. `opslag metode` viser resten.
 - **Temperatur:** luft regnes fra 30 °C og jord fra 20 °C: k_t = √((Θ_maks − Θ)/(Θ_maks − Θ_ref)). Θ_maks er 70 °C for PVC, 90 °C for PEX/XLPE og 60 °C for gummikabel (H07RN-F). Formlen gælder også mellem tabellens trin, fx 37 °C.
 - **Samlet fremføring:** kabler i ét lag på bakke eller stige har deres egne faktorer (B.52.20). "Bundtet", i rør eller i kanal er den strengeste række (B.52.17, række 1). Man tæller alle belastede kredse, også dit eget kabel, og hvert parallelt kabel tæller som en kreds. Kabler, der højst er 30 % belastet, tæller ikke med (523.5). Faktorerne gælder for kabler af nogenlunde samme størrelse, dvs. inden for tre nabotværsnit. Spænder de over mere, bruges F = 1/√n i stedet (B.52.5.1); skriv de andres tværsnit i `andre_S`, så gør scriptet det selv.
 - **God afstand:** er der mere end to kabeldiametre mellem kabler eller rør, er k_s = 1. Det gælder fx rør gennem et fundament med 25 cm imellem (skriv `"ks": 1`).
-- **Korte væggennemføringer** under ca. 35 cm må man normalt se bort fra (523.8).
+- **Korte væggennemføringer** under ca. 35 cm må man normalt se bort fra (523.8), men ikke når væggen eller fundamentet er termisk isoleret.
+- **Dækskinne:** et kabel under en U-profil på en væg regnes normalt som metode C. Skriv det som antagelse, for B2 giver et trin mere.
 - **PEX i jord** dimensioneres for 70 °C, dvs. med PVC-tabellen og k_t for 70 °C, så jorden ikke tørrer ud (note 2 til B.52.6.1 d). Ældre løsninger bruger 90 °C-tabellen. Scriptet regner 70 °C og viser også 90 °C; skriv begge i svaret, hvis de giver forskelligt tværsnit.
-- **Gennem isolering:** over 0,5 m halveres strømværdien for metode C. Kortere stykker giver en mindre reduktion.
+- **Gennem isolering:** over 0,5 m halveres strømværdien for metode C (`"k_iso": 0.5`). Kortere stykker giver en mindre reduktion (tabel 52.2), men tabellen gælder små tværsnit. Store kabler regnes derfor ofte med 0,5 hele vejen.
 - **Enfaset:** to belastede ledere. **Trefaset med nul:** tre, medmindre der er 3. harmoniske over 15 %.
 - **3. harmoniske:** 15-33 % giver faktor 0,86 på fasestrømmen. Over 33 % vælges efter nullederstrømmen I_N = 3·p·I_B (faktor 0,86 op til 45 %, derefter 1).
 - **PE:** S op til 16 mm², 16 op til 35 mm², derefter S/2. Er PE i et andet metal, ganges med k1/k2 (Al til Cu: 94/143 for PEX og 76/115 for PVC).
@@ -98,9 +99,10 @@ Er PE en leder i kablet med samme tværsnit, er I_ef,min den samme som I_k1,min.
 
 ## 10 kV
 
-- c er 1,1 ved største og 1,0 ved mindste strøm.
+- c er 1,1 ved største og 1,0 ved mindste strøm. De gælder også for en fejl på transformerens lavspændingsside, når den regnes fra 10 kV-nettet.
+- Kablerne regnes med R20 i begge tilfælde. Faktoren 1,5 hører til lavspænding.
 - Ring: den mindste strøm regnes den lange vej rundt. Sluttet ring giver den største.
-- Linjerelæ: I>> ≤ 0,75·I_k2,min. Kablets korttidsstrøm giver tiden: t ≤ (I_k1s/I_k)²·1 s − t_e (leder med I_k3, skærm med I_k2). Tidsselektivitet: 0,2 s mellem to relæer.
+- Linjerelæ: I> mellem den største belastning (hele ringen fra én side) og kablets strømværdi. I>> ≤ 0,75·I_k2,min. Kablets korttidsstrøm giver tiden: t ≤ (I_k1s/I_k)²·1 s − t_e (leder med I_k3, skærm med I_k2). Tidsselektivitet: 0,2 s mellem to relæer.
 - Transformerrelæ: I> = 1,2·I_rT, fejl på sekundærsiden ude inden 2 s. I>> ligger over indkoblingen (15·I_rT) og over sekundærfejlen set fra primærsiden.
 - Fejl på sekundærsiden ses på primærsiden divideret med omsætningen. En enfaset fejl i en Dyn-transformer ses som I'_k3/√3.
 - Jordfejl i isoleret net: I_E = 3·I_C0, 90° foran. Slukkespolen trækkes fra.

@@ -80,7 +80,10 @@ def anlaeg(o, ud):
         if L.get("t2_foran") is not None:
             graens.append(L["t2_foran"] - L.get("dt", 0.2))
         r["I2_maks"], r["t2_maks"] = i2, min(graens) if graens else None
-        ud(f"  I>> ≤ {kom(f)}·I_k2,min = {kom(i2, 4)} A" + (f", t>> ≤ {kom(r['t2_maks'])} s" if graens else ""))
+        r["I2_maks_tid"] = min(f * mind, L.get("I2_foran") or 1e9)
+        ud(f"  I>> ≤ {kom(f)}·I_k2,min = {kom(f * mind, 4)} A" + (f", t>> ≤ {kom(r['t2_maks'])} s" if graens else ""))
+        if L.get("I2_foran"):
+            ud(f"  Selektivt med relæet foran: helst I>> ≤ {kom(f)}·{kom(L['I2_foran'], 4)} = {kom(f * L['I2_foran'], 4)} A. Er tiden {kom(L.get('dt', .2))} s kortere end foran, er det nok, at I>> er lavere end {kom(L['I2_foran'], 4)} A, dvs. op til {kom(r['I2_maks_tid'], 4)} A")
         i1 = [x for x in (r.get("Iz"), f * L["I1_foran"] if L.get("I1_foran") else None) if x]
         if i1:
             r["I1_maks"] = min(i1)

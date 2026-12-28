@@ -27,7 +27,7 @@ Svar altid på *hvorfor*, når der spørges til en regel. Nævn begge halvdele, 
 | TT | jordet direkte | egen jordelektrode | normalt RCD: R_A·I_ΔN ≤ 50 V |
 | IT | isoleret eller over stor impedans | jordet | første fejl kobler ikke ud, men skal meldes |
 
-- **PEN** må ikke afbrydes og skal være mindst 10 mm² Cu eller 16 mm² Al. I bygninger er TN-C ikke tilladt efter første tavle i nye installationer.
+- **PEN** må ikke afbrydes og skal være mindst 10 mm² Cu eller 16 mm² Al. I nye bygninger deles den normalt i PE og N i den første tavle.
 - **TT** er almindelig, hvor netselskabet ikke stiller sin jord til rådighed. Fejlstrømmen går gennem jorden og er for lille til en sikring.
 - **IT** bruges, hvor driften skal fortsætte ved første fejl (fx hospital, skib, proces). Første fejl: R_A·I_d ≤ 50 V, og I_d kommer fra kablernes kapacitet. Isolationsovervågning (IMD) er et krav. Anden fejl på en anden fase er en kortslutning og kobler ud: 2·I_a·Z_s ≤ U uden nul og ≤ U_0 med nul. Er nullen ført frem, skal den også være overstrømsbeskyttet, og alle ledere afbrydes samtidig.
 
@@ -67,7 +67,7 @@ Svar altid på *hvorfor*, når der spørges til en regel. Nævn begge halvdele, 
 - **I²t:** smelteenergien varmer tråden, til den smelter. Samlet energi er smelte- plus lysbueenergi, og den stiger med spændingen. Den samlede energi er det, kablet og afbryderen efter sikringen udsættes for.
 - **Strømbegrænsning:** ved stor kortslutningsstrøm smelter sikringen, før strømmen når toppen. Den gennemslupne spidsstrøm (cut-off) aflæses i kurven. Er den prospektive strøm lille, begrænser den ikke.
 - **Selektivitet mellem gG:** forhold 1,6:1 i mærkestrøm. Fordele ved sikringer: stor brydeevne, stærk strømbegrænsning, billig selektivitet. Ulemper: skal skiftes, kan give enfaset fejl, kan ikke indstilles.
-- NH-størrelser: 000 og 00 op til ca. 160 A, 1 op til 250, 2 op til 400, 3 op til 630, 4a op til 1250 A.
+- NH-størrelser: 000 op til ca. 100 A, 00 op til 160, 1 op til 250, 2 op til 400, 3 op til 630 og 4a op til 1250 A. D01 op til 16 A, D02 op til 63 A og D03 op til 100 A.
 
 ## Afbrydere og koblingsudstyr
 
@@ -92,6 +92,23 @@ Svar altid på *hvorfor*, når der spørges til en regel. Nævn begge halvdele, 
 - **AFDD** opdager lysbuer i serie og parallel, som hverken sikring eller RCD ser. Anbefales bl.a. i soverum og brandfarlige bygninger.
 - **Eftersyn (del 6):** først se, så prøve, og i rækkefølge: gennemgående forbindelse, isolationsmodstand, polaritet, automatisk afbrydelse (Z_s og RCD), fasefølge, funktion, spændingsfald. Isolationsmodstand ved 500 V DC: mindst 1 MΩ for anlæg op til 500 V. SELV/PELV: 250 V og 0,5 MΩ.
 - **Boliger:** RCD på højst 30 mA, mindst type A. Tallene for grupper, stikkontakter og placering af tavle står i installationsbekendtgørelsens bestemmelser om boliger.
+
+## Spørgsmål til bekendtgørelser og standarder
+
+Find først det rigtige dokument, og slå så op. `soeg` finder sider med alle ordene; er der ingen, så prøv færre ord, et synonym eller det engelske ord (DS/EN IEC 61936-1 og de fleste kataloger er på engelsk). Læs hele siden med `soeg side fil=… nr=…`, før du svarer.
+
+| Emne | Søg i |
+|---|---|
+| Stikkontakter, RCD-krav, boliger, tavler, kabler i jord på lavspænding | installationsbekendtgørelsen (nr. 1082) |
+| Betjeningsgange, nødudgange, døre, skilte, nedgravning af højspænding | bekendtgørelsen om udførelse af anlæg (nr. 1114 med ændring 811) og DS/EN IEC 61936-1 |
+| Driftsansvarlig, instruktion, spændingsløst arbejde | driftsbekendtgørelsen (nr. 1608) og DS/EN 50110-1 |
+| Målere, stikledning, strømtransformere, cos φ, startstrømme | Fællesregulativet og vejledningen om nettilslutning |
+| Stød, termisk virkning, overstrøm, overspænding | DS/HD 60364-4-41, -42, -43 og -443 |
+| Kabler, adskillelse og kobling, jording | DS/HD 60364-5-52, -53 og -54 |
+| Eftersyn og afprøvning | DS/HD 60364-6 |
+| Særlige områder | DS/HD 60364-7: 701 bad, 702 bassin, 704 byggeplads, 705 landbrug, 708 camping, 709 lystbådehavn, 710 medicinske områder, 711 udstilling, 712 solceller, 714 udebelysning, 717 mobile enheder, 722 elbiler |
+
+Svar med kravet, tallet og henvisningen (dokument, punkt eller paragraf). **Tjek altid, om en dansk bekendtgørelse er strengere end standarden.** Det gælder fx nødudgange i betjeningsgange, og så er det bekendtgørelsens tal, der tæller. Er spørgsmålet et ja eller nej, så begynd med det.
 
 ## Love og standarder
 

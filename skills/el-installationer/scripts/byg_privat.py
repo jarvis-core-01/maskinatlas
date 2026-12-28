@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Lav mappen privat/ med dine egne tabeller og kataloger, så regnemotoren slår op i stedet for at spørge.
 
+  python3 byg_privat.py --kataloger <mappe med PDF'er>      gør dine kataloger, standarder og regler søgbare
+  python3 byg_privat.py --skabelon                          lav en tom tabeller.json, du kan udfylde fra din egen standard
   python3 byg_privat.py --elauto <ElAuto/Program>  [--kurver <mappe med json>]  [--ekstra <fil.json>]  [--kataloger <mappe> …]  [--ud <mappe>]
 
---elauto     tabellerne i ElAuto (strømværdier, korrektionsfaktorer, kabeldata, afbrydere)
+--skabelon   overskriver ikke en tabeller.json, der findes i forvejen
+--elauto     tabellerne i regnearksprogrammet ElAuto (strømværdier, korrektionsfaktorer, kabeldata, afbrydere)
 --kurver     sikrings- og afbryderkurver som JSON (smeltetid, I²t, gennemsluppen strøm)
 --ekstra     tabeller, du selv har skrevet af: {"gummi": {"3": {"4": …}}, "mcb": [["S200", 0.5, 63, Icn, Icu], …]}
 --kataloger  PDF-kataloger, standarder og regelsæt; teksten gøres søgbar side for side (kræver pymupdf eller pypdf)
@@ -78,9 +81,19 @@ def katalog(mapper, udelad, fil):
     return len(set_), antal
 
 
+SKABELON = {
+    "_vejledning": "Skriv tal fra din egen udgave af DS/HD 60364-5-52 og kabelkataloget. Tomme felter er i orden; så spørger motoren. iz: tabel, metal, kolonnenummer og så tværsnit: strømværdi. r20 og x4: tværsnit: Ω/km. mcb: [navn, mindste In, største In, Icn, Icu]. mms: [navn, fra A, til A, Ii, Ics].",
+    "iz": {t: {m: {k: {} for k in kol} for m in metal} for t, kol, metal in (
+        ("B.52.4", ("4", "5", "6", "7", "8"), ("Cu", "Al")), ("B.52.5", ("4", "5", "6", "7", "8"), ("Cu", "Al")),
+        ("B.52.10", ("3",), ("Cu",)), ("B.52.11", ("3",), ("Al",)), ("B.52.12", ("3",), ("Cu",)), ("B.52.13", ("3",), ("Al",)))},
+    "r20": {"Cu": {}, "Al": {}}, "r20_flex": {}, "x4": {"Cu": {}, "Al": {}}, "gummi": {"3": {}, "2": {}}, "mcb": [], "mccb": [], "mms": [],
+}
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--elauto")
+    a.add_argument("--skabelon", action="store_true")
     a.add_argument("--kurver")
     a.add_argument("--ekstra")
     a.add_argument("--kataloger", nargs="*", default=[])
@@ -89,6 +102,13 @@ def main():
     o = a.parse_args()
     os.makedirs(o.ud, exist_ok=True)
     kurver = {}
+    if o.skabelon:
+        f = os.path.join(o.ud, "tabeller.json")
+        if os.path.exists(f):
+            print("tabeller.json findes allerede og er ikke ændret")
+        else:
+            json.dump(SKABELON, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            print("Tom skabelon:", os.path.abspath(f))
     if o.elauto:
         t, kurver = tabeller(o.elauto)
         if o.ekstra:

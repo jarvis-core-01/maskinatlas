@@ -96,7 +96,7 @@ Kommando `parallel`.
 - **TT** (`tt`): R_A,maks = 50 V/I_ΔN. En sikring kan normalt ikke bruges.
 - **IT** (`it`): første fejl giver R_A og kapacitiv strøm: nullen tæller med i kapaciteten, når den er ført frem. Anden fejl regnes pr. kreds med det dobbelte af kredsens egen sløjfe.
 - "Hvordan kan den fejlbeskyttes?" Giv mere end ét svar: overstrømsbeskyttelse, RCD, klasse II, separat strømkreds.
-
+- **Første tavle i et TT-system** kan ikke fejlbeskyttes af sikringen i kabelskabet, for fejlstrømmen gennem jorden er for lille. Den udføres enten som klasse II, eller også får den en RCD (type S, hvis der er RCD'er efter den) i et indgangsfelt, der selv er dobbelt isoleret frem til RCD'en.
 - **"Beskriv, hvordan tavlen er fejlbeskyttet":** metoden er automatisk afbrydelse af forsyningen (411). Skriv systemjordingen, at tavlens udsatte dele er forbundet til PE og hovedudligningen, hvilken beskyttelse der kobler ud, I_ef,min mod dens udløsestrøm, tiden og kravet (5 s for en forsyningskreds i TN). Er tavlen klasse II, er det i stedet dobbelt isolering.
 
 ## Sikringskurver og kataloger
@@ -125,7 +125,6 @@ Afbryderen sidder efter transformeren og beskytter den og hovedkablet mod overbe
 
 - `kompensering` med `batteri_kvar` finder antallet af batterier og strømmen bagefter.
 - Mindste transformer: S = √3·U·I_B/(største belastningsgrad) (`trafo` med `I_A` og `belastning_maks`).
-
 - Mærkestrøm I = S/(√3·U). Overbelastning og tab vokser med strømmen i anden.
 - Kompensering (`kompensering`) sænker strømmen i kablet *før* kondensatoren. Indstillinger og måske tværsnit kan sættes ned. Husk resonans ved harmoniske.
 
