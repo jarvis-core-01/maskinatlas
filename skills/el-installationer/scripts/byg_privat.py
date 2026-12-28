@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Lav mappen privat/ med dine egne tabeller og kataloger, så regnemotoren slår op i stedet for at spørge.
+
+  python3 byg_privat.py --elauto <ElAuto/Program>  [--kurver <mappe med json>]  [--kataloger <mappe> …]  [--ud <mappe>]
+
+--elauto     tabellerne i ElAuto (strømværdier, korrektionsfaktorer, kabeldata, afbrydere)
+--kurver     sikrings- og afbryderkurver som JSON (smeltetid, I²t, gennemsluppen strøm)
+--kataloger  PDF-kataloger, standarder og regelsæt; teksten gøres søgbar side for side (kræver pymupdf eller pypdf)
+--udelad     ord i filnavne, der ikke skal med (flere kan skrives efter hinanden)
+
+privat/ er kun til dig: standarder, kurver og kataloger er andres arbejde og må ikke lægges på nettet.
+"""
+import argparse
+import glob
+import importlib
+import json
+import os
+import sqlite3
+import sys
+
+HER = os.path.dirname(os.path.abspath(__file__))
+
+
+def tabeller(program):
+    sys.path.insert(0, program)
+    T = importlib.import_module("elauto.data.tabeller")
+    n = lambda k: f"{float(k):g}"
+    s = lambda d: {n(k): v for k, v in d.items()}
+    mms = []
+    for navn, omr, fak, ics in T.MMS_SERIER:
+        for lo, hi in omr:
+            mms.append([f"{navn}-{hi:g}", lo, hi, T.MMS_II.get((navn, hi), fak * hi), ics(hi)])
+    mcb = [["S200", 0.5, 63, 6, 10], ["S200M", 0.5, 63, 10, 15], ["S200P", 0.5, 25, 25, 25], ["S200P", 32, 63, 15, 15]]
+    mcb += [[navn, 10, 125, icn, icu] for navn, icn, icu in T.S800_SERIER]
+    return {
+        "iz": T.STROEMVAERDIER, "metoder": {str(k): [r, b, list(t)] for k, (r, b, t) in T.INSTALLATIONSMETODER.items()},
+        "ks17": {str(k): v for k, v in T.KS_17.items()}, "ks17_ekstra": s(T.KS_17_R1_EXTRA),
+        "ks20": {k: s(v) for k, v in T.KS_20.items()}, "ks21": {k: s(v) for k, v in T.KS_21.items()},
+        "ks18": s(T.KS_18), "ks19": s(T.KS_19A), "afstande_d1": T.AFSTANDE_D1, "afstande_d2": T.AFSTANDE_D2,
+        "ktm_rho": T.KTM_RHO, "ktm": T.KTM, "r20": {m: s(v) for m, v in T.R20_KL2.items()}, "r20_flex": s(T.R20_KL5),
+        "x4": {"Cu": s(T.X_4LEDER_CU), "Al": s(T.X_4LEDER_AL)}, "x5": {"Cu": s(T.X_5LEDER_CU)}, "gg": s(T.GG_GATES),
+        "mcb": mcb, "mccb": [[f, st, u, T.MCCB_PLUGS[f]] for f, st, u in T.MCCB_FRAMES], "mms": mms,
+    }, {"i2t": T.MCCB_I2T}
+
+
+def sider(pdf):
+    try:
+        import pymupdf
+        with pymupdf.open(pdf) as d:
+            yield from ((i + 1, p.get_text()) for i, p in enumerate(d))
+    except ImportError:
+        from pypdf import PdfReader
+        yield from ((i + 1, p.extract_text() or "") for i, p in enumerate(PdfReader(pdf).pages))
+
+
+def katalog(mapper, udelad, fil):
+    if os.path.exists(fil):
+        os.remove(fil)
+    c = sqlite3.connect(fil)
+    c.execute("CREATE VIRTUAL TABLE sider USING fts5(fil UNINDEXED, side UNINDEXED, tekst, tokenize='unicode61 remove_diacritics 0')")
+    set_, antal = set(), 0
+    for m in mapper:
+        for p in sorted(glob.glob(os.path.join(m, "**", "*.pdf"), recursive=True)) if os.path.isdir(m) else [m]:
+            navn = os.path.basename(p)
+            if navn in set_ or any(u.lower() in navn.lower() for u in udelad):
+                continue
+            set_.add(navn)
+            try:
+                r = [(navn, i, t) for i, t in sider(p) if t.strip()]
+            except Exception as e:                                  # en låst eller ødelagt PDF må ikke stoppe resten
+                print("  sprunget over:", navn, e)
+                continue
+            c.executemany("INSERT INTO sider VALUES (?,?,?)", r)
+            antal += len(r)
+            print(f"  {navn}: {len(r)} sider")
+    c.commit()
+    c.close()
+    return len(set_), antal
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("--elauto")
+    a.add_argument("--kurver")
+    a.add_argument("--kataloger", nargs="*", default=[])
+    a.add_argument("--udelad", nargs="*", default=["løsning", "facit", "opgave"])
+    a.add_argument("--ud", default=os.path.join(HER, "..", "privat"))
+    o = a.parse_args()
+    os.makedirs(o.ud, exist_ok=True)
+    kurver = {}
+    if o.elauto:
+        t, kurver = tabeller(o.elauto)
+        json.dump(t, open(os.path.join(o.ud, "tabeller.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        print("tabeller.json: strømværdier, faktorer, kabeldata og afbrydere")
+    if o.kurver:
+        for f in sorted(glob.glob(os.path.join(o.kurver, "*.json"))):
+            kurver[os.path.splitext(os.path.basename(f))[0]] = json.load(open(f, encoding="utf-8"))
+    if kurver:
+        json.dump(kurver, open(os.path.join(o.ud, "kurver.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        print("kurver.json:", ", ".join(kurver))
+    if o.kataloger:
+        print("katalog.sqlite: %d filer, %d sider" % katalog(o.kataloger, o.udelad, os.path.join(o.ud, "katalog.sqlite")))
+
+
+if __name__ == "__main__":
+    main()
