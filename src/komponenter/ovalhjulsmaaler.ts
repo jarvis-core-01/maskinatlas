@@ -36,7 +36,7 @@ export const ovalhjulsmaaler: Komponent = {
   fag: 'Centrifugalpumper',
   kilde: {
     titel: 'Oval Gear OM Series, medium capacity, data sheet',
-    udgiver: 'FLOMEC (GPI)',
+    udgiver: 'FLOMEC (GPI), kopi hos Shopify',
     udgave: 'OM Series data sheet',
     url: 'https://cdn.shopify.com/s/files/1/0272/4669/0415/files/FLOMEC_OM_SERIES_MEDIUM_CAPACITY-OVAL_GEAR_METERS_DataSheet.pdf',
     model: 'OM025S med flanger (DN 25), med elektronikhus EB10 (GRN-hus)',
@@ -58,7 +58,7 @@ export const ovalhjulsmaaler: Komponent = {
         udgiver: 'Kobold Messring',
         udgave: 'DON data sheet',
         url: 'https://www.kobold.com/uploads/files/don-gb-flow.pdf',
-        brugtTil: 'Måleprincippet: to ovale tandhjul i et præcist bearbejdet målekammer, et fast volumen pr. omdrejning og magneter i rotorerne til pulsudgangen',
+        brugtTil: 'Måleprincippet: to ovale tandhjul i et målekammer, et fast volumen pr. omdrejning og magneter i rotorerne til pulsudgangen',
       },
     ],
   },
@@ -73,7 +73,7 @@ export const ovalhjulsmaaler: Komponent = {
   ],
   labels: [
     { id: 'ov_hjul', lag: 'dele', gruppe: 'Målekammer', navn: 'Ovale tandhjul', def: 'To ovale tandhjul griber i hinanden og drejer modsat. Tænderne holder dem i takt, så væsken ikke kan smutte forbi i midten.' },
-    { id: 'ov_kammer', lag: 'dele', gruppe: 'Målekammer', navn: 'Målekammer', def: 'Et præcist bearbejdet kammer af to cirkler. Den lille spalte mellem hjulene og væggen bestemmer, hvor meget der lækker forbi.' },
+    { id: 'ov_kammer', lag: 'dele', gruppe: 'Målekammer', navn: 'Målekammer', def: 'Et kammer af to cirkler med meget små tolerancer. Den lille spalte mellem hjulene og væggen bestemmer, hvor meget der lækker forbi.' },
     { id: 'ov_magnet', lag: 'dele', gruppe: 'Målekammer', navn: 'Magneter', def: 'Magneter i det ene hjul passerer sensoren i dækslet og giver en puls ved hver passage.' },
     { id: 'ov_hus', lag: 'dele', gruppe: 'Hus og elektronik', navn: 'Hus med flanger', def: 'Huset af rustfrit stål med flanger i begge ender. Måleren bør have et filter foran, fordi partikler kan blokere hjulene.' },
     { id: 'ov_daek', lag: 'dele', gruppe: 'Hus og elektronik', navn: 'Dæksel', def: 'Dækslet lukker kammeret foroven og bærer sensoren og elektronikhuset.' },

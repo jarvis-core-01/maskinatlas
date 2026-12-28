@@ -107,11 +107,11 @@
     },
     "dt_lejehus": {
       "navn": "Bearing housing",
-      "def": "The housing round the bearing has oil in the bottom and passages with cooling water that keep the oil cool. It sits outside the steam casing; steam leaking out along the shaft can otherwise get into the oil."
+      "def": "A closed housing round the bearing with an oil bath in the bottom. The bearing heats the oil, so cooling water runs through channels in the housing. It sits outside the steam casing; steam leaking out along the shaft can otherwise get into the oil."
     },
     "dt_oliering": {
       "navn": "Oil rings",
-      "def": "Loose rings hang on the shaft and dip into the oil. When the shaft turns, the rings turn with it and lift oil up onto the bearing. If a ring stops turning, the bearing gets no oil. At high speeds the rings are not effective enough, and the bearings are pressure lubricated instead."
+      "def": "Loose rings hang on the shaft and dip into the oil. When the shaft turns, the rings turn with it and lift oil up onto the bearing. If a ring stops turning, the bearing gets no oil. If the shaft turns very fast, the rings cannot keep up, and then a pump has to force the oil to the bearings."
     },
     "dt_styreleje": {
       "navn": "Locating bearing",
@@ -131,7 +131,7 @@
     },
     "dt_kasse": {
       "navn": "Steam chest",
-      "def": "The steam comes in here. The chest holds the governor valve and the trip valve, which are two separate functions even though they sit in the same body."
+      "def": "This is where the steam enters and meets two valves. The governor valve turns the steam up and down in operation. The trip valve is only for shutting off completely when something is wrong, and it must work even if the governor valve sticks."
     },
     "dt_ventil": {
       "navn": "Governor valve",

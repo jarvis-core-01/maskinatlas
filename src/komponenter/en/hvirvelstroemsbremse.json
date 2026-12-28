@@ -4,7 +4,7 @@
   "beskrivelse": "Electromagnetic retarder for the propeller shaft of a truck, cut open. Coils on eight poles in the fixed stator make a magnetic field, through which the rotors on both sides turn. The field induces eddy currents in the rotors, which brake them without wear and turn the braking energy into heat.",
   "kilde": {
     "model": "AC 61-60",
-    "udgave": "OC442079/a, 10/2002",
+    "udgiver": "Telma (copy at yourdyno.com)", "udgave": "OC442079/a, 10/2002",
     "maal": [
       "The diameter of the rotors, the length between the pole shoes, the overall length and the outside dimensions of the stator (the dimension drawing)",
       "The air gap between pole shoe and rotor and the holes for the mounting in the sides of the stator (the dimension drawing)",

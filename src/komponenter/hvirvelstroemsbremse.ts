@@ -34,7 +34,7 @@ export const hvirvelstroemsbremse: Komponent = {
   fag: 'Elektriske maskiner',
   kilde: {
     titel: 'Technical specifications, AC 61-60 Retarder',
-    udgiver: 'Telma',
+    udgiver: 'Telma (kopi hos yourdyno.com)',
     udgave: 'OC442079/a, 10/2002',
     url: 'https://yourdyno.com/wp-content/uploads/wpforo/default_attachments/1523112351-OC442079a-technical-specifications-AC61-60.pdf',
     model: 'AC 61-60',

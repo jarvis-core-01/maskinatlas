@@ -59,7 +59,7 @@ export const nicdcelle: Komponent = {
     bilag: [
       {
         titel: 'Sunica Ni-Cd battery, Technical manual',
-        udgiver: 'Saft',
+        udgiver: 'Saft (kopi i et offentligt udbud fra Masaryk-universitetet)',
         udgave: 'Technical manual',
         url: 'https://zakazky.muni.cz/document_78788/9b966c23cd2d3e9ee5826a34e01a94c3-priloha-c-2-b-battery-bloka-pdf',
         brugtTil: 'De aktive masser, elektrolytten af kaliumhydroxid med lithiumhydroxid og gasudviklingen ved overopladning; Sunica er et andet fabrikat med samme lommepladeteknik',
@@ -82,7 +82,7 @@ export const nicdcelle: Komponent = {
     { id: 'nc_pos', lag: 'dele', gruppe: 'Pladeblok', navn: 'Positive plader', def: 'Lommeplader med nikkelhydroxid som aktiv masse. Massen sidder i vandrette lommer af perforeret stålbånd, så den ikke kan falde af.' },
     { id: 'nc_neg', lag: 'dele', gruppe: 'Pladeblok', navn: 'Negative plader', def: 'Lommeplader med cadmium som aktiv masse, i lommer af samme perforerede stålbånd som de positive.' },
     { id: 'nc_sep', lag: 'dele', gruppe: 'Pladeblok', navn: 'Separator', def: 'En bølget, perforeret plastplade mellem pladerne. Den isolerer pladerne fra hinanden og lader elektrolytten løbe frit.' },
-    { id: 'nc_ramme', lag: 'dele', gruppe: 'Pladeblok', navn: 'Elektroderamme', def: 'Fanen foroven og sidestængerne lukker lommerne og leder strømmen fra pladen op til polen.' },
+    { id: 'nc_ramme', lag: 'dele', gruppe: 'Pladeblok', navn: 'Elektroderamme', def: 'Stål foroven og i siderne af pladen, som holder lommerne lukket. Fanen foroven er skruet på polen, og gennem den løber strømmen ud af pladen.' },
     { id: 'nc_bro', lag: 'dele', gruppe: 'Pladeblok', navn: 'Polbro', def: 'Fanerne fra plader med samme polaritet er skruet eller svejset til polbolten, så pladerne er parallelforbundne.' },
     { id: 'nc_distance', lag: 'dele', gruppe: 'Pladeblok', navn: 'Distanceplade', def: 'Fastholder pladeblokken i beholderen, så den ikke kan flytte sig ved stød og rystelser.' },
     { id: 'nc_elyt', lag: 'dele', gruppe: 'Beholder og poler', navn: 'Elektrolyt', def: 'Kalilud: kaliumhydroxid i vand med lithiumhydroxid. Kaliumhydroxiden forbruges ikke ved opladning og afladning, så elektrolytten ændrer sig næsten ikke med ladetilstanden.' },

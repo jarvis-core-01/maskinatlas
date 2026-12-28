@@ -41,7 +41,7 @@
     "lk_stator": { "navn": "Stator", "def": "The cylinder along which the vane tips slide. Because the rotor is eccentric, the chambers grow on one side and shrink on the other." },
     "lk_ind": { "navn": "Inlet port", "def": "A wide window in the stator where the chambers fill while they grow. It closes when the chamber is near its largest volume." },
     "lk_ud": { "navn": "Outlet port", "def": "A narrow window just before the sealing line. Its position determines how much the air is compressed when the chamber opens to the outlet." },
-    "lk_olie": { "navn": "Oil injection", "def": "Oil is injected into the chambers through nozzles along the axis. It cools the air during compression, lubricates the vanes and seals the gaps." },
+    "lk_olie": { "navn": "Oil injection", "def": "A row of nozzles along the length of the stator sprays oil into the air. The oil takes up the heat of compression, lubricates the vanes and seals the gaps." },
     "lk_daek": { "navn": "End covers", "def": "The end covers close the chambers at both ends and carry the shaft bearings. The front one is removed here, so the chambers can be seen." },
     "lk_p": { "navn": "Pressure in the chambers", "def": "The chambers are coloured by the pressure: low while they fill, rising while they shrink, and high when they open to the outlet." },
     "lk_v": { "navn": "Chamber volume", "def": "The chamber is largest at the bottom, where the rotor is furthest from the stator, and smallest at the sealing line." },
