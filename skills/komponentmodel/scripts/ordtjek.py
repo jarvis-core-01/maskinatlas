@@ -30,6 +30,7 @@ if REPO in (W, *W.parents):
     sys.exit("Mappen skal ligge uden for repoet: kilderne må ikke committes.")
 K = W / "kilder"
 K.mkdir(parents=True, exist_ok=True)
+kilder = lambda m: sorted(set(re.findall(r"https?://[^'\"`\s]+", DA[m])))
 DA = {m: (REPO / "src/komponenter" / f"{m}.ts").read_text("utf-8") for m in M}
 EN = {m: json.loads((REPO / "src/komponenter/en" / f"{m}.json").read_text("utf-8")) for m in M}
 
@@ -47,7 +48,7 @@ def hent(job):
 
 
 if sys.argv[1] == "hent":
-    job = [(f"{m}-{i}", u) for m in M for i, u in enumerate(sorted(set(re.findall(r"https?://[^'\"`\s]+", DA[m]))))]
+    job = [(f"{m}-{i}", u) for m in M for i, u in enumerate(kilder(m))]
     with cf.ThreadPoolExecutor(8) as p:
         for x in p.map(hent, job):
             print(x, flush=True)
@@ -79,9 +80,14 @@ def strenge_js(o):
 STOP = set("the a an of and to in is it for on with by at as be are or that this from which so when its not can than into has have but if will they their between through one two up down out over only also each other there more no it's used use".split())
 def stam(w): return re.sub(r"(ings?|ed|es|s|ly|ion|ions)$", "", w) if len(w) > 4 else w
 src = {}
-for p in sorted(K.glob("*.bin")):
-    try: src[p.stem] = ord_(tekst(p))
-    except Exception as e: print("KAN IKKE LAESES", p.stem, e)
+ulaest = [m for m in M if not list(K.glob(f"{m}-*.bin"))]
+for m in M:
+    for i in range(len(kilder(m))):
+        p = K / f"{m}-{i}.bin"
+        try:
+            src[p.stem] = ord_(tekst(p))
+            if len(src[p.stem]) < 100: ulaest.append(f"{p.stem} (kun {len(src[p.stem])} ord, måske et scannet dokument eller en fejlside)")
+        except Exception as e: ulaest.append(f"{p.stem} ({type(e).__name__}: {str(e)[:90]})")
 print("ord pr. kilde:", {k: len(v) for k, v in src.items()})
 idx = {}
 for k, v in src.items():
@@ -128,4 +134,8 @@ print("tekster:", antal)
 print("\nFLAG (7+ ord i traek eller 25 % af 4-ordsfoelger):", len(flag))
 for f in flag: print(" *", f[0], f[1], f[2], f"{f[3]} ord, {f[4]} %", "|", f[5], "|", f[6][:260])
 sem.sort(reverse=True); print("\nLIGNER MEST I INDHOLD:")
-for x in sem[:60]: print(f" {x[0]:.2f} {x[2]} | VORES: {x[3][:260]} | KILDE: {x[4][:330]}")
+for x in [x for x in sem if x[0] >= .4][:60]: print(f" {x[0]:.2f} {x[2]} | VORES: {x[3][:260]} | KILDE: {x[4][:330]}")
+if ulaest:      # et tjek må ikke melde rent, når det ikke har læst kilden
+    sys.exit("\nIKKE TJEKKET, fordi kilden mangler eller ikke kan læses:\n - " + "\n - ".join(ulaest)
+             + "\nMangler PyMuPDF, så installér det som beskrevet i datablad.py.")
+print("\nAlle kilder er læst.")
