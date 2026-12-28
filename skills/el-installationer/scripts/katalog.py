@@ -86,6 +86,10 @@ def kurve_sikring(kv):
         if "I" in kv:
             t = smeltetid(f, _t(kv, "I"))
             l.append(f"smeltetid ved {kom(_t(kv, 'I'), 4)} A: {kom(t) + ' s' if t else 'uden for kurven'}")
+            if t and f.get("i2t"):
+                s = _t(kv, "I") ** 2 * t
+                lys = f["i2t"]["op"][0] - f["i2t"]["pre"][0]          # samlet energi ved 400 V minus smelteenergi
+                l.append(f"smelteenergi dér I²·t = {kom(s)} A²s, med lysbueenergien ved 400 V lagt til ca. {kom(s + lys)} A²s")
         if "t" in kv:
             i = smeltestroem(f, _t(kv, "t"))
             l.append(f"smelter på {kom(_t(kv, 't'))} s ved {kom(i) + ' A' if i else 'uden for kurven'}")
@@ -97,7 +101,7 @@ def kurve_sikring(kv):
             if fab.upper() == "ABB":
                 l.append(f"smelteenergi {kom(p[0])} A²s; samlet I²t {kom(p[1])} A²s ved 400 V og {kom(o[1])} A²s ved 500 V" if f.get("U") == 500 else f"smelteenergi {kom(p[0])} A²s; samlet I²t {kom(o[1])} A²s ved 690 V")
             else:
-                l.append(f"smelteenergi {kom(p[0])} A²s (1 ms) til {kom(p[1])} A²s (4 ms); samlet I²t op til {kom(max(o))} A²s")
+                l.append(f"smelteenergi {kom(p[0])} A²s ved 1 ms og {kom(p[1])} A²s ved 4 ms; samlet I²t {kom(o[0])} A²s ved 400 V" + (f" og {kom(o[1])} A²s ved 500 V" if o[1] != o[0] else ""))
         tekst = "; ".join(l)
         if tekst not in set_:                       # samme kurve for flere størrelser skrives kun én gang
             set_.add(tekst)

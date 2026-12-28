@@ -255,6 +255,8 @@ def kabel(o, ud):
         i_n = 3 * o["thd3"] / 100 * ib
         ud(f"3. harmoniske {kom(o['thd3'])} %: nullederstrøm I_N = 3·{kom(o['thd3'] / 100)}·{kom(ib)} = {kom(i_n)} A, k_h = {kom(kh)} (E.52.1), vælg efter {'nullederstrømmen' if grund == 'nul' else 'fasestrømmen'}")
         ib_d = max(ib, i_n) if grund == "nul" else ib
+        if grund == "nul":
+            ud("  Beskyttelsen skal kunne måle strømmen i nullen: vælg en 4-polet med overstrømsbeskyttet nul")
     if o.get("fra") and not o.get("Ik3_maks_kA"):
         o = dict(o, Ik3_maks_kA=o["fra"].get("Ik3_maks_kA"))
     if not o.get("Ik3_maks_kA"):
@@ -334,6 +336,13 @@ def kabel(o, ud):
         ud(f"Strækning {s.get('navn', q)}: referencemetode {ref}, {tab}")
         if iso_t != iso:
             ud("  XLPE i jord dimensioneres for 70 °C (PVC-tabellen), så jorden ikke tørrer ud")
+            try:
+                r90 = D.iz_raekke(ref, iso, bel, mat)[0]
+                v90 = next((a for a, b in sorted(r90.items()) if b >= iz_min - 1e-9 and a >= (1.5 if mat == "Cu" else o.get("S_min", 16))), None)
+                if v90:
+                    ud(f"    (Ældre løsninger regner for 90 °C: det giver {kom(v90)} mm² med I_z = {kom(r90[v90])} A. Vælg det med \"jord70\": false.)")
+            except D.Mangler:
+                pass
         ud(f"  k_t({kom(temp)} °C) = {kom(k_t)}, k_s = {kom(k_s)} ({kilde})" + (f", k_tm = {kom(k_m)}" if jord else "") + (f", k_iso = {kom(k_i)}" if k_i != 1 else "") + (f", k_h = {kom(kh)}" if kh != 1 else "") + (f", {n} parallelle" if n > 1 else ""))
         ud(f"  I_z,min = {kom(i_dim, 4)}/({'·'.join(kom(x) for x in (k_t, k_s, k_m, k_i, kh) if x != 1) or '1'}{f'·{n}' if n > 1 and not bes.get('pr_kabel') else ''}) = {kom(iz_min, 4)} A pr. kabel")
         if S_v:
@@ -631,6 +640,15 @@ def parallel(o, ud):
         i_en = e / (zn + s1)
         r["Ik1_en"] = abs(i_en)
         ud(f"Når kun ét kabel er tilbage (de andre sikringer er smeltet): I_k1,min = {kom(abs(i_en), 4)} A")
+        if n > 1:
+            z_om = b / (n - 1) + b                  # gennem de andre kabler og baglæns i det fejlramte
+            r["Ik2_bag"] = abs(un * cmin / (2 * (zn + z_om)))
+            r["Ik1_bag"] = abs(e / (zn + z_om + pe / (n - 1)))
+            ud("Fejl lige efter sikringen på ét kabel. Dens egen sikring smelter hurtigt, og resten kommer baglæns gennem de andre:")
+            ud(f"  tofaset: U_n·c_min/(2·|Z_net + Z_W/(n−1) + Z_W|) = {kom(r['Ik2_bag'], 4)} A ({kom(r['Ik2_bag'] / (n - 1), 4)} A i hver af de andre)")
+            ud(f"  fase-PE: {kom(r['Ik1_bag'], 4)} A ({kom(r['Ik1_bag'] / (n - 1), 4)} A i hver af de andre)")
+            r["Ik_vaerst"] = min(r["Ik1_pr"], r["Ik2_bag"] / (n - 1), r["Ik1_bag"] / (n - 1))
+            ud(f"  Mindste strøm, en sikring skal kunne klare: {kom(r['Ik_vaerst'], 4)} A")
         # fejl et sted på kabel 1: fødes direkte og baglæns gennem de n-1 andre
         def fejl(x):
             z_d, z_b = x * s1, s1 / (n - 1) + (1 - x) * s1
@@ -721,7 +739,14 @@ def stoedstroem(o, ud):
     if o.get("Ipk_kA"):
         c = o.get("cutoff_kA") or ip
         ud.tjek(f"tavlen kan tåle spidsstrømmen: I_pk = {kom(o['Ipk_kA'])} kA ≥ {kom(c)} kA", o["Ipk_kA"] >= c)
-    return dict(kappa=ka, ip=ip)
+    r = dict(kappa=ka, ip=ip)
+    if o.get("t"):
+        a = 2 * 50 * o["t"] * math.log(ka - 1)
+        m = (math.exp(2 * a) - 1) / a
+        r["Ith"] = o["Ik3_kA"] * math.sqrt(m + 1)
+        r["I2t"] = (r["Ith"] * 1e3) ** 2 * o["t"]
+        ud(f"Varmevirkning over {kom(o['t'])} s: m = {kom(m)}, I_th = I_k·√(m + n) = {kom(r['Ith'])} kA (n = 1 langt fra generatorer), I²t = {kom(r['I2t'], 4)} A²s")
+    return r
 
 
 def nulleder(o, ud):

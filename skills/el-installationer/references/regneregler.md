@@ -58,13 +58,13 @@ Er PE en leder i kablet med samme tværsnit, er I_ef,min den samme som I_k1,min.
 4. I_z,min = I_n/(k_t·k_s·…). Faktorerne ganges i nævneren.
 
 - **Temperatur:** luft regnes fra 30 °C og jord fra 20 °C: k_t = √((Θ_maks − Θ)/(Θ_maks − Θ_ref)). Θ_maks er 70 °C for PVC og 90 °C for PEX/XLPE.
-- **Samlet fremføring** tæller alle belastede kredse, også dit eget kabel, og hvert parallelt kabel tæller som en kreds. Kabler, der højst er 30 % belastet, tæller ikke med (523.5).
-- **PEX i jord** dimensioneres for 70 °C, dvs. efter PVC-tabellen, så jorden ikke tørrer ud.
+- **Samlet fremføring:** kabler i ét lag på bakke eller stige har deres egne faktorer (B.52.20). "Bundtet", i rør eller i kanal er den strengeste række (B.52.17, række 1). Man tæller alle belastede kredse, også dit eget kabel, og hvert parallelt kabel tæller som en kreds. Kabler, der højst er 30 % belastet, tæller ikke med (523.5).
+- **PEX i jord** dimensioneres i nyere løsninger for 70 °C, dvs. efter PVC-tabellen, så jorden ikke tørrer ud. Ældre løsninger bruger PEX-tabellen. Scriptet viser begge; vælg 70 °C, og nævn den anden, hvis tværsnittet bliver forskelligt.
 - **Gennem isolering:** over 0,5 m halveres strømværdien for metode C. Kortere stykker giver en mindre reduktion.
 - **Enfaset:** to belastede ledere. **Trefaset med nul:** tre, medmindre der er 3. harmoniske over 15 %.
 - **3. harmoniske:** 15-33 % giver faktor 0,86 på fasestrømmen. Over 33 % vælges efter nullederstrømmen I_N = 3·p·I_B (faktor 0,86 op til 45 %, derefter 1).
 - **PE:** S op til 16 mm², 16 op til 35 mm², derefter S/2. Er PE i et andet metal, ganges med k1/k2 (Al til Cu: 94/143 for PEX og 76/115 for PVC).
-- **k:** Cu 115 (PVC) og 143 (PEX), Al 76 og 94.
+- **k:** Cu 115 (PVC) og 143 (PEX), Al 76 og 94. En PE-leder, der ligger for sig selv og er kold ved fejlens start, har en højere værdi (Cu-PEX 176); den bruges i nogle løsninger for separat PE.
 - **Spændingsfald:** driftsvarm modstand 1,25·R20. ΔU = √3·Re(I·Z) trefaset og 2·Re(I·Z) enfaset. Grænsen er normalt 3 % til lys og 5 % til andet fra det offentlige net.
 
 ## Beskyttelse

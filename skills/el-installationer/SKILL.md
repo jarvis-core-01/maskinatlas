@@ -7,7 +7,7 @@ description: Regner og besvarer opgaver i Elektriske installationer (lavspændin
 
 Målet er, at hvert tal kan efterregnes, og at hver konklusion holder i virkeligheden. Et forkert "ok" er farligere end et manglende svar.
 
-Regn med scriptet, ikke i hovedet. Det kræver kun Python 3. Stierne er i forhold til denne mappe.
+Regn med scriptet, ikke i hovedet. Det kræver kun Python 3 (på Windows kan kommandoen hedde `python` eller `py`). Stierne er i forhold til denne mappe.
 
 ```bash
 python3 scripts/el.py                       # alle kommandoer, og om der ligger egne tabeller (privat/)
