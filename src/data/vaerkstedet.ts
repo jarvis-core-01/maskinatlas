@@ -97,6 +97,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-28', titel: 'Målinger: Forbrændingsmotorer, 27 opgaver løst tre gange af hver model', href: '/maalinger/', en: { titel: 'Benchmarks: Internal combustion engines, 27 tasks solved three times by each model' } },
   { dato: '2026-12-28', titel: 'Målinger: Centrifugalpumper, 30 opgaver med kurverne vedlagt', href: '/maalinger/', en: { titel: 'Benchmarks: Centrifugal pumps, 30 tasks with the curves included' } },
   { dato: '2026-12-28', titel: 'AI-skill til elektriske installationer: et regneprogram med de danske regneregler, prøvet på 89 tal fra løste opgaver og autorisationsprøver', href: '/skills/', en: { titel: 'AI skill for electrical installations: a calculation program with the Danish rules, checked against 89 numbers from solved problems and authorisation exams' } },
   { dato: '2026-12-28', titel: 'Mine projekter: det, jeg har bygget til hverdagen, faget og studiet', href: '/projekter/', en: { titel: 'My projects: what I have built for everyday life, the field and my studies' } },

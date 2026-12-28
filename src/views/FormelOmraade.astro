@@ -3,6 +3,7 @@
 // LaTeX og regnerens felter laves ved build; math.js hentes først i browseren, når en regner åbnes.
 import katex from 'katex';
 import Base from '../layouts/Base.astro';
+import { medDeling } from '../lib/deling';
 import { prosa } from '../lib/prosa';
 import { formelTex, nameTex, ulbl, standardMaal, regn, enhederGaarOp, type Formel } from '../lib/formel';
 import { mathcadXml } from '../lib/mathcad';
@@ -46,7 +47,7 @@ const T = en
 ---
 <Base title={o.navn} description={T.beskrivelse} andet={data(en ? 'da' : 'en').omraadeHref(o.id)}>
   <p class="label"><a href={sti(sprog, 'formler')}>{T.formler}</a> · {o.gruppe}</p>
-  <h1>{o.navn}</h1>
+  <h1>{medDeling(o.navn)}</h1>
   <p class="lead">{T.lead}</p>
   {fagListe.length > 0 && (
     <p class="meta">{T.bruges} {fagListe.map((f, i) => <>{i > 0 && ', '}<a href={sti(sprog, 'fag', f.slug)}>{f.navn}</a></>)}</p>

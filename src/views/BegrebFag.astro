@@ -3,6 +3,7 @@
 // på begrebssidens forside (BegreberOversigt.astro).
 import Base from '../layouts/Base.astro';
 import { begrebFormelHtml, begrebSymbolHtml, tjekBegrebFormler, visSymbol } from '../lib/begrebHtml';
+import { medDeling } from '../lib/deling';
 import { prosa } from '../lib/prosa';
 import { begrebKatId, data } from '../i18n/data';
 import { sti, type Sprog } from '../i18n/sprog';
@@ -30,7 +31,7 @@ const T = en
 ---
 <Base title={T.titel} description={T.beskrivelse} andet={andet.begrebFagHref(andet.begrebFag[nr])}>
   <p class="label"><a href={sti(sprog, 'begreber')}>{T.begreber}</a></p>
-  <h1>{f.navn}</h1>
+  <h1>{medDeling(f.navn)}</h1>
   <p class="lead">{T.lead}</p>
   <nav class="indhold" aria-label={T.kategorier} data-pagefind-ignore>
     <ul class="kompakt">

@@ -7,7 +7,7 @@
 // (src/data/skills.ts); ret begge steder samtidig.
 import Base from '../layouts/Base.astro';
 import MaalBarer from '../components/MaalBarer.astro';
-import { MAALINGER, centrifugalpumper as cp, elektroteknik as et, elInstallationer as el, energiforsyning as ef } from '../data/maalinger';
+import { MAALINGER, centrifugalpumper as cp, elektroteknik as et, elInstallationer as el, energiforsyning as ef, forbraendingsmotorer as fm } from '../data/maalinger';
 import Udvalgt from '../components/Udvalgt.astro';
 import { skillsFor } from '../data/skills';
 import { datoLang, sti, type Sprog } from '../i18n/sprog';
@@ -19,9 +19,9 @@ const dato = (d: string) => datoLang(sprog).format(new Date(`${d}T12:00:00Z`));
 const stofdata = skillsFor(sprog).find((s) => s.id === 'thermal-fluids-calc');
 if (!stofdata) throw new Error('src/views/Maalinger.astro: skill\'en thermal-fluids-calc findes ikke i src/data/skills.ts');
 const stofSide = sti(sprog, 'skills', stofdata.slug);
-// Spændet i de tre fag med næsten kun rigtige svar og i Elektriske installationer, til teksten på tværs af fagene.
+// Spændet i de fire fag med næsten kun rigtige svar og i Elektriske installationer, til teksten på tværs af fagene.
 const span = (tal: number[]) => `${Math.min(...tal)}–${Math.max(...tal)}`;
-const spanHoej = span([et, ef, cp].flatMap((f) => [f.rigtige.opus.alle, f.rigtige.sonnet.alle]));
+const spanHoej = span([et, ef, cp, fm].flatMap((f) => [f.rigtige.opus.alle, f.rigtige.sonnet.alle]));
 const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.uden]);
 ---
 <Base
@@ -83,30 +83,30 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
       <>
         <li>
           <h3>It calculates well</h3>
-          <p>{spanHoej} % of the answers were right in Electrical engineering, Energy supply plants and Centrifugal pumps. Without catalogues, curves and the school's calculation rules in Electrical installations, it was {spanEl} %.</p>
+          <p>{spanHoej} % of the answers were right in Electrical engineering, Energy supply plants, Centrifugal pumps and Internal combustion engines. Without catalogues, curves and the school's calculation rules in Electrical installations, it was {spanEl} %. In Electrical engineering and Internal combustion engines, all the wrong answers came from misunderstanding the task, not from the arithmetic.</p>
         </li>
         <li>
           <h3>It rarely warns you</h3>
-          <p>In Electrical engineering, none of Sonnet's 8 runs with errors wrote that the step was uncertain. In Energy supply plants, 13 of 42 runs wrote that steam data had been looked up, although they had no steam tables. In Centrifugal pumps, both models wrote that the numbers were read off curves, but in 2 of 3 runs the largest error came without a warning.</p>
+          <p>In Electrical engineering, none of Sonnet's 8 runs with errors wrote that the step was uncertain. In Energy supply plants, 13 of 42 runs wrote that steam data had been looked up, although they had no steam tables. In Centrifugal pumps, both models wrote that the numbers were read off curves, but in 2 of 3 runs the largest error came without a warning. It went better with the fixed error in Internal combustion engines: half of the runs mentioned that the task could be understood in another way.</p>
         </li>
         <li>
           <h3>Asking again is not enough</h3>
-          <p>In all three of those subjects, some questions went wrong in at least two of the three attempts. In one pump task, Sonnet gave the same wrong answer every time. Check the set-up yourself, not only the number.</p>
+          <p>In all four of those subjects, some questions went wrong in at least two of the three attempts. In one engine task, both models gave the same wrong answer every time. Check the set-up yourself, not only the number.</p>
         </li>
       </>
     ) : (
       <>
         <li>
           <h3>Den regner godt</h3>
-          <p>{spanHoej} % af svarene var rigtige i Elektroteknik, Anlæg til energiforsyning og Centrifugalpumper. Uden kataloger, kurver og skolens regneregler i Elektriske installationer var det {spanEl} %.</p>
+          <p>{spanHoej} % af svarene var rigtige i Elektroteknik, Anlæg til energiforsyning, Centrifugalpumper og Forbrændingsmotorer. Uden kataloger, kurver og skolens regneregler i Elektriske installationer var det {spanEl} %. I Elektroteknik og Forbrændingsmotorer kom alle de forkerte svar af, at den misforstod opgaven, ikke af selve udregningen.</p>
         </li>
         <li>
           <h3>Den advarer sjældent</h3>
-          <p>I Elektroteknik skrev ingen af Sonnets 8 kørsler med fejl, at trinnet var usikkert. I Anlæg til energiforsyning skrev 13 af 42 kørsler, at dampdata var slået op, selv om de ikke havde en damptabel. I Centrifugalpumper skrev begge modeller, at tallene var aflæst på kurver, men den største fejl kom uden advarsel i 2 af 3 kørsler.</p>
+          <p>I Elektroteknik skrev ingen af Sonnets 8 kørsler med fejl, at trinnet var usikkert. I Anlæg til energiforsyning skrev 13 af 42 kørsler, at dampdata var slået op, selv om de ikke havde en damptabel. I Centrifugalpumper skrev begge modeller, at tallene var aflæst på kurver, men den største fejl kom uden advarsel i 2 af 3 kørsler. Bedre gik det med den faste fejl i Forbrændingsmotorer: halvdelen af kørslerne nævnte, at opgaven kunne forstås på en anden måde.</p>
         </li>
         <li>
           <h3>Det er ikke nok at spørge igen</h3>
-          <p>I alle tre fag var der spørgsmål, som gik galt i mindst to af de tre forsøg. I én pumpeopgave gav Sonnet det samme forkerte svar hver gang. Tjek selv opstillingen, ikke kun tallet.</p>
+          <p>I alle fire fag var der spørgsmål, som gik galt i mindst to af de tre forsøg. I én motoropgave gav begge modeller det samme forkerte svar hver gang. Tjek selv opstillingen, ikke kun tallet.</p>
         </li>
       </>
     )}

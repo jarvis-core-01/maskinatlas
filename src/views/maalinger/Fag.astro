@@ -6,10 +6,11 @@ import Centrifugalpumper from './Centrifugalpumper.astro';
 import Elektroteknik from './Elektroteknik.astro';
 import Energiforsyning from './Energiforsyning.astro';
 import ElInstallationer from './ElInstallationer.astro';
+import Forbraendingsmotorer from './Forbraendingsmotorer.astro';
 
 interface Props { sprog: Sprog; id: MaalingId }
 const { sprog, id } = Astro.props;
-const sider: Record<MaalingId, typeof Elektroteknik> = { centrifugalpumper: Centrifugalpumper, elektroteknik: Elektroteknik, energiforsyning: Energiforsyning, elinstallationer: ElInstallationer };
+const sider: Record<MaalingId, typeof Elektroteknik> = { forbraendingsmotorer: Forbraendingsmotorer, centrifugalpumper: Centrifugalpumper, elektroteknik: Elektroteknik, energiforsyning: Energiforsyning, elinstallationer: ElInstallationer };
 const Side = sider[id];
 ---
 <Side sprog={sprog} />

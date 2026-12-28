@@ -1,0 +1,171 @@
+---
+// Målingen af Forbrændingsmotorer. Tallene står i src/data/maalinger.ts; opbygningen er fælles (MaalingSide.astro).
+// Opgaverne er lærernes: ingen titler, numre, tal, motornavne eller løsningsmetoder fra dem her, kun antal og fejltyper.
+import MaalingSide from '../../components/MaalingSide.astro';
+import Fold from '../../components/Fold.astro';
+import { forbraendingsmotorer as fm } from '../../data/maalinger';
+import { data } from '../../i18n/data';
+import { datoLang, sti, type Sprog } from '../../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const dato = (d: string) => datoLang(sprog).format(new Date(`${d}T12:00:00Z`));
+const raekker = (['opus', 'sonnet'] as const).map((m) => ({ navn: fm.modeller[m], ...fm.rigtige[m] }));
+const talsvar = fm.svar - fm.valgsvar;
+const begreb = data(sprog).begrebHref;
+---
+<MaalingSide sprog={sprog} id="forbraendingsmotorer">
+  <Fragment slot="meta">
+    {en ? (
+      <p class="meta"><a href={sti(sprog, 'fag', 'internal-combustion-engines')}>See the subject</a> · measured {dato(fm.dato)} · {fm.opgaver} tasks · {fm.koersler} runs · {fm.modeller.opus} and {fm.modeller.sonnet}</p>
+    ) : (
+      <p class="meta"><a href={sti(sprog, 'fag', 'forbraendingsmotorer')}>Se faget</a> · målt {dato(fm.dato)} · {fm.opgaver} opgaver · {fm.koersler} kørsler · {fm.modeller.opus} og {fm.modeller.sonnet}</p>
+    )}
+  </Fragment>
+  <Fragment slot="tabel">
+    <table class="maaling-tabel">
+      <caption class="meta">{en ? 'Correct answers without a skill, with the curves included' : 'Rigtige svar uden skill, med kurverne vedlagt'}</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">{en ? 'All' : 'I alt'}</th><th scope="col">{en ? 'Operation' : 'Drift'}</th><th scope="col">{en ? 'Basics' : 'Grund'}</th></tr></thead>
+      <tbody>
+        {raekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.alle} %</td><td>{r.drift} %</td><td>{r.grund} %</td></tr>)}
+      </tbody>
+    </table>
+    {en ? (
+      <p class="meta">
+        The average of three runs per task. "Operation" is {fm.driftSvar} answers in {fm.driftOpgaver} tasks with curves, operating data, heat balance
+        and a fault on the engine. "Basics" is {fm.grundSvar} answers in {fm.grundOpgaver} tasks on power, efficiencies and calorific value.
+      </p>
+    ) : (
+      <p class="meta">
+        Gennemsnit af tre kørsler pr. opgave. "Drift" er {fm.driftSvar} svar i {fm.driftOpgaver} opgaver med kurver, driftsdata, varmebalance
+        og en fejl på motoren. "Grund" er {fm.grundSvar} svar i {fm.grundOpgaver} opgaver om effekter, virkningsgrader og brændværdi.
+      </p>
+    )}
+  </Fragment>
+  <Fragment slot="kan">
+    {en ? (
+      <ul>
+        <li><strong>Do the engine calculations.</strong> Power, mean pressure, efficiencies, fuel consumption, air demand and heat balance. All answers in the {fm.grundOpgaver} basic tasks were right in all runs.</li>
+        <li><strong>Read curves when it has them.</strong> {fm.figursvar} of the answers require a figure. None of the errors in them came from a misread number.</li>
+        <li><strong>Ignore numbers it does not need.</strong> Some of the tasks contained superfluous information, and it did not mislead the models.</li>
+        <li><strong>Choose and assess in simple questions.</strong> Both models got all {fm.valgsvar} of them right every time, but that is too few to say anything about troubleshooting.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>Regne på motoren.</strong> Effekter, middeltryk, virkningsgrader, olieforbrug, luftbehov og varmebalance. Alle svar i de {fm.grundOpgaver} grundopgaver var rigtige i alle kørsler.</li>
+        <li><strong>Aflæse kurver, når den har dem.</strong> {fm.figursvar} af svarene kræver en figur. Ingen af fejlene i dem kom af et forkert aflæst tal.</li>
+        <li><strong>Se bort fra tal, den ikke skal bruge.</strong> Nogle af opgaverne havde overflødige oplysninger, og de narrede ikke modellerne.</li>
+        <li><strong>Vælge og vurdere i enkle spørgsmål.</strong> Begge modeller svarede rigtigt på alle {fm.valgsvar} hver gang, men det er for få til at sige noget om fejlfinding.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="farlig">
+    {en ? (
+      <ul>
+        <li><strong>One word with two meanings.</strong> In one task, both models gave the engine's overall efficiency instead of the thermal efficiency, in all 6 runs. In 3 of them, they wrote that the word can be understood in two ways.</li>
+        <li><strong>Two mean pressures mixed up.</strong> In 1 of 3 runs, Sonnet took the effective mean pressure for the indicated one. The power came out too low, and there was no warning.</li>
+        <li><strong>Intermediate results that do not fit.</strong> In one run, Sonnet's result was right, but two of the numbers in its explanation could not have produced it.</li>
+        <li><strong>Missing units.</strong> {fm.udenEnhed} of Sonnet's {fm.svar * fm.gentagelser} answers had no unit. We accepted them because the numbers were right in the unit the task asked for.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>Ét ord med to betydninger.</strong> I én opgave gav begge modeller motorens samlede virkningsgrad i stedet for den termiske, i alle 6 kørsler. I 3 af dem skrev de, at ordet kan forstås på to måder.</li>
+        <li><strong>To middeltryk blandet sammen.</strong> I 1 af 3 kørsler tog Sonnet det effektive middeltryk for det indicerede. Effekten blev for lav, og der var ingen advarsel.</li>
+        <li><strong>Mellemtal, der ikke passer.</strong> I én kørsel var Sonnets resultat rigtigt, men to af tallene i forklaringen kunne ikke give det.</li>
+        <li><strong>Manglende enheder.</strong> {fm.udenEnhed} af Sonnets {fm.svar * fm.gentagelser} svar havde ingen enhed. Vi godkendte dem, fordi tallene passede i den enhed, opgaven bad om.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="kan-ikke">
+    {en ? (
+      <ul>
+        <li><strong>Both models:</strong> they never got the thermal efficiency right in the task where they misunderstood the word. Every other question was answered correctly at least twice out of three.</li>
+        <li><strong>Not tried:</strong> finding a fault on an engine from operating data, indicator diagrams or symptoms, simulator exercises, open questions, drawings and real engines with measured data and wear.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>Begge modeller:</strong> de ramte aldrig den termiske virkningsgrad i den opgave, hvor de misforstod ordet. Alle andre spørgsmål blev besvaret rigtigt mindst to ud af tre gange.</li>
+        <li><strong>Ikke prøvet:</strong> at finde en fejl på en motor ud fra driftsdata, indikatordiagrammer eller symptomer, simulatorøvelser, åbne spørgsmål, tegninger og virkelige motorer med måledata og slid.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="raad">
+    {en ? (
+      <ul>
+        <li>Write which efficiency you mean: the <a href={begreb('termvirk')}>thermal</a> one uses the power on the pistons, and the <a href={begreb('oekvirk')}>overall</a> one uses the power at the shaft.</li>
+        <li>For every mean pressure, check whether it is <a href={begreb('pme')}>effective</a> or <a href={begreb('pmi')}>indicated</a>.</li>
+        <li>Read what the AI writes about its interpretation. An "if you mean ..." may be the right answer.</li>
+        <li>Recalculate the intermediate results before you copy them, and add the units yourself.</li>
+        <li>For lecturers: the AI solves this kind of calculation task almost without errors, even when the data are on a curve. Ask for a reason as well.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li>Skriv, hvilken virkningsgrad du mener: den <a href={begreb('termvirk')}>termiske</a> bruger effekten på stemplerne, og den <a href={begreb('oekvirk')}>økonomiske</a> bruger effekten på akslen.</li>
+        <li>Tjek ved hvert middeltryk, om det er <a href={begreb('pme')}>effektivt</a> eller <a href={begreb('pmi')}>indiceret</a>.</li>
+        <li>Læs, hvad AI'en skriver om sin tolkning. Et "hvis der menes ..." kan være det rigtige svar.</li>
+        <li>Regn mellemtallene efter, før du skriver dem af, og sæt selv enheder på.</li>
+        <li>Til undervisere: AI'en løser den slags regneopgaver næsten uden fejl, også når data står på en kurve. Bed også om en begrundelse.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="mere">
+    <Fold titel={en ? 'Does it help to ask several times?' : 'Hjælper det at spørge flere gange?'} under={en ? 'Only against the random errors' : 'Kun mod de tilfældige fejl'}>
+      {en ? (
+        <p>
+          Sonnet's mix-up of the two mean pressures came in one of three runs. If you ask again and get two different answers, you know that
+          something is wrong. The error with the thermal efficiency came every time, with the same number from both models. There,
+          repetition only makes you more certain of a wrong answer. The sign was in the text, where half of the runs mentioned the other meaning.
+        </p>
+      ) : (
+        <p>
+          Sonnets forveksling af de to middeltryk kom i én af tre kørsler. Spørger du igen og får to forskellige svar, ved du, at noget er
+          galt. Fejlen med den termiske virkningsgrad kom hver gang, med det samme tal fra begge modeller. Dér gør gentagelsen dig bare
+          mere sikker på et forkert svar. Tegnet stod i teksten, hvor halvdelen af kørslerne nævnte den anden betydning.
+        </p>
+      )}
+    </Fold>
+    <Fold titel={en ? 'Can the AI troubleshoot an engine?' : "Kan AI'en fejlfinde på en motor?"} under={en ? 'This benchmark cannot tell' : 'Det kan målingen ikke vise'}>
+      {en ? (
+        <p>
+          Only one task is about a fault on the engine, and there the fault was given in advance. The AI had to explain what follows from it,
+          not find it. Only one question asks whether something is within the limits. So the benchmark cannot show how often the AI would say
+          that an engine is fine when it is not.
+        </p>
+      ) : (
+        <p>
+          Kun én opgave handler om en fejl på motoren, og dér var fejlen givet på forhånd. AI'en skulle forklare følgerne, ikke finde
+          fejlen. Kun ét spørgsmål handler om, hvorvidt noget er overholdt. Målingen kan derfor ikke vise, hvor tit AI'en ville sige,
+          at en motor er i orden, når den ikke er det.
+        </p>
+      )}
+    </Fold>
+  </Fragment>
+  <Fragment slot="forbehold">
+    {en ? (
+      <ul>
+        <li>Almost everything is calculation: {talsvar} of the {fm.svar} answers are numbers.</li>
+        <li>It does not show that one model is better than the other. The whole difference is 2 answers in one run, and that can be chance.</li>
+        <li>In {fm.medHjaelp} of the tasks, we gave the models formulas or material data. We have not measured how it goes without them.</li>
+        <li>Not all tasks in the subject are included, and the selection may make the result look better.</li>
+        <li>Many of the answers build on each other, so {fm.svar} answers are not {fm.svar} independent tests.</li>
+        <li>The tasks resemble ordinary textbook tasks, so the models may have seen similar ones in training.</li>
+        <li>As a rule, a number is correct when it is within 3 % of the answer key.</li>
+        <li>Claude made the answer key and calculated just under half of the answers itself. Other AIs recalculated the key, but a lecturer has not checked it.</li>
+        <li>Newer models, such as Opus 5.6, have not been measured in this subject.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li>Næsten alt er regning: {talsvar} af de {fm.svar} svar er tal.</li>
+        <li>Den viser ikke, at den ene model er bedre end den anden. Hele forskellen er 2 svar i én kørsel, og det kan være tilfældigt.</li>
+        <li>I {fm.medHjaelp} af opgaverne gav vi modellerne formler eller stofdata med. Hvordan det går uden, har vi ikke målt.</li>
+        <li>Ikke alle opgaver i faget er med, og udvalget kan pynte på resultatet.</li>
+        <li>Mange af svarene bygger på hinanden, så {fm.svar} svar er ikke {fm.svar} uafhængige prøver.</li>
+        <li>Opgaverne ligner almindelige lærebogsopgaver, så modellerne kan have set lignende under træningen.</li>
+        <li>Et talsvar er som hovedregel rigtigt, når det ligger inden for 3 % af facit.</li>
+        <li>Claude har lavet svarnøglen og har selv regnet knap halvdelen af svarene. Andre AI'er har regnet nøglen efter, men en lærer har ikke kontrolleret den.</li>
+        <li>Nyere modeller, fx Opus 5.6, er ikke målt i faget.</li>
+      </ul>
+    )}
+  </Fragment>
+</MaalingSide>
