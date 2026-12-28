@@ -3,7 +3,7 @@
 Nogle filer i repoet indeholder kode, som andre har lavet. Den har sin egen licens, som står her. Alt andet er
 under licenserne i [LICENSE](LICENSE) og [LICENSE-INDHOLD.md](LICENSE-INDHOLD.md).
 
-Pakker, som kun hentes med `npm install` (fx Astro, KaTeX, three.js og Bodoni Moda), har deres licenser med i
+Pakker, som kun hentes med `npm install` (fx Astro, KaTeX, three.js og Archivo), har deres licenser med i
 pakkerne.
 
 ## I stoftabellernes beregner (`public/coolprop/`)
