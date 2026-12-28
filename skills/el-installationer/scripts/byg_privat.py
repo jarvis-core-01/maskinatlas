@@ -26,24 +26,39 @@ HER = os.path.dirname(os.path.abspath(__file__))
 
 
 def tabeller(program):
+    """Læs tabellerne i ElAuto. Ældre udgaver mangler nogle af dem; de springes over, og navnene bliver skrevet ud."""
     sys.path.insert(0, program)
     T = importlib.import_module("elauto.data.tabeller")
+    mangler = []
+
+    def g(navn, ellers=None):
+        if not hasattr(T, navn):
+            mangler.append(navn)
+        return getattr(T, navn, {} if ellers is None else ellers)
+
     n = lambda k: f"{float(k):g}"
     s = lambda d: {n(k): v for k, v in d.items()}
-    mms = []
-    for navn, omr, fak, ics in T.MMS_SERIER:
+    ii, mms = g("MMS_II"), []
+    for navn, omr, fak, ics in g("MMS_SERIER", []):
         for lo, hi in omr:
-            mms.append([f"{navn}-{hi:g}", lo, hi, T.MMS_II.get((navn, hi), fak * hi), ics(hi)])
-    mcb = [[navn, 10, 125, icn, icu] for navn, icn, icu in T.S800_SERIER]
-    return {
-        "iz": T.STROEMVAERDIER, "metoder": {str(k): [r, b, list(t)] for k, (r, b, t) in T.INSTALLATIONSMETODER.items()},
-        "ks17": {str(k): v for k, v in T.KS_17.items()}, "ks17_ekstra": s(T.KS_17_R1_EXTRA),
-        "ks20": {k: s(v) for k, v in T.KS_20.items()}, "ks21": {k: s(v) for k, v in T.KS_21.items()},
-        "ks18": s(T.KS_18), "ks19": s(T.KS_19A), "afstande_d1": T.AFSTANDE_D1, "afstande_d2": T.AFSTANDE_D2,
-        "ktm_rho": T.KTM_RHO, "ktm": T.KTM, "r20": {m: s(v) for m, v in T.R20_KL2.items()}, "r20_flex": s(T.R20_KL5),
-        "x4": {"Cu": s(T.X_4LEDER_CU), "Al": s(T.X_4LEDER_AL)}, "x5": {"Cu": s(T.X_5LEDER_CU)}, "gg": s(T.GG_GATES),
-        "mcb": mcb, "mccb": [[f, st, u, T.MCCB_PLUGS[f]] for f, st, u in T.MCCB_FRAMES], "mms": mms,
-    }, {"i2t": T.MCCB_I2T}
+            mms.append([f"{navn}-{hi:g}", lo, hi, ii.get((navn, hi), fak * hi), ics(hi)])
+    mcb = [[navn, 10, 125, icn, icu] for navn, icn, icu in g("S800_SERIER", [])]
+    plugs = g("MCCB_PLUGS")
+    r20 = {m: s(v) for m, v in g("R20_KL2").items()}
+    t = {
+        "iz": g("STROEMVAERDIER"), "metoder": {str(k): [r, b, list(t)] for k, (r, b, t) in g("INSTALLATIONSMETODER").items()},
+        "ks17": {str(k): v for k, v in g("KS_17").items()}, "ks17_ekstra": s(g("KS_17_R1_EXTRA")),
+        "ks20": {k: s(v) for k, v in g("KS_20").items()}, "ks21": {k: s(v) for k, v in g("KS_21").items()},
+        "ks18": s(g("KS_18")), "ks19": s(g("KS_19A")), "afstande_d1": g("AFSTANDE_D1", []), "afstande_d2": g("AFSTANDE_D2", []),
+        "ktm_rho": g("KTM_RHO", []), "ktm": g("KTM"), "r20": r20, "r20_flex": s(g("R20_KL5")),
+        "x4": {"Cu": s(g("X_4LEDER_CU")), "Al": s(g("X_4LEDER_AL"))}, "x5": {"Cu": s(g("X_5LEDER_CU"))}, "gg": s(g("GG_GATES")),
+        "mcb": mcb, "mccb": [[f, st, u, plugs.get(f, list(st))] for f, st, u in g("MCCB_FRAMES", [])], "mms": mms,
+    }
+    if mangler:
+        print("Findes ikke i den udgave af ElAuto og er sprunget over:", ", ".join(mangler))
+    i2t = g("MCCB_I2T")
+    # en tom tabel må ikke se ud, som om den er slået op
+    return {k: v for k, v in t.items() if v}, {"i2t": i2t} if i2t else {}
 
 
 def sider(pdf):
