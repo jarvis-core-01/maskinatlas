@@ -92,7 +92,43 @@ export const elektroteknik: FagMaaling<{
   },
 };
 
-export type MaalingId = 'elektroteknik' | 'energiforsyning' | 'elinstallationer';
+// Centrifugalpumper: 30 opgaver, målingen 2026-12-28. Uden skill: løserne fik opgaven og dens figurer, også
+// kurverne. Hovedmålingen er én kørsel pr. opgave og model. `svar` er de 57 svar i 27 opgaver, der tæller med: 35 om pumper
+// i 8 opgaver og 22 om grundlæggende strømningslære i 19. `foreloebige` er 6 svar i 3 opgaver, hvor facit ikke er bekræftet;
+// de er ikke med i procenterne. `beggeLaesninger` er antallet af rigtige, hvis en opgave, som begge modeller læste
+// anderledes end facit, talte som rigtig. `gentaget` er fire opgaver, der er kørt to gange mere og står for sig.
+export const centrifugalpumper: FagMaaling<{ alle: number; rigtigeSvar: number; pumper: number; stroemning: number; kurvesvar: number }> & {
+  pumpeOpgaver: number;
+  pumpeSvar: number;
+  stroemningsOpgaver: number;
+  stroemningsSvar: number;
+  kurvesvar: number;
+  foreloebige: { opgaver: number; svar: number };
+  beggeLaesninger: number;
+  gentaget: { opgaver: number; koersler: number };
+} = {
+  dato: '2026-12-28',
+  opgaver: 30,
+  svar: 57,
+  pumpeOpgaver: 8,
+  pumpeSvar: 35,
+  stroemningsOpgaver: 19,
+  stroemningsSvar: 22,
+  kurvesvar: 30,
+  koersler: 60,
+  gentagelser: 1,
+  modeller: { opus: 'Claude Opus 5.5', sonnet: 'Claude Sonnet 5.5' },
+  // alle: 55 af 57 = 96,5 %. De andre tal er antal rigtige svar, ikke procenter.
+  rigtige: {
+    opus: { alle: 96, rigtigeSvar: 55, pumper: 34, stroemning: 21, kurvesvar: 29 },
+    sonnet: { alle: 96, rigtigeSvar: 55, pumper: 35, stroemning: 20, kurvesvar: 30 },
+  },
+  foreloebige: { opgaver: 3, svar: 6 },
+  beggeLaesninger: 56,
+  gentaget: { opgaver: 4, koersler: 16 },
+};
+
+export type MaalingId = 'centrifugalpumper' | 'elektroteknik' | 'energiforsyning' | 'elinstallationer';
 type PaaSprog = Record<Sprog, string>;
 
 export interface Maaling {
@@ -114,6 +150,26 @@ export interface Maaling {
 
 /** Alle fag, der er målt, nyeste først. En ny måling skal have en linje her og en side i src/views/maalinger/. */
 export const MAALINGER: Maaling[] = [
+  {
+    id: 'centrifugalpumper',
+    slug: { da: 'centrifugalpumper', en: 'centrifugal-pumps' },
+    anker: { da: 'centrifugalpumper', en: 'centrifugal-pumps' },
+    navn: { da: 'Centrifugalpumper', en: 'Centrifugal pumps' },
+    dato: centrifugalpumper.dato,
+    opgaver: centrifugalpumper.opgaver,
+    raekker: [
+      { navn: centrifugalpumper.modeller.opus, procent: centrifugalpumper.rigtige.opus.alle },
+      { navn: centrifugalpumper.modeller.sonnet, procent: centrifugalpumper.rigtige.sonnet.alle },
+    ],
+    vilkaar: {
+      da: 'Øvelsesopgaver med kurverne vedlagt, kørt én gang pr. model.',
+      en: 'Practice tasks with the curves included, run once per model.',
+    },
+    pasPaa: {
+      da: 'Den kan regne en pumpe alt for lille, fordi den ikke bruger alle opgavens oplysninger.',
+      en: 'It may size a pump far too small because it does not use all the information in the task.',
+    },
+  },
   {
     id: 'elektroteknik',
     slug: { da: 'elektroteknik', en: 'electrical-engineering' },
