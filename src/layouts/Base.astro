@@ -1,7 +1,9 @@
 ---
 import 'katex/dist/katex.min.css';
 // Bodoni Moda til overskrifter, serveret fra siden selv (ingen kald til Google Fonts).
-import '@fontsource-variable/bodoni-moda/opsz.css';
+// wght.css og ikke opsz.css: med opsz gør browseren de tynde streger tyndere, jo større skriften er, og i store
+// overskrifter forsvandt de på den mørke baggrund (Claus 2026-12-28).
+import '@fontsource-variable/bodoni-moda/wght.css';
 import '../styles/site.css';
 import { temaScript } from '../data/tema';
 import AtlasMaerke from '../components/AtlasMaerke.astro';
