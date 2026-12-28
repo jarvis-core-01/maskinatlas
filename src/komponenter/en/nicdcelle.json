@@ -1,0 +1,61 @@
+{
+  "slug": "nickel-cadmium-cell",
+  "titel": "Nickel-cadmium cell",
+  "beskrivelse": "Industrial nickel-cadmium cell with pocket plates in a plastic container, cut open. Positive plates with nickel hydroxide and negative plates with cadmium stand alternately with a separator between them in potassium hydroxide solution. The cell gives a nominal voltage of one point two volts.",
+  "kilde": {
+    "model": "KL 100 P, cell in plastic container, 100 Ah at five hour discharge",
+    "udgave": "GER-GAZ-standard/KL/KM/KH-RS-001, October 2012",
+    "maal": [
+      "The thickness, width and height of the container and the height to the top of the terminals (the dimension table for KL … P)",
+      "The number of terminals and their thread with nut (the dimension table)",
+      "The parts: flame arresting vent, safety terminal, electrode edge screwed to the pole bolt, electrode frame, corrugated perforated separator, horizontal pockets of perforated steel strip, distance plate and the MIN and MAX marks on the container (the cross section of the single cell)"
+    ],
+    "antaget": [
+      "The number of plates (eight positive and nine negative), their thickness, width and height and the height of the pockets",
+      "The position of the terminals, the pole bridges, the wall thickness of the container and the lid",
+      "The distance plates as vertical plastic strips on the outside of the plate pack",
+      "The electrolyte level and the height of the MIN and MAX marks",
+      "The active materials, the composition of the electrolyte and the gas evolution after the Saft manual, which covers another make with the same pocket plate technology"
+    ],
+    "stykliste": "The cross section of the single cell: flame arresting vent, safety terminals, electrode edges, electrode frames, corrugated perforated separator, pocket plates and distance plate in a plastic container",
+    "bilag": [
+      {
+        "titel": "Sunica Ni-Cd battery, Technical manual",
+        "udgave": "Technical manual",
+        "brugtTil": "The active materials, the electrolyte of potassium hydroxide with lithium hydroxide and the gas evolution on overcharge; Sunica is another make with the same pocket plate technology"
+      }
+    ]
+  },
+  "grupper": {
+    "Pladeblok": "Plate pack",
+    "Beholder og poler": "Container and terminals"
+  },
+  "dele": [
+    "Positive plates",
+    "Negative plates",
+    "Separators",
+    "Electrode frames",
+    "Pole bridges",
+    "Distance plates",
+    "Electrolyte",
+    "Terminals",
+    "Flame arresting vent",
+    "Container"
+  ],
+  "labels": {
+    "nc_pos": { "navn": "Positive plates", "def": "Pocket plates with nickel hydroxide as active material. The material sits in horizontal pockets of perforated steel strip, so it cannot fall off." },
+    "nc_neg": { "navn": "Negative plates", "def": "Pocket plates with cadmium as active material, in pockets of the same perforated steel strip as the positive plates." },
+    "nc_sep": { "navn": "Separator", "def": "A corrugated, perforated plastic sheet between the plates. It insulates the plates from each other and lets the electrolyte circulate freely." },
+    "nc_ramme": { "navn": "Electrode frame", "def": "The edge at the top and the side bars close the pockets and lead the current from the plate up to the terminal." },
+    "nc_bro": { "navn": "Pole bridge", "def": "The edges of the plates with the same polarity are screwed or welded to the pole bolt, so the plates are connected in parallel." },
+    "nc_distance": { "navn": "Distance plate", "def": "Holds the plate pack in the container, so it cannot move with shocks and vibration." },
+    "nc_elyt": { "navn": "Electrolyte", "def": "Potassium hydroxide in water with lithium hydroxide. The potassium hydroxide is not consumed by charge and discharge, so the electrolyte hardly changes with the state of charge." },
+    "nc_pol": { "navn": "Safety terminal", "def": "Pole bolt with nut and double seal through the lid. The seal reduces the formation of carbonate on the terminal." },
+    "nc_prop": { "navn": "Flame arresting vent", "def": "The gas from the cell escapes through the vent, which stops a flame from outside. The vent is also available as a gas dryer." },
+    "nc_beholder": { "navn": "Container", "def": "The container is made of plastic with MIN and MAX marks, between which the electrolyte level must lie." },
+    "nc_gas": { "navn": "Gas evolution", "def": "On overcharge, water is split into oxygen at the positive and hydrogen at the negative plates. The gas rises and escapes through the vent, and the lost water must be topped up." },
+    "nc_u": { "navn": "Cell voltage", "def": "The nominal voltage is one point two volts per cell. A battery is built from many cells in series." },
+    "nc_c": { "navn": "Capacity", "def": "The rated capacity at five hour discharge down to one volt per cell. With a shorter discharge it is smaller." },
+    "nc_i": { "navn": "Current on discharge", "def": "Inside the cell the current flows from the negative to the positive plates, carried by ions in the electrolyte; the hydroxide ions move the opposite way. Outside the cell it flows out of the positive terminal, through the load and into the negative terminal." }
+  }
+}

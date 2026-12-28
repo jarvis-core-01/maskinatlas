@@ -1,0 +1,138 @@
+{
+  "slug": "distribution-transformer",
+  "titel": "Distribution transformer",
+  "beskrivelse": "Oil-filled distribution transformer that steps high voltage down to low voltage in a secondary substation, cut open. The core of electrical steel carries a low-voltage and a high-voltage winding on each of its three limbs. The hermetic tank has corrugated walls that make room as the oil expands and give off the heat to the air.",
+  "kilde": {
+    "titel": "Transformer Technical Data Sheet, 400 kVA 10/0.4 kV, Yyn0",
+    "udgiver": "The manufacturer's data sheet in a public tender (Moldova, MTender)",
+    "model": "Hermetic distribution transformer with corrugated tank, 400 kVA, 10/0.4 kV",
+    "udgave": "Tender 24/1978, rev. 0, 2024",
+    "maal": [
+      "Length, width, height and roller spacing (the outer dimensions in the data sheet)",
+      "Rated power, voltages, vector group, conductor material, losses and short-circuit impedance",
+      "Porcelain bushings to DIN on the cover and the fittings: tap changer with five positions, oil level indicator and pressure relief device"
+    ],
+    "antaget": [
+      "The core diameter, the height of the window and the yokes, the limb pitch and the radii and height of the windings are calculated with the usual design formulas and fitted into the tank",
+      "The low-voltage winding as a foil winding and the high-voltage winding in layers, with a cooling duct in each",
+      "The inside dimensions of the tank, the pitch and depth of the fins (the fins are folded sheets with oil between them, here drawn solid), the position of the fittings on the cover, the base frame, and that the roller spacing is across the tank",
+      "The core sheets of grain-oriented electrical steel and the clamping frame of steel sections",
+      "The leads from the windings to the bushings and the position of the tap changer",
+      "In the animation the current is shown as half turns on the outside of the windings, the low-voltage current only in the cut middle winding; the flux is shown in front of the core in the two windows"
+    ],
+    "stykliste": "The build and fittings in the data sheet: tank with corrugated walls, cover, bushings, tap changer, oil level indicator, pressure relief device and rollers, and the active part with core and windings",
+    "bilag": [
+      {
+        "udgave": "3.0, 2022-03-14",
+        "brugtTil": "The Nordic requirements for a hermetic substation transformer: standards, tap changer with five positions above the cover, bushings, thermometer pocket and largest dimensions for the sizes around it",
+        "udgiver": "Ellevio (Swedish distribution network operator)"
+      }
+    ]
+  },
+  "grupper": {
+    "Tank og tilbehør": "Tank and fittings",
+    "Aktiv del": "Active part"
+  },
+  "dele": [
+    "Core",
+    "Low-voltage winding",
+    "High-voltage winding",
+    "Pressboard barrier",
+    "Core clamping frame",
+    "Leads",
+    "Tank with corrugated walls",
+    "Cover",
+    "High-voltage bushings",
+    "Low-voltage bushings",
+    "Tap changer",
+    "Oil level indicator",
+    "Pressure relief device",
+    "Rollers and base frame"
+  ],
+  "labels": {
+    "ft_tank": {
+      "navn": "Tank",
+      "def": "The tank is completely filled with oil and sealed tight (hermetic). The corrugated walls give way when the oil expands as it heats up, and the large surfaces give off the heat to the air. There is no conservator, so the oil does not come into contact with air and moisture."
+    },
+    "ft_laag": {
+      "navn": "Cover",
+      "def": "The cover carries the bushings and the fittings and closes the tank tight."
+    },
+    "ft_hsg": {
+      "navn": "HV bushings",
+      "def": "Three porcelain bushings bring the high voltage in through the cover. Cracks or dirt on the porcelain can cause flashover."
+    },
+    "ft_lsg": {
+      "navn": "LV bushings",
+      "def": "Four bushings for the low-voltage side: the three phases and the neutral. The conductors in them are thicker, because the current is much larger, and the porcelain is shorter, because the voltage is low."
+    },
+    "ft_omskifter": {
+      "navn": "Tap changer",
+      "def": "With the handle on the cover one of five tappings on the high-voltage winding is selected, so the low voltage suits the network. It may only be done when the transformer is de-energised."
+    },
+    "ft_niveau": {
+      "navn": "Oil level indicator",
+      "def": "Shows that the tank is full. A drop in the level means that oil is leaking somewhere."
+    },
+    "ft_overtryk": {
+      "navn": "Pressure relief device",
+      "def": "Opens if the pressure in the tank rises quickly during a fault inside the transformer, so the tank does not burst."
+    },
+    "ft_hjul": {
+      "navn": "Rollers",
+      "def": "The transformer stands on rollers on a base frame, so it can be rolled into place in the substation."
+    },
+    "ft_kerne": {
+      "navn": "Core",
+      "def": "Three limbs and two yokes of thin, insulated sheets of grain-oriented electrical steel. The sheets are stepped, so the limb becomes almost round and fills the winding well. Thin sheets keep the eddy currents small."
+    },
+    "ft_lsv": {
+      "navn": "LV winding",
+      "def": "The low-voltage winding sits innermost, near the core. It is wound of aluminium foil over the whole height of the winding, because it must carry a large current with few turns."
+    },
+    "ft_hsv": {
+      "navn": "HV winding",
+      "def": "The high-voltage winding sits outside the low-voltage winding and has many turns of aluminium wire in layers. A cooling duct between the layers lets the oil flow up and carry the heat away."
+    },
+    "ft_barriere": {
+      "navn": "Barrier",
+      "def": "A pressboard cylinder between the two windings insulates the high voltage from the low voltage. The oil in the gap is part of the insulation."
+    },
+    "ft_spaend": {
+      "navn": "Clamping frame",
+      "def": "Steel sections round the yokes hold the core sheets and the windings together, so they do not shift during a short circuit."
+    },
+    "ft_afled": {
+      "navn": "Leads",
+      "def": "Bars and insulated cables bring the ends of the windings up to the bushings and the tap changer."
+    },
+    "ft_i1": {
+      "navn": "Primary current",
+      "def": "The current in the high-voltage winding. It is small, because the voltage is high; the three phases are displaced by a third of a period."
+    },
+    "ft_i2": {
+      "navn": "Secondary current",
+      "def": "The current in the low-voltage winding is as many times larger as the voltage is smaller. It flows opposite to the primary current."
+    },
+    "ft_flux": {
+      "navn": "Magnetic flux",
+      "def": "The alternating flux goes round in the core through the limbs and the yokes. The same flux passes through both windings on a limb, so the voltage in each winding is proportional to its number of turns."
+    },
+    "ft_p0": {
+      "navn": "No-load loss",
+      "def": "Loss in the core from hysteresis and eddy currents. It is there all the time while the transformer is connected, even without load."
+    },
+    "ft_pk": {
+      "navn": "Load loss",
+      "def": "Loss in the resistance of the windings. It grows with the current squared and is largest at full load."
+    },
+    "ft_uk": {
+      "navn": "Short-circuit impedance",
+      "def": "The voltage needed to drive the rated current through a short-circuited transformer, as a percentage of the rated voltage. It sets the short-circuit current and the voltage drop under load."
+    },
+    "ft_koel": {
+      "navn": "Natural cooling",
+      "def": "The oil is heated in the windings, rises and is cooled in the fins, after which it sinks again. The surrounding air takes the heat by natural convection."
+    }
+  }
+}

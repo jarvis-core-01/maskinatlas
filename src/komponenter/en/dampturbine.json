@@ -1,0 +1,182 @@
+{
+  "slug": "steam-turbine",
+  "titel": "Steam turbine",
+  "beskrivelse": "Single-stage steam turbine for driving a pump or a fan, cut open. The steam comes through the governor valve to the nozzle chamber, gains high velocity in the nozzles and gives up its energy to two rows of moving blades with reversing blades between them (a Curtis stage). The governor holds the speed, and the overspeed trip shuts off the steam if the turbine runs away.",
+  "kilde": {
+    "model": "Elliott YR, frame DYR (one Curtis stage, blade pitch diameter eighteen inches)",
+    "udgave": "Brochure, the table of the frames",
+    "maal": [
+      "The blade pitch diameter, speed, steam pressure and temperature, the size of the inlet and the exhaust and the power range for the frame (the table in the brochure)",
+      "All other dimensions are read on the sectional drawing and scaled to the pitch diameter: the shaft, the wheels and the height of the blades, the nozzle ring, the reversing blades, the casing, the carbon ring packings, the bearings and bearing housings, the pedestal, the support plate, the steam chest and the governor",
+      "The parts and their position: the positions on the sectional drawing (figure one in the symposium paper)",
+      "The flanges according to ASME B16.5"
+    ],
+    "antaget": [
+      "The sectional drawing is a typical YR turbine without a scale; that it shows a DYR, and that all dimensions can be scaled to the pitch diameter, is assumed",
+      "The shape of the casing outside the section: the cover is drawn round the shaft, and the lower part of the casing, the steam chest and the pedestal are drawn as their section extended backwards",
+      "The inlet and the exhaust are placed at the back, because the section does not show them; the flange classes are chosen from the pressure",
+      "The number of blades, the blade profile, the arc of the nozzle ring and the reversing blades and the number of nozzles",
+      "The number of carbon rings follows the sectional drawing; the springs round the rings and the cooling water passages in the bearing housings are not drawn",
+      "The wall thickness of the pipes, the size of the locating bearing and the build of the bearing liners",
+      "The governor housing, the linkage and the shape of the overspeed trip"
+    ],
+    "stykliste": "The positions on Elliott's sectional drawing of a typical single-stage turbine (figure one in the symposium paper)",
+    "bilag": [
+      {
+        "udgave": "2003, pp. 107–115",
+        "brugtTil": "The sectional drawing of a typical single-stage YR turbine with all positions, the steam chest with governor and trip valve and the description of the Curtis stage",
+        "udgiver": "Cerce (Elliott Company) and Patel, Proceedings of the Twentieth International Pump Users Symposium (copy at 911metallurgist)"
+      }
+    ]
+  },
+  "grupper": {
+    "Rotor og skovle": "Rotor and blades",
+    "Hus og tætninger": "Casing and seals",
+    "Lejer og støtter": "Bearings and supports",
+    "Regulering og sikkerhed": "Control and safety"
+  },
+  "dele": [
+    "Rotor shaft",
+    "Wheels with blades",
+    "Reversing blades",
+    "Nozzle ring",
+    "Casing cover",
+    "Exhaust end casing",
+    "Steam end casing with nozzle chamber",
+    "Carbon ring packings",
+    "Sealing glands",
+    "Sentinel valve",
+    "Journal bearings",
+    "Bearing housings",
+    "Oil rings",
+    "Locating bearing",
+    "Bearing pedestal",
+    "Rocking foot",
+    "Shaft seals at the bearing housings",
+    "Steam chest",
+    "Governor valve",
+    "Governor",
+    "Governor coupling",
+    "Overspeed trip",
+    "Governor linkage"
+  ],
+  "labels": {
+    "dt_aksel": {
+      "navn": "Rotor shaft",
+      "def": "The shaft carries the wheels and drives the pump or the fan at the coupling end. At the other end it drives the governor and carries the overspeed trip."
+    },
+    "dt_hjul": {
+      "navn": "Wheels",
+      "def": "Two discs, shrunk and keyed onto the shaft, with a ring of blades at the rim. The blades sit in slots in the disc and are tied together by a shroud band. The steam from the nozzles pushes on the blades in the first row, is turned in the reversing blades and pushes again on the blades in the second row. The blades in the second row are longer, because the steam is slower there."
+    },
+    "dt_vende": {
+      "navn": "Reversing blades",
+      "def": "Fixed blades between the two rows of moving blades. They turn the steam, so it meets the second row in the right direction. They sit only opposite the nozzles."
+    },
+    "dt_dyse": {
+      "navn": "Nozzle ring",
+      "def": "The nozzles convert the pressure of the steam into velocity: the whole pressure drop takes place here. They sit on only part of the circumference (partial admission), and more nozzles can be opened with hand valves at higher load."
+    },
+    "dt_daeksel": {
+      "navn": "Casing cover",
+      "def": "The upper half of the casing. The casing is split horizontally at the shaft, so the cover can be lifted off and the rotor taken out without moving the bearings."
+    },
+    "dt_udstod": {
+      "navn": "Exhaust casing",
+      "def": "The lower part of the casing on the exhaust side. The steam from the blades collects here and leaves through the exhaust branch."
+    },
+    "dt_damphus": {
+      "navn": "Steam end casing",
+      "def": "The lower part of the casing on the steam side with the nozzle chamber, where the steam from the steam chest waits in front of the nozzles."
+    },
+    "dt_kul": {
+      "navn": "Carbon ring packing",
+      "def": "Four carbon rings round the shaft on each side, held together by springs. They seal where the shaft leaves the casing. Worn rings let steam out along the shaft and water into the bearing oil."
+    },
+    "dt_gland": {
+      "navn": "Sealing gland",
+      "def": "The ring holds the carbon ring packing against the wall of the casing and seals between them."
+    },
+    "dt_sentinel": {
+      "navn": "Sentinel valve",
+      "def": "A small spring-loaded valve on the casing that opens and gives an audible warning if the pressure in the casing gets too high. It is a warning and cannot relieve the whole steam flow."
+    },
+    "dt_leje": {
+      "navn": "Journal bearing",
+      "def": "Plain bearings with liners at each end carry the rotor on an oil film."
+    },
+    "dt_lejehus": {
+      "navn": "Bearing housing",
+      "def": "The housing round the bearing has oil in the bottom and passages with cooling water that keep the oil cool. It sits outside the steam casing; steam leaking out along the shaft can otherwise get into the oil."
+    },
+    "dt_oliering": {
+      "navn": "Oil rings",
+      "def": "Loose rings hang on the shaft and dip into the oil. When the shaft turns, the rings turn with it and lift oil up onto the bearing. If a ring stops turning, the bearing gets no oil. At high speeds the rings are not effective enough, and the bearings are pressure lubricated instead."
+    },
+    "dt_styreleje": {
+      "navn": "Locating bearing",
+      "def": "A ball bearing on the steam side holds the rotor in place axially. A Curtis stage gives only a small axial force, because the whole pressure drop takes place in the nozzles."
+    },
+    "dt_buk": {
+      "navn": "Bearing pedestal",
+      "def": "The fixed foot under the bearing at the exhaust end. The casing is locked here at the driven machine, so the shaft stays in line with the coupling."
+    },
+    "dt_stotte": {
+      "navn": "Rocking foot",
+      "def": "A vertical foot under the steam side that can rock. The casing is locked at the pedestal, so it can grow in length away from the driven machine when it gets hot, without the shaft moving at the coupling."
+    },
+    "dt_muffe": {
+      "navn": "Shaft seal",
+      "def": "A seal in the end wall of the bearing housing keeps the oil in and steam and dirt out where the shaft passes through the wall."
+    },
+    "dt_kasse": {
+      "navn": "Steam chest",
+      "def": "The steam comes in here. The chest holds the governor valve and the trip valve, which are two separate functions even though they sit in the same body."
+    },
+    "dt_ventil": {
+      "navn": "Governor valve",
+      "def": "The valve controls how much steam goes to the nozzles and thus the speed. It is moved by the governor through the linkage."
+    },
+    "dt_regulator": {
+      "navn": "Governor",
+      "def": "The governor senses the speed and opens or closes the governor valve, so the speed is held even when the load changes."
+    },
+    "dt_kobling": {
+      "navn": "Governor coupling",
+      "def": "The coupling connects the end of the shaft with the governor drive."
+    },
+    "dt_trip": {
+      "navn": "Overspeed trip",
+      "def": "A spring-loaded pin in the shaft flies out when the speed gets too high and releases the trip valve. It is tested by letting the turbine run up in speed under supervision."
+    },
+    "dt_stang": {
+      "navn": "Governor linkage",
+      "def": "The linkage transfers the movement of the governor to the stem of the governor valve. Play or a sticking rod gives a hunting speed."
+    },
+    "dt_p1": {
+      "navn": "Steam inlet",
+      "def": "Steam at high pressure and high temperature enters the steam chest. The colour shows the pressure: gold before the nozzles and blue after."
+    },
+    "dt_dysestrom": {
+      "navn": "Nozzle flow",
+      "def": "In the nozzles the pressure falls to the exhaust pressure, and the steam gains high velocity. The pressure is the same on both sides of the moving blades; it is the velocity of the steam that gives the force."
+    },
+    "dt_p2": {
+      "navn": "Exhaust steam",
+      "def": "The steam leaves the turbine at low pressure: either to a condenser under vacuum or at back pressure for heating or a process."
+    },
+    "dt_curtis": {
+      "navn": "Curtis stage",
+      "def": "A velocity stage: the high velocity of the steam from the nozzles is used in two rows of moving blades instead of one, so the blades can run slower relative to the steam, and the whole pressure drop is taken in one stage. This gives a simple, robust turbine, but a lower efficiency than several pressure stages."
+    },
+    "dt_n": {
+      "navn": "Speed",
+      "def": "The governor holds the speed. If it suits the machine, the pump or the fan is driven directly; otherwise a gear is put in between.",
+      "enhed": "rpm"
+    },
+    "dt_P": {
+      "navn": "Shaft power",
+      "def": "The power depends on the steam flow and the difference in the enthalpy of the steam from inlet to exhaust. More open nozzles give more power at the same pressure."
+    }
+  }
+}

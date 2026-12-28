@@ -1,0 +1,161 @@
+{
+  "slug": "gas-turbine",
+  "titel": "Gas turbine",
+  "beskrivelse": "Two-shaft marine gas turbine, cut open. The gas generator is a multistage compressor and a high-pressure turbine on the same shaft with an annular combustor between them. The gas from the gas generator drives a free power turbine on its own shaft, which drives the ship's gearbox or a generator.",
+  "kilde": {
+    "titel": "Fundamentals of Gas Turbine Engines (after NAVEDTRA 14114, Gas Turbine Systems Technician), figure 1-33",
+    "udgiver": "US Navy (public domain), the course at CED Engineering",
+    "model": "GE LM2500, marine version",
+    "udgave": "M04-041",
+    "maal": [
+      "The length of the engine and, as a check, its height (GE's table of the marine gas turbines)",
+      "The number of stages in the compressor, the high-pressure turbine and the power turbine and the speed and direction of rotation of the power turbine (GE's data sheet)",
+      "The radii of the flow path, the position and length of the compressor, the combustor, the turbines and the frames, the inlet bellmouth and the exhaust, read on the Navy's longitudinal section and scaled to the length of the engine",
+      "The parts and their order (the Navy's longitudinal section and description)"
+    ],
+    "antaget": [
+      "The section has no scale; that the brackets of the figure correspond to GE's engine length, and that the whole engine can be scaled to it, is assumed",
+      "The rings and arms that turn the variable stator vanes, and the number of variable rows",
+      "The number of blades in each row, the blade profile and angles, the number of struts in the frames and the shape of the rotor discs",
+      "The number and position of the fuel nozzles, the bearings and their housings",
+      "The shape of the accessory gearbox, the engine mounts and the base frame; the exhaust collector is drawn as a box with the outlet upwards",
+      "The speed of the gas generator in the animation is set to about two and a half times that of the power turbine; both turn the same way"
+    ],
+    "stykliste": "The Navy's longitudinal section and description of the LM2500: inlet, compressor with stator vanes, compressor rear frame, combustor, high-pressure turbine, turbine mid frame, power turbine, turbine rear frame, exhaust, bearings and accessory gearbox",
+    "bilag": [
+      {
+        "udgave": "2021",
+        "brugtTil": "The number of stages, the speed and direction of rotation of the power turbine and the split compressor casing"
+      },
+      {
+        "udgave": "brochure",
+        "brugtTil": "The length, height and weight of the engine, to which the section is scaled",
+        "titel": "GE Marine experience (the table of the marine gas turbines)"
+      }
+    ]
+  },
+  "grupper": {
+    "Indløb og kompressor": "Inlet and compressor",
+    "Brændkammer og turbiner": "Combustor and turbines",
+    "Aksler og udstød": "Shafts and exhaust"
+  },
+  "dele": [
+    "Inlet bellmouth with centre body",
+    "Front frame",
+    "Compressor rotor",
+    "Inlet guide vanes and variable stator vanes",
+    "Compressor casing",
+    "Compressor rear frame",
+    "Combustor",
+    "Fuel nozzles",
+    "High-pressure turbine",
+    "Turbine mid frame",
+    "Power turbine",
+    "Turbine rear frame",
+    "Exhaust",
+    "Gas generator shaft",
+    "Power turbine shaft and coupling",
+    "Bearings",
+    "Accessory gearbox",
+    "Mounts and base frame"
+  ],
+  "labels": {
+    "gt_indlob": {
+      "navn": "Inlet bellmouth",
+      "def": "The bellmouth and the centre body lead the air smoothly into the compressor without swirl, which could cause surging."
+    },
+    "gt_forramme": {
+      "navn": "Front frame",
+      "def": "The frame with struts carries the front bearing and drives the accessory gearbox through a radial shaft."
+    },
+    "gt_komp": {
+      "navn": "Compressor",
+      "def": "Sixteen stages of moving blades on the gas generator rotor compress the air. The blades get shorter towards the rear, because the air takes up less room as the pressure rises. Dirt on the blades gives lower pressure and higher fuel consumption, which is why the compressor is washed."
+    },
+    "gt_vsv": {
+      "navn": "Stator vanes",
+      "def": "Fixed vanes between the moving blades lead the air on to the next stage. The vanes in the front stages can be turned by rings outside the casing, so the compressor does not surge at low speed."
+    },
+    "gt_komphus": {
+      "navn": "Compressor casing",
+      "def": "The casing is split lengthwise, so the upper half can be lifted off and blades can be replaced on board without taking the engine out."
+    },
+    "gt_crf": {
+      "navn": "Compressor rear frame",
+      "def": "The frame carries one of the gas generator bearings. A diffuser slows the air from the compressor before it enters the combustor."
+    },
+    "gt_braend": {
+      "navn": "Combustor",
+      "def": "An annular chamber round the shaft. Part of the air enters at the nozzles and burns the fuel; the rest comes in through holes in the walls of the chamber, cools them and mixes with the gas, so it is not too hot when it reaches the turbine."
+    },
+    "gt_dyse": {
+      "navn": "Fuel nozzles",
+      "def": "The nozzles sit in a ring round the chamber and atomise the fuel. A clogged nozzle gives a cold streak in the gas and uneven heat on the turbine."
+    },
+    "gt_hpt": {
+      "navn": "High-pressure turbine",
+      "def": "Two turbine stages on the same shaft as the compressor. It takes as much energy from the hot gas as the compressor needs. The blades are cooled with air from the compressor."
+    },
+    "gt_tmf": {
+      "navn": "Mid frame",
+      "def": "The frame between the two turbines carries bearings for both rotors and leads the gas outwards to the larger diameter of the power turbine."
+    },
+    "gt_at": {
+      "navn": "Power turbine",
+      "def": "Six stages on a free rotor that is not mechanically connected to the gas generator. It converts the rest of the energy in the gas into shaft power for the ship's gearbox or a generator."
+    },
+    "gt_trf": {
+      "navn": "Rear frame",
+      "def": "The rearmost frame carries the rear bearing of the power turbine and straightens the gas before it goes to the exhaust."
+    },
+    "gt_udstod": {
+      "navn": "Exhaust",
+      "def": "A diffuser and a collector turn the gas up into the ship's funnel. The shaft to the gearbox goes out through a tunnel in the middle of the exhaust."
+    },
+    "gt_ggaksel": {
+      "navn": "Gas generator rotor",
+      "def": "The compressor and the high-pressure turbine sit on the same rotor. The starter turns it up through the accessory gearbox."
+    },
+    "gt_ataksel": {
+      "navn": "Power turbine shaft",
+      "def": "A separate shaft runs aft from the power turbine to a flexible coupling and on to the gearbox."
+    },
+    "gt_leje": {
+      "navn": "Bearings",
+      "def": "Ball and roller bearings in sumps that are lubricated and cooled with oil and sealed with air from the compressor. Oil in a sump that does not come back can burn in the hot section."
+    },
+    "gt_gear": {
+      "navn": "Accessory gearbox",
+      "def": "Below the compressor. It is driven by the gas generator and drives the fuel pump, the lube oil pumps and the starter."
+    },
+    "gt_ophaeng": {
+      "navn": "Mounts",
+      "def": "The engine hangs in a front and a rear mount on a base frame that stands on dampers, so shocks and noise do not go into the ship."
+    },
+    "gt_luft": {
+      "navn": "Air",
+      "def": "The air is drawn in and compressed stage by stage. The colour shows the pressure: blue at the inlet, gold after the compressor and in the combustor and blue again after the turbines."
+    },
+    "gt_forbr": {
+      "navn": "Combustion gas",
+      "def": "In the combustor the temperature rises sharply at almost the same pressure. The gas expands and gains more energy than the compressor used."
+    },
+    "gt_ud": {
+      "navn": "Exhaust gas",
+      "def": "The gas leaves the power turbine at almost ambient pressure, but still very hot. The heat can be recovered in an exhaust gas boiler."
+    },
+    "gt_gg": {
+      "navn": "Gas generator",
+      "def": "Compressor, combustor and high-pressure turbine together. The high-pressure turbine uses only what the compressor needs; the rest of the energy is left in the gas."
+    },
+    "gt_fri": {
+      "navn": "Free power turbine",
+      "enhed": "rpm",
+      "def": "The power turbine can run at a different speed from the gas generator. This makes the engine good for propulsion, where the propeller speed must be able to change."
+    },
+    "gt_effekt": {
+      "navn": "Shaft power",
+      "def": "The power is controlled with the fuel flow. At high air temperature the power falls, because the air is lighter, so the compressor delivers a smaller mass flow."
+    }
+  }
+}
