@@ -95,7 +95,7 @@ Er du enig, eller synes du, jeg maler fanden på væggen? [Skriv til mig](/konta
 ## Kilder og forbehold
 
 Indlægget er skrevet sammen med Claude, som er lavet af Anthropic, altså det firma, det handler om. Claude har slået
-tallene fra METR op i selve rapporterne, men de er lange, og oversættelserne til dansk er vores. Finder du en fejl, så
+tallene fra METR op i selve rapporterne, men de er lange, og der kan være fejl i oversættelserne til dansk. Finder du en, så
 sig til.
 
 - [METR: kontrol og overvågning](https://metr.org/blog/2026-12-22-anthropic-control-assessment/), også som

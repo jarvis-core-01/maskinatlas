@@ -2,7 +2,7 @@
 // scripts/pak-skills.mjs pakker dem som public/skills/<navn>.zip. Vagterne (VAGTER nedenfor) er Claude Code-plugins i
 // vagter/<navn>/, og man installerer dem fra markedspladsen i .claude-plugin/marketplace.json. De vises på /skills/
 // under Vagter og har en side på samme adresse som skillene. Andres skills (EKSTERNE nedenfor) ligger på deres egen
-// GitHub; her står kun, hvilken version vi har testet, og testopgaverne og resultaterne ligger i eksterne/<navn>/.
+// GitHub; her står kun, hvilken version der er testet, og testopgaverne og resultaterne ligger i eksterne/<navn>/.
 // Her står kun det, siden skal vise om dem.
 import { existsSync, readFileSync } from 'node:fs';
 import { github } from './profil';
@@ -50,7 +50,7 @@ type Omtale = {
   /** Kørsler pr. testopgave med og uden skill. Udeladt: én. */
   koersler?: 2;
 };
-/** En skill, som andre har lavet: hvem, hvor, under hvilken licens, og hvilket commit vi har testet. */
+/** En skill, som andre har lavet: hvem, hvor, under hvilken licens, og hvilket commit der er testet. */
 type Ekstern = { af: string; afUrl: string; repo: string; commit: string; licens: string };
 const kraeverRepo = (eksempel: string) =>
   `Kræver Claude Code og en klon af GitHub-repoet. Pak zip-filen ud i ~/.claude/skills/, og bed så Claude om det, fx "${eksempel}".`;
@@ -110,7 +110,7 @@ const omtale: Record<string, Omtale> = {
     brug:
       'Kræver kodeudførelse med Python. Tabellerne i DS/HD 60364 og producenternes kurver må ikke deles, så de er ikke med: AI\'en siger, præcis hvad der skal slås op. Har du dem selv, kan skillen læse dem på din egen computer (scripts/byg_privat.py).',
     koersler: 2,
-    testet: 'Fem opgaver med egne tal, hver løst to gange med og to gange uden skill og holdt op mod 19 krav: kortslutningsstrømme gennem transformer og kabler, en C32 på et for langt kabel, tre parallelle kabler, en smeltesikring uden kurve og indstilling af et elektronisk relæ. Konklusionerne var rigtige i alle fire kørsler. Med skill var alle 19 krav opfyldt begge gange, uden skill 19 og 14: Den ene kørsel brugte andre spændingsfaktorer end dem, de danske opgaver regner med, så de mindste kortslutningsstrømme blev op til 6 % for høje. Testen fandt også en fejl i skillen. Den regnede strømmen baglæns gennem parallelle kabler 20 % for lavt, og det er rettet bagefter. Regneprogrammet er desuden prøvet på 89 tal fra løste opgaver og autorisationsprøver. De fem opgaver har vi selv bedømt. I målingen på ti hjemmeopgaver gik Opus 5.6 fra 72 til 83 % rigtige med den udgave, du kan hente. Næsten hele gevinsten lå i tre opgaver, der mangler forudsætninger. Med vores egne tabeller og kurver blev det 95 %, men det er kun kørt én gang.',
+    testet: 'Fem opgaver med egne tal, hver løst to gange med og to gange uden skill og holdt op mod 19 krav: kortslutningsstrømme gennem transformer og kabler, en C32 på et for langt kabel, tre parallelle kabler, en smeltesikring uden kurve og indstilling af et elektronisk relæ. Konklusionerne var rigtige i alle fire kørsler. Med skill var alle 19 krav opfyldt begge gange, uden skill 19 og 14: Den ene kørsel brugte andre spændingsfaktorer end dem, de danske opgaver regner med, så de mindste kortslutningsstrømme blev op til 6 % for høje. Testen fandt også en fejl i skillen. Den regnede strømmen baglæns gennem parallelle kabler 20 % for lavt, og det er rettet bagefter. Regneprogrammet er desuden prøvet på 89 tal fra løste opgaver og autorisationsprøver. De fem opgaver er ikke bedømt af en lærer. I målingen på ti hjemmeopgaver gik Opus 5.6 fra 72 til 83 % rigtige med den udgave, du kan hente. Næsten hele gevinsten lå i tre opgaver, der mangler forudsætninger. Med mine egne tabeller og kurver blev det 95 %, men det er kun kørt én gang.',
   },
   fejlfinding: {
     titel: 'Fejlfinding',
@@ -192,7 +192,7 @@ const VAGTER: Record<string, Omtale> = {
 };
 
 // Andres skills. De skal igennem tjeklisten i CONTRIBUTING.md (afsnittet Skills), før de kommer på. Man henter den
-// version, vi har testet (commit), som zip fra GitHub; der ligger ingen kopi her. Testopgaverne ligger i
+// version, der er testet (commit), som zip fra GitHub; der ligger ingen kopi her. Testopgaverne ligger i
 // eksterne/<navn>/evals/, og rådata fra testen (alle kørsler med og uden skill) i eksterne/<navn>/resultater.json.
 const EKSTERNE: Record<string, Omtale & { ekstern: Ekstern }> = {
   'thermal-fluids-calc': {
@@ -207,7 +207,7 @@ const EKSTERNE: Record<string, Omtale & { ekstern: Ekstern }> = {
       licens: 'MIT',
     },
     kort:
-      'Får Claude til at slå stofdata op i CoolProp, et åbent bibliotek med data for vand, damp, luft, kølemidler, brine og termoolie, i stedet for at huske dem. Med tallene regner den tryktab og løftehøjde i rør, varmevekslere (LMTD og ε-NTU) og køleribber, og den tjekker energibalance, strømningsform og hastighed. Vi har testet stofdata og tryktab i rør.',
+      'Får Claude til at slå stofdata op i CoolProp, et åbent bibliotek med data for vand, damp, luft, kølemidler, brine og termoolie, i stedet for at huske dem. Med tallene regner den tryktab og løftehøjde i rør, varmevekslere (LMTD og ε-NTU) og køleribber, og den tjekker energibalance, strømningsform og hastighed. Stofdata og tryktab i rør er testet.',
     brug:
       "Kræver Claude Code og Python med CoolProp (pip install CoolProp). Den virker ikke som tekst i andre AI'er, for stofdataene kommer fra CoolProp.",
     begraensninger: [

@@ -44,7 +44,7 @@ npm run preview    # viser det byggede site
 
 | Hvad | Hvor | URL |
 |---|---|---|
-| Målinger: hvad AI kan og ikke kan, fag for fag (kun vores egne tal og fund, aldrig lærernes opgaver) | `src/data/maalinger.ts` (tal og listen over fag), `src/views/Maalinger.astro` (overblik), `src/views/maalinger/*.astro` (ét fag pr. fil) | `/maalinger/`, `/maalinger/<fag>/` |
+| Målinger: hvad AI kan og ikke kan, fag for fag (kun egne tal og fund, aldrig lærernes opgaver) | `src/data/maalinger.ts` (tal og listen over fag), `src/views/Maalinger.astro` (overblik), `src/views/maalinger/*.astro` (ét fag pr. fil) | `/maalinger/`, `/maalinger/<fag>/` |
 | Projekter: det, der er færdigt og i brug (et projekt med `kladde: true` vises ikke) | `src/data/projekter.ts`, billeder i `public/img/projekter/<id>.webp` | `/projekter/` |
 | Blogindlæg (markdown, KaTeX med `$…$`) | `src/content/blog/*.md` | `/blog/<fil>/` |
 | Værkstedet: det, der er planlagt, i gang og sat i drift | `src/data/vaerkstedet.ts` | `/vaerkstedet/` |

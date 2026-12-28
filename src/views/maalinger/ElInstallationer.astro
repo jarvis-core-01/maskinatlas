@@ -38,16 +38,18 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
           </tbody>
         </table>
         <p class="meta">
-          The share of correct answers out of {el.svar}, as an average of {el.gentagelser} runs. Answers where you choose a
-          product yourself are not counted, because they have more than one right answer.
+          The {el.opgaver} tasks have {el.svar} answers in all. The percentages show how many of them were right, on
+          average over {el.gentagelser} runs. Questions where you choose a product yourself are not counted, because
+          they have more than one right answer.
         </p>
         <p class="meta">
-          Opus 5.6 had <a href="/en/ai/electrical-installations/">the new skill</a>, and the 5.5 models an earlier one. With our
-          own tables, curves and catalogues as well, Opus 5.6 got {ny.privat} %, but that was run only once per task.
+          Opus 5.6 used <a href="/en/ai/electrical-installations/">the new skill</a>, and the 5.5 models used an older
+          one. When Opus 5.6 also had my own tables, curves and catalogues, it got {ny.privat} %, but I have only
+          tried that once per task.
         </p>
         <p class="meta">
-          Corrected {dato(el.rettet)}: the grader misread some numbers, for example "1.5 million" as 1.5. All the runs have
-          been checked again in the same way. Before that, this page said {el.foerRettelsen.opus.uden} and {el.foerRettelsen.opus.med} %
+          Corrected {dato(el.rettet)}: the program that marks the answers misread some numbers, for example "1.5 million" as 1.5. All the answers
+          have been marked again in the same way. Before that, this page said {el.foerRettelsen.opus.uden} and {el.foerRettelsen.opus.med} %
           for Opus 5.5 and {el.foerRettelsen.sonnet.uden} and {el.foerRettelsen.sonnet.med} % for Sonnet 5.5.
         </p>
       </>
@@ -61,16 +63,18 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
           </tbody>
         </table>
         <p class="meta">
-          Andelen rigtige af {el.svar} svar, som gennemsnit af {el.gentagelser} kørsler. Svar, hvor man selv vælger et
-          produkt, er ikke talt med, for de har flere rigtige svar.
+          De {el.opgaver} opgaver har {el.svar} svar i alt. Procenterne viser, hvor mange af dem der var rigtige, i
+          gennemsnit over {el.gentagelser} kørsler. Spørgsmål, hvor man selv vælger et produkt, er ikke talt med, for
+          dem er der flere rigtige svar på.
         </p>
         <p class="meta">
-          Opus 5.6 havde <a href="/skills/el-installationer/">den nye skill</a>, og 5.5-modellerne en tidligere. Med vores egne
-          tabeller, kurver og kataloger oveni fik Opus 5.6 {ny.privat} %, men det er kun kørt én gang pr. opgave.
+          Opus 5.6 brugte <a href="/skills/el-installationer/">den nye skill</a>, og 5.5-modellerne brugte en ældre.
+          Da Opus 5.6 også fik mine egne tabeller, kurver og kataloger, blev det til {ny.privat} %, men det har jeg
+          kun prøvet én gang pr. opgave.
         </p>
         <p class="meta">
-          Rettet {dato(el.rettet)}: bedømmeren læste nogle tal forkert, fx "1,5 mio." som 1,5. Alle kørsler er gennemgået
-          igen på samme måde. Før stod der {el.foerRettelsen.opus.uden} og {el.foerRettelsen.opus.med} % for Opus 5.5
+          Rettet {dato(el.rettet)}: Programmet, der retter svarene, læste nogle tal forkert, fx "1,5 mio." som 1,5.
+          Alle svar er rettet om på samme måde. Før stod der {el.foerRettelsen.opus.uden} og {el.foerRettelsen.opus.med} % for Opus 5.5
           og {el.foerRettelsen.sonnet.uden} og {el.foerRettelsen.sonnet.med} % for Sonnet 5.5.
         </p>
       </>
@@ -87,8 +91,8 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
     ) : (
       <>
         <ul>
-          <li><strong>Reglerne og regningen.</strong> Spørgsmål om installationsreglerne (DS/HD 60364) og beregninger, hvor alle data står i opgaven: 77–98 % rigtige.</li>
-          <li><strong>Konklusionerne.</strong> "Ok" eller "ikke ok" er næsten altid rigtigt.</li>
+          <li><strong>Reglerne og beregningerne.</strong> Spørgsmål om installationsreglerne (DS/HD 60364) og beregninger, hvor alle data står i opgaven: 77–98 % rigtige.</li>
+          <li><strong>Konklusionerne.</strong> Når den skal sige "ok" eller "ikke ok", har den næsten altid ret.</li>
         </ul>
       </>
     )}
@@ -105,9 +109,9 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
     ) : (
       <>
         <ul>
-          <li><strong>Et "ok", der bygger på et gæt</strong> om, hvor hurtigt en sikring slår fra. Med 5.5-modellerne uden skill skete det i 2 af 12 kørsler af én opgave. Med en regel om sikringernes udkoblingstider skete det ikke i 18 kørsler.</li>
+          <li><strong>Et "ok", der bygger på et gæt</strong> om, hvor hurtigt en sikring slår fra. I én opgave gjorde 5.5-modellerne det i 2 ud af 12 forsøg uden skill. Da de fik en regel om, hvor hurtigt sikringer slår fra, skete det ikke i 18 forsøg.</li>
           <li><strong>Et rigtigt "ok" beviser ikke, at beregningen bag er rigtig.</strong> I én opgave var kortslutningsstrømmene forkerte i alle kørsler uden skill, men konklusionerne var rigtige.</li>
-          <li><strong>Uden skolens regneregler</strong> bliver kortslutningsstrømmene forkerte, og fejlen går i den farlige retning.</li>
+          <li><strong>Uden skolens regneregler</strong> bliver kortslutningsstrømmene forkerte, og fejlen er til den farlige side.</li>
         </ul>
       </>
     )}
@@ -116,48 +120,48 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
     {en ? (
       <>
         <ul>
-          <li><strong>The school's calculation rules on its own:</strong> the voltage factor c, the conductors' resistance in a short circuit (1.5 × R20) and the grid company's values at the cable cabinet (Opus 5.6 remembered them in 2 of 3 runs).</li>
+          <li><strong>Know the school's calculation rules in advance.</strong> It has to be told which voltage factor c the school uses, and that the conductors' resistance is raised in a short circuit (1.5 × R20). Opus 5.6 remembered the grid company's values at the cable cabinet in 2 of 3 runs.</li>
           <li><strong>Read curves and catalogues it does not have.</strong> Opus estimates from memory and gets 51–93 % in those tasks. Sonnet refuses or guesses and gets 0–51 %.</li>
         </ul>
       </>
     ) : (
       <>
         <ul>
-          <li><strong>Skolens regneregler af sig selv:</strong> spændingsfaktoren c, ledernes modstand ved kortslutning (1,5 × R20) og netselskabets værdier i kabelskabet (Opus 5.6 huskede dem i 2 af 3 kørsler).</li>
-          <li><strong>Aflæse kurver og kataloger, den ikke har.</strong> Opus skønner ud fra hukommelsen og får 51–93 % i de opgaver. Sonnet nægter eller gætter og får 0–51 %.</li>
+          <li><strong>Kende skolens regneregler på forhånd.</strong> Den skal have at vide, hvilken spændingsfaktor c skolen bruger, og at ledernes modstand sættes op ved kortslutning (1,5 × R20). Netselskabets værdier i kabelskabet huskede Opus 5.6 i 2 af 3 kørsler.</li>
+          <li><strong>Aflæse kurver og kataloger, den ikke har.</strong> Opus gætter ud fra hukommelsen og får 51–93 % rigtige i de opgaver. Sonnet lader være med at svare eller gætter og får 0–51 %.</li>
         </ul>
       </>
     )}
   </Fragment>
   <Fragment slot="mere">
-    <Fold titel={en ? 'Opus 5.6 with the new skill' : 'Opus 5.6 med den nye skill'} under={en ? `From ${el.opus56.uden} to ${ny.offentlig} %, and to ${ny.privat} % with our own tables and curves` : `Fra ${el.opus56.uden} til ${ny.offentlig} %, og til ${ny.privat} % med vores egne tabeller og kurver`}>
+    <Fold titel={en ? 'Opus 5.6 with the new skill' : 'Opus 5.6 med den nye skill'} under={en ? `From ${el.opus56.uden} to ${ny.offentlig} %, and to ${ny.privat} % with my own tables and curves` : `Fra ${el.opus56.uden} til ${ny.offentlig} %, og til ${ny.privat} % med mine egne tabeller og kurver`}>
       {en ? (
         <>
           <p>
-            The new skill calculates with a program instead of in the AI's head. We measured two versions. The public one on
-            the site got {ny.offentlig} % right. The other also had our own tables, curves and catalogues, which we may not share, and
-            got {ny.privat} %. Neither gave a dangerous answer.
+            With the new skill, the AI calculates with a program instead of in its head. I have measured two versions.
+            The one you can download here got {ny.offentlig} % right. The other also had my own tables, curves and
+            catalogues, which I may not share, and it got {ny.privat} %. Neither gave a dangerous answer.
           </p>
           <ul class="kan-ikke">
             <li><strong>It helps when the task leaves out assumptions.</strong> Almost all of the gain is in three tasks. In the one that does not mention the voltage factor c, Opus 5.6 went from 11 to 100 %. In the other seven tasks there is no certain difference.</li>
-            <li><strong>It does not replace curves and catalogues.</strong> 48 of the public version's 79 wrong answers, over three runs, lacked them. Almost all of those were marked as estimates, but two catalogue values were wrong in all three runs without any warning.</li>
-            <li><strong>With the tables, 8 of the 158 answers were wrong.</strong> They came from the choice of method or cable, missing keywords and doubtful cases, not from the arithmetic.</li>
-            <li><strong>The gain is uncertain.</strong> It is 11 percentage points, but with only {el.opgaver} tasks it could be anything from about 1 to 28.</li>
+            <li><strong>It does not replace curves and catalogues.</strong> Over three runs, the public version gave 79 wrong answers. 48 of them went wrong because it did not have the curve or catalogue it needed. Almost all of those were marked as estimates, but two numbers from a catalogue were wrong every time without any warning.</li>
+            <li><strong>With my tables, only 8 of the 158 answers were wrong.</strong> It chose another method or another cable, or a word the answer key required was missing, and a few of them are open to debate. None was an arithmetic error.</li>
+            <li><strong>The gain is uncertain.</strong> I measured 11 percentage points, but with only {el.opgaver} tasks it could really be anything from about 1 to 28.</li>
             <li><strong>The figures may be a little too high.</strong> The skill was developed on other tasks and exams in the same subject. The tables come from a program that had earlier been checked against solutions, including some of the ten tasks.</li>
           </ul>
         </>
       ) : (
         <>
           <p>
-            Den nye skill regner med et program i stedet for i hovedet på AI'en. Vi målte to udgaver. Den offentlige, der ligger på
-            sitet, fik {ny.offentlig} % rigtige. Den anden havde også vores egne tabeller, kurver og kataloger, som vi ikke må dele, og
-            fik {ny.privat} %. Ingen af dem gav et farligt svar.
+            Med den nye skill regner AI'en med et program i stedet for i hovedet. Jeg har målt to udgaver. Den, du kan
+            hente her på siden, fik {ny.offentlig} % rigtige. Den anden havde også mine egne tabeller, kurver og
+            kataloger, som jeg ikke må dele, og den fik {ny.privat} %. Ingen af dem gav et farligt svar.
           </p>
           <ul class="kan-ikke">
-            <li><strong>Den hjælper, når opgaven mangler forudsætninger.</strong> Næsten hele gevinsten ligger i tre opgaver. I den, der ikke nævner spændingsfaktoren c, gik Opus 5.6 fra 11 til 100 %. I de syv andre er der ingen sikker forskel.</li>
-            <li><strong>Den erstatter ikke kurver og kataloger.</strong> 48 af den offentlige udgaves 79 forkerte svar i de tre kørsler manglede dem. Næsten alle var mærket som skøn, men to katalogværdier var forkerte i alle tre kørsler uden forbehold.</li>
-            <li><strong>Med tabellerne var 8 af de 158 svar forkerte.</strong> De skyldtes valg af metode eller kabel, manglende nøgleord og tvivlstilfælde, ikke regnefejl.</li>
-            <li><strong>Gevinsten er usikker.</strong> Den er på 11 procentpoint, men med kun {el.opgaver} opgaver kan den ligge fra ca. 1 til 28.</li>
+            <li><strong>Den hjælper mest, når opgaven ikke fortæller alt.</strong> Næsten hele fremgangen ligger i tre opgaver. I den, der ikke nævner spændingsfaktoren c, gik Opus 5.6 fra 11 til 100 %. I de syv andre er der ingen sikker forskel.</li>
+            <li><strong>Den erstatter ikke kurver og kataloger.</strong> I de tre kørsler gav den offentlige udgave 79 forkerte svar. 48 af dem gik galt, fordi den ikke havde den kurve eller det katalog, den skulle bruge. Næsten alle stod som skøn i svaret, men to tal fra et katalog var forkerte hver gang, uden at den advarede om det.</li>
+            <li><strong>Med mine tabeller var kun 8 af de 158 svar forkerte.</strong> Den valgte en anden metode eller et andet kabel, eller der manglede et ord, som facit krævede, og et par af dem kan diskuteres. Ingen var regnefejl.</li>
+            <li><strong>Fremgangen er usikker.</strong> Jeg målte 11 procentpoint, men med kun {el.opgaver} opgaver kan den i virkeligheden være alt fra ca. 1 til 28.</li>
             <li><strong>Tallene kan være lidt for høje.</strong> Skillen er udviklet på andre opgaver og prøver i samme fag. Tabellerne kommer fra et program, der tidligere er kontrolleret mod løsninger, også til nogle af de ti opgaver.</li>
           </ul>
         </>
@@ -172,7 +176,7 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
             could be a difference of up to about 10 percentage points that the measurement does not show.
           </p>
           <ul class="kan-ikke">
-            <li><strong>It does not use the school's voltage factor c.</strong> In one task Opus 5.6 got 1.3 of 12 right on average, against 6.7 for Opus 5.5. The task does not mention c. Opus 5.6 left it out in 2 of 3 runs and used other values than the school in the third. It said itself that c was missing. If we convert its answers to the school's values, 35 of the 36 are right.</li>
+            <li><strong>It does not use the school's voltage factor c.</strong> In one task Opus 5.6 got 1.3 of 12 right on average, against 6.7 for Opus 5.5. The task does not mention c. Opus 5.6 left it out in 2 of 3 runs and used other values than the school in the third. It said itself that c was missing. If its answers are converted to the school's values, 35 of the 36 are right.</li>
             <li><strong>That also gave a dangerous answer.</strong> In 1 of 3 runs of another task, it approved the fault protection of a distribution board. It had calculated the smallest short-circuit current too high.</li>
             <li><strong>It marks its guesses more often.</strong> {el.opus56.skoen} % of its wrong answers are marked as an estimate in the answer itself, against {el.opus56.skoenOpus55} % for Opus 5.5. Most of them are in a task on cable data, where Opus 5.5 gave one general warning at the top instead.</li>
           </ul>
@@ -181,13 +185,12 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
         <>
           <p>
             Opus 5.6 fik de samme {el.opgaver} opgaver uden skill, {el.gentagelser} gange hver. Den fik {el.opus56.uden} %
-            rigtige, det samme som Opus 5.5. Med så få opgaver kan der godt være en
-            forskel på op mod 10 procentpoint, som målingen ikke viser.
+            rigtige, det samme som Opus 5.5. Men med så få opgaver kan der godt være en forskel på op mod 10 procentpoint, uden at målingen viser det.
           </p>
           <ul class="kan-ikke">
-            <li><strong>Den bruger ikke skolens spændingsfaktor c.</strong> I én opgave fik Opus 5.6 i gennemsnit 1,3 af 12 rigtige, mod 6,7 for Opus 5.5. Opgaven nævner ikke c. Opus 5.6 udelod den i 2 af 3 kørsler og brugte andre værdier end skolen i den tredje. Den skrev selv, at c manglede. Regner vi dens svar om med skolens værdier, er 35 af de 36 rigtige.</li>
+            <li><strong>Den bruger ikke skolens spændingsfaktor c.</strong> I én opgave fik Opus 5.6 i gennemsnit 1,3 af 12 rigtige, mod 6,7 for Opus 5.5. Opgaven nævner ikke c. Opus 5.6 udelod den i 2 af 3 kørsler og brugte andre værdier end skolen i den tredje. Den skrev selv, at c manglede. Regner man dens svar om med skolens værdier, er 35 af de 36 rigtige.</li>
             <li><strong>Det gav også et farligt svar.</strong> I 1 af 3 kørsler af en anden opgave godkendte den fejlbeskyttelsen af en tavle. Den havde regnet den mindste kortslutningsstrøm for højt.</li>
-            <li><strong>Den mærker oftere sine gæt.</strong> {el.opus56.skoen} % af dens forkerte svar er mærket som skøn i selve svaret, mod {el.opus56.skoenOpus55} % hos Opus 5.5. De fleste er i en opgave om kabeldata, hvor Opus 5.5 i stedet tog ét samlet forbehold øverst.</li>
+            <li><strong>Den siger oftere til, når den gætter.</strong> Ved {el.opus56.skoen} % af de forkerte svar skrev den selv, at det var et skøn, mod {el.opus56.skoenOpus55} % hos Opus 5.5. De fleste var i en opgave om kabeldata, hvor Opus 5.5 i stedet skrev ét samlet forbehold øverst.</li>
           </ul>
         </>
       )}
@@ -207,9 +210,9 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
         <>
           <p>
             Da Opus 5.5 fik producenternes kurver som billeder, gik den fra 51 til 88 % i den ene opgave og fra 87 til 100 % i den
-            anden, uden farlige svar. Fejlene, der var tilbage, var skolens metoder, ikke aflæsningen. Det koster: i den første
+            anden, uden farlige svar. De fejl, der var tilbage, handlede om skolens metoder og ikke om aflæsningen. Men det koster: I den første
             opgave var øjemål for upræcist, så Opus skrev selv et program, der aflæste kurven. Det tog ca. 11 gange så lang tid
-            og kostede 14 gange så meget. Kurverne er producenternes og kommer ikke på sitet.
+            og kostede 14 gange så meget. Kurverne tilhører producenterne og kommer ikke på siden.
           </p>
         </>
       )}
@@ -218,7 +221,7 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
       {en ? (
         <>
           <p>
-            We made a skill with the calculation rules the AI was missing. With it, Opus 5.5 went from {el.rigtige.opus.uden}{' '}
+            I made a skill with the calculation rules the AI was missing. With it, Opus 5.5 went from {el.rigtige.opus.uden}{' '}
             to {el.rigtige.opus.med} % and Sonnet 5.5 from {el.rigtige.sonnet.uden} to {el.rigtige.sonnet.med} %. Almost all of the
             gain is in two of the ten tasks: in one of them Sonnet went from 1 to 12 of 12 right. Taken together, the
             other eight tasks gave almost the same result with and without the skill. It costs 9–25 % more tokens. Opus 5.6 has not been measured with that skill.
@@ -232,14 +235,13 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
       ) : (
         <>
           <p>
-            Vi lavede en skill med de regneregler, AI'en manglede. Med den gik Opus 5.5 fra {el.rigtige.opus.uden}{' '}
-            til {el.rigtige.opus.med} % og Sonnet 5.5 fra {el.rigtige.sonnet.uden} til {el.rigtige.sonnet.med} %. Næsten hele gevinsten
-            ligger i to af de ti opgaver: i den ene gik Sonnet fra 1 til 12 af 12 rigtige. Lagt sammen var resultatet i de
-            andre otte opgaver næsten det samme med og uden skill. Den koster 9–25 % flere tokens. Opus 5.6 er ikke målt med den skill.
+            Jeg lavede en skill med de regneregler, AI'en manglede. Med den gik Opus 5.5 fra {el.rigtige.opus.uden}{' '}
+            til {el.rigtige.opus.med} % og Sonnet 5.5 fra {el.rigtige.sonnet.uden} til {el.rigtige.sonnet.med} %. Næsten hele fremgangen ligger i to af de ti opgaver: I den ene gik Sonnet fra 1 til 12 rigtige ud af 12. I
+            de andre otte opgaver var resultatet samlet set næsten det samme med og uden skill. Den koster 9–25 % flere tokens. Opus 5.6 er ikke målt med den skill.
           </p>
           <p>
-            Den skill er ikke på sitet. Den er bygget ud fra nogle af de samme opgaver, som den er målt på, så målingen viser
-            ikke, om den hjælper i nye opgaver. Den er afløst af <a href="/skills/el-installationer/">den nye
+            Den skill ligger ikke på siden. Den er bygget ud fra nogle af de opgaver, den selv er målt på, så målingen
+            viser ikke, om den hjælper i nye opgaver. Nu er den afløst af <a href="/skills/el-installationer/">den nye
             skill</a>.
           </p>
         </>
@@ -251,18 +253,18 @@ const raekker: { navn: string; uden: number; med?: number }[] = [
       <>
         <ul>
           <li>The measurement covers one subject: {el.opgaver} homework tasks in Electrical installations, no exam. It says nothing about other subjects or about the whole programme.</li>
-          <li>Each setup ran {el.gentagelser} times, but Opus 5.6 with our own tables only once, and {el.opgaver} tasks are few, so small differences may be chance.</li>
-          <li>Text answers are graded on keywords and may be scored too low.</li>
-          <li>The solvers got no catalogues or curves, only the task. The exception is the {ny.privat} % with our own tables.</li>
+          <li>Each setup ran {el.gentagelser} times, but Opus 5.6 with my own tables only once, and {el.opgaver} tasks are few, so small differences may be chance.</li>
+          <li>Answers in text are marked on keywords, so some of them may have been marked too strictly.</li>
+          <li>The AI got only the task, with no catalogues or curves. The exception is the {ny.privat} %, where it had my own.</li>
         </ul>
       </>
     ) : (
       <>
         <ul>
-          <li>Målingen dækker ét fag: {el.opgaver} hjemmeopgaver i Elektriske installationer, ingen eksamen. Den siger intet om andre fag eller om hele uddannelsen.</li>
-          <li>Hver opsætning er kørt {el.gentagelser} gange, men Opus 5.6 med vores egne tabeller kun én gang, og {el.opgaver} opgaver er få, så små forskelle kan være tilfældige.</li>
-          <li>Tekstsvar er bedømt på nøgleord og kan være vurderet for lavt.</li>
-          <li>Løserne fik ingen kataloger eller kurver, kun opgaven. Undtagelsen er de {ny.privat} % med vores egne tabeller.</li>
+          <li>Målingen dækker {el.opgaver} hjemmeopgaver i ét fag og ingen eksamensopgaver. Den siger ikke noget om andre fag eller om hele uddannelsen.</li>
+          <li>Hver model har løst opgaverne {el.gentagelser} gange med og uden skill, men kun én gang med mine egne tabeller. {el.opgaver} opgaver er få, så små forskelle kan være tilfældige.</li>
+          <li>Svar med tekst er rettet efter nøgleord, så nogle af dem kan være bedømt for hårdt.</li>
+          <li>AI'en fik kun opgaven og ingen kataloger eller kurver. Undtagelsen er de {ny.privat} %, hvor den havde mine egne.</li>
         </ul>
       </>
     )}

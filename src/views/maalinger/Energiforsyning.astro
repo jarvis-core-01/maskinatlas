@@ -35,7 +35,7 @@ const efFejl = ef.rigtige.opus.forkerte + ef.rigtige.sonnet.forkerte;
           </tbody>
         </table>
         <p class="meta">
-          The share of correct answers out of {ef.svar}, as an average of {ef.gentagelser} runs. The steam tasks are
+          There are {ef.svar} answers in all. The percentages show how many of them were right, on average over {ef.gentagelser} runs. The steam tasks are
           the {ef.dampOpgaver} tasks ({ef.dampSvar} answers) where you normally look values up in steam tables. The AI did not get any.
         </p>
       </>
@@ -49,7 +49,7 @@ const efFejl = ef.rigtige.opus.forkerte + ef.rigtige.sonnet.forkerte;
           </tbody>
         </table>
         <p class="meta">
-          Andelen rigtige af {ef.svar} svar, som gennemsnit af {ef.gentagelser} kørsler. Dampopgaverne er
+          Der er {ef.svar} svar i alt. Procenterne viser, hvor mange af dem der var rigtige, i gennemsnit over {ef.gentagelser} kørsler. Dampopgaverne er
           de {ef.dampOpgaver} opgaver ({ef.dampSvar} svar), hvor man normalt slår op i en damptabel. Den fik AI'en ikke.
         </p>
       </>
@@ -99,7 +99,7 @@ const efFejl = ef.rigtige.opus.forkerte + ef.rigtige.sonnet.forkerte;
     {en ? (
       <>
         <ul>
-          <li><strong>Opus:</strong> no question was wrong in all three runs. In these tasks we found nothing it cannot do at all.</li>
+          <li><strong>Opus:</strong> no question was wrong in all three runs. In these tasks there was nothing it could not do at all.</li>
           <li><strong>Sonnet:</strong> it never got two of the answers in one gas turbine task.</li>
           <li><strong>Not graded or not tried:</strong> drawing tasks, reading an h-s chart, and real plants with measured data and missing information.</li>
         </ul>
@@ -107,7 +107,7 @@ const efFejl = ef.rigtige.opus.forkerte + ef.rigtige.sonnet.forkerte;
     ) : (
       <>
         <ul>
-          <li><strong>Opus:</strong> intet spørgsmål var forkert i alle tre kørsler. I de her opgaver fandt vi ikke noget, den slet ikke kan.</li>
+          <li><strong>Opus:</strong> intet spørgsmål var forkert i alle tre kørsler. I de her opgaver var der ikke noget, den slet ikke kunne.</li>
           <li><strong>Sonnet:</strong> to af svarene i én gasturbineopgave ramte den aldrig.</li>
           <li><strong>Ikke bedømt eller ikke prøvet:</strong> tegneopgaver, aflæsning i et h,s-diagram og virkelige anlæg med måledata og manglende oplysninger.</li>
         </ul>
@@ -139,7 +139,7 @@ const efFejl = ef.rigtige.opus.forkerte + ef.rigtige.sonnet.forkerte;
     {en ? (
       <>
         <ul>
-          <li>The measurement covers {ef.opgaver} tasks on heat production and combined heat and power production, not the whole subject. We tried neither a skill nor steam tables.</li>
+          <li>The measurement covers {ef.opgaver} tasks on heat production and combined heat and power production, not the whole subject. I tried neither a skill nor steam tables.</li>
           <li>Each task ran {ef.gentagelser} times per model. Almost all of the difference between Opus and Sonnet comes from one task; without it they are equally good.</li>
           <li>The numbers cannot be compared directly with Electrical installations, where the AI lacked the catalogues and curves the tasks required.</li>
           <li>The tasks resemble ordinary textbook tasks, so the models may have seen similar ones in training.</li>
@@ -150,7 +150,7 @@ const efFejl = ef.rigtige.opus.forkerte + ef.rigtige.sonnet.forkerte;
     ) : (
       <>
         <ul>
-          <li>Målingen dækker {ef.opgaver} opgaver om varmeproduktion og kraftvarmeproduktion, ikke hele faget. Vi har hverken prøvet med en skill eller med damptabel.</li>
+          <li>Målingen dækker {ef.opgaver} opgaver om varmeproduktion og kraftvarmeproduktion, ikke hele faget. Jeg har hverken prøvet med en skill eller med damptabel.</li>
           <li>Hver opgave er kørt {ef.gentagelser} gange pr. model. Næsten hele forskellen mellem Opus og Sonnet kommer fra én opgave; uden den er de lige gode.</li>
           <li>Tallene kan ikke sammenlignes direkte med Elektriske installationer, hvor AI'en manglede de kataloger og kurver, opgaverne krævede.</li>
           <li>Opgaverne ligner almindelige lærebogsopgaver, så modellerne kan have set lignende under træningen.</li>

@@ -26,7 +26,7 @@ i dem. Jeg fører rettelsen ind i appen, så den ikke forsvinder, næste gang da
 
 ## Ophavsret: alt skal kunne deles
 
-Indholdet er under CC BY-SA 4.0, så alle frit kan bruge og dele det. Derfor skal alt nyt være noget, vi må dele.
+Indholdet er under CC BY-SA 4.0, så alle frit kan bruge og dele det. Derfor skal alt nyt være noget, der må deles.
 
 **Må gerne komme med**
 
@@ -70,8 +70,8 @@ En ny skill ligger i `skills/<navn>/SKILL.md` med et par testopgaver i `skills/<
 
 ### Tjeklisten
 
-Skillene til maskinmesterens opgaver skal igennem den samme tjekliste, uanset om vi har lavet dem selv eller andre
-har. De seks første punkter står kort på [maskinatlas.dk/skills/](https://maskinatlas.dk/skills/#tjekliste).
+Skillene til maskinmesterens opgaver skal igennem den samme tjekliste, uanset om de er lavet til Maskinatlas eller af
+andre. De seks første punkter står kort på [maskinatlas.dk/skills/](https://maskinatlas.dk/skills/#tjekliste).
 
 1. **Opgaven.** Den løser en opgave fra maskinmesterens arbejde: drift, vedligehold, projektering eller dokumentation.
    En studerende skal kunne bruge den samme skill til en opgave på studiet.
@@ -91,8 +91,8 @@ har. De seks første punkter står kort på [maskinatlas.dk/skills/](https://mas
 
 En skill, som andre har lavet, skal også igennem det her:
 
-8. **Fast version.** Vi linker til ét bestemt commit, ikke til main, så det, man henter, er det, vi har testet. Det
-   ligger i skaberens repo eller i vores egen fork på GitHub, hvis vi har rettet fejl i den. Der lægges ingen kopi i
+8. **Fast version.** Der bliver linket til ét bestemt commit, ikke til main, så det, man henter, er det, der er testet. Det
+   ligger i skaberens repo eller i Maskinatlas' egen fork på GitHub, hvis der er rettet fejl i den. Der lægges ingen kopi i
    dette repo. Kommer der en ny version, testes den igen, før linket flyttes.
 9. **Kodegennemgang før kørsel.** Læs skill'en og dens scripts igennem, før de køres første gang: hvad de kører, om de
    går på nettet, og hvilke filer de skriver. En skill, der sender data ud, installerer noget uden at sige det eller

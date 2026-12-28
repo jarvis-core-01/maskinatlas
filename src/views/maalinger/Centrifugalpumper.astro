@@ -149,12 +149,12 @@ const gentaget = [
     <Fold titel={en ? 'Four tasks run three times' : 'Fire opgaver kørt tre gange'} under={en ? 'The most dangerous error came every time' : 'Den farligste fejl kom hver gang'}>
       {en ? (
         <p>
-          We chose the {cp.gentaget.opgaver} tasks because they had given errors or had difficult curves. The first run is the one in
+          The {cp.gentaget.opgaver} tasks were chosen because they had given errors or had difficult curves. The first run is the one in
           the main benchmark. The two extra runs are not counted in the numbers at the top. The table shows the runs without a single error.
         </p>
       ) : (
         <p>
-          Vi valgte de {cp.gentaget.opgaver} opgaver, fordi de havde givet fejl eller havde svære kurver. Den første kørsel er den fra
+          De {cp.gentaget.opgaver} opgaver er valgt, fordi de havde givet fejl eller havde svære kurver. Den første kørsel er den fra
           hovedmålingen. De to ekstra er ikke regnet med i tallene øverst. Tabellen viser kørsler helt uden fejl.
         </p>
       )}
@@ -175,13 +175,13 @@ const gentaget = [
         <p>
           In <a href={sti(sprog, 'maalinger', 'electrical-installations')}>Electrical installations</a>, the AI had to do without the curves in the
           main benchmark. When Opus 5.5 got them as images, it went from 51 to 88 % in one of the tasks. Here, both models had the curves from the
-          start. We have not tried the pump tasks without them. Pump curves also have ordinary axes and few lines, while fuse curves are dense and logarithmic.
+          start. I have not tried the pump tasks without them. Pump curves also have ordinary axes and few lines, while fuse curves are dense and logarithmic.
         </p>
       ) : (
         <p>
           I <a href={sti(sprog, 'maalinger', 'elektriske-installationer')}>Elektriske installationer</a> måtte AI'en undvære kurverne i
           hovedmålingen. Da Opus 5.5 fik dem som billeder, gik den fra 51 til 88 % i en af opgaverne. Her havde begge modeller kurverne fra
-          starten. Vi har ikke prøvet pumpeopgaverne uden. Pumpekurver har desuden almindelige akser og få linjer, mens sikringskurver er tætte og logaritmiske.
+          starten. Jeg har ikke prøvet pumpeopgaverne uden. Pumpekurver har desuden almindelige akser og få linjer, mens sikringskurver er tætte og logaritmiske.
         </p>
       )}
     </Fold>
@@ -192,8 +192,8 @@ const gentaget = [
         <ul>
           <li>The main benchmark is one run per task and model, not three as in the other subjects.</li>
           <li>It does not show that one model is better than the other: both got {cp.rigtige.opus.rigtigeSvar} of {cp.svar} answers right.</li>
-          <li>Both models read one task differently from the answer key, and we counted that as wrong. If both readings counted, each would have {cp.beggeLaesninger} of {cp.svar}.</li>
-          <li>{cp.foreloebige.svar} answers in {cp.foreloebige.opgaver} tasks are not counted, because the answer key for them has not been confirmed. Both models gave the same answers as our provisional key.</li>
+          <li>Both models read one task differently from the answer key, and that is counted as wrong. If both readings counted, each would have {cp.beggeLaesninger} of {cp.svar}.</li>
+          <li>{cp.foreloebige.svar} answers in {cp.foreloebige.opgaver} tasks are not counted, because the answer key for them has not been confirmed. Both models gave the same answers as the provisional key.</li>
           <li>There are few pump tasks. One of them accounts for 19 of the {cp.pumpeSvar} pump answers, and two others use the same curve.</li>
           <li>These are practice tasks, not the current exam, which is about operation and troubleshooting.</li>
           <li>The tasks resemble ordinary textbook tasks, so the models may have seen similar ones in training.</li>
@@ -206,8 +206,8 @@ const gentaget = [
         <ul>
           <li>Hovedmålingen er én kørsel pr. opgave og model, ikke tre som i de andre fag.</li>
           <li>Den viser ikke, at den ene model er bedre end den anden: begge fik {cp.rigtige.opus.rigtigeSvar} af {cp.svar} svar rigtige.</li>
-          <li>Begge modeller læste én opgave anderledes end facit, og det har vi talt som forkert. Talte begge læsninger, ville de have {cp.beggeLaesninger} af {cp.svar} hver.</li>
-          <li>{cp.foreloebige.svar} svar i {cp.foreloebige.opgaver} opgaver er ikke talt med, fordi facit til dem ikke er bekræftet. Begge modeller svarede det samme som vores foreløbige facit.</li>
+          <li>Begge modeller læste én opgave anderledes end facit, og det er talt som forkert. Talte begge læsninger, ville de have {cp.beggeLaesninger} af {cp.svar} hver.</li>
+          <li>{cp.foreloebige.svar} svar i {cp.foreloebige.opgaver} opgaver er ikke talt med, fordi facit til dem ikke er bekræftet. Begge modeller svarede det samme som det foreløbige facit.</li>
           <li>Der er få pumpeopgaver. Én af dem står for 19 af de {cp.pumpeSvar} pumpesvar, og to andre bruger den samme kurve.</li>
           <li>Det er øvelsesopgaver, ikke den nuværende eksamen, som handler om drift og fejlfinding.</li>
           <li>Opgaverne ligner almindelige lærebogsopgaver, så modellerne kan have set lignende under træningen.</li>

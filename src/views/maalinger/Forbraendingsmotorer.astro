@@ -66,14 +66,14 @@ const begreb = data(sprog).begrebHref;
         <li><strong>One word with two meanings.</strong> In one task, both models gave the engine's overall efficiency instead of the thermal efficiency, in all 6 runs. In 3 of them, they wrote that the word can be understood in two ways.</li>
         <li><strong>Two mean pressures mixed up.</strong> In 1 of 3 runs, Sonnet took the effective mean pressure for the indicated one. The power came out too low, and there was no warning.</li>
         <li><strong>Intermediate results that do not fit.</strong> In one run, Sonnet's result was right, but two of the numbers in its explanation could not have produced it.</li>
-        <li><strong>Missing units.</strong> {fm.udenEnhed} of Sonnet's {fm.svar * fm.gentagelser} answers had no unit. We accepted them because the numbers were right in the unit the task asked for.</li>
+        <li><strong>Missing units.</strong> {fm.udenEnhed} of Sonnet's {fm.svar * fm.gentagelser} answers had no unit. They were accepted because the numbers were right in the unit the task asked for.</li>
       </ul>
     ) : (
       <ul>
         <li><strong>Ét ord med to betydninger.</strong> I én opgave gav begge modeller motorens samlede virkningsgrad i stedet for den termiske, i alle 6 kørsler. I 3 af dem skrev de, at ordet kan forstås på to måder.</li>
         <li><strong>To middeltryk blandet sammen.</strong> I 1 af 3 kørsler tog Sonnet det effektive middeltryk for det indicerede. Effekten blev for lav, og der var ingen advarsel.</li>
         <li><strong>Mellemtal, der ikke passer.</strong> I én kørsel var Sonnets resultat rigtigt, men to af tallene i forklaringen kunne ikke give det.</li>
-        <li><strong>Manglende enheder.</strong> {fm.udenEnhed} af Sonnets {fm.svar * fm.gentagelser} svar havde ingen enhed. Vi godkendte dem, fordi tallene passede i den enhed, opgaven bad om.</li>
+        <li><strong>Manglende enheder.</strong> {fm.udenEnhed} af Sonnets {fm.svar * fm.gentagelser} svar havde ingen enhed. De er godkendt, fordi tallene passede i den enhed, opgaven bad om.</li>
       </ul>
     )}
   </Fragment>
@@ -146,7 +146,7 @@ const begreb = data(sprog).begrebHref;
       <ul>
         <li>Almost everything is calculation: {talsvar} of the {fm.svar} answers are numbers.</li>
         <li>It does not show that one model is better than the other. The whole difference is 2 answers in one run, and that can be chance.</li>
-        <li>In {fm.medHjaelp} of the tasks, we gave the models formulas or material data. We have not measured how it goes without them.</li>
+        <li>In {fm.medHjaelp} of the tasks, the models were given formulas or material data. I have not measured how it goes without them.</li>
         <li>Not all tasks in the subject are included, and the selection may make the result look better.</li>
         <li>Many of the answers build on each other, so {fm.svar} answers are not {fm.svar} independent tests.</li>
         <li>The tasks resemble ordinary textbook tasks, so the models may have seen similar ones in training.</li>
@@ -158,7 +158,7 @@ const begreb = data(sprog).begrebHref;
       <ul>
         <li>Næsten alt er regning: {talsvar} af de {fm.svar} svar er tal.</li>
         <li>Den viser ikke, at den ene model er bedre end den anden. Hele forskellen er 2 svar i én kørsel, og det kan være tilfældigt.</li>
-        <li>I {fm.medHjaelp} af opgaverne gav vi modellerne formler eller stofdata med. Hvordan det går uden, har vi ikke målt.</li>
+        <li>I {fm.medHjaelp} af opgaverne fik modellerne formler eller stofdata med. Hvordan det går uden, har jeg ikke målt.</li>
         <li>Ikke alle opgaver i faget er med, og udvalget kan pynte på resultatet.</li>
         <li>Mange af svarene bygger på hinanden, så {fm.svar} svar er ikke {fm.svar} uafhængige prøver.</li>
         <li>Opgaverne ligner almindelige lærebogsopgaver, så modellerne kan have set lignende under træningen.</li>

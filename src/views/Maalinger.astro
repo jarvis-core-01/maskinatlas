@@ -2,7 +2,7 @@
 // Målinger: overblikket over, hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig, målt på opgaver fra
 // faget, med og uden skill. Ét fag ad gangen, og igen, når der kommer nye modeller (Claus 2026-12-18).
 // Hvert fag har sin egen side (src/views/maalinger/); her står kun tallene, det farligste fund og metoden.
-// Kun vores egne tal og fund: lærernes opgaver, løsninger, kurver og katalogsider kommer ikke her.
+// Kun egne tal og fund: lærernes opgaver, løsninger, kurver og katalogsider kommer ikke her.
 // Stofdata-målingen er testen af skill'en thermal-fluids-calc. Kortet er en kort udgave af `testet` i skillens omtale
 // (src/data/skills.ts); ret begge steder samtidig.
 import Base from '../layouts/Base.astro';
@@ -35,8 +35,8 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
   <h1>{en ? 'What can AI do in marine engineering?' : 'Hvad kan AI i maskin\u00admester\u00adfaget?'}</h1>
   <p class="lead">
     {en
-      ? 'We measure what AI can and cannot do in the subjects of the marine engineering programme, and where it is dangerous. One subject at a time, and again when new models arrive. Where the AI falls short, we try a skill and measure again, with and without it.'
-      : "Vi måler, hvad AI kan og ikke kan i maskinmesteruddannelsens fag, og hvor den er farlig. Ét fag ad gangen, og igen, når der kommer nye modeller. Hvor AI'en kommer til kort, prøver vi en skill og måler igen, med og uden skill."}
+      ? 'I measure what AI can and cannot do in the subjects of the marine engineering programme, and where it is dangerous. One subject at a time, and again when new models arrive. Where the AI falls short, I try a skill and measure again, with and without it.'
+      : "Jeg måler, hvad AI kan og ikke kan i maskinmesteruddannelsens fag, og hvor den er farlig. Ét fag ad gangen, og igen, når der kommer nye modeller. Hvor AI'en kommer til kort, prøver jeg en skill og måler igen, med og uden skill."}
   </p>
 
   <Udvalgt sprog={sprog} />
@@ -112,14 +112,14 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
     )}
   </ol>
 
-  <h2 class="label" id="metode">{en ? 'How we measure' : 'Sådan måler vi'}</h2>
+  <h2 class="label" id="metode">{en ? 'How I measure' : 'Sådan måler jeg'}</h2>
   {en ? (
     <ul class="kan-ikke">
       <li>The AI solves tasks from the subject, and its answers are graded automatically against the answer key, answer by answer.</li>
       <li>Every setup (model, with or without the skill) runs {el.gentagelser} times unless the subject page says otherwise. Each run is a fresh AI that gets only the task, plus the skill when it is included.</li>
       <li>A dangerous answer is an "ok" where the answer key says "not ok". In subjects without such questions, it is a wrong number or a wrong explanation that is easy to trust.</li>
       <li>All models get the same tasks and the same grader.</li>
-      <li>The lecturers' tasks and solutions do not go on the site. They belong to the school, and a task the AIs have seen measures nothing. Our numbers and findings are open.</li>
+      <li>The lecturers' tasks and solutions do not go on the site. They belong to the school, and a task the AIs have seen measures nothing. My numbers and findings are open.</li>
     </ul>
   ) : (
     <ul class="kan-ikke">
@@ -127,7 +127,7 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
       <li>Hver opsætning (model, med eller uden skill) kører {el.gentagelser} gange, hvis der ikke står andet på fagets side. Hver kørsel er en frisk AI, der kun får opgaven, og skill'en, når den er med.</li>
       <li>Et farligt svar er et "ok", hvor facit siger "ikke ok". I fag uden den slags spørgsmål er det et forkert tal eller en forkert forklaring, som man let kommer til at stole på.</li>
       <li>Alle modeller får de samme opgaver og den samme bedømmer.</li>
-      <li>Lærernes opgaver og løsninger kommer ikke på sitet. De tilhører skolen, og en opgave, som AI'erne har set, måler ikke noget. Vores tal og fund er åbne.</li>
+      <li>Lærernes opgaver og løsninger kommer ikke på sitet. De tilhører skolen, og en opgave, som AI'erne har set, måler ikke noget. Mine tal og fund er åbne.</li>
     </ul>
   )}
 

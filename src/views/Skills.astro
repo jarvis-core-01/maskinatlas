@@ -105,10 +105,10 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
     <Fold titel="What they cannot do" under="Read this before you rely on an answer.">
       <SkillKanIkke />
     </Fold>
-    <Fold titel="How a skill or guard gets in" id="tjekliste" under="The six points every skill has to meet, ours and those made by others.">
+    <Fold titel="How a skill or guard gets in" id="tjekliste" under="The six points every skill has to meet, both mine and those made by others.">
       <p>
-        Every skill and guard for the tasks above goes through the same checklist before it comes on the site, whether we
-        made it ourselves or someone else did:
+        Every skill and guard for the tasks above goes through the same checklist before it comes on the site, whether I
+        made it or someone else did:
       </p>
       <ol class="tjekliste">
         <li>It solves a task from the marine engineer's work: operation, maintenance, design or documentation.</li>
@@ -120,8 +120,8 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
       </ol>
       {githubOffentlig && (
         <p class="meta">
-          Before we run someone else's skill, we read through its code, and we test it in a sandbox. You download the exact
-          version we tested. The whole list is in <a href={`${github}/blob/main/CONTRIBUTING.md#skills`}>CONTRIBUTING.md</a>.
+          The code in a skill made by someone else is read through before it is run, and it is tested in a
+          sandbox. You download the exact version that was tested. The whole list is in <a href={`${github}/blob/main/CONTRIBUTING.md#skills`}>CONTRIBUTING.md</a>.
         </p>
       )}
     </Fold>
@@ -140,7 +140,7 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
             Do you have an idea for a skill, or have you caught one of them making a mistake? The skills are in the
             <a href={github}>GitHub repository</a> together with the tasks they are tested on. Open an issue or send a pull
             request with a new skill and a few test tasks. Have you found a good skill someone else made? Send a link, and
-            we will put it through the checklist.
+            I will put it through the checklist.
           </p>
           <p>
             If you want to add a formula or a concept to the site, clone the repository and use the two skills below in
@@ -239,10 +239,10 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
     <Fold titel="Det kan de ikke" under="Læs det, før du stoler på et svar.">
       <SkillKanIkke />
     </Fold>
-    <Fold titel="Sådan kommer en skill eller vagt med" id="tjekliste" under="De seks punkter, alle skills skal opfylde, både vores egne og andres.">
+    <Fold titel="Sådan kommer en skill eller vagt med" id="tjekliste" under="De seks punkter, alle skills skal opfylde, både mine og andres.">
       <p>
-        Alle skills og vagter til opgaverne ovenfor skal igennem den samme tjekliste, før de kommer på siden, uanset om vi
-        har lavet dem selv, eller andre har:
+        Alle skills og vagter til opgaverne ovenfor skal igennem den samme tjekliste, før de kommer på siden, uanset om jeg
+        har lavet dem, eller andre har:
       </p>
       <ol class="tjekliste">
         <li>Den løser en opgave fra maskinmesterens arbejde: drift, vedligehold, projektering eller dokumentation.</li>
@@ -254,8 +254,8 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
       </ol>
       {githubOffentlig && (
         <p class="meta">
-          Før vi kører en skill, som andre har lavet, læser vi koden igennem, og vi tester den i en sandkasse. Du henter
-          præcis den version, vi har testet. Hele listen står i <a href={`${github}/blob/main/CONTRIBUTING.md#skills`}>CONTRIBUTING.md</a>.
+          Koden i en skill, som andre har lavet, bliver læst igennem, før den bliver kørt, og den bliver testet i en sandkasse.
+          Du henter præcis den version, der er testet. Hele listen står i <a href={`${github}/blob/main/CONTRIBUTING.md#skills`}>CONTRIBUTING.md</a>.
         </p>
       )}
     </Fold>
@@ -273,7 +273,7 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
           <p>
             Har du en idé til en skill, eller har du fanget en af dem i en fejl? Skillene ligger i <a href={github}>GitHub-repoet</a> sammen
             med de opgaver, de er testet på. Opret et issue eller send en pull request med en ny skill og et par testopgaver.
-            Har du fundet en god skill, som andre har lavet? Send et link, så tager vi den gennem tjeklisten.
+            Har du fundet en god skill, som andre har lavet? Send et link, så tager jeg den gennem tjeklisten.
           </p>
           <p>
             Vil du lægge en formel eller et begreb ind på siden, så klon repoet, og brug de to skills herunder i Claude Code.

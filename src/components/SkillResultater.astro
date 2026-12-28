@@ -25,14 +25,14 @@ const maaned = new Date(r.dato).toLocaleDateString(en ? 'en-GB' : 'da-DK', { mon
 <div class="resultater">
   {en ? (
     <p>
-      We gave Claude the six tasks below, where the fluid properties are not in the task, and asked for the numbers. Each
+      I gave Claude the six tasks below, where the fluid properties are not in the task, and asked for the numbers. Each
       task was run twice in four set-ups: Sonnet and Opus, with and without the skill ({g.koersler} answers, {modeller},
       {maaned}). With the skill means the skill and CoolProp installed. A number is right if it is within {g.tolerance} %
       of CoolProp or an independent source, such as the manufacturer's data sheet.
     </p>
   ) : (
     <p>
-      Vi gav Claude de seks opgaver nedenfor, hvor stofdataene ikke står i opgaven, og bad om tallene. Hver opgave er kørt
+      Jeg gav Claude de seks opgaver nedenfor, hvor stofdataene ikke står i opgaven, og bad om tallene. Hver opgave er kørt
       to gange i fire opsætninger: Sonnet og Opus, med og uden skill ({g.koersler} svar, {modeller}, {maaned}). Med skill
       betyder skill'en og CoolProp installeret. Et tal er rigtigt, hvis det ligger inden for {g.tolerance} % af CoolProp
       eller en uafhængig kilde, fx producentens datablad.
