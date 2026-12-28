@@ -981,6 +981,22 @@ body.app.skriver { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .bar-spor { display: block; height: .6rem; border-radius: 0 4px 4px 0; background: var(--line); }
 .bar-soejle { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
 .bar-tal { text-align: right; font-weight: 700; color: var(--heading); font-variant-numeric: tabular-nums; }
+/* Fremhævet skill med måling (Udvalgt.astro) */
+.udvalgt { display: grid; gap: 1.2rem 2rem; margin: 2.5rem 0 1.5rem; padding: 1.4rem 1.6rem; border: 1px solid var(--accent); border-radius: 14px; background: var(--surface); }
+.udvalgt p { margin: 0; }
+.udvalgt h2 { margin: .35rem 0 .6rem; font-size: 1.7rem; line-height: 1.15; }
+.udvalgt h2 a { color: var(--heading); text-decoration: none; }
+.udvalgt h2 a:hover { color: var(--accent-text); }
+.udvalgt .skill-knapper { margin-top: 1rem; }
+.udvalgt .skill-knapper .knap { background: var(--accent); border-color: var(--accent); color: #fff; }
+.udvalgt-graf { font-weight: 600; font-size: .9rem; color: var(--heading); }
+.udvalgt .barer { margin: .8rem 0; }
+.udvalgt .barer { gap: .7rem; }
+.udvalgt .barer li { grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .6rem; align-items: baseline; }
+.udvalgt .bar-spor { grid-row: 2; grid-column: 1 / -1; height: .7rem; }
+.udvalgt .bar-tal { font: 700 1.5rem/1.1 var(--font-display); font-variant-numeric: lining-nums; }
+.udvalgt .bar-soejle.uden { background: var(--muted); }
+@media (min-width: 720px) { .udvalgt { grid-template-columns: 1.1fr 1fr; align-items: center; } }
 .maaling-tabel { max-width: 34rem; margin: 1.2rem 0 .4rem; }
 .maaling-tabel caption { text-align: left; caption-side: top; margin-bottom: .3rem; }
 .maaling-tabel th[scope='row'] { color: var(--heading); font-size: .95rem; letter-spacing: 0; text-transform: none; }
