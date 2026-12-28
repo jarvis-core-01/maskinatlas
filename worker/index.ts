@@ -1,7 +1,7 @@
 // Worker foran de statiske filer. Den håndterer kun /api/tokens og /api/kontakt; alt andet går til dist/ (ASSETS).
 //
 // GET  /api/tokens   → samlede tal for alle maskiner (offentligt, caches et minut)
-// POST /api/tokens   → en maskine indberetter sine totaler (kræver Authorization: Bearer <TOKENS_SECRET eller _2>)
+// POST /api/tokens   → en maskine indberetter sine totaler (kræver Authorization: Bearer <maskinens kode>)
 // POST /api/kontakt  → en besked fra kontaktformularen (/kontakt/) sendes som mail til Claus
 //
 // KV-nøgler: "machine:<navn>" pr. maskine og "total" med summen, som GET læser.
@@ -24,8 +24,6 @@ interface Env {
   ASSETS: { fetch(req: Request): Promise<Response> };
   TOKENS: KV;
   TOKENS_SECRET?: string;
-  /** Kode til en ekstra maskine, så den kan tælle med uden at få kopieret den første maskines secret.txt. */
-  TOKENS_SECRET_2?: string;
   /** send_email-bindingen i wrangler.jsonc. */
   KONTAKT_MAIL?: { send(mail: Mail): Promise<{ messageId: string }> };
   /** ratelimits-bindingen i wrangler.jsonc: højst et par beskeder i minuttet fra samme IP-adresse. */
@@ -44,17 +42,20 @@ const json = (data: unknown, status = 200, cache = 'no-store') =>
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache },
   });
 
-// Sammenligner to strenge uden at afsløre via tiden, hvor de først er forskellige.
-async function sammeHemmelighed(a: string, b: string): Promise<boolean> {
-  const enc = new TextEncoder();
-  const [ha, hb] = await Promise.all([
-    crypto.subtle.digest('SHA-256', enc.encode(a)),
-    crypto.subtle.digest('SHA-256', enc.encode(b)),
-  ]);
-  const x = new Uint8Array(ha);
-  const y = new Uint8Array(hb);
-  let diff = 0;
-  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+// Ekstra maskiner har hver sin kode (setup-token-secret.ps1 -Ekstra). Her står kun kodens SHA-256-aftryk. Koden er 32
+// tilfældige bytes, så aftrykket kan ikke regnes tilbage og må gerne ligge i et offentligt repo. Slet en linje for at
+// lukke maskinen ude.
+const EKSTRA_KODER = [
+  'e278e4cd8def49febd7b58f58d3941a6ba30834175b28d18a0b498ee3b08c0a0',
+];
+
+const aftryk = async (s: string) =>
+  Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))), (b) => b.toString(16).padStart(2, '0')).join('');
+
+// Sammenligner to aftryk uden at afsløre via tiden, hvor de først er forskellige.
+function ens(a: string, b: string): boolean {
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
 }
 
@@ -63,12 +64,12 @@ const isoDato = (v: unknown): string | null =>
   typeof v === 'string' && v.length <= 40 && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : null;
 
 async function indberet(req: Request, env: Env): Promise<Response> {
-  const koder = [env.TOKENS_SECRET, env.TOKENS_SECRET_2].filter((k): k is string => !!k);
-  if (!koder.length) return json({ error: 'TOKENS_SECRET er ikke sat' }, 503);
+  if (!env.TOKENS_SECRET) return json({ error: 'TOKENS_SECRET er ikke sat' }, 503);
   const auth = req.headers.get('authorization') ?? '';
   const givet = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  const [mit, hovedkode] = await Promise.all([aftryk(givet), aftryk(env.TOKENS_SECRET)]);
   // Alle koder sammenlignes hver gang, så svartiden ikke røber, hvilken der passede.
-  const passer = await Promise.all(koder.map((k) => sammeHemmelighed(givet, k)));
+  const passer = [hovedkode, ...EKSTRA_KODER].map((k) => ens(mit, k));
   if (!givet || !passer.includes(true)) return json({ error: 'ikke tilladt' }, 401);
 
   let body: Record<string, unknown>;
