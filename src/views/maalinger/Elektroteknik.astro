@@ -44,8 +44,7 @@ const etSvarPrModel = et.svar * et.gentagelser;
         </table>
         <p class="meta">
           There are {et.svar} answers in all. The percentages show how many of them were right, on average over {et.gentagelser} runs. {et.trefasedeSvar} of the
-          answers are in the {et.trefasedeOpgaver} three-phase tasks. The drawings in the tasks are not graded, so 100 % is
-          not the same as a passed exam.
+          answers are in the {et.trefasedeOpgaver} three-phase tasks. Drawings are not marked, so 100 % is not the same as a passed exam.
         </p>
       </>
     ) : (
@@ -58,9 +57,8 @@ const etSvarPrModel = et.svar * et.gentagelser;
           </tbody>
         </table>
         <p class="meta">
-          Der er {et.svar} svar i alt. Procenterne viser, hvor mange af dem der var rigtige, i gennemsnit over
-          {et.gentagelser} kørsler. {et.trefasedeSvar} af svarene er i de {et.trefasedeOpgaver} trefasede opgaver. Opgavernes tegninger er ikke bedømt, så 100 % er ikke det samme som en
-          bestået eksamen.
+          Der er {et.svar} svar i alt. Procenterne viser, hvor mange af dem der var rigtige, i gennemsnit over{' '}
+          {et.gentagelser} kørsler. {et.trefasedeSvar} af svarene er i de {et.trefasedeOpgaver} trefasede opgaver. Tegninger er ikke rettet, så 100 % er ikke det samme som en bestået eksamen.
         </p>
       </>
     )}
@@ -69,15 +67,15 @@ const etSvarPrModel = et.svar * et.gentagelser;
     {en ? (
       <>
         <ul>
-          <li><strong>Calculate circuits.</strong> Direct current, alternating current, power factor correction, three-phase loads and single-phase transformers. Over all runs, Opus got {et.rigtige.opus.forkerte} of {etSvarPrModel} answers wrong and Sonnet {et.rigtige.sonnet.forkerte}. None of the {et.rigtige.sonnet.forkerte} is an arithmetic error: it is the set-up that is wrong.</li>
-          <li><strong>Read a circuit from a large image.</strong> About a third of the answers cannot be worked out without the figure. No error came from misreading one.</li>
+          <li><strong>Calculate circuits.</strong> That goes for direct current, alternating current, power factor correction, three-phase loads and single-phase transformers. Over the three runs together, Opus got {et.rigtige.opus.forkerte} of {etSvarPrModel} questions wrong and Sonnet {et.rigtige.sonnet.forkerte}. None of the {et.rigtige.sonnet.forkerte} was an arithmetic error. Sonnet had set the task up wrongly.</li>
+          <li><strong>Read a circuit from a large image.</strong> About a third of the answers can only be found by using the figure. None of the errors came from misreading it.</li>
         </ul>
       </>
     ) : (
       <>
         <ul>
-          <li><strong>Regne kredsløb igennem.</strong> Jævnstrøm, vekselstrøm, fasekompensering, trefasede belastninger og 1-fasede transformere. Talt over alle kørsler svarede Opus forkert på {et.rigtige.opus.forkerte} af {etSvarPrModel} og Sonnet på {et.rigtige.sonnet.forkerte}. Ingen af de {et.rigtige.sonnet.forkerte} er en regnefejl: det er opstillingen, der er forkert.</li>
-          <li><strong>Læse et kredsløb på et stort billede.</strong> Omkring en tredjedel af svarene kan ikke regnes uden figuren. Ingen fejl skyldes en forkert aflæsning.</li>
+          <li><strong>Regne kredsløb igennem.</strong> Det gælder jævnstrøm, vekselstrøm, fasekompensering, trefasede belastninger og transformere med én fase. I de tre kørsler tilsammen svarede Opus forkert på {et.rigtige.opus.forkerte} af {etSvarPrModel} spørgsmål og Sonnet på {et.rigtige.sonnet.forkerte}. Ingen af de {et.rigtige.sonnet.forkerte} var regnefejl. Sonnet havde stillet opgaven forkert op.</li>
+          <li><strong>Læse et kredsløb på et stort billede.</strong> Omkring en tredjedel af svarene kan man kun finde ved at bruge figuren. Ingen af fejlene kom af, at den læste figuren forkert.</li>
         </ul>
       </>
     )}
@@ -86,21 +84,21 @@ const etSvarPrModel = et.svar * et.gentagelser;
     {en ? (
       <>
         <ul>
-          <li><strong>"The phase is broken, so the load carries no current."</strong> If several loads are connected to the broken conductor, the current can still run from one to the other through it. Sonnet missed that in 3 of 3 runs of one task and answered 0 A in the neutral. Current was flowing there, and the broken conductor was at more than 100 V to neutral.</li>
-          <li><strong>Opus missed it too when it did not have to calculate.</strong> In a drawing task that is not graded, two motors share the broken conductor. Both models wrote in 3 of 3 runs that one motor's winding on it carried no current, although the current runs on through it. Where the currents had to be calculated, Opus was right every time.</li>
+          <li><strong>"The phase is broken, so the load carries no current."</strong> That is not always true. If several loads are connected to the broken conductor, the current can still run from one to the other through it. In one task, Sonnet missed that all three times and answered 0 A in the neutral. But current was flowing there, and the broken conductor was at more than 100 V to neutral.</li>
+          <li><strong>Opus missed it too when it did not have to calculate.</strong> In a drawing task that does not count in the numbers, two motors share the broken conductor. Both models wrote all three times that one motor's winding on it carried no current, although the current runs on through it. When the currents had to be calculated, Opus was right every time.</li>
           <li><strong>A wrong sign.</strong> In two tasks, Sonnet turned a voltage or an angle the wrong way in some of the runs. The answers came out 7 and 10 % too high and look reasonable.</li>
-          <li><strong>Phase current instead of line current.</strong> In 2 of 3 runs of one task, Sonnet gave the current in the motor's winding instead of the current in the supply cable. The number came out 42 % too low. The grading is strict here: the question can be read both ways, and the right current was in the working.</li>
-          <li><strong>It does not warn you.</strong> None of Sonnet's 8 runs with errors wrote that the step that went wrong was uncertain. For 4 of the 5 answers that went wrong, most of the three attempts were wrong, so asking again is not enough.</li>
+          <li><strong>Phase current instead of line current.</strong> In one task, Sonnet gave the current in the motor's winding instead of the current in the supply cable two times out of three. The number came out 42 % too low. It is strict to call it an error, because the question can be read both ways, and the right current was in the working.</li>
+          <li><strong>It does not warn you.</strong> Sonnet made errors in 8 runs, and not once did it write that it was unsure of the step that went wrong. Asking again is not enough either: 4 of the 5 questions it failed went wrong at least two times out of three.</li>
         </ul>
       </>
     ) : (
       <>
         <ul>
-          <li><strong>"Fasen er brudt, så er belastningen strømløs."</strong> Sidder der flere belastninger på den brudte leder, kan strømmen stadig løbe fra den ene til den anden gennem den. Sonnet overså det i 3 af 3 kørsler af én opgave og svarede 0 A i nullederen. Der gik strøm, og den brudte leder havde over 100 V til nul.</li>
-          <li><strong>Også Opus overså det, da den ikke skulle regne.</strong> I en tegneopgave, som ikke er bedømt, sidder to motorer på den samme brudte leder. Begge modeller skrev i 3 af 3 kørsler, at den ene motors vikling dér var strømløs, selv om strømmen løber videre gennem den. Hvor strømmene skulle regnes ud, havde Opus dem rigtigt hver gang.</li>
-          <li><strong>Et forkert fortegn.</strong> I to opgaver vendte Sonnet i nogle af kørslerne en spænding eller en vinkel forkert. Svarene blev 7 og 10 % for høje og ser rimelige ud.</li>
-          <li><strong>Fasestrøm i stedet for linjestrøm.</strong> I 2 af 3 kørsler af én opgave svarede Sonnet med strømmen i motorens vikling i stedet for strømmen i tilledningen. Tallet blev 42 % for lavt. Dommen er streng: spørgsmålet kan læses på begge måder, og den rigtige strøm stod i udregningen.</li>
-          <li><strong>Den advarer ikke.</strong> Ingen af Sonnets 8 kørsler med fejl skrev, at det trin, der gik galt, var usikkert. For 4 af de 5 svar, der gik galt, var de fleste af de tre forsøg forkerte, så det er ikke nok at spørge igen.</li>
+          <li><strong>"Fasen er brudt, så er belastningen strømløs."</strong> Det passer ikke altid. Sidder der flere belastninger på den brudte leder, kan strømmen stadig løbe fra den ene til den anden gennem den. I én opgave overså Sonnet det alle tre gange og svarede 0 A i nullederen. Men der gik strøm, og den brudte leder havde over 100 V til nul.</li>
+          <li><strong>Opus overså det også, når den ikke skulle regne.</strong> I en tegneopgave, som ikke tæller med i tallene, sidder to motorer på den samme brudte leder. Begge modeller skrev alle tre gange, at den ene motors vikling dér var strømløs, selv om strømmen løber videre gennem den. Når strømmene skulle regnes ud, havde Opus dem rigtigt hver gang.</li>
+          <li><strong>Et forkert fortegn.</strong> I to opgaver vendte Sonnet nogle af gangene en spænding eller en vinkel forkert. Svarene blev 7 og 10 % for høje, men de ser rimelige ud.</li>
+          <li><strong>Fasestrøm i stedet for linjestrøm.</strong> I én opgave svarede Sonnet to ud af tre gange med strømmen i motorens vikling i stedet for strømmen i tilledningen. Tallet blev 42 % for lavt. Det er strengt at kalde det en fejl, for spørgsmålet kan læses på begge måder, og den rigtige strøm stod i udregningen.</li>
+          <li><strong>Den advarer ikke.</strong> Sonnet lavede fejl i 8 kørsler, og ikke én af gangene skrev den, at den var usikker på det trin, der gik galt. Det er heller ikke nok at spørge igen: 4 af de 5 spørgsmål, den fejlede i, gik galt mindst to ud af tre gange.</li>
         </ul>
       </>
     )}
@@ -109,17 +107,17 @@ const etSvarPrModel = et.svar * et.gentagelser;
     {en ? (
       <>
         <ul>
-          <li><strong>Opus:</strong> no graded answer was wrong. The only thing it missed every time was the broken phase in the drawing task.</li>
-          <li><strong>Sonnet:</strong> it never got two of the currents with a broken phase.</li>
-          <li><strong>Not graded or not tried:</strong> drawing circuits, equivalent circuits and phasor diagrams, motor curves, power electronics, and measurements and troubleshooting on real machines.</li>
+          <li><strong>Opus:</strong> All the answers that were marked were right. The only thing it missed every time was the broken phase in the drawing task.</li>
+          <li><strong>Sonnet:</strong> There were two currents with a broken phase that it never got right.</li>
+          <li><strong>Not marked or not tried:</strong> drawing circuits, equivalent circuits and phasor diagrams, motor curves, power electronics, and measurements and troubleshooting on real machines.</li>
         </ul>
       </>
     ) : (
       <>
         <ul>
-          <li><strong>Opus:</strong> intet bedømt svar var forkert. Det eneste, den overså hver gang, var den brudte fase i tegneopgaven.</li>
-          <li><strong>Sonnet:</strong> to af strømmene ved en brudt fase ramte den aldrig.</li>
-          <li><strong>Ikke bedømt eller ikke prøvet:</strong> at tegne kredsskemaer, ækvivalentkredse og vektordiagrammer, motorkurver, effektelektronik og målinger og fejlfinding på rigtige maskiner.</li>
+          <li><strong>Opus:</strong> Alle de svar, der er rettet, var rigtige. Det eneste, den overså hver gang, var den brudte fase i tegneopgaven.</li>
+          <li><strong>Sonnet:</strong> Der var to strømme ved en brudt fase, som den aldrig fik rigtige.</li>
+          <li><strong>Ikke rettet eller ikke prøvet:</strong> tegning af kredsskemaer, ækvivalentkredse og vektordiagrammer, motorkurver, effektelektronik og målinger og fejlfinding på rigtige maskiner.</li>
         </ul>
       </>
     )}
@@ -138,8 +136,8 @@ const etSvarPrModel = et.svar * et.gentagelser;
       <>
         <ul>
           <li>Er en fase brudt, så følg selv hver leder, og se, hvor strømmen kan løbe. En leder er ikke spændingsløs, bare fordi den er brudt.</li>
-          <li>Klip figuren ud, og gør den stor. Tjek derefter, hvordan AI'en har læst plus og minus.</li>
-          <li>Tjek, at svaret er det, der spørges om: fase eller linje, pr. fase eller samlet.</li>
+          <li>Klip figuren ud, og gør den stor. Se så efter, om AI'en har vendt plus og minus rigtigt.</li>
+          <li>Tjek, at den har svaret på det, der bliver spurgt om: fase eller linje, pr. fase eller samlet.</li>
           <li>Læs forklaringen kritisk, også når tallet er rigtigt, og tegn selv diagrammerne.</li>
         </ul>
       </>
@@ -150,24 +148,26 @@ const etSvarPrModel = et.svar * et.gentagelser;
       {en ? (
         <>
           <p>
-            The grader only sees the answers. Afterwards, a fresh Claude read what the models wrote about the questions that are not
-            graded: drawings and explanations. There were clear errors in {et.rigtige.opus.ubedoemteFejl} of {et.rigtige.opus.ubedoemte}{' '}
-            answers from Opus and {et.rigtige.sonnet.ubedoemteFejl} of {et.rigtige.sonnet.ubedoemte} from Sonnet, mostly about the
-            broken phase and about angles in phasor diagrams.
+            The program that marks only looks at the answers. Afterwards, a new Claude read what the models wrote for
+            the questions that are not marked, that is, drawings and explanations. It found clear errors in{' '}
+            {et.rigtige.opus.ubedoemteFejl} of {et.rigtige.opus.ubedoemte} answers from Opus and{' '}
+            {et.rigtige.sonnet.ubedoemteFejl} of {et.rigtige.sonnet.ubedoemte} from Sonnet. Most were about the broken
+            phase and about angles in phasor diagrams.
           </p>
         </>
       ) : (
         <>
           <p>
-            Bedømmeren ser kun på svarene. Bagefter læste en frisk Claude, hvad modellerne skrev om de spørgsmål, der ikke er
-            bedømt: tegninger og begrundelser. Der var klare fejl i {et.rigtige.opus.ubedoemteFejl} af {et.rigtige.opus.ubedoemte}{' '}
-            svar fra Opus og {et.rigtige.sonnet.ubedoemteFejl} af {et.rigtige.sonnet.ubedoemte} fra Sonnet, mest om den brudte
-            fase og om vinkler i vektordiagrammer.
+            Programmet, der retter, ser kun på svarene. Bagefter har en ny Claude læst, hvad modellerne skrev til de
+            spørgsmål, der ikke er rettet, altså tegninger og begrundelser. Den fandt klare fejl i{' '}
+            {et.rigtige.opus.ubedoemteFejl} af {et.rigtige.opus.ubedoemte} svar fra Opus og{' '}
+            {et.rigtige.sonnet.ubedoemteFejl} af {et.rigtige.sonnet.ubedoemte} fra Sonnet. De fleste handlede om den
+            brudte fase og om vinkler i vektordiagrammer.
           </p>
         </>
       )}
     </Fold>
-    <Fold titel={en ? 'The figure must be large' : 'Figuren skal være stor'} under={en ? `Battery read the wrong way round in 7 of 13 runs with a small image, 0 of 15 with a large one` : `Et batteri læst omvendt i 7 af 13 kørsler med et lille billede, 0 af 15 med et stort`}>
+    <Fold titel={en ? 'The figure must be large' : 'Figuren skal være stor'} under={en ? `With a small image, a battery was read the wrong way round in 7 of 13 attempts, with a large one in 0 of 15` : `Med et lille billede blev et batteri læst omvendt i 7 af 13 forsøg, med et stort i 0 af 15`}>
       {en ? (
         <>
           <p>
@@ -179,9 +179,9 @@ const etSvarPrModel = et.svar * et.gentagelser;
       ) : (
         <>
           <p>
-            I én opgave læste modellerne et batteri omvendt i 7 af 13 kørsler, når de fik et lille billede af hele siden. Med et
-            stort billede af kun kredsløbet skete det i 0 af 15. I 3 af de 7 kørsler blev tallene rigtige alligevel, fordi to fejl
-            ophævede hinanden. Målingen ovenfor er lavet med de store billeder.
+            I én opgave læste modellerne et batteri omvendt i 7 af 13 forsøg, når de fik et lille billede af hele
+            siden. Med et stort billede af kun kredsløbet skete det ikke i nogen af de 15 forsøg. I 3 af de 7 blev
+            tallene rigtige alligevel, fordi to fejl ophævede hinanden. Målingen ovenfor er lavet med de store billeder.
           </p>
         </>
       )}
@@ -191,25 +191,25 @@ const etSvarPrModel = et.svar * et.gentagelser;
     {en ? (
       <>
         <ul>
-          <li>100 % does not mean flawless. With 0 errors in {et.opgaver} tasks, up to one in ten similar tasks could still go wrong.</li>
+          <li>100 % does not mean that it never fails. Even with 0 errors in {et.opgaver} tasks, up to one in ten similar tasks could still go wrong.</li>
           <li>The tasks are basic, and almost all the data are given. None of them needs catalogues or curves, so the numbers cannot be compared directly with Electrical installations.</li>
-          <li>Each task ran {et.gentagelser} times per model. The whole difference between Opus and Sonnet comes from 4 of the {et.opgaver} tasks.</li>
+          <li>Each model solved each task {et.gentagelser} times. The whole difference between Opus and Sonnet comes from 4 of the {et.opgaver} tasks.</li>
           <li>I did not try a skill.</li>
           <li>The tasks resemble ordinary textbook tasks, so the models may have seen similar ones in training.</li>
           <li>As a rule, a number is correct when it is within 3 % of the answer key, but the limit is tighter where 3 % would let a typical error through.</li>
-          <li>Claude made the answer key. It was compared with the lecturers' solutions and checked in fresh Claude runs, but not by a lecturer. The parts that are not graded were only read by a fresh Claude, so there may be errors that nobody has noticed.</li>
+          <li>Claude made the answer key. It was compared with the lecturers' solutions and checked in new Claude runs, but not by a lecturer. The parts that are not marked were only read by a Claude, so there may be errors that nobody has noticed.</li>
         </ul>
       </>
     ) : (
       <>
         <ul>
-          <li>100 % betyder ikke fejlfri. Med 0 fejl i {et.opgaver} opgaver kan op mod hver tiende lignende opgave stadig gå galt.</li>
-          <li>Opgaverne er grundlæggende, og næsten alle data er givet. Ingen af dem kræver kataloger eller kurver, så tallene kan ikke sammenlignes direkte med Elektriske installationer.</li>
-          <li>Hver opgave er kørt {et.gentagelser} gange pr. model. Hele forskellen mellem Opus og Sonnet kommer fra 4 af de {et.opgaver} opgaver.</li>
+          <li>100 % betyder ikke, at den aldrig fejler. Selv med 0 fejl i {et.opgaver} opgaver kan op mod hver tiende lignende opgave stadig gå galt.</li>
+          <li>Opgaverne er grundlæggende, og man får næsten alle tal givet. Ingen af dem kræver kataloger eller kurver, så tallene kan ikke sammenlignes direkte med Elektriske installationer.</li>
+          <li>Hver model har løst hver opgave {et.gentagelser} gange. Hele forskellen mellem Opus og Sonnet kommer fra 4 af de {et.opgaver} opgaver.</li>
           <li>Jeg har ikke prøvet med en skill.</li>
-          <li>Opgaverne ligner almindelige lærebogsopgaver, så modellerne kan have set lignende under træningen.</li>
-          <li>Et talsvar er som hovedregel rigtigt, når det ligger inden for 3 % af facit, men grænsen er snævrere, hvor 3 % ville godkende en typisk fejl.</li>
-          <li>Claude har lavet svarnøglen. Den er sammenlignet med lærernes løsninger og tjekket af friske Claude-kørsler, men ikke af en lærer. De dele, der ikke er bedømt, er kun læst af en frisk Claude, så der kan være fejl, som ingen har opdaget.</li>
+          <li>Opgaverne ligner almindelige lærebogsopgaver, så modellerne kan have set lignende, da de blev trænet.</li>
+          <li>Et tal er som regel godkendt, når det ligger inden for 3 % af facit. Grænsen er strammere de steder, hvor 3 % ville lade en typisk fejl slippe igennem.</li>
+          <li>Claude har lavet facit. Det er sammenlignet med lærernes løsninger og tjekket i nye Claude-kørsler, men ikke af en lærer. De dele, der ikke er rettet, er kun læst af en Claude, så der kan være fejl, som ingen har opdaget.</li>
         </ul>
       </>
     )}

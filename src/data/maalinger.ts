@@ -235,8 +235,8 @@ export const MAALINGER: Maaling[] = [
       { navn: elektroteknik.modeller.sonnet, procent: elektroteknik.rigtige.sonnet.alle },
     ],
     vilkaar: {
-      da: 'Eksamensopgaver med store, udklippede figurer. Tegneopgaver er ikke bedømt.',
-      en: 'Exam tasks with large, cropped figures. Drawing questions are not graded.',
+      da: 'Eksamensopgaver med store, udklippede figurer. Tegneopgaver er ikke rettet.',
+      en: 'Exam tasks with large, cropped figures. Drawing questions are not marked.',
     },
     pasPaa: {
       da: 'Den kan tro, at en belastning på en brudt fase er strømløs, selv om strømmen stadig løber.',

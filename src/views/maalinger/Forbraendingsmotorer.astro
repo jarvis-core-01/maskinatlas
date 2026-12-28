@@ -33,13 +33,15 @@ const begreb = data(sprog).begrebHref;
     </table>
     {en ? (
       <p class="meta">
-        The average of three runs per task. "Operation" is {fm.driftSvar} answers in {fm.driftOpgaver} tasks with curves, operating data, heat balance
-        and a fault on the engine. "Basics" is {fm.grundSvar} answers in {fm.grundOpgaver} tasks on power, efficiencies and calorific value.
+        Each model solved each task three times, and the percentages are the average. "Operation" is {fm.driftOpgaver}{' '}
+        tasks with {fm.driftSvar} answers on curves, operating data, heat balance and a fault on the engine. "Basics"
+        is {fm.grundOpgaver} tasks with {fm.grundSvar} answers on power, efficiencies and calorific value.
       </p>
     ) : (
       <p class="meta">
-        Gennemsnit af tre kørsler pr. opgave. "Drift" er {fm.driftSvar} svar i {fm.driftOpgaver} opgaver med kurver, driftsdata, varmebalance
-        og en fejl på motoren. "Grund" er {fm.grundSvar} svar i {fm.grundOpgaver} opgaver om effekter, virkningsgrader og brændværdi.
+        Hver model har løst hver opgave tre gange, og procenterne er gennemsnittet. "Drift" er {fm.driftOpgaver}{' '}
+        opgaver med {fm.driftSvar} svar om kurver, driftsdata, varmebalance og en fejl på motoren. "Grund" er{' '}
+        {fm.grundOpgaver} opgaver med {fm.grundSvar} svar om effekter, virkningsgrader og brændværdi.
       </p>
     )}
   </Fragment>
@@ -53,10 +55,10 @@ const begreb = data(sprog).begrebHref;
       </ul>
     ) : (
       <ul>
-        <li><strong>Regne på motoren.</strong> Effekter, middeltryk, virkningsgrader, olieforbrug, luftbehov og varmebalance. Alle svar i de {fm.grundOpgaver} grundopgaver var rigtige i alle kørsler.</li>
-        <li><strong>Aflæse kurver, når den har dem.</strong> {fm.figursvar} af svarene kræver en figur. Ingen af fejlene i dem kom af et forkert aflæst tal.</li>
-        <li><strong>Se bort fra tal, den ikke skal bruge.</strong> Nogle af opgaverne havde overflødige oplysninger, og de narrede ikke modellerne.</li>
-        <li><strong>Vælge og vurdere i enkle spørgsmål.</strong> Begge modeller svarede rigtigt på alle {fm.valgsvar} hver gang, men det er for få til at sige noget om fejlfinding.</li>
+        <li><strong>Regne på motoren.</strong> Det gælder effekter, middeltryk, virkningsgrader, olieforbrug, luftbehov og varmebalance. I de {fm.grundOpgaver} grundopgaver var alle svar rigtige hver gang.</li>
+        <li><strong>Aflæse kurver, når den har dem.</strong> {fm.figursvar} af svarene kræver en figur. Ingen af fejlene i dem kom af, at et tal var aflæst forkert.</li>
+        <li><strong>Se bort fra tal, den ikke skal bruge.</strong> Nogle af opgaverne havde flere oplysninger, end man skulle bruge, og det narrede ikke modellerne.</li>
+        <li><strong>Vælge og vurdere i enkle spørgsmål.</strong> Begge modeller svarede rigtigt på alle {fm.valgsvar} hver gang, men {fm.valgsvar} spørgsmål er for få til at sige noget om fejlfinding.</li>
       </ul>
     )}
   </Fragment>
@@ -70,9 +72,9 @@ const begreb = data(sprog).begrebHref;
       </ul>
     ) : (
       <ul>
-        <li><strong>Ét ord med to betydninger.</strong> I én opgave gav begge modeller motorens samlede virkningsgrad i stedet for den termiske, i alle 6 kørsler. I 3 af dem skrev de, at ordet kan forstås på to måder.</li>
-        <li><strong>To middeltryk blandet sammen.</strong> I 1 af 3 kørsler tog Sonnet det effektive middeltryk for det indicerede. Effekten blev for lav, og der var ingen advarsel.</li>
-        <li><strong>Mellemtal, der ikke passer.</strong> I én kørsel var Sonnets resultat rigtigt, men to af tallene i forklaringen kunne ikke give det.</li>
+        <li><strong>Ét ord med to betydninger.</strong> I én opgave regnede begge modeller motorens samlede virkningsgrad ud i stedet for den termiske, og det gjorde de alle seks gange. I halvdelen af dem skrev de, at ordet kan forstås på to måder.</li>
+        <li><strong>To middeltryk blandet sammen.</strong> Én ud af tre gange tog Sonnet det effektive middeltryk for det indicerede. Effekten blev for lav, og den advarede ikke om det.</li>
+        <li><strong>Mellemregninger, der ikke passer.</strong> En af gangene var Sonnets resultat rigtigt, men to af tallene i forklaringen kan ikke give det resultat.</li>
         <li><strong>Manglende enheder.</strong> {fm.udenEnhed} af Sonnets {fm.svar * fm.gentagelser} svar havde ingen enhed. De er godkendt, fordi tallene passede i den enhed, opgaven bad om.</li>
       </ul>
     )}
@@ -85,7 +87,7 @@ const begreb = data(sprog).begrebHref;
       </ul>
     ) : (
       <ul>
-        <li><strong>Begge modeller:</strong> de ramte aldrig den termiske virkningsgrad i den opgave, hvor de misforstod ordet. Alle andre spørgsmål blev besvaret rigtigt mindst to ud af tre gange.</li>
+        <li><strong>Begge modeller:</strong> De fik aldrig den termiske virkningsgrad rigtig i den opgave, hvor de misforstod ordet. Alle andre spørgsmål svarede de rigtigt på mindst to ud af tre gange.</li>
         <li><strong>Ikke prøvet:</strong> at finde en fejl på en motor ud fra driftsdata, indikatordiagrammer eller symptomer, simulatorøvelser, åbne spørgsmål, tegninger og virkelige motorer med måledata og slid.</li>
       </ul>
     )}
@@ -104,8 +106,8 @@ const begreb = data(sprog).begrebHref;
         <li>Skriv, hvilken virkningsgrad du mener: den <a href={begreb('termvirk')}>termiske</a> bruger effekten på stemplerne, og den <a href={begreb('oekvirk')}>økonomiske</a> bruger effekten på akslen.</li>
         <li>Tjek ved hvert middeltryk, om det er <a href={begreb('pme')}>effektivt</a> eller <a href={begreb('pmi')}>indiceret</a>.</li>
         <li>Læs, hvad AI'en skriver om sin tolkning. Et "hvis der menes ..." kan være det rigtige svar.</li>
-        <li>Regn mellemtallene efter, før du skriver dem af, og sæt selv enheder på.</li>
-        <li>Til undervisere: AI'en løser den slags regneopgaver næsten uden fejl, også når data står på en kurve. Bed også om en begrundelse.</li>
+        <li>Regn mellemregningerne efter, før du skriver dem af, og sæt selv enheder på.</li>
+        <li>Til undervisere: AI'en løser den slags regneopgaver næsten uden fejl, også når tallene står på en kurve. Bed også om en begrundelse.</li>
       </ul>
     )}
   </Fragment>
@@ -113,15 +115,17 @@ const begreb = data(sprog).begrebHref;
     <Fold titel={en ? 'Does it help to ask several times?' : 'Hjælper det at spørge flere gange?'} under={en ? 'Only against the random errors' : 'Kun mod de tilfældige fejl'}>
       {en ? (
         <p>
-          Sonnet's mix-up of the two mean pressures came in one of three runs. If you ask again and get two different answers, you know that
-          something is wrong. The error with the thermal efficiency came every time, with the same number from both models. There,
-          repetition only makes you more certain of a wrong answer. The sign was in the text, where half of the runs mentioned the other meaning.
+          Sonnet mixed up the two mean pressures one time out of three. If you ask again and get two different
+          answers, you know that something is wrong. But the error with the thermal efficiency came every time, and
+          both models arrived at the same number. Then asking again only makes you more certain of a wrong answer. The
+          sign was in the text: half of the time they mentioned that the word can also mean something else.
         </p>
       ) : (
         <p>
-          Sonnets forveksling af de to middeltryk kom i én af tre kørsler. Spørger du igen og får to forskellige svar, ved du, at noget er
-          galt. Fejlen med den termiske virkningsgrad kom hver gang, med det samme tal fra begge modeller. Dér gør gentagelsen dig bare
-          mere sikker på et forkert svar. Tegnet stod i teksten, hvor halvdelen af kørslerne nævnte den anden betydning.
+          Sonnet blandede de to middeltryk sammen én ud af tre gange. Spørger du igen og får to forskellige svar, ved
+          du, at noget er galt. Men fejlen med den termiske virkningsgrad kom hver gang, og begge modeller kom frem
+          til det samme tal. Så bliver du bare mere sikker på et forkert svar af at spørge igen. Tegnet stod i
+          teksten: Halvdelen af gangene nævnte de, at ordet også kan betyde noget andet.
         </p>
       )}
     </Fold>
@@ -134,8 +138,9 @@ const begreb = data(sprog).begrebHref;
         </p>
       ) : (
         <p>
-          Kun én opgave handler om en fejl på motoren, og dér var fejlen givet på forhånd. AI'en skulle forklare følgerne, ikke finde
-          fejlen. Kun ét spørgsmål handler om, hvorvidt noget er overholdt. Målingen kan derfor ikke vise, hvor tit AI'en ville sige,
+          Kun én opgave handler om en fejl på motoren, og dér fik AI'en at vide, hvad fejlen var. Den skulle forklare
+          følgerne, ikke finde fejlen. Og kun ét spørgsmål går ud på, om noget holder sig inden for grænserne.
+          Målingen kan derfor ikke vise, hvor tit AI'en ville sige,
           at en motor er i orden, når den ikke er det.
         </p>
       )}
@@ -156,15 +161,15 @@ const begreb = data(sprog).begrebHref;
       </ul>
     ) : (
       <ul>
-        <li>Næsten alt er regning: {talsvar} af de {fm.svar} svar er tal.</li>
-        <li>Den viser ikke, at den ene model er bedre end den anden. Hele forskellen er 2 svar i én kørsel, og det kan være tilfældigt.</li>
-        <li>I {fm.medHjaelp} af opgaverne fik modellerne formler eller stofdata med. Hvordan det går uden, har jeg ikke målt.</li>
-        <li>Ikke alle opgaver i faget er med, og udvalget kan pynte på resultatet.</li>
-        <li>Mange af svarene bygger på hinanden, så {fm.svar} svar er ikke {fm.svar} uafhængige prøver.</li>
-        <li>Opgaverne ligner almindelige lærebogsopgaver, så modellerne kan have set lignende under træningen.</li>
-        <li>Et talsvar er som hovedregel rigtigt, når det ligger inden for 3 % af facit.</li>
-        <li>Claude har lavet svarnøglen og har selv regnet knap halvdelen af svarene. Andre AI'er har regnet nøglen efter, men en lærer har ikke kontrolleret den.</li>
-        <li>Nyere modeller, fx Opus 5.6, er ikke målt i faget.</li>
+        <li>Næsten alt er beregninger: {talsvar} af de {fm.svar} svar er tal.</li>
+        <li>Målingen viser ikke, at den ene model er bedre end den anden. Hele forskellen er 2 svar i en enkelt kørsel, og det kan være tilfældigt.</li>
+        <li>I {fm.medHjaelp} af opgaverne fik modellerne formler eller stofdata med. Jeg har ikke målt, hvordan det går uden.</li>
+        <li>Det er ikke alle opgaver i faget, der er med, og udvalget kan få resultatet til at se bedre ud, end det er.</li>
+        <li>Mange af svarene bygger på hinanden, så man kan ikke regne dem for {fm.svar} uafhængige prøver.</li>
+        <li>Opgaverne ligner almindelige lærebogsopgaver, så modellerne kan have set lignende, da de blev trænet.</li>
+        <li>Et tal er som regel godkendt, når det ligger inden for 3 % af facit.</li>
+        <li>Claude har lavet facit og har selv regnet knap halvdelen af svarene ud. Andre AI'er har regnet det efter, men en lærer har ikke kontrolleret det.</li>
+        <li>Nyere modeller, fx Opus 5.6, er ikke målt i det her fag.</li>
       </ul>
     )}
   </Fragment>
