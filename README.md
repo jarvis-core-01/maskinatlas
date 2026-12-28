@@ -100,9 +100,8 @@ powershell -ExecutionPolicy Bypass -File scripts\setup-token-secret.ps1   # hemm
 powershell -ExecutionPolicy Bypass -File scripts\install-token-task.ps1   # kør hver dag kl. 22
 ```
 
-På en ekstra maskine: kør `setup-token-secret.ps1 -Ekstra` og derefter `install-token-task.ps1`. Så får den sin egen
-kode (`TOKENS_SECRET_2`), og den første maskines kode bliver stående. Er der allerede to, så kopiér `secret.txt` fra en
-af dem og kør kun `install-token-task.ps1`. `node scripts/report-tokens.mjs --dry-run` viser tallene uden at sende dem.
+På en ekstra maskine: kør `setup-token-secret.ps1 -Ekstra`, sæt det aftryk, den viser, ind i `EKSTRA_KODER` i
+`worker/index.ts`, og kør `install-token-task.ps1`. Så har hver maskine sin egen kode. `node scripts/report-tokens.mjs --dry-run` viser tallene uden at sende dem.
 Transcripts slettes efter ca. 30 dage, så scriptet gemmer hver besked i `%USERPROFILE%\.maskinjournalen\ledger.json`.
 
 Lokalt med API: `npm run build`, derefter `npx wrangler dev --var TOKENS_SECRET:<testværdi>`.
