@@ -48,9 +48,9 @@ const opslag: { href: string; navn: string; tal?: number; tekst: string }[] = en
       { href: sti(sprog, 'vektordiagram'), navn: 'Vektordiagram', tekst: '3-faset belastning, tegnet og regnet.' },
       { href: sti(sprog, 'modeller'), navn: '3D-modeller', tal: d.komponenter.length, tekst: 'Skitser af komponenter, du kan dreje.' },
     ];
-// Seks af de flotteste modeller i én række mellem Opslagsværk og Projekter (Claus 2026-12-28: de skal promoveres lidt, men
-// ikke fylde ret meget). Skift dem ud her; et ukendt id stopper bygget.
-const FREMVISTE = ['cppropel', 'stempelkompressor', 'hvirvelstroemsbremse', 'laensevandsseparator', 'vakuumpumpe', 'planetgear'];
+// Seks modeller i én række mellem Opslagsværk og Projekter (Claus 2026-12-28: de skal promoveres lidt, men ikke fylde ret
+// meget; de seks og rækkefølgen er valgt af Claus). Skift dem ud her; et ukendt id stopper bygget.
+const FREMVISTE = ['roegroerskedel', 'gasturbine', 'centrifugalpumpe', 'fordelingstransformer', 'snekkegear', 'skruekompressor'];
 const modeller = FREMVISTE.map((id) => {
   const k = d.komponenter.find((x) => x.id === id);
   const billede = komponentBillede(id);
