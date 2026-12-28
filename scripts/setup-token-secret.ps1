@@ -3,12 +3,20 @@
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\setup-token-secret.ps1
 #
+# På en ekstra maskine: kør med -Ekstra. Så får den sin egen kode (TOKENS_SECRET_2), og den første maskines kode bliver
+# stående. Uden -Ekstra ville en ny kode erstatte den gamle, og så blev den første maskines tal afvist.
+#
+#   powershell -ExecutionPolicy Bypass -File scripts\setup-token-secret.ps1 -Ekstra
+#
 # Hemmeligheden gemmes i %USERPROFILE%\.maskinjournalen\secret.txt og vises aldrig på skærmen.
-# Findes filen allerede, genbruges den (så andre maskiner kan få en kopi af samme fil).
+# Findes filen allerede, genbruges den.
+
+param([switch]$Ekstra)
 
 $ErrorActionPreference = 'Stop'
 $mappe = Join-Path $env:USERPROFILE '.maskinjournalen'
 $fil = Join-Path $mappe 'secret.txt'
+$navn = if ($Ekstra) { 'TOKENS_SECRET_2' } else { 'TOKENS_SECRET' }
 New-Item -ItemType Directory -Force $mappe | Out-Null
 
 if (Test-Path $fil) {
@@ -23,6 +31,6 @@ if (Test-Path $fil) {
 }
 
 Set-Location (Split-Path $PSScriptRoot -Parent)
-$hemmelighed | npx wrangler secret put TOKENS_SECRET
+$hemmelighed | npx wrangler secret put $navn
 if ($LASTEXITCODE -ne 0) { throw 'wrangler secret put fejlede. Er du logget ind med "npx wrangler login"?' }
-Write-Host 'TOKENS_SECRET er sat på workeren maskinjournalen.'
+Write-Host "$navn er sat på workeren maskinjournalen."

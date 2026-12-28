@@ -1,7 +1,7 @@
 // Worker foran de statiske filer. Den håndterer kun /api/tokens og /api/kontakt; alt andet går til dist/ (ASSETS).
 //
 // GET  /api/tokens   → samlede tal for alle maskiner (offentligt, caches et minut)
-// POST /api/tokens   → en maskine indberetter sine totaler (kræver Authorization: Bearer <TOKENS_SECRET>)
+// POST /api/tokens   → en maskine indberetter sine totaler (kræver Authorization: Bearer <TOKENS_SECRET eller _2>)
 // POST /api/kontakt  → en besked fra kontaktformularen (/kontakt/) sendes som mail til Claus
 //
 // KV-nøgler: "machine:<navn>" pr. maskine og "total" med summen, som GET læser.
@@ -24,6 +24,8 @@ interface Env {
   ASSETS: { fetch(req: Request): Promise<Response> };
   TOKENS: KV;
   TOKENS_SECRET?: string;
+  /** Kode til en ekstra maskine, så den kan tælle med uden at få kopieret den første maskines secret.txt. */
+  TOKENS_SECRET_2?: string;
   /** send_email-bindingen i wrangler.jsonc. */
   KONTAKT_MAIL?: { send(mail: Mail): Promise<{ messageId: string }> };
   /** ratelimits-bindingen i wrangler.jsonc: højst et par beskeder i minuttet fra samme IP-adresse. */
@@ -61,10 +63,13 @@ const isoDato = (v: unknown): string | null =>
   typeof v === 'string' && v.length <= 40 && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : null;
 
 async function indberet(req: Request, env: Env): Promise<Response> {
-  if (!env.TOKENS_SECRET) return json({ error: 'TOKENS_SECRET er ikke sat' }, 503);
+  const koder = [env.TOKENS_SECRET, env.TOKENS_SECRET_2].filter((k): k is string => !!k);
+  if (!koder.length) return json({ error: 'TOKENS_SECRET er ikke sat' }, 503);
   const auth = req.headers.get('authorization') ?? '';
   const givet = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-  if (!givet || !(await sammeHemmelighed(givet, env.TOKENS_SECRET))) return json({ error: 'ikke tilladt' }, 401);
+  // Alle koder sammenlignes hver gang, så svartiden ikke røber, hvilken der passede.
+  const passer = await Promise.all(koder.map((k) => sammeHemmelighed(givet, k)));
+  if (!givet || !passer.includes(true)) return json({ error: 'ikke tilladt' }, 401);
 
   let body: Record<string, unknown>;
   try {

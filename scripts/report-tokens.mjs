@@ -77,7 +77,7 @@ if (dryRun) {
 }
 
 if (!existsSync(hemmelighedSti)) {
-  console.error(`Mangler ${hemmelighedSti}. Kør scripts/setup-token-secret.ps1 først.`);
+  console.error(`Mangler ${hemmelighedSti}. Kør scripts/setup-token-secret.ps1 først (med -Ekstra, hvis en anden maskine allerede tæller med).`);
   process.exit(1);
 }
 const hemmelighed = readFileSync(hemmelighedSti, 'utf8').trim();
