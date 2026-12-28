@@ -20,15 +20,24 @@ export interface FagMaaling<Rigtige> {
 }
 
 // Elektriske installationer: 10 hjemmeopgaver, slutmålingen 2026-12-18 (frisk løser pr. kørsel, kun opgaven,
-// ingen kataloger eller kurver). Tallene er faktatjekket mod testnoterne.
-export const elInstallationer: FagMaaling<{ uden: number; med: number }> = {
+// ingen kataloger eller kurver). Rettet på siden 2026-12-28: bedømmeren læste nogle talsvar forkert (fx "1,5 mio." som 1,5), og
+// alle kørsler er gennemgået igen. `foerRettelsen` er de tal, der stod på siden før. `opus56` er de samme opgaver og den
+// samme bedømmer med Opus 5.6, uden skill. `skoen` er andelen af de forkerte svar, der er mærket som skøn i svarlinjen.
+export const elInstallationer: FagMaaling<{ uden: number; med: number }> & {
+  rettet: string;
+  foerRettelsen: Record<Modelnavn, { uden: number; med: number }>;
+  opus56: { navn: string; dato: string; koersler: number; uden: number; skoen: number; skoenOpus55: number };
+} = {
   dato: '2026-12-18',
   opgaver: 10,
   svar: 158,
   koersler: 120,
   gentagelser: 3,
   modeller: { opus: 'Claude Opus 5.5', sonnet: 'Claude Sonnet 5.5' },
-  rigtige: { opus: { uden: 71, med: 77 }, sonnet: { uden: 53, med: 64 } },
+  rigtige: { opus: { uden: 72, med: 79 }, sonnet: { uden: 54, med: 65 } },
+  rettet: '2026-12-28',
+  foerRettelsen: { opus: { uden: 71, med: 77 }, sonnet: { uden: 53, med: 64 } },
+  opus56: { navn: 'Claude Opus 5.6', dato: '2026-12-23', koersler: 30, uden: 72, skoen: 20, skoenOpus55: 4 },
 };
 
 // Anlæg til energiforsyning: 12 opgaver, målingen 2026-12-23. Uden skill og uden damptabel: løserne fik opgaven og dens

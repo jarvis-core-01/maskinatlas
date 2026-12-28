@@ -97,6 +97,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-28', titel: 'Målinger: Opus 5.6 i Elektriske installationer, og rettede tal for faget', href: '/maalinger/', en: { titel: 'Benchmarks: Opus 5.6 in Electrical installations, and corrected numbers for the subject' } },
   { dato: '2026-12-23', titel: 'Målinger: Elektroteknik på BM4, 31 eksamensopgaver', href: '/maalinger/', en: { titel: 'Benchmarks: Electrical engineering on BM4, 31 exam tasks' } },
   { dato: '2026-12-23', titel: 'Målinger: Anlæg til energiforsyning, 12 opgaver løst uden damptabel', href: '/maalinger/', en: { titel: 'Benchmarks: Energy supply plants, 12 tasks solved without steam tables' } },
   { dato: '2026-12-22', titel: "Målinger: hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig, først i Elektriske installationer", href: '/maalinger/', en: { titel: 'Benchmarks: what AI can and cannot do in the marine engineering subjects, and where it is dangerous, starting with Electrical installations' } },

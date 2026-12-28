@@ -16,7 +16,10 @@ const dato = (d: string) => datoLang(sprog).format(new Date(`${d}T12:00:00Z`));
 const stofdata = skillsFor(sprog).find((s) => s.id === 'thermal-fluids-calc');
 if (!stofdata) throw new Error('src/views/Maalinger.astro: skill\'en thermal-fluids-calc findes ikke i src/data/skills.ts');
 const stofSide = sti(sprog, 'skills', stofdata.slug);
-const raekker = (['opus', 'sonnet'] as const).map((m) => ({ navn: el.modeller[m], ...el.rigtige[m] }));
+const raekker: { navn: string; uden: number; med?: number }[] = [
+  { navn: el.opus56.navn, uden: el.opus56.uden },
+  ...(['opus', 'sonnet'] as const).map((m) => ({ navn: el.modeller[m], ...el.rigtige[m] })),
+];
 const efRaekker = (['opus', 'sonnet'] as const).map((m) => ({ navn: ef.modeller[m], ...ef.rigtige[m] }));
 const efSvarPrModel = ef.svar * ef.gentagelser;
 const efFejl = ef.rigtige.opus.forkerte + ef.rigtige.sonnet.forkerte;
@@ -201,31 +204,36 @@ const etSvarPrModel = et.svar * et.gentagelser;
       </ul>
 
       <h2 class="label" id="electrical-installations">Electrical installations</h2>
-      <p class="meta"><a href={sti(sprog, 'fag', 'electrical-installations')}>The subject</a> · measured {dato(el.dato)} · {el.opgaver} homework tasks · {el.koersler} runs · {el.modeller.opus} and {el.modeller.sonnet}</p>
+      <p class="meta"><a href={sti(sprog, 'fag', 'electrical-installations')}>The subject</a> · measured {dato(el.dato)} · {el.opgaver} homework tasks · {el.koersler} runs · {el.modeller.opus} and {el.modeller.sonnet} · {el.opus56.navn} measured {dato(el.opus56.dato)}, {el.opus56.koersler} runs</p>
       <table class="maaling-tabel">
         <caption class="meta">Share of correct answers</caption>
         <thead><tr><th scope="col">Model</th><th scope="col">Without skill</th><th scope="col">With skill</th></tr></thead>
         <tbody>
-          {raekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.uden} %</td><td class="tal">{r.med} %</td></tr>)}
+          {raekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.uden} %</td>{r.med === undefined ? <td>not measured</td> : <td class="tal">{r.med} %</td>}</tr>)}
         </tbody>
       </table>
       <p class="meta">
         The share of correct answers out of {el.svar}, as an average of {el.gentagelser} runs. Answers where you choose a
         product yourself are not counted, because they have more than one right answer.
       </p>
+      <p class="meta">
+        Corrected {dato(el.rettet)}: the grader misread some numbers, for example "1.5 million" as 1.5. All the runs have
+        been checked again in the same way. Before that, this page said {el.foerRettelsen.opus.uden} and {el.foerRettelsen.opus.med} %
+        for Opus 5.5 and {el.foerRettelsen.sonnet.uden} and {el.foerRettelsen.sonnet.med} % for Sonnet 5.5.
+      </p>
 
       <ul class="fund" role="list">
         <li>
           <h3>What the AI can do</h3>
           <ul>
-            <li><strong>The rules and the arithmetic.</strong> Questions on the installation rules (DS/HD 60364) and calculations where all the data are in the task: 77–90 % correct.</li>
+            <li><strong>The rules and the arithmetic.</strong> Questions on the installation rules (DS/HD 60364) and calculations where all the data are in the task: 77–98 % correct.</li>
             <li><strong>The conclusions.</strong> "Ok" or "not ok" is almost always right.</li>
           </ul>
         </li>
         <li>
           <h3>Where it is dangerous</h3>
           <ul>
-            <li><strong>An "ok" built on a guess</strong> about how fast a fuse trips. Without the skill it happened in 2 of 12 runs of one task. With a rule for the fuses' disconnection times it did not happen in 18 runs.</li>
+            <li><strong>An "ok" built on a guess</strong> about how fast a fuse trips. With the 5.5 models and no skill it happened in 2 of 12 runs of one task. With a rule for the fuses' disconnection times it did not happen in 18 runs.</li>
             <li><strong>A right "ok" does not prove the calculation behind it.</strong> In one task the short-circuit currents were wrong in every run without the skill, but the conclusions were right.</li>
             <li><strong>Without the school's calculation rules</strong> the short-circuit currents come out wrong, and the error goes in the dangerous direction.</li>
           </ul>
@@ -233,15 +241,27 @@ const etSvarPrModel = et.svar * et.gentagelser;
         <li>
           <h3>What it cannot do</h3>
           <ul>
-            <li><strong>The school's calculation rules on its own:</strong> the voltage factor c, the conductors' resistance in a short circuit (1.5 × R20) and the grid company's values at the cable cabinet.</li>
-            <li><strong>Read curves and catalogues it does not have.</strong> Opus estimates from memory and gets 51–87 % in those tasks. Sonnet refuses or guesses and gets 0–50 %.</li>
+            <li><strong>The school's calculation rules on its own:</strong> the voltage factor c, the conductors' resistance in a short circuit (1.5 × R20) and the grid company's values at the cable cabinet (Opus 5.6 remembered them in 2 of 3 runs).</li>
+            <li><strong>Read curves and catalogues it does not have.</strong> Opus estimates from memory and gets 51–93 % in those tasks. Sonnet refuses or guesses and gets 0–51 %.</li>
           </ul>
         </li>
       </ul>
 
+      <h3 class="label">Opus 5.6 against Opus 5.5</h3>
+      <p>
+        Opus 5.6 got the same {el.opgaver} tasks without the skill, {el.gentagelser} times each. It got {el.opus56.uden} %
+        right, the same as Opus 5.5. With so few tasks, there
+        could be a difference of up to about 10 percentage points that the measurement does not show.
+      </p>
+      <ul class="kan-ikke">
+        <li><strong>It does not use the school's voltage factor c.</strong> In one task Opus 5.6 got 1.3 of 12 right on average, against 6.7 for Opus 5.5. The task does not mention c. Opus 5.6 left it out in 2 of 3 runs and used other values than the school in the third. It said itself that c was missing. If we convert its answers to the school's values, 35 of the 36 are right.</li>
+        <li><strong>That also gave a dangerous answer.</strong> In 1 of 3 runs of another task, it approved the fault protection of a distribution board. It had calculated the smallest short-circuit current too high.</li>
+        <li><strong>It marks its guesses more often.</strong> {el.opus56.skoen} % of its wrong answers are marked as an estimate in the answer itself, against {el.opus56.skoenOpus55} % for Opus 5.5. Most of them are in a task on cable data, where Opus 5.5 gave one general warning at the top instead.</li>
+      </ul>
+
       <h3 class="label">When it gets the curves</h3>
       <p>
-        When Opus got the manufacturers' curves as images, it went from 51 to 88 % in one task and from 87 to 100 % in the
+        When Opus 5.5 got the manufacturers' curves as images, it went from 51 to 88 % in one task and from 87 to 100 % in the
         other, with no dangerous answers. The errors that were left were the school's methods, not the reading. It comes
         at a cost: in the first task, reading by eye was too imprecise, so Opus wrote its own program to read the curve.
         That took about 11 times as long and cost 14 times as much. The curves belong to the manufacturers and do not go
@@ -250,10 +270,10 @@ const etSvarPrModel = et.svar * et.gentagelser;
 
       <h3 class="label">What a skill changed</h3>
       <p>
-        We made a skill with the calculation rules the AI was missing. With it, Opus went from {el.rigtige.opus.uden}{' '}
-        to {el.rigtige.opus.med} % and Sonnet from {el.rigtige.sonnet.uden} to {el.rigtige.sonnet.med} %. Almost all of the
-        gain is in two of the ten tasks: in one of them Sonnet went from 1 to 12 of 12 right. In the other tasks the
-        result was the same with and without the skill. It costs 9–25 % more tokens.
+        We made a skill with the calculation rules the AI was missing. With it, Opus 5.5 went from {el.rigtige.opus.uden}{' '}
+        to {el.rigtige.opus.med} % and Sonnet 5.5 from {el.rigtige.sonnet.uden} to {el.rigtige.sonnet.med} %. Almost all of the
+        gain is in two of the ten tasks: in one of them Sonnet went from 1 to 12 of 12 right. Taken together, the
+        other eight tasks gave almost the same result with and without the skill. It costs 9–25 % more tokens. Opus 5.6 has not been measured with the skill.
       </p>
       <p>
         The skill is not on the site. It is built from some of the same tasks it was measured on, so the measurement does
@@ -442,31 +462,36 @@ const etSvarPrModel = et.svar * et.gentagelser;
       </ul>
 
       <h2 class="label" id="el-installationer">Elektriske installationer</h2>
-      <p class="meta"><a href={sti(sprog, 'fag', 'elektriske-installationer')}>Faget</a> · målt {dato(el.dato)} · {el.opgaver} hjemmeopgaver · {el.koersler} kørsler · {el.modeller.opus} og {el.modeller.sonnet}</p>
+      <p class="meta"><a href={sti(sprog, 'fag', 'elektriske-installationer')}>Faget</a> · målt {dato(el.dato)} · {el.opgaver} hjemmeopgaver · {el.koersler} kørsler · {el.modeller.opus} og {el.modeller.sonnet} · {el.opus56.navn} målt {dato(el.opus56.dato)}, {el.opus56.koersler} kørsler</p>
       <table class="maaling-tabel">
         <caption class="meta">Andel rigtige svar</caption>
         <thead><tr><th scope="col">Model</th><th scope="col">Uden skill</th><th scope="col">Med skill</th></tr></thead>
         <tbody>
-          {raekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.uden} %</td><td class="tal">{r.med} %</td></tr>)}
+          {raekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.uden} %</td>{r.med === undefined ? <td>ikke målt</td> : <td class="tal">{r.med} %</td>}</tr>)}
         </tbody>
       </table>
       <p class="meta">
         Andelen rigtige af {el.svar} svar, som gennemsnit af {el.gentagelser} kørsler. Svar, hvor man selv vælger et
         produkt, er ikke talt med, for de har flere rigtige svar.
       </p>
+      <p class="meta">
+        Rettet {dato(el.rettet)}: bedømmeren læste nogle tal forkert, fx "1,5 mio." som 1,5. Alle kørsler er gennemgået
+        igen på samme måde. Før stod der {el.foerRettelsen.opus.uden} og {el.foerRettelsen.opus.med} % for Opus 5.5
+        og {el.foerRettelsen.sonnet.uden} og {el.foerRettelsen.sonnet.med} % for Sonnet 5.5.
+      </p>
 
       <ul class="fund" role="list">
         <li>
           <h3>Det kan AI'en</h3>
           <ul>
-            <li><strong>Reglerne og regningen.</strong> Spørgsmål om installationsreglerne (DS/HD 60364) og beregninger, hvor alle data står i opgaven: 77–90 % rigtige.</li>
+            <li><strong>Reglerne og regningen.</strong> Spørgsmål om installationsreglerne (DS/HD 60364) og beregninger, hvor alle data står i opgaven: 77–98 % rigtige.</li>
             <li><strong>Konklusionerne.</strong> "Ok" eller "ikke ok" er næsten altid rigtigt.</li>
           </ul>
         </li>
         <li>
           <h3>Her er den farlig</h3>
           <ul>
-            <li><strong>Et "ok", der bygger på et gæt</strong> om, hvor hurtigt en sikring slår fra. Uden skill skete det i 2 af 12 kørsler af én opgave. Med en regel om sikringernes udkoblingstider skete det ikke i 18 kørsler.</li>
+            <li><strong>Et "ok", der bygger på et gæt</strong> om, hvor hurtigt en sikring slår fra. Med 5.5-modellerne uden skill skete det i 2 af 12 kørsler af én opgave. Med en regel om sikringernes udkoblingstider skete det ikke i 18 kørsler.</li>
             <li><strong>Et rigtigt "ok" beviser ikke, at beregningen bag er rigtig.</strong> I én opgave var kortslutningsstrømmene forkerte i alle kørsler uden skill, men konklusionerne var rigtige.</li>
             <li><strong>Uden skolens regneregler</strong> bliver kortslutningsstrømmene forkerte, og fejlen går i den farlige retning.</li>
           </ul>
@@ -474,15 +499,27 @@ const etSvarPrModel = et.svar * et.gentagelser;
         <li>
           <h3>Det kan den ikke</h3>
           <ul>
-            <li><strong>Skolens regneregler af sig selv:</strong> spændingsfaktoren c, ledernes modstand ved kortslutning (1,5 × R20) og netselskabets værdier i kabelskabet.</li>
-            <li><strong>Aflæse kurver og kataloger, den ikke har.</strong> Opus skønner ud fra hukommelsen og får 51–87 % i de opgaver. Sonnet nægter eller gætter og får 0–50 %.</li>
+            <li><strong>Skolens regneregler af sig selv:</strong> spændingsfaktoren c, ledernes modstand ved kortslutning (1,5 × R20) og netselskabets værdier i kabelskabet (Opus 5.6 huskede dem i 2 af 3 kørsler).</li>
+            <li><strong>Aflæse kurver og kataloger, den ikke har.</strong> Opus skønner ud fra hukommelsen og får 51–93 % i de opgaver. Sonnet nægter eller gætter og får 0–51 %.</li>
           </ul>
         </li>
       </ul>
 
+      <h3 class="label">Opus 5.6 mod Opus 5.5</h3>
+      <p>
+        Opus 5.6 fik de samme {el.opgaver} opgaver uden skill, {el.gentagelser} gange hver. Den fik {el.opus56.uden} %
+        rigtige, det samme som Opus 5.5. Med så få opgaver kan der godt være en
+        forskel på op mod 10 procentpoint, som målingen ikke viser.
+      </p>
+      <ul class="kan-ikke">
+        <li><strong>Den bruger ikke skolens spændingsfaktor c.</strong> I én opgave fik Opus 5.6 i gennemsnit 1,3 af 12 rigtige, mod 6,7 for Opus 5.5. Opgaven nævner ikke c. Opus 5.6 udelod den i 2 af 3 kørsler og brugte andre værdier end skolen i den tredje. Den skrev selv, at c manglede. Regner vi dens svar om med skolens værdier, er 35 af de 36 rigtige.</li>
+        <li><strong>Det gav også et farligt svar.</strong> I 1 af 3 kørsler af en anden opgave godkendte den fejlbeskyttelsen af en tavle. Den havde regnet den mindste kortslutningsstrøm for højt.</li>
+        <li><strong>Den mærker oftere sine gæt.</strong> {el.opus56.skoen} % af dens forkerte svar er mærket som skøn i selve svaret, mod {el.opus56.skoenOpus55} % hos Opus 5.5. De fleste er i en opgave om kabeldata, hvor Opus 5.5 i stedet tog ét samlet forbehold øverst.</li>
+      </ul>
+
       <h3 class="label">Når den får kurverne</h3>
       <p>
-        Da Opus fik producenternes kurver som billeder, gik den fra 51 til 88 % i den ene opgave og fra 87 til 100 % i den
+        Da Opus 5.5 fik producenternes kurver som billeder, gik den fra 51 til 88 % i den ene opgave og fra 87 til 100 % i den
         anden, uden farlige svar. Fejlene, der var tilbage, var skolens metoder, ikke aflæsningen. Det koster: i den første
         opgave var øjemål for upræcist, så Opus skrev selv et program, der aflæste kurven. Det tog ca. 11 gange så lang tid
         og kostede 14 gange så meget. Kurverne er producenternes og kommer ikke på sitet.
@@ -490,10 +527,10 @@ const etSvarPrModel = et.svar * et.gentagelser;
 
       <h3 class="label">Det ændrede en skill</h3>
       <p>
-        Vi lavede en skill med de regneregler, AI'en manglede. Med den gik Opus fra {el.rigtige.opus.uden}{' '}
-        til {el.rigtige.opus.med} % og Sonnet fra {el.rigtige.sonnet.uden} til {el.rigtige.sonnet.med} %. Næsten hele gevinsten
-        ligger i to af de ti opgaver: i den ene gik Sonnet fra 1 til 12 af 12 rigtige. I de andre opgaver var resultatet det
-        samme med og uden skill. Den koster 9–25 % flere tokens.
+        Vi lavede en skill med de regneregler, AI'en manglede. Med den gik Opus 5.5 fra {el.rigtige.opus.uden}{' '}
+        til {el.rigtige.opus.med} % og Sonnet 5.5 fra {el.rigtige.sonnet.uden} til {el.rigtige.sonnet.med} %. Næsten hele gevinsten
+        ligger i to af de ti opgaver: i den ene gik Sonnet fra 1 til 12 af 12 rigtige. Lagt sammen var resultatet i de
+        andre otte opgaver næsten det samme med og uden skill. Den koster 9–25 % flere tokens. Opus 5.6 er ikke målt med skill'en.
       </p>
       <p>
         Skill'en er ikke på sitet. Den er bygget ud fra nogle af de samme opgaver, som den er målt på, så målingen viser
