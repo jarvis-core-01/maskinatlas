@@ -8,14 +8,14 @@
     "El": {
       "navn": "Electrical engineering",
       "omraadeNavn": "Topics",
-      "fodnote": "The topics follow the school's curriculum guide (UV-vejl 140, E2026). On BM5 they are the exam areas. On BM4, BM6 and BM7 they are the headings of the learning objectives, and on BM6 and BM7 I have grouped the learning objectives by topic. The content under the topics is my own."
+      "fodnote": "The topics follow the school's curriculum guide (UV-vejl 140, E2026). In some subjects they are the exam areas, in others the headings of the learning objectives, and in a few places I have grouped the learning objectives by topic. The content under the topics is my own."
     }
   },
   "fag": {
     "anlaeg-til-energiforsyning": {
       "slug": "energy-supply-plants",
       "navn": "Energy supply plants",
-      "del": { "BM4": "Heat production", "BM5": "Combined heat and power production" },
+      "del": "Heat production and combined heat and power production",
       "omraader": [
         "Steam generation",
         "Boiler types, construction and operating principle",
@@ -46,7 +46,7 @@
     "centrifugalpumper": {
       "slug": "centrifugal-pumps",
       "navn": "Centrifugal pumps",
-      "del": { "BM6": "Plants for transporting liquids" },
+      "del": "Plants for transporting liquids",
       "omraader": [
         "Installation and operation",
         "Operation, maintenance and troubleshooting"

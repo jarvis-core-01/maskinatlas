@@ -31,7 +31,7 @@ export async function engelskeData() {
   const fag = begreber.fag.map((x) => {
     const e = enBegreber.fag[x.navn];
     for (const k of x.kat) katEn.set(k, e.kat[k]);
-    return { navn: e.navn, sem: x.sem, kat: x.kat.map((k) => e.kat[k]), slug: slugAf(e.navn.replace(/\s*\(.*\)$/, '')) };
+    return { navn: e.navn, kat: x.kat.map((k) => e.kat[k]), slug: slugAf(e.navn.replace(/\s*\(.*\)$/, '')) };
   });
   const b = begreber.begreber.map((x) => {
     const e = enBegreber.begreber[x.id];

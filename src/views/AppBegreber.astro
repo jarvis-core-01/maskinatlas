@@ -33,7 +33,7 @@ const pil = 'M9 5l7 7-7 7';
     <h2 class="label">{T.fag}</h2>
     <ul class="app-liste">
       {d.begrebFag.map((f) => (
-        <li><a class="app-raekke" href={d.begrebFagHref(f)}><span>{f.navn}<small>{f.sem}</small></span><span class="app-tal">{antal.get(f)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>
+        <li><a class="app-raekke" href={d.begrebFagHref(f)}><span>{f.navn}</span><span class="app-tal">{antal.get(f)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pil} /></svg></a></li>
       ))}
     </ul>
   </div>

@@ -125,7 +125,7 @@ w(f"- **Egen 3D-model:** {len(models)} modeller. {cnt['samme']} andre navne er s
 w(f"- **Del af en model:** {cnt['del']} (label i modellen, et anlæg eller en byggeklods).")
 w(f"- **Anlæg:** {len(ANLAEG)} anlæg, hvor modellerne sættes sammen ({cnt['anlaeg']} navne fra listen er anlæg).")
 w(f"- **Ikke 3D:** {cnt['ikke3d']} (2D-figur, kredsløb eller begreb).\n")
-w("Prioritet: **A** først (komponenter til BM6-portfolien: pumpeanlæg, hydraulik og pneumatik, renseanlæg og vedligehold), **B** derefter, **C** senere. *Findes* er allerede tegnet: "
+w("Prioritet: **A** først (komponenter til porteføljen: pumpeanlæg, hydraulik og pneumatik, renseanlæg og vedligehold), **B** derefter, **C** senere. *Findes* er allerede tegnet: "
   "centrifugalpumpen og tandhjulspumpen som egne komponenter, manometeret og den mekaniske tætning inde i "
   "centrifugalpumpen (de skal skilles ud som egne komponenter). Drøvleventilen i pumpen er en sædeventil og står under A.\n")
 for p in ("findes", "A", "B", "C"):

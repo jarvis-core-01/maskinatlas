@@ -2,7 +2,6 @@
  "fag": [
   {
    "navn": "Matematik",
-   "sem": "BM4",
    "kat": [
     "Algebra",
     "Funktioner",
@@ -13,7 +12,6 @@
   },
   {
    "navn": "Fysik og mekanik",
-   "sem": "BM1–BM4",
    "kat": [
     "Mekanik",
     "Væsker og gasser",
@@ -22,7 +20,6 @@
   },
   {
    "navn": "Kemi",
-   "sem": "BM4",
    "kat": [
     "Atomer og bindinger",
     "Mængder og reaktioner",
@@ -32,7 +29,6 @@
   },
   {
    "navn": "Metrologi",
-   "sem": "BM4",
    "kat": [
     "Målinger",
     "Usikkerhed",
@@ -41,7 +37,6 @@
   },
   {
    "navn": "Termodynamik og varmetransmission",
-   "sem": "BM4–BM5",
    "kat": [
     "Tilstandsstørrelser",
     "Processer og hovedsætninger",
@@ -51,7 +46,6 @@
   },
   {
    "navn": "Anlæg til energiforsyning",
-   "sem": "BM4–BM5",
    "kat": [
     "Kedeltyper",
     "Kedlens dele",
@@ -67,7 +61,6 @@
   },
   {
    "navn": "Forbrændingsmotorer",
-   "sem": "BM4–BM5",
    "kat": [
     "Arbejdsprincipper",
     "Konstruktion",
@@ -83,7 +76,6 @@
   },
   {
    "navn": "Elektriske beregninger",
-   "sem": "BM4",
    "kat": [
     "Jævnstrøm",
     "Det elektriske felt",
@@ -96,7 +88,6 @@
   },
   {
    "navn": "Elektriske maskiner",
-   "sem": "BM4–BM5",
    "kat": [
     "Transformere",
     "Asynkronmaskiner",
@@ -106,7 +97,6 @@
   },
   {
    "navn": "Effektelektronik og EMC",
-   "sem": "BM5",
    "kat": [
     "Halvledere",
     "Strømretterteknik",
@@ -116,7 +106,6 @@
   },
   {
    "navn": "Skibshovedfordeling og elforsyning",
-   "sem": "BM5",
    "kat": [
     "Anlæg om bord",
     "Generatordrift",
@@ -126,7 +115,6 @@
   },
   {
    "navn": "Procesanalyse og automation",
-   "sem": "BM4–BM6",
    "kat": [
     "Styring",
     "Data og netværk",
@@ -136,7 +124,6 @@
   },
   {
    "navn": "Centrifugalpumper",
-   "sem": "BM6",
    "kat": [
     "Strømningsteori",
     "Pumpe og anlæg",
@@ -145,7 +132,6 @@
   },
   {
    "navn": "Hydraulik og pneumatik",
-   "sem": "BM6",
    "kat": [
     "Grundlag",
     "Pumper og motorer",
@@ -157,7 +143,6 @@
   },
   {
    "navn": "Miljøteknik og renseanlæg",
-   "sem": "BM6",
    "kat": [
     "Spildevand",
     "Støj"
@@ -165,7 +150,6 @@
   },
   {
    "navn": "Styrke og materialelære",
-   "sem": "BM6",
    "kat": [
     "Statik og styrke",
     "Metallernes struktur",
@@ -175,7 +159,6 @@
   },
   {
    "navn": "Vedligeholdsteknik",
-   "sem": "BM6",
    "kat": [
     "Strategi og pålidelighed",
     "Tilstandskontrol (NDE)"
@@ -183,7 +166,6 @@
   },
   {
    "navn": "El-installation",
-   "sem": "BM6",
    "kat": [
     "Sikringer og afbrydere",
     "Kortslutning",
@@ -199,7 +181,6 @@
   },
   {
    "navn": "Ledelse (miljø, energi og økonomi)",
-   "sem": "BM6",
    "kat": [
     "Lovgivning og rapportering",
     "Ledelsessystemer",
@@ -209,7 +190,6 @@
   },
   {
    "navn": "Metode",
-   "sem": "BM6",
    "kat": [
     "Undersøgelsesdesign",
     "Dataindsamling",
@@ -218,7 +198,6 @@
   },
   {
    "navn": "Engelsk (bæredygtighed og cirkularitet)",
-   "sem": "BM6",
    "kat": [
     "Wind turbines",
     "Solar power and storage",
@@ -227,7 +206,6 @@
   },
   {
    "navn": "Køleteknik",
-   "sem": "BM7",
    "kat": [
     "Køleprocessen",
     "Anlæg og komponenter"
@@ -235,7 +213,6 @@
   },
   {
    "navn": "Klimateknik",
-   "sem": "BM7",
    "kat": [
     "Fugtig luft",
     "Ventilation",

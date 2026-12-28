@@ -24,7 +24,7 @@ Fordeling: C: 16, C/B: 5, B/C: 4, B: 69, A/B: 23, A: 11 (i alt 128).
    - *Strøm og felt.* Et eget lag på siden ("Strøm og felt") ved siden af "Tryk og flow", med to hjælpere i `dele.ts`: en strømvej langs lederne i en fast farve med retning, og feltlinjer som lukkede løkker med retning. Det ændrer sitet (`typer.ts`, `KomponentSide.astro` og den engelske tekst), så det laves først, når Claus har sagt ja. Bagefter får de elektriske modeller deres strømvej og felt, når de alligevel rettes.
    - *Kuglelejet.* Hjælperen `kugleleje` i `dele.ts` lægger buret inde i kuglerne. Rettes én gang, så alle modeller med lejer bliver rigtige.
    - *Forslag til tjek.ts:* advarsler, der kan køre i bygget uden browser: egne materialer i stedet for `materialer()`, meget mørke farver, og dele, der ikke rører nogen anden del (svæver).
-2. **C-modellerne laves om** efter skillets arbejdsgang: databladet hentes igen, snittegningen lægges oven på modellen med `overlay.py`, og modellen skal bestå hele kvalitetsbarren og begge reviews. Rækkefølge: prioritet A først (BM6-portfolien), så B og C.
+2. **C-modellerne laves om** efter skillets arbejdsgang: databladet hentes igen, snittegningen lægges oven på modellen med `overlay.py`, og modellen skal bestå hele kvalitetsbarren og begge reviews. Rækkefølge: prioritet A først (porteføljen), så B og C.
 3. **B-modellerne rettes i bølger efter fejltype**, model for model med galleriet som tjek:
    1. kamera og beskæring;
    2. ankre og labels (skjulte, uden for billedet, klumper, for mange i tryk og effekt);

@@ -72,7 +72,7 @@ const punkt = (afsnit: Afsnit, label: string, tekst = '', ogsaa: Afsnit[] = []) 
 const opslag = en
   ? [
       { navn: 'Look up', punkter: [
-        punkt('fag', 'Subjects', 'By semester and exam area'), punkt('formler', 'Formulas', 'With a calculator and units'),
+        punkt('fag', 'Subjects', 'With exam areas and topics'), punkt('formler', 'Formulas', 'With a calculator and units'),
         punkt('begreber', 'Concepts', 'Dictionary with symbols and units'), punkt('stoftabeller', 'Property tables', 'Water, refrigerants and moist air'),
       ] },
       { navn: 'Tools', punkter: [
@@ -81,7 +81,7 @@ const opslag = en
     ]
   : [
       { navn: 'Slå op', punkter: [
-        punkt('fag', 'Fag', 'Efter semester og eksamensområde'), punkt('formler', 'Formler', 'Med regner og enheder'),
+        punkt('fag', 'Fag', 'Med eksamensområder og emner'), punkt('formler', 'Formler', 'Med regner og enheder'),
         punkt('begreber', 'Begreber', 'Ordbog med symboler og enheder'), punkt('stoftabeller', 'Stoftabeller', 'Vand, kølemidler og fugtig luft'),
       ] },
       { navn: 'Værktøjer', punkter: [

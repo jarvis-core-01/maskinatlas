@@ -12,7 +12,7 @@ const d = data(sprog);
 const f = d.fag[nr];
 const andet = data(en ? 'da' : 'en').fag[nr];
 const m = d.moduler[f.modul];
-const semTekst = f.semestre.map((s) => `${s.sem}${s.del ? ` (${s.del})` : ''}: ${visTal(sprog, s.ects)} ECTS`).join(' · ');
+const omfang = `${f.del ? `${f.del} · ` : ''}${visTal(sprog, f.ects)}\u00a0ECTS`;
 const pil = 'M9 5l7 7-7 7';
 const antal = (n: number, et: string, flere: string) => `${n} ${n === 1 ? et : flere}`;
 const T = en
@@ -23,7 +23,7 @@ const T = en
 ---
 <Base title={f.navn} description={`${f.navn} (${m.navn})`} andet={sti(en ? 'da' : 'en', 'fag', andet.slug)}>
   <h1>{f.navn}</h1>
-  <p class="meta">{m.navn} · {semTekst}</p>
+  <p class="meta">{m.navn} · {omfang}</p>
 
   {f.formelOmraader.length > 0 && (
     <>

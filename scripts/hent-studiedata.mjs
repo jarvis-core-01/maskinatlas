@@ -13,12 +13,12 @@ if (!process.env.FORMELSAMLINGEN) throw new Error('Sæt FORMELSAMLINGEN til Form
 const BASE = process.env.FORMELSAMLINGEN.replace(/\/$/, '');
 const UD = new URL('../src/data/studie/', import.meta.url);
 
-// Formelområder på siden (se semesterkortet i appen). "skib" er BM5/BM8 og hører ikke til fagene her.
+// Formelområder på siden. "skib" hører ikke til fagene her.
 const TM_OMR = ['termo', 'varme', 'strom', 'pumpe', 'komp', 'hyd', 'motor', 'damp', 'koel', 'vent', 'rens', 'styrke', 'mask', 'dyn', 'vedl', 'kem'];
 const EL_OMR = ['elg', 'ac', 'elmas', 'inst']; // Elektroteknik (UV-vejl 140)
 const AUT_OMR = ['elek', 'reg']; // Procesanalyse og automation (UV-vejl 150)
 const OMR = [...TM_OMR, ...EL_OMR, ...AUT_OMR];
-// Begrebsfagene i appen, i semesterrækkefølge. Et nyt fag i appen kommer først med, når det står her.
+// Begrebsfagene i appen, i den rækkefølge de vises. Semestre kommer ikke med: de er forskellige fra skole til skole. Et nyt fag i appen kommer først med, når det står her.
 const BEGREB_FAG = [
   'Matematik', 'Fysik og mekanik', 'Kemi', 'Metrologi',
   'Termodynamik og varmetransmission', 'Anlæg til energiforsyning', 'Forbrændingsmotorer',
@@ -178,7 +178,7 @@ function begreber(data) {
   for (const x of liste) BEGREB_RETTELSER[x.id]?.(x);
   const ids = new Set(liste.map((x) => x.id));
   for (const x of liste) x.se = (x.se ?? []).filter((id) => ids.has(id));
-  return { fag: fag.map((f) => ({ navn: f.navn, sem: f.sem, kat: f.kat })), begreber: liste };
+  return { fag: fag.map((f) => ({ navn: f.navn, kat: f.kat })), begreber: liste };
 }
 
 // Mætningstryk for vanddamp til Mollier-diagrammet: over 0,01 °C fra CoolProp (IAPWS-95), under fra

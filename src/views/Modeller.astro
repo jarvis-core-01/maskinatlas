@@ -16,7 +16,7 @@ const en = sprog === 'en';
 const d = data(sprog);
 const model = skillsFor(sprog).filter((s) => s.slags === 'model');
 const antal = d.komponenter.length;
-// Et fag kan have flere semestre og stå flere gange i d.fag; komponenterne peger på det samme fag hver gang.
+// Komponenterne peger på deres fag; fagene står i samme rækkefølge som i d.fag.
 const grupper = [...new Set(d.komponenter.map((k) => d.fagFor(k.fag)))]
   .sort((a, b) => d.fag.indexOf(a) - d.fag.indexOf(b))
   .map((f) => ({ fag: f, komponenter: d.komponenter.filter((k) => d.fagFor(k.fag) === f) }));

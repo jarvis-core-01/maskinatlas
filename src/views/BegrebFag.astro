@@ -21,15 +21,15 @@ tjekBegrebFormler(liste);
 // "Se også" i samme fag bliver på siden; ellers til det andet fags side.
 const seHref = (id: string) => (d.begrebFagFor(d.begrebById.get(id)!) === f ? `#${id}` : d.begrebHref(id));
 const T = en
-  ? { titel: `Concepts: ${f.navn}`, beskrivelse: `${liste.length} concepts from ${f.navn} on the marine engineering programme (${f.sem}), briefly explained with symbol, unit and formula.`,
+  ? { titel: `Concepts: ${f.navn}`, beskrivelse: `${liste.length} concepts from ${f.navn} on the marine engineering programme, briefly explained with symbol, unit and formula.`,
       begreber: 'Concepts', lead: `${liste.length} concepts with a definition and, where it makes sense, symbol, unit and the formula or rule that goes with it.`,
       kategorier: 'Categories', enhed: 'Unit', se: 'See also', alle: '← All subjects' }
-  : { titel: `Begreber: ${f.navn}`, beskrivelse: `${liste.length} begreber fra ${f.navn} på maskinmesteruddannelsen (${f.sem}), kort forklaret med symbol, enhed og formel.`,
+  : { titel: `Begreber: ${f.navn}`, beskrivelse: `${liste.length} begreber fra ${f.navn} på maskinmesteruddannelsen, kort forklaret med symbol, enhed og formel.`,
       begreber: 'Begreber', lead: `${liste.length} begreber med definition og, hvor det giver mening, symbol, enhed og den formel eller regel, der hører til.`,
       kategorier: 'Kategorier', enhed: 'Enhed', se: 'Se også', alle: '← Alle fag' };
 ---
 <Base title={T.titel} description={T.beskrivelse} andet={andet.begrebFagHref(andet.begrebFag[nr])}>
-  <p class="label"><a href={sti(sprog, 'begreber')}>{T.begreber}</a> · {f.sem}</p>
+  <p class="label"><a href={sti(sprog, 'begreber')}>{T.begreber}</a></p>
   <h1>{f.navn}</h1>
   <p class="lead">{T.lead}</p>
   <nav class="indhold" aria-label={T.kategorier} data-pagefind-ignore>

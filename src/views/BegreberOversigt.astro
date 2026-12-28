@@ -14,11 +14,11 @@ const d = data(sprog);
 const antal = new Map(d.begrebFag.map((f) => [f, d.begreber.filter((b) => d.begrebFagFor(b) === f).length]));
 const rod = sti(sprog, 'begreber');
 const T = en
-  ? { titel: 'Concepts', beskrivelse: 'Dictionary of concepts from the marine engineering programme, BM1 to BM7: each concept briefly explained with symbol, unit and formula for every subject, from mathematics and thermodynamics to electrical installation, management and refrigeration.',
+  ? { titel: 'Concepts', beskrivelse: 'Dictionary of concepts from the marine engineering programme: each concept briefly explained with symbol, unit and formula for every subject, from mathematics and thermodynamics to electrical installation, management and refrigeration.',
       label: 'Dictionary', find: 'Find a concept', placeholder: 'E.g. NPSH, enthalpy or cos φ', soeg: 'Search the whole site', fagene: 'The subjects', begreber: 'concepts',
       ingen: 'No concepts match. Try searching the whole site.', flere: '{n} concepts match; the first 30 are shown here.',
       en1: '1 concept matches.', mange: '{n} concepts match.', fejl: 'The concepts could not be fetched. Try searching the whole site.' }
-  : { titel: 'Begreber', beskrivelse: 'Ordbog over begreber fra maskinmesteruddannelsen, BM1 til BM7: et kort forklaret begreb med symbol, enhed og formel for hvert fag, fra matematik og termodynamik til el-installation, ledelse og køleteknik.',
+  : { titel: 'Begreber', beskrivelse: 'Ordbog over begreber fra maskinmesteruddannelsen: et kort forklaret begreb med symbol, enhed og formel for hvert fag, fra matematik og termodynamik til el-installation, ledelse og køleteknik.',
       label: 'Ordbog', find: 'Find et begreb', placeholder: 'Fx NPSH, entalpi eller cos φ', soeg: 'Søg på hele siden', fagene: 'Fagene', begreber: 'begreber',
       ingen: 'Ingen begreber passer. Prøv at søge på hele siden.', flere: '{n} begreber passer; de første 30 står her.',
       en1: '1 begreb passer.', mange: '{n} begreber passer.', fejl: 'Begreberne kunne ikke hentes. Prøv at søge på hele siden.' };
@@ -31,14 +31,14 @@ const tekster = { ingen: T.ingen, flere: T.flere, en1: T.en1, mange: T.mange, fe
   {en ? (
     <>
       <p class="lead">
-        {d.begreber.length} concepts from {d.begrebFag.length} subjects on the marine engineering programme, from BM1 to BM7.
+        {d.begreber.length} concepts from {d.begrebFag.length} subjects on the marine engineering programme.
         Each concept has a short definition and, where it makes sense, symbol, unit and the formula or rule that goes with it.
       </p>
     </>
   ) : (
     <>
       <p class="lead">
-        {d.begreber.length} begreber fra {d.begrebFag.length} fag på maskinmesteruddannelsen, fra BM1 til BM7. Hvert begreb
+        {d.begreber.length} begreber fra {d.begrebFag.length} fag på maskinmesteruddannelsen. Hvert begreb
         har en kort definition og, hvor det giver mening, symbol, enhed og den formel eller regel, der hører til.
       </p>
     </>
@@ -55,7 +55,7 @@ const tekster = { ingen: T.ingen, flere: T.flere, en1: T.en1, mange: T.mange, fe
     {d.begrebFag.map((f) => (
       <li>
         <h3><a href={d.begrebFagHref(f)}>{f.navn}</a></h3>
-        <p class="meta">{f.sem} · {antal.get(f)} {T.begreber}</p>
+        <p class="meta">{antal.get(f)} {T.begreber}</p>
         <p>{f.kat.join(', ')}</p>
       </li>
     ))}

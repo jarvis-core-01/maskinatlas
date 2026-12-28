@@ -1,7 +1,9 @@
 // Fagene fra to undervisningsvejledninger på Fredericia Maskinmesterskole:
 // - Termiske maskiner og anlæg (TM): de ni fag med eksamensområderne fra UV-vejl 130, E2026.
-// - Elektroteknik: de syv fag fra UV-vejl 140, E2026. Kun BM5 har en liste over eksamensområder. På BM4, BM6
-//   og BM7 er emnerne overskrifterne i læringsmålene, og på BM6 og BM7 er læringsmålene samlet efter emne.
+// - Elektroteknik: de syv fag fra UV-vejl 140, E2026. Nogle fag har en liste over eksamensområder. I de andre er emnerne
+//   overskrifterne i læringsmålene, og enkelte steder er læringsmålene samlet efter emne.
+// Hvilket semester et fag ligger på, er forskelligt fra skole til skole og står derfor ingen steder på sitet
+// (Claus 2026-12-28). ects er fagets samlede omfang i de to vejledninger.
 // Kun titlerne står her; underpunkterne er skolens tekst.
 //
 // Hvert område peger på det indhold på siden, der dækker det. Et område uden indhold vises som
@@ -17,7 +19,7 @@ export const moduler: Record<Modul, { navn: string; omraadeNavn: string; fodnote
     navn: 'Elektroteknik',
     omraadeNavn: 'Emner',
     fodnote:
-      'Emnerne følger skolens undervisningsvejledning (UV-vejl 140, E2026). På BM5 er det eksamensområderne. På BM4, BM6 og BM7 er det overskrifterne i læringsmålene, og på BM6 og BM7 har jeg samlet læringsmålene efter emne. Indholdet under emnerne er mit eget.',
+      'Emnerne følger skolens undervisningsvejledning (UV-vejl 140, E2026). I nogle fag er det eksamensområderne, i andre overskrifterne i læringsmålene, og enkelte steder har jeg samlet læringsmålene efter emne. Indholdet under emnerne er mit eget.',
   },
 };
 export interface Link { href: string; titel: string; type: string }
@@ -31,7 +33,10 @@ export interface Eksamensomraade {
 export interface Fag {
   slug: string;
   navn: string;
-  semestre: { sem: string; del?: string; ects: number }[];
+  /** Hvad faget handler om, når navnet ikke siger det. */
+  del?: string;
+  /** Fagets samlede omfang. */
+  ects: number;
   formelOmraader: string[];
   omraader: Eksamensomraade[];
   modul: Modul;
@@ -47,10 +52,8 @@ const tm: FagData[] = [
   {
     slug: 'anlaeg-til-energiforsyning',
     navn: 'Anlæg til energiforsyning',
-    semestre: [
-      { sem: 'BM4', del: 'Varmeproduktion', ects: 5 },
-      { sem: 'BM5', del: 'Kraftvarmeproduktion', ects: 6 },
-    ],
+    del: 'Varmeproduktion og kraftvarmeproduktion',
+    ects: 11,
     formelOmraader: ['damp', 'varme', 'termo'],
     omraader: [
       { titel: 'Dampdannelse', formler: ['te-damp', 'te-dampv', 'da-kedel', 'da-virkdir', 'da-virkind', 'da-siegert', 'da-forbr', 'da-genfordampning'], stof: ['vand'] },
@@ -67,10 +70,7 @@ const tm: FagData[] = [
   {
     slug: 'forbraendingsmotorer',
     navn: 'Forbrændingsmotorer',
-    semestre: [
-      { sem: 'BM4', ects: 5 },
-      { sem: 'BM5', ects: 4 },
-    ],
+    ects: 9,
     formelOmraader: ['motor', 'kem'],
     omraader: [
       { titel: 'Effekt, tab og virkningsgrader', formler: ['mo-eff4', 'mo-eff2', 'mo-moment', 'mo-be', 'mo-etae', 'mo-indikeret', 'mo-varmebal', 'kem-braendvaerdi'] },
@@ -87,7 +87,8 @@ const tm: FagData[] = [
   {
     slug: 'centrifugalpumper',
     navn: 'Centrifugalpumper',
-    semestre: [{ sem: 'BM6', del: 'Anlæg for transport af væsker', ects: 2.5 }],
+    del: 'Anlæg for transport af væsker',
+    ects: 2.5,
     formelOmraader: ['pumpe', 'strom'],
     omraader: [
       {
@@ -107,7 +108,7 @@ const tm: FagData[] = [
   {
     slug: 'hydraulik-og-pneumatik',
     navn: 'Hydraulik og pneumatik',
-    semestre: [{ sem: 'BM6', ects: 2 }],
+    ects: 2,
     formelOmraader: ['hyd', 'komp'],
     omraader: [
       {
@@ -126,7 +127,7 @@ const tm: FagData[] = [
   {
     slug: 'miljoeteknik-og-renseanlaeg',
     navn: 'Miljøteknik og renseanlæg',
-    semestre: [{ sem: 'BM6', ects: 1.5 }],
+    ects: 1.5,
     formelOmraader: ['rens'],
     omraader: [
       {
@@ -143,7 +144,7 @@ const tm: FagData[] = [
   {
     slug: 'styrke-og-materialelaere',
     navn: 'Styrke- og materialelære',
-    semestre: [{ sem: 'BM6', ects: 2 }],
+    ects: 2,
     formelOmraader: ['styrke', 'mask'],
     omraader: [
       {
@@ -161,7 +162,7 @@ const tm: FagData[] = [
   {
     slug: 'vedligeholdsteknik',
     navn: 'Vedligeholdsteknik',
-    semestre: [{ sem: 'BM6', ects: 2 }],
+    ects: 2,
     formelOmraader: ['vedl', 'dyn'],
     omraader: [
       {
@@ -179,7 +180,7 @@ const tm: FagData[] = [
   {
     slug: 'koeleteknik',
     navn: 'Køleteknik',
-    semestre: [{ sem: 'BM7', ects: 5 }],
+    ects: 5,
     formelOmraader: ['koel', 'termo'],
     omraader: [
       { titel: 'Komponenter i et køleanlæg', formler: ['kl-volydelse', 'kl-slagvol', 'kl-lambda', 'kl-trykforhold', 'kl-mellemtryk'], stof: ['r717', 'r744', 'r134a', 'r290'] },
@@ -195,7 +196,7 @@ const tm: FagData[] = [
   {
     slug: 'klimateknik',
     navn: 'Klimateknik',
-    semestre: [{ sem: 'BM7', ects: 5 }],
+    ects: 5,
     formelOmraader: ['vent'],
     omraader: [
       { titel: 'Mollier-diagrammet', formler: ['ve-x', 've-h', 've-phi', 've-ps', 've-dugpkt', 've-blandT', 've-blandx', 've-affugt', 've-koel', 've-latent'], stof: ['fugtig-luft'] },
@@ -214,7 +215,7 @@ const el: FagData[] = [
   {
     slug: 'elektriske-beregninger',
     navn: 'Elektriske beregninger',
-    semestre: [{ sem: 'BM4', ects: 9 }],
+    ects: 9,
     formelOmraader: ['elg', 'ac'],
     omraader: [
       {
@@ -230,10 +231,7 @@ const el: FagData[] = [
   {
     slug: 'elektriske-maskiner',
     navn: 'Elektriske maskiner',
-    semestre: [
-      { sem: 'BM4', ects: 2 },
-      { sem: 'BM5', ects: 7 },
-    ],
+    ects: 9,
     formelOmraader: ['elmas'],
     omraader: [
       { titel: 'Synkronmaskinen', formler: ['em-sync', 'em-gen'] },
@@ -248,14 +246,14 @@ const el: FagData[] = [
   {
     slug: 'relaeteknik',
     navn: 'Relæteknik',
-    semestre: [{ sem: 'BM4', ects: 1 }],
+    ects: 1,
     formelOmraader: [],
     omraader: [{ titel: 'Små styringer', formler: ['ac-sd'], begreber: ['kontaktor', 'motorvaern', 'ydstart'] }],
   },
   {
     slug: 'elektroteknik-og-spaendingsfald',
     navn: 'Elektroteknik og spændingsfald i distributionsanlæg',
-    semestre: [{ sem: 'BM5', ects: 5 }],
+    ects: 5,
     formelOmraader: ['ac', 'inst'],
     omraader: [
       { titel: 'Spændingstransienter og elektromagnetisk interferens' },
@@ -272,17 +270,14 @@ const el: FagData[] = [
   {
     slug: 'skibshovedfordelingsanlaeg',
     navn: 'Skibshovedfordelingsanlæg',
-    semestre: [{ sem: 'BM5', ects: 1 }],
+    ects: 1,
     formelOmraader: [],
     omraader: [{ titel: 'Skibshovedfordelingsanlæg', formler: ['in-isomodst'], begreber: ['TN', 'TT', 'IT', 'IMD', 'forstefejl', 'andenfejl'] }],
   },
   {
     slug: 'elektriske-installationer',
     navn: 'Elektriske installationer',
-    semestre: [
-      { sem: 'BM6', ects: 8 },
-      { sem: 'BM7', ects: 7 },
-    ],
+    ects: 15,
     formelOmraader: ['inst'],
     omraader: [
       { titel: 'Bekendtgørelser, standarder og autorisationskravet' },
@@ -315,7 +310,7 @@ const el: FagData[] = [
   {
     slug: 'forsyningsanlaeg',
     navn: 'Forsyningsanlæg',
-    semestre: [{ sem: 'BM7', ects: 5 }],
+    ects: 5,
     formelOmraader: ['inst'],
     omraader: [
       { titel: 'Produktions-, transmissions- og distributionsanlæg' },

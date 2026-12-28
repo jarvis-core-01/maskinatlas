@@ -11,7 +11,7 @@ const d = data(sprog);
 const f = d.fag[nr];
 const andet = data(en ? 'da' : 'en').fag[nr];
 const m = d.moduler[f.modul];
-const semTekst = f.semestre.map((s) => `${s.sem}${s.del ? ` (${s.del})` : ''}: ${visTal(sprog, s.ects)} ECTS`).join(' · ');
+const omfang = `${f.del ? `${f.del} · ` : ''}${visTal(sprog, f.ects)}\u00a0ECTS`;
 ---
 <Base
   title={f.navn}
@@ -22,7 +22,7 @@ const semTekst = f.semestre.map((s) => `${s.sem}${s.del ? ` (${s.del})` : ''}: $
 >
   <p class="label"><a href={sti(sprog, 'fag')}>{en ? 'Subjects' : 'Fag'}</a> · {m.navn}</p>
   <h1>{f.navn}</h1>
-  <p class="meta">{semTekst}</p>
+  <p class="meta">{omfang}</p>
 
   {f.formelOmraader.length > 0 && (
     <>

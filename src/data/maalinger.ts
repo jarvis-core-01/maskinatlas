@@ -65,7 +65,7 @@ export const energiforsyning: FagMaaling<{ alle: number; damp: number; andre: nu
   rigtige: { opus: { alle: 98, damp: 99, andre: 98, forkerte: 4 }, sonnet: { alle: 95, damp: 98, andre: 90, forkerte: 11 } },
 };
 
-// Elektroteknik på BM4 (fagene Elektriske beregninger og Elektriske maskiner): 31 eksamensopgaver, målingen 2026-12-23.
+// Elektroteknik (fagene Elektriske beregninger og Elektriske maskiner): 31 eksamensopgaver, målingen 2026-12-23.
 // Uden skill: løserne fik opgaven og dens figur, klippet ud og forstørret. `trefaset` er de 61 svar i de 8 trefasede
 // opgaver, og `andre` de 147 svar i de 23 andre. Tegningerne er ikke bedømt.
 export const elektroteknik: FagMaaling<{
@@ -174,7 +174,7 @@ export const MAALINGER: Maaling[] = [
     id: 'elektroteknik',
     slug: { da: 'elektroteknik', en: 'electrical-engineering' },
     anker: { da: 'elektroteknik', en: 'electrical-engineering' },
-    navn: { da: 'Elektroteknik på BM4', en: 'Electrical engineering on BM4' },
+    navn: { da: 'Elektroteknik', en: 'Electrical engineering' },
     dato: elektroteknik.dato,
     opgaver: elektroteknik.opgaver,
     raekker: [
@@ -201,7 +201,7 @@ export const MAALINGER: Maaling[] = [
       { navn: energiforsyning.modeller.opus, procent: energiforsyning.rigtige.opus.alle },
       { navn: energiforsyning.modeller.sonnet, procent: energiforsyning.rigtige.sonnet.alle },
     ],
-    vilkaar: { da: 'Opgaver fra BM4 og BM5, løst uden damptabel.', en: 'Tasks from BM4 and BM5, solved without steam tables.' },
+    vilkaar: { da: 'Opgaver om varme og kraftvarme, løst uden damptabel.', en: 'Tasks on heat and combined heat and power, solved without steam tables.' },
     pasPaa: {
       da: 'Den kan glemme en varmestrøm i energibalancen, og svaret ser stadig rimeligt ud.',
       en: 'It may leave a heat flow out of the energy balance, and the answer still looks reasonable.',

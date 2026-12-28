@@ -24,7 +24,7 @@ const T = en
 ---
 <Base title={T.titel} description={`${liste.length} ${T.begreber}: ${f.navn}`} andet={andet.begrebFagHref(andet.begrebFag[nr])}>
   <h1>{f.navn}</h1>
-  <p class="meta">{f.sem} · {liste.length} {T.begreber}</p>
+  <p class="meta">{liste.length} {T.begreber}</p>
   {f.kat.map((k) => (
     <section>
       <h2 class="label" id={begrebKatId(k)}>{k}</h2>

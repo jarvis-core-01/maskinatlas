@@ -17,7 +17,7 @@ I'm putting my material out here, so everyone can use it.
 - **Concepts** from the TM subjects, briefly explained with symbol, unit and formula.
 - **Property tables** for water, refrigerants and moist air, with log p-h and Mollier diagrams.
 - **3D models** of pumps, bearings and shaft seals that you can rotate and play around with.
-- **The subjects** from BM4 to BM7 with the exam areas, so you can see what belongs where.
+- **The subjects** with the exam areas, so you can see what belongs where.
 
 ## Can I use it?
 

@@ -298,7 +298,7 @@ function byg(s: Sprog): Lok {
       ...f,
       slug: tekst(`${h}.slug`, e?.slug),
       navn: tekst(`${h}.navn`, e?.navn),
-      semestre: f.semestre.map((x) => (x.del ? { ...x, del: tekst(`${h}.del.${x.sem}`, e?.del?.[x.sem]) } : x)),
+      ...(f.del && { del: tekst(`${h}.del`, e?.del) }),
       omraader: f.omraader.map((o, i) => ({ ...o, titel: titler[i], ...(o.links && { links: o.links.map(lokLink) }) })),
     };
   });
