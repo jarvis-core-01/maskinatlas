@@ -3,10 +3,12 @@ import KomponentSide from '../../views/KomponentSide.astro';
 import { komponenter } from '../../komponenter';
 import { tjekAlle } from '../../komponenter/tjek';
 import { data } from '../../i18n/data';
+import { tjekBilleder } from '../../lib/komponentBillede';
 
 export function getStaticPaths() {
   // Stopper bygget med en liste over alle fejl i alle komponenter (se tjek.ts).
   tjekAlle(komponenter);
+  if (import.meta.env.PROD) tjekBilleder(komponenter.map((k) => k.id));
   return data('da').komponenter.map((k) => ({ params: { id: k.slug }, props: { id: k.id } }));
 }
 ---

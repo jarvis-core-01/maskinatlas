@@ -9,6 +9,7 @@ Brugeren siger, hvad der skal tegnes, og så skal modellen laves færdig uden fl
 
 - én fil `src/komponenter/<id>.ts` i en klon af repoet [maskinatlas](https://github.com/jarvis-core-01/maskinatlas);
 - en linje i `src/komponenter/index.ts`;
+- et billede til kortet på `/modeller/`, `public/img/komponenter/<id>.webp` (trin 6);
 - eventuelt nye fælles hjælpere i `src/komponenter/dele.ts`.
 
 Den fælles viser (`viser.ts`) viser modellen på `/komponenter/<id>/`.
@@ -194,7 +195,15 @@ Registrér komponenten i `src/komponenter/index.ts`.
 
 ### 6. Byg og ret
 
-Fra repoets rod:
+Lav først billedet til kortet på `/modeller/`. Scriptet tegner de modeller, der mangler et, når du åbner den side, det skriver (kør det med `run_in_background: true`):
+
+```bash
+node scripts/komponent-billeder.mjs
+```
+
+Bygget stopper, hvis billedet mangler. Retter du modellen bagefter, så slet `public/img/komponenter/<id>.webp`, og kør scriptet igen til sidst, så billedet passer med den færdige model.
+
+Byg derefter fra repoets rod:
 
 ```bash
 npm run build 2>&1 | tail -40
