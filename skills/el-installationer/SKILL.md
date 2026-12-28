@@ -31,7 +31,7 @@ python3 scripts/el.py net opgave.json       # regner med mellemregninger, kontro
 |---|---|
 | Netimpedans, kortslutningsstrømme i tavler, transformer og kabler | `net` |
 | Belastningsstrøm af flere maskiner, samtidighed | `last` |
-| Valg af sikring, MCB, kredsbryder eller motorværn **med** kabel, PE, kortslutning og spændingsfald | `kabel` |
+| Valg af sikring, MCB, kredsbryder eller motorværn **med** kabel, PE, kortslutning og spændingsfald (uden `straekninger` vælger den kun beskyttelsen) | `kabel` |
 | Er et givet kabel kortslutningsbeskyttet? | `beskyttet` |
 | Valg af automatsikring alene, krævet I_k,min, varme og naboer | `mcb` |
 | Er en eksisterende kreds fejlbeskyttet? Hvor langt må kablet være? | `tn`, `tt`, `it` |

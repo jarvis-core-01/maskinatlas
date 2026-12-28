@@ -224,6 +224,8 @@ def iz_raekke(ref, isolering, belastede, mat, egen=None):
     """{tværsnit: Iz} for en referencemetode. egen er brugerens aflæsning, fx {"16": 80, "25": 101}."""
     tab, kol = iz_kolonne(ref, isolering, belastede, mat)
     if egen:
+        if not isinstance(egen, dict):
+            raise ValueError('"Iz_tabel" skrives som tværsnit og strøm, fx {"16": 80, "25": 101}')
         return {float(str(k).replace(",", ".")): float(v) for k, v in egen.items()}, "opgavens/din tabel"
     if iso(isolering) == "GUMMI":
         t = _T.get("gummi", {}).get(str(kol))

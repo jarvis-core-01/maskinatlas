@@ -84,7 +84,7 @@ Command `parallel`.
 - Equal cables with a fuse each: the current is shared equally, and I_n of each fuse must be below I_z of each cable. Remember the grouping of the cables themselves.
 - Unequal cables (length, cross-section or metal): the current divides inversely to the impedance. Check each cable on its own.
 - Fault at the end: the current is shared by all fuses, so each sees a fraction and is slower.
-- Fault midway on one cable: it is also fed backwards through the others. When the first fuse has blown, the rest of the current takes the long way. Check the smallest current after the others have gone.
+- Fault midway on one cable: it is also fed backwards through the others. When the first fuse has blown, the rest of the current takes the long way. The worst place is just after the fuse: the phase path is Z_W/(n − 1) + Z_W, but the return path is short, because the cable's own neutral and PE are intact. Each of the other fuses only gets 1/(n − 1) of the current, and that is the one to check the melting time at.
 - Two cables: protection at the supply end can be enough if the smallest current disconnects. Three or more: normally protection at both ends.
 - If all are behind one breaker, treat them as one cable with n·I_z and Z/n (`kabel` with `"n"`). There is no feeding backwards, as all are disconnected together. `parallel` with `"faelles": true` finds the smallest current through the breaker, also for a fault midway.
 - Mention the drawback: if one fuse blows unnoticed, the others are overloaded.

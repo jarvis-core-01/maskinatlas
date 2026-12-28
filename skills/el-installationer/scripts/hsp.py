@@ -68,6 +68,8 @@ def anlaeg(o, ud):
     # linjerelæ
     L = o.get("linjerelae")
     if L is not None:
+        if not k:
+            raise ValueError('"linjerelae" kræver "kabel" (r, x og længder), så strømmene for enden kan regnes')
         f = L.get("faktor", 0.75)
         graens = []
         for navn, ik1, ik in (("leder", k.get("Ik1s_leder_kA"), ik_hs), ("skærm", k.get("Ik1s_skaerm_kA"), r["Ik2_HS"])):

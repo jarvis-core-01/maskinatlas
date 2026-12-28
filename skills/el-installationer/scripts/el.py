@@ -187,4 +187,10 @@ if __name__ == "__main__":
     except json.JSONDecodeError as e:
         sys.exit(f"FEJL I JSON-FILEN: {e}")
     except (ValueError, KeyError) as e:
+        if str(e) == "math domain error":
+            sys.exit("FEJL I OPGAVEN: tallene passer ikke sammen (fx en sluttemperatur under starttemperaturen, eller et tab, der er større end u_kr tillader)")
         sys.exit(f"FEJL I OPGAVEN: {'mangler ' if isinstance(e, KeyError) else ''}{e}")
+    except (TypeError, ZeroDivisionError, OverflowError, AttributeError, IndexError) as e:
+        if os.environ.get("EL_DEBUG"):
+            raise
+        sys.exit(f"FEJL I OPGAVEN: tallene kan ikke regnes ({e}). Mangler et felt, er et tal nul, eller er en liste skrevet som ét tal? Se felterne med: el.py felter <kommando> (EL_DEBUG=1 viser, hvor det går galt)")

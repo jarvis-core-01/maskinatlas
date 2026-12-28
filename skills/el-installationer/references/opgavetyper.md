@@ -84,7 +84,7 @@ Kommando `parallel`.
 - Ens kabler med hver sin sikring: strømmen deles ligeligt, og I_n for hver sikring skal være mindre end I_z for hvert kabel. Husk samlet fremføring af kablerne indbyrdes.
 - Uens kabler (længde, tværsnit eller metal): strømmen deler sig omvendt efter impedansen. Kontrollér hvert kabel for sig.
 - Fejl ved enden: strømmen deler sig mellem alle sikringer, så hver sikring ser en brøkdel og er langsommere.
-- Fejl midt på ét kabel: det fødes også baglæns gennem de andre. Når den første sikring er smeltet, løber resten af strømmen den lange vej. Kontrollér den mindste strøm, efter at de andre er faldet.
+- Fejl midt på ét kabel: det fødes også baglæns gennem de andre. Når den første sikring er smeltet, løber resten af strømmen den lange vej. Det værste sted er lige efter sikringen: fasevejen er Z_W/(n − 1) + Z_W, men returvejen er kort, for kablets egen nul og PE er hele. Hver af de andre sikringer får kun 1/(n − 1) af strømmen, og det er den, smeltetiden skal kontrolleres ved.
 - To kabler: beskyttelse i forsyningsenden kan være nok, hvis den mindste strøm kobler ud. Tre eller flere: normalt beskyttelse i begge ender.
 - Er alle under én kredsbryder, regnes de som ét kabel med n·I_z og Z/n (`kabel` med `"n"`). Der er ingen fødning baglæns, for alle bliver koblet ud samtidig. `parallel` med `"faelles": true` finder den mindste strøm gennem afbryderen, også ved fejl midt på et kabel.
 - Nævn ulempen: smelter én sikring uopdaget, bliver de andre overbelastet.

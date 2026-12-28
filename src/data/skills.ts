@@ -47,6 +47,8 @@ export type Gruppe = (typeof GRUPPER)[number]['id'];
 type Omtale = {
   titel: string; kort: string; testet: string; slags: 'studie' | 'bidrag' | 'model' | 'vagt'; gruppe?: Gruppe; brug?: string;
   begraensninger?: string[]; ekstern?: Ekstern;
+  /** Kørsler pr. testopgave med og uden skill. Udeladt: én. */
+  koersler?: 2;
 };
 /** En skill, som andre har lavet: hvem, hvor, under hvilken licens, og hvilket commit vi har testet. */
 type Ekstern = { af: string; afUrl: string; repo: string; commit: string; licens: string };
@@ -98,6 +100,17 @@ const omtale: Record<string, Omtale> = {
     brug: 'Kræver kodeudførelse: opslagene sker med et lille Python-script, og Maskinatlas\' formler, begreber og stoftabeller ligger i zip-filen.',
     testet:
       'Mætningstemperatur og fordampningsvarme ved 10 bar, mætningstrykket for R134a ved −10 og 40 °C, tryktabet i et vandrør og entalpien for overhedet damp ved 20 bar og 300 °C. Tallene var rigtige både med og uden skill. Uden skill henviste AI\'en til lærebøger og databaser, som man ikke kan tjekke uden bogen eller adgangen, og den sagde ikke, at en damptabel med mættede tilstande ikke dækker overhedet damp. Med skill kom kilden med link til Maskinatlas, og den overhedede damp blev regnet med CoolProp og markeret som beregnet, ikke slået op.',
+  },
+  'el-installationer': {
+    titel: 'El-installationer',
+    slags: 'studie',
+    gruppe: 'beregning',
+    kort:
+      'Får AI\'en til at regne opgaver i elektriske installationer med et færdigt regneprogram i stedet for i hovedet: kortslutningsstrømme, kabler, sikringer, automatsikringer, kredsbrydere, motorværn, fejlbeskyttelse i TN, TT og IT, parallelle kabler, selektivitet og 10 kV. Hvert trin bliver vist, og det, der ikke er slået op eller afklaret, står som uafgjort og ikke som "ok".',
+    brug:
+      'Kræver kodeudførelse med Python. Tabellerne i DS/HD 60364 og producenternes kurver må ikke deles, så de er ikke med: AI\'en siger, præcis hvad der skal slås op. Har du dem selv, kan skillen læse dem på din egen computer (scripts/byg_privat.py).',
+    koersler: 2,
+    testet: 'Fem opgaver med egne tal, hver løst to gange med og to gange uden skill og holdt op mod 19 krav: kortslutningsstrømme gennem transformer og kabler, en C32 på et for langt kabel, tre parallelle kabler, en smeltesikring uden kurve og indstilling af et elektronisk relæ. Konklusionerne var rigtige i alle fire kørsler. Med skill var alle 19 krav opfyldt begge gange, uden skill 19 og 14: Den ene kørsel brugte andre spændingsfaktorer end dem, de danske opgaver regner med, så de mindste kortslutningsstrømme blev op til 6 % for høje. Testen fandt også en fejl i skillen. Den regnede strømmen baglæns gennem parallelle kabler 20 % for lavt, og det er rettet bagefter. Regneprogrammet er desuden prøvet på 89 tal fra løste opgaver og autorisationsprøver. Vi har selv bedømt svarene, og skillen er endnu ikke målt på de ti opgaver på målesiden.',
   },
   fejlfinding: {
     titel: 'Fejlfinding',

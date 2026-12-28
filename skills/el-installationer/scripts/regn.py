@@ -400,6 +400,13 @@ def mcb(o, ud):
 
 
 # ---------------------------------------------------------------- kabel med beskyttelse
+def _trin(raekke, mindst, navn):
+    x = next((x for x in raekke if x >= mindst - 1e-9), None)
+    if x is None:
+        raise ValueError(f"ingen {navn} er stor nok til {kom(mindst, 4)} A; brug en kredsbryder eller flere parallelle kredse")
+    return x
+
+
 def kabel(o, ud):
     un = o.get("Un", 400)
     o = dict(o, fra=kabelskab(o.get("fra")))
@@ -428,7 +435,7 @@ def kabel(o, ud):
     # beskyttelse
     start, inr = bes.get("I_start"), bes.get("I_inrush")
     if ty == "gG":
-        In = bes.get("In") or next(x for x in D.SIKRINGER if x >= ib_d - 1e-9 and x >= bes.get("mindst", 0))
+        In = bes.get("In") or _trin(D.SIKRINGER, max(ib_d, bes.get("mindst", 0)), "gG-sikring")
         ud(f"Sikring: I_B = {kom(ib_d, 4)} A ≤ I_n → {kom(In)} A gG. gG opfylder betingelse 2 (I_2 ≤ 1,45·I_z).")
         if start:                                    # sikringen må ikke smelte, mens motoren starter
             t = bes.get("t_start", 5)
@@ -460,7 +467,7 @@ def kabel(o, ud):
         kar = bes.get("kar", "C")
         lav, hoej = D.MCB_KAR[kar]
         krav = max(ib_d, (inr or 0) / lav, (start or 0) / 3)
-        In = bes.get("In") or next(x for x in D.MCB if x >= krav - 1e-9)
+        In = bes.get("In") or _trin(D.MCB, krav, "automatsikring")
         i_dim = In
         ud(f"MCB: I_n ≥ I_B = {kom(ib_d, 4)} A" + (f", I_inrush/{lav} = {kom(inr / lav)} A" if inr else "") + (f", I_start/3 = {kom(start / 3)} A" if start else "") + f" → {kar}{kom(In)}")
         v = D.mcb_valg(In, ik3, o.get("laegmand", False)) if ik3 else None
@@ -672,6 +679,8 @@ def beskyttet(o, ud):
     un, iso, mat = o.get("Un", 400), D.iso(o.get("isolering", "XLPE")), o.get("mat", "Cu")
     bes = dict(o["beskyttelse"])
     res = dict(In=tal(bes, "In", "In_relae"), IB=o.get("IB", 0))
+    if res["In"] is None and bes["type"] in ("gG", "MCB", "MCCB"):
+        raise ValueError('"beskyttelse" mangler mærkestrømmen ("In", for en kredsbryder "In_relae")')
     fra, l = kabelskab(o.get("fra")), o.get("l", 0)
     if o.get("Ik_ende_kA"):
         fra, l = dict(fra or {}, Ik_min_kA=o["Ik_ende_kA"], cos_min=1), 0
@@ -1048,6 +1057,8 @@ def parallel(o, ud):
         k, f = dict(o["kabel"]), o["fra"]
         n = k.pop("n", o.get("n", 2))
         ik = ik_min(f)
+        if ik is None:
+            raise ValueError('"fra" mangler den mindste kortslutningsstrøm i tavlen ("Ik_min_kA")')
         zn = cmath.rect(un * cmin / (W3 * ik * 1e3), net_vinkel(f, ik, "_min"))
         faelles = o.get("faelles", False)
         _a, b, pe, _ = kabel_z(dict(k, n=1), o.get("r_varm", 1.5))
@@ -1072,10 +1083,10 @@ def parallel(o, ud):
         if n > 1:
             z_om = b / (n - 1) + b                  # gennem de andre kabler og baglæns i det fejlramte
             r["Ik2_bag"] = abs(un * cmin / (2 * (zn + z_om)))
-            r["Ik1_bag"] = abs(e / (zn + z_om + pe / (n - 1)))
+            r["Ik1_bag"] = abs(e / (zn + z_om))      # nul og PE er hele, og fejlen er ved tavlen, så returvejen er kort
             ud("Fejl lige efter sikringen på ét kabel. Dens egen sikring smelter hurtigt, og resten kommer baglæns gennem de andre:")
             ud(f"  tofaset: U_n·c_min/(2·|Z_net + Z_W/(n−1) + Z_W|) = {kom(r['Ik2_bag'], 4)} A ({kom(r['Ik2_bag'] / (n - 1), 4)} A i hver af de andre)")
-            ud(f"  fase-PE: {kom(r['Ik1_bag'], 4)} A ({kom(r['Ik1_bag'] / (n - 1), 4)} A i hver af de andre)")
+            ud(f"  enfaset: U_n·c_min/(√3·|Z_net + Z_W/(n−1) + Z_W|) = {kom(r['Ik1_bag'], 4)} A ({kom(r['Ik1_bag'] / (n - 1), 4)} A i hver af de andre); kablets egen nul og PE er hele, så returvejen er kort")
             r["Ik_vaerst"] = min(r["Ik1_pr"], r["Ik2_bag"] / (n - 1), r["Ik1_bag"] / (n - 1))
             ud(f"  Mindste strøm, en sikring skal kunne klare: {kom(r['Ik_vaerst'], 4)} A")
         # fejl et sted på kabel 1: fødes direkte og baglæns gennem de n-1 andre
@@ -1188,6 +1199,7 @@ def stoedstroem(o, ud):
 
 
 def nulleder(o, ud):
+    o = {k: v if isinstance(v, list) or k == "h3_pct" else [v] * 3 for k, v in o.items()}      # ét tal gælder alle tre faser
     s, h = 0j, 0.0
     for q, (i, w) in enumerate(zip(o["I"], (0, -120, 120))):
         c = (o.get("cos") or [1, 1, 1])[q]
