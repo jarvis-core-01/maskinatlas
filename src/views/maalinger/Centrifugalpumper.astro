@@ -41,8 +41,9 @@ const gentaget = [
           </tbody>
         </table>
         <p class="meta">
-          One run per task and model. Both models got {cp.rigtige.opus.rigtigeSvar} of {cp.svar} answers right. Another {cp.foreloebige.svar} answers
-          in {cp.foreloebige.opgaver} tasks are not counted, because the answer key for them is provisional.
+          Each model solved each task once. Both got {cp.rigtige.opus.rigtigeSvar} of {cp.svar} answers right. There
+          are {cp.foreloebige.svar} more answers in {cp.foreloebige.opgaver} tasks, but they are not counted, because
+          the answer key for them is provisional.
         </p>
       </>
     ) : (
@@ -55,8 +56,9 @@ const gentaget = [
           </tbody>
         </table>
         <p class="meta">
-          Én kørsel pr. opgave og model. Begge modeller fik {cp.rigtige.opus.rigtigeSvar} af {cp.svar} svar rigtige. Yderligere {cp.foreloebige.svar} svar
-          i {cp.foreloebige.opgaver} opgaver er ikke talt med, fordi facit til dem er foreløbigt.
+          Hver model har løst hver opgave én gang. Begge fik {cp.rigtige.opus.rigtigeSvar} af {cp.svar} svar rigtige.
+          Der er {cp.foreloebige.svar} svar mere i {cp.foreloebige.opgaver} opgaver, men de er ikke talt med, fordi
+          facit til dem er foreløbigt.
         </p>
       </>
     )}
@@ -74,10 +76,10 @@ const gentaget = [
     ) : (
       <>
         <ul>
-          <li><strong>Aflæse pumpe- og anlægskurver.</strong> {cp.kurvesvar} af de {cp.pumpeSvar} pumpesvar bygger på en kurve. Opus havde {cp.rigtige.opus.kurvesvar} af dem rigtige og Sonnet alle {cp.rigtige.sonnet.kurvesvar}.</li>
-          <li><strong>Regne med kurverne.</strong> Modellerne fandt driftspunktet, lagde to pumper sammen og regnede effekten.</li>
-          <li><strong>Regne grundopgaverne.</strong> Begge modeller løste 17 af de {cp.stroemningsOpgaver} opgaver i grundlæggende strømningslære uden fejl.</li>
-          <li><strong>Skrive, at et tal er aflæst.</strong> Det gjorde begge i alle 8 opgaver, hvor de skulle aflæse en kurve.</li>
+          <li><strong>Aflæse pumpe- og anlægskurver.</strong> {cp.kurvesvar} af de {cp.pumpeSvar} svar om pumper bygger på en kurve. Opus fik {cp.rigtige.opus.kurvesvar} af dem rigtige og Sonnet alle {cp.rigtige.sonnet.kurvesvar}.</li>
+          <li><strong>Regne videre med kurverne.</strong> Modellerne fandt driftspunktet, lagde to pumper sammen og regnede effekten ud.</li>
+          <li><strong>Regne de grundlæggende opgaver.</strong> Begge modeller løste 17 af de {cp.stroemningsOpgaver} opgaver i grundlæggende strømningslære uden fejl.</li>
+          <li><strong>Fortælle, at et tal er aflæst.</strong> Det gjorde begge i alle 8 opgaver, hvor de skulle aflæse en kurve.</li>
         </ul>
       </>
     )}
@@ -86,19 +88,19 @@ const gentaget = [
     {en ? (
       <>
         <ul>
-          <li><strong>A pump that is far too small.</strong> In one task, Sonnet left one piece of information out of its answer, and the power came out far too low. It happened in 3 of 3 runs, and in 2 of them without a warning. Opus got it right every time.</li>
-          <li><strong>A wrong unit that does not show.</strong> In another task, Sonnet used tonnes as cubic metres in 3 of 3 runs. The difference was small here, so the answer was still accepted. With oil, for example, the error would be larger.</li>
-          <li><strong>A misread curve that does not show.</strong> In a third task, Sonnet read an efficiency too low in 3 of 3 runs, but the answer was accepted in 2 of them. Opus missed the answer in 1 of 3 runs.</li>
-          <li><strong>Too much confidence.</strong> Opus put a number on the uncertainty in 5 of the 8 curve tasks, Sonnet in none. In one of the Opus runs, the correct answer was outside the range it gave.</li>
+          <li><strong>A pump that is far too small.</strong> In one task, Sonnet left one piece of information out of its answer, and the power came out far too low. It happened all three times, and two of those times it gave no warning. Opus got it right every time.</li>
+          <li><strong>A wrong unit that you do not notice.</strong> In another task, Sonnet used tonnes as if they were cubic metres all three times. Here it made only a small difference, so the answer was still accepted. With oil, for example, the error would be larger.</li>
+          <li><strong>A misread curve that you do not notice.</strong> In a third task, Sonnet read an efficiency too low all three times, but two of those times the answer was still accepted. Opus got the answer wrong one time out of three.</li>
+          <li><strong>It is too sure of itself.</strong> Opus wrote how uncertain the number was in 5 of the 8 tasks with curves. Sonnet never did. And on one occasion the correct answer was outside the range Opus had given.</li>
         </ul>
       </>
     ) : (
       <>
         <ul>
-          <li><strong>En pumpe, der er alt for lille.</strong> I én opgave lod Sonnet en af oplysningerne ude af svaret, og effekten blev alt for lav. Det skete i 3 af 3 kørsler, og i 2 af dem uden advarsel. Opus regnede rigtigt hver gang.</li>
-          <li><strong>En forkert enhed, der ikke ses.</strong> I en anden opgave brugte Sonnet ton som kubikmeter i 3 af 3 kørsler. Forskellen var lille her, så svaret blev godkendt alligevel. Med fx olie ville fejlen være større.</li>
-          <li><strong>En forkert aflæsning, der ikke ses.</strong> I en tredje opgave aflæste Sonnet en virkningsgrad for lavt i 3 af 3 kørsler, men svaret blev godkendt i 2 af dem. Opus ramte ved siden af i 1 af 3 kørsler.</li>
-          <li><strong>For stor sikkerhed.</strong> Opus satte tal på usikkerheden i 5 af de 8 kurveopgaver, Sonnet i ingen. I én af Opus' kørsler lå det rigtige svar uden for det interval, den skrev.</li>
+          <li><strong>En pumpe, der er alt for lille.</strong> I én opgave udelod Sonnet en af oplysningerne i sit svar, og effekten blev alt for lav. Det skete alle tre gange, og to af gangene advarede den ikke om det. Opus regnede rigtigt hver gang.</li>
+          <li><strong>En forkert enhed, som man ikke opdager.</strong> I en anden opgave brugte Sonnet ton, som om det var kubikmeter, alle tre gange. Her gav det kun en lille forskel, så svaret blev godkendt alligevel. Med fx olie ville fejlen være større.</li>
+          <li><strong>En forkert aflæsning, som man ikke opdager.</strong> I en tredje opgave aflæste Sonnet en virkningsgrad for lavt alle tre gange, men to af gangene blev svaret godkendt alligevel. Opus fik svaret forkert én ud af tre gange.</li>
+          <li><strong>Den er for sikker på sig selv.</strong> Opus skrev, hvor usikkert tallet var, i 5 af de 8 opgaver med kurver. Det gjorde Sonnet aldrig. Og én af gangene lå det rigtige svar uden for det interval, Opus havde skrevet.</li>
         </ul>
       </>
     )}
@@ -108,15 +110,15 @@ const gentaget = [
       <>
         <ul>
           <li><strong>Sonnet:</strong> it never solved the task where the pump came out too small.</li>
-          <li><strong>Opus:</strong> one task, which both models read differently from the answer key, was only run once. Apart from that, Opus solved every task at least once.</li>
+          <li><strong>Opus:</strong> It solved every task at least once, except one. Both models read that task differently from the answer key, and it was only tried once.</li>
           <li><strong>Not tried:</strong> cavitation and NPSH, pressure loss in pipes with many components, drawing tasks, questions about operation, maintenance and troubleshooting, and real plants with measured data and missing information.</li>
         </ul>
       </>
     ) : (
       <>
         <ul>
-          <li><strong>Sonnet:</strong> opgaven med den for lille pumpe ramte den aldrig.</li>
-          <li><strong>Opus:</strong> én opgave, som begge modeller læste anderledes end facit, er kun kørt én gang. Ellers løste Opus alle opgaver mindst én gang.</li>
+          <li><strong>Sonnet:</strong> Den løste aldrig opgaven, hvor pumpen blev for lille.</li>
+          <li><strong>Opus:</strong> Den løste alle opgaver mindst én gang, på nær én. Den opgave læste begge modeller anderledes end facit, og den er kun prøvet én gang.</li>
           <li><strong>Ikke prøvet:</strong> kavitation og NPSH, tryktab i rør med mange komponenter, tegneopgaver, spørgsmål om drift, vedligehold og fejlfinding og virkelige anlæg med måledata og manglende oplysninger.</li>
         </ul>
       </>
@@ -136,7 +138,7 @@ const gentaget = [
     ) : (
       <>
         <ul>
-          <li>Se efter, hvilke af opgavens tal AI'en <em>ikke</em> har brugt. Et tal til overs var tegnet på den farligste fejl.</li>
+          <li>Se efter, hvilke af opgavens tal AI'en <em>ikke</em> har brugt. Et tal, der var til overs, var tegnet på den farligste fejl.</li>
           <li>Giv den kurven som et stort billede, og lad den ikke svare fra hukommelsen.</li>
           <li>Tjek enhederne i mellemregningerne, især ton og kubikmeter.</li>
           <li>Aflæs selv det vigtigste punkt på kurven, og sammenlign.</li>
@@ -146,16 +148,18 @@ const gentaget = [
     )}
   </Fragment>
   <Fragment slot="mere">
-    <Fold titel={en ? 'Four tasks run three times' : 'Fire opgaver kørt tre gange'} under={en ? 'The most dangerous error came every time' : 'Den farligste fejl kom hver gang'}>
+    <Fold titel={en ? 'Four tasks solved three times' : 'Fire opgaver løst tre gange'} under={en ? 'The most dangerous error came every time' : 'Den farligste fejl kom hver gang'}>
       {en ? (
         <p>
-          The {cp.gentaget.opgaver} tasks were chosen because they had given errors or had difficult curves. The first run is the one in
-          the main benchmark. The two extra runs are not counted in the numbers at the top. The table shows the runs without a single error.
+          The {cp.gentaget.opgaver} tasks were chosen because the models had made errors in them, or because the
+          curves are difficult. The first time is the one included in the numbers at the top. The two extra times are
+          not counted there. The table shows how many of the three times there were no errors at all.
         </p>
       ) : (
         <p>
-          De {cp.gentaget.opgaver} opgaver er valgt, fordi de havde givet fejl eller havde svære kurver. Den første kørsel er den fra
-          hovedmålingen. De to ekstra er ikke regnet med i tallene øverst. Tabellen viser kørsler helt uden fejl.
+          De {cp.gentaget.opgaver} opgaver er valgt, fordi modellerne havde lavet fejl i dem, eller fordi kurverne er
+          svære. Den første gang er den, der er med i tallene øverst. De to ekstra gange er ikke regnet med dér.
+          Tabellen viser, hvor mange af de tre gange der slet ingen fejl var.
         </p>
       )}
       <table class="maaling-tabel">
@@ -166,22 +170,25 @@ const gentaget = [
       </table>
       <p>
         {en
-          ? 'The task with two pumps has 19 answers. Sonnet missed the same small reading in two of the runs and got 55 of 57 answers right.'
-          : 'Opgaven med to pumper har 19 svar. Sonnet ramte ved siden af den samme lille aflæsning i to af kørslerne og fik 55 af 57 svar rigtige.'}
+          ? 'The task with two pumps has 19 answers, so 57 over the three times. Sonnet got 55 of them right. The two errors were the same small reading, which went wrong twice.'
+          : 'Opgaven med to pumper har 19 svar, altså 57 på de tre gange. Sonnet fik 55 af dem rigtige. De to fejl var den samme lille aflæsning, der gik galt to gange.'}
       </p>
     </Fold>
     <Fold titel={en ? 'Why did the curves go well here?' : 'Hvorfor gik det godt med kurverne her?'} under={en ? 'The models had them in front of them' : 'Modellerne havde dem foran sig'}>
       {en ? (
         <p>
-          In <a href={sti(sprog, 'maalinger', 'electrical-installations')}>Electrical installations</a>, the AI had to do without the curves in the
-          main benchmark. When Opus 5.5 got them as images, it went from 51 to 88 % in one of the tasks. Here, both models had the curves from the
-          start. I have not tried the pump tasks without them. Pump curves also have ordinary axes and few lines, while fuse curves are dense and logarithmic.
+          In <a href={sti(sprog, 'maalinger', 'electrical-installations')}>Electrical installations</a>, the AI did not get the curves in the main benchmark. When Opus 5.5 got them as images, it went from 51 to 88
+          % in one of the tasks. Here, both models had the curves from the start, and I have not tried without them.
+          Pump curves are probably also easier to read: they have ordinary axes and few lines, while fuse curves are
+          dense and logarithmic.
         </p>
       ) : (
         <p>
-          I <a href={sti(sprog, 'maalinger', 'elektriske-installationer')}>Elektriske installationer</a> måtte AI'en undvære kurverne i
-          hovedmålingen. Da Opus 5.5 fik dem som billeder, gik den fra 51 til 88 % i en af opgaverne. Her havde begge modeller kurverne fra
-          starten. Jeg har ikke prøvet pumpeopgaverne uden. Pumpekurver har desuden almindelige akser og få linjer, mens sikringskurver er tætte og logaritmiske.
+          I <a href={sti(sprog, 'maalinger', 'elektriske-installationer')}>Elektriske installationer</a> fik AI'en
+          ikke kurverne med i hovedmålingen. Da Opus 5.5 fik dem som billeder, gik den fra 51 til 88 % i en af
+          opgaverne. Her havde begge modeller kurverne fra starten, og jeg har ikke prøvet uden. Pumpekurver er nok
+          også nemmere at læse: De har almindelige akser og få linjer, mens kurver for sikringer er tætte og
+          logaritmiske.
         </p>
       )}
     </Fold>
@@ -190,7 +197,7 @@ const gentaget = [
     {en ? (
       <>
         <ul>
-          <li>The main benchmark is one run per task and model, not three as in the other subjects.</li>
+          <li>In the main benchmark, each model solved each task only once. In the other subjects it is three times.</li>
           <li>It does not show that one model is better than the other: both got {cp.rigtige.opus.rigtigeSvar} of {cp.svar} answers right.</li>
           <li>Both models read one task differently from the answer key, and that is counted as wrong. If both readings counted, each would have {cp.beggeLaesninger} of {cp.svar}.</li>
           <li>{cp.foreloebige.svar} answers in {cp.foreloebige.opgaver} tasks are not counted, because the answer key for them has not been confirmed. Both models gave the same answers as the provisional key.</li>
@@ -204,15 +211,15 @@ const gentaget = [
     ) : (
       <>
         <ul>
-          <li>Hovedmålingen er én kørsel pr. opgave og model, ikke tre som i de andre fag.</li>
-          <li>Den viser ikke, at den ene model er bedre end den anden: begge fik {cp.rigtige.opus.rigtigeSvar} af {cp.svar} svar rigtige.</li>
-          <li>Begge modeller læste én opgave anderledes end facit, og det er talt som forkert. Talte begge læsninger, ville de have {cp.beggeLaesninger} af {cp.svar} hver.</li>
+          <li>I hovedmålingen har hver model kun løst hver opgave én gang. I de andre fag er det tre gange.</li>
+          <li>Målingen viser ikke, at den ene model er bedre end den anden. Begge fik {cp.rigtige.opus.rigtigeSvar} af {cp.svar} svar rigtige.</li>
+          <li>Begge modeller læste én opgave anderledes end facit, og det er talt som en fejl. Hvis begge måder at læse den på talte, ville de have {cp.beggeLaesninger} af {cp.svar} rigtige hver.</li>
           <li>{cp.foreloebige.svar} svar i {cp.foreloebige.opgaver} opgaver er ikke talt med, fordi facit til dem ikke er bekræftet. Begge modeller svarede det samme som det foreløbige facit.</li>
-          <li>Der er få pumpeopgaver. Én af dem står for 19 af de {cp.pumpeSvar} pumpesvar, og to andre bruger den samme kurve.</li>
+          <li>Der er få opgaver om pumper. Én af dem står for 19 af de {cp.pumpeSvar} svar, og to andre bruger den samme kurve.</li>
           <li>Det er øvelsesopgaver, ikke den nuværende eksamen, som handler om drift og fejlfinding.</li>
-          <li>Opgaverne ligner almindelige lærebogsopgaver, så modellerne kan have set lignende under træningen.</li>
-          <li>Et talsvar er som hovedregel rigtigt, når det ligger inden for 3 % af facit, eller 5 %, når det er aflæst på en kurve.</li>
-          <li>Claude har lavet svarnøglen ud fra lærernes løsninger og har selv regnet 14 af de 63 svar. En anden AI har regnet dem efter, men en lærer har ikke kontrolleret dem.</li>
+          <li>Opgaverne ligner almindelige lærebogsopgaver, så modellerne kan have set lignende, da de blev trænet.</li>
+          <li>Et tal er som regel godkendt, når det ligger inden for 3 % af facit, eller 5 %, hvis det er aflæst på en kurve.</li>
+          <li>Claude har lavet facit ud fra lærernes løsninger og har selv regnet 14 af de 63 svar ud. En anden AI har regnet dem efter, men en lærer har ikke kontrolleret dem.</li>
         </ul>
       </>
     )}

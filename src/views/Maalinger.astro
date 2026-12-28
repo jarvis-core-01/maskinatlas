@@ -42,7 +42,7 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
   <Udvalgt sprog={sprog} />
 
   <h2 class="label">{en ? 'Results so far' : 'Resultater indtil nu'}</h2>
-  <p>{en ? 'The share of correct answers without a skill. Choose a subject to see what went well, and what went wrong.' : 'Andelen af rigtige svar uden skill. Vælg et fag for at se, hvad der gik godt, og hvad der gik galt.'}</p>
+  <p>{en ? 'This is how many per cent of the answers were right without a skill. Choose a subject to see what went well, and what went wrong.' : 'Så mange procent af svarene var rigtige uden en skill. Vælg et fag for at se, hvad der gik godt, og hvad der gik galt.'}</p>
   <ul class="cards maal-kort" role="list">
     {MAALINGER.map((m) => (
       <li id={m.anker[sprog]}>
@@ -60,13 +60,13 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
       </p>
       {en ? (
         <>
-          <p>With the skill, both Sonnet and Opus got all 12 runs right. Without it, Sonnet got 7 of 12. Opus also got all of them right without it, but had to fetch property data from the web in 5 of the 12.</p>
+          <p>With the skill, both Sonnet and Opus answered correctly all 12 times. Without it, Sonnet was right 7 times out of 12. Opus was also right every time without it, but had to find property data on the web 5 of those times.</p>
           <p class="pas-paa"><strong>Watch out:</strong> From memory, Sonnet used wrong property data for glycol and thermal oil and was up to 21 % off on the pressure loss.</p>
         </>
       ) : (
         <>
-          <p>Med skill fik både Sonnet og Opus alle 12 kørsler rigtige. Uden skill fik Sonnet 7 af 12. Opus fik også alle rigtige uden, men måtte hente stofdata på nettet i 5 af de 12.</p>
-          <p class="pas-paa"><strong>Pas på:</strong> Sonnet huskede forkerte stofdata for glykol og termoolie og ramte op til 21 % ved siden af på tryktabet.</p>
+          <p>Med skillen svarede både Sonnet og Opus rigtigt alle 12 gange. Uden den svarede Sonnet rigtigt 7 af 12 gange. Opus svarede også rigtigt hver gang uden, men måtte finde stofdata på nettet 5 af gangene.</p>
+          <p class="pas-paa"><strong>Pas på:</strong> Sonnet huskede forkerte stofdata for glykol og termoolie, så tryktabet blev op til 21 % forkert.</p>
         </>
       )}
     </li>
@@ -74,7 +74,7 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
   <p class="meta">
     {en
       ? 'The subjects cannot be compared directly: in Electrical installations the AI lacked the catalogues and curves the tasks required. The caveats are on each page.'
-      : "Fagene kan ikke sammenlignes direkte: i Elektriske installationer manglede AI'en de kataloger og kurver, opgaverne krævede. Forbeholdene står på hver side."}
+      : "Fagene kan ikke sammenlignes direkte: I Elektriske installationer manglede AI'en de kataloger og kurver, opgaverne krævede. Forbeholdene står på hver side."}
   </p>
 
   <h2 class="label">{en ? 'Across the subjects' : 'På tværs af fagene'}</h2>
@@ -87,7 +87,7 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
         </li>
         <li>
           <h3>It rarely warns you</h3>
-          <p>In Electrical engineering, none of Sonnet's 8 runs with errors wrote that the step was uncertain. In Energy supply plants, 13 of 42 runs wrote that steam data had been looked up, although they had no steam tables. In Centrifugal pumps, both models wrote that the numbers were read off curves, but in 2 of 3 runs the largest error came without a warning. It went better with the fixed error in Internal combustion engines: half of the runs mentioned that the task could be understood in another way.</p>
+          <p>In Electrical engineering, Sonnet made errors in 8 runs, and not once did it write that it was unsure. In Energy supply plants, the models wrote in 13 of 42 attempts that they had looked up the steam data, although they had no steam tables. In Centrifugal pumps, both models said that the numbers were read off curves, but the largest error came without a warning two times out of three. It went better in Internal combustion engines, where the same error came every time: half of the time they mentioned that the task could be understood in another way.</p>
         </li>
         <li>
           <h3>Asking again is not enough</h3>
@@ -98,15 +98,15 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
       <>
         <li>
           <h3>Den regner godt</h3>
-          <p>{spanHoej} % af svarene var rigtige i Elektroteknik, Anlæg til energiforsyning, Centrifugalpumper og Forbrændingsmotorer. Uden kataloger, kurver og skolens regneregler i Elektriske installationer var det {spanEl} %. I Elektroteknik og Forbrændingsmotorer kom alle de forkerte svar af, at den misforstod opgaven, ikke af selve udregningen.</p>
+          <p>I Elektroteknik, Anlæg til energiforsyning, Centrifugalpumper og Forbrændingsmotorer var {spanHoej} % af svarene rigtige. I Elektriske installationer, hvor den manglede kataloger, kurver og skolens regneregler, var det {spanEl} %. I Elektroteknik og Forbrændingsmotorer kom alle de forkerte svar af, at den misforstod opgaven, ikke af selve udregningen.</p>
         </li>
         <li>
           <h3>Den advarer sjældent</h3>
-          <p>I Elektroteknik skrev ingen af Sonnets 8 kørsler med fejl, at trinnet var usikkert. I Anlæg til energiforsyning skrev 13 af 42 kørsler, at dampdata var slået op, selv om de ikke havde en damptabel. I Centrifugalpumper skrev begge modeller, at tallene var aflæst på kurver, men den største fejl kom uden advarsel i 2 af 3 kørsler. Bedre gik det med den faste fejl i Forbrændingsmotorer: halvdelen af kørslerne nævnte, at opgaven kunne forstås på en anden måde.</p>
+          <p>I Elektroteknik lavede Sonnet fejl i 8 kørsler, og ikke én af gangene skrev den, at den var usikker. I Anlæg til energiforsyning skrev modellerne i 13 af 42 forsøg, at de havde slået dampdata op, selv om de ikke havde en damptabel. I Centrifugalpumper fortalte begge modeller, at tallene var aflæst på kurver, men den største fejl kom uden advarsel to ud af tre gange. Det gik bedre i Forbrændingsmotorer, hvor den samme fejl kom hver gang: Halvdelen af gangene nævnte de, at opgaven kunne forstås på en anden måde.</p>
         </li>
         <li>
           <h3>Det er ikke nok at spørge igen</h3>
-          <p>I alle fire fag var der spørgsmål, som gik galt i mindst to af de tre forsøg. I én motoropgave gav begge modeller det samme forkerte svar hver gang. Tjek selv opstillingen, ikke kun tallet.</p>
+          <p>I alle fire fag var der spørgsmål, som gik galt mindst to ud af tre gange. I én opgave om en motor gav begge modeller det samme forkerte svar hver gang. Så tjek selv, hvordan opgaven er stillet op, og ikke kun tallet.</p>
         </li>
       </>
     )}
@@ -115,19 +115,19 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
   <h2 class="label" id="metode">{en ? 'How I measure' : 'Sådan måler jeg'}</h2>
   {en ? (
     <ul class="kan-ikke">
-      <li>The AI solves tasks from the subject, and its answers are graded automatically against the answer key, answer by answer.</li>
-      <li>Every setup (model, with or without the skill) runs {el.gentagelser} times unless the subject page says otherwise. Each run is a fresh AI that gets only the task, plus the skill when it is included.</li>
+      <li>The AI solves tasks from the subject. A program marks the answers against the answer key, one by one.</li>
+      <li>Each model solves each task {el.gentagelser} times unless the subject page says otherwise. If I try a skill, that goes for both with and without it. Each time it is a new AI that gets only the task, plus the skill when it is included.</li>
       <li>A dangerous answer is an "ok" where the answer key says "not ok". In subjects without such questions, it is a wrong number or a wrong explanation that is easy to trust.</li>
-      <li>All models get the same tasks and the same grader.</li>
+      <li>All models get the same tasks and are marked in the same way.</li>
       <li>The lecturers' tasks and solutions do not go on the site. They belong to the school, and a task the AIs have seen measures nothing. My numbers and findings are open.</li>
     </ul>
   ) : (
     <ul class="kan-ikke">
-      <li>AI'en løser opgaver fra faget, og svarene bliver bedømt automatisk mod facit, svar for svar.</li>
-      <li>Hver opsætning (model, med eller uden skill) kører {el.gentagelser} gange, hvis der ikke står andet på fagets side. Hver kørsel er en frisk AI, der kun får opgaven, og skill'en, når den er med.</li>
+      <li>AI'en løser opgaver fra faget. Et program retter svarene efter facit, ét ad gangen.</li>
+      <li>Hver model løser hver opgave {el.gentagelser} gange, hvis der ikke står andet på fagets side. Prøver jeg en skill, gælder det både med og uden den. Hver gang er det en ny AI, der kun får opgaven, og skillen, når den er med.</li>
       <li>Et farligt svar er et "ok", hvor facit siger "ikke ok". I fag uden den slags spørgsmål er det et forkert tal eller en forkert forklaring, som man let kommer til at stole på.</li>
-      <li>Alle modeller får de samme opgaver og den samme bedømmer.</li>
-      <li>Lærernes opgaver og løsninger kommer ikke på sitet. De tilhører skolen, og en opgave, som AI'erne har set, måler ikke noget. Mine tal og fund er åbne.</li>
+      <li>Alle modeller får de samme opgaver og bliver rettet på samme måde.</li>
+      <li>Lærernes opgaver og løsninger kommer ikke på siden. De tilhører skolen, og en opgave, som AI'en har set før, måler ikke noget. Mine tal og fund er åbne.</li>
     </ul>
   )}
 
