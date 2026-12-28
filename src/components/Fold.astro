@@ -1,0 +1,17 @@
+---
+// En række, man folder ud, til det, der er godt at have, men ikke skal fylde siden: titlen og en kort linje under den
+// siger, hvad der er i, så man kan nøjes med at læse dem. Teksten er i HTML'en og i søgeindekset, også når den er lukket.
+// (AppFold.astro er appens: den er kun en fold dér.) Peger adressen på et id i eller på en lukket fold, åbner Base.astro den.
+interface Props {
+  titel: string;
+  /** Kort linje under titlen: det vigtigste fra teksten. */
+  under?: string;
+  id?: string;
+  aaben?: boolean;
+}
+const { titel, under, id, aaben = false } = Astro.props;
+---
+<details class="fold" id={id} open={aaben}>
+  <summary><span><strong>{titel}</strong>{under && <small>{under}</small>}</span></summary>
+  <div class="fold-indhold"><slot /></div>
+</details>

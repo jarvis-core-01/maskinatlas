@@ -1,9 +1,11 @@
 ---
 // AI-skills: kataloget over skills til maskinmesterens arbejdsopgaver, ordnet efter opgavegruppe (GRUPPER i
 // src/data/skills.ts). Hver skill har sin egen side med testopgaver og tekst (src/views/SkillSide.astro).
-// Vagterne (Claude Code-plugins fra vagter/) står i deres eget afsnit, før tjeklisten, som de også skal igennem.
+// Vagterne (Claude Code-plugins fra vagter/) står i deres eget afsnit lige efter skillene. Vejledningen, reglerne, tjeklisten
+// og resten ligger under Godt at vide som rækker, man folder ud (Fold.astro), så skillene ikke drukner i tekst.
 // Skillene ligger i skills/ (de engelske i skills/en/) og pakkes som zip af scripts/pak-skills.mjs (en del af npm run build).
 import Base from '../layouts/Base.astro';
+import Fold from '../components/Fold.astro';
 import SkillBrug from '../components/SkillBrug.astro';
 import SkillGrupper from '../components/SkillGrupper.astro';
 import SkillKanIkke from '../components/SkillKanIkke.astro';
@@ -36,14 +38,10 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
 
     <div class="om-mig">
       <p>
-        A skill is a short instruction the AI follows when it has to solve a particular kind of task, for example check a
-        calculation or troubleshoot a pump. It does not make the AI cleverer, but it makes it work more carefully and show
-        what it has checked. The skills are written for Claude, but most of them also work as instructions in ChatGPT,
-        Copilot and other AIs. On each skill's page you can see what it has been tested on and how it went.
-      </p>
-      <p>
-        The skills go together with the <a href={sti(sprog, 'maalinger')}>benchmarks</a> of what AI can do in the marine
-        engineer's subjects: where the AI falls short, we try a skill and measure again, with and without it.
+        A skill is a short instruction the AI follows when it has to solve a particular kind of task. It does not make the
+        AI cleverer, but it makes it work more carefully and show what it has checked. The skills are written for Claude,
+        but most of them also work in ChatGPT, Copilot and other AIs. You can see where the AI falls short without
+        them in the <a href={sti(sprog, 'maalinger')}>benchmarks</a>.
       </p>
     </div>
     <SkillGrupper />
@@ -55,41 +53,6 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
         <ul class="skill-liste" role="list">{g.skills.map((s) => <SkillKort s={s} />)}</ul>
       </>
     ))}
-
-    <h2 class="label">How to use them</h2>
-    <SkillBrug eksempel="formula-check" />
-
-    <h2 class="label">Three rules</h2>
-    <ol class="regler" role="list">
-      <li>
-        <h3>Check the numbers</h3>
-        <p>
-          AI can calculate wrongly and still sound convincing. Make an estimate, check the units, and ask it to calculate
-          in code instead of in its head. An answer you cannot explain yourself is not yours.
-        </p>
-      </li>
-      <li>
-        <h3>Know the source</h3>
-        <p>
-          An answer without a source is a claim. Ask where it says so, and look it up yourself. Page numbers, sections and
-          years are exactly what the AI most often makes up, and requirements and rules change.
-        </p>
-      </li>
-      <li>
-        <h3>Do not put other people's material in</h3>
-        <p>
-          Textbooks, standards, the lecturers' slides, other people's assignments and your company's internal documents
-          belong to someone else or are confidential. If you put them into an AI, it can break copyright, the licence or a
-          confidentiality agreement. Use your own notes and material under an open licence, for example the
-          <a href={sti(sprog, 'formler')}>formulas</a>, <a href={sti(sprog, 'begreber')}>concepts</a> and
-          <a href={sti(sprog, 'stoftabeller')}>tables</a> on this site (<a href={licensEn} rel="license">CC BY-SA 4.0</a>).
-          And follow your school's or your company's rules for AI, also at exams.
-        </p>
-      </li>
-    </ol>
-
-    <h2 class="label">What they cannot do</h2>
-    <SkillKanIkke />
 
     {vagter.length > 0 && (
       <>
@@ -104,57 +67,94 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
       </>
     )}
 
-    <h2 class="label" id="tjekliste">How a skill or guard gets in</h2>
-    <p>
-      Every skill and guard for the tasks above goes through the same checklist before it comes on the site, whether we
-      made it ourselves or someone else did:
-    </p>
-    <ol class="tjekliste">
-      <li>It solves a task from the marine engineer's work: operation, maintenance, design or documentation.</li>
-      <li>It is tested on tasks from the field, both with and without the skill or guard, and the result is on its page.</li>
-      <li>It makes the answer better than the AI on its own on at least one thing that matters, and worse on nothing that matters.</li>
-      <li>It says what it cannot do.</li>
-      <li>It has an open licence, so you may use it, change it and pass it on.</li>
-      <li>It uses Danish or European units and standards, or it says clearly that it does not.</li>
-    </ol>
-    {githubOffentlig && (
-      <p class="meta">
-        Before we run someone else's skill, we read through its code, and we test it in a sandbox. You download the exact
-        version we tested. The whole list is in <a href={`${github}/blob/main/CONTRIBUTING.md#skills`}>CONTRIBUTING.md</a>.
-      </p>
-    )}
-
-    <h2 class="label">Skill for the 3D models</h2>
-    <p>
-      The component models under <a href={sti(sprog, 'modeller')}>Models</a> are made with Claude Code and the skill below.
-      The skill tells the AI to work from the manufacturer's data sheet, to include all parts from the parts list and to
-      state on the page what it assumes. The models are still sketches: they are not finished and may contain errors.
-    </p>
-    <ul class="skill-liste" role="list">{model.map((s) => <SkillKort s={s} />)}</ul>
-
-    <h2 class="label" id="bidrag">Contribute</h2>
-    {githubOffentlig ? (
-      <>
-        <p>
-          Do you have an idea for a skill, or have you caught one of them making a mistake? The skills are in the
-          <a href={github}>GitHub repository</a> together with the tasks they are tested on. Open an issue or send a pull
-          request with a new skill and a few test tasks. Have you found a good skill someone else made? Send a link, and
-          we will put it through the checklist.
-        </p>
-        <p>
-          If you want to add a formula or a concept to the site, clone the repository and use the two skills below in
-          Claude Code. They follow the rules in <a href={`${github}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> and build
-          the site before they are done. Then send the change as a pull request.
-        </p>
-        <ul class="skill-liste" role="list">{bidrag.map((s) => <SkillKort s={s} />)}</ul>
-      </>
-    ) : (
+    <h2 class="label">Good to know</h2>
+    <Fold titel="How to use them" under="In Claude, Claude Code, ChatGPT, Copilot and other AIs.">
+      <SkillBrug eksempel="formula-check" />
+    </Fold>
+    <Fold titel="Three rules" under="Check the numbers, know the source, and do not put other people's material in.">
+      <ol class="regler" role="list">
+        <li>
+          <h3>Check the numbers</h3>
+          <p>
+            AI can calculate wrongly and still sound convincing. Make an estimate, check the units, and ask it to calculate
+            in code instead of in its head. An answer you cannot explain yourself is not yours.
+          </p>
+        </li>
+        <li>
+          <h3>Know the source</h3>
+          <p>
+            An answer without a source is a claim. Ask where it says so, and look it up yourself. Page numbers, sections and
+            years are exactly what the AI most often makes up, and requirements and rules change.
+          </p>
+        </li>
+        <li>
+          <h3>Do not put other people's material in</h3>
+          <p>
+            Textbooks, standards, the lecturers' slides, other people's assignments and your company's internal documents
+            belong to someone else or are confidential. If you put them into an AI, it can break copyright, the licence or a
+            confidentiality agreement. Use your own notes and material under an open licence, for example the
+            <a href={sti(sprog, 'formler')}>formulas</a>, <a href={sti(sprog, 'begreber')}>concepts</a> and
+            <a href={sti(sprog, 'stoftabeller')}>tables</a> on this site (<a href={licensEn} rel="license">CC BY-SA 4.0</a>).
+            And follow your school's or your company's rules for AI, also at exams.
+          </p>
+        </li>
+      </ol>
+    </Fold>
+    <Fold titel="What they cannot do" under="Read this before you rely on an answer.">
+      <SkillKanIkke />
+    </Fold>
+    <Fold titel="How a skill or guard gets in" id="tjekliste" under="The six points every skill has to meet, ours and those made by others.">
       <p>
-        Soon the skills will be on GitHub together with the tasks they are tested on, so everyone can suggest new ones and
-        correct the old ones. Until then they are under the same licence as the rest of the site: use them, change them
-        and pass them on.
+        Every skill and guard for the tasks above goes through the same checklist before it comes on the site, whether we
+        made it ourselves or someone else did:
       </p>
-    )}
+      <ol class="tjekliste">
+        <li>It solves a task from the marine engineer's work: operation, maintenance, design or documentation.</li>
+        <li>It is tested on tasks from the field, both with and without the skill or guard, and the result is on its page.</li>
+        <li>It makes the answer better than the AI on its own on at least one thing that matters, and worse on nothing that matters.</li>
+        <li>It says what it cannot do.</li>
+        <li>It has an open licence, so you may use it, change it and pass it on.</li>
+        <li>It uses Danish or European units and standards, or it says clearly that it does not.</li>
+      </ol>
+      {githubOffentlig && (
+        <p class="meta">
+          Before we run someone else's skill, we read through its code, and we test it in a sandbox. You download the exact
+          version we tested. The whole list is in <a href={`${github}/blob/main/CONTRIBUTING.md#skills`}>CONTRIBUTING.md</a>.
+        </p>
+      )}
+    </Fold>
+    <Fold titel="Skill for the 3D models" under="The skill the component models are made with.">
+      <p>
+        The component models under <a href={sti(sprog, 'modeller')}>Models</a> are made with Claude Code and the skill below.
+        The skill tells the AI to work from the manufacturer's data sheet, to include all parts from the parts list and to
+        state on the page what it assumes. The models are still sketches: they are not finished and may contain errors.
+      </p>
+      <ul class="skill-liste" role="list">{model.map((s) => <SkillKort s={s} />)}</ul>
+    </Fold>
+    <Fold titel="Contribute" id="bidrag" under="Suggest a skill, or add a formula or a concept to the site.">
+      {githubOffentlig ? (
+        <>
+          <p>
+            Do you have an idea for a skill, or have you caught one of them making a mistake? The skills are in the
+            <a href={github}>GitHub repository</a> together with the tasks they are tested on. Open an issue or send a pull
+            request with a new skill and a few test tasks. Have you found a good skill someone else made? Send a link, and
+            we will put it through the checklist.
+          </p>
+          <p>
+            If you want to add a formula or a concept to the site, clone the repository and use the two skills below in
+            Claude Code. They follow the rules in <a href={`${github}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> and build
+            the site before they are done. Then send the change as a pull request.
+          </p>
+          <ul class="skill-liste" role="list">{bidrag.map((s) => <SkillKort s={s} />)}</ul>
+        </>
+      ) : (
+        <p>
+          Soon the skills will be on GitHub together with the tasks they are tested on, so everyone can suggest new ones and
+          correct the old ones. Until then they are under the same licence as the rest of the site: use them, change them
+          and pass them on.
+        </p>
+      )}
+    </Fold>
   </Base>
 ) : (
   <Base title="AI-skills" description="AI-skills til maskinmesterens arbejdsopgaver: beregninger, datablade, fejlfinding og dokumentation. Hver skill er testet på opgaver fra faget, viser resultatet og kan hentes direkte." andet={sti('en', 'skills')}>
@@ -171,14 +171,10 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
 
     <div class="om-mig">
       <p>
-        En skill er en kort instruks, som AI'en følger, når den skal løse en bestemt slags opgave, fx tjekke en beregning
-        eller fejlfinde på en pumpe. Den gør ikke AI'en klogere, men den får den til at arbejde mere ordentligt og vise,
-        hvad den har tjekket. Skillene er skrevet til Claude, men de fleste virker også som instruks i ChatGPT, Copilot og
-        andre AI'er. På hver skills side kan du se, hvad den er testet på, og hvordan det gik.
-      </p>
-      <p>
-        Skillene hænger sammen med <a href={sti(sprog, 'maalinger')}>målingerne</a> af, hvad AI kan i maskinmesterens fag:
-        hvor AI'en kommer til kort, prøver vi en skill og måler igen, med og uden.
+        En skill er en kort instruks, som AI'en følger, når den skal løse en bestemt slags opgave. Den gør ikke AI'en
+        klogere, men den får den til at arbejde mere ordentligt og vise, hvad den har tjekket. Skillene er skrevet til
+        Claude, men de fleste virker også i ChatGPT, Copilot og andre AI'er. Hvor AI'en kommer til kort uden dem, kan
+        du se i <a href={sti(sprog, 'maalinger')}>målingerne</a>.
       </p>
     </div>
     <SkillGrupper />
@@ -190,41 +186,6 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
         <ul class="skill-liste" role="list">{g.skills.map((s) => <SkillKort s={s} />)}</ul>
       </>
     ))}
-
-    <h2 class="label">Sådan bruger du dem</h2>
-    <SkillBrug eksempel="formeltjek" />
-
-    <h2 class="label">Tre regler</h2>
-    <ol class="regler" role="list">
-      <li>
-        <h3>Tjek tallene</h3>
-        <p>
-          AI kan regne forkert og stadig lyde overbevisende. Lav et overslag, tjek enhederne, og bed den regne i kode i
-          stedet for i hovedet. Et facit, du ikke selv kan forklare, er ikke dit.
-        </p>
-      </li>
-      <li>
-        <h3>Kend kilden</h3>
-        <p>
-          Et svar uden kilde er en påstand. Spørg, hvor det står, og slå det selv op. Sidetal, paragraffer og årstal er
-          lige dem, AI'en oftest finder på, og krav og regler ændrer sig.
-        </p>
-      </li>
-      <li>
-        <h3>Læg ikke andres materiale ind</h3>
-        <p>
-          Lærebøger, standarder, undervisernes slides, andres opgaver og virksomhedens interne dokumenter tilhører nogen
-          andre eller er fortrolige. Lægger du dem ind i en AI, kan det bryde ophavsretten, licensen eller en aftale om
-          fortrolighed. Brug dine egne noter og materiale under en åben licens, fx
-          <a href={sti(sprog, 'formler')}>formlerne</a>, <a href={sti(sprog, 'begreber')}>begreberne</a> og <a href={sti(sprog, 'stoftabeller')}>tabellerne</a>
-          her på siden (<a href={licens} rel="license">CC BY-SA 4.0</a>). Og følg skolens eller virksomhedens regler for
-          AI, også til eksamen.
-        </p>
-      </li>
-    </ol>
-
-    <h2 class="label">Det kan de ikke</h2>
-    <SkillKanIkke />
 
     {vagter.length > 0 && (
       <>
@@ -239,54 +200,91 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
       </>
     )}
 
-    <h2 class="label" id="tjekliste">Sådan kommer en skill eller vagt med</h2>
-    <p>
-      Alle skills og vagter til opgaverne ovenfor skal igennem den samme tjekliste, før de kommer på siden, uanset om vi
-      har lavet dem selv, eller andre har:
-    </p>
-    <ol class="tjekliste">
-      <li>Den løser en opgave fra maskinmesterens arbejde: drift, vedligehold, projektering eller dokumentation.</li>
-      <li>Den er testet på opgaver fra faget, både med og uden skill eller vagt, og resultatet står på dens side.</li>
-      <li>Den gør svaret bedre end AI'en alene på mindst ét punkt, der betyder noget, og dårligere på intet, der betyder noget.</li>
-      <li>Den siger, hvad den ikke kan.</li>
-      <li>Den har en åben licens, så du må bruge den, ændre den og dele den.</li>
-      <li>Den bruger danske eller europæiske enheder og standarder, eller den siger tydeligt, at den ikke gør.</li>
-    </ol>
-    {githubOffentlig && (
-      <p class="meta">
-        Før vi kører en skill, som andre har lavet, læser vi koden igennem, og vi tester den i en sandkasse. Du henter
-        præcis den version, vi har testet. Hele listen står i <a href={`${github}/blob/main/CONTRIBUTING.md#skills`}>CONTRIBUTING.md</a>.
-      </p>
-    )}
-
-    <h2 class="label">Skill til 3D-modellerne</h2>
-    <p>
-      Komponentmodellerne under <a href={sti(sprog, 'modeller')}>Modeller</a> er lavet med Claude Code og skill'en herunder. Skill'en
-      beder AI'en om at arbejde ud fra producentens datablad, tage alle dele fra styklisten med og skrive på siden, hvad
-      den antager. Modellerne er stadig skitser: de er ikke færdige, og der kan være fejl i dem.
-    </p>
-    <ul class="skill-liste" role="list">{model.map((s) => <SkillKort s={s} />)}</ul>
-
-    <h2 class="label" id="bidrag">Bidrag</h2>
-    {githubOffentlig ? (
-      <>
-        <p>
-          Har du en idé til en skill, eller har du fanget en af dem i en fejl? Skillene ligger i <a href={github}>GitHub-repoet</a> sammen
-          med de opgaver, de er testet på. Opret et issue eller send en pull request med en ny skill og et par testopgaver.
-          Har du fundet en god skill, som andre har lavet? Send et link, så tager vi den gennem tjeklisten.
-        </p>
-        <p>
-          Vil du lægge en formel eller et begreb ind på siden, så klon repoet, og brug de to skills herunder i Claude Code.
-          De følger reglerne i <a href={`${github}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> og bygger siden, før
-          de er færdige. Send så ændringen som en pull request.
-        </p>
-        <ul class="skill-liste" role="list">{bidrag.map((s) => <SkillKort s={s} />)}</ul>
-      </>
-    ) : (
+    <h2 class="label">Godt at vide</h2>
+    <Fold titel="Sådan bruger du dem" under="I Claude, Claude Code, ChatGPT, Copilot og andre AI'er.">
+      <SkillBrug eksempel="formeltjek" />
+    </Fold>
+    <Fold titel="Tre regler" under="Tjek tallene, kend kilden, og læg ikke andres materiale ind.">
+      <ol class="regler" role="list">
+        <li>
+          <h3>Tjek tallene</h3>
+          <p>
+            AI kan regne forkert og stadig lyde overbevisende. Lav et overslag, tjek enhederne, og bed den regne i kode i
+            stedet for i hovedet. Et facit, du ikke selv kan forklare, er ikke dit.
+          </p>
+        </li>
+        <li>
+          <h3>Kend kilden</h3>
+          <p>
+            Et svar uden kilde er en påstand. Spørg, hvor det står, og slå det selv op. Sidetal, paragraffer og årstal er
+            lige dem, AI'en oftest finder på, og krav og regler ændrer sig.
+          </p>
+        </li>
+        <li>
+          <h3>Læg ikke andres materiale ind</h3>
+          <p>
+            Lærebøger, standarder, undervisernes slides, andres opgaver og virksomhedens interne dokumenter tilhører nogen
+            andre eller er fortrolige. Lægger du dem ind i en AI, kan det bryde ophavsretten, licensen eller en aftale om
+            fortrolighed. Brug dine egne noter og materiale under en åben licens, fx
+            <a href={sti(sprog, 'formler')}>formlerne</a>, <a href={sti(sprog, 'begreber')}>begreberne</a> og <a href={sti(sprog, 'stoftabeller')}>tabellerne</a>
+            her på siden (<a href={licens} rel="license">CC BY-SA 4.0</a>). Og følg skolens eller virksomhedens regler for
+            AI, også til eksamen.
+          </p>
+        </li>
+      </ol>
+    </Fold>
+    <Fold titel="Det kan de ikke" under="Læs det, før du stoler på et svar.">
+      <SkillKanIkke />
+    </Fold>
+    <Fold titel="Sådan kommer en skill eller vagt med" id="tjekliste" under="De seks punkter, alle skills skal opfylde, både vores egne og andres.">
       <p>
-        Snart ligger skillene på GitHub sammen med de opgaver, de er testet på, så alle kan foreslå nye og rette i de
-        gamle. Indtil da er de under samme licens som resten af siden: brug dem, ret i dem, og del dem videre.
+        Alle skills og vagter til opgaverne ovenfor skal igennem den samme tjekliste, før de kommer på siden, uanset om vi
+        har lavet dem selv, eller andre har:
       </p>
-    )}
+      <ol class="tjekliste">
+        <li>Den løser en opgave fra maskinmesterens arbejde: drift, vedligehold, projektering eller dokumentation.</li>
+        <li>Den er testet på opgaver fra faget, både med og uden skill eller vagt, og resultatet står på dens side.</li>
+        <li>Den gør svaret bedre end AI'en alene på mindst ét punkt, der betyder noget, og dårligere på intet, der betyder noget.</li>
+        <li>Den siger, hvad den ikke kan.</li>
+        <li>Den har en åben licens, så du må bruge den, ændre den og dele den.</li>
+        <li>Den bruger danske eller europæiske enheder og standarder, eller den siger tydeligt, at den ikke gør.</li>
+      </ol>
+      {githubOffentlig && (
+        <p class="meta">
+          Før vi kører en skill, som andre har lavet, læser vi koden igennem, og vi tester den i en sandkasse. Du henter
+          præcis den version, vi har testet. Hele listen står i <a href={`${github}/blob/main/CONTRIBUTING.md#skills`}>CONTRIBUTING.md</a>.
+        </p>
+      )}
+    </Fold>
+    <Fold titel="Skill til 3D-modellerne" under="Skill'en, som komponentmodellerne er lavet med.">
+      <p>
+        Komponentmodellerne under <a href={sti(sprog, 'modeller')}>Modeller</a> er lavet med Claude Code og skill'en herunder. Skill'en
+        beder AI'en om at arbejde ud fra producentens datablad, tage alle dele fra styklisten med og skrive på siden, hvad
+        den antager. Modellerne er stadig skitser: de er ikke færdige, og der kan være fejl i dem.
+      </p>
+      <ul class="skill-liste" role="list">{model.map((s) => <SkillKort s={s} />)}</ul>
+    </Fold>
+    <Fold titel="Bidrag" id="bidrag" under="Foreslå en skill, eller læg en formel eller et begreb ind på siden.">
+      {githubOffentlig ? (
+        <>
+          <p>
+            Har du en idé til en skill, eller har du fanget en af dem i en fejl? Skillene ligger i <a href={github}>GitHub-repoet</a> sammen
+            med de opgaver, de er testet på. Opret et issue eller send en pull request med en ny skill og et par testopgaver.
+            Har du fundet en god skill, som andre har lavet? Send et link, så tager vi den gennem tjeklisten.
+          </p>
+          <p>
+            Vil du lægge en formel eller et begreb ind på siden, så klon repoet, og brug de to skills herunder i Claude Code.
+            De følger reglerne i <a href={`${github}/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a> og bygger siden, før
+            de er færdige. Send så ændringen som en pull request.
+          </p>
+          <ul class="skill-liste" role="list">{bidrag.map((s) => <SkillKort s={s} />)}</ul>
+        </>
+      ) : (
+        <p>
+          Snart ligger skillene på GitHub sammen med de opgaver, de er testet på, så alle kan foreslå nye og rette i de
+          gamle. Indtil da er de under samme licens som resten af siden: brug dem, ret i dem, og del dem videre.
+        </p>
+      )}
+    </Fold>
   </Base>
 )}

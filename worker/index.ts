@@ -189,6 +189,8 @@ export default {
       return new Response(null, { status: 405, headers: { allow: 'POST' } });
     }
     if (url.pathname === '/api/tokens') {
+      // En forhåndsvisning af en gren har ikke KV-lageret (previews i wrangler.jsonc); siden skriver så, at tallene mangler.
+      if (!env.TOKENS) return json({ error: 'ingen tal i en forhåndsvisning' }, 503);
       if (req.method === 'GET' || req.method === 'HEAD') {
         const total = await env.TOKENS.get('total');
         if (!total) return json({ error: 'ingen tal endnu' }, 404);

@@ -36,6 +36,7 @@ export const AFSNIT = {
   soeg: { da: 'soeg', en: 'search' },
   kontakt: { da: 'kontakt', en: 'contact' },
   vaerkstedet: { da: 'vaerkstedet', en: 'workshop' },
+  projekter: { da: 'projekter', en: 'projects' },
   vektordiagram: { da: 'vektordiagram', en: 'phasor-diagram' },
   app: { da: 'app', en: 'app' },
   // Kun i Android-appen (src/pages/[...app].astro): én side pr. formel, værktøjerne og siden om appen.

@@ -97,6 +97,9 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-28', titel: 'Mine projekter: det, jeg har bygget til hverdagen, faget og studiet', href: '/projekter/', en: { titel: 'My projects: what I have built for everyday life, the field and my studies' } },
+  { dato: '2026-12-28', titel: 'Kortere menu med opslagsværket samlet ét sted, og en side til hvert fag under Målinger', href: '/maalinger/', en: { titel: 'A shorter menu with the reference section in one place, and a page for each subject under Benchmarks' } },
+  { dato: '2026-12-28', titel: 'Alle 3D-modeller på én side, delt efter fag og med et felt at søge i', href: '/modeller/', en: { titel: 'All 3D models on one page, by subject and with a search field' } },
   { dato: '2026-12-28', titel: 'Målinger: Opus 5.6 i Elektriske installationer, og rettede tal for faget', href: '/maalinger/', en: { titel: 'Benchmarks: Opus 5.6 in Electrical installations, and corrected numbers for the subject' } },
   { dato: '2026-12-23', titel: 'Målinger: Elektroteknik på BM4, 31 eksamensopgaver', href: '/maalinger/', en: { titel: 'Benchmarks: Electrical engineering on BM4, 31 exam tasks' } },
   { dato: '2026-12-23', titel: 'Målinger: Anlæg til energiforsyning, 12 opgaver løst uden damptabel', href: '/maalinger/', en: { titel: 'Benchmarks: Energy supply plants, 12 tasks solved without steam tables' } },

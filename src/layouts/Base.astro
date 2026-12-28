@@ -34,6 +34,7 @@ const T = {
     billedAlt: 'Maskinatlas: AI-skills til maskinmestre, testet på opgaver fra faget',
     tema: 'Lyst tema', temaTitel: 'Skift mellem lyst og mørkt tema', menu: 'Menu', hovedmenu: 'Hovedmenu',
     sprogKnap: 'EN', sprogLabel: 'Read this page in English', sprogLang: 'en',
+    opslag: 'Opslagsværk', soeg: 'Søg på siden', sidefod: 'Mere på siden', vaerkstedet: 'Værkstedet', app: 'Appen',
     kontakt: 'Kontakt', statistik: 'Statistik uden cookies',
     licensFoer: 'Indholdet må bruges og deles under', licensEfter: '(undtagen portrætfotoet og logoerne), koden under MIT-licensen.',
   },
@@ -42,6 +43,7 @@ const T = {
     billedAlt: 'Machine Atlas: AI skills for marine engineers, tested on tasks from the field',
     tema: 'Light theme', temaTitel: 'Switch between light and dark theme', menu: 'Menu', hovedmenu: 'Main menu',
     sprogKnap: 'DA', sprogLabel: 'Læs siden på dansk', sprogLang: 'da',
+    opslag: 'Reference', soeg: 'Search the site', sidefod: 'More on the site', vaerkstedet: 'Workshop', app: 'The app',
     kontakt: 'Contact', statistik: 'Statistics without cookies',
     licensFoer: 'The content may be used and shared under', licensEfter: '(except the portrait photo and the logos), the code under the MIT licence.',
   },
@@ -59,16 +61,35 @@ const delingsbillede = new URL(en ? '/img/deling-en.png' : '/img/deling.png', As
 // Linket til kontaktformularen i sidefoden tager siden med, så en rettelse viser, hvilken side den handler om.
 const kontaktSti = sti(sprog, 'kontakt');
 const kontakt = fejlside || path === forside(sprog) || path.startsWith(kontaktSti) ? kontaktSti : `${kontaktSti}?side=${encodeURIComponent(path)}`;
-const punkt = (afsnit: Afsnit, label: string, fremhaevet = false) => ({ href: sti(sprog, afsnit), label, fremhaevet });
-const nav = en
+const erPaa = (...afsnit: Afsnit[]) => afsnit.some((a) => path.startsWith(sti(sprog, a)));
+const punkt = (afsnit: Afsnit, label: string, tekst = '', ogsaa: Afsnit[] = []) =>
+  ({ href: sti(sprog, afsnit), label, tekst, aktiv: erPaa(afsnit, ...ogsaa) });
+// Menuen er kort med vilje: det, man slår op i og regner med, ligger samlet i undermenuen Opslagsværk. Et nyt opslag
+// eller værktøj kommer ind dér og ikke som et nyt punkt i menuen. På siderne i opslagsværket står de samme punkter også
+// i en bjælke under hovedet, så man kan skifte mellem dem med ét klik.
+const opslag = en
   ? [
-      punkt('maalinger', 'Benchmarks', true), punkt('skills', 'Skills'), punkt('fag', 'Subjects'), punkt('formler', 'Formulas'), punkt('begreber', 'Concepts'), punkt('stoftabeller', 'Property tables'),
-      punkt('vektordiagram', 'Phasors'), punkt('modeller', 'Models'), punkt('blog', 'Blog'), punkt('om', 'About'), punkt('soeg', 'Search'),
+      { navn: 'Look up', punkter: [
+        punkt('fag', 'Subjects', 'By semester and exam area'), punkt('formler', 'Formulas', 'With a calculator and units'),
+        punkt('begreber', 'Concepts', 'Dictionary with symbols and units'), punkt('stoftabeller', 'Property tables', 'Water, refrigerants and moist air'),
+      ] },
+      { navn: 'Tools', punkter: [
+        punkt('vektordiagram', 'Phasor diagram', 'Three-phase loads, drawn and calculated'), punkt('modeller', '3D models', 'Components you can rotate', ['komponenter']),
+      ] },
     ]
   : [
-      punkt('maalinger', 'Målinger', true), punkt('skills', 'Skills'), punkt('fag', 'Fag'), punkt('formler', 'Formler'), punkt('begreber', 'Begreber'), punkt('stoftabeller', 'Stoftabeller'),
-      punkt('vektordiagram', 'Vektordiagram'), punkt('modeller', 'Modeller'), punkt('blog', 'Blog'), punkt('om', 'Om'), punkt('soeg', 'Søg'),
+      { navn: 'Slå op', punkter: [
+        punkt('fag', 'Fag', 'Efter semester og eksamensområde'), punkt('formler', 'Formler', 'Med regner og enheder'),
+        punkt('begreber', 'Begreber', 'Ordbog med symboler og enheder'), punkt('stoftabeller', 'Stoftabeller', 'Vand, kølemidler og fugtig luft'),
+      ] },
+      { navn: 'Værktøjer', punkter: [
+        punkt('vektordiagram', 'Vektordiagram', '3-faset belastning, tegnet og regnet'), punkt('modeller', '3D-modeller', 'Komponenter, du kan dreje', ['komponenter']),
+      ] },
     ];
+const opslagPunkter = opslag.flatMap((g) => g.punkter);
+const iOpslag = opslagPunkter.some((p) => p.aktiv);
+const foer = [{ ...punkt('maalinger', en ? 'Benchmarks' : 'Målinger'), fremhaevet: true }, { ...punkt('skills', 'Skills'), fremhaevet: false }];
+const efter = [punkt('projekter', en ? 'Projects' : 'Projekter', '', ['vaerkstedet']), punkt('blog', 'Blog'), punkt('om', en ? 'About' : 'Om')];
 // Appen har fire faner i bunden i stedet for menuen og sidefoden. En side hører til den fane, hvis adresse den
 // starter med; forsiden kun til sig selv. Fanernes egne sider har ingen tilbage-knap.
 const hjem = forside(sprog);
@@ -143,6 +164,9 @@ const topTekst = Astro.props.topTitel ?? (path === hjem ? navn : aktivFane?.labe
     <header class="site-header">
       <a class="brand" href={forside(sprog)}><AtlasMaerke />{navn}</a>
       <div class="header-knapper">
+        <a class="soeg-knap" href={sti(sprog, 'soeg')} aria-label={T.soeg} title={T.soeg} aria-current={erPaa('soeg') ? 'page' : undefined}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+        </a>
         <a class="sprog-knap" href={andet} hreflang={T.sprogLang} lang={T.sprogLang} aria-label={T.sprogLabel} title={T.sprogLabel}>{T.sprogKnap}</a>
         <button class="tema-knap" type="button" aria-label={T.tema} aria-pressed="false" title={T.temaTitel}>
           <svg class="ikon-maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
@@ -153,11 +177,30 @@ const topTekst = Astro.props.topTitel ?? (path === hjem ? navn : aktivFane?.labe
         </button>
       </div>
       <nav id="hovedmenu" aria-label={T.hovedmenu}>
-        {nav.map((item) => (
-          <a href={item.href} class={item.fremhaevet ? 'fremhaevet' : undefined} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
-        ))}
+        {foer.map((p) => <a href={p.href} class={p.fremhaevet ? 'fremhaevet' : undefined} aria-current={p.aktiv ? 'page' : undefined}>{p.label}</a>)}
+        <div class="menu-gruppe">
+          <button type="button" class:list={['menu-gruppe-knap', { aktiv: iOpslag }]} aria-expanded="false" aria-controls="menu-opslag">
+            {T.opslag}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div class="menu-panel" id="menu-opslag">
+            {opslag.map((g, i) => (
+              <div>
+                <p class="lille" id={`menu-opslag-${i}`}>{g.navn}</p>
+                <ul role="list" aria-labelledby={`menu-opslag-${i}`}>
+                  {g.punkter.map((p) => <li><a href={p.href} aria-current={p.aktiv ? 'page' : undefined}>{p.label}<small>{p.tekst}</small></a></li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+        {efter.map((p) => <a href={p.href} aria-current={p.aktiv ? 'page' : undefined}>{p.label}</a>)}
       </nav>
     </header>
+    )}
+    {!APP && iOpslag && !wide && (
+      <nav class="under-menu" aria-label={T.opslag}>
+        <ul role="list">{opslagPunkter.map((p) => <li><a href={p.href} aria-current={p.aktiv ? 'page' : undefined}>{p.label}</a></li>)}</ul>
+      </nav>
     )}
     <main class={wide ? 'wide' : undefined} data-pagefind-body={soegbar ? '' : undefined}>
       <slot />
@@ -200,7 +243,16 @@ const topTekst = Astro.props.topTitel ?? (path === hjem ? navn : aktivFane?.labe
       {WEB && <WebappOffline />}
     </>) : (
     <footer class="site-footer">
-      Claus Holgersen · maskinatlas.dk · <a href={kontakt}>{T.kontakt}</a>{githubOffentlig && <> · <a href={github}>GitHub</a></>}{!APP && <> · <a href={`${sti(sprog, 'om')}#statistik`}>{T.statistik}</a></>}<br />
+      <nav aria-label={T.sidefod}>
+        <ul role="list">
+          <li><a href={kontakt}>{T.kontakt}</a></li>
+          <li><a href={sti(sprog, 'vaerkstedet')}>{T.vaerkstedet}</a></li>
+          <li><a href={sti(sprog, 'app')}>{T.app}</a></li>
+          {githubOffentlig && <li><a href={github}>GitHub</a></li>}
+          <li><a href={`${sti(sprog, 'om')}#statistik`}>{T.statistik}</a></li>
+        </ul>
+      </nav>
+      Claus Holgersen · maskinatlas.dk<br />
       {T.licensFoer} <a href={licensLink} rel="license">CC BY-SA 4.0</a> {T.licensEfter}
     </footer>
     )}
@@ -234,7 +286,36 @@ const topTekst = Astro.props.topTitel ?? (path === hjem ? navn : aktivFane?.labe
         saetMenu(false);
         if (iMenu) menuKnap.focus();
       });
-      matchMedia('(min-width: 640px)').addEventListener('change', function (m) { if (m.matches) saetMenu(false); });
+      matchMedia('(min-width: 860px)').addEventListener('change', function () { saetMenu(false); saetGruppe(false); });
+      // Undermenuen Opslagsværk: åbnes med et klik, og lukkes med Escape, et klik ved siden af, eller når fokus går videre.
+      // På smalle skærme står dens punkter altid åbne i menuen, og knappen er skjult (se site.css).
+      var gruppe = document.querySelector('.menu-gruppe');
+      var gruppeKnap = gruppe.querySelector('.menu-gruppe-knap');
+      function saetGruppe(aaben) {
+        gruppe.classList.toggle('aaben', aaben);
+        gruppeKnap.setAttribute('aria-expanded', String(aaben));
+      }
+      gruppeKnap.addEventListener('click', function () { saetGruppe(!gruppe.classList.contains('aaben')); });
+      document.addEventListener('click', function (e) { if (!gruppe.contains(e.target)) saetGruppe(false); });
+      gruppe.addEventListener('focusout', function (e) { if (e.relatedTarget && !gruppe.contains(e.relatedTarget)) saetGruppe(false); });
+      gruppe.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || !gruppe.classList.contains('aaben')) return;
+        saetGruppe(false);
+        gruppeKnap.focus();
+      });
+      // Bjælken i opslagsværket kan rulles på en telefon: vis det punkt, man står på.
+      var her = document.querySelector('.under-menu [aria-current]');
+      if (her) { var bane = her.closest('ul'); bane.scrollLeft = her.offsetLeft - (bane.clientWidth - her.offsetWidth) / 2; }
+      // Et link til noget i en lukket fold (Fold.astro) åbner folden først.
+      function aabnFold() {
+        var id = location.hash.slice(1);
+        try { id = decodeURIComponent(id); } catch (e) {}
+        var maal = id && document.getElementById(id);
+        var fold = maal && maal.closest('details.fold');
+        if (fold && !fold.open) { fold.open = true; maal.scrollIntoView(); }
+      }
+      aabnFold();
+      addEventListener('hashchange', aabnFold);
     </script>}
   </body>
 </html>

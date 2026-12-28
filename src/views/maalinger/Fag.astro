@@ -1,0 +1,14 @@
+---
+// Vælger siden til ét fags måling ud fra id'et i MAALINGER (src/data/maalinger.ts). Et id uden side stopper typetjekket.
+import type { MaalingId } from '../../data/maalinger';
+import type { Sprog } from '../../i18n/sprog';
+import Elektroteknik from './Elektroteknik.astro';
+import Energiforsyning from './Energiforsyning.astro';
+import ElInstallationer from './ElInstallationer.astro';
+
+interface Props { sprog: Sprog; id: MaalingId }
+const { sprog, id } = Astro.props;
+const sider: Record<MaalingId, typeof Elektroteknik> = { elektroteknik: Elektroteknik, energiforsyning: Energiforsyning, elinstallationer: ElInstallationer };
+const Side = sider[id];
+---
+<Side sprog={sprog} />

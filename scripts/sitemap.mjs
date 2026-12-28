@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 const SITE = 'https://maskinatlas.dk';
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const UDEN = ['pagefind', '_astro', 'soeg', 'en/search'];
+// Sider, der kun sender videre (public/_redirects); siderne under dem skal med.
+const SENDER_VIDERE = ['komponenter', 'en/components'];
 
 // Astro laver kun 404.html af src/pages/404.astro; den engelske (src/pages/en/404.astro) bliver til en/404/index.html.
 // Cloudflare sender den nærmeste 404.html (not_found_handling i wrangler.jsonc), så den skal ligge som en/404.html.
@@ -23,7 +25,7 @@ async function sider(mappe) {
       ud.push(...(await sider(sti)));
     } else if (e.name === 'index.html') {
       const rel = relative(DIST, mappe).split(sep).join('/');
-      ud.push(rel ? `/${rel}/` : '/');
+      if (!SENDER_VIDERE.includes(rel)) ud.push(rel ? `/${rel}/` : '/');
     }
   }
   return ud;

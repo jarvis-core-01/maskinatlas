@@ -20,6 +20,10 @@
   // godkendte adresse i hemmeligheden KONTAKT_TIL; den står ikke her, fordi repoet er offentligt.
   "send_email": [{ "name": "KONTAKT_MAIL" }],
   // Højst 3 beskeder i minuttet fra samme IP-adresse. namespace_id skal bare være unik i Cloudflare-kontoen.
-  "ratelimits": [{ "name": "KONTAKT_GRAENSE", "namespace_id": "5201", "simple": { "limit": 3, "period": 60 } }]
+  "ratelimits": [{ "name": "KONTAKT_GRAENSE", "namespace_id": "5201", "simple": { "limit": 3, "period": 60 } }],
+  // Forhåndsvisninger af grene og pull requests (npx wrangler preview i Cloudflares byg). Blokken skal være der, ellers
+  // fejler bygget på alle grene undtagen main. Den er tom med vilje: en forhåndsvisning får ikke KV-lageret, mailen eller
+  // hemmelighederne, så den kan hverken ændre token-tallene eller sende beskeder til Claus. Udgivelsen fra main bruger den ikke.
+  "previews": {}
   // Hemmelighederne TOKENS_SECRET (scripts/setup-token-secret.ps1) og KONTAKT_TIL sættes i Cloudflare, ikke her.
 }

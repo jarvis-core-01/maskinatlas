@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Soegefelt from '../components/Soegefelt.astro';
 import TilDinAi from '../components/TilDinAi.astro';
 import { APP } from '../data/app';
 import { data } from '../i18n/data';
@@ -21,38 +22,20 @@ const antal = (id: string) => d.formler.filter((f) => f.o === id).length;
 >
   <p class="label">{en ? 'Formula collection' : 'Formelsamling'}</p>
   <h1>{en ? 'Formulas' : 'Formler'}</h1>
-  {APP ? null : en ? (
+  {!APP && (
     <>
-      <p class="lead">
-        {d.formler.length} formulas from my own formula collection, divided into areas. Each formula has an explanation,
-        units, examples and a calculator that can find the variable you are missing.
-      </p>
-      <p>
-        How they are checked: before the site is built, every formula is calculated with its example values, and every
-        variable is solved for backwards. If that does not give the example values again, the build stops and nothing
-        is published. The units are checked too, and a formula whose units do not add up in SI is flagged for a manual
-        check. That catches calculation errors and most unit errors, but not a formula that adds up and is still the
-        wrong one for the task.
-      </p>
-      <TilDinAi hvad="formulas" fil="src/data/studie/formler.json" url="/en/data/formulas.json">
-        If it is to check a calculation, use the skill <a href={sti(sprog, 'skills')}>Formula check</a>.
-      </TilDinAi>
-    </>
-  ) : (
-    <>
-      <p class="lead">
-        {d.formler.length} formler fra min egen formelsamling, delt op i områder. Hver formel har forklaring, enheder,
-        eksempler og en regner, der kan finde den variabel, du mangler.
-      </p>
-      <p>
-        Sådan er de tjekket: Før siden bygges, regnes hver formel igennem med sine eksempeltal, og hver variabel findes
-        baglæns. Giver det ikke eksempeltallene igen, stopper bygget, og intet bliver udgivet. Enhederne kontrolleres
-        også, og en formel, hvor de ikke går op i SI, bliver markeret til et tjek i hånden. Det fanger regnefejl og de
-        fleste enhedsfejl, men ikke en formel, der går op og alligevel er den forkerte til opgaven.
-      </p>
-      <TilDinAi hvad="formlerne" fil="src/data/studie/formler.json">
-        Skal den tjekke en beregning, så brug skill'en <a href={sti(sprog, 'skills')}>Formeltjek</a>.
-      </TilDinAi>
+      {en ? (
+        <p class="lead">
+          {d.formler.length} formulas from my own formula collection, divided into areas. Each formula has an explanation,
+          units, examples and a calculator that can find the variable you are missing.
+        </p>
+      ) : (
+        <p class="lead">
+          {d.formler.length} formler fra min egen formelsamling, delt op i områder. Hver formel har forklaring, enheder,
+          eksempler og en regner, der kan finde den variabel, du mangler.
+        </p>
+      )}
+      <Soegefelt sprog={sprog} navn={en ? 'Find a formula' : 'Find en formel'} placeholder={en ? 'E.g. NPSH, heat transfer or slip' : 'Fx NPSH, varmetransmission eller slip'} />
     </>
   )}
   {grupper.map((g) => (
@@ -78,4 +61,32 @@ const antal = (id: string) => d.formler.filter((f) => f.o === id).length;
       </li>
     ))}
   </ul>
+  {!APP && (en ? (
+    <>
+      <h2 class="label">How the formulas are checked</h2>
+      <p>
+        Before the site is built, every formula is calculated with its example values, and every
+        variable is solved for backwards. If that does not give the example values again, the build stops and nothing
+        is published. The units are checked too, and a formula whose units do not add up in SI is flagged for a manual
+        check. That catches calculation errors and most unit errors, but not a formula that adds up and is still the
+        wrong one for the task.
+      </p>
+      <TilDinAi hvad="formulas" fil="src/data/studie/formler.json" url="/en/data/formulas.json">
+        If it is to check a calculation, use the skill <a href={sti(sprog, 'skills')}>Formula check</a>.
+      </TilDinAi>
+    </>
+  ) : (
+    <>
+      <h2 class="label">Sådan er formlerne tjekket</h2>
+      <p>
+        Før siden bygges, regnes hver formel igennem med sine eksempeltal, og hver variabel findes
+        baglæns. Giver det ikke eksempeltallene igen, stopper bygget, og intet bliver udgivet. Enhederne kontrolleres
+        også, og en formel, hvor de ikke går op i SI, bliver markeret til et tjek i hånden. Det fanger regnefejl og de
+        fleste enhedsfejl, men ikke en formel, der går op og alligevel er den forkerte til opgaven.
+      </p>
+      <TilDinAi hvad="formlerne" fil="src/data/studie/formler.json">
+        Skal den tjekke en beregning, så brug skill'en <a href={sti(sprog, 'skills')}>Formeltjek</a>.
+      </TilDinAi>
+    </>
+  ))}
 </Base>

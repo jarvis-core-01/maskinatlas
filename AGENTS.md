@@ -15,7 +15,12 @@ stoftabeller og 3D-skitser fra maskinmesterstudiet, bygget med Astro. Indholdet 
   i `src/komponenter/en/<id>.json`, blogindlæg og noter i `src/content/en/`, punkter på Værkstedet i deres `en`-felt,
   og sidernes egne tekster i `src/views/`. Britisk engelsk og decimalpunktum; ret dansk og engelsk samtidig.
 - Målinger (`src/data/maalinger.ts`): kun vores egne tal og fund. Lærernes opgaver og løsninger, kurver og
-  katalogsider kommer aldrig i repoet, heller ikke som citat.
+  katalogsider kommer aldrig i repoet, heller ikke som citat. Et nyt fag får en post i `MAALINGER` og sin egen side i
+  `src/views/maalinger/`; overblikket på `/maalinger/` og forsiden viser kun tallene og det vigtigste forbehold.
+- Projekter (`src/data/projekter.ts`): kun det, der er færdigt og i brug. Siden er offentlig, så skriv aldrig adresser,
+  maskinnavne, helbred, økonomi eller andet fra de private repoer. Kender du ikke et projekt, så spørg i stedet for at gætte.
+- Menuen (`src/layouts/Base.astro`) skal blive ved med at være kort: nye opslag og værktøjer kommer i undermenuen
+  Opslagsværk. Sider med meget tekst får det vigtigste øverst og resten i `Fold.astro`.
 - Komponentmodeller: følg [skills/komponentmodel/SKILL.md](skills/komponentmodel/SKILL.md). De er skitser: skriv aldrig,
   at de er "tegnet efter producentens datablad".
 - Nye eller rettede formler og begreber: følg [skills/ny-formel/SKILL.md](skills/ny-formel/SKILL.md) og

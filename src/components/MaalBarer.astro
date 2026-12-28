@@ -1,0 +1,17 @@
+---
+// Andelen af rigtige svar som vandrette barer fra 0 til 100 %, én pr. model. Tallet står altid ved baren, så grafen er
+// almindelig HTML uden JavaScript, og farven bærer ingen betydning alene. Bruges på /maalinger/ og forsiden.
+import type { Maaling } from '../data/maalinger';
+import { visTal, type Sprog } from '../i18n/sprog';
+interface Props { raekker: Maaling['raekker']; sprog: Sprog }
+const { raekker, sprog } = Astro.props;
+---
+<ul class="barer" role="list">
+  {raekker.map((r) => (
+    <li>
+      <span class="bar-navn">{r.navn.replace('Claude ', '')}</span>
+      <span class="bar-spor" aria-hidden="true"><span class="bar-soejle" style={`width:${r.procent}%`}></span></span>
+      <span class="bar-tal">{visTal(sprog, r.procent)}&nbsp;%</span>
+    </li>
+  ))}
+</ul>

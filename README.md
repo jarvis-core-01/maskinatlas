@@ -44,11 +44,12 @@ npm run preview    # viser det byggede site
 
 | Hvad | Hvor | URL |
 |---|---|---|
-| Målinger: hvad AI kan og ikke kan, fag for fag (kun vores egne tal og fund, aldrig lærernes opgaver) | `src/data/maalinger.ts`, `src/views/Maalinger.astro` | `/maalinger/` |
+| Målinger: hvad AI kan og ikke kan, fag for fag (kun vores egne tal og fund, aldrig lærernes opgaver) | `src/data/maalinger.ts` (tal og listen over fag), `src/views/Maalinger.astro` (overblik), `src/views/maalinger/*.astro` (ét fag pr. fil) | `/maalinger/`, `/maalinger/<fag>/` |
+| Projekter: det, der er færdigt og i brug (et projekt med `kladde: true` vises ikke) | `src/data/projekter.ts`, billeder i `public/img/projekter/<id>.webp` | `/projekter/` |
 | Blogindlæg (markdown, KaTeX med `$…$`) | `src/content/blog/*.md` | `/blog/<fil>/` |
 | Værkstedet: det, der er planlagt, i gang og sat i drift | `src/data/vaerkstedet.ts` | `/vaerkstedet/` |
 | Formelsamlinger (markdown, KaTeX) | `src/content/formler/*.md` | `/formler/<fil>/` |
-| Komponentmodeller (three.js, skitser efter datablad, lavet med skill'en `komponentmodel`) | `src/komponenter/<navn>.ts` + en linje i `src/komponenter/index.ts` | `/komponenter/<navn>/` |
+| Komponentmodeller (three.js, skitser efter datablad, lavet med skill'en `komponentmodel`) | `src/komponenter/<navn>.ts` + en linje i `src/komponenter/index.ts` | `/modeller/` (oversigt), `/komponenter/<navn>/` |
 | Fag (TM og Elektroteknik) med eksamensområder | `src/data/fag.ts` | `/fag/<fag>/` |
 | Formler med regner (fra Formelsamlingen) | `src/data/studie/formler.json` | `/formler/<område>/` |
 | Begrebsordbog | `src/data/studie/begreber.json` | `/begreber/` |
@@ -79,12 +80,14 @@ formel-, begreb- og stof-id'er; et ukendt id stopper bygget. Et område uden ind
 `Base.astro` kommer med; søgesiden selv (`/soeg/`) gør ikke. Søgningen virker derfor kun i det byggede site, ikke i
 `npm run dev`. `pagefind.yml` holder formlernes LaTeX-kode og mærker som "Bruges ofte" ude af indekset.
 
-## Forside og token-tæller
+## Menu, forside og token-tæller
 
-Forsiden er `src/pages/index.astro`. CV-oplysningerne fra LinkedIn står i `src/data/profil.ts`, billedet i
+Menuen står i `src/layouts/Base.astro`. Den er kort med vilje: det, man slår op i og regner med (fag, formler, begreber,
+stoftabeller, vektordiagram og 3D-modeller), ligger i undermenuen Opslagsværk og i bjælken øverst på de sider. Forsiden
+(`src/views/Forside.astro`) har ét kort afsnit pr. punkt i menuen. CV-oplysningerne fra LinkedIn står i `src/data/profil.ts`, billedet i
 `public/img/claus.webp`.
 
-Token-tælleren (`src/components/TokenTaeller.astro`) henter tal fra `/api/tokens`, som `worker/index.ts`
+Token-tælleren (`src/components/TokenTaeller.astro`) står nederst på `/projekter/` og henter tal fra `/api/tokens`, som `worker/index.ts`
 svarer på ud fra KV-lageret `maskinjournalen-tokens`. Tallene kommer fra Claude Codes lokale transcripts
 på de maskiner, der kører `scripts/report-tokens.mjs`. Hver maskine indberetter sine egne totaler, og
 workeren lægger dem sammen.
