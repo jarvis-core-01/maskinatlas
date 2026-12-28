@@ -43,7 +43,7 @@
   "labels": {
     "tm_rotor": { "navn": "Rotor", "def": "A rotor with inclined blades that turns on cemented carbide journal bearings. A steeper angle gives more revolutions, but a larger axial thrust." },
     "tm_ophaeng": { "navn": "Hanger", "def": "The hanger blades hold the shaft in the middle of the pipe and straighten the flow, so it runs parallel to the axis onto the rotor." },
-    "tm_kegle_op": { "navn": "Upstream cone", "def": "The cone guides the liquid out towards the blades. The liquid runs faster here, so the pressure is slightly lower than behind the rotor, and that draws the rotor forward. The cone is slightly smaller than the hub of the rotor, so a little of the flow strikes the hub and holds it back." },
+    "tm_kegle_op": { "navn": "Upstream cone", "def": "The cone guides the liquid out towards the blades. The liquid runs faster here, so the pressure is slightly lower than behind the rotor, and that draws the rotor forward. The hub of the rotor sticks out a little beyond the cone, so some of the flow strikes it and holds the rotor back." },
     "tm_kegle_ned": { "navn": "Downstream cone", "def": "The cone after the rotor. It lets the flow close up smoothly again behind the hub, so there is less swirl and pressure loss." },
     "tm_pickoff": { "navn": "Pickoffs", "def": "Two pickoff coils in the mounting pad above the blade tips. Each blade that passes changes the magnetic field and gives a voltage pulse." },
     "tm_hus": { "navn": "Meter body", "def": "The body is a pipe with flanges. The internals sit in it as one assembly, carried by the hangers at both ends." },

@@ -72,7 +72,7 @@ export const turbinemaaler: Komponent = {
   labels: [
     { id: 'tm_rotor', lag: 'dele', gruppe: 'Indmad', navn: 'Rotor', def: 'En rotor med skrå vinger, der drejer på glidelejer af hårdmetal. En stejlere vinkel giver flere omdrejninger, men et større aksialt tryk.' },
     { id: 'tm_ophaeng', lag: 'dele', gruppe: 'Indmad', navn: 'Ophæng', def: 'Ophængsvingerne holder akslen midt i røret og retter strømmen ud, så den løber parallelt med aksen ind på rotoren.' },
-    { id: 'tm_kegle_op', lag: 'dele', gruppe: 'Indmad', navn: 'Opstrøms kegle', def: 'Keglen leder væsken ud mod vingerne. Her løber væsken hurtigere, så trykket er lidt lavere end bag rotoren, og det trækker rotoren frem. Keglen er en anelse mindre end rotorens nav, så lidt af strømmen rammer navet og holder igen.' },
+    { id: 'tm_kegle_op', lag: 'dele', gruppe: 'Indmad', navn: 'Opstrøms kegle', def: 'Keglen leder væsken ud mod vingerne. Her løber væsken hurtigere, så trykket er lidt lavere end bag rotoren, og det trækker rotoren frem. Rotorens nav rager en anelse ud over keglen, så lidt af strømmen rammer det og holder igen.' },
     { id: 'tm_kegle_ned', lag: 'dele', gruppe: 'Indmad', navn: 'Nedstrøms kegle', def: 'Keglen efter rotoren. Den lader strømmen samle sig roligt igen bag navet, så der er mindre hvirvel og tryktab.' },
     { id: 'tm_pickoff', lag: 'dele', gruppe: 'Hus og elektronik', navn: 'Pickoffs', def: 'To pickoff-spoler i montagepladen over vingespidserne. Hver vinge, der passerer, ændrer magnetfeltet og giver en spændingspuls.' },
     { id: 'tm_hus', lag: 'dele', gruppe: 'Hus og elektronik', navn: 'Målerhus', def: 'Huset er et rør med flanger. Indmaden sidder i det som en samlet enhed, der bæres af ophængene i begge ender.' },
