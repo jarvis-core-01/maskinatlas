@@ -49,7 +49,7 @@ npm run preview    # viser det byggede site
 | Blogindlæg (markdown, KaTeX med `$…$`) | `src/content/blog/*.md` | `/blog/<fil>/` |
 | Værkstedet: det, der er planlagt, i gang og sat i drift | `src/data/vaerkstedet.ts` | `/vaerkstedet/` |
 | Formelsamlinger (markdown, KaTeX) | `src/content/formler/*.md` | `/formler/<fil>/` |
-| Komponentmodeller (three.js, skitser efter datablad, lavet med skill'en `komponentmodel`) | `src/komponenter/<navn>.ts` + en linje i `src/komponenter/index.ts` | `/modeller/` (oversigt), `/komponenter/<navn>/` |
+| Komponentmodeller (three.js, skitser efter datablad, lavet med skill'en `komponentmodel`) | `src/komponenter/<navn>.ts` + en linje i `src/komponenter/index.ts` + et billede (`node scripts/komponent-billeder.mjs`) | `/modeller/` (oversigt), `/komponenter/<navn>/` |
 | Fag (TM og Elektroteknik) med eksamensområder | `src/data/fag.ts` | `/fag/<fag>/` |
 | Formler med regner (fra Formelsamlingen) | `src/data/studie/formler.json` | `/formler/<område>/` |
 | Begrebsordbog | `src/data/studie/begreber.json` | `/begreber/` |
