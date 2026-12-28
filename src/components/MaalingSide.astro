@@ -14,12 +14,12 @@ const m = MAALINGER.find((x) => x.id === id)!;
 const andre = MAALINGER.filter((x) => x.id !== id);
 const har = (slot: string) => Astro.slots.has(slot);
 const T = en
-  ? { oversigt: 'Benchmarks', kan: 'What the AI can do', farlig: 'Where it is dangerous', kanIkke: 'What it cannot do', raad: 'Our advice, based on the errors',
-      mere: 'More findings', forbehold: 'Caveats', andre: 'Other benchmarks', alle: 'All benchmarks, and how we measure →', paaSiden: 'On this page',
+  ? { oversigt: 'Benchmarks', kan: 'What the AI can do', farlig: 'Where it is dangerous', kanIkke: 'What it cannot do', raad: 'My advice, based on the errors',
+      mere: 'More findings', forbehold: 'Caveats', andre: 'Other benchmarks', alle: 'All benchmarks, and how I measure →', paaSiden: 'On this page',
       kort: { kan: 'Can do', farlig: 'Dangerous', kanIkke: 'Cannot do', raad: 'Advice', mere: 'More findings', forbehold: 'Caveats' },
       beskrivelse: `What AI can and cannot do in ${m.navn.en}, and where it is dangerous: ${m.opgaver} tasks, graded answer by answer.` }
-  : { oversigt: 'Målinger', kan: "Det kan AI'en", farlig: 'Her er den farlig', kanIkke: 'Det kan den ikke', raad: 'Vores råd ud fra fejlene',
-      mere: 'Flere fund', forbehold: 'Forbehold', andre: 'Andre målinger', alle: 'Alle målinger, og hvordan vi måler →', paaSiden: 'På siden',
+  : { oversigt: 'Målinger', kan: "Det kan AI'en", farlig: 'Her er den farlig', kanIkke: 'Det kan den ikke', raad: 'Mit råd ud fra fejlene',
+      mere: 'Flere fund', forbehold: 'Forbehold', andre: 'Andre målinger', alle: 'Alle målinger, og hvordan jeg måler →', paaSiden: 'På siden',
       kort: { kan: 'Kan', farlig: 'Farlig', kanIkke: 'Kan ikke', raad: 'Råd', mere: 'Flere fund', forbehold: 'Forbehold' },
       beskrivelse: `Hvad AI kan og ikke kan i ${m.navn.da}, og hvor den er farlig: ${m.opgaver} opgaver, bedømt svar for svar.` };
 const punkter = [

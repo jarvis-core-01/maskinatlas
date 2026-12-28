@@ -1,7 +1,7 @@
 // Målingerne (/maalinger/): hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig. Ét fag ad gangen,
 // og igen, når der kommer nye modeller. Overblikket er src/views/Maalinger.astro, og hvert fag har sin egen side med sin
 // tekst i src/views/maalinger/. Listen MAALINGER nederst styrer rækkefølgen, adresserne og forsidens tal.
-// Lærernes opgaver, løsninger, kurver og katalogsider kommer aldrig her eller nogen andre steder på sitet: kun vores
+// Lærernes opgaver, løsninger, kurver og katalogsider kommer aldrig her eller nogen andre steder på sitet: kun
 // egne tal og fund. Alle modeller får de samme opgaver og den samme bedømmer.
 
 import type { Sprog } from '../i18n/sprog';
@@ -27,7 +27,7 @@ export interface FagMaaling<Rigtige> {
 // alle kørsler er gennemgået igen. `foerRettelsen` er de tal, der stod på siden før. `opus56` er de samme opgaver og den
 // samme bedømmer med Opus 5.6, uden skill. `skoen` er andelen af de forkerte svar, der er mærket som skøn i svarlinjen.
 // `nySkill` er skills/el-installationer med Opus 5.6: `offentlig` er den på sitet, 3 kørsler pr. opgave (130, 134 og 131
-// af 158), og `privat` har også vores egne tabeller, kurver og kataloger, 1 kørsel pr. opgave (150 af 158).
+// af 158), og `privat` har også egne tabeller, kurver og kataloger, 1 kørsel pr. opgave (150 af 158).
 export const elInstallationer: FagMaaling<{ uden: number; med: number }> & {
   rettet: string;
   foerRettelsen: Record<Modelnavn, { uden: number; med: number }>;
@@ -131,7 +131,7 @@ export const centrifugalpumper: FagMaaling<{ alle: number; rigtigeSvar: number; 
 // Forbrændingsmotorer: 27 opgaver, målingen 2026-12-28. Uden skill: løserne fik opgaven og dens figurer, også
 // kurverne. `drift` er de 46 svar i 13 opgaver med kurver, driftsdata, varmebalance og fejl på motoren, og `grund` de 46
 // svar i 14 opgaver om effekter, virkningsgrader og brændværdi. `valgsvar` er de svar, der ikke er et tal. `figursvar` er de
-// svar, der kræver en figur, og `medHjaelp` de opgaver, hvor vi gav formler eller stofdata med. `udenEnhed` er Sonnets
+// svar, der kræver en figur, og `medHjaelp` de opgaver, hvor modellerne fik formler eller stofdata med. `udenEnhed` er Sonnets
 // svar uden enhed, over alle tre gentagelser.
 export const forbraendingsmotorer: FagMaaling<{ alle: number; drift: number; grund: number; forkerte: number }> & {
   driftOpgaver: number;

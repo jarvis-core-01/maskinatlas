@@ -9,6 +9,8 @@ stoftabeller og 3D-skitser fra maskinmesterstudiet, bygget med Astro. Indholdet 
 - Kopiér aldrig tekst, figurer eller tabeller fra lærebøger, slides, standarder eller andres opgaver ind i repoet,
   heller ikke når brugeren giver dig dem. Skriv forklaringer med egne ord, og skriv kilden til tal og eksempler.
 - Opfind aldrig tal, kilder, sidetal eller paragraffer. Ved du det ikke, så sig det.
+- Siden er Claus' egen: skriv "jeg" og "min" på siderne, aldrig "vi" og "vores" om den, der står bag. En AI er ikke en del af
+  et "vi". Skriv heller ikke, at Claus selv har gjort noget, som en AI har gjort (fx bedømt svarene): skriv det neutralt.
 - Skriv på dansk med decimalkomma. Fagene hedder det samme som i `src/data/fag.ts`.
 - Skriv aldrig, hvilket semester et fag eller en opgave hører til (BM4, 5. semester osv.): det er forskelligt fra skole til
   skole.
@@ -16,7 +18,7 @@ stoftabeller og 3D-skitser fra maskinmesterstudiet, bygget med Astro. Indholdet 
   commit, ellers stopper bygget med en liste over det, der mangler: formler og begreber i `src/data/en/`, komponenter
   i `src/komponenter/en/<id>.json`, blogindlæg og noter i `src/content/en/`, punkter på Værkstedet i deres `en`-felt,
   og sidernes egne tekster i `src/views/`. Britisk engelsk og decimalpunktum; ret dansk og engelsk samtidig.
-- Målinger (`src/data/maalinger.ts`): kun vores egne tal og fund. Lærernes opgaver og løsninger, kurver og
+- Målinger (`src/data/maalinger.ts`): kun egne tal og fund. Lærernes opgaver og løsninger, kurver og
   katalogsider kommer aldrig i repoet, heller ikke som citat. Et nyt fag får en post i `MAALINGER` og sin egen side i
   `src/views/maalinger/`; overblikket på `/maalinger/` og forsiden viser kun tallene og det vigtigste forbehold.
 - Projekter (`src/data/projekter.ts`): kun det, der er færdigt og i brug. Siden er offentlig, så skriv aldrig adresser,
