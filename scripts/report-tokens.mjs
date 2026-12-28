@@ -9,9 +9,10 @@
 //
 //   node scripts/report-tokens.mjs           indberet
 //   node scripts/report-tokens.mjs --dry-run vis tallene uden at sende dem
-import { readdirSync, readFileSync, writeFileSync, renameSync, mkdirSync, existsSync, statSync } from 'node:fs';
+import { createReadStream, readdirSync, readFileSync, writeFileSync, renameSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir, hostname } from 'node:os';
+import { createInterface } from 'node:readline';
 
 const URL_API = process.env.MASKINJOURNALEN_API ?? 'https://maskinatlas.dk/api/tokens';
 const mappe = join(homedir(), '.maskinjournalen');
@@ -19,7 +20,7 @@ const ledgerSti = join(mappe, 'ledger.json');
 const hemmelighedSti = join(mappe, 'secret.txt');
 const dryRun = process.argv.includes('--dry-run');
 
-mkdirSync(mappe, { recursive: true });
+if (!dryRun) mkdirSync(mappe, { recursive: true });
 const ledger = existsSync(ledgerSti)
   ? JSON.parse(readFileSync(ledgerSti, 'utf8'))
   : { since: null, messages: {} };
@@ -36,9 +37,11 @@ const gaa = (d) => {
 };
 if (existsSync(rod)) gaa(rod);
 
+// Linje for linje: et transcript kan fylde over 512 MB, og så stor en fil kan Node
+// ikke læse som én tekst. Så stoppede hele indberetningen med ERR_STRING_TOO_LONG.
 let nye = 0;
 for (const f of filer) {
-  for (const linje of readFileSync(f, 'utf8').split('\n')) {
+  for await (const linje of createInterface({ input: createReadStream(f, 'utf8'), crlfDelay: Infinity })) {
     if (!linje.includes('"usage"')) continue;
     let o;
     try { o = JSON.parse(linje); } catch { continue; }
