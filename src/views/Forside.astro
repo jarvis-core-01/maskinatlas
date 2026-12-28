@@ -4,10 +4,12 @@
 // der ved, hvad de leder efter. Så ét kort afsnit pr. punkt i menuen, i samme rækkefølge (Base.astro): målingernes tal,
 // skillene efter opgave, opslagsværket, projekterne, bloggen og hvem der står bag. Forsiden viser vej; alt, der skal
 // forklares, står på afsnittets egen side (Claus 2026-12-28: mere overskueligt). Appen har sin egen (AppForside.astro).
+// Nederst står tælleren over Claude-tokens, så man kan se, hvor meget arbejde der ligger i siden (Claus 2026-12-28).
 import Base from '../layouts/Base.astro';
 import MaalBarer from '../components/MaalBarer.astro';
 import SkillGrupper from '../components/SkillGrupper.astro';
 import Soegefelt from '../components/Soegefelt.astro';
+import TokenTaeller from '../components/TokenTaeller.astro';
 import { MAALINGER } from '../data/maalinger';
 import { github, githubOffentlig, licens, licensEn } from '../data/profil';
 import { skills } from '../data/skills';
@@ -154,4 +156,6 @@ const om = sti(sprog, 'om');
       </p>
     </div>
   </div>
+
+  <TokenTaeller />
 </Base>

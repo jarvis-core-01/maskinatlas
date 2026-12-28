@@ -87,7 +87,7 @@ stoftabeller, vektordiagram og 3D-modeller), ligger i undermenuen Opslagsværk o
 (`src/views/Forside.astro`) har ét kort afsnit pr. punkt i menuen. CV-oplysningerne fra LinkedIn står i `src/data/profil.ts`, billedet i
 `public/img/claus.webp`.
 
-Token-tælleren (`src/components/TokenTaeller.astro`) står nederst på `/projekter/` og henter tal fra `/api/tokens`, som `worker/index.ts`
+Token-tælleren (`src/components/TokenTaeller.astro`) står nederst på forsiden og på `/projekter/` og henter tal fra `/api/tokens`, som `worker/index.ts`
 svarer på ud fra KV-lageret `maskinjournalen-tokens`. Tallene kommer fra Claude Codes lokale transcripts
 på de maskiner, der kører `scripts/report-tokens.mjs`. Hver maskine indberetter sine egne totaler, og
 workeren lægger dem sammen.
@@ -100,8 +100,9 @@ powershell -ExecutionPolicy Bypass -File scripts\setup-token-secret.ps1   # hemm
 powershell -ExecutionPolicy Bypass -File scripts\install-token-task.ps1   # kør hver dag kl. 22
 ```
 
-På en ekstra maskine: kopiér `%USERPROFILE%\.maskinjournalen\secret.txt` derover, og kør kun
-`install-token-task.ps1`. `node scripts/report-tokens.mjs --dry-run` viser tallene uden at sende dem.
+På en ekstra maskine: kør `setup-token-secret.ps1 -Ekstra` og derefter `install-token-task.ps1`. Så får den sin egen
+kode (`TOKENS_SECRET_2`), og den første maskines kode bliver stående. Er der allerede to, så kopiér `secret.txt` fra en
+af dem og kør kun `install-token-task.ps1`. `node scripts/report-tokens.mjs --dry-run` viser tallene uden at sende dem.
 Transcripts slettes efter ca. 30 dage, så scriptet gemmer hver besked i `%USERPROFILE%\.maskinjournalen\ledger.json`.
 
 Lokalt med API: `npm run build`, derefter `npx wrangler dev --var TOKENS_SECRET:<testværdi>`.
