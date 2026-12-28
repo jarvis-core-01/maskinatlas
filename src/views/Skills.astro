@@ -10,6 +10,7 @@ import SkillBrug from '../components/SkillBrug.astro';
 import SkillGrupper from '../components/SkillGrupper.astro';
 import SkillKanIkke from '../components/SkillKanIkke.astro';
 import SkillKort from '../components/SkillKort.astro';
+import Udvalgt from '../components/Udvalgt.astro';
 import { GRUPPER, skillsFor } from '../data/skills';
 import { github, githubOffentlig, licens, licensEn } from '../data/profil';
 import { sti, type Sprog } from '../i18n/sprog';
@@ -44,6 +45,7 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
         them in the <a href={sti(sprog, 'maalinger')}>benchmarks</a>.
       </p>
     </div>
+    <Udvalgt sprog={sprog} />
     <SkillGrupper />
 
     {grupper.map((g) => (
@@ -177,6 +179,7 @@ const vagter = skills.filter((s) => s.slags === 'vagt');
         du se i <a href={sti(sprog, 'maalinger')}>målingerne</a>.
       </p>
     </div>
+    <Udvalgt sprog={sprog} />
     <SkillGrupper />
 
     {grupper.map((g) => (

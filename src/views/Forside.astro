@@ -1,7 +1,7 @@
 ---
 // Forsiden: overskriften først ("Hvad kan AI for maskinmestre? Målt på opgaver fra faget", Claus 2026-12-18: løbende
 // målinger af, hvad AI kan i forhold til maskinmesteruddannelsen, og hvor faldgruberne ligger) og et søgefelt til dem,
-// der ved, hvad de leder efter. Så ét kort afsnit pr. punkt i menuen, i samme rækkefølge (Base.astro): målingernes tal,
+// der ved, hvad de leder efter. Lige under står det nyeste store arbejde (Udvalgt.astro). Så ét kort afsnit pr. punkt i menuen, i samme rækkefølge (Base.astro): målingernes tal,
 // skillene efter opgave, opslagsværket, projekterne, bloggen og hvem der står bag. Forsiden viser vej; alt, der skal
 // forklares, står på afsnittets egen side (Claus 2026-12-28: mere overskueligt). Appen har sin egen (AppForside.astro).
 // Nederst står tælleren over Claude-tokens, så man kan se, hvor meget arbejde der ligger i siden (Claus 2026-12-28).
@@ -10,6 +10,7 @@ import MaalBarer from '../components/MaalBarer.astro';
 import SkillGrupper from '../components/SkillGrupper.astro';
 import Soegefelt from '../components/Soegefelt.astro';
 import TokenTaeller from '../components/TokenTaeller.astro';
+import Udvalgt from '../components/Udvalgt.astro';
 import { MAALINGER } from '../data/maalinger';
 import { github, githubOffentlig, licens, licensEn } from '../data/profil';
 import { skills } from '../data/skills';
@@ -72,6 +73,8 @@ const om = sti(sprog, 'om');
       <Soegefelt sprog={sprog} navn={en ? 'Search the whole site' : 'Søg på hele siden'} placeholder={en ? 'E.g. superheat, slip or cavitation' : 'Fx overhedning, slip eller kavitation'} />
     </div>
   </section>
+
+  <Udvalgt sprog={sprog} />
 
   <h2 class="label">{en ? 'Benchmarks: the share of correct answers' : 'Målinger: andelen af rigtige svar'}</h2>
   <ul class="cards maal-liste" role="list">

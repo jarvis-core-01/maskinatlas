@@ -8,6 +8,7 @@
 import Base from '../layouts/Base.astro';
 import MaalBarer from '../components/MaalBarer.astro';
 import { MAALINGER, elektroteknik as et, elInstallationer as el, energiforsyning as ef } from '../data/maalinger';
+import Udvalgt from '../components/Udvalgt.astro';
 import { skillsFor } from '../data/skills';
 import { datoLang, sti, type Sprog } from '../i18n/sprog';
 
@@ -37,6 +38,8 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
       ? 'We measure what AI can and cannot do in the subjects of the marine engineering programme, and where it is dangerous. One subject at a time, and again when new models arrive. Where the AI falls short, we try a skill and measure again, with and without it.'
       : "Vi måler, hvad AI kan og ikke kan i maskinmesteruddannelsens fag, og hvor den er farlig. Ét fag ad gangen, og igen, når der kommer nye modeller. Hvor AI'en kommer til kort, prøver vi en skill og måler igen, med og uden skill."}
   </p>
+
+  <Udvalgt sprog={sprog} />
 
   <h2 class="label">{en ? 'Results so far' : 'Resultater indtil nu'}</h2>
   <p>{en ? 'The share of correct answers without a skill. Choose a subject to see what went well, and what went wrong.' : 'Andelen af rigtige svar uden skill. Vælg et fag for at se, hvad der gik godt, og hvad der gik galt.'}</p>

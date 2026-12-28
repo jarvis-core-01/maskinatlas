@@ -1,0 +1,56 @@
+---
+// Fremhæver skillen til elektriske installationer og målingen af den: på forsiden, /maalinger/ og /skills/ (Claus
+// 2026-12-28: det er en stor opgave og skal kunne ses). Tallene kommer fra src/data/maalinger.ts, og det vigtigste
+// forbehold står altid ved siden af dem. De 89 kontroltal står også i skillens omtale (src/data/skills.ts).
+import { elInstallationer as el, MAALINGER } from '../data/maalinger';
+import { skillsFor } from '../data/skills';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const ID = 'el-installationer';
+const skill = skillsFor(sprog).find((s) => s.id === ID);
+const maaling = MAALINGER.find((m) => m.id === 'elinstallationer');
+if (!skill || !maaling) throw new Error(`src/components/Udvalgt.astro: skillen eller målingen til ${ID} findes ikke`);
+const ny = el.opus56.nySkill;
+const model = el.opus56.navn.replace('Claude ', '');
+const raekker = [
+  { navn: en ? 'Without the skill' : 'Uden skill', procent: el.opus56.uden, uden: true },
+  { navn: en ? 'With the skill' : 'Med skill', procent: ny.offentlig },
+  { navn: en ? 'With the skill and our own tables' : 'Med skill og vores egne tabeller', procent: ny.privat },
+];
+const side = sti(sprog, 'skills', skill.slug);
+---
+<section class="udvalgt" aria-labelledby="udvalgt-titel">
+  <div>
+    <p class="label">{en ? 'New: skill and benchmark' : 'Nyt: skill og måling'}</p>
+    <h2 id="udvalgt-titel"><a href={side}>{en ? `From ${el.opus56.uden} to ${ny.offentlig} % right in electrical installations` : `Fra ${el.opus56.uden} til ${ny.offentlig} % rigtige i elektriske installationer`}</a></h2>
+    <p>
+      {en
+        ? "Our largest skill so far. It calculates short-circuit currents, cables, protection and 10 kV with a program instead of in the AI's head, and says so when something has not been settled. Checked against 89 numbers from solved problems and exams."
+        : "Vores største skill indtil nu. Den regner kortslutning, kabler, beskyttelse og 10 kV med et program i stedet for i hovedet på AI'en, og den siger til, når noget ikke er afklaret. Kontrolleret mod 89 tal fra løste opgaver og prøver."}
+    </p>
+    <p class="skill-knapper">
+      <a class="knap" href={skill.zip} download>{en ? 'Download the skill' : 'Hent skillen'}</a>
+      <a class="skill-se" href={sti(sprog, 'maalinger', maaling.slug[sprog])}>{en ? 'See the benchmark →' : 'Se målingen →'}</a>
+    </p>
+  </div>
+  <div>
+    <p class="udvalgt-graf">{en ? `Correct answers, ${model}, ${el.opgaver} homework tasks` : `Rigtige svar, ${model}, ${el.opgaver} hjemmeopgaver`}</p>
+    <ul class="barer" role="list">
+      {raekker.map((r) => (
+        <li>
+          <span class="bar-navn">{r.navn}</span>
+          <span class="bar-spor" aria-hidden="true"><span class:list={['bar-soejle', { uden: r.uden }]} style={`width:${r.procent}%`}></span></span>
+          <span class="bar-tal">{r.procent}&nbsp;%</span>
+        </li>
+      ))}
+    </ul>
+    <p class="meta">
+      {en
+        ? `Almost all of the gain with the skill is in three of the tasks. The ${ny.privat} % was run only once, and we may not share those tables.`
+        : `Næsten hele gevinsten med skillen ligger i tre af opgaverne. De ${ny.privat} % er kun kørt én gang, og de tabeller må vi ikke dele.`}
+    </p>
+  </div>
+</section>
