@@ -26,13 +26,13 @@ export interface FagMaaling<Rigtige> {
 // ingen kataloger eller kurver). Rettet på siden 2026-12-28: bedømmeren læste nogle talsvar forkert (fx "1,5 mio." som 1,5), og
 // alle kørsler er gennemgået igen. `foerRettelsen` er de tal, der stod på siden før. `opus56` er de samme opgaver og den
 // samme bedømmer med Opus 5.6, uden skill. `skoen` er andelen af de forkerte svar, der er mærket som skøn i svarlinjen.
-// `nySkill` er skills/el-installationer med Opus 5.6, én kørsel pr. opgave: `offentlig` (130 af 158) er den på sitet, og
-// `privat` (150 af 158) har også vores egne tabeller, kurver og kataloger. `...UdenC` er uden opgaven, hvor c mangler.
+// `nySkill` er skills/el-installationer med Opus 5.6: `offentlig` er den på sitet, 3 kørsler pr. opgave (130, 134 og 131
+// af 158), og `privat` har også vores egne tabeller, kurver og kataloger, 1 kørsel pr. opgave (150 af 158).
 export const elInstallationer: FagMaaling<{ uden: number; med: number }> & {
   rettet: string;
   foerRettelsen: Record<Modelnavn, { uden: number; med: number }>;
   opus56: { navn: string; dato: string; koersler: number; uden: number; skoen: number; skoenOpus55: number;
-    nySkill: { dato: string; koersler: number; offentlig: number; privat: number; udenUdenC: number; offentligUdenC: number } };
+    nySkill: { dato: string; koersler: number; offentlig: number; privat: number } };
 } = {
   dato: '2026-12-18',
   opgaver: 10,
@@ -44,7 +44,7 @@ export const elInstallationer: FagMaaling<{ uden: number; med: number }> & {
   rettet: '2026-12-28',
   foerRettelsen: { opus: { uden: 71, med: 77 }, sonnet: { uden: 53, med: 64 } },
   opus56: { navn: 'Claude Opus 5.6', dato: '2026-12-23', koersler: 30, uden: 72, skoen: 20, skoenOpus55: 4,
-    nySkill: { dato: '2026-12-28', koersler: 20, offentlig: 82, privat: 95, udenUdenC: 77, offentligUdenC: 81 } },
+    nySkill: { dato: '2026-12-28', koersler: 40, offentlig: 83, privat: 95 } },
 };
 
 // Anlæg til energiforsyning: 12 opgaver, målingen 2026-12-23. Uden skill og uden damptabel: løserne fik opgaven og dens
