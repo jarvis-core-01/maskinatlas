@@ -2,7 +2,7 @@
 // Forsiden: overskriften først ("Hvad kan AI for maskinmestre? Målt på opgaver fra faget", Claus 2026-12-18: løbende
 // målinger af, hvad AI kan i forhold til maskinmesteruddannelsen, og hvor faldgruberne ligger) og et søgefelt til dem,
 // der ved, hvad de leder efter. Lige under står det nyeste store arbejde (Udvalgt.astro). Så ét kort afsnit pr. punkt i menuen, i samme rækkefølge (Base.astro): målingernes tal,
-// skillene efter opgave, opslagsværket, projekterne, bloggen og hvem der står bag. Forsiden viser vej; alt, der skal
+// skillene efter opgave, opslagsværket, en række 3D-modeller, projekterne, bloggen og hvem der står bag. Forsiden viser vej; alt, der skal
 // forklares, står på afsnittets egen side (Claus 2026-12-28: mere overskueligt). Appen har sin egen (AppForside.astro).
 // Nederst står tælleren over Claude-tokens, så man kan se, hvor meget arbejde der ligger i siden (Claus 2026-12-28).
 import Base from '../layouts/Base.astro';
@@ -17,6 +17,7 @@ import { skills } from '../data/skills';
 import stof from '../data/studie/stof.json';
 import { data } from '../i18n/data';
 import { blogIndlaeg } from '../i18n/indhold';
+import { komponentBillede } from '../lib/komponentBillede';
 import { SITENAVN, datoLang, forside, heltal, sti, type Sprog } from '../i18n/sprog';
 
 interface Props { sprog: Sprog }
@@ -47,6 +48,15 @@ const opslag: { href: string; navn: string; tal?: number; tekst: string }[] = en
       { href: sti(sprog, 'vektordiagram'), navn: 'Vektordiagram', tekst: '3-faset belastning, tegnet og regnet.' },
       { href: sti(sprog, 'modeller'), navn: '3D-modeller', tal: d.komponenter.length, tekst: 'Skitser af komponenter, du kan dreje.' },
     ];
+// Seks af de flotteste modeller i én række mellem Opslagsværk og Projekter (Claus 2026-12-28: de skal promoveres lidt, men
+// ikke fylde ret meget). Skift dem ud her; et ukendt id stopper bygget.
+const FREMVISTE = ['cppropel', 'stempelkompressor', 'hvirvelstroemsbremse', 'laensevandsseparator', 'vakuumpumpe', 'planetgear'];
+const modeller = FREMVISTE.map((id) => {
+  const k = d.komponenter.find((x) => x.id === id);
+  const billede = komponentBillede(id);
+  if (!k || !billede) throw new Error(`src/views/Forside.astro: komponenten ${id} findes ikke eller mangler et billede`);
+  return { navn: k.titel, href: d.komponentHref(id), billede };
+});
 const om = sti(sprog, 'om');
 ---
 <Base title={SITENAVN[sprog]} description={en ? 'What can AI do for marine engineers? Machine Atlas measures what AI can and cannot do in the marine engineering subjects, and where it is dangerous, subject by subject and with and without a skill. With AI skills, formulas, concepts and property tables. All open source: download, use, correct and share.' : 'Hvad kan AI for maskinmestre? Maskinatlas måler, hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig, fag for fag og med og uden skill. Med AI-skills, formler, begreber og stoftabeller. Alt sammen open source: hent, brug, ret og del.'} andet={forside(en ? 'da' : 'en')}>
@@ -112,6 +122,22 @@ const om = sti(sprog, 'om');
     ))}
   </ul>
   <p class="meta"><a href={sti(sprog, 'app')}>{en ? 'Take it with you as an Android app, also without internet →' : 'Tag det med som app til Android, også uden internet →'}</a></p>
+
+  <h2 class="label">{en ? '3D models: turn them and look inside' : '3D-modeller: drej dem, og se ind i dem'}</h2>
+  <ul class="model-net model-raekke" role="list">
+    {modeller.map((m) => (
+      <li>
+        <a href={m.href}>
+          <span class="model-billede"><img src={m.billede} alt="" width="256" height="256" loading="lazy" decoding="async" /></span>
+          <span class="model-titel">{m.navn}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="meta">
+    {en ? 'Sketches made with Claude that run directly in the browser.' : 'Skitser lavet med Claude, som kører direkte i browseren.'}
+    {' '}<a href={sti(sprog, 'modeller')}>{en ? `See all ${d.komponenter.length} models →` : `Se alle ${d.komponenter.length} modeller →`}</a>
+  </p>
 
   <div class="to-spalter">
     <section>
