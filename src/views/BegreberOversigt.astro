@@ -34,9 +34,6 @@ const tekster = { ingen: T.ingen, flere: T.flere, en1: T.en1, mange: T.mange, fe
         {d.begreber.length} concepts from {d.begrebFag.length} subjects on the marine engineering programme, from BM1 to BM7.
         Each concept has a short definition and, where it makes sense, symbol, unit and the formula or rule that goes with it.
       </p>
-      <TilDinAi hvad="concepts" fil="src/data/studie/begreber.json" url="/en/data/concepts.json">
-        Then it uses the same words and symbols as here.
-      </TilDinAi>
     </>
   ) : (
     <>
@@ -44,9 +41,6 @@ const tekster = { ingen: T.ingen, flere: T.flere, en1: T.en1, mange: T.mange, fe
         {d.begreber.length} begreber fra {d.begrebFag.length} fag på maskinmesteruddannelsen, fra BM1 til BM7. Hvert begreb
         har en kort definition og, hvor det giver mening, symbol, enhed og den formel eller regel, der hører til.
       </p>
-      <TilDinAi hvad="begreberne" fil="src/data/studie/begreber.json">
-        Så bruger den de samme ord og symboler som her.
-      </TilDinAi>
     </>
   )}
   <form class="begreb-soeg" action={sti(sprog, 'soeg')} method="get" role="search" data-pagefind-ignore>
@@ -66,6 +60,15 @@ const tekster = { ingen: T.ingen, flere: T.flere, en1: T.en1, mange: T.mange, fe
       </li>
     ))}
   </ul>
+  {en ? (
+    <TilDinAi hvad="concepts" fil="src/data/studie/begreber.json" url="/en/data/concepts.json">
+      Then it uses the same words and symbols as here.
+    </TilDinAi>
+  ) : (
+    <TilDinAi hvad="begreberne" fil="src/data/studie/begreber.json">
+      Så bruger den de samme ord og symboler som her.
+    </TilDinAi>
+  )}
   <script is:inline>
     (function () {
       var hits = document.getElementById('begreb-hits');

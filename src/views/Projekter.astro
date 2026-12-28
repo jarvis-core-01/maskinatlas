@@ -1,0 +1,116 @@
+---
+// Mine projekter: det, der er bygget færdigt og bliver brugt (src/data/projekter.ts). Atlas derhjemme står øverst med en
+// tegning af opstillingen, for det er det største, og de andre projekter til hverdagen hænger sammen med det.
+// Værkstedet er for det, der stadig bliver bygget på. Tælleren over Claude-tokens til sidst dækker dem alle sammen.
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import TokenTaeller from '../components/TokenTaeller.astro';
+import { APP } from '../data/app';
+import { PROJEKTER } from '../data/projekter';
+import { skillsFor } from '../data/skills';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const klar = PROJEKTER.filter((p) => !p.kladde);
+const mangler = klar.filter((p) => !p.titel || !p.tekst || !p.slags || !p.en?.titel || !p.en.tekst || !p.en.slags);
+if (mangler.length) throw new Error(`src/data/projekter.ts: mangler tekst på dansk eller engelsk ved ${mangler.map((p) => p.id).join(', ')}`);
+if (!en && klar.length < PROJEKTER.length) {
+  console.log(`src/data/projekter.ts: ikke på siden endnu (kladde): ${PROJEKTER.filter((p) => p.kladde).map((p) => p.titel).join(', ')}`);
+}
+const href = (p: (typeof PROJEKTER)[number]) => {
+  if (!p.link) return undefined;
+  if ('afsnit' in p.link) return sti(sprog, p.link.afsnit);
+  const id = p.link.skill;
+  const s = skillsFor(sprog).find((x) => x.id === id);
+  if (!s) throw new Error(`src/data/projekter.ts: ${p.id} peger på en skill, der ikke findes: ${id}`);
+  return sti(sprog, 'skills', s.slug);
+};
+const billede = (id: string) => (existsSync(`public/img/projekter/${id}.webp`) ? `/img/projekter/${id}.webp` : null);
+const grupper = [
+  { id: 'hverdag', navn: en ? 'For my everyday life' : 'Til hverdagen' },
+  { id: 'faget', navn: en ? 'For the field and my studies' : 'Til faget og studiet' },
+].map((g) => ({
+  ...g,
+  projekter: klar.filter((p) => p.gruppe === g.id).map((p) => ({
+    id: p.id, ...(en ? p.en : { titel: p.titel, tekst: p.tekst, slags: p.slags }), href: href(p), linktekst: p.link?.[sprog], billede: billede(p.id),
+  })),
+}));
+const opstilling = en
+  ? { fra: 'I ask from', enheder: ['The phone', 'The tablet', 'The PC'], midt: 'Atlas', midtTekst: 'a small computer at home', til: 'It keeps track of', ting: ['Training', 'Exams and studies', 'Files', 'The smart home', 'The overview of my day'] }
+  : { fra: 'Jeg spørger fra', enheder: ['Telefonen', 'Tabletten', "Pc'en"], midt: 'Atlas', midtTekst: 'en lille computer derhjemme', til: 'Den holder styr på', ting: ['Træning', 'Eksamen og studie', 'Filer', 'Smart home', 'Dagens overblik'] };
+---
+<Base
+  title={en ? 'My projects' : 'Mine projekter'}
+  description={en
+    ? 'What I have built for myself and for the field, most of it together with Claude: my own assistant Atlas at home, training and diet apps, Machine Atlas and more. Only what is finished and in use.'
+    : 'Det, jeg har bygget til mig selv og til faget, det meste sammen med Claude: min egen assistent Atlas derhjemme, apps til træning og kost, Maskinatlas og mere. Kun det, der er færdigt og i brug.'}
+  andet={sti(en ? 'da' : 'en', 'projekter')}
+>
+  <p class="label">{en ? 'Projects' : 'Projekter'}</p>
+  <h1>{en ? 'What I have built' : 'Det har jeg bygget'}</h1>
+  {en ? (
+    <p class="lead">
+      I vibe-code: I describe what I want, and Claude writes the code. Here is what is finished, works and makes my
+      everyday life easier. What I am still building is in the <a href={sti(sprog, 'vaerkstedet')}>Workshop</a>.
+    </p>
+  ) : (
+    <p class="lead">
+      Jeg vibe-coder: jeg beskriver, hvad jeg vil have, og Claude skriver koden. Her er det, der er færdigt, virker og gør
+      min hverdag nemmere. Det, jeg stadig bygger på, står på <a href={sti(sprog, 'vaerkstedet')}>Værkstedet</a>.
+    </p>
+  )}
+
+  <section class="projekt-stor" id="atlas">
+    <p class="label">{en ? 'The biggest one' : 'Det største'}</p>
+    <h2>{en ? 'Atlas at home' : 'Atlas derhjemme'}</h2>
+    {en ? (
+      <p>
+        My own assistant, running on a small computer at home. I say "Atlas" and ask in Danish, or I write to it from the
+        phone or the PC. It knows what I am training today and how far I am with my exam, because training, studies,
+        files and the home are gathered in one place. My private data stays on my own machine.
+      </p>
+    ) : (
+      <p>
+        Min egen assistent, der kører på en lille computer derhjemme. Jeg siger "Atlas" og spørger på dansk, eller jeg
+        skriver til den fra telefonen eller pc'en. Den ved, hvad jeg skal træne i dag, og hvor langt jeg er med eksamen,
+        for træning, studie, filer og hjemmet er samlet ét sted. Mine private data bliver på min egen maskine.
+      </p>
+    )}
+    <div class="opstilling">
+      <div>
+        <p class="lille">{opstilling.fra}</p>
+        <ul role="list">{opstilling.enheder.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="opstilling-midt"><strong>{opstilling.midt}</strong><small>{opstilling.midtTekst}</small></div>
+      <div>
+        <p class="lille">{opstilling.til}</p>
+        <ul role="list">{opstilling.ting.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+    <p class="meta">
+      {en
+        ? 'The engine underneath is an open source program made by others. The pages and the tools around it are my own.'
+        : 'Motoren nedenunder er et open source-program, som andre har lavet. Siderne og værktøjerne omkring den er mine egne.'}
+    </p>
+  </section>
+
+  {grupper.map((g) => (
+    <>
+      <h2 class="label">{g.navn}</h2>
+      <ul class="cards to-kolonner projekt-kort" role="list">
+        {g.projekter.map((p) => (
+          <li id={p.id}>
+            {p.billede && <img src={p.billede} alt="" loading="lazy" decoding="async" />}
+            <h3>{p.href ? <a href={p.href}>{p.titel}</a> : p.titel}</h3>
+            <p>{p.tekst}</p>
+            <p class="projekt-bund"><span class="slags">{p.slags}</span>{p.href && <span class="videre" aria-hidden="true">{p.linktekst} →</span>}</p>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+
+  {!APP && <TokenTaeller />}
+</Base>

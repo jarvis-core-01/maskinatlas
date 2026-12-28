@@ -1,0 +1,57 @@
+---
+// Rammen om ét fags måling, så alle fag har samme opbygning og kan læses på samme måde: resultatet, det AI'en kan, hvor
+// den er farlig, det den ikke kan, rådene, flere fund i folde og forbeholdene. Teksterne kommer som slots fra
+// src/views/maalinger/<Fag>.astro. "raad" og "mere" må mangle.
+import Base from '../layouts/Base.astro';
+import { MAALINGER, type MaalingId } from '../data/maalinger';
+import { sti, type Sprog } from '../i18n/sprog';
+
+interface Props { sprog: Sprog; id: MaalingId }
+const { sprog, id } = Astro.props;
+const en = sprog === 'en';
+const m = MAALINGER.find((x) => x.id === id)!;
+const andre = MAALINGER.filter((x) => x.id !== id);
+const har = (slot: string) => Astro.slots.has(slot);
+const T = en
+  ? { oversigt: 'Benchmarks', kan: 'What the AI can do', farlig: 'Where it is dangerous', kanIkke: 'What it cannot do', raad: 'Our advice, based on the errors',
+      mere: 'More findings', forbehold: 'Caveats', andre: 'Other benchmarks', alle: 'All benchmarks, and how we measure →', paaSiden: 'On this page',
+      kort: { kan: 'Can do', farlig: 'Dangerous', kanIkke: 'Cannot do', raad: 'Advice', mere: 'More findings', forbehold: 'Caveats' },
+      beskrivelse: `What AI can and cannot do in ${m.navn.en}, and where it is dangerous: ${m.opgaver} tasks, graded answer by answer.` }
+  : { oversigt: 'Målinger', kan: "Det kan AI'en", farlig: 'Her er den farlig', kanIkke: 'Det kan den ikke', raad: 'Vores råd ud fra fejlene',
+      mere: 'Flere fund', forbehold: 'Forbehold', andre: 'Andre målinger', alle: 'Alle målinger, og hvordan vi måler →', paaSiden: 'På siden',
+      kort: { kan: 'Kan', farlig: 'Farlig', kanIkke: 'Kan ikke', raad: 'Råd', mere: 'Flere fund', forbehold: 'Forbehold' },
+      beskrivelse: `Hvad AI kan og ikke kan i ${m.navn.da}, og hvor den er farlig: ${m.opgaver} opgaver, bedømt svar for svar.` };
+const punkter = [
+  { id: 'kan', navn: T.kort.kan }, { id: 'farlig', navn: T.kort.farlig }, { id: 'kan-ikke', navn: T.kort.kanIkke },
+  ...(har('raad') ? [{ id: 'raad', navn: T.kort.raad }] : []), ...(har('mere') ? [{ id: 'mere', navn: T.kort.mere }] : []),
+  { id: 'forbehold', navn: T.kort.forbehold },
+];
+---
+<Base
+  title={en ? `${m.navn.en}: what can AI do?` : `${m.navn.da}: hvad kan AI?`}
+  description={T.beskrivelse}
+  andet={sti(en ? 'da' : 'en', 'maalinger', m.slug[en ? 'da' : 'en'])}
+>
+  <p class="label"><a href={sti(sprog, 'maalinger')}>{T.oversigt}</a></p>
+  <h1>{m.navn[sprog]}</h1>
+  <slot name="meta" />
+  <slot name="tabel" />
+  <nav class="paa-siden" aria-label={T.paaSiden}>
+    <ul class="grupper" role="list">{punkter.map((p) => <li><a href={`#${p.id}`}>{p.navn}</a></li>)}</ul>
+  </nav>
+
+  <section class="fund fund-kan" id="kan"><h2>{T.kan}</h2><slot name="kan" /></section>
+  <section class="fund fund-farlig" id="farlig"><h2>{T.farlig}</h2><slot name="farlig" /></section>
+  <section class="fund fund-kan-ikke" id="kan-ikke"><h2>{T.kanIkke}</h2><slot name="kan-ikke" /></section>
+
+  {har('raad') && <><h2 class="label" id="raad">{T.raad}</h2><div class="punktliste"><slot name="raad" /></div></>}
+  {har('mere') && <><h2 class="label" id="mere">{T.mere}</h2><slot name="mere" /></>}
+  <h2 class="label" id="forbehold">{T.forbehold}</h2>
+  <div class="punktliste"><slot name="forbehold" /></div>
+
+  <h2 class="label">{T.andre}</h2>
+  <ul class="kompakt" role="list">
+    {andre.map((x) => <li><a href={sti(sprog, 'maalinger', x.slug[sprog])}>{x.navn[sprog]}</a></li>)}
+  </ul>
+  <p class="meta"><a href={sti(sprog, 'maalinger')}>{T.alle}</a></p>
+</Base>

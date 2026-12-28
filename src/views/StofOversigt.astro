@@ -30,9 +30,6 @@ const T = en
         T-s charts, for example all four points of a refrigeration cycle. With saturation tables, calculated with
         CoolProp, and a Mollier h,x chart for moist air.
       </p>
-      <TilDinAi hvad="tables" fil="src/data/studie/stof.json">
-        The tables are in <a href="https://github.com/jarvis-core-01/maskinatlas/blob/main/src/data/studie/stof.json">stof.json</a> on GitHub, so it can look them up instead of guessing.
-      </TilDinAi>
     </>
   ) : (
     <>
@@ -41,9 +38,6 @@ const T = en
         p-h- og T-s-diagrammet, fx alle fire punkter i et kølekredsløb. Med mætningstabeller, regnet med CoolProp, og et Mollier
         h,x-diagram for fugtig luft.
       </p>
-      <TilDinAi hvad="tabellerne" fil="src/data/studie/stof.json">
-        Så kan den slå op i tabellen i stedet for at gætte.
-      </TilDinAi>
     </>
   )}
   <h2 class="label">{T.vandOgLuft}</h2>
@@ -65,4 +59,13 @@ const T = en
       );
     })}
   </ul>
+  {en ? (
+    <TilDinAi hvad="tables" fil="src/data/studie/stof.json">
+      The tables are in <a href="https://github.com/jarvis-core-01/maskinatlas/blob/main/src/data/studie/stof.json">stof.json</a> on GitHub, so it can look them up instead of guessing.
+    </TilDinAi>
+  ) : (
+    <TilDinAi hvad="tabellerne" fil="src/data/studie/stof.json">
+      Så kan den slå op i tabellen i stedet for at gætte.
+    </TilDinAi>
+  )}
 </Base>

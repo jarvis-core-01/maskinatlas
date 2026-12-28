@@ -1,6 +1,8 @@
 ---
-import KomponentOversigt from '../../../views/KomponentOversigt.astro';
+// Kun i appen: på sitet er listen en del af /en/models/, og public/_redirects sender adressen videre før denne side.
 import AppKomponenter from '../../../views/AppKomponenter.astro';
 import { APP } from '../../../data/app';
+import { sti } from '../../../i18n/sprog';
+if (!APP) return Astro.redirect(sti('en', 'modeller'), 301);
 ---
-{APP ? <AppKomponenter sprog="en" /> : <KomponentOversigt sprog="en" />}
+<AppKomponenter sprog="en" />

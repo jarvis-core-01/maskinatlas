@@ -1,7 +1,10 @@
 // Målingerne (/maalinger/): hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig. Ét fag ad gangen,
-// og igen, når der kommer nye modeller. Teksterne står i src/views/Maalinger.astro; tallene her bruges også på forsiden.
+// og igen, når der kommer nye modeller. Overblikket er src/views/Maalinger.astro, og hvert fag har sin egen side med sin
+// tekst i src/views/maalinger/. Listen MAALINGER nederst styrer rækkefølgen, adresserne og forsidens tal.
 // Lærernes opgaver, løsninger, kurver og katalogsider kommer aldrig her eller nogen andre steder på sitet: kun vores
 // egne tal og fund. Alle modeller får de samme opgaver og den samme bedømmer.
+
+import type { Sprog } from '../i18n/sprog';
 
 export type Modelnavn = 'opus' | 'sonnet';
 
@@ -85,5 +88,84 @@ export const elektroteknik: FagMaaling<{
   },
 };
 
-/** Antal målinger på siden: de tre fag og stofdata (skill'en thermal-fluids-calc). */
-export const antalMaalinger = 4;
+export type MaalingId = 'elektroteknik' | 'energiforsyning' | 'elinstallationer';
+type PaaSprog = Record<Sprog, string>;
+
+export interface Maaling {
+  id: MaalingId;
+  /** Navnet i adressen: /maalinger/<slug>/ og /en/benchmarks/<slug>/. */
+  slug: PaaSprog;
+  /** Ankeret, faget havde, da alle målinger stod på én side. Gamle links til #<anker> rammer kortet på overblikket. */
+  anker: PaaSprog;
+  navn: PaaSprog;
+  dato: string;
+  opgaver: number;
+  /** Andel rigtige svar uden skill i procent, én række pr. model. */
+  raekker: { navn: string; procent: number }[];
+  /** Hvad modellerne havde at arbejde med: det, der gør, at tallene ikke kan sammenlignes på tværs af fagene. */
+  vilkaar: PaaSprog;
+  /** Det farligste fund i én sætning. Skal også stå på fagets side. */
+  pasPaa: PaaSprog;
+}
+
+/** Alle fag, der er målt, nyeste først. En ny måling skal have en linje her og en side i src/views/maalinger/. */
+export const MAALINGER: Maaling[] = [
+  {
+    id: 'elektroteknik',
+    slug: { da: 'elektroteknik', en: 'electrical-engineering' },
+    anker: { da: 'elektroteknik', en: 'electrical-engineering' },
+    navn: { da: 'Elektroteknik på BM4', en: 'Electrical engineering on BM4' },
+    dato: elektroteknik.dato,
+    opgaver: elektroteknik.opgaver,
+    raekker: [
+      { navn: elektroteknik.modeller.opus, procent: elektroteknik.rigtige.opus.alle },
+      { navn: elektroteknik.modeller.sonnet, procent: elektroteknik.rigtige.sonnet.alle },
+    ],
+    vilkaar: {
+      da: 'Eksamensopgaver med store, udklippede figurer. Tegneopgaver er ikke bedømt.',
+      en: 'Exam tasks with large, cropped figures. Drawing questions are not graded.',
+    },
+    pasPaa: {
+      da: 'Den kan tro, at en belastning på en brudt fase er strømløs, selv om strømmen stadig løber.',
+      en: 'It may think a load on a broken phase carries no current, although the current is still running.',
+    },
+  },
+  {
+    id: 'energiforsyning',
+    slug: { da: 'anlaeg-til-energiforsyning', en: 'energy-supply-plants' },
+    anker: { da: 'anlaeg-til-energiforsyning', en: 'energy-supply-plants' },
+    navn: { da: 'Anlæg til energiforsyning', en: 'Energy supply plants' },
+    dato: energiforsyning.dato,
+    opgaver: energiforsyning.opgaver,
+    raekker: [
+      { navn: energiforsyning.modeller.opus, procent: energiforsyning.rigtige.opus.alle },
+      { navn: energiforsyning.modeller.sonnet, procent: energiforsyning.rigtige.sonnet.alle },
+    ],
+    vilkaar: { da: 'Opgaver fra BM4 og BM5, løst uden damptabel.', en: 'Tasks from BM4 and BM5, solved without steam tables.' },
+    pasPaa: {
+      da: 'Den kan glemme en varmestrøm i energibalancen, og svaret ser stadig rimeligt ud.',
+      en: 'It may leave a heat flow out of the energy balance, and the answer still looks reasonable.',
+    },
+  },
+  {
+    id: 'elinstallationer',
+    slug: { da: 'elektriske-installationer', en: 'electrical-installations' },
+    anker: { da: 'el-installationer', en: 'electrical-installations' },
+    navn: { da: 'Elektriske installationer', en: 'Electrical installations' },
+    dato: elInstallationer.dato,
+    opgaver: elInstallationer.opgaver,
+    raekker: [
+      { navn: elInstallationer.opus56.navn, procent: elInstallationer.opus56.uden },
+      { navn: elInstallationer.modeller.opus, procent: elInstallationer.rigtige.opus.uden },
+      { navn: elInstallationer.modeller.sonnet, procent: elInstallationer.rigtige.sonnet.uden },
+    ],
+    vilkaar: {
+      da: 'Hjemmeopgaver, hvor den manglede kataloger, kurver og skolens regneregler.',
+      en: "Homework tasks where it lacked catalogues, curves and the school's calculation rules.",
+    },
+    pasPaa: {
+      da: 'Den kan svare "ok" ud fra et gæt om, hvor hurtigt en sikring slår fra.',
+      en: 'It may answer "ok" based on a guess about how fast a fuse trips.',
+    },
+  },
+];

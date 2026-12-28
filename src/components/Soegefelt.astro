@@ -1,0 +1,11 @@
+---
+// Et søgefelt, der sender til søgesiden (/soeg/?q=…) og finder i alt på sitet. Virker uden JavaScript som formular.
+import { sti, type Sprog } from '../i18n/sprog';
+interface Props { sprog: Sprog; navn: string; placeholder: string }
+const { sprog, navn, placeholder } = Astro.props;
+---
+<form class="begreb-soeg" action={sti(sprog, 'soeg')} method="get" role="search" data-pagefind-ignore>
+  <label for="soegefelt">{navn}</label>
+  <input id="soegefelt" name="q" type="search" autocomplete="off" placeholder={placeholder} required />
+  <button type="submit" class="knap">{sprog === 'en' ? 'Search' : 'Søg'}</button>
+</form>

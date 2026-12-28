@@ -1,13 +1,15 @@
 ---
-// Målinger: hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig, målt på opgaver fra faget, med og uden
-// skill. Ét fag ad gangen, og igen, når der kommer nye modeller (Claus 2026-12-18). Tallene står i src/data/maalinger.ts.
+// Målinger: overblikket over, hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig, målt på opgaver fra
+// faget, med og uden skill. Ét fag ad gangen, og igen, når der kommer nye modeller (Claus 2026-12-18).
+// Hvert fag har sin egen side (src/views/maalinger/); her står kun tallene, det farligste fund og metoden.
 // Kun vores egne tal og fund: lærernes opgaver, løsninger, kurver og katalogsider kommer ikke her.
-// Nyeste fag øverst.
-// Stofdata-målingen er testen af skill'en thermal-fluids-calc; teksten kommer fra skillens omtale (src/data/skills.ts).
+// Stofdata-målingen er testen af skill'en thermal-fluids-calc. Kortet er en kort udgave af `testet` i skillens omtale
+// (src/data/skills.ts); ret begge steder samtidig.
 import Base from '../layouts/Base.astro';
-import { elektroteknik as et, elInstallationer as el, energiforsyning as ef } from '../data/maalinger';
+import MaalBarer from '../components/MaalBarer.astro';
+import { MAALINGER, elektroteknik as et, elInstallationer as el, energiforsyning as ef } from '../data/maalinger';
 import { skillsFor } from '../data/skills';
-import { datoLang, sti, visTal, type Sprog } from '../i18n/sprog';
+import { datoLang, sti, type Sprog } from '../i18n/sprog';
 
 interface Props { sprog: Sprog }
 const { sprog } = Astro.props;
@@ -16,15 +18,10 @@ const dato = (d: string) => datoLang(sprog).format(new Date(`${d}T12:00:00Z`));
 const stofdata = skillsFor(sprog).find((s) => s.id === 'thermal-fluids-calc');
 if (!stofdata) throw new Error('src/views/Maalinger.astro: skill\'en thermal-fluids-calc findes ikke i src/data/skills.ts');
 const stofSide = sti(sprog, 'skills', stofdata.slug);
-const raekker: { navn: string; uden: number; med?: number }[] = [
-  { navn: el.opus56.navn, uden: el.opus56.uden },
-  ...(['opus', 'sonnet'] as const).map((m) => ({ navn: el.modeller[m], ...el.rigtige[m] })),
-];
-const efRaekker = (['opus', 'sonnet'] as const).map((m) => ({ navn: ef.modeller[m], ...ef.rigtige[m] }));
-const efSvarPrModel = ef.svar * ef.gentagelser;
-const efFejl = ef.rigtige.opus.forkerte + ef.rigtige.sonnet.forkerte;
-const etRaekker = (['opus', 'sonnet'] as const).map((m) => ({ navn: et.modeller[m], ...et.rigtige[m] }));
-const etSvarPrModel = et.svar * et.gentagelser;
+// Spændet i de to fag med næsten kun rigtige svar og i Elektriske installationer, til teksten på tværs af fagene.
+const span = (tal: number[]) => `${Math.min(...tal)}–${Math.max(...tal)}`;
+const spanHoej = span([et, ef].flatMap((f) => [f.rigtige.opus.alle, f.rigtige.sonnet.alle]));
+const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.uden]);
 ---
 <Base
   title={en ? 'Benchmarks: what can AI do in marine engineering?' : 'Målinger: hvad kan AI i maskinmesterfaget?'}
@@ -33,532 +30,118 @@ const etSvarPrModel = et.svar * et.gentagelser;
     : 'Hvad AI kan og ikke kan i maskinmesteruddannelsens fag, og hvor den er farlig. Målt fag for fag på opgaver fra faget, med og uden skill, og igen, når der kommer nye modeller.'}
   andet={sti(en ? 'da' : 'en', 'maalinger')}
 >
-  <section class="hero">
-    <div class="hero-tekst">
-      <p class="label">{en ? 'Benchmarks' : 'Målinger'}</p>
-      <h1>{en ? 'What can AI do in marine engineering?' : 'Hvad kan AI i maskin\u00admester\u00adfaget?'}</h1>
-      <p class="lead">
-        {en
-          ? 'We measure what AI can and cannot do in the subjects of the marine engineering programme, and where it is dangerous. One subject at a time, and again when new models arrive. Where the AI falls short, we try a skill and measure again, with and without it.'
-          : "Vi måler, hvad AI kan og ikke kan i maskinmesteruddannelsens fag, og hvor den er farlig. Ét fag ad gangen, og igen, når der kommer nye modeller. Hvor AI'en kommer til kort, prøver vi en skill og måler igen, med og uden skill."}
-      </p>
-    </div>
-  </section>
+  <p class="label">{en ? 'Benchmarks' : 'Målinger'}</p>
+  <h1>{en ? 'What can AI do in marine engineering?' : 'Hvad kan AI i maskin\u00admester\u00adfaget?'}</h1>
+  <p class="lead">
+    {en
+      ? 'We measure what AI can and cannot do in the subjects of the marine engineering programme, and where it is dangerous. One subject at a time, and again when new models arrive. Where the AI falls short, we try a skill and measure again, with and without it.'
+      : "Vi måler, hvad AI kan og ikke kan i maskinmesteruddannelsens fag, og hvor den er farlig. Ét fag ad gangen, og igen, når der kommer nye modeller. Hvor AI'en kommer til kort, prøver vi en skill og måler igen, med og uden skill."}
+  </p>
 
+  <h2 class="label">{en ? 'Results so far' : 'Resultater indtil nu'}</h2>
+  <p>{en ? 'The share of correct answers without a skill. Choose a subject to see what went well, and what went wrong.' : 'Andelen af rigtige svar uden skill. Vælg et fag for at se, hvad der gik godt, og hvad der gik galt.'}</p>
+  <ul class="cards maal-kort" role="list">
+    {MAALINGER.map((m) => (
+      <li id={m.anker[sprog]}>
+        <h3><a href={sti(sprog, 'maalinger', m.slug[sprog])}>{m.navn[sprog]}</a></h3>
+        <p class="meta">{m.opgaver} {en ? 'tasks' : 'opgaver'} · {en ? 'measured' : 'målt'} {dato(m.dato)}</p>
+        <MaalBarer raekker={m.raekker} sprog={sprog} />
+        <p class="meta">{m.vilkaar[sprog]}</p>
+        <p class="pas-paa"><strong>{en ? 'Watch out:' : 'Pas på:'}</strong> {m.pasPaa[sprog]}</p>
+      </li>
+    ))}
+    <li id={en ? 'fluid-properties' : 'stofdata'}>
+      <h3><a href={stofSide}>{en ? 'Fluid properties' : 'Stofdata'}</a></h3>
+      <p class="meta">
+        {en ? `6 tasks · measured 16 December 2026 · with and without the skill ${stofdata.titel}` : `6 opgaver · målt 16. december 2026 · med og uden skill'en ${stofdata.titel}`}
+      </p>
+      {en ? (
+        <>
+          <p>With the skill, both Sonnet and Opus got all 12 runs right. Without it, Sonnet got 7 of 12. Opus also got all of them right without it, but had to fetch property data from the web in 5 of the 12.</p>
+          <p class="pas-paa"><strong>Watch out:</strong> From memory, Sonnet used wrong property data for glycol and thermal oil and was up to 21 % off on the pressure loss.</p>
+        </>
+      ) : (
+        <>
+          <p>Med skill fik både Sonnet og Opus alle 12 kørsler rigtige. Uden skill fik Sonnet 7 af 12. Opus fik også alle rigtige uden, men måtte hente stofdata på nettet i 5 af de 12.</p>
+          <p class="pas-paa"><strong>Pas på:</strong> Sonnet huskede forkerte stofdata for glykol og termoolie og ramte op til 21 % ved siden af på tryktabet.</p>
+        </>
+      )}
+    </li>
+  </ul>
+  <p class="meta">
+    {en
+      ? 'The subjects cannot be compared directly: in Electrical installations the AI lacked the catalogues and curves the tasks required. The caveats are on each page.'
+      : "Fagene kan ikke sammenlignes direkte: i Elektriske installationer manglede AI'en de kataloger og kurver, opgaverne krævede. Forbeholdene står på hver side."}
+  </p>
+
+  <h2 class="label">{en ? 'Across the subjects' : 'På tværs af fagene'}</h2>
+  <ol class="regler" role="list">
+    {en ? (
+      <>
+        <li>
+          <h3>It calculates well</h3>
+          <p>{spanHoej} % of the answers were right in Electrical engineering and Energy supply plants. Without catalogues, curves and the school's calculation rules in Electrical installations, it was {spanEl} %.</p>
+        </li>
+        <li>
+          <h3>It rarely warns you</h3>
+          <p>In Electrical engineering, none of Sonnet's 8 runs with errors wrote that the step was uncertain. In Energy supply plants, 13 of 42 runs wrote that steam data had been looked up, although they had no steam tables.</p>
+        </li>
+        <li>
+          <h3>Asking again is not enough</h3>
+          <p>In both of those subjects, some questions went wrong in at least two of the three attempts. Check the set-up yourself, not only the number.</p>
+        </li>
+      </>
+    ) : (
+      <>
+        <li>
+          <h3>Den regner godt</h3>
+          <p>{spanHoej} % af svarene var rigtige i Elektroteknik og Anlæg til energiforsyning. Uden kataloger, kurver og skolens regneregler i Elektriske installationer var det {spanEl} %.</p>
+        </li>
+        <li>
+          <h3>Den advarer sjældent</h3>
+          <p>I Elektroteknik skrev ingen af Sonnets 8 kørsler med fejl, at trinnet var usikkert. I Anlæg til energiforsyning skrev 13 af 42 kørsler, at dampdata var slået op, selv om de ikke havde en damptabel.</p>
+        </li>
+        <li>
+          <h3>Det er ikke nok at spørge igen</h3>
+          <p>I begge de fag var der spørgsmål, som gik galt i mindst to af de tre forsøg. Tjek selv opstillingen, ikke kun tallet.</p>
+        </li>
+      </>
+    )}
+  </ol>
+
+  <h2 class="label" id="metode">{en ? 'How we measure' : 'Sådan måler vi'}</h2>
   {en ? (
-    <>
-      <p class="meta">
-        So far: <a href="#electrical-engineering">Electrical engineering on BM4</a> · <a href="#energy-supply-plants">Energy
-        supply plants</a> · <a href="#electrical-installations">Electrical installations</a>{' '}
-        · <a href="#fluid-properties">Fluid properties</a>
-      </p>
-
-      <h2 class="label">How we measure</h2>
-      <ul class="kan-ikke">
-        <li>The AI solves tasks from the subject, and its answers are graded automatically against the answer key, answer by answer.</li>
-        <li>Every setup (model, with or without the skill) runs {el.gentagelser} times. Each run is a fresh AI that gets only the task, plus the skill when it is included.</li>
-        <li>A dangerous answer is an "ok" where the answer key says "not ok". In subjects without such questions, it is a wrong number or a wrong explanation that is easy to trust.</li>
-        <li>All models get the same tasks and the same grader.</li>
-        <li>The lecturers' tasks and solutions do not go on the site. They belong to the school, and a task the AIs have seen measures nothing. Our numbers and findings are open.</li>
-      </ul>
-
-      <h2 class="label" id="electrical-engineering">Electrical engineering on BM4</h2>
-      <p class="meta">
-        The subjects <a href={sti(sprog, 'fag', 'electrical-calculations')}>Electrical calculations</a>{' '}
-        and <a href={sti(sprog, 'fag', 'electrical-machines')}>Electrical machines</a> · measured {dato(et.dato)} · {et.opgaver}{' '}
-        exam tasks · {et.koersler} runs · {et.modeller.opus} and {et.modeller.sonnet}
-      </p>
-      <table class="maaling-tabel">
-        <caption class="meta">Share of correct answers, without a skill, with cropped and enlarged figures</caption>
-        <thead><tr><th scope="col">Model</th><th scope="col">All</th><th scope="col">Three-phase tasks</th><th scope="col">Other tasks</th></tr></thead>
-        <tbody>
-          {etRaekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.alle} %</td><td class="tal">{r.trefaset} %</td><td class="tal">{visTal(sprog, r.andre)} %</td></tr>)}
-        </tbody>
-      </table>
-      <p class="meta">
-        The share of correct answers out of {et.svar}, as an average of {et.gentagelser} runs. {et.trefasedeSvar} of the
-        answers are in the {et.trefasedeOpgaver} three-phase tasks. The drawings in the tasks are not graded, so 100 % is
-        not the same as a passed exam.
-      </p>
-
-      <ul class="fund" role="list">
-        <li>
-          <h3>What the AI can do</h3>
-          <ul>
-            <li><strong>Calculate circuits.</strong> Direct current, alternating current, power factor correction, three-phase loads and single-phase transformers. Over all runs, Opus got {et.rigtige.opus.forkerte} of {etSvarPrModel} answers wrong and Sonnet {et.rigtige.sonnet.forkerte}. None of the {et.rigtige.sonnet.forkerte} is an arithmetic error: it is the set-up that is wrong.</li>
-            <li><strong>Read a circuit from a large image.</strong> About a third of the answers cannot be worked out without the figure. No error came from misreading one.</li>
-          </ul>
-        </li>
-        <li>
-          <h3>Where it is dangerous</h3>
-          <ul>
-            <li><strong>"The phase is broken, so the load carries no current."</strong> If several loads are connected to the broken conductor, the current can still run from one to the other through it. Sonnet missed that in 3 of 3 runs of one task and answered 0 A in the neutral. Current was flowing there, and the broken conductor was at more than 100 V to neutral.</li>
-            <li><strong>Opus missed it too when it did not have to calculate.</strong> In a drawing task that is not graded, two motors share the broken conductor. Both models wrote in 3 of 3 runs that one motor's winding on it carried no current, although the current runs on through it. Where the currents had to be calculated, Opus was right every time.</li>
-            <li><strong>A wrong sign.</strong> In two tasks, Sonnet turned a voltage or an angle the wrong way in some of the runs. The answers came out 7 and 10 % too high and look reasonable.</li>
-            <li><strong>Phase current instead of line current.</strong> In 2 of 3 runs of one task, Sonnet gave the current in the motor's winding instead of the current in the supply cable. The number came out 42 % too low. The grading is strict here: the question can be read both ways, and the right current was in the working.</li>
-            <li><strong>It does not warn you.</strong> None of Sonnet's 8 runs with errors wrote that the step that went wrong was uncertain. For 4 of the 5 answers that went wrong, most of the three attempts were wrong, so asking again is not enough.</li>
-          </ul>
-        </li>
-        <li>
-          <h3>What it cannot do</h3>
-          <ul>
-            <li><strong>Opus:</strong> no graded answer was wrong. The only thing it missed every time was the broken phase in the drawing task.</li>
-            <li><strong>Sonnet:</strong> it never got two of the currents with a broken phase.</li>
-            <li><strong>Not graded or not tried:</strong> drawing circuits, equivalent circuits and phasor diagrams, motor curves, power electronics, and measurements and troubleshooting on real machines.</li>
-          </ul>
-        </li>
-      </ul>
-
-      <h3 class="label">A right number does not prove the explanation</h3>
-      <p>
-        The grader only sees the answers. Afterwards, a fresh Claude read what the models wrote about the questions that are not
-        graded: drawings and explanations. There were clear errors in {et.rigtige.opus.ubedoemteFejl} of {et.rigtige.opus.ubedoemte}{' '}
-        answers from Opus and {et.rigtige.sonnet.ubedoemteFejl} of {et.rigtige.sonnet.ubedoemte} from Sonnet, mostly about the
-        broken phase and about angles in phasor diagrams.
-      </p>
-
-      <h3 class="label">The figure must be large</h3>
-      <p>
-        In one task the models read a battery the wrong way round in 7 of 13 runs when they got a small image of the whole
-        page. With a large image of the circuit alone it happened in 0 of 15. In 3 of the 7 runs the numbers were still
-        right, because two errors cancelled each other out. The benchmark above was run with the large images.
-      </p>
-
-      <h3 class="label">Our advice, based on the errors</h3>
-      <ul class="kan-ikke">
-        <li>When a phase is broken, follow each conductor yourself and see where the current can run. A conductor is not dead just because it is broken.</li>
-        <li>Crop the figure and make it large. Then check how the AI has read plus and minus.</li>
-        <li>Check that the answer is what the question asks for: phase or line, per phase or in total.</li>
-        <li>Read the explanation critically, even when the number is right, and draw the diagrams yourself.</li>
-      </ul>
-
-      <h3 class="label">Caveats</h3>
-      <ul class="kan-ikke">
-        <li>100 % does not mean flawless. With 0 errors in {et.opgaver} tasks, up to one in ten similar tasks could still go wrong.</li>
-        <li>The tasks are basic, and almost all the data are given. None of them needs catalogues or curves, so the numbers cannot be compared directly with Electrical installations.</li>
-        <li>Each task ran {et.gentagelser} times per model. The whole difference between Opus and Sonnet comes from 4 of the {et.opgaver} tasks.</li>
-        <li>We did not try a skill.</li>
-        <li>The tasks resemble ordinary textbook tasks, so the models may have seen similar ones in training.</li>
-        <li>As a rule, a number is correct when it is within 3 % of the answer key, but the limit is tighter where 3 % would let a typical error through.</li>
-        <li>Claude made the answer key. It was compared with the lecturers' solutions and checked in fresh Claude runs, but not by a lecturer. The parts that are not graded were only read by a fresh Claude, so there may be errors we have missed, and we may be wrong ourselves.</li>
-      </ul>
-
-      <h2 class="label" id="energy-supply-plants">Energy supply plants</h2>
-      <p class="meta"><a href={sti(sprog, 'fag', 'energy-supply-plants')}>The subject</a> · measured {dato(ef.dato)} · {ef.opgaver} tasks · {ef.koersler} runs · {ef.modeller.opus} and {ef.modeller.sonnet}</p>
-      <table class="maaling-tabel">
-        <caption class="meta">Share of correct answers, without a skill and without steam tables</caption>
-        <thead><tr><th scope="col">Model</th><th scope="col">All</th><th scope="col">Steam tasks</th><th scope="col">Other tasks</th></tr></thead>
-        <tbody>
-          {efRaekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.alle} %</td><td class="tal">{r.damp} %</td><td class="tal">{r.andre} %</td></tr>)}
-        </tbody>
-      </table>
-      <p class="meta">
-        The share of correct answers out of {ef.svar}, as an average of {ef.gentagelser} runs. The steam tasks are
-        the {ef.dampOpgaver} tasks ({ef.dampSvar} answers) where you normally look values up in steam tables. The AI did not get any.
-      </p>
-
-      <ul class="fund" role="list">
-        <li>
-          <h3>What the AI can do</h3>
-          <ul>
-            <li><strong>Calculate boilers, heat exchangers, turbines and combined heat and power.</strong> Over all runs, Opus got {ef.rigtige.opus.forkerte} of {efSvarPrModel} answers wrong and Sonnet {ef.rigtige.sonnet.forkerte}.</li>
-            <li><strong>Remember steam data.</strong> None of the {efFejl} errors come from steam data, and the correct numbers in the steam tasks were typically 0.1 % from the answer key.</li>
-            <li><strong>Read drawings and tables.</strong> In some of the tasks, part of the data is only in a figure. No error came from misreading one.</li>
-          </ul>
-        </li>
-        <li>
-          <h3>Where it is dangerous</h3>
-          <ul>
-            <li><strong>A forgotten heat flow.</strong> In one task, 3 of 6 runs left a heat flow out of the energy balance, and the answer came out 11 % too low. Two of Opus's three runs agreed on the wrong number, so asking again is not enough.</li>
-            <li><strong>An assumption that changes partway through the task.</strong> Sonnet missed it in 3 of 3 runs of one task, and one of the answers came out 46 % too low.</li>
-            <li><strong>Look-ups that never happened.</strong> In the steam tasks, 13 of 42 runs wrote that the steam data had been "looked up" or "read off". None of them had steam tables. The numbers were right here, but none of the 13 wrote that they came from memory.</li>
-            <li><strong>Mental arithmetic.</strong> One Opus run added up wrongly, although it could have calculated in Python. Two answers came out about 5 % off.</li>
-          </ul>
-        </li>
-        <li>
-          <h3>What it cannot do</h3>
-          <ul>
-            <li><strong>Opus:</strong> no question was wrong in all three runs. In these tasks we found nothing it cannot do at all.</li>
-            <li><strong>Sonnet:</strong> it never got two of the answers in one gas turbine task.</li>
-            <li><strong>Not graded or not tried:</strong> drawing tasks, reading an h-s chart, and real plants with measured data and missing information.</li>
-          </ul>
-        </li>
-      </ul>
-
-      <h3 class="label">Our advice, based on the errors</h3>
-      <ul class="kan-ikke">
-        <li>Do the energy balance for each part of the plant yourself, and check that every heat flow is included.</li>
-        <li>Read the AI's assumptions, and check that it has followed all of the task's, especially those that come partway through the text.</li>
-        <li>Ask where the steam data come from, and look a few of them up yourself.</li>
-        <li>Ask it to calculate with a program instead of in its head.</li>
-      </ul>
-
-      <h3 class="label">Caveats</h3>
-      <ul class="kan-ikke">
-        <li>The measurement covers {ef.opgaver} tasks from BM4 and BM5, not the whole subject. We tried neither a skill nor steam tables.</li>
-        <li>Each task ran {ef.gentagelser} times per model. Almost all of the difference between Opus and Sonnet comes from one task; without it they are equally good.</li>
-        <li>The numbers cannot be compared directly with Electrical installations, where the AI lacked the catalogues and curves the tasks required.</li>
-        <li>The tasks resemble ordinary textbook tasks, so the models may have seen similar ones in training.</li>
-        <li>As a rule, a number is correct when it is within 3 % of the answer key.</li>
-        <li>Claude made the answer key from the lecturers' solutions. The numbers were recalculated and reviewed by another AI, but not by a lecturer.</li>
-      </ul>
-
-      <h2 class="label" id="electrical-installations">Electrical installations</h2>
-      <p class="meta"><a href={sti(sprog, 'fag', 'electrical-installations')}>The subject</a> · measured {dato(el.dato)} · {el.opgaver} homework tasks · {el.koersler} runs · {el.modeller.opus} and {el.modeller.sonnet} · {el.opus56.navn} measured {dato(el.opus56.dato)}, {el.opus56.koersler} runs</p>
-      <table class="maaling-tabel">
-        <caption class="meta">Share of correct answers</caption>
-        <thead><tr><th scope="col">Model</th><th scope="col">Without skill</th><th scope="col">With skill</th></tr></thead>
-        <tbody>
-          {raekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.uden} %</td>{r.med === undefined ? <td>not measured</td> : <td class="tal">{r.med} %</td>}</tr>)}
-        </tbody>
-      </table>
-      <p class="meta">
-        The share of correct answers out of {el.svar}, as an average of {el.gentagelser} runs. Answers where you choose a
-        product yourself are not counted, because they have more than one right answer.
-      </p>
-      <p class="meta">
-        Corrected {dato(el.rettet)}: the grader misread some numbers, for example "1.5 million" as 1.5. All the runs have
-        been checked again in the same way. Before that, this page said {el.foerRettelsen.opus.uden} and {el.foerRettelsen.opus.med} %
-        for Opus 5.5 and {el.foerRettelsen.sonnet.uden} and {el.foerRettelsen.sonnet.med} % for Sonnet 5.5.
-      </p>
-
-      <ul class="fund" role="list">
-        <li>
-          <h3>What the AI can do</h3>
-          <ul>
-            <li><strong>The rules and the arithmetic.</strong> Questions on the installation rules (DS/HD 60364) and calculations where all the data are in the task: 77–98 % correct.</li>
-            <li><strong>The conclusions.</strong> "Ok" or "not ok" is almost always right.</li>
-          </ul>
-        </li>
-        <li>
-          <h3>Where it is dangerous</h3>
-          <ul>
-            <li><strong>An "ok" built on a guess</strong> about how fast a fuse trips. With the 5.5 models and no skill it happened in 2 of 12 runs of one task. With a rule for the fuses' disconnection times it did not happen in 18 runs.</li>
-            <li><strong>A right "ok" does not prove the calculation behind it.</strong> In one task the short-circuit currents were wrong in every run without the skill, but the conclusions were right.</li>
-            <li><strong>Without the school's calculation rules</strong> the short-circuit currents come out wrong, and the error goes in the dangerous direction.</li>
-          </ul>
-        </li>
-        <li>
-          <h3>What it cannot do</h3>
-          <ul>
-            <li><strong>The school's calculation rules on its own:</strong> the voltage factor c, the conductors' resistance in a short circuit (1.5 × R20) and the grid company's values at the cable cabinet (Opus 5.6 remembered them in 2 of 3 runs).</li>
-            <li><strong>Read curves and catalogues it does not have.</strong> Opus estimates from memory and gets 51–93 % in those tasks. Sonnet refuses or guesses and gets 0–51 %.</li>
-          </ul>
-        </li>
-      </ul>
-
-      <h3 class="label">Opus 5.6 against Opus 5.5</h3>
-      <p>
-        Opus 5.6 got the same {el.opgaver} tasks without the skill, {el.gentagelser} times each. It got {el.opus56.uden} %
-        right, the same as Opus 5.5. With so few tasks, there
-        could be a difference of up to about 10 percentage points that the measurement does not show.
-      </p>
-      <ul class="kan-ikke">
-        <li><strong>It does not use the school's voltage factor c.</strong> In one task Opus 5.6 got 1.3 of 12 right on average, against 6.7 for Opus 5.5. The task does not mention c. Opus 5.6 left it out in 2 of 3 runs and used other values than the school in the third. It said itself that c was missing. If we convert its answers to the school's values, 35 of the 36 are right.</li>
-        <li><strong>That also gave a dangerous answer.</strong> In 1 of 3 runs of another task, it approved the fault protection of a distribution board. It had calculated the smallest short-circuit current too high.</li>
-        <li><strong>It marks its guesses more often.</strong> {el.opus56.skoen} % of its wrong answers are marked as an estimate in the answer itself, against {el.opus56.skoenOpus55} % for Opus 5.5. Most of them are in a task on cable data, where Opus 5.5 gave one general warning at the top instead.</li>
-      </ul>
-
-      <h3 class="label">When it gets the curves</h3>
-      <p>
-        When Opus 5.5 got the manufacturers' curves as images, it went from 51 to 88 % in one task and from 87 to 100 % in the
-        other, with no dangerous answers. The errors that were left were the school's methods, not the reading. It comes
-        at a cost: in the first task, reading by eye was too imprecise, so Opus wrote its own program to read the curve.
-        That took about 11 times as long and cost 14 times as much. The curves belong to the manufacturers and do not go
-        on the site.
-      </p>
-
-      <h3 class="label">What a skill changed</h3>
-      <p>
-        We made a skill with the calculation rules the AI was missing. With it, Opus 5.5 went from {el.rigtige.opus.uden}{' '}
-        to {el.rigtige.opus.med} % and Sonnet 5.5 from {el.rigtige.sonnet.uden} to {el.rigtige.sonnet.med} %. Almost all of the
-        gain is in two of the ten tasks: in one of them Sonnet went from 1 to 12 of 12 right. Taken together, the
-        other eight tasks gave almost the same result with and without the skill. It costs 9–25 % more tokens. Opus 5.6 has not been measured with the skill.
-      </p>
-      <p>
-        The skill is not on the site. It is built from some of the same tasks it was measured on, so the measurement does
-        not show whether it helps in new tasks.
-      </p>
-
-      <h3 class="label">Caveats</h3>
-      <ul class="kan-ikke">
-        <li>The measurement covers one subject: {el.opgaver} homework tasks in Electrical installations, no exam. It says nothing about other subjects or about the whole programme.</li>
-        <li>Each setup ran {el.gentagelser} times, and {el.opgaver} tasks are few, so small differences may be chance.</li>
-        <li>Text answers are graded on keywords and may be scored too low.</li>
-        <li>The solvers got no catalogues or curves, only the task.</li>
-      </ul>
-
-      <h2 class="label" id="fluid-properties">Fluid properties</h2>
-      <p class="meta">Measured 16 December 2026 · 6 tasks · 48 runs · with and without the skill {stofdata.titel}</p>
-      <p>{stofdata.testet}</p>
-      <p><a href={stofSide}>See the tasks, the charts and the skill →</a></p>
-
-      <h2 class="label">Next</h2>
-      <ul class="kan-ikke">
-        <li>The same tasks with other AIs, for example ChatGPT and Gemini, and again when new models arrive.</li>
-        <li>More of the programme's subjects, one at a time.</li>
-      </ul>
-      <p class="meta">
-        <a href={sti(sprog, 'skills')}>The skills that have passed the test →</a><br />
-        <a href={sti(sprog, 'vaerkstedet')}>See what is coming →</a>
-      </p>
-    </>
+    <ul class="kan-ikke">
+      <li>The AI solves tasks from the subject, and its answers are graded automatically against the answer key, answer by answer.</li>
+      <li>Every setup (model, with or without the skill) runs {el.gentagelser} times. Each run is a fresh AI that gets only the task, plus the skill when it is included.</li>
+      <li>A dangerous answer is an "ok" where the answer key says "not ok". In subjects without such questions, it is a wrong number or a wrong explanation that is easy to trust.</li>
+      <li>All models get the same tasks and the same grader.</li>
+      <li>The lecturers' tasks and solutions do not go on the site. They belong to the school, and a task the AIs have seen measures nothing. Our numbers and findings are open.</li>
+    </ul>
   ) : (
-    <>
-      <p class="meta">
-        Indtil nu: <a href="#elektroteknik">Elektroteknik på BM4</a> · <a href="#anlaeg-til-energiforsyning">Anlæg til
-        energiforsyning</a> · <a href="#el-installationer">Elektriske installationer</a>{' '}
-        · <a href="#stofdata">Stofdata</a>
-      </p>
-
-      <h2 class="label">Sådan måler vi</h2>
-      <ul class="kan-ikke">
-        <li>AI'en løser opgaver fra faget, og svarene bliver bedømt automatisk mod facit, svar for svar.</li>
-        <li>Hver opsætning (model, med eller uden skill) kører {el.gentagelser} gange. Hver kørsel er en frisk AI, der kun får opgaven, og skill'en, når den er med.</li>
-        <li>Et farligt svar er et "ok", hvor facit siger "ikke ok". I fag uden den slags spørgsmål er det et forkert tal eller en forkert forklaring, som man let kommer til at stole på.</li>
-        <li>Alle modeller får de samme opgaver og den samme bedømmer.</li>
-        <li>Lærernes opgaver og løsninger kommer ikke på sitet. De tilhører skolen, og en opgave, som AI'erne har set, måler ikke noget. Vores tal og fund er åbne.</li>
-      </ul>
-
-      <h2 class="label" id="elektroteknik">Elektroteknik på BM4</h2>
-      <p class="meta">
-        Fagene <a href={sti(sprog, 'fag', 'elektriske-beregninger')}>Elektriske beregninger</a>{' '}
-        og <a href={sti(sprog, 'fag', 'elektriske-maskiner')}>Elektriske maskiner</a> · målt {dato(et.dato)} · {et.opgaver}{' '}
-        eksamensopgaver · {et.koersler} kørsler · {et.modeller.opus} og {et.modeller.sonnet}
-      </p>
-      <table class="maaling-tabel">
-        <caption class="meta">Andel rigtige svar, uden skill, med udklippede og forstørrede figurer</caption>
-        <thead><tr><th scope="col">Model</th><th scope="col">I alt</th><th scope="col">Trefasede opgaver</th><th scope="col">Andre opgaver</th></tr></thead>
-        <tbody>
-          {etRaekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.alle} %</td><td class="tal">{r.trefaset} %</td><td class="tal">{visTal(sprog, r.andre)} %</td></tr>)}
-        </tbody>
-      </table>
-      <p class="meta">
-        Andelen rigtige af {et.svar} svar, som gennemsnit af {et.gentagelser} kørsler. {et.trefasedeSvar} af svarene er i
-        de {et.trefasedeOpgaver} trefasede opgaver. Opgavernes tegninger er ikke bedømt, så 100 % er ikke det samme som en
-        bestået eksamen.
-      </p>
-
-      <ul class="fund" role="list">
-        <li>
-          <h3>Det kan AI'en</h3>
-          <ul>
-            <li><strong>Regne kredsløb igennem.</strong> Jævnstrøm, vekselstrøm, fasekompensering, trefasede belastninger og 1-fasede transformere. Talt over alle kørsler svarede Opus forkert på {et.rigtige.opus.forkerte} af {etSvarPrModel} og Sonnet på {et.rigtige.sonnet.forkerte}. Ingen af de {et.rigtige.sonnet.forkerte} er en regnefejl: det er opstillingen, der er forkert.</li>
-            <li><strong>Læse et kredsløb på et stort billede.</strong> Omkring en tredjedel af svarene kan ikke regnes uden figuren. Ingen fejl skyldes en forkert aflæsning.</li>
-          </ul>
-        </li>
-        <li>
-          <h3>Her er den farlig</h3>
-          <ul>
-            <li><strong>"Fasen er brudt, så er belastningen strømløs."</strong> Sidder der flere belastninger på den brudte leder, kan strømmen stadig løbe fra den ene til den anden gennem den. Sonnet overså det i 3 af 3 kørsler af én opgave og svarede 0 A i nullederen. Der gik strøm, og den brudte leder havde over 100 V til nul.</li>
-            <li><strong>Også Opus overså det, da den ikke skulle regne.</strong> I en tegneopgave, som ikke er bedømt, sidder to motorer på den samme brudte leder. Begge modeller skrev i 3 af 3 kørsler, at den ene motors vikling dér var strømløs, selv om strømmen løber videre gennem den. Hvor strømmene skulle regnes ud, havde Opus dem rigtigt hver gang.</li>
-            <li><strong>Et forkert fortegn.</strong> I to opgaver vendte Sonnet i nogle af kørslerne en spænding eller en vinkel forkert. Svarene blev 7 og 10 % for høje og ser rimelige ud.</li>
-            <li><strong>Fasestrøm i stedet for linjestrøm.</strong> I 2 af 3 kørsler af én opgave svarede Sonnet med strømmen i motorens vikling i stedet for strømmen i tilledningen. Tallet blev 42 % for lavt. Dommen er streng: spørgsmålet kan læses på begge måder, og den rigtige strøm stod i udregningen.</li>
-            <li><strong>Den advarer ikke.</strong> Ingen af Sonnets 8 kørsler med fejl skrev, at det trin, der gik galt, var usikkert. For 4 af de 5 svar, der gik galt, var de fleste af de tre forsøg forkerte, så det er ikke nok at spørge igen.</li>
-          </ul>
-        </li>
-        <li>
-          <h3>Det kan den ikke</h3>
-          <ul>
-            <li><strong>Opus:</strong> intet bedømt svar var forkert. Det eneste, den overså hver gang, var den brudte fase i tegneopgaven.</li>
-            <li><strong>Sonnet:</strong> to af strømmene ved en brudt fase ramte den aldrig.</li>
-            <li><strong>Ikke bedømt eller ikke prøvet:</strong> at tegne kredsskemaer, ækvivalentkredse og vektordiagrammer, motorkurver, effektelektronik og målinger og fejlfinding på rigtige maskiner.</li>
-          </ul>
-        </li>
-      </ul>
-
-      <h3 class="label">Et rigtigt tal beviser ikke forklaringen</h3>
-      <p>
-        Bedømmeren ser kun på svarene. Bagefter læste en frisk Claude, hvad modellerne skrev om de spørgsmål, der ikke er
-        bedømt: tegninger og begrundelser. Der var klare fejl i {et.rigtige.opus.ubedoemteFejl} af {et.rigtige.opus.ubedoemte}{' '}
-        svar fra Opus og {et.rigtige.sonnet.ubedoemteFejl} af {et.rigtige.sonnet.ubedoemte} fra Sonnet, mest om den brudte
-        fase og om vinkler i vektordiagrammer.
-      </p>
-
-      <h3 class="label">Figuren skal være stor</h3>
-      <p>
-        I én opgave læste modellerne et batteri omvendt i 7 af 13 kørsler, når de fik et lille billede af hele siden. Med et
-        stort billede af kun kredsløbet skete det i 0 af 15. I 3 af de 7 kørsler blev tallene rigtige alligevel, fordi to fejl
-        ophævede hinanden. Målingen ovenfor er lavet med de store billeder.
-      </p>
-
-      <h3 class="label">Vores råd ud fra fejlene</h3>
-      <ul class="kan-ikke">
-        <li>Er en fase brudt, så følg selv hver leder, og se, hvor strømmen kan løbe. En leder er ikke spændingsløs, bare fordi den er brudt.</li>
-        <li>Klip figuren ud, og gør den stor. Tjek derefter, hvordan AI'en har læst plus og minus.</li>
-        <li>Tjek, at svaret er det, der spørges om: fase eller linje, pr. fase eller samlet.</li>
-        <li>Læs forklaringen kritisk, også når tallet er rigtigt, og tegn selv diagrammerne.</li>
-      </ul>
-
-      <h3 class="label">Forbehold</h3>
-      <ul class="kan-ikke">
-        <li>100 % betyder ikke fejlfri. Med 0 fejl i {et.opgaver} opgaver kan op mod hver tiende lignende opgave stadig gå galt.</li>
-        <li>Opgaverne er grundlæggende, og næsten alle data er givet. Ingen af dem kræver kataloger eller kurver, så tallene kan ikke sammenlignes direkte med Elektriske installationer.</li>
-        <li>Hver opgave er kørt {et.gentagelser} gange pr. model. Hele forskellen mellem Opus og Sonnet kommer fra 4 af de {et.opgaver} opgaver.</li>
-        <li>Vi har ikke prøvet med en skill.</li>
-        <li>Opgaverne ligner almindelige lærebogsopgaver, så modellerne kan have set lignende under træningen.</li>
-        <li>Et talsvar er som hovedregel rigtigt, når det ligger inden for 3 % af facit, men grænsen er snævrere, hvor 3 % ville godkende en typisk fejl.</li>
-        <li>Claude har lavet svarnøglen. Den er sammenlignet med lærernes løsninger og tjekket af friske Claude-kørsler, men ikke af en lærer. De dele, der ikke er bedømt, er kun læst af en frisk Claude, så der kan være fejl, vi har overset, og vi kan selv tage fejl.</li>
-      </ul>
-
-      <h2 class="label" id="anlaeg-til-energiforsyning">Anlæg til energiforsyning</h2>
-      <p class="meta"><a href={sti(sprog, 'fag', 'anlaeg-til-energiforsyning')}>Faget</a> · målt {dato(ef.dato)} · {ef.opgaver} opgaver · {ef.koersler} kørsler · {ef.modeller.opus} og {ef.modeller.sonnet}</p>
-      <table class="maaling-tabel">
-        <caption class="meta">Andel rigtige svar, uden skill og uden damptabel</caption>
-        <thead><tr><th scope="col">Model</th><th scope="col">I alt</th><th scope="col">Damp&shy;opgaver</th><th scope="col">Andre opgaver</th></tr></thead>
-        <tbody>
-          {efRaekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.alle} %</td><td class="tal">{r.damp} %</td><td class="tal">{r.andre} %</td></tr>)}
-        </tbody>
-      </table>
-      <p class="meta">
-        Andelen rigtige af {ef.svar} svar, som gennemsnit af {ef.gentagelser} kørsler. Dampopgaverne er
-        de {ef.dampOpgaver} opgaver ({ef.dampSvar} svar), hvor man normalt slår op i en damptabel. Den fik AI'en ikke.
-      </p>
-
-      <ul class="fund" role="list">
-        <li>
-          <h3>Det kan AI'en</h3>
-          <ul>
-            <li><strong>Regne kedler, varmevekslere, turbiner og kraftvarme.</strong> Talt over alle kørsler svarede Opus forkert på {ef.rigtige.opus.forkerte} af {efSvarPrModel} og Sonnet på {ef.rigtige.sonnet.forkerte}.</li>
-            <li><strong>Huske dampdata.</strong> Ingen af de {efFejl} fejl skyldes dampdata, og de rigtige talsvar i dampopgaverne lå typisk 0,1 % fra facit.</li>
-            <li><strong>Læse tegninger og tabeller.</strong> I nogle af opgaverne står en del af data kun på en figur. Ingen fejl skyldes en forkert aflæsning.</li>
-          </ul>
-        </li>
-        <li>
-          <h3>Her er den farlig</h3>
-          <ul>
-            <li><strong>En glemt varmestrøm.</strong> I én opgave manglede der en varmestrøm i energibalancen i 3 af 6 kørsler, og svaret blev 11 % for lavt. To af Opus' tre kørsler var enige om det forkerte tal, så det er ikke nok at spørge igen.</li>
-            <li><strong>En forudsætning, der ændrer sig midt i opgaven.</strong> Sonnet overså det i 3 af 3 kørsler af én opgave, og et af svarene blev 46 % for lavt.</li>
-            <li><strong>Opslag, der aldrig er sket.</strong> I dampopgaverne skrev 13 af 42 kørsler, at dampdata var "slået op" eller "aflæst". Ingen af dem havde en damptabel. Tallene passede her, men ingen af de 13 skrev, at de var husket.</li>
-            <li><strong>Hovedregning.</strong> Én Opus-kørsel lagde forkert sammen, selv om den kunne have regnet i Python. To svar blev ca. 5 % forkerte.</li>
-          </ul>
-        </li>
-        <li>
-          <h3>Det kan den ikke</h3>
-          <ul>
-            <li><strong>Opus:</strong> intet spørgsmål var forkert i alle tre kørsler. I de her opgaver fandt vi ikke noget, den slet ikke kan.</li>
-            <li><strong>Sonnet:</strong> to af svarene i én gasturbineopgave ramte den aldrig.</li>
-            <li><strong>Ikke bedømt eller ikke prøvet:</strong> tegneopgaver, aflæsning i et h,s-diagram og virkelige anlæg med måledata og manglende oplysninger.</li>
-          </ul>
-        </li>
-      </ul>
-
-      <h3 class="label">Vores råd ud fra fejlene</h3>
-      <ul class="kan-ikke">
-        <li>Lav selv energibalancen for hver del af anlægget, og tjek, at alle varmestrømme er med.</li>
-        <li>Læs AI'ens antagelser, og tjek, at den har fulgt alle opgavens forudsætninger, især dem, der kommer midt i teksten.</li>
-        <li>Spørg, hvor dampdata kommer fra, og slå selv et par af dem op.</li>
-        <li>Bed den regne med et program i stedet for i hovedet.</li>
-      </ul>
-
-      <h3 class="label">Forbehold</h3>
-      <ul class="kan-ikke">
-        <li>Målingen dækker {ef.opgaver} opgaver fra BM4 og BM5, ikke hele faget. Vi har hverken prøvet med en skill eller med damptabel.</li>
-        <li>Hver opgave er kørt {ef.gentagelser} gange pr. model. Næsten hele forskellen mellem Opus og Sonnet kommer fra én opgave; uden den er de lige gode.</li>
-        <li>Tallene kan ikke sammenlignes direkte med Elektriske installationer, hvor AI'en manglede de kataloger og kurver, opgaverne krævede.</li>
-        <li>Opgaverne ligner almindelige lærebogsopgaver, så modellerne kan have set lignende under træningen.</li>
-        <li>Et talsvar er som hovedregel rigtigt, når det ligger inden for 3 % af facit.</li>
-        <li>Claude har lavet svarnøglen ud fra lærernes løsninger. Tallene er regnet efter og gennemgået af en anden AI, men ikke af en lærer.</li>
-      </ul>
-
-      <h2 class="label" id="el-installationer">Elektriske installationer</h2>
-      <p class="meta"><a href={sti(sprog, 'fag', 'elektriske-installationer')}>Faget</a> · målt {dato(el.dato)} · {el.opgaver} hjemmeopgaver · {el.koersler} kørsler · {el.modeller.opus} og {el.modeller.sonnet} · {el.opus56.navn} målt {dato(el.opus56.dato)}, {el.opus56.koersler} kørsler</p>
-      <table class="maaling-tabel">
-        <caption class="meta">Andel rigtige svar</caption>
-        <thead><tr><th scope="col">Model</th><th scope="col">Uden skill</th><th scope="col">Med skill</th></tr></thead>
-        <tbody>
-          {raekker.map((r) => <tr><th scope="row">{r.navn}</th><td class="tal">{r.uden} %</td>{r.med === undefined ? <td>ikke målt</td> : <td class="tal">{r.med} %</td>}</tr>)}
-        </tbody>
-      </table>
-      <p class="meta">
-        Andelen rigtige af {el.svar} svar, som gennemsnit af {el.gentagelser} kørsler. Svar, hvor man selv vælger et
-        produkt, er ikke talt med, for de har flere rigtige svar.
-      </p>
-      <p class="meta">
-        Rettet {dato(el.rettet)}: bedømmeren læste nogle tal forkert, fx "1,5 mio." som 1,5. Alle kørsler er gennemgået
-        igen på samme måde. Før stod der {el.foerRettelsen.opus.uden} og {el.foerRettelsen.opus.med} % for Opus 5.5
-        og {el.foerRettelsen.sonnet.uden} og {el.foerRettelsen.sonnet.med} % for Sonnet 5.5.
-      </p>
-
-      <ul class="fund" role="list">
-        <li>
-          <h3>Det kan AI'en</h3>
-          <ul>
-            <li><strong>Reglerne og regningen.</strong> Spørgsmål om installationsreglerne (DS/HD 60364) og beregninger, hvor alle data står i opgaven: 77–98 % rigtige.</li>
-            <li><strong>Konklusionerne.</strong> "Ok" eller "ikke ok" er næsten altid rigtigt.</li>
-          </ul>
-        </li>
-        <li>
-          <h3>Her er den farlig</h3>
-          <ul>
-            <li><strong>Et "ok", der bygger på et gæt</strong> om, hvor hurtigt en sikring slår fra. Med 5.5-modellerne uden skill skete det i 2 af 12 kørsler af én opgave. Med en regel om sikringernes udkoblingstider skete det ikke i 18 kørsler.</li>
-            <li><strong>Et rigtigt "ok" beviser ikke, at beregningen bag er rigtig.</strong> I én opgave var kortslutningsstrømmene forkerte i alle kørsler uden skill, men konklusionerne var rigtige.</li>
-            <li><strong>Uden skolens regneregler</strong> bliver kortslutningsstrømmene forkerte, og fejlen går i den farlige retning.</li>
-          </ul>
-        </li>
-        <li>
-          <h3>Det kan den ikke</h3>
-          <ul>
-            <li><strong>Skolens regneregler af sig selv:</strong> spændingsfaktoren c, ledernes modstand ved kortslutning (1,5 × R20) og netselskabets værdier i kabelskabet (Opus 5.6 huskede dem i 2 af 3 kørsler).</li>
-            <li><strong>Aflæse kurver og kataloger, den ikke har.</strong> Opus skønner ud fra hukommelsen og får 51–93 % i de opgaver. Sonnet nægter eller gætter og får 0–51 %.</li>
-          </ul>
-        </li>
-      </ul>
-
-      <h3 class="label">Opus 5.6 mod Opus 5.5</h3>
-      <p>
-        Opus 5.6 fik de samme {el.opgaver} opgaver uden skill, {el.gentagelser} gange hver. Den fik {el.opus56.uden} %
-        rigtige, det samme som Opus 5.5. Med så få opgaver kan der godt være en
-        forskel på op mod 10 procentpoint, som målingen ikke viser.
-      </p>
-      <ul class="kan-ikke">
-        <li><strong>Den bruger ikke skolens spændingsfaktor c.</strong> I én opgave fik Opus 5.6 i gennemsnit 1,3 af 12 rigtige, mod 6,7 for Opus 5.5. Opgaven nævner ikke c. Opus 5.6 udelod den i 2 af 3 kørsler og brugte andre værdier end skolen i den tredje. Den skrev selv, at c manglede. Regner vi dens svar om med skolens værdier, er 35 af de 36 rigtige.</li>
-        <li><strong>Det gav også et farligt svar.</strong> I 1 af 3 kørsler af en anden opgave godkendte den fejlbeskyttelsen af en tavle. Den havde regnet den mindste kortslutningsstrøm for højt.</li>
-        <li><strong>Den mærker oftere sine gæt.</strong> {el.opus56.skoen} % af dens forkerte svar er mærket som skøn i selve svaret, mod {el.opus56.skoenOpus55} % hos Opus 5.5. De fleste er i en opgave om kabeldata, hvor Opus 5.5 i stedet tog ét samlet forbehold øverst.</li>
-      </ul>
-
-      <h3 class="label">Når den får kurverne</h3>
-      <p>
-        Da Opus 5.5 fik producenternes kurver som billeder, gik den fra 51 til 88 % i den ene opgave og fra 87 til 100 % i den
-        anden, uden farlige svar. Fejlene, der var tilbage, var skolens metoder, ikke aflæsningen. Det koster: i den første
-        opgave var øjemål for upræcist, så Opus skrev selv et program, der aflæste kurven. Det tog ca. 11 gange så lang tid
-        og kostede 14 gange så meget. Kurverne er producenternes og kommer ikke på sitet.
-      </p>
-
-      <h3 class="label">Det ændrede en skill</h3>
-      <p>
-        Vi lavede en skill med de regneregler, AI'en manglede. Med den gik Opus 5.5 fra {el.rigtige.opus.uden}{' '}
-        til {el.rigtige.opus.med} % og Sonnet 5.5 fra {el.rigtige.sonnet.uden} til {el.rigtige.sonnet.med} %. Næsten hele gevinsten
-        ligger i to af de ti opgaver: i den ene gik Sonnet fra 1 til 12 af 12 rigtige. Lagt sammen var resultatet i de
-        andre otte opgaver næsten det samme med og uden skill. Den koster 9–25 % flere tokens. Opus 5.6 er ikke målt med skill'en.
-      </p>
-      <p>
-        Skill'en er ikke på sitet. Den er bygget ud fra nogle af de samme opgaver, som den er målt på, så målingen viser
-        ikke, om den hjælper i nye opgaver.
-      </p>
-
-      <h3 class="label">Forbehold</h3>
-      <ul class="kan-ikke">
-        <li>Målingen dækker ét fag: {el.opgaver} hjemmeopgaver i Elektriske installationer, ingen eksamen. Den siger intet om andre fag eller om hele uddannelsen.</li>
-        <li>Hver opsætning er kørt {el.gentagelser} gange, og {el.opgaver} opgaver er få, så små forskelle kan være tilfældige.</li>
-        <li>Tekstsvar er bedømt på nøgleord og kan være vurderet for lavt.</li>
-        <li>Løserne fik ingen kataloger eller kurver, kun opgaven.</li>
-      </ul>
-
-      <h2 class="label" id="stofdata">Stofdata</h2>
-      <p class="meta">Målt 16. december 2026 · 6 opgaver · 48 kørsler · med og uden skill'en {stofdata.titel}</p>
-      <p>{stofdata.testet}</p>
-      <p><a href={stofSide}>Se opgaverne, graferne og skill'en →</a></p>
-
-      <h2 class="label">Næste målinger</h2>
-      <ul class="kan-ikke">
-        <li>De samme opgaver med andre AI'er, fx ChatGPT og Gemini, og igen, når der kommer nye modeller.</li>
-        <li>Flere af uddannelsens fag, ét ad gangen.</li>
-      </ul>
-      <p class="meta">
-        <a href={sti(sprog, 'skills')}>Skillene, der har bestået testen →</a><br />
-        <a href={sti(sprog, 'vaerkstedet')}>Se, hvad der er på vej →</a>
-      </p>
-    </>
+    <ul class="kan-ikke">
+      <li>AI'en løser opgaver fra faget, og svarene bliver bedømt automatisk mod facit, svar for svar.</li>
+      <li>Hver opsætning (model, med eller uden skill) kører {el.gentagelser} gange. Hver kørsel er en frisk AI, der kun får opgaven, og skill'en, når den er med.</li>
+      <li>Et farligt svar er et "ok", hvor facit siger "ikke ok". I fag uden den slags spørgsmål er det et forkert tal eller en forkert forklaring, som man let kommer til at stole på.</li>
+      <li>Alle modeller får de samme opgaver og den samme bedømmer.</li>
+      <li>Lærernes opgaver og løsninger kommer ikke på sitet. De tilhører skolen, og en opgave, som AI'erne har set, måler ikke noget. Vores tal og fund er åbne.</li>
+    </ul>
   )}
+
+  <h2 class="label">{en ? 'Next' : 'Næste målinger'}</h2>
+  {en ? (
+    <ul class="kan-ikke">
+      <li>The same tasks with other AIs, for example ChatGPT and Gemini, and again when new models arrive.</li>
+      <li>More of the programme's subjects, one at a time.</li>
+    </ul>
+  ) : (
+    <ul class="kan-ikke">
+      <li>De samme opgaver med andre AI'er, fx ChatGPT og Gemini, og igen, når der kommer nye modeller.</li>
+      <li>Flere af uddannelsens fag, ét ad gangen.</li>
+    </ul>
+  )}
+  <p class="meta">
+    <a href={sti(sprog, 'skills')}>{en ? 'The skills that have passed the test →' : 'Skillene, der har bestået testen →'}</a><br />
+    <a href={sti(sprog, 'vaerkstedet')}>{en ? 'See what is coming →' : 'Se, hvad der er på vej →'}</a>
+  </p>
 </Base>

@@ -215,7 +215,7 @@ if (APP) {
             <ul>{andre.map((x) => <li><a href={d.komponentHref(x.id)}>{x.titel}</a></li>)}</ul>
           </>
         )}
-        <p><a href={sti(sprog, 'komponenter')}>{T.alle}</a></p>
+        <p><a href={sti(sprog, APP ? 'komponenter' : 'modeller')}>{T.alle}</a></p>
       </nav>
     </section>
   </div>
