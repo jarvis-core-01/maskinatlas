@@ -4,7 +4,7 @@
   "beskrivelse": "Tube axial fan with seven twisted blades on a hub, driven by a motor that sits inside the tube, cut open. The blades give the air a pressure rise in the direction of the axis. The angle between the blade and the axis grows towards the tip, because the blade moves faster further out, and after the impeller the air rotates.",
   "kilde": {
     "model": "AXC 630, air direction S, motor size 80–112",
-    "udgave": "C630AXC, Systemair online catalogue, 2024",
+    "udgiver": "Systemair (copy at ventilatory.net)", "udgave": "C630AXC, Systemair online catalogue, 2024",
     "maal": [
       "The inside diameter and length of the tube, the sheet thickness and the outside diameter, bolt circle, number of holes and hole diameter of the flanges (the dimension table)",
       "The length and width of the foot and the height from the axis down to the foot (the dimension table)",

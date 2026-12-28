@@ -16,7 +16,7 @@ const FL = { D: 152.4, t: 19.1, k: 120.7, huller: 4, d: 19.1, rf: 92.1, rfH: 1.6
 // Antaget
 const R_BOR = 26.25; // boringen som et rør med tommetal to, schedule 40
 const R_HUS = 36.5;
-const R_NAV = 15; // rotornavet; keglerne er en anelse mindre (teksten)
+const R_NAV = 15; // rotornavet; den forreste kegle er en anelse mindre, så lidt af strømmen rammer navet (teksten)
 const R_VINGE = R_BOR - 0.6;
 const VINGER = 12;
 const VINKEL = (30 * Math.PI) / 180; // vingernes vinkel mod strømmen, midt i guidens interval
@@ -72,8 +72,8 @@ export const turbinemaaler: Komponent = {
   labels: [
     { id: 'tm_rotor', lag: 'dele', gruppe: 'Indmad', navn: 'Rotor', def: 'En rotor med skrå vinger, der drejer på glidelejer af hårdmetal. En stejlere vinkel giver flere omdrejninger, men et større aksialt tryk.' },
     { id: 'tm_ophaeng', lag: 'dele', gruppe: 'Indmad', navn: 'Ophæng', def: 'Ophængsvingerne holder akslen midt i røret og retter strømmen ud, så den løber parallelt med aksen ind på rotoren.' },
-    { id: 'tm_kegle_op', lag: 'dele', gruppe: 'Indmad', navn: 'Opstrøms kegle', def: 'Keglen leder væsken ud mod vingerne. Den skarpe kant giver et lille trykfald, der trækker rotoren lidt mod strømmen.' },
-    { id: 'tm_kegle_ned', lag: 'dele', gruppe: 'Indmad', navn: 'Nedstrøms kegle', def: 'Keglen efter rotoren. Den er en anelse mindre end navet, så strømmen rammer navet og skubber rotoren lidt tilbage.' },
+    { id: 'tm_kegle_op', lag: 'dele', gruppe: 'Indmad', navn: 'Opstrøms kegle', def: 'Keglen leder væsken ud mod vingerne. Her løber væsken hurtigere, så trykket er lidt lavere end bag rotoren, og det trækker rotoren frem. Rotorens nav rager en anelse ud over keglen, så lidt af strømmen rammer det og holder igen.' },
+    { id: 'tm_kegle_ned', lag: 'dele', gruppe: 'Indmad', navn: 'Nedstrøms kegle', def: 'Keglen efter rotoren. Den lader strømmen samle sig roligt igen bag navet, så der er mindre hvirvel og tryktab.' },
     { id: 'tm_pickoff', lag: 'dele', gruppe: 'Hus og elektronik', navn: 'Pickoffs', def: 'To pickoff-spoler i montagepladen over vingespidserne. Hver vinge, der passerer, ændrer magnetfeltet og giver en spændingspuls.' },
     { id: 'tm_hus', lag: 'dele', gruppe: 'Hus og elektronik', navn: 'Målerhus', def: 'Huset er et rør med flanger. Indmaden sidder i det som en samlet enhed, der bæres af ophængene i begge ender.' },
     { id: 'tm_flange', lag: 'dele', gruppe: 'Hus og elektronik', navn: 'Flanger', def: 'Flanger efter den amerikanske flangenorm med hævet tætningsflade. Måleren boltes ind mellem flangerne i rørledningen.' },
@@ -82,7 +82,7 @@ export const turbinemaaler: Komponent = {
     { id: 'tm_modtryk', lag: 'tryk', navn: 'Modtryk', symbol: 'p', enhed: 'bar', def: 'Trykket efter måleren skal være højt nok, ellers kan væsken fordampe eller kavitere i måleren, så den viser for meget og tager skade.' },
     { id: 'tm_n', lag: 'effekt', navn: 'Omdrejningstal', symbol: 'n', enhed: 'o/min', def: 'Rotorens omdrejningstal er proportionalt med væskens hastighed gennem måleren.' },
     { id: 'tm_k', lag: 'effekt', navn: 'K-faktor', symbol: 'K', enhed: 'pulser/m³', def: 'Antal pulser pr. volumen. Den findes ved kalibrering og er næsten konstant over målerens område.' },
-    { id: 'tm_svaev', lag: 'effekt', navn: 'Svævende rotor', def: 'Trykforskellen over vingerne skubber rotoren mod strømmen, og strømmen mod navet skubber den tilbage. Rotoren svæver mellem keglerne og rører næsten ikke trykskiverne.' },
+    { id: 'tm_svaev', lag: 'effekt', navn: 'Svævende rotor', def: 'To aksiale kræfter holder hinanden i balance: Et lavere tryk foran rotoren trækker den mod strømmen, og væsken, der rammer navet, trykker den den anden vej. Derfor ligger rotoren frit mellem keglerne, og trykskiverne bliver næsten ikke slidt.' },
     { id: 'tm_puls', lag: 'strom', navn: 'Pulssignal', def: 'Spolen i pickoffen giver en vekselspænding med en periode for hver vinge, der passerer. Frekvensen er proportional med flowet.' },
     { id: 'tm_felt', lag: 'strom', navn: 'Magnetfelt', def: 'Magneten i pickoffen sender sit felt gennem vingespidserne. Hver vinge, der passerer, bøjer feltet, og det giver en spændingspuls i spolen.' },
   ],

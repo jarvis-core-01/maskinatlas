@@ -87,7 +87,7 @@
     },
     "rm_dp": {
       "navn": "Pressure loss",
-      "def": "The pressure drop across the meter is small and almost the same at all flows, because it is set by the weight of the float and not by the flow."
+      "def": "The pressure drop across the meter is small and almost the same however much flows through. It only has to carry the float."
     },
     "rm_omraade": {
       "navn": "Measuring range",

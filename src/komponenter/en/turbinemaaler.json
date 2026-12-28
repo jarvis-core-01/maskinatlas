@@ -43,8 +43,8 @@
   "labels": {
     "tm_rotor": { "navn": "Rotor", "def": "A rotor with inclined blades that turns on cemented carbide journal bearings. A steeper angle gives more revolutions, but a larger axial thrust." },
     "tm_ophaeng": { "navn": "Hanger", "def": "The hanger blades hold the shaft in the middle of the pipe and straighten the flow, so it runs parallel to the axis onto the rotor." },
-    "tm_kegle_op": { "navn": "Upstream cone", "def": "The cone guides the liquid out towards the blades. The sharp edge gives a small pressure drop that pulls the rotor slightly against the flow." },
-    "tm_kegle_ned": { "navn": "Downstream cone", "def": "The cone after the rotor. It is slightly smaller than the hub, so the flow strikes the hub and pushes the rotor slightly back." },
+    "tm_kegle_op": { "navn": "Upstream cone", "def": "The cone guides the liquid out towards the blades. The liquid runs faster here, so the pressure is slightly lower than behind the rotor, and that draws the rotor forward. The hub of the rotor sticks out a little beyond the cone, so some of the flow strikes it and holds the rotor back." },
+    "tm_kegle_ned": { "navn": "Downstream cone", "def": "The cone after the rotor. It lets the flow close up smoothly again behind the hub, so there is less swirl and pressure loss." },
     "tm_pickoff": { "navn": "Pickoffs", "def": "Two pickoff coils in the mounting pad above the blade tips. Each blade that passes changes the magnetic field and gives a voltage pulse." },
     "tm_hus": { "navn": "Meter body", "def": "The body is a pipe with flanges. The internals sit in it as one assembly, carried by the hangers at both ends." },
     "tm_flange": { "navn": "Flanges", "def": "Flanges according to the American flange standard with a raised face. The meter is bolted between the flanges in the pipeline." },
@@ -53,7 +53,7 @@
     "tm_modtryk": { "navn": "Back pressure", "def": "The pressure after the meter must be high enough, otherwise the liquid can flash or cavitate in the meter, so it reads too much and is damaged." },
     "tm_n": { "navn": "Rotor speed", "enhed": "rpm", "def": "The rotor speed is proportional to the velocity of the liquid through the meter." },
     "tm_k": { "navn": "K-factor", "enhed": "pulses/m³", "def": "Number of pulses per volume. It is found by calibration and is almost constant over the range of the meter." },
-    "tm_svaev": { "navn": "Floating rotor", "def": "The pressure difference across the blades pushes the rotor against the flow, and the flow onto the hub pushes it back. The rotor floats between the cones and hardly touches the thrust washers." },
+    "tm_svaev": { "navn": "Floating rotor", "def": "Two axial forces balance each other: a lower pressure in front of the rotor draws it against the flow, and the liquid striking the hub presses it the other way. The rotor therefore runs free between the cones, and the thrust washers hardly wear." },
     "tm_puls": { "navn": "Pulse signal", "def": "The coil in the pickoff gives an alternating voltage with one period for each blade that passes. The frequency is proportional to the flow." },
     "tm_felt": { "navn": "Magnetic field", "def": "The magnet in the pickoff sends its field through the blade tips. Each blade that passes deflects the field, and that gives a voltage pulse in the coil." }
   }

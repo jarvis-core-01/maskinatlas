@@ -47,19 +47,19 @@
   "labels": {
     "mk_membran": {
       "navn": "Diaphragm group",
-      "def": "Three thin metal diaphragms separate the gas from the oil. The middle one has grooves out to a leak detection port, so a failure of one diaphragm is detected while the other two still seal."
+      "def": "Three thin metal diaphragms lie on top of each other between the gas and the oil. If one of them cracks, the pressure seeps into the grooves in the middle one and on to a leak detection port, so the fault is found before gas and oil mix."
     },
     "mk_hulrum": {
       "navn": "Cavities",
-      "def": "The cavities in the process and hydraulic plates are mirror images. The contour determines how the diaphragm bends and how large the displacement is. The depth is shown three times larger."
+      "def": "A shallow, bowl-shaped space on each side of the diaphragm, with gas on one side and oil on the other. The shape supports the diaphragm when it lies all the way out, so it is not bent too sharply, and the depth decides how much gas is moved per stroke. The depth is shown three times larger."
     },
     "mk_ventil": {
       "navn": "Check valves",
-      "def": "Spring-loaded suction and discharge valves that open only when the pressure difference across them is right."
+      "def": "The suction valve lets gas in when the pressure in the cavity falls below that in the suction line. The discharge valve lets it out when the pressure rises above that in the discharge line. A spring closes them again."
     },
     "mk_hoved": {
       "navn": "Process and hydraulic head",
-      "def": "The process plate has cooling passages for the heat of compression. The heads are clamped together, and the gas is sealed with static seals, O-rings or metal to metal, so the leakage is virtually zero."
+      "def": "The gas gets hot when it is squeezed, so there are channels for cooling water in the process plate. The bolts clamp the two heads together round the diaphragms. The gas has only fixed joints around it, with O-rings or metal to metal, and no piston rings or shaft seal, so almost nothing escapes."
     },
     "mk_stempel": {
       "navn": "Hydraulic piston",
@@ -71,11 +71,11 @@
     },
     "mk_injektion": {
       "navn": "Injection pump",
-      "def": "A small pump on the extension of the crankshaft injects a little extra oil on every stroke, so the diaphragm is always pressed fully up into the cavity."
+      "def": "A little oil always leaks past the piston. A small pump driven by the crankshaft tops it up on every stroke, and a little too much on purpose, so the diaphragm reaches all the way up into the cavity."
     },
     "mk_begraenser": {
       "navn": "Pressure limiter",
-      "def": "The extra oil flows back through the pressure limiter when the oil pressure reaches its setting. It controls the amount of oil in the hydraulic system and is not a safety valve."
+      "def": "A valve that lets the surplus oil out again at the end of every stroke. It therefore opens all the time in normal operation, unlike a safety valve, which only opens when something is wrong."
     },
     "mk_sug": {
       "navn": "Suction",
@@ -91,7 +91,7 @@
     },
     "mk_v": {
       "navn": "Swept volume",
-      "def": "The sum of the volumes of the two cavities is the swept volume of the diaphragm group. The piston must displace a little more, and the excess flows through the pressure limiter."
+      "def": "The volume the diaphragms move in one stroke, from lying all the way down on the oil side to lying all the way up on the gas side. The piston moves a little more oil than that, and the rest goes out through the pressure limiter."
     },
     "mk_n": {
       "navn": "Speed",

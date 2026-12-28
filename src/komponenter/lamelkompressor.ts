@@ -75,7 +75,7 @@ export const lamelkompressor: Komponent = {
     { id: 'lk_stator', lag: 'dele', gruppe: 'Stator og porte', navn: 'Stator', def: 'Cylinderen, som lamelspidserne glider langs. Fordi rotoren er excentrisk, vokser kamrene på den ene side og skrumper på den anden.' },
     { id: 'lk_ind', lag: 'dele', gruppe: 'Stator og porte', navn: 'Indløbsport', def: 'Et bredt vindue i statoren, hvor kamrene fyldes, mens de vokser. Det lukker, når kammeret er nær sit største volumen.' },
     { id: 'lk_ud', lag: 'dele', gruppe: 'Stator og porte', navn: 'Udløbsport', def: 'Et smalt vindue lige før tætningslinjen. Dets plads bestemmer, hvor meget luften er komprimeret, når kammeret åbner mod udløbet.' },
-    { id: 'lk_olie', lag: 'dele', gruppe: 'Stator og porte', navn: 'Olieindsprøjtning', def: 'Olie sprøjtes ind i kamrene gennem dyser langs aksen. Den køler luften under kompressionen, smører lamellerne og tætner spalterne.' },
+    { id: 'lk_olie', lag: 'dele', gruppe: 'Stator og porte', navn: 'Olieindsprøjtning', def: 'En række dyser på langs af statoren sprøjter olie ind til luften. Olien tager varmen fra kompressionen, smører lamellerne og tætner spalterne.' },
     { id: 'lk_daek', lag: 'dele', gruppe: 'Stator og porte', navn: 'Endedæksler', def: 'Endedækslerne lukker kamrene i begge ender og bærer akslens lejer. Det forreste er fjernet her, så kamrene kan ses.' },
     { id: 'lk_p', lag: 'tryk', navn: 'Tryk i kamrene', symbol: 'p', enhed: 'bar', def: 'Kamrene er farvet efter trykket: lavt mens de fyldes, stigende mens de skrumper, og højt når de åbner mod udløbet.' },
     { id: 'lk_v', lag: 'tryk', navn: 'Kammervolumen', symbol: 'V', enhed: 'cm³', def: 'Kammeret er størst forneden, hvor rotoren er længst fra statoren, og mindst ved tætningslinjen.' },

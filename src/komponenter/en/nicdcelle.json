@@ -20,7 +20,7 @@
     "stykliste": "The cross section of the single cell: flame arresting vent, safety terminals, electrode edges, electrode frames, corrugated perforated separator, pocket plates and distance plate in a plastic container",
     "bilag": [
       {
-        "titel": "Sunica Ni-Cd battery, Technical manual",
+        "titel": "Sunica Ni-Cd battery, Technical manual", "udgiver": "Saft (copy in a public tender from Masaryk University)",
         "udgave": "Technical manual",
         "brugtTil": "The active materials, the electrolyte of potassium hydroxide with lithium hydroxide and the gas evolution on overcharge; Sunica is another make with the same pocket plate technology"
       }
@@ -46,7 +46,7 @@
     "nc_pos": { "navn": "Positive plates", "def": "Pocket plates with nickel hydroxide as active material. The material sits in horizontal pockets of perforated steel strip, so it cannot fall off." },
     "nc_neg": { "navn": "Negative plates", "def": "Pocket plates with cadmium as active material, in pockets of the same perforated steel strip as the positive plates." },
     "nc_sep": { "navn": "Separator", "def": "A corrugated, perforated plastic sheet between the plates. It insulates the plates from each other and lets the electrolyte circulate freely." },
-    "nc_ramme": { "navn": "Electrode frame", "def": "The edge at the top and the side bars close the pockets and lead the current from the plate up to the terminal." },
+    "nc_ramme": { "navn": "Electrode frame", "def": "Steel along the top and the sides of the plate that keeps the pockets closed. The edge at the top is screwed to the terminal, and through it the current leaves the plate." },
     "nc_bro": { "navn": "Pole bridge", "def": "The edges of the plates with the same polarity are screwed or welded to the pole bolt, so the plates are connected in parallel." },
     "nc_distance": { "navn": "Distance plate", "def": "Holds the plate pack in the container, so it cannot move with shocks and vibration." },
     "nc_elyt": { "navn": "Electrolyte", "def": "Potassium hydroxide in water with lithium hydroxide. The potassium hydroxide is not consumed by charge and discharge, so the electrolyte hardly changes with the state of charge." },

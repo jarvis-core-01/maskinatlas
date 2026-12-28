@@ -112,7 +112,7 @@ export const rotameter: Komponent = {
     { id: 'rm_flow', lag: 'tryk', navn: 'Volumenstrøm', symbol: 'q_V', enhed: 'l/h', def: 'Væsken strømmer nedefra og op gennem røret. Farven viser trykket: højere under svævelegemet og lavere over det.' },
     { id: 'rm_spalte', lag: 'tryk', navn: 'Ringspalte', symbol: 'A', enhed: 'mm²', def: 'Spalten mellem aflæsekanten og glasset. Fordi røret er konisk, bliver spalten større, jo højere legemet står. En større strøm løfter legemet, til spalten er stor nok, så højden viser strømmen.' },
     { id: 'rm_kraft', lag: 'effekt', navn: 'Kraftbalance', symbol: 'F', enhed: 'N', def: 'Legemet står stille, når trykfaldet hen over det gange dets tværsnit er lige så stort som dets vægt minus opdriften. Vægten og opdriften ændrer sig ikke med strømmen, og derfor gør trykfaldet det heller ikke.' },
-    { id: 'rm_dp', lag: 'effekt', navn: 'Tryktab', symbol: 'Δp', enhed: 'mbar', def: 'Trykfaldet over måleren er lille og næsten det samme ved alle strømme, fordi det bestemmes af legemets vægt og ikke af strømmen.' },
+    { id: 'rm_dp', lag: 'effekt', navn: 'Tryktab', symbol: 'Δp', enhed: 'mbar', def: 'Trykfaldet over måleren er lille og næsten det samme, uanset hvor meget der løber igennem. Det skal kun lige kunne bære svævelegemet.' },
     { id: 'rm_omraade', lag: 'effekt', navn: 'Måleområde', def: 'En svævelegememåler måler typisk fra cirka en tolvtedel af den største strøm op til den største. Et legeme af et andet materiale eller en anden vægt flytter området.' },
   ],
   byg(T): Model {

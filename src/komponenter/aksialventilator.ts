@@ -46,7 +46,7 @@ export const aksialventilator: Komponent = {
   fag: 'Klimateknik',
   kilde: {
     titel: 'AXC 630, produktkort',
-    udgiver: 'Systemair',
+    udgiver: 'Systemair (kopi hos ventilatory.net)',
     udgave: 'C630AXC, Systemair Online katalog, 2024',
     url: 'https://www.ventilatory.net/media/catalog/product/data/ds-axc-630-cz.pdf',
     model: 'AXC 630, luftretning S, motorstørrelse 80–112',
