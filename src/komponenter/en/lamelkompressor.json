@@ -1,0 +1,51 @@
+{
+  "slug": "rotary-vane-compressor",
+  "titel": "Rotary vane compressor",
+  "beskrivelse": "Rotary compressor where a rotor with seven sliding vanes sits eccentrically in a cylindrical stator, cut open at the front. The vanes divide the space into chambers that grow past the inlet and shrink again towards the outlet, so the air is drawn in, compressed and pushed out. Oil is injected to cool and seal.",
+  "kilde": {
+    "model": "The reference compressor of the article (oil-injected, seven vanes)",
+    "udgave": "Machines 2025, 13(6), 456, doi 10.3390/machines13060456",
+    "maal": [
+      "The number of vanes, the radius of the stator and the rotor, the length of the rotor, the thickness and tip radius of the vanes (table 1)",
+      "The opening and closing angles of the inlet and outlet ports (table 1) and the angle of the oil injection (section 3.1)",
+      "The inlet and outlet pressure in the reference operation (table 4)",
+      "That the axes of the rotor and stator are eccentric, and that the oil is injected through nozzles along the axis (section 2)"
+    ],
+    "antaget": [
+      "The eccentricity set so that the rotor almost touches the stator at the sealing line",
+      "The height of the vanes, the depth of the slots, the shaft and the bearings",
+      "The outer shape of the stator, the end covers, the inlet and outlet ducts and the oil rail",
+      "That the port angles are measured from the sealing line in the direction of rotation",
+      "The pressure in the closed chambers calculated with a polytropic exponent of one point one from the chamber volume; with the port angles it reaches about five point seven bar, so the model shows under-compression, where the pressure jumps up when the outlet opens",
+      "The closing of the outlet and the gas that re-expands after the sealing line are not included"
+    ],
+    "stykliste": "The article's sketch of the compressor with ports: stator, rotor with vanes, inlet port, outlet port and oil injection",
+    "bilag": []
+  },
+  "grupper": {
+    "Rotor og lameller": "Rotor and vanes",
+    "Stator og porte": "Stator and ports"
+  },
+  "dele": [
+    "Rotor",
+    "Vanes",
+    "Stator",
+    "Inlet port",
+    "Outlet port",
+    "Oil injection",
+    "End covers"
+  ],
+  "labels": {
+    "lk_rotor": { "navn": "Rotor", "def": "The rotor sits eccentrically in the stator and reaches almost all the way out to it at the top. The tight line there separates the outlet from the inlet." },
+    "lk_lamel": { "navn": "Vanes", "def": "The vanes slide in and out of slots in the rotor. The centrifugal force and the oil pressure behind them press them out against the stator, so they divide the space into chambers." },
+    "lk_stator": { "navn": "Stator", "def": "The cylinder along which the vane tips slide. Because the rotor is eccentric, the chambers grow on one side and shrink on the other." },
+    "lk_ind": { "navn": "Inlet port", "def": "A wide window in the stator where the chambers fill while they grow. It closes when the chamber is near its largest volume." },
+    "lk_ud": { "navn": "Outlet port", "def": "A narrow window just before the sealing line. Its position determines how much the air is compressed when the chamber opens to the outlet." },
+    "lk_olie": { "navn": "Oil injection", "def": "Oil is injected into the chambers through nozzles along the axis. It cools the air during compression, lubricates the vanes and seals the gaps." },
+    "lk_daek": { "navn": "End covers", "def": "The end covers close the chambers at both ends and carry the shaft bearings. The front one is removed here, so the chambers can be seen." },
+    "lk_p": { "navn": "Pressure in the chambers", "def": "The chambers are coloured by the pressure: low while they fill, rising while they shrink, and high when they open to the outlet." },
+    "lk_v": { "navn": "Chamber volume", "def": "The chamber is largest at the bottom, where the rotor is furthest from the stator, and smallest at the sealing line." },
+    "lk_e": { "navn": "Eccentricity", "def": "The distance between the axes of the rotor and the stator. It determines how far the vanes slide, and thereby how much the compressor delivers per revolution." },
+    "lk_pi": { "navn": "Built-in pressure ratio", "def": "The ratio between the pressure when the chamber opens to the outlet and the inlet pressure. If the pressure in the chamber is then higher than in the system, it is over-compression; if it is lower, air flows back into the chamber, and it is under-compression." }
+  }
+}

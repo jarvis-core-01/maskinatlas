@@ -1,0 +1,83 @@
+{
+  "slug": "vortex-flowmeter",
+  "titel": "Vortex flowmeter",
+  "beskrivelse": "Flowmeter where a bluff body across the pipe makes the flow shed vortices alternately from its two sides, cut open. The number of vortices per second is proportional to the velocity. A sensor in the bluff body senses the alternating forces, and the amplifier converts the frequency into flow.",
+  "kilde": {
+    "model": "VY050, high pressure reduced bore type, ASME flanges class 1500 with raised face",
+    "udgave": "SD 01F07G01-01EN, 2nd Edition, Aug. 2022",
+    "maal": [
+      "The length between the flanges, the flange diameter and thickness, the bolt circle, the number of holes and their diameter",
+      "The height up to the amplifier housing, the inside diameter at the flange, the sensor diameter and the dimensions of the amplifier housing",
+      "The width of the bluff body relative to the bore and its length relative to the width (NIST Technical Note 1501)"
+    ],
+    "antaget": [
+      "The outer shape of the body between the flanges and the transition from the flange bore to the measuring point",
+      "The diameter and height of the raised face according to ASME B16.5",
+      "That the sensor diameter is the bore at the bluff body (the reduced type has the sensor from the size below)",
+      "The trapezoidal shape of the bluff body, the neck and the position of the sensor in the bluff body",
+      "The vortices are shown as flow ribbons that wave alternately behind the bluff body"
+    ],
+    "stykliste": "The parts in the drawing sheet: body with flanges, bluff body, neck and amplifier housing with display and cable entry",
+    "bilag": [
+      {
+        "titel": "Metering of Fluids at High Velocities with Vortex Shedding Flowmeters (NIST Technical Note 1501)",
+        "udgave": "1998",
+        "brugtTil": "The principle and the design rules for the bluff body: the width relative to the pipe diameter and the ratio between length and width"
+      }
+    ]
+  },
+  "dele": [
+    "Bluff body with sensor",
+    "Body with flanges",
+    "Neck",
+    "Amplifier housing",
+    "Display",
+    "Cable entry"
+  ],
+  "labels": {
+    "vx_gen": {
+      "navn": "Bluff body",
+      "def": "A bar across the pipe with sharp edges, so the vortices separate at the same place at all velocities. Deposits or damage on the edges change the meter factor."
+    },
+    "vx_krop": {
+      "navn": "Body",
+      "def": "The body with flanges is mounted in the pipeline. The bore at the bluff body is one size smaller than the line, so the velocity there is higher, and even small flows give clear vortices."
+    },
+    "vx_hals": {
+      "navn": "Neck",
+      "def": "The neck carries the amplifier housing and leads the sensor wires up to the amplifier."
+    },
+    "vx_hus": {
+      "navn": "Amplifier housing",
+      "def": "The housing contains the amplifier, which converts the sensor signal into an output signal for the flow."
+    },
+    "vx_display": {
+      "navn": "Display",
+      "def": "Shows the flow at the meter."
+    },
+    "vx_kabel": {
+      "navn": "Cable entry",
+      "def": "The cable for supply and output signals enters here."
+    },
+    "vx_gade": {
+      "navn": "Vortex street",
+      "def": "Behind the bluff body, vortices separate alternately from one side and the other and form a street of vortices carried along by the flow."
+    },
+    "vx_v": {
+      "navn": "Flow velocity",
+      "def": "The velocity in the bore at the bluff body. It must be above a minimum value, otherwise the vortices become too weak to measure."
+    },
+    "vx_f": {
+      "navn": "Vortex frequency",
+      "def": "The frequency of the alternating forces on the bluff body: one period for each vortex from one side and one from the other. It is proportional to the velocity and inversely proportional to the width of the bluff body."
+    },
+    "vx_st": {
+      "navn": "Strouhal number",
+      "def": "The ratio of the frequency times the width to the velocity. For a well-shaped bluff body it is almost constant over a large range of Reynolds numbers, and that is why the meter is almost linear there."
+    },
+    "vx_signal": {
+      "navn": "Sensor signal",
+      "def": "The sensor in the bluff body gives an alternating signal in step with the vortices; the wires carry it up through the neck to the amplifier."
+    }
+  }
+}

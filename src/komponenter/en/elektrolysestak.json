@@ -1,0 +1,109 @@
+{
+  "slug": "electrolyser-stack",
+  "titel": "Electrolyser stack",
+  "beskrivelse": "Stack for PEM electrolysis of water, cut open. The current goes through the cells one after the other. In each cell, water is split at the anode into oxygen and hydrogen ions; the ions pass through the membrane, and at the cathode they become hydrogen. The end plates and the tie rods hold the cells pressed together.",
+  "kilde": {
+    "udgiver": "Kimmel et al., DLR (ACS Sustainable Chemistry & Engineering), open copy in DLR's library",
+    "model": "Commercial short PEM stack with six cells and a circular active area (examined by DLR)",
+    "udgave": "2025, volume 13, pp. 4330–4340, doi 10.1021/acssuschemeng.4c07358",
+    "maal": [
+      "The area and round shape of the active area and the number of cells in the short stack",
+      "The materials: bipolar plates of plain titanium, titanium mesh as flow field, porous transport layers of uncoated titanium on both sides and the thickness of the membrane",
+      "The order of the layers in a cell (the paper's description and sketch of a single cell)"
+    ],
+    "antaget": [
+      "The thickness of the plates, the meshes and the transport layers",
+      "The frames, the position and size of the ports, the copper current collectors, the insulating plates, the end plates and the tie rods with disc springs",
+      "The water is led in at the bottom and out with the oxygen at the top on the anode side; the hydrogen out at the top on the cathode side",
+      "The colours show the pressure: the hydrogen on the cathode side is assumed to be under pressure, while the anode side is close to ambient pressure"
+    ],
+    "stykliste": "The paper's description of the stack and the sketch of a single cell: bipolar plate, mesh, porous transport layers and membrane with catalyst, between end plates",
+    "bilag": []
+  },
+  "grupper": {
+    "Celle": "Cell",
+    "Stak": "Stack"
+  },
+  "dele": [
+    "Bipolar plates",
+    "Titanium mesh (flow field)",
+    "Porous transport layers",
+    "Membrane with catalyst",
+    "Frames and seals",
+    "Current collectors",
+    "Insulating plates",
+    "End plates",
+    "Tie rods with springs",
+    "Ports for water, oxygen and hydrogen"
+  ],
+  "labels": {
+    "es_bpp": {
+      "navn": "Bipolar plate",
+      "def": "A titanium plate between two cells. It conducts the current from the cathode of one cell to the anode of the next and keeps the oxygen and the hydrogen apart."
+    },
+    "es_net": {
+      "navn": "Titanium mesh",
+      "def": "The mesh is the flow field: the water runs through it across the cell, and the gas bubbles are carried out. It also conducts the current."
+    },
+    "es_ptl": {
+      "navn": "Transport layer",
+      "def": "Porous layers of uncoated titanium on both sides of the membrane. The water reaches the catalyst, the gas bubbles out, and the current passes through. Titanium withstands the strongly oxidising environment at the anode."
+    },
+    "es_ccm": {
+      "navn": "Membrane",
+      "def": "A thin polymer membrane that lets only hydrogen ions through, with catalyst on both sides: iridium on the anode side and platinum on the cathode side. This is where the reactions take place."
+    },
+    "es_ramme": {
+      "navn": "Frame",
+      "def": "A plastic frame round each active area with seals and holes for the ports, so water, oxygen and hydrogen only go where they should."
+    },
+    "es_strom": {
+      "navn": "Current collectors",
+      "def": "Plates at each end, typically of copper, carry the current from the rectifier into and out of the stack."
+    },
+    "es_iso": {
+      "navn": "Insulating plates",
+      "def": "Insulating plates, typically of plastic, separate the current collectors from the end plates, so the end plates and the tie rods are not live."
+    },
+    "es_ende": {
+      "navn": "End plates",
+      "def": "Thick plates, typically of steel, at each end spread the force from the tie rods evenly over the cells and carry the ports."
+    },
+    "es_staenger": {
+      "navn": "Tie rods",
+      "def": "The rods clamp the stack together. Springs under the nuts keep the force when the layers settle or expand with the heat; too little force gives high contact resistance and leaks."
+    },
+    "es_porte": {
+      "navn": "Ports",
+      "def": "Channels through the frames distribute the water to all cells and collect the oxygen and the hydrogen. The ports on the end plates connect the stack to the plant."
+    },
+    "es_vand": {
+      "navn": "Water in",
+      "def": "Clean, demineralised water is led in at the bottom on the anode side. Impure water poisons the membrane and the catalyst."
+    },
+    "es_ilt": {
+      "navn": "Oxygen and water",
+      "def": "The oxygen from the anode is led out at the top together with the water that has not been split; the water also cools the stack."
+    },
+    "es_brint": {
+      "navn": "Hydrogen",
+      "def": "The hydrogen from the cathode is collected and led out at the top. It can be produced under pressure, so it needs less compression afterwards."
+    },
+    "es_i": {
+      "navn": "Stack current",
+      "def": "The same direct current passes through all the cells one after the other. The amount of hydrogen is proportional to the current and the number of cells."
+    },
+    "es_u": {
+      "navn": "Cell voltage",
+      "def": "Each cell needs a voltage above the theoretical one to split water. Above the thermoneutral voltage the excess becomes heat. The voltage of the stack is the sum of the cell voltages."
+    },
+    "es_j": {
+      "navn": "Current density",
+      "def": "The current per area of the active area. A higher current density gives more hydrogen from the same stack, but a higher cell voltage and so a lower efficiency."
+    },
+    "es_eta": {
+      "navn": "Efficiency",
+      "def": "The energy of the hydrogen relative to the electrical energy. The losses become heat, which must be carried away with the water."
+    }
+  }
+}

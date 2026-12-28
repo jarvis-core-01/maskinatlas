@@ -1,0 +1,88 @@
+{
+  "slug": "capacitor-motor",
+  "titel": "Capacitor motor",
+  "beskrivelse": "Single-phase induction motor with a run capacitor, cut open. The stator has a main winding and an auxiliary winding that are displaced relative to each other. The capacitor shifts the current in the auxiliary winding in time, so the two windings together give a rotating field that pulls the squirrel cage rotor round.",
+  "kilde": {
+    "model": "M3VE 80 B, 4-pole, 0.65 kW, 230 V 50 Hz, foot-mounted IM B3",
+    "udgave": "GB 09-2003",
+    "maal": [
+      "The shaft height, the housing diameter, the length, the feet and their holes, the shaft diameter and length and the height over the terminal box (the dimension drawing)",
+      "The output, the speed, the capacitance of the run capacitor, the starting torque and the weight (the table for PSC motors)",
+      "That the run capacitor is mounted on the motor, and that the variant with a starting capacitor and an electronic start relay has a higher starting torque (the description)",
+      "The bearing types at the drive end and the fan end (the bearing table)"
+    ],
+    "antaget": [
+      "The dimensions of the stator and rotor laminations, the number of slots and bars and the length of the core",
+      "The bearing housings, the fan, the fan cowl, the cooling fins, the shape of the terminal box, the outer dimensions of the capacitor and the terminal block",
+      "The main and auxiliary windings lie, simplified, in their own group of three slots; the coil ends are shown as arcs in front of the cross section",
+      "The total field is shown as four field lines that rotate evenly; in reality it is only even at the load the capacitor is chosen for"
+    ],
+    "stykliste": "The catalogue's parts: housing with feet, shaft, bearings, fan and terminal box with run capacitor; main and auxiliary winding and squirrel cage rotor as in all single-phase induction motors",
+    "bilag": []
+  },
+  "grupper": {
+    "Elektrisk": "Electrical",
+    "Mekanisk": "Mechanical"
+  },
+  "dele": [
+    "Run capacitor",
+    "Main winding",
+    "Auxiliary winding",
+    "Stator laminations",
+    "Squirrel cage rotor",
+    "Shaft and bearings",
+    "Fan",
+    "Housing with feet"
+  ],
+  "labels": {
+    "km_kond": {
+      "navn": "Run capacitor",
+      "def": "The capacitor is in series with the auxiliary winding and is always connected. It shifts the current in time, so the motor can start and run by itself."
+    },
+    "km_hoved": {
+      "navn": "Main winding",
+      "def": "The main winding is connected directly to the mains."
+    },
+    "km_hjaelp": {
+      "navn": "Auxiliary winding",
+      "def": "The auxiliary winding lies displaced in the slots relative to the main winding and gets its current through the capacitor."
+    },
+    "km_stator": {
+      "navn": "Stator laminations",
+      "def": "A stack of thin iron sheets with slots for the windings. The sheets are insulated from each other, so only small eddy currents flow."
+    },
+    "km_rotor": {
+      "navn": "Squirrel cage rotor",
+      "def": "Aluminium bars in the rotor laminations, short-circuited by a ring at each end. The field induces currents in the bars, and they pull the rotor along."
+    },
+    "km_aksel": {
+      "navn": "Shaft and bearings",
+      "def": "The shaft runs in a ball bearing in each end shield."
+    },
+    "km_blaeser": {
+      "navn": "Fan",
+      "def": "The fan on the rear shaft end blows air over the cooling fins under the cowl."
+    },
+    "km_hus": {
+      "navn": "Housing with feet",
+      "def": "Enclosed housing with cooling fins and feet, protected against dust and water jets."
+    },
+    "km_felt": {
+      "navn": "Rotating field",
+      "def": "The main and auxiliary windings each give a field in their own axis. Because the currents are shifted in time, the fields take turns, and the sum rotates. At the load the capacitor is chosen for, the field rotates evenly; otherwise its strength varies a little along the way."
+    },
+    "km_i": {
+      "navn": "Current in the windings",
+      "def": "The capacitor makes the current in the auxiliary winding lead the current in the main winding; at the load it is chosen for, by about a quarter of a period."
+    },
+    "km_ms": {
+      "navn": "Starting torque",
+      "def": "With only a run capacitor the starting torque is low, below the rated torque. The motor suits fans and pumps; if it needs more, an extra starting capacitor is used."
+    },
+    "km_n": {
+      "navn": "Speed",
+      "enhed": "rpm",
+      "def": "The rotor turns slightly slower than the field. The difference, the slip, is needed to induce current in the rotor."
+    }
+  }
+}

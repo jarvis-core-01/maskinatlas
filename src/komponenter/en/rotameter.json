@@ -1,0 +1,97 @@
+{
+  "slug": "rotameter",
+  "titel": "Rotameter",
+  "beskrivelse": "Variable area flowmeter with a glass tube, cut open. The water flows from below up through a conical meter tube and lifts a float until the gap round it is large enough for the flow. The height of the float is read directly on the scale.",
+  "kilde": {
+    "model": "FAG1190-98 (P) glass tube meter with flanges, size one inch (DN 25, PN 40)",
+    "udgave": "03/VA-FLOW-EN 05.2006",
+    "maal": [
+      "The length between the flanges, the diameter, bolt circle and bolt holes of the flanges and the diameter of the housing (the dimension drawing for FAG1190)",
+      "The shape of the housing from flange to flange and the width, length and rounded ends of the window (read on the dimension drawing, which is drawn to scale for this size)",
+      "The flow range, the pressure drop and the allowable pressure for the size (the ordering information)",
+      "The materials: meter tube of borosilicate glass, fittings and float of stainless steel and O-rings of fluoroelastomer (the specifications)",
+      "The parts and their order, the meter tube with three guide ribs and the float with a tail guide (the basic design, the meter tubes and the floats in ABB D184B003U46)",
+      "The inlet and outlet diameters, used as the bore of the meter tube at the bottom and the top, and the largest diameter and the volume of the float (the research paper)"
+    ],
+    "antaget": [
+      "The bore of the meter tube and the diameter and volume of the float are from another rotameter for water up to a thousand litres per hour, which corresponds to the smallest flow range of the size; ABB does not give them",
+      "The outside diameter and length of the glass tube, the shape of the ribs, the sockets, the size of the O-rings and the float stops",
+      "The sections of the float and the tail guide with three arms; the length of the body is chosen so the volume matches the paper",
+      "The wall thickness of the housing, and that the window is also at the back",
+      "The thickness of the flange and the raised face according to EN 1092-1; the thickness matches the dimension drawing",
+      "The flow varies slowly in the animation, and the float follows it smoothly up and down"
+    ],
+    "stykliste": "The basic design of a glass tube meter in ABB D184B003U46 with float, meter tube, scale, float stops, fittings, housing and O-rings",
+    "bilag": [
+      {
+        "udgave": "D184B003U46 Rev. 01",
+        "brugtTil": "The parts of a glass tube meter, the meter tube with three guide ribs, which is the standard from half an inch to two inches, and the float with a tail guide"
+      },
+      {
+        "udgave": "Widyariset 3 (1), 2017",
+        "brugtTil": "The inlet and outlet diameters and the largest diameter and the volume of the float for a rotameter for water up to a thousand litres per hour",
+        "udgiver": "Bahrudin and Alam, Widyariset (BRIN)"
+      }
+    ]
+  },
+  "grupper": {},
+  "dele": [
+    "Float",
+    "Meter tube",
+    "Scale",
+    "Float stops at inlet and outlet",
+    "Inlet and outlet fittings",
+    "Housing",
+    "O-rings"
+  ],
+  "labels": {
+    "rm_svaeve": {
+      "navn": "Float",
+      "def": "A body of stainless steel that the flow keeps floating. The top edge of the collar is the reading edge, which is read against the scale. The collar and the tail guide at the bottom slide along the ribs in the tube. Deposits or dirt on the float change its weight and shape and give a wrong reading."
+    },
+    "rm_roer": {
+      "navn": "Meter tube",
+      "def": "A tube of borosilicate glass whose bore widens evenly from the bottom to the top. The conical bore makes the height of the float correspond to the flow. Three ribs along the tube guide the float, so it stays in the middle of the tube and does not knock against the glass. For gas the meter has burst protection, because a shattered glass tube under pressure is dangerous."
+    },
+    "rm_skala": {
+      "navn": "Scale",
+      "def": "The scale is directly on the glass and applies to a given medium at a given pressure and temperature. If another medium is measured, the reading must be converted with the density."
+    },
+    "rm_stop": {
+      "navn": "Float stops",
+      "def": "A stop at each end stops the float, so it does not drop into the inlet when the flow stands still, or hit the outlet at too large a flow."
+    },
+    "rm_tilslut": {
+      "navn": "Fittings",
+      "def": "The inlet and outlet pieces of stainless steel with flanges. The meter tube sits in a socket in each piece. The meter must stand vertically with the flow from below."
+    },
+    "rm_hus": {
+      "navn": "Housing",
+      "def": "The housing sits round the glass tube and protects it against knocks. A window lets the scale and the float be seen."
+    },
+    "rm_oring": {
+      "navn": "O-rings",
+      "def": "O-rings of fluoroelastomer seal between the ends of the glass tube and the fittings. If they are hardened or attacked by the medium, the liquid seeps out at the ends of the tube."
+    },
+    "rm_flow": {
+      "navn": "Volume flow",
+      "def": "The liquid flows from below up through the tube. The colour shows the pressure: higher below the float and lower above it."
+    },
+    "rm_spalte": {
+      "navn": "Annular gap",
+      "def": "The gap between the reading edge and the glass. Because the tube is conical, the gap gets larger the higher the float stands. A larger flow lifts the float until the gap is large enough, so the height shows the flow."
+    },
+    "rm_kraft": {
+      "navn": "Force balance",
+      "def": "The float stands still when the pressure drop across it times its cross-section equals its weight minus the buoyancy. The weight and the buoyancy do not change with the flow, and so neither does the pressure drop."
+    },
+    "rm_dp": {
+      "navn": "Pressure loss",
+      "def": "The pressure drop across the meter is small and almost the same at all flows, because it is set by the weight of the float and not by the flow."
+    },
+    "rm_omraade": {
+      "navn": "Measuring range",
+      "def": "A variable area flowmeter typically measures from about a twelfth of the largest flow up to the largest. A float of another material or another weight moves the range."
+    }
+  }
+}

@@ -397,6 +397,8 @@ export function manometer(T: typeof THREE, m: Materialer, punkt: THREE.Vector3, 
  * aflange streger, der hvirvler langs båndet. Farven går fra start over midt til slut langs kurven – brugt til at vise
  * trykket stige (blå → turkis → guld). Kurverne angives i det koordinatsystem, gruppen sættes ind i.
  * opdater(t) tager den samlede tid; står tiden stille, står strømmen stille.
+ * sætMidtVed(u) flytter farveskiftet langs kurven, fx når en del, der giver trykfaldet, flytter sig (rotameterets
+ * svævelegeme).
  */
 export function strømbånd(
   T: typeof THREE,
@@ -407,7 +409,8 @@ export function strømbånd(
   const radius = o.radius ?? 0.035;
   const fart = o.fart ?? 0.55;
   const opacitet = Math.min(0.88, (o.opacitet ?? 0.3) * 1.95 + 0.12);
-  const midtVed = Math.max(0.08, Math.min(0.92, o.midtVed ?? 0.5));
+  const begræns = (u: number) => Math.max(0.08, Math.min(0.92, u));
+  let midtVed = begræns(o.midtVed ?? 0.5);
   const cStart = new T.Color(o.start);
   const cMidt = new T.Color(o.midt ?? o.start);
   const cSlut = new T.Color(o.slut ?? o.midt ?? o.start);
@@ -566,7 +569,11 @@ export function strømbånd(
     if (streger.instanceColor) streger.instanceColor.needsUpdate = true;
   }
   opdater(0);
-  return { gruppe, opdater };
+  function sætMidtVed(u: number) {
+    midtVed = begræns(u);
+    materiale.uniforms.uMidtVed.value = midtVed;
+  }
+  return { gruppe, opdater, sætMidtVed };
 }
 
 /** Farverne til strømbånd: lavt tryk → højt tryk. */

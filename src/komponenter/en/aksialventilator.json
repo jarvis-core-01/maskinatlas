@@ -1,0 +1,59 @@
+{
+  "slug": "axial-fan",
+  "titel": "Axial fan",
+  "beskrivelse": "Tube axial fan with seven twisted blades on a hub, driven by a motor that sits inside the tube, cut open. The blades give the air a pressure rise in the direction of the axis. The angle between the blade and the axis grows towards the tip, because the blade moves faster further out, and after the impeller the air rotates.",
+  "kilde": {
+    "model": "AXC 630, air direction S, motor size 80–112",
+    "udgave": "C630AXC, Systemair online catalogue, 2024",
+    "maal": [
+      "The inside diameter and length of the tube, the sheet thickness and the outside diameter, bolt circle, number of holes and hole diameter of the flanges (the dimension table)",
+      "The length and width of the foot and the height from the axis down to the foot (the dimension table)",
+      "The casing of hot-dip galvanised steel sheet, hub and blades of aluminium and the external terminal box (the description)",
+      "The hub diameter, the number of blades and the common blade for the series with chord, flow angles and thickness along the blade, cropped to the tube diameter as in the thesis (the appendix, table 4.3 and the text)"
+    ],
+    "antaget": [
+      "The impeller from the Stellenbosch series placed in the Systemair casing; Systemair's own blades are not dimensioned",
+      "The blade angle set to the mean of the inlet and outlet angles, and the camber to the difference plus five degrees",
+      "The blade profile as a NACA thickness distribution with circular arc camber instead of the F-series profile of the thesis",
+      "The tip clearance of two millimetres; the thesis gives just over half a millimetre as the optimum",
+      "The position of the impeller in the tube, the hub length and bolts, the blade roots, the motor with cooling fins, the motor plate and the struts",
+      "The size and position of the terminal box, the shape of the flanges and the plates of the foot"
+    ],
+    "stykliste": "The drawing of the product card: tube with flanges, impeller with hub, motor on a support, foot and terminal box",
+    "bilag": [
+      {
+        "titel": "The design of a low-noise rotor-only axial flow fan series (MEng thesis)",
+        "udgave": "December 1997",
+        "brugtTil": "The hub diameter and the number of blades for the size 630/250/7 and the common blade for the series (chord, flow angles and thickness), cropped to the size"
+      }
+    ]
+  },
+  "grupper": {
+    "Løbehjul": "Impeller",
+    "Hus og motor": "Casing and motor"
+  },
+  "dele": [
+    "Blades",
+    "Hub",
+    "Tube with flanges",
+    "Motor",
+    "Motor support",
+    "Foot",
+    "Terminal box"
+  ],
+  "labels": {
+    "av_vinge": { "navn": "Blades", "def": "Twisted blades with an aerofoil profile. At the hub the chord lies closest to the direction of the axis, and the blade is most cambered; out at the tip it stands almost across the axis, because the tip moves faster." },
+    "av_nav": { "navn": "Hub", "def": "The blades sit in an aluminium hub on the motor shaft. The blade angle is set at the factory, and the impeller is balanced afterwards." },
+    "av_spalte": { "navn": "Tip clearance", "def": "The gap between the blade tips and the tube must be small, because air leaking round the tips causes losses and noise." },
+    "av_hus": { "navn": "Tube", "def": "The tube is made of hot-dip galvanised steel sheet with a flange at each end, so the fan can be bolted into the duct." },
+    "av_motor": { "navn": "Motor", "def": "A standard motor inside the tube. The air flows past it and cools it." },
+    "av_stag": { "navn": "Motor support", "def": "The motor is bolted to a plate, which struts hold in the middle of the tube." },
+    "av_fod": { "navn": "Foot", "def": "The fan stands horizontally on a foot. For vertical mounting it has another, larger foot." },
+    "av_klem": { "navn": "Terminal box", "def": "The motor cable is led out to a terminal box on the outside of the tube, so it can be connected without opening the tube." },
+    "av_q": { "navn": "Volume flow", "def": "The air flows through the ring between the hub and the tube." },
+    "av_dp": { "navn": "Pressure rise", "def": "The blades raise the pressure of the air from the inlet to the outlet." },
+    "av_hvirvel": { "navn": "Swirl after the impeller", "def": "Without guide vanes after the impeller, the air rotates when it leaves the blades. The rotation is lost energy; guide vanes can straighten it and recover some of the pressure." },
+    "av_n": { "navn": "Speed", "enhed": "rpm", "def": "The volume flow is proportional to the speed, the pressure to its square and the power to its third power." },
+    "av_u": { "navn": "Tip speed", "def": "The speed of the blade tips. It sets the limit for how much pressure the fan can give and how much noise it makes." }
+  }
+}

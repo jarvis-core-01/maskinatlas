@@ -1,0 +1,102 @@
+{
+  "slug": "diaphragm-compressor",
+  "titel": "Diaphragm compressor",
+  "beskrivelse": "Reciprocating compressor where the gas never touches the piston, cut open. A hydraulic piston pumps oil up under a group of three thin metal diaphragms, which bend up into a cavity in the head and compress the gas. The gas is not contaminated, and the leakage is virtually zero, so the compressor is used for pure, toxic and very high pressure gases, for example hydrogen for refuelling stations.",
+  "kilde": {
+    "model": "PPI Series 2000 (2L), single stage",
+    "udgave": "Product page, 2026",
+    "maal": [
+      "The stroke, the diameter of the crankshaft and the crankpin and the speed (Sundyne's table)",
+      "The bearings: tapered roller bearings in the frame, sleeve bearing at the crankpin and needle bearing at the wrist pin (Sundyne's table)",
+      "The diaphragm group with three diaphragms and grooves to the leak detection port, the cavities as mirror images, the support heads, the check valves, the injection pump and the pressure limiter (the appendix)"
+    ],
+    "antaget": [
+      "The diameter of the diaphragm and the cavity, the depth and shape of the cavity; the depth is shown three times larger",
+      "The piston diameter below Sundyne's largest, the connecting rod length, the frame, the cylinder and the main bearing housings",
+      "The size of the heads, the bolts, the oil holes under the diaphragm and the position and shape of the valves",
+      "The position and shape of the injection pump, the pressure limiter and the leak detection port"
+    ],
+    "stykliste": "The appendix's description of the head and the drive: diaphragm group, process and hydraulic cavity plates, support heads, check valves, hydraulic piston, injection pump and pressure limiter",
+    "bilag": [
+      {
+        "titel": "A Practical Guide to Compressor Technology, 2nd ed., chapter 6: Metal Diaphragm Compressors (developed by PPI)",
+        "udgave": "2006",
+        "brugtTil": "The terms and the construction of the head and the hydraulic system, the gas and oil cycle and the leak monitoring"
+      },
+      {
+        "titel": "Thermodynamics and dynamic investigation of ultra-high-pressure diaphragm compressor for hydrogen refueling station",
+        "udgave": "Data Report, March 2024, doi 10.3389/fenrg.2024.1365558",
+        "brugtTil": "The diaphragm compressor as compressor for hydrogen refuelling stations"
+      }
+    ]
+  },
+  "grupper": {
+    "Hoved": "Head",
+    "Drivværk": "Drive"
+  },
+  "dele": [
+    "Diaphragm group",
+    "Cavities",
+    "Check valves",
+    "Process and hydraulic head",
+    "Hydraulic piston",
+    "Crankshaft and connecting rod",
+    "Injection pump",
+    "Pressure limiter"
+  ],
+  "labels": {
+    "mk_membran": {
+      "navn": "Diaphragm group",
+      "def": "Three thin metal diaphragms separate the gas from the oil. The middle one has grooves out to a leak detection port, so a failure of one diaphragm is detected while the other two still seal."
+    },
+    "mk_hulrum": {
+      "navn": "Cavities",
+      "def": "The cavities in the process and hydraulic plates are mirror images. The contour determines how the diaphragm bends and how large the displacement is. The depth is shown three times larger."
+    },
+    "mk_ventil": {
+      "navn": "Check valves",
+      "def": "Spring-loaded suction and discharge valves that open only when the pressure difference across them is right."
+    },
+    "mk_hoved": {
+      "navn": "Process and hydraulic head",
+      "def": "The process plate has cooling passages for the heat of compression. The heads are clamped together, and the gas is sealed with static seals, O-rings or metal to metal, so the leakage is virtually zero."
+    },
+    "mk_stempel": {
+      "navn": "Hydraulic piston",
+      "def": "The piston pumps oil up under the diaphragm and draws it back. It never touches the gas."
+    },
+    "mk_krumtap": {
+      "navn": "Crankshaft and connecting rod",
+      "def": "The crankshaft runs in tapered roller bearings. The connecting rod has a sleeve bearing at the crankpin and a needle bearing at the wrist pin."
+    },
+    "mk_injektion": {
+      "navn": "Injection pump",
+      "def": "A small pump on the extension of the crankshaft injects a little extra oil on every stroke, so the diaphragm is always pressed fully up into the cavity."
+    },
+    "mk_begraenser": {
+      "navn": "Pressure limiter",
+      "def": "The extra oil flows back through the pressure limiter when the oil pressure reaches its setting. It controls the amount of oil in the hydraulic system and is not a safety valve."
+    },
+    "mk_sug": {
+      "navn": "Suction",
+      "def": "The gas flows in through the suction valve while the diaphragm is drawn down towards the hydraulic plate."
+    },
+    "mk_tryk": {
+      "navn": "Discharge",
+      "def": "When the diaphragm is pressed up into the process cavity, the gas is compressed and pushed out through the discharge valve."
+    },
+    "mk_olie": {
+      "navn": "Hydraulic oil",
+      "def": "The oil carries the movement of the piston up under the diaphragm and presses it up into the process cavity; when the piston goes down, the diaphragm follows back."
+    },
+    "mk_v": {
+      "navn": "Swept volume",
+      "def": "The sum of the volumes of the two cavities is the swept volume of the diaphragm group. The piston must displace a little more, and the excess flows through the pressure limiter."
+    },
+    "mk_n": {
+      "navn": "Speed",
+      "enhed": "rpm",
+      "def": "Diaphragm compressors run slowly, typically a few hundred revolutions per minute."
+    }
+  }
+}
