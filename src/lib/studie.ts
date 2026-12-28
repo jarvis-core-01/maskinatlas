@@ -6,8 +6,8 @@ import { fag } from '../data/fag';
 import type { Formel } from './formel';
 
 export interface Begreb { id: string; kat: string; t: string; s?: string; kort?: string; d: string; f?: string; u?: string; se: string[] }
-/** Et fag i begrebsordbogen: navn, semester (fx "BM4–BM5") og kategorierne i den rækkefølge, de vises i. */
-export interface BegrebFag { navn: string; sem: string; kat: string[] }
+/** Et fag i begrebsordbogen: navn og kategorierne i den rækkefølge, de vises i. */
+export interface BegrebFag { navn: string; kat: string[] }
 
 export const omraader = [...formelData.omraader].sort((a, b) => a.sort - b.sort);
 export const formler = formelData.formler as unknown as Formel[];

@@ -43,7 +43,7 @@ export function begreberJson() {
   return json({
     ...OM,
     note: 'Concepts from Machine Atlas. s: symbol, u: unit, f: formula, see: ids of related concepts.',
-    subjects: d.begrebFag.map((f) => ({ name: f.navn, semester: f.sem, categories: f.kat })),
+    subjects: d.begrebFag.map((f) => ({ name: f.navn, categories: f.kat })),
     concepts: d.begreber.map((b) => ({
       id: b.id, category: b.kat, title: b.t, ...(b.s && { s: b.s }), ...(b.kort && { short: b.kort }), definition: b.d,
       ...(b.u && { u: b.u }), ...(b.f && { f: b.f }), see: b.se,

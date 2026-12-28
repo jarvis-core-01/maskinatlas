@@ -16,7 +16,7 @@ mit materiale ud her, så alle kan bruge det.
 - **Begreber** fra TM-fagene, kort forklaret med symbol, enhed og formel.
 - **Stoftabeller** for vand, kølemidler og fugtig luft, med log p-h- og Mollier-diagrammer.
 - **3D-modeller** af pumper, lejer og akseltætninger, som du kan dreje og skrue på.
-- **Fagene** fra BM4 til BM7 med eksamensområderne, så du kan se, hvad der hører til hvor.
+- **Fagene** med eksamensområderne, så du kan se, hvad der hører til hvor.
 
 ## Må jeg bruge det?
 

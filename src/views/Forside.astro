@@ -33,7 +33,7 @@ const FUGTIG_LUFT = 1; // fugtig luft har sin egen side ved siden af stofferne i
 // Samme punkter og rækkefølge som undermenuen Opslagsværk (Base.astro). Vektordiagrammet er ét værktøj og har intet tal.
 const opslag: { href: string; navn: string; tal?: number; tekst: string }[] = en
   ? [
-      { href: sti(sprog, 'fag'), navn: 'Subjects', tal: d.fag.length, tekst: 'From BM4 to BM7, with exam areas.' },
+      { href: sti(sprog, 'fag'), navn: 'Subjects', tal: d.fag.length, tekst: 'With exam areas and topics.' },
       { href: sti(sprog, 'formler'), navn: 'Formulas', tal: d.formler.length, tekst: 'With a calculator that finds the variable you are missing.' },
       { href: sti(sprog, 'begreber'), navn: 'Concepts', tal: d.begreber.length, tekst: 'Briefly explained, with symbol and unit.' },
       { href: sti(sprog, 'stoftabeller'), navn: 'Property tables', tal: stof.stoffer.length + FUGTIG_LUFT, tekst: 'Water, refrigerants and humid air.' },
@@ -41,7 +41,7 @@ const opslag: { href: string; navn: string; tal?: number; tekst: string }[] = en
       { href: sti(sprog, 'modeller'), navn: '3D models', tal: d.komponenter.length, tekst: 'Sketches of components you can rotate.' },
     ]
   : [
-      { href: sti(sprog, 'fag'), navn: 'Fag', tal: d.fag.length, tekst: 'Fra BM4 til BM7, med eksamensområder.' },
+      { href: sti(sprog, 'fag'), navn: 'Fag', tal: d.fag.length, tekst: 'Med eksamensområder og emner.' },
       { href: sti(sprog, 'formler'), navn: 'Formler', tal: d.formler.length, tekst: 'Med en regner, der finder den variabel, du mangler.' },
       { href: sti(sprog, 'begreber'), navn: 'Begreber', tal: d.begreber.length, tekst: 'Kort forklaret, med symbol og enhed.' },
       { href: sti(sprog, 'stoftabeller'), navn: 'Stoftabeller', tal: stof.stoffer.length + FUGTIG_LUFT, tekst: 'Vand, kølemidler og fugtig luft.' },

@@ -7,7 +7,7 @@ Komponentlisten fra undervisningsmaterialet (650 konkrete komponenter) sorteret 
 - **Anlæg:** 21 anlæg, hvor modellerne sættes sammen (18 navne fra listen er anlæg).
 - **Ikke 3D:** 101 (2D-figur, kredsløb eller begreb).
 
-Prioritet: **A** først (komponenter til BM6-portfolien: pumpeanlæg, hydraulik og pneumatik, renseanlæg og vedligehold), **B** derefter, **C** senere. *Findes* er allerede tegnet: centrifugalpumpen og tandhjulspumpen som egne komponenter, manometeret og den mekaniske tætning inde i centrifugalpumpen (de skal skilles ud som egne komponenter). Drøvleventilen i pumpen er en sædeventil og står under A.
+Prioritet: **A** først (komponenter til porteføljen: pumpeanlæg, hydraulik og pneumatik, renseanlæg og vedligehold), **B** derefter, **C** senere. *Findes* er allerede tegnet: centrifugalpumpen og tandhjulspumpen som egne komponenter, manometeret og den mekaniske tætning inde i centrifugalpumpen (de skal skilles ud som egne komponenter). Drøvleventilen i pumpen er en sædeventil og står under A.
 
 ## Modeller, der findes
 
