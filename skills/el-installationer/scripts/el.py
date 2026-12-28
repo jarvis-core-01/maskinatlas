@@ -3,16 +3,20 @@
 
   python3 el.py                      liste over kommandoer, og om dine egne tabeller er fundet
   python3 el.py eksempel <kommando>  et eksempel på JSON, du kan rette til
+  python3 el.py felter <kommando>    alle felter, kommandoen kender
   python3 el.py <kommando> fil.json  regn, med mellemregninger og kontroller
-  python3 el.py opslag iz ref=C isolering=PVC mat=Cu belastede=3
+  python3 el.py opslag               strømværdier, faktorer, metoder, k-værdier, motorværn …
+  python3 el.py kurve                smeltetid, I²t, udkoblingstid, afbrydere (kræver privat/)
   python3 el.py soeg ord ord …       søg i dine egne kataloger og regelsæt (kræver privat/)
 """
 import json
 import os
 import sys
 
+sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import data as D
+import felter as F
 import hsp as H
 import regn as R
 
@@ -27,6 +31,10 @@ KOMMANDOER = {
               {"Un": 400, "IB": 52, "cos": 0.9, "mat": "Cu", "isolering": "PVC", "beskyttelse": {"type": "gG"},
                "straekninger": [{"navn": "væg", "ref": "C", "temp": 35, "ks": 0.79, "Iz_tabel": {"16": 76, "25": 96, "35": 119}}],
                "l": 40, "fra": {"Ik3_maks_kA": 8, "Ik_min_kA": 2.5, "cos": 0.7}, "du_maks": 5}),
+    "beskyttet": (R.beskyttet, "er et givet kabel kortslutnings- og fejlbeskyttet? (uden at vælge kabel)",
+                  {"S": 50, "mat": "Al", "isolering": "XLPE", "pe_S": 25, "pe_mat": "Cu", "l": 60, "beskyttelse": {"type": "gG", "In": 125, "str": "00"}, "fra": {"Ik3_maks_kA": 12, "Ik_min_kA": 4, "cos_min": 0.7}}),
+    "mcb": (R.mcb, "vælg automatsikring: I_n, karakteristik, brydeevne, varme og krævet I_k,min",
+            {"P_kW": 11, "cos": 0.86, "eta": 0.9, "I_inrush": 120, "Ik3_maks_kA": 7, "laegmand": False}),
     "tn": (R.fejl_tn, "fejlbeskyttelse i TN: I_ef,min mod I_a, og længste kabel",
            {"Ik_min_kA": 1.2, "cos": 0.8, "l": 35, "S": 2.5, "mat": "Cu", "beskyttelse": {"type": "MCB", "kar": "C", "In": 16}, "gruppe": True}),
     "tt": (R.fejl_tt, "fejlbeskyttelse i TT: R_A og RCD", {"RA": 120, "stikkontakt": True, "laek_mA": 4}),
@@ -60,15 +68,20 @@ KOMMANDOER = {
 
 def oversigt():
     print(__doc__)
-    print("Egne tabeller og kataloger: " + (f"fundet i {D.PRIVAT}" if D.PRIVAT else "ikke fundet. Motoren regner med åbne formler og siger til, når du skal slå noget op."))
+    har = [n for n, f in (("tabeller", "tabeller.json"), ("kurver", "kurver.json"), ("søgbare kataloger og regler", "katalog.sqlite")) if D.PRIVAT and os.path.exists(os.path.join(D.PRIVAT, f))]
+    print("Egne opslag: " + (f"{', '.join(har)} i {D.PRIVAT}" if har else "ingen. Motoren regner med åbne formler og siger til, når du skal slå noget op.")
+          + ("" if len(har) in (0, 3) else ". Mangler: " + ", ".join(n for n in ("tabeller", "kurver", "søgbare kataloger og regler") if n not in har)))
     for k, (_f, t, _e) in KOMMANDOER.items():
         print(f"  {k:13s} {t}")
 
 
 def koer(navn, o):
+    F.tjek(F.FELTER[navn], o)
     ud = R.Ud()
-    res = KOMMANDOER[navn][0](o, ud)
-    print("\n".join(ud.linjer))
+    try:
+        res = KOMMANDOER[navn][0](o, ud)
+    finally:                                         # vis det, der er regnet, også når et opslag mangler
+        print("\n".join(ud.linjer), flush=True)
     if D.NOTER:
         print("\nAntaget eller tilnærmet (skal med i svaret):")
         for n in D.NOTER:
@@ -76,31 +89,63 @@ def koer(navn, o):
     return res
 
 
+OPSLAG = """opslag iz ref=C isolering=PVC mat=Cu [belastede=3]        strømværdier (ref kan også være metode=stige)
+opslag kt temp=35 isolering=XLPE [jord=ja]                 temperaturfaktor
+opslag ks metode=stige antal=3 [bakker=1] [afstand="0,25 m"]   samlet fremføring, også i jord
+opslag ktm metode=jord rho=1,5                              jordens termiske modstand
+opslag metode [nr=34]                                       installationsmetoder
+opslag rx mat=Al S=95 [flex=ja] [ledere=5]                  r og x i Ω/km
+opslag k mat=Cu isolering=XLPE [start=30]                   k til kortslutning
+opslag sikring In=100 [I=900]                               gG's øvre grænser (åben formel)
+opslag mms I=26 [Ik_kA=16] [I_start=160]                    motorværn, der passer
+opslag trin                                                 standardrækker for tværsnit, sikringer og automater"""
+
+
 def opslag(args):
-    kv = dict(a.split("=", 1) for a in args[1:])
+    if not args or args[0] in ("hjaelp", "-h"):
+        return print(OPSLAG)
+    kv = dict(a.split("=", 1) for a in args[1:] if "=" in a)
     t = lambda k, d=None: float(kv[k].replace(",", ".")) if k in kv else d
+    ja = lambda k: kv.get(k, "").lower() in ("1", "ja", "true")
+    ref = lambda: kv["ref"] if "ref" in kv else D.metode(kv["metode"])[0]
     if args[0] == "iz":
-        r, tab = D.iz_raekke(kv["ref"], kv.get("isolering", "XLPE"), int(t("belastede", 3)), kv.get("mat", "Cu"))
+        r, tab = D.iz_raekke(ref() if kv.get("isolering", "").upper() != "GUMMI" else "", kv.get("isolering", "XLPE"), int(t("belastede", 3)), kv.get("mat", "Cu"))
         print(tab + ": " + ", ".join(f"{R.kom(s)} mm²: {R.kom(i)} A" for s, i in sorted(r.items())))
     elif args[0] == "kt":
-        print(R.kom(D.kt(t("temp"), kv.get("isolering", "XLPE"), kv.get("jord") in ("1", "ja"))))
+        print(f"k_t = {R.kom(D.kt(t('temp'), kv.get('isolering', 'XLPE'), ja('jord')))}")
     elif args[0] == "ks":
-        print(D.ks(kv["metode"], int(t("antal")), int(t("bakker", 1))))
+        m, n = kv["metode"], int(kv["antal"])
+        f, kilde = D.ks_jord(D.metode(m)[0], n, kv.get("afstand", "berørende")) if D.metode(m)[0] in ("D1", "D2") else D.ks(m, n, int(t("bakker", 1)))
+        print(f"k_s = {R.kom(f)} ({kilde})")
+    elif args[0] == "ktm":
+        print(f"k_tm = {R.kom(D.ktm(ref(), float(kv['rho'].replace(',', '.'))))}")
     elif args[0] == "metode":
-        print(D.metode(kv["nr"]))
+        if "nr" in kv:
+            print(D.metode(kv["nr"]))
+        else:
+            print("Ord, du kan bruge som metode:\n" + "\n".join(f"  {k}: nr. {v[0]}, referencemetode {v[1]}, {v[2]}" for k, v in D.OPLAEGNING.items()))
+            for n, m in sorted(D._T.get("metoder", {}).items(), key=lambda q: int(q[0])):
+                print(f"  {n:>4s}: {m[0]}, {m[1]}")
     elif args[0] == "rx":
-        r, x = D.rx(kv.get("mat", "Cu"), t("S"), kv.get("flex") in ("1", "ja"), int(t("ledere", 4)))
+        r, x = D.rx(kv.get("mat", "Cu"), float(kv["S"].replace(",", ".")), ja("flex"), int(t("ledere", 4)))
         print(f"r = {R.kom(r, 4)} Ω/km ved 20 °C, x = {R.kom(x)} Ω/km")
     elif args[0] == "k":
-        print(D.k_vaerdi(kv.get("mat", "Cu"), kv.get("isolering", "XLPE")))
+        print(f"k = {D.k_vaerdi(kv.get('mat', 'Cu'), kv.get('isolering', 'XLPE'), t('start'), t('slut'))} A·√s/mm²")
     elif args[0] == "sikring":
-        i5, i01 = D.gg_graenser(t("In"))
-        print(f"{R.kom(t('In'))} A gG: smelter med sikkerhed på højst 5 s ved {R.kom(i5)} A og højst 0,1 s ved {R.kom(i01)} A")
+        In = float(kv["In"])
+        i5, i01 = D.gg_graenser(In)
+        print(f"{R.kom(In)} A gG: smelter på højst 5 s ved {R.kom(i5)} A og på højst 0,1 s ved {R.kom(i01)} A (standardens øvre grænse; fabrikantens kurve er hurtigere, se kurve sikring)")
         if "I" in kv:
-            ts = D.gg_tid(t("In"), t("I"))
+            ts = D.gg_tid(In, t("I"))
             print(f"  ved {R.kom(t('I'), 4)} A: " + (f"højst {R.kom(ts)} s" if ts else "ikke sikkert inden 5 s"))
+    elif args[0] == "mms":
+        r = D.mms_valg(float(kv["I"].replace(",", ".")), t("Ik_kA", 0), t("I_start", 0))
+        print("\n".join(f"ABB {q['navn']}: {R.kom(q['lo'])}–{R.kom(q['hi'])} A, I_i = {R.kom(q['Ii'], 4)} A, I_cs = {R.kom(q['Ics'])} kA" for q in r) or "Ingen motorværn i tabellen passer (tabellen kræver privat/)")
+    elif args[0] == "trin":
+        for n, l in (("tværsnit, mm²", D.TVAERSNIT), ("gG, A", D.SIKRINGER), ("MCB, A", D.MCB), ("RCD, mA", D.RCD_MA)):
+            print(f"{n}: " + ", ".join(R.kom(x, 4) for x in l))
     else:
-        print("opslag: iz, kt, ks, metode, rx, k eller sikring")
+        print(OPSLAG)
     for n in D.NOTER:
         print("  - " + n)
 
@@ -108,7 +153,12 @@ def opslag(args):
 def main(a):
     if not a or a[0] in ("-h", "--help", "hjaelp"):
         return oversigt()
-    if a[0] == "eksempel":
+    if a[0] in ("eksempel", "felter"):
+        if len(a) < 2 or a[1] not in KOMMANDOER:
+            return print(f"Skriv en kommando efter {a[0]}: " + ", ".join(KOMMANDOER))
+        if a[0] == "felter":
+            print(f"{a[1]}: {KOMMANDOER[a[1]][1]}")
+            return F.vis(F.FELTER[a[1]])
         return print(json.dumps(KOMMANDOER[a[1]][2], ensure_ascii=False, indent=1))
     if a[0] == "opslag":
         return opslag(a[1:])
@@ -129,6 +179,8 @@ if __name__ == "__main__":
     try:
         main(sys.argv[1:])
     except D.Mangler as e:
-        sys.exit(f"MANGLER ET OPSLAG: {e}")
+        sys.exit(f"\nMANGLER ET OPSLAG:\n  {e}")
+    except json.JSONDecodeError as e:
+        sys.exit(f"FEJL I JSON-FILEN: {e}")
     except (ValueError, KeyError) as e:
         sys.exit(f"FEJL I OPGAVEN: {'mangler ' if isinstance(e, KeyError) else ''}{e}")

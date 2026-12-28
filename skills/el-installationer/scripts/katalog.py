@@ -19,13 +19,18 @@ def _t(kv, k, d=None):
     return float(kv[k].replace(",", ".")) if k in kv else d
 
 
-def sikringer(In, fabrikat="ABB", type_="gG", U=500, stoerrelse=None):
-    """Sikringer fra kataloget. stoerrelse er NH-størrelsen (000, 00, 0, 1, 2, 3, 4a) eller D01/D02/D03."""
+def er_d0(stoerrelse):
+    return str(stoerrelse or "").upper().startswith("D")
+
+
+def sikringer(In, fabrikat=None, type_="gG", U=500, stoerrelse=None):
+    """Sikringer fra kataloget. stoerrelse er NH-størrelsen (000, 00, 0, 1, 2, 3, 4a) eller D01/D02/D03 (kun Siemens)."""
+    fabrikat = fabrikat or ("Siemens" if er_d0(stoerrelse) else "ABB")
     alle = _kraev("abb_hrc" if fabrikat.upper() == "ABB" else "siemens")["sikringer"]
-    r = [f for f in alle if f["In"] == In and f["type"] == type_ and (f.get("U") in (None, U))]
+    r = [f for f in alle if f["In"] == In and f["type"] == type_ and (f.get("U") in (None, U)) and (f.get("familie") == "D0") == er_d0(stoerrelse)]
     if stoerrelse:
         s = str(stoerrelse).upper().replace("NH", "").strip()
-        r = [f for f in r if s in f["size"].upper().replace(" ", "").split(",") or s == str(f.get("familie", "")).upper()] or r
+        r = [f for f in r if s in f["size"].upper().replace(" ", "").split(",") or s == "D0"] or r
     return r
 
 
@@ -46,16 +51,74 @@ def cutoff(f, Ik):
     return min(v, ub) if v else ub if Ik < f["cut"][0][0] else None
 
 
-def tider(In, I, bes):
-    """[(navn, smeltetid)] fra de fabrikater, der er kurver for. Uden fabrikat i opgaven gives både ABB og Siemens."""
-    ud = []
+def _alle(In, bes):
+    """(fabrikat, sikringer) for de fabrikater, der er kurver for. Uden fabrikat i opgaven gives både ABB og Siemens."""
     for fab, navn in (("ABB", "abb_hrc"), ("Siemens", "siemens")):
-        if D.kurver().get(navn) and bes.get("fabrikat", fab).upper() == fab.upper():
-            t = [(x, f) for f in sikringer(In, fab, stoerrelse=bes.get("str")) if f.get("familie") != "D0" for x in [smeltetid(f, I)] if x]
-            if t:
-                x, f = max(t, key=lambda q: q[0])
-                ud.append((f"{fab} {kom(In)} A gG NH{f['size']}", x))
+        if D.kurver().get(navn) and (bes.get("fabrikat") or fab).upper() == fab.upper():
+            f = sikringer(In, fab, stoerrelse=bes.get("str")) or ([] if bes.get("str") else sikringer(In, fab, stoerrelse="D0"))
+            if f:
+                yield fab, f
+
+
+def navn(fab, f):
+    return f"{fab} {kom(f['In'])} A gG {'' if f.get('familie') == 'D0' else 'NH'}{f['size']}"
+
+
+def tider(In, I, bes):
+    """[(navn, smeltetid)] ved strømmen I. Er der flere størrelser, gives den langsomste."""
+    ud = []
+    for fab, fs in _alle(In, bes):
+        t = [(x, f) for f in fs for x in [smeltetid(f, I)] if x]
+        if t:
+            x, f = max(t, key=lambda q: q[0])
+            ud.append((navn(fab, f), x))
     return ud
+
+
+def stroemme(In, t, bes):
+    """[(navn, strøm)]: strømmen, der smelter sikringen på t sekunder. Er der flere størrelser, gives den største strøm."""
+    ud = []
+    for fab, fs in _alle(In, bes):
+        i = [(x, f) for f in fs for x in [smeltestroem(f, t)] if x]
+        if i:
+            x, f = max(i, key=lambda q: q[0])
+            ud.append((navn(fab, f), x))
+    return ud
+
+
+def samlet_i2t(In, bes):
+    """[(navn, samlet I²t ved 400 V)]: det mest, sikringen kan slippe igennem ved store kortslutningsstrømme."""
+    ud = []
+    for fab, fs in _alle(In, bes):
+        i = [(f["i2t"]["pre"][1] if fab == "ABB" else f["i2t"]["op"][0], f) for f in fs if f.get("i2t")]
+        if i:
+            x, f = max(i, key=lambda q: q[0])
+            ud.append((navn(fab, f), x))
+    return ud
+
+
+def mcb_tid(kar, x):
+    """(korteste, længste) udkoblingstid ved x·I_n fra kold tilstand. inf = kobler ikke sikkert ud, 0 = hurtigere end kurven."""
+    b = _kraev("abb_mcb")["udlos"].get(kar)
+    if not b:
+        raise ValueError(f"ingen udløsekurve for {kar!r}")
+    ud = []
+    for q, vaelg in (("min", min), ("max", max)):
+        p = b[q]
+        # enkelte fejlaflæste punkter stikker langt op eller ned mellem to naboer; dem springes over
+        p = [c for a, c, e in zip([p[0]] + p, p, p[1:] + [p[-1]]) if not (c[1] > 3 * max(a[1], e[1]) or c[1] < min(a[1], e[1]) / 3)]
+        if x < p[0][0]:
+            ud.append(math.inf)
+        elif x > p[-1][0]:
+            ud.append(0)
+        else:                                        # på den lodrette del har samme strøm flere tider
+            t = [y for z, y in p if abs(z / x - 1) < 0.004] + [y for y in [D.loglog(p, x)] if y]
+            ud.append(vaelg(t))
+    return tuple(ud)
+
+
+def tidstekst(t):
+    return "ikke sikkert" if t == math.inf else "under 0,01 s" if t < 0.01 else kom(t, 2 if t < 1 else 3) + " s"
 
 
 def i2t_afbryder(ty, bes, In, ik_kA, valg=None):
@@ -75,7 +138,7 @@ def i2t_afbryder(ty, bes, In, ik_kA, valg=None):
 
 
 def kurve_sikring(kv):
-    In, fab = _t(kv, "In"), kv.get("fabrikat", "ABB")
+    In, fab = _t(kv, "In"), kv.get("fabrikat") or ("Siemens" if er_d0(kv.get("str")) else "ABB")
     fs = sikringer(In, fab, kv.get("type", "gG"), int(_t(kv, "U", 500)), kv.get("str"))
     if not fs:
         raise ValueError(f"ingen {fab}-sikring på {kom(In)} A med de valg")
@@ -112,10 +175,8 @@ def kurve_mcb(kv):
     m, kar, In = _kraev("abb_mcb"), kv.get("kar", "C").upper(), _t(kv, "In")
     if "x" in kv or "I" in kv:
         x = _t(kv, "x") or _t(kv, "I") / In
-        b = m["udlos"].get(kar)
-        if b:
-            t = [min((p[1] for p in b[q] if abs(math.log(p[0] / x)) < .02), default=None) or D.loglog(b[q], x) for q in ("min", "max") if q in b]
-            print(f"ABB S200 {kar}-karakteristik ved {kom(x)}·I_n: udkobler mellem {' og '.join(kom(q) + ' s' if q else 'uden for kurven' for q in t)}")
+        a, b = mcb_tid(kar, x)
+        print(f"ABB S200/S200M/S200P {kar}-karakteristik ved {kom(x, 4)}·I_n (kold, 30 °C): korteste udkoblingstid {tidstekst(a)}, længste {tidstekst(b)}")
     if "Ik_kA" in kv:
         gr = next((g for g in m["i2t"] if kar in g), None)
         t = m["i2t"][gr]
@@ -138,18 +199,34 @@ def kurve_mccb(kv):
             print(f"ABB Tmax {n} ved {kv.get('U', '415')} V: I²t ved {kom(_t(kv, 'Ik_kA'))} kA = {kom(v * 1e6, 4) + ' A²s' if v else f'uden for kurven ({kom(p[0][0])}–{kom(p[-1][0])} kA)'}")
 
 
+NH = ["000", "00", "0", "1", "2", "3", "4", "4A"]
+
+
+def _nh(din):
+    """Størrelserne i en tekst som '000, 00', '0-2' eller '4, 4 a'."""
+    ud = set()
+    for d in din.upper().replace(" ", "").split(","):
+        a, _, b = d.partition("-")
+        ud |= set(NH[NH.index(a):NH.index(b) + 1]) if b else {d}
+    return ud
+
+
 def kurve_os(kv):
+    fundet = False
     for t in _kraev("abb_os")["typer"]:
-        din = t["sikringsstørrelse"].get("DIN", "")
-        if t["ac23"].get("415", t["ac23"].get("500", 0)) >= _t(kv, "In", 0) and din and (not kv.get("str") or kv["str"].upper().replace("NH", "") in din.replace(" ", "").split(",")):
+        din = t["sikringsstørrelse"].get("DIN") or ""
+        if t["ac23"].get("415", t["ac23"].get("500", 0)) >= _t(kv, "In", 0) and din and (not kv.get("str") or kv["str"].upper().replace("NH", "") in _nh(din)):
+            fundet = True
             k = next((q for q in t["kortslutning"] if q["U"] == 415), t["kortslutning"][0])
             print(f"ABB {t['bestilling'].get('DIN', t['id'])}: AC-23 {kom(t['ac23'].get('415', t['ac23'].get('500')))} A ved 415 V, sikringer NH {din}, "
                   f"største sikring gG/aM {k['maks_sikring_gG_aM']} A ved {k['ip_kA']} kA (spids {kom(k['ic_kA'])} kA), I_cw 1 s {kom(t.get('icw_1s_kA'))} kA")
+    if not fundet:
+        print("Ingen sikringslastadskiller i tabellen passer til de valg")
 
 
 def kurve(a):
     """sikring In=100 [fabrikat=ABB|Siemens] [str=00] [U=500|690] [type=gG|aM] [I=1200] [t=5] [Ik_kA=10]
-mcb In=16 kar=C [Ik_kA=6] [x=7] [sikring=35]
+mcb In=16 kar=C [Ik_kA=6] [I=112] [x=7] [sikring=35]
 mccb ramme=XT2 Ik_kA=20 [U=415]
 os In=200 [str=1]"""
     f = {"sikring": kurve_sikring, "mcb": kurve_mcb, "mccb": kurve_mccb, "os": kurve_os}

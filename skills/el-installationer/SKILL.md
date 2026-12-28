@@ -7,11 +7,12 @@ description: Regner og besvarer opgaver i Elektriske installationer (lavspændin
 
 Målet er, at hvert tal kan efterregnes, og at hver konklusion holder i virkeligheden. Et forkert "ok" er farligere end et manglende svar.
 
-Regn med scriptet, ikke i hovedet. Det kræver kun Python 3 (på Windows kan kommandoen hedde `python` eller `py`). Stierne er i forhold til denne mappe.
+Regn med scriptet, ikke i hovedet. Det kræver kun Python 3 (på Windows kan kommandoen hedde `python` eller `py`). Stierne er i forhold til denne mappe, så skift hertil først, eller skriv hele stien.
 
 ```bash
-python3 scripts/el.py                       # alle kommandoer, og om der ligger egne tabeller (privat/)
+python3 scripts/el.py                       # alle kommandoer, og hvilke egne opslag der er på maskinen (privat/)
 python3 scripts/el.py eksempel net          # JSON, du kan rette til din opgave
+python3 scripts/el.py felter net            # alle felter; en stavefejl stopper beregningen
 python3 scripts/el.py net opgave.json       # regner med mellemregninger, kontroller og antagelser
 ```
 
@@ -31,6 +32,8 @@ python3 scripts/el.py net opgave.json       # regner med mellemregninger, kontro
 | Netimpedans, kortslutningsstrømme i tavler, transformer og kabler | `net` |
 | Belastningsstrøm af flere maskiner, samtidighed | `last` |
 | Valg af sikring, MCB, kredsbryder eller motorværn **med** kabel, PE, kortslutning og spændingsfald | `kabel` |
+| Er et givet kabel kortslutningsbeskyttet? | `beskyttet` |
+| Valg af automatsikring alene, krævet I_k,min, varme og naboer | `mcb` |
 | Er en eksisterende kreds fejlbeskyttet? Hvor langt må kablet være? | `tn`, `tt`, `it` |
 | Indstilling af L-, S- og I-udløser | `udloeser` (eller `kabel` med type MCCB) |
 | I²t mod k²S², mindste tværsnit, længste tid | `adiabatisk` |
@@ -42,7 +45,7 @@ python3 scripts/el.py net opgave.json       # regner med mellemregninger, kontro
 | 10 kV: relæer, ring, transformer, jordfejl, slukkespole, jording, koblingsanlæg | `hsp`, `hspfald`, `trafo` |
 | Placering af tavle | `tyngdepunkt` |
 | Smeltetid, I²t, gennemsluppen strøm, valg af afbryder | `kurve sikring`, `kurve mcb`, `kurve mccb`, `kurve os` |
-| Strømværdi, korrektionsfaktor, kabelmodstand, k-værdi | `opslag` |
+| Strømværdi, korrektionsfaktor, metode, kabelmodstand, k-værdi, motorværn | `opslag` |
 | Regler, begreber, kabelbetegnelser, udstyr, bekendtgørelser | [references/teori.md](references/teori.md), og `soeg` i egne kataloger |
 
 Detaljer og faldgruber for hver type står i [references/opgavetyper.md](references/opgavetyper.md). Læs afsnittet for din type, når opgaven har mere end ét trin.

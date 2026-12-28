@@ -1,10 +1,14 @@
 # Opgavetyper: fremgangsmåde og faldgruber
 
-Find din type, og følg trinene. `el.py eksempel <kommando>` viser felterne.
+Find din type, og følg trinene. `el.py eksempel <kommando>` giver en fil at rette i, og `el.py felter <kommando>` viser alle felter.
+
+**Svar på det, der bliver spurgt om, før det, du selv opdager.** Bliver du bedt om at dimensionere et kabel efter strømværdien, så giv det tværsnit som svaret. Kræver fejlbeskyttelsen eller spændingsfaldet et større, så skriv det bagefter som en anbefaling med tal, og nævn RCD som udvej.
 
 ## Belastning
 
-Kommando `last`. Læg strømme sammen med vinkel, ikke som tal. Husk virkningsgraden, når der står akseleffekt (P2), men ikke når der står optagen effekt (P1). Samtidighedsfaktoren ganges på den enkelte last eller på summen, som opgaven siger. Enfasede laster fordeles på faserne, og den hårdest belastede fase bestemmer. Tilslutning mellem to faser regnes med 400 V.
+Kommando `last`. Læg strømme sammen med vinkel, ikke som tal. Husk virkningsgraden, når der står akseleffekt (P2), men ikke når der står optagen effekt (P1). Samtidighedsfaktoren ganges på den enkelte last eller på summen, som opgaven siger. Enfasede laster fordeles på faserne (`"fase": "L2"` eller `"fordelt": true`), og den hårdest belastede fase bestemmer. Tilslutning mellem to faser regnes med 400 V (`"mellem": "L1-L2"`); to faser og nul er to enfasede laster.
+
+Er skemaet faldet sammen til linjer, så tjek, hvilket tal der er cos φ, og hvilket der er samtidighedsfaktor. Regn med den mest rimelige læsning, og skriv den.
 
 ## Kortslutning gennem et net
 
@@ -28,18 +32,20 @@ Kommando `kabel` med `"type": "gG"`.
 4. Kortslutning: smeltetid ved I_k,min ved kabelenden mod t = (k·S/I)². Er PE et andet tværsnit eller metal, så kontrollér både fase og PE.
 5. Fejlbeskyttelse: samme smeltetid mod 5 s eller 0,4 s.
 
-**Når kun sikring og kabel er givet** ("er kablet kortslutningsbeskyttet?"): er kablet overbelastningsbeskyttet, og er brydeevnen i orden, er det normalt også kortslutningsbeskyttet. Vis det alligevel med `adiabatisk`. Er kablet ikke overbelastningsbeskyttet (sikringen er større end I_z), er det afgørende, at mindste kortslutningsstrøm kobler ud i tide.
+**Når kun sikring og kabel er givet** ("er kablet kortslutningsbeskyttet?"), så brug `beskyttet`. Er strømmen oplyst ved kablets ende, skrives den som `Ik_ende_kA`; er den oplyst i tavlen, skrives den i `fra` sammen med længden. Kontrollér både fase og PE. Er kablet overbelastningsbeskyttet, og er brydeevnen i orden, er det normalt også kortslutningsbeskyttet. Vis det alligevel. Er kablet ikke overbelastningsbeskyttet (sikringen er større end I_z), er det afgørende, at mindste kortslutningsstrøm kobler ud i tide.
 
 **Flere strømme, "hvilken er værst?"** Sammenlign I²t ved hver strøm. Ved små strømme er I²·t_smelte stor, fordi tiden er lang. Ved store strømme er I²t næsten konstant. Den mindste strøm er derfor oftest værst for kablet, og den største for spidsstrømmen.
 
 ## Kabel med MCB
 
-Kommando `kabel` med `"type": "MCB"`. Valget har fire krav på én gang: I_n ≥ I_B, karakteristik efter indkoblingsstrømmen, brydeevne (I_cn for lægmand, I_cu for industri) og udkobling ved I_k,min.
+Kommando `mcb` til valget alene og `kabel` med `"type": "MCB"`, når kablet skal med. Valget har fire krav på én gang: I_n ≥ I_B, karakteristik efter indkoblingsstrømmen, brydeevne (I_cn for lægmand, I_cu for industri) og udkobling ved I_k,min.
 
 - "Hvor stor skal I_k,min være?" er den øvre udløsegrænse gange I_n.
-- Passer karakteristikken ikke med I_k,min, så prøv B i stedet for C, et større tværsnit eller RCD.
+- Passer karakteristikken ikke med I_k,min, så prøv B i stedet for C, et større tværsnit eller RCD. `kabel` skriver selv de mindste løsninger under "Udveje".
+- Skriv, hvorfor karakteristikken passer: indkoblingsstrømmen skal ligge under den nedre udløsegrænse, og startstrømmen under den korteste udkoblingstid.
+- Kogeplade på to faser og nul: 16 A 3- eller 4-polet, hvor hver fase bærer sin plade.
 - Største og mindste udkoblingstid ved en strøm aflæses på begge sider af båndet: `kurve mcb In=16 kar=C I=50`.
-- Varme omgivelser og flere afbrydere side om side sænker den strøm, en MCB kan bære. Faktorerne står i kataloget (`soeg derating temperature S200`).
+- Varme omgivelser og flere afbrydere side om side sænker den strøm, en MCB kan bære: felterne `temp` og `antal_ved_siden_af` i `mcb`. Fabrikantens tabel er mere præcis (`soeg derating temperature S200`).
 - Kortslutning: I²t ved I_k3,maks mod (k·S)².
 
 ## Kredsbryder (MCCB)
@@ -51,13 +57,23 @@ Kommando `kabel` med `"type": "MCCB"`, eller `udloeser`, når kablet er givet.
 3. Kablet dimensioneres efter I_1.
 4. I_k,min ved kabelenden giver den øvre grænse for S eller I, startstrømmen den nedre.
 5. Brug S med en kort tid, når der er en beskyttelse efter, der skal nå at koble ud først. Brug I, når den er den sidste.
-6. Kortslutning: I²t ved I_k3,maks. For en S-udløser med forsinkelse t: I_k3²·t.
+6. Kortslutning: I²t ved I_k3,maks. For en S-udløser med forsinkelse t: I_k3²·t (skriv `t2`).
 
 Der er næsten altid flere rigtige indstillinger. Skriv vinduet, og vælg et trin i det.
 
 ## Motor med motorværn
 
-`"type": "MMS"`. Indstil på mærkestrømmen, og kontrollér brydeevnen, startstrømmen (≤ 0,8·I_i) og I_k,min (≥ 1,2·I_i). Kablet følger indstillingen. Bøjelig gummiledning til motoren har sin egen strømværditabel (60 °C).
+`"type": "MMS"`. Indstil på mærkestrømmen, og kontrollér brydeevnen, startstrømmen (≤ 0,8·I_i) og I_k,min (≥ 1,2·I_i). Kablet følger indstillingen. I_i er høj, så det er ofte I_k,min, der kræver et større kabel, end strømværdien gør; ellers skal en RCD give fejlbeskyttelsen.
+
+En hel motorinstallation består af:
+
+1. Motorværn: område, der dækker mærkestrømmen, I_cs ≥ I_k3,maks og en udløseklasse, der holder til starttiden (klasse 10 til almindelig start).
+2. Kontaktor efter AC-3 ved 400 V, valgt efter fabrikantens tabel til netop det motorværn (koordination type 2, hvis den skal kunne bruges igen efter en kortslutning).
+3. Fast kabel fra tavlen, én strækning pr. sted. Ligger motorkablerne sammen, så skriv de andres tværsnit i `andre_S`.
+4. Sikkerhedsafbryder ved motoren: AC-23 eller AC-3 ≥ mærkestrømmen, og låsbar.
+5. Bøjelig tilledning (H07RN-F): `"isolering": "GUMMI"`. Den har sin egen strømværditabel og k_t fra 60 °C, så den bliver ofte et trin tykkere end det faste kabel.
+
+Enstregsskemaet viser i rækkefølge: samleskinne, motorværn, kontaktor, kabel med type, længde og tværsnit, sikkerhedsafbryder, tilledning og motor, hver med betegnelse og data.
 
 ## Parallelle kabler
 
@@ -68,7 +84,7 @@ Kommando `parallel`.
 - Fejl ved enden: strømmen deler sig mellem alle sikringer, så hver sikring ser en brøkdel og er langsommere.
 - Fejl midt på ét kabel: det fødes også baglæns gennem de andre. Når den første sikring er smeltet, løber resten af strømmen den lange vej. Kontrollér den mindste strøm, efter at de andre er faldet.
 - To kabler: beskyttelse i forsyningsenden kan være nok, hvis den mindste strøm kobler ud. Tre eller flere: normalt beskyttelse i begge ender.
-- Er alle under én kredsbryder, regnes de som ét kabel med n·I_z og Z/n.
+- Er alle under én kredsbryder, regnes de som ét kabel med n·I_z og Z/n (`kabel` med `"n"`). Der er ingen fødning baglæns, for alle bliver koblet ud samtidig. `parallel` med `"faelles": true` finder den mindste strøm gennem afbryderen, også ved fejl midt på et kabel.
 - Nævn ulempen: smelter én sikring uopdaget, bliver de andre overbelastet.
 
 ## Fejlbeskyttelse
@@ -79,13 +95,16 @@ Kommando `parallel`.
 - **IT** (`it`): første fejl giver R_A og kapacitiv strøm: nullen tæller med i kapaciteten, når den er ført frem. Anden fejl regnes pr. kreds med det dobbelte af kredsens egen sløjfe.
 - "Hvordan kan den fejlbeskyttes?" Giv mere end ét svar: overstrømsbeskyttelse, RCD, klasse II, separat strømkreds.
 
+- **"Beskriv, hvordan tavlen er fejlbeskyttet":** metoden er automatisk afbrydelse af forsyningen (411). Skriv systemjordingen, at tavlens udsatte dele er forbundet til PE og hovedudligningen, hvilken beskyttelse der kobler ud, I_ef,min mod dens udløsestrøm, tiden og kravet (5 s for en forsyningskreds i TN). Er tavlen klasse II, er det i stedet dobbelt isolering.
+
 ## Sikringskurver og kataloger
 
 - `kurve sikring In=100 fabrikat=Siemens str=2 I=1000 t=0.4 Ik_kA=10` giver smeltetid, strøm for en tid, spidsstrøm og I²t.
 - Smelteenergi ved en bestemt strøm er I²·t_smelte fra kurven. Under ca. 10 ms bruges bjælkediagrammets værdi.
 - Uden strømbegrænsning er spidsstrømmen κ·√2·I_k (`stoedstroem`).
 - Effekttab, temperaturstigning, størrelser, bestillingsnumre: `soeg` med det engelske ord (`power loss`, `rated power dissipation`).
-- Opgiver opgaven et fabrikat, så brug det. Ellers skriv, hvilket du har brugt.
+- Opgiver opgaven et fabrikat, så brug det. Ellers skriv, hvilket du har brugt. D01 og D02 findes kun som Siemens i kurverne.
+- Motorværns I²t findes sjældent i det trykte katalog. Brug fabrikantens kurveprogram, eller skriv den som aflæsning, der mangler, og begrund med 435.1.
 
 ## Selektivitet
 

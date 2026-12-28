@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Lav mappen privat/ med dine egne tabeller og kataloger, så regnemotoren slår op i stedet for at spørge.
 
-  python3 byg_privat.py --elauto <ElAuto/Program>  [--kurver <mappe med json>]  [--kataloger <mappe> …]  [--ud <mappe>]
+  python3 byg_privat.py --elauto <ElAuto/Program>  [--kurver <mappe med json>]  [--ekstra <fil.json>]  [--kataloger <mappe> …]  [--ud <mappe>]
 
 --elauto     tabellerne i ElAuto (strømværdier, korrektionsfaktorer, kabeldata, afbrydere)
 --kurver     sikrings- og afbryderkurver som JSON (smeltetid, I²t, gennemsluppen strøm)
+--ekstra     tabeller, du selv har skrevet af: {"gummi": {"3": {"4": …}}, "mcb": [["S200", 0.5, 63, Icn, Icu], …]}
 --kataloger  PDF-kataloger, standarder og regelsæt; teksten gøres søgbar side for side (kræver pymupdf eller pypdf)
 --udelad     ord i filnavne, der ikke skal med (flere kan skrives efter hinanden)
 
@@ -30,8 +31,7 @@ def tabeller(program):
     for navn, omr, fak, ics in T.MMS_SERIER:
         for lo, hi in omr:
             mms.append([f"{navn}-{hi:g}", lo, hi, T.MMS_II.get((navn, hi), fak * hi), ics(hi)])
-    mcb = [["S200", 0.5, 63, 6, 10], ["S200M", 0.5, 63, 10, 15], ["S200P", 0.5, 25, 25, 25], ["S200P", 32, 63, 15, 15]]
-    mcb += [[navn, 10, 125, icn, icu] for navn, icn, icu in T.S800_SERIER]
+    mcb = [[navn, 10, 125, icn, icu] for navn, icn, icu in T.S800_SERIER]
     return {
         "iz": T.STROEMVAERDIER, "metoder": {str(k): [r, b, list(t)] for k, (r, b, t) in T.INSTALLATIONSMETODER.items()},
         "ks17": {str(k): v for k, v in T.KS_17.items()}, "ks17_ekstra": s(T.KS_17_R1_EXTRA),
@@ -82,6 +82,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--elauto")
     a.add_argument("--kurver")
+    a.add_argument("--ekstra")
     a.add_argument("--kataloger", nargs="*", default=[])
     a.add_argument("--udelad", nargs="*", default=["løsning", "facit", "opgave"])
     a.add_argument("--ud", default=os.path.join(HER, "..", "privat"))
@@ -90,6 +91,10 @@ def main():
     kurver = {}
     if o.elauto:
         t, kurver = tabeller(o.elauto)
+        if o.ekstra:
+            e = json.load(open(o.ekstra, encoding="utf-8"))
+            t["mcb"] = e.pop("mcb", []) + t["mcb"]
+            t.update(e)
         json.dump(t, open(os.path.join(o.ud, "tabeller.json"), "w", encoding="utf-8"), ensure_ascii=False)
         print("tabeller.json: strømværdier, faktorer, kabeldata og afbrydere")
     if o.kurver:

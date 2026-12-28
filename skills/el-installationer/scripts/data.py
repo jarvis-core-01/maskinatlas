@@ -62,7 +62,18 @@ def iso(isolering):
         return "XLPE"
     if i in ("PVC", "70"):
         return "PVC"
-    raise ValueError(f'isolering skal være "PVC" (70 °C) eller "XLPE" (PEX, 90 °C), ikke {isolering!r}')
+    if i in ("GUMMI", "H07RN-F", "60"):
+        return "GUMMI"
+    raise ValueError(f'isolering skal være "PVC" (70 °C), "XLPE" (PEX, 90 °C) eller "GUMMI" (H07RN-F, 60 °C), ikke {isolering!r}')
+
+
+MAKS_TEMP = {"XLPE": 90, "PVC": 70, "GUMMI": 60}      # højeste ledertemperatur i drift, °C
+SLUT_TEMP = {"XLPE": 250, "PVC": 160, "GUMMI": 200}   # og efter en kortslutning
+
+
+def typisk_cos(ik_kA):
+    """Typisk cos φ for en kortslutning, når den ikke er opgivet: 1,3/√I_k [kA], mellem 0,2 og 0,95."""
+    return min(0.95, max(0.2, 1.3 / math.sqrt(ik_kA)))
 
 
 # ---------------------------------------------------------------- ledermodstand og reaktans
@@ -88,20 +99,37 @@ def rx(mat, S, flex=False, ledere=4, r=None, x=None):
 
 # ---------------------------------------------------------------- korrektionsfaktorer
 def kt(temp, isolering, jord=False):
-    """Temperaturfaktor: √((Θmaks − Θ)/(Θmaks − Θref)). Giver standardens to decimaler."""
-    maks = 90 if iso(isolering) == "XLPE" else 70
+    """Temperaturfaktor: √((Θmaks − Θ)/(Θmaks − Θref)). Giver tabellernes to decimaler, også mellem deres trin på 5 °C."""
+    maks = MAKS_TEMP[iso(isolering)]
     ref = 20 if jord else 30
-    trin = math.ceil(temp / 5 - 1e-9) * 5          # tabellen har trin på 5 °C; rund op til den varme side
-    if trin >= maks:
+    if temp >= maks:
         raise ValueError(f"{temp} °C er for varmt til {isolering}")
-    return round(math.sqrt((maks - trin) / (maks - ref)), 2)
+    return round(math.sqrt((maks - temp) / (maks - ref)), 2)
+
+
+# Oplægning med almindelige ord: (nummer i tabel A.52.3, referencemetode, forklaring)
+OPLAEGNING = {
+    "væg": (20, "C", "kabel fastgjort direkte på væg"), "loft": (21, "C", "kabel fastgjort direkte under loft"),
+    "uperforeret bakke": (30, "C", "bakke uden huller"), "bakke": (31, "E", "perforeret kabelbakke"),
+    "gitterbakke": (32, "E", "trådbakke eller kabelknægte"), "fri luft": (33, "E", "med afstand til væggen"),
+    "stige": (34, "E", "kabelstige"), "kanal på væg": (8, "B2", "flerlederkabel i kabelkanal"),
+    "rør på væg": (5, "B2", "flerlederkabel i rør"), "rør i mur": (60, "B2", "rør i murværk, beton eller fundament"),
+    "i mur": (57, "C", "kabel lagt direkte i murværk eller beton"), "isoleret væg": (2, "A2", "flerlederkabel i rør i isoleret væg"),
+    "jord": (72, "D2", "kabel direkte i jord"), "rør i jord": (70, "D1", "kabel i rør i jord"),
+}
 
 
 def metode(nr):
-    m = _T.get("metoder", {}).get(str(nr))
-    if not m:
-        raise Mangler(f'installationsmetode {nr}: slå op i tabel A.52.3, og skriv i stedet "ref" (fx "C") på strækningen')
-    return m          # [ref, beskrivelse, [ks-tabel, række]]
+    """[referencemetode, beskrivelse, [ks-tabel, række]] for et nummer fra tabel A.52.3 eller et ord fra OPLAEGNING."""
+    o = OPLAEGNING.get(str(nr).lower())
+    m = _T.get("metoder", {}).get(str(o[0] if o else nr))
+    if m:
+        return m
+    o = o or next((v for v in OPLAEGNING.values() if str(v[0]) == str(nr)), None)
+    if not o:
+        raise Mangler(f'installationsmetode {nr}: slå op i tabel A.52.3, og skriv i stedet "ref" (fx "C") på strækningen. '
+                      f'Du kan også skrive et af ordene: {", ".join(OPLAEGNING)}')
+    return [o[1], o[2], [None, None]]
 
 
 def ks(m, antal, bakker=1):
@@ -109,6 +137,10 @@ def ks(m, antal, bakker=1):
     if antal <= 1 and not har("metoder"):
         return 1.0, "én kreds"
     ref, _b, (tab, raek) = metode(m)
+    if tab is None:
+        if antal <= 1:
+            return 1.0, "én kreds"
+        raise Mangler('samlet fremføring: slå op i B.52.20 (bakke og stige) eller B.52.17 (resten), og skriv "ks" på strækningen')
     if tab == "B.52.21":
         if raek is None:
             return 1.0, "enledere med afstand"
@@ -130,7 +162,7 @@ def ks(m, antal, bakker=1):
             n = min((int(k) for k in _T["ks17_ekstra"] if int(k) >= antal), default=20)
             return _T["ks17_ekstra"][str(n)], f"B.52.17, række 1, {n} kredse"
         return t[-1], f"B.52.17, række {raek}, over 9 kredse"
-    raise Mangler(f'samlet fremføring for metode {m}: brug "ks" direkte')
+    return ks_jord(ref, antal)
 
 
 def ks_jord(ref, antal, afstand="berørende"):
@@ -167,6 +199,8 @@ def harmonisk(pct):
 # ---------------------------------------------------------------- strømværdier
 def iz_kolonne(ref, isolering, belastede, mat):
     """(tabel, kolonne). Enledere: F3 = trekant, Ff = flad berørende, Gv/Gl = med afstand."""
+    if iso(isolering) == "GUMMI":
+        return "strømværdier for gummikabel 60 °C", belastede
     x = iso(isolering) == "XLPE"
     ad = {"A1": 2, "A2": 3, "B1": 4, "B2": 5, "C": 6, "D1": 7, "D2": 8}
     if ref in ad:
@@ -184,6 +218,12 @@ def iz_raekke(ref, isolering, belastede, mat, egen=None):
     tab, kol = iz_kolonne(ref, isolering, belastede, mat)
     if egen:
         return {float(str(k).replace(",", ".")): float(v) for k, v in egen.items()}, "opgavens/din tabel"
+    if iso(isolering) == "GUMMI":
+        t = _T.get("gummi", {}).get(str(kol))
+        if not t:
+            raise Mangler('strømværdier for gummikabel (H07RN-F, 60 °C, 30 °C omgivelse) står hos fabrikanten; skriv de nærmeste '
+                          'rækker som "Iz_tabel": {"4": …, "6": …} på strækningen')
+        return {float(k): v for k, v in t.items()}, tab
     t = _T.get("iz", {}).get(tab, {}).get(mat, {}).get(str(kol))
     if not t:
         raise Mangler(f'strømværdier: slå op i {tab}, kolonne {kol} ({iso(isolering)}, {mat}), og skriv de nærmeste '
@@ -194,10 +234,9 @@ def iz_raekke(ref, isolering, belastede, mat, egen=None):
 # ---------------------------------------------------------------- k-værdier og PE
 def k_vaerdi(mat, isolering, start=None, slut=None):
     """Adiabatisk k fra materialets egenskaber: k = K·√ln(1 + (Θf − Θi)/(β + Θi)). Giver 115, 143, 76 og 94."""
-    x = iso(isolering) == "XLPE"
     K, beta = (226, 234.5) if mat == "Cu" else (148, 228)
-    i = start if start is not None else (90 if x else 70)
-    f = slut if slut is not None else (250 if x else 160)
+    i = start if start is not None else MAKS_TEMP[iso(isolering)]
+    f = slut if slut is not None else SLUT_TEMP[iso(isolering)]
     return round(K * math.sqrt(math.log(1 + (f - i) / (beta + i))))
 
 
@@ -270,11 +309,10 @@ def mccb_valg(I, Ik_kA, ramme=None):
     return None
 
 
-def mms_valg(I, Ik_kA):
-    for navn, lo, hi, ii, ics in _T.get("mms", []):
-        if lo - 1e-9 <= I <= hi + 1e-9 and ics >= Ik_kA - 1e-9:
-            return dict(navn=navn, lo=lo, hi=hi, Ii=ii, Ics=ics)
-    return None
+def mms_valg(I, Ik_kA, I_start=0):
+    """Alle motorværn i kataloget, der dækker strømmen, kan bryde I_k3 og holder til starten (I_start ≤ 0,8·I_i)."""
+    return [dict(navn=n, lo=lo, hi=hi, Ii=ii, Ics=ics) for n, lo, hi, ii, ics in _T.get("mms", [])
+            if lo - 1e-9 <= I <= hi + 1e-9 and ics >= Ik_kA - 1e-9 and 0.8 * ii >= (I_start or 0) - 1e-9]
 
 
 def loglog(kurve, x):
