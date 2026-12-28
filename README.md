@@ -87,7 +87,7 @@ stoftabeller, vektordiagram og 3D-modeller), ligger i undermenuen Opslagsværk o
 (`src/views/Forside.astro`) har ét kort afsnit pr. punkt i menuen. CV-oplysningerne fra LinkedIn står i `src/data/profil.ts`, billedet i
 `public/img/claus.webp`.
 
-Token-tælleren (`src/components/TokenTaeller.astro`) står nederst på `/projekter/` og henter tal fra `/api/tokens`, som `worker/index.ts`
+Token-tælleren (`src/components/TokenTaeller.astro`) står nederst på forsiden og på `/projekter/` og henter tal fra `/api/tokens`, som `worker/index.ts`
 svarer på ud fra KV-lageret `maskinjournalen-tokens`. Tallene kommer fra Claude Codes lokale transcripts
 på de maskiner, der kører `scripts/report-tokens.mjs`. Hver maskine indberetter sine egne totaler, og
 workeren lægger dem sammen.
