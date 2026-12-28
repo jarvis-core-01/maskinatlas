@@ -137,7 +137,9 @@ def opslag(args):
         print(f"{R.kom(In)} A gG: smelter på højst 5 s ved {R.kom(i5)} A og på højst 0,1 s ved {R.kom(i01)} A (standardens øvre grænse; fabrikantens kurve er hurtigere, se kurve sikring)")
         if "I" in kv:
             ts = D.gg_tid(In, t("I"))
-            print(f"  ved {R.kom(t('I'), 4)} A: " + (f"højst {R.kom(ts)} s" if ts else "ikke sikkert inden 5 s"))
+            print(f"  ved {R.kom(t('I'), 4)} A: " + ("under 0,01 s; brug sikringens I²t i stedet for tiden" if ts and ts < 0.01 else f"smelter på højst {R.kom(ts)} s" if ts else "smelter ikke sikkert inden 5 s"))
+            h = D.gg_holder(In, t("I"))
+            print("  og holder mindst " + ("i timevis" if h == float("inf") else f"{R.kom(h)} s" if h >= 0.01 else "under 0,01 s") + " (tilnærmelse til den nedre grænse; brug den til startstrømme)")
     elif args[0] == "mms":
         r = D.mms_valg(float(kv["I"].replace(",", ".")), t("Ik_kA", 0), t("I_start", 0))
         print("\n".join(f"ABB {q['navn']}: {R.kom(q['lo'])}–{R.kom(q['hi'])} A, I_i = {R.kom(q['Ii'], 4)} A, I_cs = {R.kom(q['Ics'])} kA" for q in r) or "Ingen motorværn i tabellen passer (tabellen kræver privat/)")
@@ -180,6 +182,8 @@ if __name__ == "__main__":
         main(sys.argv[1:])
     except D.Mangler as e:
         sys.exit(f"\nMANGLER ET OPSLAG:\n  {e}")
+    except FileNotFoundError as e:
+        sys.exit(f"FINDER IKKE FILEN: {e.filename}")
     except json.JSONDecodeError as e:
         sys.exit(f"FEJL I JSON-FILEN: {e}")
     except (ValueError, KeyError) as e:

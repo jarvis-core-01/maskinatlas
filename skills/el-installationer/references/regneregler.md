@@ -1,5 +1,7 @@
 # Regneregler, som opgaverne regner med
 
+Forkortelser i opgaverne: OB = overbelastningsbeskyttelse, KB = kortslutningsbeskyttelse, FB eller BIB = fejlbeskyttelse (før: beskyttelse mod indirekte berøring). P_k, P_kr og P_Cu er transformerens kortslutningstab, og e_k og e_r er u_kr og u_Rr. "NA" efter en automatsikring betyder, at nullen også bliver brudt.
+
 De danske opgaver bygger på IEC 60909-0 og DS/HD 60364, men med nogle faste valg, der sjældent står i teksten. Står der noget andet i opgaven, gælder opgaven.
 
 ## Kortslutning på lavspænding
@@ -35,6 +37,10 @@ De danske opgaver bygger på IEC 60909-0 og DS/HD 60364, men med nogle faste val
 Er PE en leder i kablet med samme tværsnit, er I_ef,min den samme som I_k1,min. Er tavlens I_k,min opgivet, må du regne videre fra den uden at kende nettet foran: Z_net,maks = U_0·c_min/I_k,min. Det gør opgaverne også, når den hedder I_k3,min; så er returvejen foran tavlen ikke med, og er resultatet tæt på grænsen, skal det nævnes.
 
 **Mangler cos φ** for en kortslutningsstrøm, så brug en typisk værdi: cos φ ≈ 1,3/√I_k (I_k i kA), højst 0,95 og mindst 0,2. Det giver 0,95 ved 1,5 kA, ca. 0,5 ved 7 kA og ca. 0,25 ved 25 kA. Står strømmen som "14 kA∠−48°", er det strømmens vinkel, og impedansens er +48°.
+
+- **Mindste strøm** er den mindste af de tre. Langt ude er det den enfasede (eller fase-PE), men lige ved transformeren er det den tofasede.
+- c står altid i tælleren. På nettets impedans bruges den kun, når både største og mindste værdi er opgivet.
+- Nul- og PE-sløjfen regnes med den samme Z_T og Z_Q som i den trefasede fejl. Det passer for en Dyn-transformer.
 
 **Transformer:** Z_T = U²·u_k/S med vinklen arccos(P_k/(S·u_k)). Brug den spænding, strømmen regnes på.
 

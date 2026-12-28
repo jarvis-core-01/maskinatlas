@@ -86,11 +86,17 @@ def stroemme(In, t, bes):
     return ud
 
 
-def samlet_i2t(In, bes):
-    """[(navn, samlet I²t ved 400 V)]: det mest, sikringen kan slippe igennem ved store kortslutningsstrømme."""
+def samlet_i2t(In, bes, I=None):
+    """[(navn, samlet I²t ved 400 V)]: det mest, sikringen slipper igennem. Er strømmen I for lille til, at den når at
+    begrænse (smeltetid over 10 ms), er det I²·t plus lysbueenergien."""
     ud = []
     for fab, fs in _alle(In, bes):
-        i = [(f["i2t"]["pre"][1] if fab == "ABB" else f["i2t"]["op"][0], f) for f in fs if f.get("i2t")]
+        i = []
+        for f in fs:
+            if f.get("i2t"):
+                x = f["i2t"]["pre"][1] if fab == "ABB" else f["i2t"]["op"][0]
+                t = I and smeltetid(f, I)
+                i.append((I ** 2 * t + x - f["i2t"]["pre"][0] if t and t > 0.01 else x, f))
         if i:
             x, f = max(i, key=lambda q: q[0])
             ud.append((navn(fab, f), x))
@@ -138,7 +144,14 @@ def i2t_afbryder(ty, bes, In, ik_kA, valg=None):
 
 
 def kurve_sikring(kv):
-    In, fab = _t(kv, "In"), kv.get("fabrikat") or ("Siemens" if er_d0(kv.get("str")) else "ABB")
+    if not kv.get("fabrikat") and not er_d0(kv.get("str")):
+        for fab in ("ABB", "Siemens"):
+            try:
+                kurve_sikring(dict(kv, fabrikat=fab))
+            except ValueError as e:
+                print(e)
+        return
+    In, fab = _t(kv, "In"), kv.get("fabrikat") or "Siemens"
     fs = sikringer(In, fab, kv.get("type", "gG"), int(_t(kv, "U", 500)), kv.get("str"))
     if not fs:
         raise ValueError(f"ingen {fab}-sikring på {kom(In)} A med de valg")
@@ -191,12 +204,14 @@ def kurve_mcb(kv):
 
 def kurve_mccb(kv):
     m = _kraev("abb_mccb")["i2t"]
-    u, r = m[kv.get("U", "415")], kv["ramme"].upper()
+    u, r = m[kv.get("U", "415")], kv.get("ramme", "").upper()
+    if not any(n.split()[0] == r for n in u) or "Ik_kA" not in kv:
+        raise ValueError(f"kurve mccb skal have Ik_kA og ramme, en af: {', '.join(sorted({n.split()[0] for n in u}))}")
     for n, k in u.items():
         if n.split()[0] == r:
             p = k["pts"]
             v = D.loglog(p, _t(kv, "Ik_kA"))
-            print(f"ABB Tmax {n} ved {kv.get('U', '415')} V: I²t ved {kom(_t(kv, 'Ik_kA'))} kA = {kom(v * 1e6, 4) + ' A²s' if v else f'uden for kurven ({kom(p[0][0])}–{kom(p[-1][0])} kA)'}")
+            print(f"ABB Tmax {n} ved {kv.get('U', '415')} V: I²t ved {kom(_t(kv, 'Ik_kA'))} kA = {kom(v * 1e6, 4) + ' A²s' if v else f'uden for kurven ({kom(p[0][0])}–{kom(p[-1][0])} kA). Under kurven begrænser afbryderen ikke; regn I²·t med udkoblingstiden'}")
 
 
 NH = ["000", "00", "0", "1", "2", "3", "4", "4A"]
@@ -232,7 +247,14 @@ os In=200 [str=1]"""
     f = {"sikring": kurve_sikring, "mcb": kurve_mcb, "mccb": kurve_mccb, "os": kurve_os}
     if not a or a[0] not in f:
         return print("Kurver:\n" + kurve.__doc__)
-    f[a[0]](dict(x.split("=", 1) for x in a[1:]))
+    kv = dict(x.split("=", 1) for x in a[1:] if "=" in x)
+    kendt = {"sikring": ("In", "fabrikat", "str", "U", "type", "I", "t", "Ik_kA"), "mcb": ("In", "kar", "Ik_kA", "I", "x", "sikring"), "mccb": ("ramme", "Ik_kA", "U"), "os": ("In", "str")}[a[0]]
+    ukendt = [x for x in a[1:] if x.split("=", 1)[0] not in kendt]
+    if ukendt or not kv:
+        raise ValueError(f"kurve {a[0]} kender kun {', '.join(kendt)}" + (f", ikke {', '.join(ukendt)}" if ukendt else ""))
+    if a[0] == "mcb" and not {"I", "x", "Ik_kA", "sikring"} & set(kv):
+        raise ValueError("kurve mcb skal have I (strøm i A), x (gange I_n), Ik_kA (så gives I²t) eller sikring (selektivitet)")
+    f[a[0]](kv)
 
 
 def _db():

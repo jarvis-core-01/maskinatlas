@@ -13,9 +13,9 @@ LAST = {"navn": "navn", "I": "strøm i A", "S_kVA": "eller tilsyneladende effekt
 BESK = {"type": '"gG", "MCB", "MCCB", "MMS" (motorværn), "RCD" eller "ingen"', "In": "mærkestrøm; udelades den, vælges den mindste, der passer",
         "fabrikat": '"ABB" eller "Siemens" (gG); uden vises begge', "str": 'sikringens størrelse, fx "00", "1", "D01"', "ts": "smeltetid, du selv har aflæst, s",
         "Ia": "udløsestrøm, du selv har aflæst, A", "mindst": "mindste mærkestrøm, du vil bruge (gG)", "kar": '"B", "C", "D" eller "K" (MCB)',
-        "I_start": "startstrøm i A", "t_start": "starttid i s", "I_inrush": "indkoblingsspids i A", "brydeevne_kA": "beskyttelsens brydeevne, når den ikke er i tabellerne",
+        "I_start": "startstrøm i A", "t_start": "starttid i s", "I_inrush": "indkoblingsspids i A", "I_termo": "termorelæets indstilling, når sikringen (gG) kun er kortslutningsbeskyttelse for en motor", "brydeevne_kA": "beskyttelsens brydeevne, når den ikke er i tabellerne",
         "In_relae": "relæets mærkestrøm (MCCB)", "ramme": "afbryderens størrelse i A (MCCB)", "ramme_type": 'fx "XT4" til I²t-kurven', "L": "L-indstilling, hvis den er givet",
-        "L_trin": "trin på L (0,04)", "L_min": "mindste L (0,4)", "S_trin": "trin på S (0,5)", "I_kort": "indstilling af S- eller I-udløseren i A", "t2": "S-udløserens forsinkelse i s",
+        "L_trin": "trin på L (0,04)", "L_min": "mindste L (0,4)", "S_trin": "trin på S (0,5)", "I_kort": "indstilling af S- eller I-udløseren i A", "t2": "S-udløserens forsinkelse i s", "I3": 'momentanudløserens indstilling i A eller "OFF"',
         "Ii": "motorværnets faste kortslutningsudløsning i A", "I2t": "gennemsluppet I²t, du selv har aflæst, A²s", "tolerance": "udløserens tolerance (0,2)",
         "IdN_mA": "RCD'ens mærkeudløsestrøm", "pr_kabel": "true: hvert parallelt kabel har sin egen beskyttelse"}
 PE = {"pe_S": "PE-lederens tværsnit", "pe_mat": '"Cu" eller "Al"', "pe_separat": "true, når PE ligger ved siden af kablet", "pe_x": "PE-lederens reaktans i Ω/km (0,3; ældre opgaver 0,2)",
@@ -34,17 +34,17 @@ FELTER = {
     "last": {"Un": "spænding (400)", "sf": "fælles samtidighedsfaktor", "laster": [LAST]},
     "net": {**FAELLES, "net": {**STROEMME, "Sk_maks_MVA": "største kortslutningseffekt", "Sk_min_MVA": "mindste kortslutningseffekt", "kabelskab": "stikledningssikringens I_n; bruger 16 kA og 5·I_n",
                                "Z_min": "impedans i mΩ ved største strøm", "Z_maks": "impedans i mΩ ved mindste strøm", "stiv": "1 for stift net"},
-            "dele": [{"trafo": "transformerens navn", "S_kVA": "mærkeeffekt", "ukr": "u_kr i % (e_k)", "Pkr_kW": "kortslutningstab", "uRr": "eller u_Rr i % (e_r)", "U2": "sekundær mærkespænding, fx 420",
+            "dele": [{"trafo": "transformerens navn", "S_kVA": "mærkeeffekt", "ukr": "u_kr i % (e_k)", "Pkr_kW": "kortslutningstab", "uRr": "eller u_Rr i % (e_r)", "U2": "sekundær mærkespænding, fx 420", "impedans": "navn på en given impedans", "Z_mohm": "den givne impedans i mΩ", **VINKEL,
                       "antal": "antal i parallel", "min_en": "false: alle er inde, også ved den mindste strøm", "kabel": "kablets navn", "tavle": "tavlens navn", **KABEL}]},
     "kabel": {**FAELLES, "IB": "belastningsstrøm", "cos": "belastningens cos φ", "laster": [LAST], "enfaset": "true for enfaset kreds", "belastede": "antal belastede ledere (2 eller 3)",
               "thd3": "3. harmoniske i %", "isolering": '"XLPE", "PVC" eller "GUMMI" (H07RN-F)', "S": "tving et tværsnit", "S_min": "mindste tværsnit for aluminium (16)", "beskyttelse": BESK, "straekninger": [STRAEK],
-              "fra": STROEMME, "Ik3_maks_kA": "største kortslutningsstrøm (kan også stå i fra)", "laegmand": "true: lægmandsbetjent tavle, I_cn", "system": '"TN-S", "TN-C", "TT" eller "IT"',
+              "fra": STROEMME, "Ik_min_kA": "mindste kortslutningsstrøm for enden, når kun beskyttelsen skal vælges", "Ik3_maks_kA": "største kortslutningsstrøm (kan også stå i fra)", "laegmand": "true: lægmandsbetjent tavle, I_cn", "system": '"TN-S", "TN-C", "TT" eller "IT"',
               "pe": '"ingen", hvis der ikke er PE', "l_du": "længde til spændingsfaldet, hvis den er en anden", "du_maks": "største spændingsfald i %", "du_foer_pct": "fald i % før dette kabel",
               **{k: v for k, v in KABEL.items() if k not in ("S", "ledere", "pe_flex", "pe_n")}, **KRAV},
-    "beskyttet": {**FAELLES, "beskyttelse": BESK, "isolering": '"XLPE", "PVC" eller "GUMMI"', "Ik_ende_kA": "mindste kortslutningsstrøm ved kablets ende, når den er givet", "fra": STROEMME,
+    "beskyttet": {**FAELLES, "IB": "belastning (bruges kun til at foreslå S-udløseren)", "cos": "bruges ikke", "beskyttelse": BESK, "isolering": '"XLPE", "PVC" eller "GUMMI"', "Ik_ende_kA": "mindste kortslutningsstrøm ved kablets ende, når den er givet", "fra": STROEMME,
                   "Ik3_maks_kA": "største kortslutningsstrøm ved beskyttelsen", **{k: v for k, v in KABEL.items() if k not in ("ledere", "pe_flex", "pe_n")}, **KRAV},
     "mcb": {**{k: v for k, v in LAST.items() if k in ("S_kVA", "P_kW", "cos", "eta", "sf", "enfaset", "mellem")}, "Un": "spænding (400)", "IB": "belastningsstrøm", "laster": [LAST], "I_inrush": "indkoblingsspids i A",
-            "I_start": "startstrøm i A", "t_start": "starttid i s (1)", "Ik3_maks_kA": "største kortslutningsstrøm", "laegmand": "true: lægmandsbetjent tavle", "In": "tving en mærkestrøm", "kar": "tving en karakteristik",
+            "I_start": "startstrøm i A", "t_start": "starttid i s (1)", "Ik3_maks_kA": "største kortslutningsstrøm", "Ik_min_kA": "mindste kortslutningsstrøm, så udløserens virkning bliver kontrolleret", "laegmand": "true: lægmandsbetjent tavle", "In": "tving en mærkestrøm", "kar": "tving en karakteristik",
             "brydeevne_kA": "brydeevne fra kataloget", "temp": "temperatur i tavlen, °C (30)", "antal_ved_siden_af": "antal automater side om side"},
     "tn": {**{k: v for k, v in STROEMME.items() if k != "Ik3_maks_kA"}, "Ik3_maks_kA": "bruges ikke til fejlbeskyttelse", "U0": "spænding til jord (230)", "c_min": "0,9", "r_varm": "1,5", "Zs_mohm": "sløjfeimpedansen, hvis den er målt",
            "beskyttelse": BESK, "isolering": "isolering", "uden_x": "true: se bort fra reaktansen", **KABEL, **KRAV},
@@ -62,7 +62,7 @@ FELTER = {
     "stoedstroem": {"Ik3_kA": "kortslutningsstrøm", **VINKEL, "Ipk_kA": "tavlens mærkestødstrøm", "cutoff_kA": "spidsstrøm efter begrænsning", "t": "tid i s for varmevirkningen"},
     "nul": {"I": "[L1, L2, L3] i A", "cos": "[…]", "kapacitiv": "[…]", "h3_pct": "3. harmoniske i %"},
     "selektivitet": {"Ik3_maks_kA": "ved den nederste beskyttelse", "Is_kA": 'grænse fra fabrikantens tabel, eller "T"',
-                     **{f: {**BESK, "n": "parallelle sikringer", "I1": "L-indstilling i A", "I2": "S-indstilling i A", "I3": 'I-indstilling i A eller "OFF"', "I2t_smelte": "smelteenergi", "I2t_total": "samlet energi", "cutoff_kA": "spidsstrøm"} for f in ("F1", "F2")}},
+                     **{f: {**BESK, "n": "parallelle sikringer", "I1": "L-indstilling i A", "I2": "S-indstilling i A", "I3": 'I-indstilling i A eller "OFF"', "Icw_kA": "den strøm, afbryderen kan holde til i t2 (I_cw)", "I2t_smelte": "smelteenergi", "I2t_total": "samlet energi", "cutoff_kA": "spidsstrøm"} for f in ("F1", "F2")}},
     "hsp": {"Un_kV": "10", "c_maks": "1,1", "c_min": "1,0", "t_e": "relæets og afbryderens egentid (0,1)", "net": {**STROEMME, "Sk_maks_MVA": "største effekt", "Sk_min_MVA": "mindste effekt"},
             "kabel": {"r": "Ω/km", "x": "Ω/km", "l_km": "vejen til stationen", "l_lang_km": "den lange vej i en ring", "r_lang": "r på den lange vej", "x_lang": "x på den lange vej", "n": "parallelle", "ring_sluttet": "true",
                       "Ik1s_leder_kA": "lederens 1 s-strøm", "Ik1s_skaerm_kA": "skærmens 1 s-strøm", "Iz": "strømværdi", "k": "korrektionsfaktor"},
@@ -80,18 +80,26 @@ FELTER = {
 FRI = {"note", "titel", "tekst", "navn"}          # må altid skrives, bruges ikke
 
 
+VAERDIER = {"mat": ("Cu", "Al"), "pe_mat": ("Cu", "Al"), "type": ("gG", "MCB", "MCCB", "MMS", "RCD", "ingen"), "kar": ("B", "C", "D", "K", "Z"), "fabrikat": ("ABB", "Siemens")}
+
+
 def tjek(kendt, o, sti=""):
-    """Stop ved et ukendt felt, og foreslå det, der ligner."""
+    """Stop ved et ukendt felt eller en ukendt værdi, og foreslå det, der ligner. Store og små bogstaver er ligegyldige."""
     if isinstance(kendt, list):
         for i, x in enumerate(o):
             tjek(kendt[0], x, f"{sti}[{i + 1}]")
         return
     if not isinstance(kendt, dict) or not isinstance(o, dict):
         return
-    for k, v in o.items():
+    for k, v in list(o.items()):
         if k not in kendt and k not in FRI:
             t = difflib.get_close_matches(k, kendt, 1, 0.6)
             raise ValueError(f"ukendt felt {k!r}{' i ' + sti if sti else ''}." + (f" Mente du {t[0]!r}?" if t else "") + " Se listen med: el.py felter <kommando>")
+        if k in VAERDIER and v is not None:
+            r = next((q for q in VAERDIER[k] if q.lower() == str(v).lower()), None)
+            if not r:
+                raise ValueError(f"{k}{' i ' + sti if sti else ''} skal være en af {', '.join(VAERDIER[k])}, ikke {v!r}")
+            o[k] = r
         if isinstance(kendt.get(k), (dict, list)) and v is not None:
             tjek(kendt[k], v, k)
 

@@ -19,14 +19,16 @@ Kommando `net`. Skriv delene i rækkefølge: net, transformer, tavle, kabel, tav
 - Ældre opgaver skriver e_k og e_r for u_kr og u_Rr.
 - Er der givet strømme i stedet for effekter, så brug dem med hver sin vinkel.
 - Kabelskab uden oplysninger: `"net": {"kabelskab": 50}` med stikledningssikringens mærkestrøm.
-- "Mindste kortslutningsstrøm" uden flere ord er den enfasede. Bliver der spurgt til en-, to- og trefaset, så giv alle tre.
+- "Mindste kortslutningsstrøm" er den mindste af en-, to- og fase-PE. Scriptet skriver selv hvilken. Bliver der spurgt til en-, to- og trefaset uden min eller maks, så giv den værdi, der bruges i dimensioneringen, og skriv den anden ved siden af.
+- Er impedanserne givet direkte, så skriv dem som en del: `{"impedans": "T1", "Z_mohm": 14, "vinkel": 78}`.
 - Gruppeledningen i en bolig regnes videre fra tavlen med 2·l·1,5·r.
 
 ## Kabel med smeltesikring
 
 Kommando `kabel` med `"type": "gG"`.
 
-1. I_B, så I_n ≥ I_B i standardrækken. Kontrollér startstrømmen i kurven, hvis der er motorer.
+1. I_B, så det mindste I_n ≥ I_B i standardrækken. Tag kun et større, hvis starten eller opgaven kræver det ("højst 80 % belastet" skrives som `mindst`). Er der en motor, så skriv `I_start` og `t_start`; så går scriptet selv op, til sikringen holder.
+   Sikring, kontaktor og termorelæ sammen: skriv termorelæets indstilling som `I_termo`. Så følger kablet termorelæet, og sikringen giver kun KB og FB.
 2. En strækning for hvert sted på ruten. Husk strækninger, der kun nævnes i en bisætning: gennem fundament, ned ad væggen, det andet rum.
 3. Fælles strækninger tæller alle kredse; efter en forgrening tæller kablet alene.
 4. Kortslutning: smeltetid ved I_k,min ved kabelenden mod t = (k·S/I)². Er PE et andet tværsnit eller metal, så kontrollér både fase og PE.
@@ -108,9 +110,21 @@ Kommando `parallel`.
 
 ## Selektivitet
 
-Kommando `selektivitet`. gG over gG: 1,6:1. gG over MCB eller MCCB: smelteenergi·0,8 mod afbryderens I²t ved I_k3,maks, eller fabrikantens tabel. MCCB over MCCB: forskel i I_1, mindst 0,1 s mellem S-tiderne og I slået fra øverst. Konkluder med total, delvis (op til hvilken strøm) eller ingen.
+Kommando `selektivitet`. Kurverne må ikke krydse: en stor sikring under en kredsbryder med næsten samme indstilling er aldrig selektiv. gG over gG: 1,6:1. gG over MCB eller MCCB: smelteenergi·0,8 mod afbryderens I²t ved I_k3,maks, eller fabrikantens tabel. MCCB over MCCB: forskel i I_1, mindst 0,1 s mellem S-tiderne og I slået fra øverst. Konkluder med total, delvis (op til hvilken strøm) eller ingen.
+
+## Hovedafbryder for transformer og tavle
+
+Afbryderen sidder efter transformeren og beskytter den og hovedkablet mod overbelastning ("bagudrettet"). Kortslutning på selve hovedkablet tages af beskyttelsen på 10 kV-siden.
+
+1. I_rT = S/(√3·U). Er der plads til fremtiden, så regn med belastningsstrømmen i stedet, som opgaven siger.
+2. I_cu ≥ I_k3,maks ved transformerens klemmer. Over 1600 A bruges en åben effektafbryder.
+3. L sættes, så I_1 er højst I_rT og højst kablets strømværdi. Her rundes altså **ned**.
+4. S med forsinkelse og I slået fra, så afgangene når at koble ud først. Så skal afbryderens I_cw være større end I_k3,maks.
 
 ## Transformer og kompensering
+
+- `kompensering` med `batteri_kvar` finder antallet af batterier og strømmen bagefter.
+- Mindste transformer: S = √3·U·I_B/(største belastningsgrad) (`trafo` med `I_A` og `belastning_maks`).
 
 - Mærkestrøm I = S/(√3·U). Overbelastning og tab vokser med strømmen i anden.
 - Kompensering (`kompensering`) sænker strømmen i kablet *før* kondensatoren. Indstillinger og måske tværsnit kan sættes ned. Husk resonans ved harmoniske.

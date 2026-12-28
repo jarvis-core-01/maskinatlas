@@ -213,10 +213,11 @@ def kabel_z(k, rk=1.5):
     mat, S, n, l = k.get("mat", "Cu"), k["S"], k.get("n", 1), k["l"] / 1000
     led = k.get("ledere", 5 if mat == "Cu" and S <= 35 and not k.get("pe_S") else 4)
     r, x = D.rx(mat, S, k.get("flex", False), led, k.get("r"), k.get("x"))
-    if k.get("pe_S") or k.get("pe_r"):
-        rp, xp = D.rx(k.get("pe_mat", "Cu"), k.get("pe_S") or S, k.get("pe_flex", False), 4, k.get("pe_r"), 0.3 if k.get("pe_x") is None else k["pe_x"])
+    if k.get("pe_S") or k.get("pe_r") or k.get("pe_separat"):
+        xpe = k["pe_x"] if k.get("pe_x") is not None else x if k.get("pe_separat") is False else 0.3
+        rp, xp = D.rx(k.get("pe_mat", "Cu"), k.get("pe_S") or S, k.get("pe_flex", False), 4, k.get("pe_r"), xpe)
         npe = k.get("pe_n", 1 if k.get("pe_faelles") else n)
-        if k.get("pe_x") is None:
+        if k.get("pe_x") is None and k.get("pe_separat") is not False:
             D.note("Separat PE-leder tæt på faserne: x_PE = 0,3 Ω/km (ældre løsninger bruger 0,2).")
     else:
         rp, xp, npe = r, x, n
@@ -230,6 +231,7 @@ def net(o, ud):
     rk = o.get("r_varm", 1.5)
     ud(f"U_n = {kom(un)} V, c_maks = {kom(cmaks)}, c_min = {kom(cmin)}, varm leder ved kortslutning: {kom(rk)}·r₂₀")
     zmin, zmaks = net_impedans(o["net"], un, cmaks, cmin, ud)
+    sloejfe = bool(o["net"].get("kabelskab") or tal(o["net"], "Ief_min_kA", "Ik1_min_kA") and not tal(o["net"], "Ik_min_kA", "Ik3_min_kA"))
     wmin = wmaks = wfpe = 0j
     res = {}
     for e in o["dele"]:
@@ -238,7 +240,7 @@ def net(o, ud):
             n = e.get("antal", 1)
             zmin += z / n
             zmaks += z / (1 if e.get("min_en", True) else n)
-            ud(f"Transformer {e['trafo']}: Z_T = U²·u_kr/S = {pol(z * 1e3)} mΩ" + (f"; {n} parallelle: Z_T/{n} ved største, én i drift ved mindste strøm" if n > 1 else ""))
+            ud(f"Transformer {e['trafo']}: I_rT = S/(√3·U) = {kom(e['S_kVA'] * 1e3 / (W3 * e.get('U2', un)), 4)} A, Z_T = U²·u_kr/S = {pol(z * 1e3)} mΩ" + (f"; {n} parallelle: Z_T/{n} ved største, én i drift ved mindste strøm" if n > 1 else ""))
         elif "kabel" in e:
             a, b, pe, (r, x, rp, xp) = kabel_z(e, rk)
             wmin += a
@@ -247,13 +249,18 @@ def net(o, ud):
             par = f"/{e['n']}" if e.get("n", 1) > 1 else ""
             ud(f"Kabel {e['kabel']}: {kom(e['S'])} mm² {e.get('mat', 'Cu')}, {kom(e['l'], 4)} m, r = {kom(r, 4)}, x = {kom(x)} Ω/km" + (f"; PE {kom(e['pe_S'])} mm² {e.get('pe_mat', 'Cu')}: r = {kom(rp, 4)}, x = {kom(xp)}" if e.get("pe_S") else ""))
             ud(f"  Z_W,min = l·(r + jx){par} = {pol(a * 1e3)} mΩ;  Z_W,maks = l·({kom(rk)}·r + jx){par} = {pol(b * 1e3)} mΩ;  Z_PE,maks = {pol(pe * 1e3)} mΩ")
+        elif "Z_mohm" in e:
+            z = cmath.rect(e["Z_mohm"] / 1e3, vinkel(e) or 0)
+            zmin += z
+            zmaks += z
+            ud(f"{e.get('impedans', 'Impedans')}: {pol(z * 1e3)} mΩ")
         elif "tavle" in e:
             z3 = zmin + wmin
             if not abs(z3):
                 raise ValueError(f"ingen impedans foran {e['tavle']}")
             z2, z1, ze = zmaks + wmaks, zmaks + 2 * wmaks, zmaks + wfpe
             t = dict(Ik3_maks=un * cmaks / (W3 * z3), Ik2_min=un * cmin / (2 * z2), Ik1_min=un * cmin / (W3 * z1), Ief_min=un * cmin / (W3 * ze), Zs=ze)
-            t["Ik2_maks"] = t["Ik3_maks"] * W3 / 2
+            t["Ik2_maks"], t["Ik1_maks"] = t["Ik3_maks"] * W3 / 2, un * cmaks / (W3 * (zmin + 2 * wmin))
             rxf = z3.real / z3.imag if z3.imag else 99
             kappa = 1.02 + 0.98 * math.exp(-3 * rxf)
             t["ip"] = kappa * math.sqrt(2) * abs(t["Ik3_maks"])
@@ -262,9 +269,17 @@ def net(o, ud):
             ud(f"Tavle {e['tavle']}:")
             ud(f"  I_k3,maks = U_n·c_maks/(√3·|ΣZ_min|) = {f(t['Ik3_maks'])}   (ΣZ_min = {pol(z3 * 1e3)} mΩ)")
             ud(f"  I_k2,maks = √3/2·I_k3,maks = {f(t['Ik2_maks'])}")
-            ud(f"  I_k2,min = U_n·c_min/(2·|ΣZ_maks|) = {f(t['Ik2_min'])}")
+            if sloejfe:
+                ud("  I_k2,min regnes ikke: nettets mindste strøm er opgivet for en sløjfe (fase-nul eller fase-PE)")
+            else:
+                ud(f"  I_k2,min = U_n·c_min/(2·|ΣZ_maks|) = {f(t['Ik2_min'])}")
             ud(f"  I_k1,min (fase-nul) = U_n·c_min/(√3·|Z_net + 2·ΣZ_W,maks|) = {f(t['Ik1_min'])}")
             ud(f"  I_ef,min (fase-PE) = U_n·c_min/(√3·|Z_net + ΣZ_W + ΣZ_PE|) = {f(t['Ief_min'])}   (Z_s = {pol(ze * 1e3)} mΩ)")
+            ud(f"  I_k1,maks (fase-nul, kolde ledere) = {f(t['Ik1_maks'])}")
+            m = [("I_ef,min, fase-PE", t["Ief_min"]), ("I_k1,min, fase-nul", t["Ik1_min"])] + ([] if sloejfe else [("I_k2,min, tofaset", t["Ik2_min"])])
+            n, i = min(m, key=lambda q: round(abs(q[1])))
+            t["Ik_mindst"] = i
+            ud(f"  Mindste kortslutningsstrøm her: {f(i)} ({n})")
             ud(f"  Stødstrøm i_p = κ·√2·I_k3,maks = {kom(kappa)}·√2·{kom(abs(t['Ik3_maks']) / 1e3)} = {kom(t['ip'] / 1e3)} kA (R/X = {kom(rxf)})")
         else:
             raise ValueError(f"ukendt del: {e}")
@@ -297,6 +312,8 @@ def udloesestroem(b, t_krav):
         return f * b["In"], f"øvre grænse for {b.get('kar', 'C')}-karakteristik: {f}·I_n, så den udkobler med det samme"
     if ty in ("MCCB", "MMS"):
         i = tal(b, "I_kort", "Ii")
+        if i is None and ty == "MMS" and b.get("In"):
+            i = next((q["Ii"] for q in D.mms_valg(b["In"], 0)), None)
         if i is None:
             raise ValueError(f"{ty}: opgiv I_kort, kortslutningsudløserens indstilling i A")
         tol = b.get("tolerance", 0.2)
@@ -320,6 +337,9 @@ def mcb(o, ud):
     un, lm = o.get("Un", 400), o.get("laegmand", False)
     if o.get("laster"):
         ib = abs(belastning(o, ud)["IB"])
+    elif o.get("In") and not any(o.get(q) for q in ("IB", "S_kVA", "P_kW")):
+        ib = 0
+        ud("Belastningen er ikke opgivet; kun automatsikringen selv er kontrolleret")
     else:
         ib = o["IB"] if o.get("IB") is not None else abs(last_stroem(dict(o, sf=o.get("sf", 1)), un))
         ud(f"I_B = {kom(ib, 4)} A")
@@ -350,6 +370,9 @@ def mcb(o, ud):
            + f" Kræver I_k,min ≥ {kom(hoej * i, 4)} A for at koble ud med det samme.")
     if inr:
         ud("  (indkoblingsstrømmen skal ligge under den nedre udløsegrænse)")
+    if o.get("Ik_min_kA"):
+        for kar, m in r["muligheder"].items():
+            m["effektiv"] = ud.tjek(f"kortslutningsudløseren på {kar}{kom(m['In'])} er effektiv: I_k,min = {kom(o['Ik_min_kA'] * 1e3, 4)} A ≥ {kom(m['Ik_min'], 4)} A", o["Ik_min_kA"] * 1e3 >= m["Ik_min"])
     if not r["muligheder"]:
         ud.tjek("der findes en karakteristik, som holder til starten; vælg en kredsbryder eller et motorværn", False)
     else:
@@ -393,16 +416,31 @@ def kabel(o, ud):
     start, inr = bes.get("I_start"), bes.get("I_inrush")
     if ty == "gG":
         In = bes.get("In") or next(x for x in D.SIKRINGER if x >= ib_d - 1e-9 and x >= bes.get("mindst", 0))
-        i_dim = In
         ud(f"Sikring: I_B = {kom(ib_d, 4)} A ≤ I_n → {kom(In)} A gG. gG opfylder betingelse 2 (I_2 ≤ 1,45·I_z).")
-        if start:
+        if start:                                    # sikringen må ikke smelte, mens motoren starter
             t = bes.get("t_start", 5)
-            import katalog
-            ts = katalog.tider(In, start, bes) if D.kurver() else []
-            if ts:
-                ud.tjek(f"starten: {kom(start, 4)} A i {kom(t)} s smelter den ikke ({', '.join(f'{n}: {kom(x)} s' for n, x in ts)})", min(x for _n, x in ts) > t)
-            else:
-                ud.tjek(f"starten: kontrollér i kurven, at {kom(start, 4)} A kan løbe i {kom(t)} s", None)
+
+            def holder(x):
+                if D.kurver():
+                    import katalog
+                    k = katalog.tider(x, start, bes)
+                    if k:
+                        return min(y for _n, y in k), ", ".join(f"{n}: {kom(y)} s" for n, y in k)
+                y = D.gg_holder(x, start)
+                return y, f"holder mindst {'i timevis' if y == math.inf else kom(y) + ' s'} efter en tilnærmelse til standardens nedre grænse; tjek kurven"
+            h, txt = holder(In)
+            if h <= t and not bes.get("In"):
+                gl, In = In, next((x for x in D.SIKRINGER if x > In and holder(x)[0] > t), In)
+                h, txt = holder(In)
+                ud(f"  {kom(gl)} A ville smelte under starten ({kom(start, 4)} A i {kom(t)} s) → {kom(In)} A")
+            ud.tjek(f"starten: {kom(start, 4)} A i {kom(t)} s smelter ikke {kom(In)} A ({txt})", h > t)
+        i_dim = In
+        if bes.get("I_termo"):
+            i_dim = bes["I_termo"]
+            ud(f"  Et termorelæ indstillet på {kom(i_dim)} A giver overbelastningsbeskyttelsen, så kablet følger det. Sikringen skal kun klare kortslutning og fejlbeskyttelse (tjek kontaktorens største forsikring i kataloget)")
+            ud.tjek(f"termorelæ {kom(i_dim)} A ≥ I_B = {kom(ib_d)} A", i_dim >= ib_d - 1e-9)
+        if not str(bes.get("str", "")).upper().startswith("D"):
+            ud(f"  Størrelse: NH{bes.get('str') or D.nh_stoerrelse(In)} i en sikringslastadskiller til den størrelse med I_e (AC-23) ≥ {kom(In)} A" + (" (kurve os)" if D.kurver() else ""))
         d0 = str(bes.get("str", "")).upper().startswith("D")
         _brydeevne(ud, "D0-sikring" if d0 else "NH-sikring", bes.get("brydeevne_kA", 50 if d0 else 120), ik3, "typisk brydeevne")
     elif ty == "MCB":
@@ -423,9 +461,10 @@ def kabel(o, ud):
         if not In:
             v = D.mccb_valg(ib_d, ik3 or 0, bes.get("ramme"))
             if not v:
-                raise D.Mangler('kredsbryder: vælg ramme og relæ i kataloget, og skriv "In_relae"')
+                raise D.Mangler(f'kredsbryder til {kom(ib_d)} A og {kom(ik3 or 0)} kA: vælg ramme og relæ i kataloget, og skriv "In_relae" og "brydeevne_kA"'
+                                + ('. Tabellen slutter ved 1600 A; derover bruges en åben effektafbryder (fx ABB Emax 2)' if ib_d > 1600 else ''))
             In, res["afbryder"] = v[2], v
-            ud(f"Kredsbryder: ABB Tmax {v[0]}{v[3]} {kom(v[1])} med relæ I_n = {kom(In)} A")
+            ud(f"Kredsbryder: ABB Tmax {v[0]}{v[3]} {kom(v[1])} med relæ I_n = {kom(In)} A" + (f". Et mindre relæ i samme ramme passer også, fx {kom(v[5])} A (skriv \"In_relae\")" if v[5] else ""))
         _brydeevne(ud, f"{v[0]}{v[3]}" if v else "kredsbryderen", bes.get("brydeevne_kA") or (v and v[4]), ik3, "I_cu")
         trin = bes.get("L_trin", 0.04)
         L = bes.get("L") or max(bes.get("L_min", 0.4), math.ceil(ib_d / In / trin - 1e-9) * trin)
@@ -466,8 +505,12 @@ def kabel(o, ud):
     if mangler:
         raise D.Mangler("\n  ".join(mangler))
     S = S_v or (max(v[0] for v in valg) if valg else None)
-    if S is None:
-        raise ValueError('opgiv "straekninger" eller "S"')
+    if S is None:                                    # kun beskyttelsen skal vælges
+        im = o.get("Ik_min_kA") or ik_min(o.get("fra") or {})
+        if ty == "MCCB" and im:
+            udloeser_vindue(dict(In_relae=In, I_start=start, I_inrush=inr, IB=ib, Ik_min=im * 1e3, trin=bes.get("S_trin", 0.5)), ud, res)
+        ud(f"Kun beskyttelsen er valgt. Kablet efter den skal have I_z ≥ {kom(i_dim, 4)} A; skriv \"straekninger\", så bliver det også valgt.")
+        return res
     S = float(S)
     if len(valg) > 1:
         ud(f"Største tværsnit bestemmer: {kom(S)} mm²")
@@ -505,6 +548,8 @@ def kabel(o, ud):
         k.update(pe_S=pe_S, pe_x=o.get("pe_x"))
     elif pe_S and (pe_S != S or pe_mat != mat):      # reduceret PE i samme kabel
         k.update(pe_S=pe_S, pe_x=o.get("pe_x", o.get("x") or D.rx(mat, S)[1]))
+    if l is None and o.get("fra"):
+        ud('Kortslutning og fejlbeskyttelse er ikke regnet, for længden mangler ("l"). Kommandoen tn finder det længste kabel')
     if l is not None and o.get("fra"):
         _ks_kontrol(o, ud, res, k, bes, un, iso)
         if ty in ("MCB", "MMS", "gG") and res.get("fejl_ok") is False and l:
@@ -580,6 +625,7 @@ def _straekning(o, ud, s, q, i_dim, iso, mat, bel, kh, n, bes, S_v):
                 k_s = f
                 k_t, fak, iz_min = krav(iso_t)
                 ud(f"  I_z,min = {kom(iz_min, 4)} A pr. kabel")
+                D.note("1/√n er den sikre værdi og giver store kabler. Ofte er det bedre at lægge det tynde kabel for sig selv med mere end 2 kabeldiametre til de andre; så tæller det ikke med i gruppen.")
                 v = vaelg(raek, iz_min)
         if not v:
             raise ValueError(f"intet tværsnit i {tab} klarer {kom(iz_min)} A; prøv n = {n + 1} parallelle kabler")
@@ -606,7 +652,7 @@ def beskyttet(o, ud):
     """Er et givet kabel med en given beskyttelse kortslutnings- og fejlbeskyttet? Uden dimensionering."""
     un, iso, mat = o.get("Un", 400), D.iso(o.get("isolering", "XLPE")), o.get("mat", "Cu")
     bes = dict(o["beskyttelse"])
-    res = dict(In=tal(bes, "In", "In_relae"), IB=0)
+    res = dict(In=tal(bes, "In", "In_relae"), IB=o.get("IB", 0))
     fra, l = o.get("fra"), o.get("l", 0)
     if o.get("Ik_ende_kA"):
         fra, l = dict(fra or {}, Ik_min_kA=o["Ik_ende_kA"], cos_min=1), 0
@@ -718,12 +764,16 @@ def _ks_kontrol(o, ud, res, k, bes, un, iso):
         tm = ks2 / i ** 2
         res.update(ts=ts, t_maks=tm)
         ud.tjek(f"kortslutningsbeskyttet ved den mindste strøm: t_maks = {svag}/{kom(i, 4)}² = {kom(tm)} s ≥ {kom(ts)} s", None if ts is None else tm >= ts)
-        if ik3 and D.kurver():
-            import katalog
-            e = katalog.samlet_i2t(In, bes)
+        if ik3:
+            e = []
+            if D.kurver():
+                import katalog
+                e = katalog.samlet_i2t(In, bes, ik3 * 1e3)
             if e:
                 x = max(q for _n, q in e)
                 ud.tjek(f"og ved den største: samlet I²t = {kom(x, 4)} A²s ≤ (k·S)² = {kom(ks2, 4)} A²s", x <= ks2)
+            else:
+                ud(f"  Ved den største strøm begrænser sikringen energien. Dens samlede I²t (kataloget) skal være under (k·S)² = {kom(ks2, 4)} A²s; det er den normalt med god margen, når kablet er overbelastningsbeskyttet")
         res["fejl_ok"] = ud.tjek(f"fejlbeskyttelse: {kom(ts)} s ≤ {krav_txt}", None if ts is None else ts <= t_krav)
     else:
         if ty == "MCCB" and not bes.get("I_kort"):
@@ -740,14 +790,19 @@ def _ks_kontrol(o, ud, res, k, bes, un, iso):
             if v:
                 i2t = v[0]
                 ud(f"  I²t ved {kom(ik3)} kA: {kom(i2t, 4)} A²s ({v[1]})")
-        ud(f"  (k·S)² = {svag} = {kom(ks2, 4)} A²s")
+        ud(f"  (k·S)² = {svag} = {kom(ks2, 4)} A²s" + (" (ét kabel, for fejlen kan ligge i begyndelsen af et enkelt)" if k.get("n", 1) > 1 else ""))
         if i2t:
             ud.tjek(f"kortslutningsbeskyttet: I²t = {kom(i2t, 4)} ≤ (k·S)² = {kom(ks2, 4)} A²s", i2t <= ks2)
         else:
             ud.tjek("kortslutningsbeskyttet: aflæs I²t for afbryderen ved I_k3,maks i kataloget, og sammenlign med (k·S)². Er kablet overbelastningsbeskyttet, og er brydeevnen i orden, er det normalt opfyldt (435.1)", None)
         if bes.get("t2") and ik3:
-            e = (ik3 * 1e3) ** 2 * bes["t2"]
-            ud.tjek(f"med S-udløserens forsinkelse {kom(bes['t2'])} s: I_k3²·t = {kom(e, 4)} ≤ {kom(ks2, 4)} A²s", e <= ks2)
+            if bes.get("I3") not in (None, "OFF") and bes["I3"] * 1.2 <= ik3 * 1e3:
+                ud(f"  Ved I_k3,maks kobler momentanudløseren I_3 = {kom(bes['I3'], 4)} A ud uden forsinkelse, så I²t fra kurven gælder")
+            else:
+                e = (ik3 * 1e3) ** 2 * bes["t2"]
+                res["ks_ok"] = ud.tjek(f"med S-udløserens forsinkelse {kom(bes['t2'])} s (I_3 slået fra): I_k3²·t = {kom(e, 4)} ≤ (k·S)² for fasen = {kom((kf * S) ** 2, 4)} A²s", e <= (kf * S) ** 2)
+                if k.get("pe_S"):
+                    ud(f"  PE-lederen kan tåle {kom(kp * Sp / math.sqrt(bes['t2']) / 1e3)} kA i {kom(bes['t2'])} s. Den fører kun strømmen ved fejl til PE, som er mindre end I_k3")
 
 
 def udloeser_vindue(o, ud, res=None):
@@ -873,7 +928,9 @@ def fejl_it(o, ud):
         nul = g.get("nul", False)
         zm = (u0 if nul else un) / (2 * ia)
         ud(f"2. fejl, {g.get('navn', 'kreds')} ({'nul fremført: 2·I_a·Z_s ≤ U_0' if nul else 'nul ikke fremført: 2·I_a·Z_s ≤ U'}): I_a = {kom(ia, 4)} A ({txt})")
-        ok = ud.tjek(f"Z_s = {kom(abs(zs) * 1e3)} mΩ ≤ {kom(zm * 1e3)} mΩ", abs(zs) <= zm)
+        ud(f"  Z_s = Z_net {pol(zn * 1e3)}" + (f" + fase i forsyningskablet {pol(foed * 1e3)}" if foed else "") + f" + fase {pol(b * 1e3)} + PE {pol(pe * 1e3)} = {pol(zs * 1e3)} mΩ")
+        ok = ud.tjek(f"Z_s = {kom(abs(zs) * 1e3)} mΩ, højst {kom(u0 if nul else un)}/(2·{kom(ia, 4)}) = {kom(zm * 1e3)} mΩ", abs(zs) <= zm)
+        ud(f"  Mindste strøm ved to fejl i ens kredse: {kom((u0 if nul else un) / (2 * abs(zs)), 4)} A. (Formlen i 411.6.4 har ikke c med. Med c_min = 0,9 er strømmen {kom(.9 * (u0 if nul else un) / (2 * abs(zs)), 4)} A; nævn det, hvis marginen er under 10 %.)")
         r["kredse"][g.get("navn", len(r["kredse"]))] = dict(Zs=abs(zs), Zs_maks=zm, Ia=ia, ok=ok)
     return r
 
@@ -1102,15 +1159,14 @@ def selektivitet(o, ud):
         n, a, b = a.get("n", 1), dict(a), dict(b)
         fab = a.get("fabrikat", "ABB")
         if not a.get("I2t_smelte"):
-            f = next((f for f in katalog.sikringer(a["In"], fab, stoerrelse=a.get("str")) if f.get("i2t")), None)
+            f = min((f for f in katalog.sikringer(a["In"], fab, stoerrelse=a.get("str")) if f.get("i2t")), key=lambda q: q["i2t"]["pre"][0], default=None)
             t = f and katalog.smeltetid(f, ik / n)
             if f:
                 a["I2t_smelte"] = max(f["i2t"]["pre"][0], (ik / n) ** 2 * t if t and t > 0.01 else 0)
                 ud(f"  Smelteenergi for F1 ({fab} {kom(a['In'])} A) ved {kom(ik / n / 1e3)} kA: {kom(a['I2t_smelte'], 4)} A²s" + (" (I²·t fra kurven)" if t and t > 0.01 else " (bjælkediagram)"))
         if not b.get("I2t_total"):
             if b["type"] == "gG":
-                f = next((f for f in katalog.sikringer(b["In"], b.get("fabrikat", fab), stoerrelse=b.get("str")) if f.get("i2t")), None)
-                v = f and (f["i2t"]["pre"][1] if b.get("fabrikat", fab).upper() == "ABB" else f["i2t"]["op"][0], f"{b.get('fabrikat', fab)} {kom(b['In'])} A, samlet ved 400 V")
+                v = next(((x, f"{n}, samlet ved 400 V") for n, x in katalog.samlet_i2t(b["In"], dict(b, fabrikat=b.get("fabrikat", fab)), ik)), None)
             else:
                 v = katalog.i2t_afbryder(b["type"], b, b["In"], ik / 1e3)
             if v:
@@ -1134,10 +1190,26 @@ def selektivitet(o, ud):
     else:
         i1a, i1b = a.get("I1", a["In"]), b.get("I1", b["In"])
         alle.append(ud.tjek(f"overbelastning: I_1 for F1 = {kom(i1a, 4)} A over I_1 for F2 = {kom(i1b, 4)} A, så kurverne ikke rører hinanden", i1a > 1.05 * i1b))
+        kort_b = tal(b, "I3", "I2", "I_kort", "Ii") if tal(b, "I3") != "OFF" else tal(b, "I2", "I_kort")
+        if b["type"] == "MCB":
+            kort_b = D.MCB_KAR[b.get("kar", "C")][1] * b["In"] / 1.2
+        if a.get("I2") and kort_b:
+            alle.append(ud.tjek(f"kortslutningsudløsere: 0,8·I_2 for F1 = {kom(.8 * a['I2'], 4)} A over F2's øvre grænse {kom(1.2 * kort_b, 4)} A, så tolerancebåndene ikke rører hinanden", .8 * a["I2"] > 1.2 * kort_b))
+        elif not a.get("I2"):
+            ud("  Skriv S-indstillingen som I2 (i A), så bliver båndene også sammenlignet i strøm")
         if a.get("t2") is not None and b.get("t2") is not None:
             alle.append(ud.tjek(f"tid: t_2 for F1 = {kom(a['t2'])} s ≥ {kom(b['t2'])} + 0,1 s", a["t2"] >= b["t2"] + 0.1 - 1e-9))
+        elif a.get("t2") is not None:
+            alle.append(ud.tjek(f"tid: F2 kobler ud med det samme, og F1 venter {kom(a['t2'])} s (mindst 0,1 s)", a["t2"] >= 0.1 - 1e-9))
+        else:
+            ud.tjek("tid: opgiv t2 for F1", None)
         if a.get("I3") in (None, "OFF"):
             alle.append(ud.tjek("F1's momentanudløser I_3 er slået fra", True))
+            if ik:
+                if a.get("Icw_kA"):
+                    alle.append(ud.tjek(f"F1 skal så holde til strømmen, mens den venter: I_cw = {kom(a['Icw_kA'])} kA ≥ I_k3,maks = {kom(ik / 1e3)} kA", a["Icw_kA"] * 1e3 >= ik))
+                else:
+                    ud.tjek(f"F1 skal så holde til {kom(ik / 1e3)} kA, mens den venter: slå I_cw op, og skriv \"Icw_kA\"", None)
         else:
             alle.append(ud.tjek(f"F1's momentanudløser {kom(a['I3'], 4)} A ≥ 1,2·I_k3,maks = {kom(1.2 * ik, 4)} A", a["I3"] >= 1.2 * ik))
         if b.get("cutoff_kA"):

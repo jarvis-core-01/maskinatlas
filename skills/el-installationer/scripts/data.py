@@ -114,14 +114,21 @@ OPLAEGNING = {
     "gitterbakke": (32, "E", "trådbakke eller kabelknægte"), "fri luft": (33, "E", "med afstand til væggen"),
     "stige": (34, "E", "kabelstige"), "kanal på væg": (8, "B2", "flerlederkabel i kabelkanal"),
     "rør på væg": (5, "B2", "flerlederkabel i rør"), "rør i mur": (60, "B2", "rør i murværk, beton eller fundament"),
-    "i mur": (57, "C", "kabel lagt direkte i murværk eller beton"), "isoleret væg": (2, "A2", "flerlederkabel i rør i isoleret væg"),
+    "indmuret": (57, "C", "kabel lagt direkte i murværk eller beton"), "isoleret væg": (3, "A1", "flerlederkabel lagt direkte i en isoleret væg"),
+    "rør i isoleret væg": (2, "A2", "flerlederkabel i rør i en isoleret væg"), "ledninger i rør på væg": (4, "B1", "isolerede ledere i rør"),
+    "ledninger i rør i mur": (59, "B1", "isolerede ledere i rør"), "ledninger i rør i isoleret væg": (1, "A1", "isolerede ledere i rør"),
     "jord": (72, "D2", "kabel direkte i jord"), "rør i jord": (70, "D1", "kabel i rør i jord"),
 }
 
 
+SYNONYMER = {"kabelstige": "stige", "kabelbakke": "bakke", "perforeret bakke": "bakke", "perforeret kabelbakke": "bakke", "uperforeret kabelbakke": "uperforeret bakke",
+             "trådbakke": "gitterbakke", "mur": "væg", "på mur": "væg", "på væg": "væg", "fundament": "rør i mur", "direkte i jord": "jord", "under loft": "loft"}
+
+
 def metode(nr):
     """[referencemetode, beskrivelse, [ks-tabel, række]] for et nummer fra tabel A.52.3 eller et ord fra OPLAEGNING."""
-    o = OPLAEGNING.get(str(nr).lower())
+    n = " ".join(str(nr).lower().split())
+    o = OPLAEGNING.get(SYNONYMER.get(n, n))
     m = _T.get("metoder", {}).get(str(o[0] if o else nr))
     if m:
         return m
@@ -289,6 +296,21 @@ def gg_stroem(In, t):
     return i01 * math.sqrt(0.1 / t)
 
 
+def gg_holder(In, I):
+    """Den tid [s], sikringen mindst holder til strømmen I: 1,14·In^1,184 A i 10 s og 2,6·In^1,239 A i 0,1 s (nedre grænser)."""
+    i10, i01 = 1.14 * In ** 1.184, 2.6 * In ** 1.239
+    if I <= i10:
+        return math.inf if I <= 1.25 * In else 10.0
+    if I >= i01:
+        return 0.1 * (i01 / I) ** 2
+    return 10 * (i10 / I) ** (math.log(100) / math.log(i01 / i10))
+
+
+def nh_stoerrelse(In):
+    """Den mindste sikringsstørrelse, der normalt findes til mærkestrømmen."""
+    return next((n for g, n in ((100, "000"), (160, "00"), (250, "1"), (400, "2"), (630, "3"), (1250, "4a")) if In <= g), "4a")
+
+
 # ---------------------------------------------------------------- afbrydere (kun med egne katalogdata)
 def mcb_valg(In, Ik_kA, laegmand):
     for navn, lo, hi, icn, icu in _T.get("mcb", []):
@@ -298,14 +320,14 @@ def mcb_valg(In, Ik_kA, laegmand):
 
 
 def mccb_valg(I, Ik_kA, ramme=None):
-    """(ramme, størrelse, relæ-In, udgave, Icu): mindste, der kan bære strømmen og bryde Ik."""
+    """(ramme, størrelse, relæ-In, udgave, Icu, mindre relæ): mindste, der kan bære strømmen og bryde Ik."""
     for navn, stoer, udg, stik in _T.get("mccb", []):
         for s in stoer:
             if s >= max(ramme or 0, I) - 1e-9:
                 for u, icu in udg.items():
                     if icu >= Ik_kA - 1e-9:
                         rel = s if not ramme else next((p for p in stik if I - 1e-9 <= p <= s), s)
-                        return navn, s, rel, u, icu
+                        return navn, s, rel, u, icu, next((p for p in stik if I - 1e-9 <= p < rel), None)
     return None
 
 
