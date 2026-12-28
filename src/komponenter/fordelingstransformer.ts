@@ -1,4 +1,4 @@
-// Fordelingstransformer 10/0,4 kV, 400 kVA, hermetisk med korrugeret tank, tegnet efter producentens tekniske datablad i
+// Fordelingstransformer 10/0,4 kV, 400 kVA, hermetisk med korrugeret tank, skitseret med ydermål fra et teknisk datablad i
 // et offentligt udbud (Moldova, udbud 24/1978): ydermål, hjulafstand, viklingsmateriale, koblingsgruppe, tab,
 // kortslutningsspænding, gennemføringer og tilbehør. Databladet giver ikke kernens og viklingernes mål; de er regnet med
 // de almindelige konstruktionsformler for en fordelingstransformer (spænding pr. vinding, fluxtæthed, strømtæthed) og
