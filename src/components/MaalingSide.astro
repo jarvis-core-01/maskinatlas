@@ -4,6 +4,7 @@
 // src/views/maalinger/<Fag>.astro. "raad" og "mere" må mangle.
 import Base from '../layouts/Base.astro';
 import { MAALINGER, type MaalingId } from '../data/maalinger';
+import { medDeling } from '../lib/deling';
 import { sti, type Sprog } from '../i18n/sprog';
 
 interface Props { sprog: Sprog; id: MaalingId }
@@ -33,7 +34,7 @@ const punkter = [
   andet={sti(en ? 'da' : 'en', 'maalinger', m.slug[en ? 'da' : 'en'])}
 >
   <p class="label"><a href={sti(sprog, 'maalinger')}>{T.oversigt}</a></p>
-  <h1>{m.navn[sprog]}</h1>
+  <h1>{medDeling(m.navn[sprog])}</h1>
   <slot name="meta" />
   <slot name="tabel" />
   <nav class="paa-siden" aria-label={T.paaSiden}>

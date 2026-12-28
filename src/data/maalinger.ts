@@ -128,7 +128,40 @@ export const centrifugalpumper: FagMaaling<{ alle: number; rigtigeSvar: number; 
   gentaget: { opgaver: 4, koersler: 16 },
 };
 
-export type MaalingId = 'centrifugalpumper' | 'elektroteknik' | 'energiforsyning' | 'elinstallationer';
+// Forbrændingsmotorer: 27 opgaver, målingen 2026-12-28. Uden skill: løserne fik opgaven og dens figurer, også
+// kurverne. `drift` er de 46 svar i 13 opgaver med kurver, driftsdata, varmebalance og fejl på motoren, og `grund` de 46
+// svar i 14 opgaver om effekter, virkningsgrader og brændværdi. `valgsvar` er de svar, der ikke er et tal. `figursvar` er de
+// svar, der kræver en figur, og `medHjaelp` de opgaver, hvor vi gav formler eller stofdata med. `udenEnhed` er Sonnets
+// svar uden enhed, over alle tre gentagelser.
+export const forbraendingsmotorer: FagMaaling<{ alle: number; drift: number; grund: number; forkerte: number }> & {
+  driftOpgaver: number;
+  driftSvar: number;
+  grundOpgaver: number;
+  grundSvar: number;
+  figursvar: number;
+  valgsvar: number;
+  medHjaelp: number;
+  udenEnhed: number;
+} = {
+  dato: '2026-12-28',
+  opgaver: 27,
+  driftOpgaver: 13,
+  grundOpgaver: 14,
+  svar: 92,
+  driftSvar: 46,
+  grundSvar: 46,
+  figursvar: 9,
+  valgsvar: 6,
+  medHjaelp: 7,
+  udenEnhed: 16,
+  koersler: 162,
+  gentagelser: 3,
+  modeller: { opus: 'Claude Opus 5.5', sonnet: 'Claude Sonnet 5.5' },
+  // forkerte: af alle svar i de tre gentagelser, 3 × 92 = 276. 273 og 271 rigtige er 98,9 og 98,2 %.
+  rigtige: { opus: { alle: 99, drift: 98, grund: 100, forkerte: 3 }, sonnet: { alle: 98, drift: 96, grund: 100, forkerte: 5 } },
+};
+
+export type MaalingId = 'forbraendingsmotorer' | 'centrifugalpumper' | 'elektroteknik' | 'energiforsyning' | 'elinstallationer';
 type PaaSprog = Record<Sprog, string>;
 
 export interface Maaling {
@@ -150,6 +183,26 @@ export interface Maaling {
 
 /** Alle fag, der er målt, nyeste først. En ny måling skal have en linje her og en side i src/views/maalinger/. */
 export const MAALINGER: Maaling[] = [
+  {
+    id: 'forbraendingsmotorer',
+    slug: { da: 'forbraendingsmotorer', en: 'internal-combustion-engines' },
+    anker: { da: 'forbraendingsmotorer', en: 'internal-combustion-engines' },
+    navn: { da: 'Forbrændingsmotorer', en: 'Internal combustion engines' },
+    dato: forbraendingsmotorer.dato,
+    opgaver: forbraendingsmotorer.opgaver,
+    raekker: [
+      { navn: forbraendingsmotorer.modeller.opus, procent: forbraendingsmotorer.rigtige.opus.alle },
+      { navn: forbraendingsmotorer.modeller.sonnet, procent: forbraendingsmotorer.rigtige.sonnet.alle },
+    ],
+    vilkaar: {
+      da: 'Næsten kun regneopgaver, med kurverne vedlagt og formler i nogle af dem.',
+      en: 'Almost only calculation tasks, with the curves included and formulas in some of them.',
+    },
+    pasPaa: {
+      da: 'Den kan regne den forkerte virkningsgrad ud, fordi "termisk" bruges om to ting.',
+      en: 'It may calculate the wrong efficiency, because "thermal" is used for two things.',
+    },
+  },
   {
     id: 'centrifugalpumper',
     slug: { da: 'centrifugalpumper', en: 'centrifugal-pumps' },

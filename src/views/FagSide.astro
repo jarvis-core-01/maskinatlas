@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { medDeling } from '../lib/deling';
 import { data } from '../i18n/data';
 import { sti, visTal, type Sprog } from '../i18n/sprog';
 
@@ -21,7 +22,7 @@ const omfang = `${f.del ? `${f.del} · ` : ''}${visTal(sprog, f.ects)}\u00a0ECTS
   andet={sti(en ? 'da' : 'en', 'fag', andet.slug)}
 >
   <p class="label"><a href={sti(sprog, 'fag')}>{en ? 'Subjects' : 'Fag'}</a> · {m.navn}</p>
-  <h1>{f.navn}</h1>
+  <h1>{medDeling(f.navn)}</h1>
   <p class="meta">{omfang}</p>
 
   {f.formelOmraader.length > 0 && (
