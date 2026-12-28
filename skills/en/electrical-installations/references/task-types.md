@@ -75,7 +75,7 @@ A complete motor installation consists of:
 4. Maintenance switch at the motor: AC-23 or AC-3 ≥ the rated current, and lockable.
 5. Flexible connection (H07RN-F): `"isolering": "GUMMI"`. It has its own current table and k_t from 60 °C, so it is often one step larger than the fixed cable.
 
-The single-line diagram shows in order: busbar, motor starter, contactor, cable with type, length and cross-section, maintenance switch, flexible connection and motor, each with designation and data.
+The single-line diagram shows in order: busbar, motor starter, contactor, cable with type, length and cross-section, maintenance switch, flexible connection and motor, each with designation and data. For a whole installation: the supply at the top with I_k,max and I_k,min, then each board with I_B and short-circuit currents, and beside each outgoing circuit the type and setting of the device, the cable and the load. State the earthing system too.
 
 ## Parallel cables
 
@@ -95,6 +95,8 @@ Command `parallel`.
 - With an RCD the requirement is nearly always met in TN. State 5·I_ΔN against I_ef,min.
 - **TT** (`tt`): R_A,max = 50 V/I_ΔN. A fuse can normally not be used.
 - **IT** (`it`): the first fault gives R_A and a capacitive current: the neutral counts in the capacitance when it is distributed. The second fault is calculated per circuit with twice the circuit's own loop.
+- An **RCBO** is an MCB and an RCD in one. Choose it with `mcb` (I_n, characteristic, breaking capacity at the largest phase-neutral current) and `tt` or `tn` (30 mA). Outside industry it needs I_cn and must switch the neutral.
+- **Marinas (part 7-709):** each socket outlet for a boat has its own overcurrent protection and its own RCD of at most 30 mA switching all poles, and there are at most four socket outlets in one pedestal. Look the other special locations up in part 7.
 - "How can it have fault protection?" Give more than one answer: overcurrent device, RCD, class II, electrical separation.
 - **The first board in a TT system** cannot be protected by the fuse in the cable cabinet, as the fault current through the soil is too small. It is either built as class II, or it gets an RCD (type S if there are RCDs after it) in an incoming section that is itself double-insulated up to the RCD.
 - **"Describe the fault protection of the board":** the measure is automatic disconnection of supply (411). State the earthing system, that the board's exposed parts are connected to PE and main bonding, which device disconnects, I_ef,min against its tripping current, the time and the requirement (5 s for a distribution circuit in TN). If the board is class II, it is double insulation instead.
@@ -110,7 +112,7 @@ Command `parallel`.
 
 ## Selectivity
 
-Command `selektivitet`. The curves must not cross: a large fuse below a breaker with nearly the same setting is never selective. gG over gG: 1.6:1. gG over MCB or MCCB: melting energy·0.8 against the breaker's I²t at I_k3,max, or the manufacturer's table. MCCB over MCCB: a difference in I_1, at least 0.1 s between the S times, and I switched off at the top. Conclude with total, partial (up to which current) or none.
+Command `selektivitet`. The curves must not cross: a large fuse below a breaker with nearly the same setting is never selective. gG over gG: 1.6:1. gG over MCB or MCCB: melting energy·0.8 against the breaker's I²t at I_k3,max, or the manufacturer's table. MCB over MCB: only certain up to the lower tripping limit of the upstream one (3·I_n for B, 5·I_n for C), so for short circuits the answer is nearly always "partial"; the manufacturer's table may give more. MCCB over MCCB: a difference in I_1, at least 0.1 s between the S times, and I switched off at the top. Conclude with total, partial (up to which current) or none.
 
 ## Main breaker for transformer and board
 
@@ -131,6 +133,16 @@ The breaker sits after the transformer and protects it and the main cable agains
 ## 10 kV
 
 Command `hsp`. Draw the route from busbar to transformer. First calculate the short-circuit currents at the substation, then the relays from the outside in, then the transformer, and finally earth fault and earthing. State for each current whether it is seen from the primary or the secondary side.
+
+**Ring with an open point:**
+
+- The open point is normally placed so the two radials are loaded about equally. But it can be moved, so every cable and relay must cope with the whole ring from one side: I_B = ΣS/(√3·U).
+- The largest short-circuit current is the short way, or both ways in parallel while the ring is closed during switching (`ring_sluttet`). The smallest is all the way round the ring.
+- The two line relays are set alike. I> lies between I_B and the capacity of the cable, t> is shorter than the relay upstream, I>> ≤ 0.75·I_k2,min for the whole ring, and t>> is 0.2 s shorter than upstream and short enough for the cable's screen.
+
+**10 kV cable:** the capacity comes from the manufacturer's data sheet at its own conditions (often 15 °C soil, 0.7 m depth and 1 K·m/W). Correct it with the manufacturer's factors for temperature, depth, thermal resistivity of the soil and several cables together (`soeg korrektionsfaktor jord` in the cable catalogue). The tables B.52.x apply to low voltage only. If the factors are missing, calculate the temperature with √((90 − Θ)/(90 − Θ_ref)), and mark the rest as an estimate.
+
+**Several substations on one cable:** voltage drop and current are calculated with each substation's distance from the main substation (`hspfald`). cos φ is often in the text.
 
 ## Theory questions
 

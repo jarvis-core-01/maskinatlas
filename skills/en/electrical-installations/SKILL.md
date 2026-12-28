@@ -60,6 +60,8 @@ Details and pitfalls for each type are in [references/task-types.md](references/
 - **Calculate with angles.** Impedances add as complex numbers.
 - **Releases have a tolerance:** I_start/0.8 ≤ setting ≤ I_k,min/1.2. For an MCB use the upper limit: 5, 10, 14 or 20·I_n for B, C, K and D.
 - **Short circuit and fault protection are two checks.** The cable can be protected although disconnection is too slow, and the other way round.
+- **`[UAFGJORT]` (undecided) is not a yes.** Look it up, or say that the point is not settled.
+- **Enter the earthing system** (`"system": "TT"` or `"IT"`) when it is not TN. The script then does not approve fault protection that only holds in TN.
 - **Never write "ok" from a guessed melting time.** Without a curve, use the upper limit of the standard (`opslag sikring`), which is on the safe side.
 - **Round at the end**, and choose the next larger step for I_n, L and cross-section.
 

@@ -52,6 +52,14 @@ def kraev(o, *navne):
         raise ValueError("mangler " + ", ".join(mangler))
 
 
+def kabelskab(f):
+    """Netselskabets sædvanlige værdier i et kabelskab: 16 kA ved cos φ 0,3 og 5·I_n som ren modstand."""
+    if not f or not f.get("kabelskab"):
+        return f
+    D.note("Netselskabets værdier for et kabelskab (16 kA, cos φ 0,3 og 5·I_n) er de sædvanlige danske. Står der andre i opgaven, gælder de.")
+    return {"Ik3_maks_kA": 16, "cos": 0.3, "Ik1_min_kA": 5 * f["kabelskab"] / 1e3, "cos_min": 1, **{k: v for k, v in f.items() if k != "kabelskab"}}
+
+
 def ik_min(f):
     """Den mindste kortslutningsstrøm i tavlen [kA], uanset hvad opgaven kalder den."""
     v = tal(f, "Ik_min_kA", "Ief_min_kA", "Ik1_min_kA", "Ik3_min_kA")
@@ -135,7 +143,8 @@ def belastning(o, ud):
             for fa in FASER:
                 f[fa] += i
             sam += i * W3 * un
-        ud(f"  {b.get('navn', n)}: {pol(i)} A ({hvor})")
+        k = b.get("antal", 1) if b.get("enfaset") and b.get("fordelt") else 0
+        ud(f"  {b.get('navn', n)}: {pol(i / k * ((k + 2) // 3) if k else i)} A ({hvor}{'; tallet er den mest belastede fase' if k else ''})")
     sf = o.get("sf", 1.0)
     f, sam = {k: v * sf for k, v in f.items()}, sam * sf
     if skaev:
@@ -274,9 +283,12 @@ def net(o, ud):
             else:
                 ud(f"  I_k2,min = U_n·c_min/(2·|ΣZ_maks|) = {f(t['Ik2_min'])}")
             ud(f"  I_k1,min (fase-nul) = U_n·c_min/(√3·|Z_net + 2·ΣZ_W,maks|) = {f(t['Ik1_min'])}")
-            ud(f"  I_ef,min (fase-PE) = U_n·c_min/(√3·|Z_net + ΣZ_W + ΣZ_PE|) = {f(t['Ief_min'])}   (Z_s = {pol(ze * 1e3)} mΩ)")
+            if str(o.get("system", "")).upper() in ("TT", "IT"):
+                ud("  I_ef (fase-PE) går gennem jorden i TT og regnes med kommandoen tt (IT: it)")
+            else:
+                ud(f"  I_ef,min (fase-PE) = U_n·c_min/(√3·|Z_net + ΣZ_W + ΣZ_PE|) = {f(t['Ief_min'])}   (Z_s = {pol(ze * 1e3)} mΩ)")
             ud(f"  I_k1,maks (fase-nul, kolde ledere) = {f(t['Ik1_maks'])}")
-            m = [("I_ef,min, fase-PE", t["Ief_min"]), ("I_k1,min, fase-nul", t["Ik1_min"])] + ([] if sloejfe else [("I_k2,min, tofaset", t["Ik2_min"])])
+            m = ([] if str(o.get("system", "")).upper() in ("TT", "IT") else [("I_ef,min, fase-PE", t["Ief_min"])]) + [("I_k1,min, fase-nul", t["Ik1_min"])] + ([] if sloejfe else [("I_k2,min, tofaset", t["Ik2_min"])])
             n, i = min(m, key=lambda q: round(abs(q[1])))
             t["Ik_mindst"] = i
             ud(f"  Mindste kortslutningsstrøm her: {f(i)} ({n})")
@@ -390,6 +402,7 @@ def mcb(o, ud):
 # ---------------------------------------------------------------- kabel med beskyttelse
 def kabel(o, ud):
     un = o.get("Un", 400)
+    o = dict(o, fra=kabelskab(o.get("fra")))
     mat, iso = o.get("mat", "Cu"), D.iso(o.get("isolering", "XLPE"))
     bes = dict(o.get("beskyttelse", {"type": "gG"}))
     ty = bes["type"]
@@ -608,6 +621,12 @@ def _straekning(o, ud, s, q, i_dim, iso, mat, bel, kh, n, bes, S_v):
             raise D.Mangler(f"I_z ≥ {kom(iz_min, 4)} A. {e}")
     mindst = 1.5 if mat == "Cu" else o.get("S_min", 16)
     vaelg = lambda rk, iz: next(((a, b) for a, b in sorted(rk.items()) if a >= mindst and b >= iz - 1e-9), None)
+    if S_v and s.get("andre_S") and antal > 1 and not jord:
+        nr = [D.TVAERSNIT.index(x) for x in (*s["andre_S"], float(S_v))]
+        if max(nr) - min(nr) > 2 and 1 / math.sqrt(antal) < k_s:
+            k_s = 1 / math.sqrt(antal)
+            k_t, fak, iz_min = krav(iso_t)
+            ud(f"  Gruppen spænder over mere end tre nabotværsnit, så der regnes med F = 1/√{antal} = {kom(k_s)} (B.52.5.1): I_z,min = {kom(iz_min, 4)} A pr. kabel")
     if S_v:
         iz = raek.get(float(S_v))
         if iz is None:
@@ -653,7 +672,7 @@ def beskyttet(o, ud):
     un, iso, mat = o.get("Un", 400), D.iso(o.get("isolering", "XLPE")), o.get("mat", "Cu")
     bes = dict(o["beskyttelse"])
     res = dict(In=tal(bes, "In", "In_relae"), IB=o.get("IB", 0))
-    fra, l = o.get("fra"), o.get("l", 0)
+    fra, l = kabelskab(o.get("fra")), o.get("l", 0)
     if o.get("Ik_ende_kA"):
         fra, l = dict(fra or {}, Ik_min_kA=o["Ik_ende_kA"], cos_min=1), 0
         fra.setdefault("Ik3_maks_kA", o.get("Ik3_maks_kA"))
@@ -662,8 +681,12 @@ def beskyttet(o, ud):
     k = dict(kabel="W", S=o["S"], mat=mat, l=l, n=o.get("n", 1), flex=o.get("flex", False), r=o.get("r"), x=o.get("x"), pe_mat=o.get("pe_mat", mat), pe_r=o.get("pe_r"))
     if o.get("pe_S"):
         k.update(pe_S=o["pe_S"], pe_x=o.get("pe_x") if o.get("pe_separat", True) else o.get("x") or D.rx(mat, o["S"])[1])
-    _ks_kontrol(o, ud, res, k, bes, un, iso)
+    _ks_kontrol(dict(o, fra=fra), ud, res, k, bes, un, iso)
     return res
+
+
+def l_ok(k):
+    return bool(k.get("l"))
 
 
 def _udveje(o, ud, res, k, bes, un, iso):
@@ -671,6 +694,7 @@ def _udveje(o, ud, res, k, bes, un, iso):
     f = o["fra"]
     zm = cmath.rect(un * o.get("c_min", 0.9) / (W3 * ik_min(f) * 1e3), net_vinkel(f, ik_min(f), "_min"))
     t_krav = _t_krav(o, bes, res)
+    noter = list(D.NOTER)                            # søgningen prøver mange tværsnit; dens noter hører ikke til svaret
     muligt = []
     for kar in (("B", "C") if bes["type"] == "MCB" else (None,)):
         b = dict(bes, In=res["In"], **({"kar": kar} if kar else {}))
@@ -686,8 +710,15 @@ def _udveje(o, ud, res, k, bes, un, iso):
             if i >= ia:
                 muligt.append(f"{kar + kom(res['In']) + ' med ' if kar else ''}{kom(S)} mm² ({kom(i, 4)} A ≥ {kom(ia, 4)} A)")
                 break
+    D.NOTER[:] = noter
     res["udveje"] = muligt
     ud("    Udveje: " + "; ".join(muligt + ["RCD som fejlbeskyttelse (så skal kun kortslutningsbeskyttelsen holde)", "kortere kabel"]))
+
+
+ANDET_SYSTEM = {
+    "TT": "fejlbeskyttelse: i et TT-system går fejlstrømmen gennem jorden og er for lille til denne beskyttelse. Der skal en RCD (eller klasse II) til; regn den med kommandoen tt",
+    "IT": "fejlbeskyttelse: i et IT-system regnes første og anden fejl med kommandoen it",
+}
 
 
 def _t_krav(o, bes, res):
@@ -723,16 +754,28 @@ def _ks_kontrol(o, ud, res, k, bes, un, iso):
         ief = un * cmin / (W3 * (zm + b + pe))
         ud("Kortslutning ved kablets ende:")
         ud(f"  Z_net,maks = {pol(zm * 1e3)} mΩ, Z_W,maks = {pol(b * 1e3)} mΩ, Z_PE,maks = {pol(pe * 1e3)} mΩ")
-        ud(f"  I_ef,min = U_n·c_min/(√3·|Z_net + Z_W + Z_PE|) = {kom(abs(ief), 4)} A ∠{kom(math.degrees(cmath.phase(ief)))}°")
+        if str(o.get("system", "")).upper() in ("TT", "IT"):
+            ud(f"  I_k1,min (fase-nul) = U_n·c_min/(√3·|Z_net + 2·Z_W|) = {kom(abs(ief), 4)} A ∠{kom(math.degrees(cmath.phase(ief)))}°")
+        else:
+            ud(f"  I_ef,min = U_n·c_min/(√3·|Z_net + Z_W + Z_PE|) = {kom(abs(ief), 4)} A ∠{kom(math.degrees(cmath.phase(ief)))}°")
         if k.get("pe_S"):
             res["Ik1_min"] = un * cmin / (W3 * (zm + 2 * b))
             ud(f"  I_k1,min (fase-nul) = {kom(abs(res['Ik1_min']), 4)} A")
         i = abs(ief)
+        res["Ik2_min"] = un * cmin / (2 * (zm + b))
+        if not tal(f, "Ief_min_kA", "Ik1_min_kA") and abs(res["Ik2_min"]) < i:
+            ud(f"  I_k2,min (tofaset) = {kom(abs(res['Ik2_min']), 4)} A er mindre her og bruges til at indstille kortslutningsudløseren")
+        else:
+            res["Ik2_min"] = None
         if ik3 and f.get("Ik3_maks_kA"):
             z3 = cmath.rect(un * cmaks / (W3 * ik3 * 1e3), net_vinkel(f, ik3))
             res["Ik3_ende"] = un * cmaks / (W3 * (z3 + a))
             ud(f"  I_k3,maks ved enden = {kom(abs(res['Ik3_ende']) / 1e3, 4)} kA ∠{kom(math.degrees(cmath.phase(res['Ik3_ende'])))}°")
+    if res.get("Ik3_ende") and not ende and l_ok(k):
+        v = [math.degrees(-cmath.phase(q)) for q in (res["Ik3_ende"], ief)]
+        ud(f"  Til kabler efter den næste tavle: \"fra\": {{\"Ik3_maks_kA\": {abs(res['Ik3_ende']) / 1e3:.4g}, \"vinkel\": {v[0]:.3g}, \"Ief_min_kA\": {abs(ief) / 1e3:.4g}, \"vinkel_min\": {v[1]:.3g}}}")
     res["Ief_min"] = i if ende else ief
+    syst = str(o.get("system", "")).upper()
     t_krav = _t_krav(o, bes, res)
     ty, In = bes["type"], res["In"]
     kf, S = D.k_vaerdi(k["mat"], iso), k["S"]
@@ -774,15 +817,22 @@ def _ks_kontrol(o, ud, res, k, bes, un, iso):
                 ud.tjek(f"og ved den største: samlet I²t = {kom(x, 4)} A²s ≤ (k·S)² = {kom(ks2, 4)} A²s", x <= ks2)
             else:
                 ud(f"  Ved den største strøm begrænser sikringen energien. Dens samlede I²t (kataloget) skal være under (k·S)² = {kom(ks2, 4)} A²s; det er den normalt med god margen, når kablet er overbelastningsbeskyttet")
-        res["fejl_ok"] = ud.tjek(f"fejlbeskyttelse: {kom(ts)} s ≤ {krav_txt}", None if ts is None else ts <= t_krav)
+        if syst in ("TT", "IT"):
+            res["fejl_ok"] = ud.tjek(ANDET_SYSTEM[syst], None)
+        else:
+            res["fejl_ok"] = ud.tjek(f"fejlbeskyttelse: {kom(ts)} s ≤ {krav_txt}", None if ts is None else ts <= t_krav)
     else:
         if ty == "MCCB" and not bes.get("I_kort"):
-            udloeser_vindue(dict(In_relae=In, I_start=bes.get("I_start"), I_inrush=bes.get("I_inrush"), IB=abs(res["IB"]), Ik_min=i, trin=bes.get("S_trin", 0.5)), ud, res)
+            udloeser_vindue(dict(In_relae=In, I_start=bes.get("I_start"), I_inrush=bes.get("I_inrush"), IB=abs(res["IB"]), Ik_min=abs(res.get("Ik2_min") or i), trin=bes.get("S_trin", 0.5)), ud, res)
             bes["I_kort"] = res.get("I_kort")
         if ty in ("MCB", "MCCB", "MMS", "RCD") and (ty not in ("MCCB", "MMS") or tal(bes, "I_kort", "Ii")):
             ia, txt = udloesestroem(dict(bes, In=In), t_krav)
             res["Ia"] = ia
-            res["fejl_ok"] = ud.tjek(f"fejlbeskyttelse: I_ef,min = {kom(i, 4)} A ≥ I_a = {kom(ia, 4)} A ({txt}). Krav: {krav_txt}", i >= ia)
+            if syst in ("TT", "IT"):
+                ud.tjek(f"kortslutningsudløseren er effektiv: I_k,min = {kom(i, 4)} A ≥ {kom(ia, 4)} A ({txt})", i >= ia)
+                res["fejl_ok"] = ud.tjek(ANDET_SYSTEM[syst], None)
+            else:
+                res["fejl_ok"] = ud.tjek(f"fejlbeskyttelse: I_ef,min = {kom(i, 4)} A ≥ I_a = {kom(ia, 4)} A ({txt}). Krav: {krav_txt}", i >= ia)
         i2t = bes.get("I2t")
         if not i2t and D.kurver() and ik3:
             import katalog
@@ -1073,13 +1123,14 @@ def motorstart(o, ud):
     ist = cmath.rect(o["I_start"], -math.acos(o.get("cos_start", 0.3)))
     ioe = cmath.rect(o.get("I_oevrig", 0), -math.acos(o.get("cos_oevrig", 0.9)))
     zq = cmath.rect(un * o.get("c_maks", 1.1) / (W3 * o["Ik3_kA"] * 1e3), vinkel(o) or 0) if o.get("Ik3_kA") else 0j
-    rd = o.get("r_drift", 1.0)
+    rd = o.get("r_drift", 1.25)
     z1 = kabel_z(o["foede"], rd)[1] if o.get("foede") else 0j
     z2 = kabel_z(o["motorkabel"], rd)[1] if o.get("motorkabel") else 0j
     dn, d1, d2 = (W3 * ((ist + ioe) * zq).real, W3 * ((ist + ioe) * z1).real, W3 * (ist * z2).real)
     ud(f"ΔU = √3·Re(I·Z): net {kom(dn)} V, forsyningskabel {kom(d1)} V, motorkabel {kom(d2)} V")
     ut, um = un - dn - d1, un - dn - d1 - d2
     ud(f"Spænding under start: tavle {kom(ut, 4)} V ({kom(100 * (dn + d1) / un)} % fald), motor {kom(um, 4)} V ({kom(100 * (un - um) / un)} % fald)")
+    ud(f"  Fasespænding: tavle {kom(ut / W3, 4)} V, motor {kom(um / W3, 4)} V (kabler regnet med {kom(rd)}·r₂₀)")
     if o.get("maks"):
         ud.tjek(f"spændingsændring i forsyningspunktet {kom(100 * dn / un)} % ≤ {kom(o['maks'])} %", 100 * dn / un <= o["maks"])
     ud(f"Startmomentet falder med spændingen i anden: ({kom(um, 4)}/{kom(un)})² = {kom((um / un) ** 2)}")
@@ -1152,7 +1203,7 @@ def nulleder(o, ud):
 def selektivitet(o, ud):
     a, b = o["F1"], o["F2"]
     ud(f"F1 (nærmest forsyningen): {a['type']} {kom(a['In'])} A. F2: {b['type']} {kom(b['In'])} A. I_k3,maks ved F2 = {kom(o.get('Ik3_maks_kA'))} kA")
-    alle, graense = [], None
+    alle, uklar, graense = [], [], None
     ik = (o.get("Ik3_maks_kA") or 0) * 1e3
     if a["type"] == "gG" and ik and D.kurver():
         import katalog
@@ -1177,7 +1228,17 @@ def selektivitet(o, ud):
                 if (s.replace("≤", "") == f"{b['In']:g}" or (s.startswith("≤") and b["In"] <= float(s[1:]))) and f"{a['In']:g}" in rk:
                     graense = rk[format(a["In"], "g")]
                     ud(f"  ABB's tabel for S200 bag gG: selektiv op til {kom(graense)} kA")
-    if a["type"] == "gG":
+    if a["type"] in ("MCB", "MMS"):                  # udløser øjeblikkeligt og kan ikke forsinkes
+        g = D.MCB_KAR[a.get("kar", "C")][0] * a["In"] if a["type"] == "MCB" else 0.8 * (a.get("Ii") or udloesestroem(dict(a), 5)[0] / 1.2)
+        h = udloesestroem(dict(b, kar=b.get("kar", "C")), 0.1)[0] if b["type"] != "gG" else 0
+        alle.append(ud.tjek(f"overbelastning: {kom(a['In'])} A over {kom(b['In'])} A med god afstand (mindst 1,6 gange)", a["In"] >= 1.58 * b["In"]))
+        if h:
+            alle.append(ud.tjek(f"F2 er sikker på at udløse ved {kom(h, 4)} A, før F1 tidligst udløser ved {kom(g, 4)} A", h <= g))
+        graense = g / 1e3 if all(alle) else None
+        ud(f"  Over {kom(g, 4)} A kan F1 udløse lige så hurtigt som F2. Fabrikantens tabel kan give en højere grænse; skriv den som \"Is_kA\"")
+        if o.get("Is_kA") is None:
+            alle.append(ud.tjek(f"I_k3,maks = {kom(ik, 4)} A under {kom(g, 4)} A", ik <= g))
+    elif a["type"] == "gG":
         n = a.get("n", 1)
         if b["type"] == "gG":
             f = a["In"] * n / b["In"]
@@ -1196,21 +1257,24 @@ def selektivitet(o, ud):
         if a.get("I2") and kort_b:
             alle.append(ud.tjek(f"kortslutningsudløsere: 0,8·I_2 for F1 = {kom(.8 * a['I2'], 4)} A over F2's øvre grænse {kom(1.2 * kort_b, 4)} A, så tolerancebåndene ikke rører hinanden", .8 * a["I2"] > 1.2 * kort_b))
         elif not a.get("I2"):
-            ud("  Skriv S-indstillingen som I2 (i A), så bliver båndene også sammenlignet i strøm")
+            uklar.append(ud.tjek("kortslutningsudløsere: skriv S-indstillingen for F1 som I2 (i A)", None))
         if a.get("t2") is not None and b.get("t2") is not None:
             alle.append(ud.tjek(f"tid: t_2 for F1 = {kom(a['t2'])} s ≥ {kom(b['t2'])} + 0,1 s", a["t2"] >= b["t2"] + 0.1 - 1e-9))
         elif a.get("t2") is not None:
             alle.append(ud.tjek(f"tid: F2 kobler ud med det samme, og F1 venter {kom(a['t2'])} s (mindst 0,1 s)", a["t2"] >= 0.1 - 1e-9))
         else:
-            ud.tjek("tid: opgiv t2 for F1", None)
-        if a.get("I3") in (None, "OFF"):
+            uklar.append(ud.tjek("tid: opgiv t2 for F1", None))
+        if a.get("I3") is None:
+            uklar.append(ud.tjek("F1's momentanudløser: skriv I3 i A, eller \"OFF\", hvis den er slået fra", None))
+        elif a["I3"] == "OFF":
             alle.append(ud.tjek("F1's momentanudløser I_3 er slået fra", True))
             if ik:
                 if a.get("Icw_kA"):
                     alle.append(ud.tjek(f"F1 skal så holde til strømmen, mens den venter: I_cw = {kom(a['Icw_kA'])} kA ≥ I_k3,maks = {kom(ik / 1e3)} kA", a["Icw_kA"] * 1e3 >= ik))
                 else:
-                    ud.tjek(f"F1 skal så holde til {kom(ik / 1e3)} kA, mens den venter: slå I_cw op, og skriv \"Icw_kA\"", None)
+                    uklar.append(ud.tjek(f"F1 skal så holde til {kom(ik / 1e3)} kA, mens den venter: slå I_cw op, og skriv \"Icw_kA\"", None))
         else:
+            graense = a["I3"] / 1.2 / 1e3
             alle.append(ud.tjek(f"F1's momentanudløser {kom(a['I3'], 4)} A ≥ 1,2·I_k3,maks = {kom(1.2 * ik, 4)} A", a["I3"] >= 1.2 * ik))
         if b.get("cutoff_kA"):
             ie = b["cutoff_kA"] * 1e3 / math.sqrt(2)
@@ -1218,9 +1282,14 @@ def selektivitet(o, ud):
             if gr:
                 alle.append(ud.tjek(f"sikringens begrænsede strøm {kom(b['cutoff_kA'])}/√2 = {kom(ie / 1e3)} kA er under F1's udløser {kom(gr / 1e3)} kA", ie < gr))
     if o.get("Is_kA") is not None:
+        graense = None if o["Is_kA"] == "T" else o["Is_kA"]
         alle.append(ud.tjek(f"fabrikantens tabel: selektiv op til {'fuld strøm (T)' if o['Is_kA'] == 'T' else kom(o['Is_kA']) + ' kA'}", o["Is_kA"] == "T" or o["Is_kA"] * 1e3 >= ik))
     ok = all(alle) if alle else None
-    if graense and graense * 1e3 >= ik:             # fabrikantens prøvede grænse går forud for overslaget med I²t
+    if a["type"] == "gG" and graense and graense * 1e3 >= ik:    # fabrikantens prøvede grænse går forud for overslaget med I²t
         ok = True
-    ud("Konklusion: " + {True: "selektivt", False: f"delvist selektivt, op til {kom(graense)} kA" if graense else "ikke (fuldt) selektivt", None: "kan ikke afgøres uden aflæste værdier"}[ok])
+    if ok and uklar:                                 # uafgjorte punkter må aldrig ende som et ja
+        ok = None
+        ud("Konklusion: kun selektivt, hvis de uafgjorte punkter ovenfor er i orden. Skriv ikke \"selektivt\", før de er slået op")
+    else:
+        ud("Konklusion: " + {True: "selektivt", False: f"højst delvist selektivt, op til ca. {kom(graense)} kA" if graense else "ikke (fuldt) selektivt", None: "kan ikke afgøres uden aflæste værdier"}[ok])
     return {"ok": ok}

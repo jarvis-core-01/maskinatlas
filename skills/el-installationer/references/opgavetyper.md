@@ -75,7 +75,7 @@ En hel motorinstallation består af:
 4. Sikkerhedsafbryder ved motoren: AC-23 eller AC-3 ≥ mærkestrømmen, og låsbar.
 5. Bøjelig tilledning (H07RN-F): `"isolering": "GUMMI"`. Den har sin egen strømværditabel og k_t fra 60 °C, så den bliver ofte et trin tykkere end det faste kabel.
 
-Enstregsskemaet viser i rækkefølge: samleskinne, motorværn, kontaktor, kabel med type, længde og tværsnit, sikkerhedsafbryder, tilledning og motor, hver med betegnelse og data.
+Enstregsskemaet viser i rækkefølge: samleskinne, motorværn, kontaktor, kabel med type, længde og tværsnit, sikkerhedsafbryder, tilledning og motor, hver med betegnelse og data. For en hel installation: forsyningen øverst med I_k,maks og I_k,min, så hver tavle med I_B og kortslutningsstrømme, og ud for hver afgang beskyttelsens type og indstilling, kablet og lasten. Skriv også systemjordingen.
 
 ## Parallelle kabler
 
@@ -95,6 +95,8 @@ Kommando `parallel`.
 - Med RCD er kravet næsten altid opfyldt i TN. Skriv 5·I_ΔN mod I_ef,min.
 - **TT** (`tt`): R_A,maks = 50 V/I_ΔN. En sikring kan normalt ikke bruges.
 - **IT** (`it`): første fejl giver R_A og kapacitiv strøm: nullen tæller med i kapaciteten, når den er ført frem. Anden fejl regnes pr. kreds med det dobbelte af kredsens egen sløjfe.
+- **RCBO** er en automatsikring og en RCD i ét. Vælg den med `mcb` (I_n, karakteristik, brydeevne ved den største fase-nul-strøm) og `tt` eller `tn` (30 mA). Uden for industri skal den have I_cn og afbryde nullen.
+- **Lystbådehavn (del 7-709):** hver stikkontakt til en båd har sin egen overstrømsbeskyttelse og sin egen RCD på højst 30 mA, der afbryder alle poler, og der er højst fire stikkontakter i en stander. Slå de øvrige særlige områder op i del 7.
 - "Hvordan kan den fejlbeskyttes?" Giv mere end ét svar: overstrømsbeskyttelse, RCD, klasse II, separat strømkreds.
 - **Første tavle i et TT-system** kan ikke fejlbeskyttes af sikringen i kabelskabet, for fejlstrømmen gennem jorden er for lille. Den udføres enten som klasse II, eller også får den en RCD (type S, hvis der er RCD'er efter den) i et indgangsfelt, der selv er dobbelt isoleret frem til RCD'en.
 - **"Beskriv, hvordan tavlen er fejlbeskyttet":** metoden er automatisk afbrydelse af forsyningen (411). Skriv systemjordingen, at tavlens udsatte dele er forbundet til PE og hovedudligningen, hvilken beskyttelse der kobler ud, I_ef,min mod dens udløsestrøm, tiden og kravet (5 s for en forsyningskreds i TN). Er tavlen klasse II, er det i stedet dobbelt isolering.
@@ -110,7 +112,7 @@ Kommando `parallel`.
 
 ## Selektivitet
 
-Kommando `selektivitet`. Kurverne må ikke krydse: en stor sikring under en kredsbryder med næsten samme indstilling er aldrig selektiv. gG over gG: 1,6:1. gG over MCB eller MCCB: smelteenergi·0,8 mod afbryderens I²t ved I_k3,maks, eller fabrikantens tabel. MCCB over MCCB: forskel i I_1, mindst 0,1 s mellem S-tiderne og I slået fra øverst. Konkluder med total, delvis (op til hvilken strøm) eller ingen.
+Kommando `selektivitet`. Kurverne må ikke krydse: en stor sikring under en kredsbryder med næsten samme indstilling er aldrig selektiv. gG over gG: 1,6:1. gG over MCB eller MCCB: smelteenergi·0,8 mod afbryderens I²t ved I_k3,maks, eller fabrikantens tabel. MCB over MCB: kun sikkert op til den øverstes nedre udløsegrænse (3·I_n for B, 5·I_n for C), så ved kortslutning er svaret næsten altid "delvist"; fabrikantens tabel kan give mere. MCCB over MCCB: forskel i I_1, mindst 0,1 s mellem S-tiderne og I slået fra øverst. Konkluder med total, delvis (op til hvilken strøm) eller ingen.
 
 ## Hovedafbryder for transformer og tavle
 
@@ -131,6 +133,16 @@ Afbryderen sidder efter transformeren og beskytter den og hovedkablet mod overbe
 ## 10 kV
 
 Kommando `hsp`. Tegn vejen fra samleskinne til transformer. Regn først kortslutningsstrømmene i stationen, så relæerne udefra og ind, så transformeren og til sidst jordfejl og jording. Skriv ved hver strøm, om den er set fra primær- eller sekundærsiden.
+
+**Ring med åbent skillepunkt:**
+
+- Normalt ligger skillepunktet, så de to radialer er belastet nogenlunde ens. Men det kan flyttes, så hvert kabel og hvert relæ skal kunne klare hele ringen fra én side: I_B = ΣS/(√3·U).
+- Største kortslutningsstrøm er den korte vej, eller begge veje parallelt, mens ringen er lukket under en omkobling (`ring_sluttet`). Mindste er hele ringen rundt.
+- De to linjerelæer indstilles ens. I> ligger mellem I_B og kablets strømværdi, t> er kortere end relæet foran, I>> ≤ 0,75·I_k2,min for hele ringen, og t>> er 0,2 s kortere end foran og kort nok til kablets skærm.
+
+**Kabel på 10 kV:** strømværdien er fra kabelfabrikantens datablad ved dets forudsætninger (ofte 15 °C jord, 0,7 m dybde og 1 K·m/W). Den rettes med fabrikantens faktorer for temperatur, dybde, jordens termiske modstand og flere kabler sammen (`soeg korrektionsfaktor jord` i kabelkataloget). Tabellerne B.52.x gælder kun lavspænding. Mangler faktorerne, så regn temperaturen med √((90 − Θ)/(90 − Θ_ref)), og mærk resten som skøn.
+
+**Flere stationer på samme kabel:** spændingsfald og strøm regnes med hver stations afstand fra hovedstationen (`hspfald`). cos φ står ofte i teksten.
 
 ## Teorispørgsmål
 

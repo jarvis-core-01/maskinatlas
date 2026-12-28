@@ -51,6 +51,8 @@ def anlaeg(o, ud):
         zk = k["l_km"] * z
         ring = bool(k.get("l_lang_km"))
         zl = k["l_lang_km"] * (complex(k["r_lang"], k.get("x_lang", 0)) / k.get("n", 1) if k.get("r_lang") else z) if ring else zk
+        if abs(zl) < abs(zk):                        # det er impedansen, ikke længden, der afgør, hvilken vej der er kort
+            zk, zl = zl, zk
         zm = par(zk, zl) if ring and k.get("ring_sluttet") else zk
         ud(f"  Kabel: korteste vej {pol(zk)} Ω" + (f", længste vej i ringen {pol(zl)} Ω" if ring else ""))
     r["Ik3_st"] = un * cma / (W3 * abs(zq1 + zm))
@@ -89,9 +91,17 @@ def anlaeg(o, ud):
             r["I1_maks"] = min(i1)
             ud(f"  I> ≤ {kom(r['I1_maks'], 4)} A (kablets strømværdi" + (f" og {kom(f)}·I> foran" if L.get("I1_foran") else "") + ")")
         if L.get("I1"):
-            ud.tjek(f"I> = {kom(L['I1'], 4)} A", L["I1"] <= r.get("I1_maks", 1e9) + 1e-6)
+            ud.tjek(f"I> = {kom(L['I1'], 4)} A er højst {kom(r.get('I1_maks'), 4)} A", L["I1"] <= r["I1_maks"] + 1e-6 if r.get("I1_maks") else None)
+            ud.tjek(f"I> = {kom(L['I1'], 4)} A er over den største belastning" + (f", {kom(L['IB'], 4)} A" if L.get("IB") else ': skriv den som "IB" (i en ring: hele ringen fra én side)'), L["I1"] >= L["IB"] if L.get("IB") else None)
+        if L.get("t1"):
+            g = L["t1_foran"] - L.get("dt", 0.2) if L.get("t1_foran") else None
+            ud.tjek(f"t> = {kom(L['t1'])} s" + (f" er højst {kom(g)} s (kortere end relæet foran)" if g else ": skriv t1_foran, så bliver selektiviteten kontrolleret"), L["t1"] <= g + 1e-9 if g else None)
+            if k.get("Ik1s_skaerm_kA") and L.get("I2"):
+                h = (k["Ik1s_skaerm_kA"] * 1e3 / L["I2"]) ** 2 - te
+                ud(f"    Skærmen tåler en strøm lige under I>> i mindst {kom(h)} s" + ("" if L["t1"] <= h else ". Formlen er på den sikre side over 5 s, men en kortere t> er bedre"))
         if L.get("I2"):
-            ud.tjek(f"I>> = {kom(L['I2'], 4)} A", L["I2"] <= i2 + 1e-6)
+            tid = L.get("t2") is not None and L.get("t2_foran") is not None and L["t2"] <= L["t2_foran"] - L.get("dt", 0.2) + 1e-9
+            ud.tjek(f"I>> = {kom(L['I2'], 4)} A er højst {kom(r['I2_maks_tid'] if tid else i2, 4)} A" + (" (tidsselektiv)" if tid else ""), L["I2"] <= (r["I2_maks_tid"] if tid else i2) + 1e-6)
         if L.get("t2") is not None and graens:
             ud.tjek(f"t>> = {kom(L['t2'])} s", L["t2"] <= r["t2_maks"] + 1e-9)
     # transformer
@@ -212,6 +222,8 @@ def hsp_fald(o, ud):
     """Spændingsfald på et højspændingskabel med laster undervejs (redekam) og spændingen efter transformeren."""
     un = o.get("Un_kV", 10) * 1e3
     m = 0j
+    if any(q.get("cos") is None for q in o["laster"]):
+        D.note("cos φ mangler for mindst én last og er sat til 0,9.")
     for q in o["laster"]:
         i = q["I"] if q.get("I") is not None else q["S_kVA"] * 1e3 / (W3 * un)
         m += cmath.rect(i, -math.acos(q.get("cos", 0.9))) * q["l_km"]

@@ -58,6 +58,8 @@ Detaljer og faldgruber for hver type står i [references/opgavetyper.md](referen
 - **Regn med vinkler.** Impedanser lægges sammen som komplekse tal, ikke som tal.
 - **Udløsere har tolerance:** I_start/0,8 ≤ indstilling ≤ I_k,min/1,2. For en MCB regnes med den øvre grænse: 5, 10, 14 eller 20·I_n for B, C, K og D.
 - **Kortslutning og fejlbeskyttelse er to kontroller.** Kablet kan være beskyttet, selv om udkoblingen er for langsom, og omvendt.
+- **`[UAFGJORT]` er ikke et ja.** Slå det op, eller skriv, at punktet ikke er afklaret.
+- **Skriv systemjordingen ind** (`"system": "TT"` eller `"IT"`), når det ikke er TN. Så godkender scriptet ikke en fejlbeskyttelse, der kun gælder i TN.
 - **Skriv aldrig "ok" ud fra en gættet smeltetid.** Uden kurve bruges standardens øvre grænse (`opslag sikring`), som er på den sikre side.
 - **Afrund til sidst**, og vælg det nærmeste større trin for I_n, L og tværsnit.
 
