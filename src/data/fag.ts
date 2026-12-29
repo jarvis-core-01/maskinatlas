@@ -1,14 +1,15 @@
-// Fagene fra to undervisningsvejledninger på Fredericia Maskinmesterskole:
+// Fagene fra tre undervisningsvejledninger på Fredericia Maskinmesterskole:
 // - Termiske maskiner og anlæg (TM): de ni fag med eksamensområderne fra UV-vejl 130, E2026.
 // - Elektroteknik: de syv fag fra UV-vejl 140, E2026. Nogle fag har en liste over eksamensområder. I de andre er emnerne
 //   overskrifterne i læringsmålene, og enkelte steder er læringsmålene samlet efter emne.
+// - Automation: faget Procesanalyse og automation fra UV-vejl 150, E2026, hvor emnerne er samlet på tværs af forløbet.
 // Hvilket semester et fag ligger på, er forskelligt fra skole til skole og står derfor ingen steder på sitet
-// (Claus 2026-12-28). ects er fagets samlede omfang i de to vejledninger.
+// (Claus 2026-12-28). ects er fagets samlede omfang i vejledningerne.
 // Kun titlerne står her; underpunkterne er skolens tekst.
 //
 // Hvert område peger på det indhold på siden, der dækker det. Et område uden indhold vises som
 // "under opbygning". Id'erne kontrolleres ved build (src/lib/studie.ts), så et forkert id stopper bygget.
-export type Modul = 'TM' | 'El';
+export type Modul = 'TM' | 'El' | 'Aut';
 export const moduler: Record<Modul, { navn: string; omraadeNavn: string; fodnote: string }> = {
   TM: {
     navn: 'Termiske maskiner og anlæg',
@@ -20,6 +21,11 @@ export const moduler: Record<Modul, { navn: string; omraadeNavn: string; fodnote
     omraadeNavn: 'Emner',
     fodnote:
       'Emnerne følger skolens undervisningsvejledning (UV-vejl 140, E2026). I nogle fag er det eksamensområderne, i andre overskrifterne i læringsmålene, og enkelte steder har jeg samlet læringsmålene efter emne. Indholdet under emnerne er mit eget.',
+  },
+  Aut: {
+    navn: 'Automation',
+    omraadeNavn: 'Emner',
+    fodnote: 'Emnerne følger skolens undervisningsvejledning (UV-vejl 150, E2026), hvor jeg har samlet det, der hører sammen. Indholdet under emnerne er mit eget.',
   },
 };
 export interface Link { href: string; titel: string; type: string }
@@ -47,6 +53,7 @@ const note = (slug: string, titel: string): Link => ({ href: `/formler/${slug}/`
 const komponent = (id: string, titel: string): Link => ({ href: `/komponenter/${id}/`, titel, type: '3D-komponent' });
 // Værktøjer på sitet; den engelske titel står i VAERKTOEJ i src/i18n/data.ts
 const VEKTORDIAGRAM: Link = { href: '/vektordiagram/', titel: 'Vektordiagram for 3-faset belastning', type: 'Værktøj' };
+const FASEDIAGRAM: Link = { href: '/fasediagram/', titel: 'Fasediagram: tegn det, kør det, og få ladderen', type: 'Værktøj' };
 
 const tm: FagData[] = [
   {
@@ -326,7 +333,48 @@ const el: FagData[] = [
   },
 ];
 
-export const fag: Fag[] = [...tm.map((f) => ({ ...f, modul: 'TM' as const })), ...el.map((f) => ({ ...f, modul: 'El' as const }))];
+const aut: FagData[] = [
+  {
+    slug: 'procesanalyse-og-automation',
+    navn: 'Procesanalyse og automation',
+    ects: 15,
+    formelOmraader: ['reg', 'elek'],
+    omraader: [
+      { titel: 'Styring og regulering', begreber: ['styring-regulering', 'sloejfe', 'kombinatorisk', 'sekvens'] },
+      { titel: 'PLC: opbygning, virkemåde og programmering', formler: ['rg-raw'], begreber: ['plc', 'scantid', 'ladder', 'fbd', 'boolesk', 'sandhedstabel', 'karnaugh', 'setreset', 'flanke', 'timer-taeller', 'watchdog'] },
+      { titel: 'Fasediagrammer og sekvensstyring', begreber: ['fasediagram', 'sekvensdiagram', 'sekvens', 'grafcet'], links: [FASEDIAGRAM] },
+      { titel: 'Digitale og analoge signaler', formler: ['ek-420', 'ek-420inv', 'ek-010', 'ek-adc', 'rg-raw', 'rg-loop', 'rg-namur'], begreber: ['digitalanalog', 'standardsignal', 'adda', 'skalering'] },
+      { titel: 'SRO, dataopsamling og datakommunikation', formler: ['rg-scan'], begreber: ['scada', 'hmi', 'feltbus', 'alarm-trend', 'datalogger'] },
+      {
+        titel: 'Målinger og følere',
+        formler: ['ek-pt100', 'ek-cvd', 'ek-tk', 'ek-flowmag', 'rg-niveau', 'ek-maaleusik', 'ek-relfejl', 'ek-usiksum'],
+        begreber: ['foeler', 'maaleomraade', 'noejagtighed', 'pt100', 'trykmaaling', 'flowmaaling', 'niveaumaaling'],
+        links: [komponent('temperaturfoeler', 'Temperaturføler'), komponent('tryktransmitter', 'Tryktransmitter'), komponent('niveautransmitter', 'Niveautransmitter')],
+      },
+      {
+        titel: 'Procesanalyse: trinsvar og systemtyper',
+        formler: ['rg-K', 'rg-Kpeng', 'rg-1orden', 'rg-1ordendod', 'rg-smith', 'rg-smithL', 'rg-integr', 'rg-tank', 'rg-tautemp', 'rg-opvarm', 'rg-OS2', 'rg-ts'],
+        begreber: ['trinsvar', 'doedtid', 'tidskonstant', 'ordenssystem', 'selvregulerende', 'indsvingning', 'forstyrrelse'],
+      },
+      { titel: 'Regulatortyper', formler: ['rg-P', 'rg-Xp', 'rg-PI', 'rg-Dled', 'rg-ess'], begreber: ['regsloejfe', 'pv-sp', 'udgangssignal', 'direkte-invers', 'onoff', 'trestilling', 'p-reg', 'xp', 'offset', 'i-led', 'd-led', 'pid', 'windup'] },
+      { titel: 'Indstilling af regulatorer', formler: ['rg-zn', 'rg-znTi', 'rg-znPID', 'rg-zntrin', 'rg-zntrinTi', 'rg-simc', 'rg-simcTi', 'rg-lambda', 'rg-overshoot', 'rg-dekay'], begreber: ['ziegler', 'heilmann', 'indsvingning'] },
+      { titel: 'Kaskade, feedforward og andre reguleringsformer', begreber: ['kaskade', 'forholdsreg', 'feedforward', 'dosispause'] },
+      {
+        titel: 'Ventiler og andre handleorganer',
+        formler: ['rg-kvs', 'rg-autoritet', 'rg-ligepct'],
+        begreber: ['handleorgan', 'regventil', 'ventilkar', 'kv'],
+        links: [komponent('reguleringsventil', 'Reguleringsventil'), komponent('aktuator', 'Aktuator')],
+      },
+      { titel: 'P&I-diagrammer og blokdiagrammer', begreber: ['pid-diagram', 'instrumentbet', 'blokdiagram'] },
+    ],
+  },
+];
+
+export const fag: Fag[] = [
+  ...tm.map((f) => ({ ...f, modul: 'TM' as const })),
+  ...el.map((f) => ({ ...f, modul: 'El' as const })),
+  ...aut.map((f) => ({ ...f, modul: 'Aut' as const })),
+];
 
 /**
  * Link til et fag ud fra dets navn. Modeller, komponenter og noter skriver faget med samme navn som her,

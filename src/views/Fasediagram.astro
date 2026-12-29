@@ -1,0 +1,264 @@
+---
+// Fasediagram (/fasediagram/ og /en/sequence-chart/): man skriver faserne, og siden tegner diagrammet, kører sekvensen
+// og viser den som ladder. Alt sker i browseren. Motoren ligger i src/lib/fasediagram/, og farverne står i site.css
+// under "Fasediagram". Metoden er den, faget bruger; tekster, tegninger og eksempler er mine egne.
+import Base from '../layouts/Base.astro';
+import AppFold from '../components/AppFold.astro';
+import { APP } from '../data/app';
+import { data } from '../i18n/data';
+import { sti, type Sprog } from '../i18n/sprog';
+import { eksempler, tomt } from '../lib/fasediagram/eksempler';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const EKS = eksempler(en);
+
+const T = en
+  ? {
+      titel: 'Sequence chart',
+      beskrivelse: 'Draw a sequence chart by writing the phases, run it step by step and get the ladder program for the PLC.',
+      fag: 'Process analysis and automation',
+      lead: 'Write the phases, and the chart is drawn for you. Press Run to see the sequence work. You get the ladder program as well.',
+      eksempler: 'Examples', tomt: 'Empty chart', navn: 'Name', faser: 'Phases', nyFase: 'Add phase', fortryd: 'Undo', alle: 'From all phases', nyAlle: 'Add stop from all phases',
+      fart: 'Speed', trin: 'One scan', forfra: 'Restart', ind: 'Inputs', ud: 'Outputs', diagram: 'The sequence chart',
+      billede: 'Copy as picture', link: 'Copy link', tid: 'Timing diagram', tidTekst: 'What has been on, over time. Press Run and use the inputs.',
+      ladder: 'Ladder', ladderTekst: 'The program runs from the top down, again and again. Green is on. What you see running above is exactly this program.',
+      sikker: 'Work out the conditions first', sikkerTekst: 'Then every phase lasts at least one scan. Turn it on if a phase is skipped.',
+      io: 'I/O list', ioTekst: 'NC is a normally closed contact: the signal is on until you press. The contact in the ladder is then inverted.', ioKopi: 'Copy table',
+      plc: 'To the PLC', form: 'Language', hent: 'Download file', st: 'Copy structured text', stVis: 'See the program as structured text',
+    }
+  : {
+      titel: 'Fasediagram',
+      beskrivelse: 'Tegn et fasediagram ved at skrive faserne, kør sekvensen trin for trin, og få ladderprogrammet til PLC\'en.',
+      fag: 'Procesanalyse og automation',
+      lead: 'Skriv faserne, så bliver diagrammet tegnet. Tryk Kør, og se sekvensen virke. Du får også ladderprogrammet.',
+      eksempler: 'Eksempler', tomt: 'Tomt diagram', navn: 'Navn', faser: 'Faser', nyFase: 'Ny fase', fortryd: 'Fortryd', alle: 'Fra alle faser', nyAlle: 'Nyt stop fra alle faser',
+      fart: 'Fart', trin: 'Ét gennemløb', forfra: 'Forfra', ind: 'Indgange', ud: 'Udgange', diagram: 'Fasediagrammet',
+      billede: 'Kopiér som billede', link: 'Kopiér link', tid: 'Tidsdiagram', tidTekst: 'Det, der har været tændt, over tid. Tryk Kør, og brug indgangene.',
+      ladder: 'Ladder', ladderTekst: 'Programmet kører ovenfra og ned, igen og igen. Grønt er tændt. Det, du ser køre ovenfor, er præcis det her program.',
+      sikker: 'Regn betingelserne ud først', sikkerTekst: 'Så varer hver fase mindst ét gennemløb. Slå det til, hvis en fase bliver sprunget over.',
+      io: 'I/O-liste', ioTekst: 'NC er en brydekontakt: Signalet er til, indtil man trykker. Så bliver kontakten i ladderen vendt om.', ioKopi: 'Kopiér tabel',
+      plc: "Til PLC'en", form: 'Sprog', hent: 'Hent fil', st: 'Kopiér struktureret tekst', stVis: 'Se programmet som struktureret tekst',
+    };
+
+// Tekster, som scriptet skriver ind på siden
+const scriptTekster = en
+  ? {
+      naar: 'when', naarEks: 'e.g. LH · /LL', til: 'then', tilLabel: 'Phase it goes to', medLabel: 'Phase that must also be active', naeste: 'next phase', vaelg: 'choose a phase',
+      ogSamtidig: 'and at the same time', naarOgsaa: 'when this is also active:', fjernSamtidig: 'Remove from here', fjernVent: 'Do not wait', samtidig: '+ parallel phase', vent: '+ wait for another phase', fjernVej: 'Remove', flere: 'More options',
+      navnLabel: 'Name of the phase', op: 'Move up', ned: 'Move down', slet: 'Delete phase', taendt: 'on', udEks: 'e.g. Pump, T1 = 10 s, C1 + 1', udEksInit: 'e.g. C1 = 0', nyVej: '+ another way on', nyFoersteVej: '+ way on', nyEfter: '+ phase below', fase: 'Phase',
+      enFejl: '1 thing must be fixed', fejl: '# things must be fixed', enAdvarsel: '1 thing to check', advarsler: '# things to check', ingenFejl: 'No errors found',
+      koer: 'Run', pause: 'Pause', retFoerst: 'Fix the errors in the phases first.', sprang: '# was skipped: its condition was already met.', trykKoer: 'Press Run or an input.', ingenInd: 'No inputs yet', ingenUd: 'No outputs yet',
+      indgange: 'Inputs', faser: 'Phases', udgange: 'Outputs', ioNavn: 'Name', ioType: 'Type', ioKontakt: 'Contact', ioAdresse: 'Address', ioTekst: 'Description',
+      hentet: 'The file has been saved.', kopieret: 'Copied.', ikkeKopieret: 'Could not be copied in this browser.', billedeKopieret: 'Copied. Paste it into your report.', billedeHentet: 'This browser cannot copy pictures, so it was saved as a file.',
+    }
+  : {
+      naar: 'når', naarEks: 'fx LH · /LL', til: 'så', tilLabel: 'Fasen, den går til', medLabel: 'Fase, der også skal være aktiv', naeste: 'næste fase', vaelg: 'vælg en fase',
+      ogSamtidig: 'og samtidig', naarOgsaa: 'når den her også er aktiv:', fjernSamtidig: 'Fjern igen', fjernVent: 'Vent ikke', samtidig: '+ samtidig fase', vent: '+ vent på en anden fase', fjernVej: 'Fjern', flere: 'Flere valg',
+      navnLabel: 'Fasens navn', op: 'Flyt op', ned: 'Flyt ned', slet: 'Slet fasen', taendt: 'tændt', udEks: 'fx Pumpe, T1 = 10 s, C1 + 1', udEksInit: 'fx C1 = 0', nyVej: '+ en vej mere', nyFoersteVej: '+ vej videre', nyEfter: '+ fase herunder', fase: 'Fase',
+      enFejl: '1 ting skal rettes', fejl: '# ting skal rettes', enAdvarsel: '1 ting at se på', advarsler: '# ting at se på', ingenFejl: 'Ingen fejl fundet',
+      koer: 'Kør', pause: 'Pause', retFoerst: 'Ret først fejlene i faserne.', sprang: '# blev sprunget over: Betingelsen var allerede opfyldt.', trykKoer: 'Tryk Kør eller på en indgang.', ingenInd: 'Ingen indgange endnu', ingenUd: 'Ingen udgange endnu',
+      indgange: 'Indgange', faser: 'Faser', udgange: 'Udgange', ioNavn: 'Navn', ioType: 'Type', ioKontakt: 'Kontakt', ioAdresse: 'Adresse', ioTekst: 'Forklaring',
+      hentet: 'Filen er gemt.', kopieret: 'Kopieret.', ikkeKopieret: 'Browseren kunne ikke kopiere det.', billedeKopieret: 'Kopieret. Sæt det ind i din rapport.', billedeHentet: 'Browseren kan ikke kopiere billeder, så det er gemt som fil.',
+    };
+---
+<Base title={T.titel} description={T.beskrivelse} andet={sti(en ? 'da' : 'en', 'fasediagram')} topTitel={T.titel}>
+  {!APP && <p class="label"><a href={d.fagHref('Procesanalyse og automation')}>{T.fag}</a></p>}
+  <h1>{T.titel}</h1>
+  {!APP && <p class="lead">{T.lead}</p>}
+
+  <section class="fasediagram" data-en={en ? '1' : '0'} data-tekster={JSON.stringify(scriptTekster)} data-eksempler={JSON.stringify(EKS)} data-tomt={JSON.stringify(tomt(en))}>
+    <div class="vd-genveje">
+      <span class="meta">{T.eksempler}</span>
+      {EKS.map((e, i) => <button type="button" class="sb-lille-knap" data-eksempel={i}>{e.titel}</button>)}
+      <button type="button" class="sb-lille-knap" data-tomt-knap>{T.tomt}</button>
+    </div>
+
+    <div class="fd-gitter">
+      <div class="fd-skriv">
+        <div class="fd-top">
+          <label>{T.navn} <input data-navn maxlength="80" /></label>
+          <button type="button" class="sb-lille-knap" data-fortryd disabled>{T.fortryd}</button>
+        </div>
+        <p class="fd-status" data-status role="status"></p>
+        <ol data-kort aria-label={T.faser}></ol>
+        <button type="button" class="knap" data-goer="nyFase">{T.nyFase}</button>
+        <h2 class="label">{T.alle}</h2>
+        <div data-alle></div>
+        <button type="button" class="sb-lille-knap" data-goer="nyAlle">{T.nyAlle}</button>
+      </div>
+
+      <div class="fd-vis">
+        <div class="fd-styr">
+          <button type="button" class="knap fd-koer" data-koer>{scriptTekster.koer}</button>
+          <button type="button" class="knap" data-trin>{T.trin}</button>
+          <button type="button" class="knap" data-forfra>{T.forfra}</button>
+          <label>{T.fart} <select data-fart><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option></select></label>
+          <span class="fd-ur" data-tid>0 s</span>
+        </div>
+        <div class="fd-signaler"><span class="fd-gruppe">{T.ind}</span><div data-indgange></div></div>
+        <div class="fd-signaler"><span class="fd-gruppe">{T.ud}</span><div data-udgange></div></div>
+        <p class="fd-besked-koer" data-besked-koer role="status"></p>
+        <div class="fd-rul"><svg class="fd-svg" data-diagram viewBox="0 0 300 200" role="img" aria-label={T.diagram}><g data-tegning></g></svg></div>
+        <div class="fd-knapper">
+          <button type="button" class="sb-lille-knap" data-kopier-billede>{T.billede}</button><span class="meta" data-sig="billede" aria-live="polite"></span>
+          <button type="button" class="sb-lille-knap" data-kopier-link hidden={APP}>{T.link}</button><span class="meta" data-sig="link" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+
+    <h2>{T.tid}</h2>
+    <p class="meta">{T.tidTekst}</p>
+    <div class="fd-tidsramme"><svg class="fd-tidssvg" data-tidsdiagram role="img" aria-label={T.tid}></svg></div>
+
+    <h2>{T.ladder}</h2>
+    <p class="meta">{T.ladderTekst}</p>
+    <label class="fd-sikker"><input type="checkbox" data-sikker /> <span>{T.sikker}<small>{T.sikkerTekst}</small></span></label>
+    <div class="fd-ladder" data-ladder></div>
+
+    <h2>{T.io}</h2>
+    <p class="meta">{T.ioTekst}</p>
+    <div class="fd-iotabel" data-io-liste></div>
+    <div class="fd-knapper"><button type="button" class="sb-lille-knap" data-kopier-io>{T.ioKopi}</button><span class="meta" data-sig="io" aria-live="polite"></span></div>
+
+    <h2>{T.plc}</h2>
+    {en ? (
+      <p>
+        The file is PLCopen XML, an exchange format for PLC programs. In Automation Builder, open your project, select the
+        application and choose <b>Project → Import PLCopenXML</b>. Choose ladder or structured text here first.
+        <span class="meta">The file follows the official schema and gives the same result in another PLC engine, but it has
+        not been tried in Automation Builder yet. If the import does not work, you can paste the structured text.</span>
+      </p>
+    ) : (
+      <p>
+        Filen er PLCopen XML, et fælles format for PLC-programmer. Åbn dit projekt i Automation Builder, markér
+        Application, og vælg <b>Project → Import PLCopenXML</b>. Vælg først ladder eller struktureret tekst her.
+        <span class="meta">Filen følger det officielle skema og giver det samme resultat i en anden PLC-motor, men den er
+        ikke prøvet i Automation Builder endnu. Driller importen, kan du sætte den strukturerede tekst ind.</span>
+      </p>
+    )}
+    <div class="fd-knapper" hidden={APP}>
+      <label>{T.form} <select data-form><option value="LD">Ladder (LD)</option><option value="ST">{en ? 'Structured text (ST)' : 'Struktureret tekst (ST)'}</option></select></label>
+      <button type="button" class="knap" data-hent>{T.hent}</button><span class="meta" data-sig="fil" aria-live="polite"></span>
+    </div>
+    <details class="fd-st"><summary>{T.stVis}</summary>
+      <div class="fd-knapper"><button type="button" class="sb-lille-knap" data-kopier-st>{T.st}</button><span class="meta" data-sig="st" aria-live="polite"></span></div>
+      <pre data-st></pre>
+    </details>
+  </section>
+
+  {en ? (
+    <>
+      <AppFold titel="How to write it">
+      <p><b>On</b> is what is on in the phase, separated by commas. Only write what is on: everything else is off by itself.</p>
+      <table>
+        <tbody>
+          <tr><td><code>Pump, Valve 1</code></td><td>Two outputs are on</td></tr>
+          <tr><td><code>T1 = 10 s</code></td><td>The timer T1 runs for 10 seconds while the phase lasts</td></tr>
+          <tr><td><code>C1 + 1</code></td><td>The counter C1 goes up by one when the phase begins</td></tr>
+          <tr><td><code>C1 = 0</code></td><td>The counter is reset</td></tr>
+        </tbody>
+      </table>
+      <p><b>When</b> is the condition for going on.</p>
+      <table>
+        <tbody>
+          <tr><td><code>LH · /LL</code></td><td>LH is on, and LL is off. You can also write AND, NOT, <code>*</code>, a comma, or <code>LH=1, LL=0</code></td></tr>
+          <tr><td><code>Ack + Reset</code></td><td>One of them is on. You can also write OR</td></tr>
+          <tr><td><code>10 s</code></td><td>The phase has lasted 10 seconds</td></tr>
+          <tr><td><code>T1</code></td><td>The timer T1 has elapsed</td></tr>
+          <tr><td><code>Temp &gt;= 60</code>, <code>LT1 &gt; LT2</code></td><td>A measured value against a number or another measured value</td></tr>
+          <tr><td><code>C1 = 3</code></td><td>The counter has reached 3</td></tr>
+          <tr><td><code>↑Start</code></td><td>Start has just turned on. Then it does not matter if the button is held down</td></tr>
+        </tbody>
+      </table>
+      </AppFold>
+      <AppFold titel="From chart to ladder">
+      <ol>
+        <li>Each phase gets a bit. At start-up, an R_TRIG sets the first one.</li>
+        <li>Each way on becomes one network: the phase and the condition set the next phase (S) and reset the old one (R).</li>
+        <li>What applies from all phases comes after, so that it wins.</li>
+        <li>Then timers and counters, and the outputs last. Each output appears only once, with all its phases in parallel.</li>
+      </ol>
+      <p>
+        An emergency stop does not belong in the program. It must cut the outputs with a relay, also when the PLC fails. The
+        program may only use the signal to know that it has happened.
+      </p>
+      </AppFold>
+      <AppFold titel="Not the same as a timing diagram">
+      <p>
+        In a <a href={d.begrebHref('fasediagram')}>sequence chart</a> you see the phases and what it takes to get on. In
+        a <a href={d.begrebHref('sekvensdiagram')}>timing diagram</a> you see each signal as a line over time. The page
+        shows both: you draw the first, and the second appears when you run it.
+      </p>
+      </AppFold>
+      <AppFold titel="What it cannot do">
+      <ul>
+        <li>It does not replace Automation Builder. You still need that for the hardware, the operator panel and the real PLC.</li>
+        <li>Outputs are on or off. Analogue outputs and PID control are not included.</li>
+        <li>A measured value is a number in its real unit, e.g. °C. <a href={d.formelHref('ek-420')}>Scaling from 4–20 mA</a> you do yourself in the PLC.</li>
+        <li>It finds typical errors, not all of them. Always test the program on the plant before trusting it.</li>
+      </ul>
+      </AppFold>
+    </>
+  ) : (
+    <>
+      <AppFold titel="Sådan skriver du">
+      <p><b>Tændt</b> er det, der er tændt i fasen, med komma imellem. Skriv kun det, der er tændt: Alt andet er slukket af sig selv.</p>
+      <table>
+        <tbody>
+          <tr><td><code>Pumpe, Ventil 1</code></td><td>To udgange er tændt</td></tr>
+          <tr><td><code>T1 = 10 s</code></td><td>Timeren T1 løber i 10 sekunder, så længe fasen varer</td></tr>
+          <tr><td><code>C1 + 1</code></td><td>Tælleren C1 tæller én op, når fasen begynder</td></tr>
+          <tr><td><code>C1 = 0</code></td><td>Tælleren bliver nulstillet</td></tr>
+        </tbody>
+      </table>
+      <p><b>Når</b> er betingelsen for at gå videre.</p>
+      <table>
+        <tbody>
+          <tr><td><code>LH · /LL</code></td><td>LH er til, og LL er fra. Du kan også skrive OG, IKKE, <code>*</code>, et komma eller <code>LH=1, LL=0</code></td></tr>
+          <tr><td><code>Kvit + Reset</code></td><td>En af dem er til. Du kan også skrive ELLER</td></tr>
+          <tr><td><code>10 s</code></td><td>Fasen har varet i 10 sekunder</td></tr>
+          <tr><td><code>T1</code></td><td>Timeren T1 er løbet ud</td></tr>
+          <tr><td><code>Temp &gt;= 60</code>, <code>LT1 &gt; LT2</code></td><td>En måling mod et tal eller en anden måling</td></tr>
+          <tr><td><code>C1 = 3</code></td><td>Tælleren er nået til 3</td></tr>
+          <tr><td><code>↑Start</code></td><td>Start er lige gået til. Så gør det ikke noget, at knappen bliver holdt nede</td></tr>
+        </tbody>
+      </table>
+      </AppFold>
+      <AppFold titel="Fra diagram til ladder">
+      <ol>
+        <li>Hver fase får en bit. Ved opstart sætter en R_TRIG den første.</li>
+        <li>Hver vej videre bliver til ét netværk: Fasen og betingelsen sætter den næste fase (S) og nulstiller den gamle (R).</li>
+        <li>Det, der gælder fra alle faser, kommer bagefter, så det vinder.</li>
+        <li>Så kommer timere og tællere og til sidst udgangene. Hver udgang står kun ét sted med alle sine faser parallelt.</li>
+      </ol>
+      <p>
+        Et nødstop hører ikke til i programmet. Det skal afbryde udgangene med et relæ, også når PLC'en fejler. Programmet må
+        kun bruge signalet til at vide, at det er sket.
+      </p>
+      </AppFold>
+      <AppFold titel="Ikke det samme som et sekvensdiagram">
+      <p>
+        I et <a href={d.begrebHref('fasediagram')}>fasediagram</a> ser du faserne, og hvad der skal til for at komme videre.
+        I et <a href={d.begrebHref('sekvensdiagram')}>sekvensdiagram</a> ser du hvert signal som en linje over tid. Siden
+        viser begge dele: Du tegner det første, og det andet kommer frem som tidsdiagrammet, når du kører det.
+      </p>
+      </AppFold>
+      <AppFold titel="Det kan den ikke">
+      <ul>
+        <li>Den erstatter ikke Automation Builder. Det skal du stadig bruge til hardwaren, betjeningspanelet og den rigtige PLC.</li>
+        <li>Udgange er enten til eller fra. Analoge udgange og PID-regulering er ikke med.</li>
+        <li>En måling er et tal i den rigtige enhed, fx °C. <a href={d.formelHref('ek-420')}>Skaleringen fra 4–20 mA</a> laver du selv i PLC'en.</li>
+        <li>Den finder typiske fejl, ikke alle. Afprøv altid programmet på anlægget, før du stoler på det.</li>
+      </ul>
+      </AppFold>
+    </>
+  )}
+</Base>
+
+<script>
+  import { startSide } from '../lib/fasediagram/side';
+  for (const rod of document.querySelectorAll<HTMLElement>('.fasediagram')) startSide(rod);
+</script>
