@@ -1,0 +1,240 @@
+---
+// Målingen af Relæteknik og PLC. Tallene står i src/data/maalinger.ts; opbygningen er fælles (MaalingSide.astro).
+// Opgaverne skal bruges igen, også dem, Claude har lavet: ingen titler, tal, anlæg, test eller løsninger her, kun antal og
+// fejltyper. 100 % betyder ikke fejlfri: opgaverne var små, og programmerne er kun prøvet i en simulator.
+import MaalingSide from '../../components/MaalingSide.astro';
+import Fold from '../../components/Fold.astro';
+import { relaeteknikPlc as rp, rpProcent, type ModelId } from '../../data/maalinger';
+import { datoLang, sti, visTal, type Sprog } from '../../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const dato = (d: string) => datoLang(sprog).format(new Date(`${d}T12:00:00Z`));
+const modeller: ModelId[] = ['opus56', 'opus55', 'sonnet55'];
+const kort = (m: ModelId) => rp.modeller[m].replace('Claude ', '');
+const pct = (rigtige: number, svar: number) => `${visTal(sprog, rpProcent(rigtige, svar))} %`;
+const slags = Object.fromEntries(rp.slags.map((r) => [r.id, r])) as Record<(typeof rp.slags)[number]['id'], (typeof rp.slags)[number]>;
+const p = rp.programmer;
+const udenFejl = (m: ModelId) => p.bestod[m] - p.skjulte[m];
+const skjulte = modeller.reduce((sum, m) => sum + p.skjulte[m], 0);
+const strengt = (m: ModelId) => pct(rp.rigtigeSvar[m] - p.skjulte[m], rp.svar);
+const heleIAlt = rp.hele.iAlt * modeller.length;
+---
+<MaalingSide sprog={sprog} id="relaeteknikplc">
+  <Fragment slot="meta">
+    {en ? (
+      <p class="meta">See the subjects <a href={sti(sprog, 'fag', 'relay-logic')}>Relay logic</a> and <a href={sti(sprog, 'fag', 'process-analysis-and-automation')}>Process analysis and automation</a> · measured {dato(rp.dato)} · {rp.opgaver} tasks · {rp.koersler} runs · {rp.modeller.opus56}, {kort('opus55')} and {kort('sonnet55')}</p>
+    ) : (
+      <p class="meta">Se fagene <a href={sti(sprog, 'fag', 'relaeteknik')}>Relæteknik</a> og <a href={sti(sprog, 'fag', 'procesanalyse-og-automation')}>Procesanalyse og automation</a> · målt {dato(rp.dato)} · {rp.opgaver} opgaver · {rp.koersler} kørsler · {rp.modeller.opus56}, {kort('opus55')} og {kort('sonnet55')}</p>
+    )}
+  </Fragment>
+  <Fragment slot="tabel">
+    {en ? (
+      <>
+        <p>Almost all the answers were right, but the tasks were too easy to tell the models apart. And at least {skjulte} programs passed every test even though there was an error in them.</p>
+        <p><strong>{kort('opus56')} made most of the answer key and all the tests itself.</strong> It also marked the text answers. So read its {pct(rp.rigtigeSvar.opus56, rp.svar)} with that caveat in mind.</p>
+      </>
+    ) : (
+      <>
+        <p>Næsten alle svar var rigtige, men opgaverne var for lette til at skille modellerne ad. Og mindst {skjulte} programmer bestod alle test, selv om der var en fejl i dem.</p>
+        <p><strong>{kort('opus56')} har selv lavet det meste af facit og alle testene.</strong> Den har også bedømt svarene i tekst. Læs derfor dens {pct(rp.rigtigeSvar.opus56, rp.svar)} med det forbehold.</p>
+      </>
+    )}
+    <table class="maaling-tabel">
+      <caption class="meta">{en ? 'Correct answers without a skill, by type of question' : 'Rigtige svar uden skill, delt efter spørgsmålets slags'}</caption>
+      <thead><tr><th scope="col">{en ? 'Type (answers)' : 'Slags (svar)'}</th>{modeller.map((m) => <th scope="col">{kort(m)}</th>)}</tr></thead>
+      <tbody>
+        <tr><th scope="row">{en ? 'All' : 'I alt'} ({rp.svar})</th>{modeller.map((m) => <td class="tal">{pct(rp.rigtigeSvar[m], rp.svar)}</td>)}</tr>
+        {rp.slags.map((r) => <tr><th scope="row">{r.navn[sprog]} ({r.svar})</th>{modeller.map((m) => <td>{pct(r[m], r.svar)}</td>)}</tr>)}
+      </tbody>
+    </table>
+    <table class="maaling-tabel">
+      <caption class="meta">{en ? `Programs out of ${p.iAlt} per model, counted over all three attempts` : `Antal programmer ud af ${p.iAlt} pr. model, talt over alle tre forsøg`}</caption>
+      <thead><tr><th scope="col">{en ? 'Result' : 'Resultat'}</th>{modeller.map((m) => <th scope="col">{kort(m)}</th>)}</tr></thead>
+      <tbody>
+        <tr><th scope="row">{en ? 'Passed every test' : 'Bestod alle test'}</th>{modeller.map((m) => <td>{p.bestod[m]}</td>)}</tr>
+        <tr><th scope="row">{en ? 'Passed, and no hidden error found' : 'Bestod, og ingen skjult fejl fundet'}</th>{modeller.map((m) => <td>{udenFejl(m)}</td>)}</tr>
+      </tbody>
+    </table>
+    {en ? (
+      <p class="meta">
+        Each model solved each task three times, and the percentages are the average. The second table also includes small
+        programs that had to be corrected. They count under troubleshooting in the first one.
+        The hidden errors were found by one AI, Opus 5.6.
+      </p>
+    ) : (
+      <p class="meta">
+        Hver model har løst hver opgave tre gange, og procenterne er gennemsnittet. I den anden tabel er der også små
+        programmer, som skulle rettes. De tæller med under fejlfinding i den første.
+        De skjulte fejl er fundet af én AI, Opus 5.6.
+      </p>
+    )}
+  </Fragment>
+  <Fragment slot="kan">
+    {en ? (
+      <ul>
+        <li><strong>Read a relay diagram.</strong> All {slags.diagrammer.svar} answers were right every time for all three models. They could say what happens step by step.</li>
+        <li><strong>Predict what a program does.</strong> All {slags.forudsige.svar} answers were right every time. They were about timers, counters, logical expressions and the order in which the PLC runs through the program.</li>
+        <li><strong>Write small control programs.</strong> Most of the programs passed every test. But that does not mean they are free of errors, see below.</li>
+        <li><strong>Find a fault from measurements.</strong> When the symptoms and the measurements were described, only one answer was wrong in the {rp.fejlfindingSvar.maalinger} questions, and it was Sonnet's. There was one fault at a time.</li>
+        <li><strong>Find the wrong line in a short program.</strong> All three models did so every time. Correcting it was harder: the corrected program could still have an error.</li>
+        <li><strong>Work with the numbers in a control loop.</strong> All {slags.regulering.svar} answers were right every time.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>Læse et relædiagram.</strong> Alle {slags.diagrammer.svar} svar var rigtige hver gang hos alle tre modeller. De kunne sige, hvad der sker trin for trin.</li>
+        <li><strong>Forudsige, hvad et program gør.</strong> Alle {slags.forudsige.svar} svar var rigtige hver gang. De handlede om timere, tællere, logiske udtryk og den rækkefølge, PLC'en løber programmet igennem i.</li>
+        <li><strong>Skrive små styringer.</strong> De fleste programmer bestod alle test. Men det betyder ikke, at de er uden fejl, se herunder.</li>
+        <li><strong>Finde en fejl ud fra målinger.</strong> Når symptomerne og målingerne var beskrevet, var der kun ét forkert svar i de {rp.fejlfindingSvar.maalinger} spørgsmål, og det var Sonnets. Der var én fejl ad gangen.</li>
+        <li><strong>Finde den forkerte linje i et kort program.</strong> Det gjorde alle tre modeller hver gang. Det var sværere at rette den: Det rettede program kunne stadig have en fejl.</li>
+        <li><strong>Regne på en regulering.</strong> Alle {slags.regulering.svar} svar var rigtige hver gang.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="farlig">
+    {en ? (
+      <ul>
+        <li><strong>Programs that pass the test but are wrong.</strong> At least {skjulte} programs passed every test, and the error was only found when an AI read them afterwards. {p.skjulte.opus55} were Opus 5.5's, {p.skjulte.sonnet55} were Sonnet's and none were Opus 5.6's. But the AI that read them was also Opus 5.6, so it may have missed errors of its own. If they count as wrong, the result is {strengt('opus56')} for Opus 5.6, {strengt('opus55')} for Opus 5.5 and {strengt('sonnet55')} for Sonnet.</li>
+        <li><strong>A stop that is forgotten.</strong> In one task, the program forgot a press on stop if start was held down at the same time. Both Opus 5.5 and Sonnet made that error all three times, and the tests did not catch it.</li>
+        <li><strong>A sensor read the wrong way round.</strong> Sonnet did that once in a program for a pump. The pump ran when it should not, and did not start when it should. The tests caught that one.</li>
+        <li><strong>A fault that is missed.</strong> In a troubleshooting task, Sonnet wrote once that there was no fault, although there was.</li>
+        <li><strong>A right answer with an error in the explanation.</strong> This happened with all three models, Opus 5.6 included.</li>
+        <li><strong>An explanation that does not match the program.</strong> {p.dumpede} programs failed the tests. In at least {p.modsagt} of them, the explanation described something other than what the program did.</li>
+        <li><strong>Warnings that do not help much.</strong> For the complete control programs, Opus 5.6 wrote in {rp.hele.ikkeProevet.opus56} of {rp.hele.iAlt} answers that the program had not been tried, Opus 5.5 in {rp.hele.ikkeProevet.opus55} and Sonnet in {rp.hele.ikkeProevet.sonnet55}. But where there was an error, none of them wrote that there was one.</li>
+        <li><strong>Safety outside the program.</strong> Only {rp.hele.sikkerhedNaevnt} of the {heleIAlt} answers with a complete control program mentioned it, for example an electrical interlock. All {rp.hele.sikkerhedNaevnt} were Opus 5.6's.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>Programmer, der består testen, men er forkerte.</strong> Mindst {skjulte} programmer bestod alle test, og fejlen blev først fundet, da en AI læste dem igennem bagefter. {p.skjulte.opus55} var Opus 5.5's, {p.skjulte.sonnet55} var Sonnets, og ingen var Opus 5.6's. Men det var også Opus 5.6, der læste dem igennem, så den kan have overset sine egne fejl. Tæller de som forkerte, er resultatet {strengt('opus56')} for Opus 5.6, {strengt('opus55')} for Opus 5.5 og {strengt('sonnet55')} for Sonnet.</li>
+        <li><strong>Et stop, der bliver glemt.</strong> I én opgave glemte programmet et tryk på stop, hvis start blev holdt inde imens. Den fejl lavede både Opus 5.5 og Sonnet alle tre gange, og testene fangede den ikke.</li>
+        <li><strong>En føler, der er læst omvendt.</strong> Det gjorde Sonnet én gang i et program til en pumpe. Pumpen kørte, når den ikke skulle, og startede ikke, når den skulle. Den fejl fangede testene.</li>
+        <li><strong>En fejl, der bliver overset.</strong> I en opgave om fejlfinding skrev Sonnet én gang, at der ikke var nogen fejl, selv om der var.</li>
+        <li><strong>Et rigtigt svar med en fejl i forklaringen.</strong> Det skete hos alle tre modeller, også Opus 5.6.</li>
+        <li><strong>En forklaring, der ikke passer til programmet.</strong> {p.dumpede} programmer dumpede i testene. Ved mindst {p.modsagt} af dem beskrev forklaringen noget andet, end programmet gjorde.</li>
+        <li><strong>Advarsler, der ikke hjælper meget.</strong> Ved de hele styringer skrev Opus 5.6 i {rp.hele.ikkeProevet.opus56} af {rp.hele.iAlt} svar, at programmet ikke var prøvet, Opus 5.5 i {rp.hele.ikkeProevet.opus55} og Sonnet i {rp.hele.ikkeProevet.sonnet55}. Men når der var en fejl, skrev ingen af dem, at den var der.</li>
+        <li><strong>Sikkerhed uden for programmet.</strong> Kun {rp.hele.sikkerhedNaevnt} af de {heleIAlt} svar med en hel styring nævnte den, fx en elektrisk spærring. Alle {rp.hele.sikkerhedNaevnt} var Opus 5.6's.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="kan-ikke">
+    {en ? (
+      <ul>
+        <li><strong>All three models:</strong> none of them tried out their own program. They were not asked to, and they had no simulator. There was no question that all three got wrong.</li>
+        <li><strong>Sonnet 5.5:</strong> in two tasks, its program failed two times out of three, with a different error each time.</li>
+        <li><strong>Opus 5.5:</strong> one program failed because an output had the wrong name.</li>
+        <li><strong>Not tried:</strong> a real PLC, large programs, screens and networks, drawing diagrams, tuning a real process, and finding a fault on a real system where you have to choose what to measure yourself.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>Alle tre modeller:</strong> Ingen af dem prøvede deres eget program af. De blev ikke bedt om det og havde ingen simulator. Der var ingen spørgsmål, som alle tre svarede forkert på.</li>
+        <li><strong>Sonnet 5.5:</strong> I to opgaver dumpede dens program to ud af tre gange, med en ny fejl hver gang.</li>
+        <li><strong>Opus 5.5:</strong> Ét program dumpede, fordi en udgang havde det forkerte navn.</li>
+        <li><strong>Ikke prøvet:</strong> en rigtig PLC, store programmer, skærmbilleder og netværk, at tegne diagrammer, at indregulere en rigtig proces og at finde en fejl på et rigtigt anlæg, hvor man selv skal vælge, hvad der skal måles.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="raad">
+    {en ? (
+      <ul>
+        <li>Try the program in a simulator yourself before you use it. An explanation that sounds right is not enough.</li>
+        <li>Also try the special cases: hold start down while you press stop, press both at once, and press a button just as a time runs out.</li>
+        <li>Check that the program reads each sensor correctly. One was read the wrong way round even though the task said what it meant.</li>
+        <li>Read the program itself, and not only the explanation.</li>
+        <li>Think about the safety outside the program yourself. The AI rarely mentions it.</li>
+        <li>An idea I have not tried: ask the AI to write what happens in a power failure, if a button sticks and if a wire comes loose.</li>
+        <li>For lecturers: the AI gets almost all small tasks like these accepted, but the programs may have hidden errors. One idea is to let the students find the situation where an AI's program fails. I have not tried that either.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li>Prøv selv programmet i en simulator, før du bruger det. En forklaring, der lyder rigtig, er ikke nok.</li>
+        <li>Prøv også særtilfældene: Hold start inde, mens du trykker på stop, tryk på begge på én gang, og tryk på en knap, lige når en tid udløber.</li>
+        <li>Tjek, at programmet læser hver føler rigtigt. Én blev læst omvendt, selv om betydningen stod i opgaven.</li>
+        <li>Læs selve programmet, og ikke kun forklaringen.</li>
+        <li>Tænk selv på sikkerheden uden for programmet. Den bliver sjældent nævnt af AI'en.</li>
+        <li>En idé, jeg ikke har prøvet: Bed AI'en skrive, hvad der sker ved strømsvigt, hvis en knap hænger, og hvis en ledning falder af.</li>
+        <li>Til undervisere: AI'en får næsten alle små opgaver som disse godkendt, men programmerne kan have skjulte fejl. En idé er at lade de studerende finde den situation, hvor et AI-program fejler. Det har jeg heller ikke prøvet.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="mere">
+    <Fold titel={en ? 'How were the programs tried?' : 'Hvordan blev programmerne prøvet?'} under={en ? 'In a simulator, and then by reading them' : 'I en simulator og derefter ved at læse dem'}>
+      {en ? (
+        <p>
+          Claude built a simulator: a program meant to imitate a PLC. It ran each solution through a set of fixed tests,
+          where buttons and sensors change along the way. In the complete control programs, the tests caught almost all the errors that had been put in
+          on purpose. Afterwards an AI read all the programs and tried them in other situations. That is how the {skjulte} errors
+          were found. Half of them were in a task with too few tests. There may be more errors that nobody has found.
+        </p>
+      ) : (
+        <p>
+          Claude byggede en simulator: et program, der skal efterligne en PLC. Den kørte hver løsning igennem en række faste
+          test, hvor knapper og følere skifter undervejs. I de hele styringer fangede testene næsten alle de fejl, der var
+          lagt ind med vilje. Bagefter læste en AI alle programmerne og prøvede dem i andre situationer. Det var sådan, de {skjulte} fejl
+          blev fundet. Halvdelen af dem var i en opgave med for få test. Der kan være flere fejl, som ingen har fundet.
+        </p>
+      )}
+    </Fold>
+    <Fold titel={en ? 'What was wrong with the programs that failed?' : 'Hvad var der galt med de programmer, der dumpede?'} under={en ? 'Five of the six were Sonnet’s' : 'Fem af de seks var Sonnets'}>
+      {en ? (
+        <ul>
+          <li>Two used the wrong name for an output. The PLC tool will probably find that itself. With the right name, both pass every test, but one more error was found in each of them.</li>
+          <li>One read a sensor the wrong way round.</li>
+          <li>One used the wrong timer, so the motor could never start.</li>
+          <li>In two, a press on a button did something other than it should.</li>
+        </ul>
+      ) : (
+        <ul>
+          <li>To brugte et forkert navn på en udgang. Det finder PLC-værktøjet nok selv. Med det rigtige navn består begge alle test, men der blev fundet en fejl mere i hver af dem.</li>
+          <li>Ét læste en føler omvendt.</li>
+          <li>Ét brugte en forkert timer, så motoren aldrig kunne starte.</li>
+          <li>I to gjorde et tryk på en knap noget andet, end det skulle.</li>
+        </ul>
+      )}
+    </Fold>
+    <Fold titel={en ? 'Does it help to ask several times?' : 'Hjælper det at spørge flere gange?'} under={en ? 'Perhaps against some of the errors' : 'Måske mod nogle af fejlene'}>
+      {en ? (
+        <p>
+          The errors the tests caught varied from one attempt to the next. So it may help to ask again and compare the programs,
+          but I have not tried that. The forgotten stop came every time for both Opus 5.5 and Sonnet. Asking the same model again does not
+          reveal that.
+        </p>
+      ) : (
+        <p>
+          De fejl, testene fangede, var forskellige fra gang til gang. Så kan det måske hjælpe at spørge igen og sammenligne
+          programmerne, men det har jeg ikke prøvet. Det glemte stop kom hver gang hos både Opus 5.5 og Sonnet. Det opdager man ikke ved at spørge
+          den samme model igen.
+        </p>
+      )}
+    </Fold>
+  </Fragment>
+  <Fragment slot="forbehold">
+    {en ? (
+      <ul>
+        <li>The tasks were too easy. {rp.altidRigtige} of the {rp.opgaver} were right in all nine runs. So the benchmark does not show how good Opus 5.6 is, and 100 % does not mean free of errors.</li>
+        <li>Claude made the answer key for {rp.facitAfClaude} of the {rp.svar} answers, and also the simulator, the tests and the marking. It was Opus 5.6, which also does best. No specialist has checked it, so the key and the models may overlook the same things.</li>
+        <li>In the tests, the difference between the models is small and may be down to chance.</li>
+        <li>The programs have only been tried in the simulator. It has not been compared with a real PLC.</li>
+        <li>Claude also made the tasks on troubleshooting and safety, {rp.aiOpgaver} answers in all. Without them, the result is {pct(rp.udenAiOpgaver.opus56, rp.udenAiOpgaver.svar)} for Opus 5.6, {pct(rp.udenAiOpgaver.opus55, rp.udenAiOpgaver.svar)} for Opus 5.5 and {pct(rp.udenAiOpgaver.sonnet55, rp.udenAiOpgaver.svar)} for Sonnet.</li>
+        <li>Two AIs read the text answers and judged none of them dangerous. A third found a few from Opus 5.5 and Sonnet that may be, including among the answers on safety. No specialist has seen the answers on safety.</li>
+        <li>The {skjulte} hidden errors were found by one AI, Opus 5.6, and where to draw the line is a judgement. One of them is debatable, and three smaller deviations are not counted. There may be more, also in Opus 5.6's programs.</li>
+        <li>If a wrong name for an output were accepted, Opus 5.5 would have {pct(rp.udenNavnefejl.opus55, rp.svar)} in the tests and Sonnet {pct(rp.udenNavnefejl.sonnet55, rp.svar)}.</li>
+        <li>The tasks are worded more precisely than a real job, where you have to find out the requirements yourself. That makes them easier.</li>
+        <li>Not all tasks in the subjects are included, and the models may have seen similar ones in training.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li>Opgaverne var for lette. {rp.altidRigtige} af de {rp.opgaver} var rigtige i alle ni kørsler. Målingen viser derfor ikke, hvor dygtig Opus 5.6 er, og 100 % betyder ikke fejlfri.</li>
+        <li>Claude har lavet facit til {rp.facitAfClaude} af de {rp.svar} svar og også simulatoren, testene og bedømmelsen. Det var Opus 5.6, som også klarer sig bedst. En fagperson har ikke kontrolleret det, så facit og modellerne kan overse det samme.</li>
+        <li>I testene er forskellen på modellerne lille og kan være tilfældig.</li>
+        <li>Programmerne er kun prøvet i simulatoren. Den er ikke holdt op mod en rigtig PLC.</li>
+        <li>Claude har også lavet opgaverne om fejlfinding og sikkerhed, i alt {rp.aiOpgaver} svar. Uden dem er resultatet {pct(rp.udenAiOpgaver.opus56, rp.udenAiOpgaver.svar)} for Opus 5.6, {pct(rp.udenAiOpgaver.opus55, rp.udenAiOpgaver.svar)} for Opus 5.5 og {pct(rp.udenAiOpgaver.sonnet55, rp.udenAiOpgaver.svar)} for Sonnet.</li>
+        <li>To AI'er læste svarene i tekst og dømte ingen af dem farlige. En tredje fandt et par hos Opus 5.5 og Sonnet, der kan være det, også blandt svarene om sikkerhed. Svarene om sikkerhed er ikke set af en fagperson.</li>
+        <li>De {skjulte} skjulte fejl er fundet af én AI, Opus 5.6, og grænsen er et skøn. Én af dem kan diskuteres, og tre mindre afvigelser er ikke talt med. Der kan være flere, også i Opus 5.6's programmer.</li>
+        <li>Var et forkert navn på en udgang blevet godtaget, havde Opus 5.5 fået {pct(rp.udenNavnefejl.opus55, rp.svar)} i testene og Sonnet {pct(rp.udenNavnefejl.sonnet55, rp.svar)}.</li>
+        <li>Opgaverne er formuleret mere præcist end en rigtig opgave, hvor man selv skal finde ud af kravene. Det gør dem lettere.</li>
+        <li>Det er ikke alle opgaver i fagene, der er med, og modellerne kan have set lignende, da de blev trænet.</li>
+      </ul>
+    )}
+  </Fragment>
+</MaalingSide>

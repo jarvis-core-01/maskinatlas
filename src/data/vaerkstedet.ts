@@ -86,6 +86,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-29', titel: 'Målinger: Relæteknik og PLC, 36 opgaver, hvor programmerne blev prøvet i en simulator', href: '/maalinger/', en: { titel: 'Benchmarks: Relay logic and PLCs, 36 tasks with the programs tried in a simulator' } },
   { dato: '2026-12-29', titel: 'Målinger: Hydraulik og pneumatik, 19 opgaver med symboler, diagrammer og beregninger', href: '/maalinger/', en: { titel: 'Benchmarks: Hydraulics and pneumatics, 19 tasks with symbols, diagrams and calculations' } },
   { dato: '2026-12-28', titel: 'Målinger: Forbrændingsmotorer, 27 opgaver løst tre gange af hver model', href: '/maalinger/', en: { titel: 'Benchmarks: Internal combustion engines, 27 tasks solved three times by each model' } },
   { dato: '2026-12-28', titel: 'Målinger: Centrifugalpumper, 30 opgaver med kurverne vedlagt', href: '/maalinger/', en: { titel: 'Benchmarks: Centrifugal pumps, 30 tasks with the curves included' } },

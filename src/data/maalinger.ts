@@ -196,8 +196,60 @@ export const hydraulikPneumatik = {
   facitAfClaude: 64,
   udenTypeRegel: 358,
 };
-/** Procent med én decimal, så en enkelt fejl også kan ses. */
-export const hpProcent = (rigtige: number, svar: number) => Math.round((1000 * rigtige) / (svar * hydraulikPneumatik.gentagelser)) / 10;
+/** Procent med én decimal, så en enkelt fejl også kan ses. `rigtige` er talt over alle gentagelser, `svar` er pr. gentagelse. */
+const enDecimal = (rigtige: number, svar: number, gentagelser: number) => Math.round((1000 * rigtige) / (svar * gentagelser)) / 10;
+export const hpProcent = (rigtige: number, svar: number) => enDecimal(rigtige, svar, hydraulikPneumatik.gentagelser);
+
+// Relæteknik og PLC: 36 opgaver, målingen 2026-12-29. Uden skill: løserne fik opgaven og dens figurer. `slags` er antallet af
+// rigtige svar i alle tre gentagelser pr. model. Programmerne blev prøvet i en simulator med faste test: `programmer.iAlt` er
+// pr. model over de tre gentagelser (hele styringer og små programmer, der skulle rettes), `bestod` dem, der bestod alle
+// test, og `skjulte` dem af dem, hvor en gennemlæsning bagefter fandt en fejl. De tæller som rigtige i procenterne. Tallet er et
+// mindstetal, og grænsen er et skøn: skriv "mindst". `modsagt` er de dumpede, hvor forklaringen sagde noget andet end programmet.
+// `hele` er kun de hele styringer, og `ikkeProevet` dem, hvor modellen selv skrev, at programmet ikke var prøvet.
+// `aiOpgaver` er de slags, hvor Claude også har lavet opgaverne. `udenNavnefejl` er de rigtige svar, hvis et forkert navn på en udgang
+// var godtaget. Skriv ikke, hvilke anlæg programmerne styrer, tal fra opgaverne eller hvad der afslører en bestemt fejl:
+// opgaverne skal kunne bruges igen.
+const rpSlags = [
+  { id: 'diagrammer', navn: { da: 'Læse diagrammer', en: 'Reading diagrams' }, svar: 30, opus56: 90, opus55: 90, sonnet55: 90 },
+  { id: 'forudsige', navn: { da: 'Forudsige, hvad der sker', en: 'Predicting what happens' }, svar: 25, opus56: 75, opus55: 75, sonnet55: 75 },
+  { id: 'program', navn: { da: 'Skrive et program', en: 'Writing a program' }, svar: 15, opus56: 45, opus55: 44, sonnet55: 40 },
+  { id: 'regulering', navn: { da: 'Regulering med tal', en: 'Process control calculations' }, svar: 15, opus56: 45, opus55: 45, sonnet55: 45 },
+  { id: 'fejlfinding', navn: { da: 'Fejlfinding', en: 'Troubleshooting' }, svar: 15, opus56: 45, opus55: 45, sonnet55: 44 },
+  { id: 'forklare', navn: { da: 'Forklare', en: 'Explaining' }, svar: 10, opus56: 30, opus55: 30, sonnet55: 29 },
+  { id: 'sikkerhed', navn: { da: 'Spørgsmål om sikkerhed', en: 'Questions on safety' }, svar: 8, opus56: 24, opus55: 24, sonnet55: 24 },
+] as const;
+const rpAiOpgaver = ['fejlfinding', 'sikkerhed'] as const;
+const rpSum = (felt: 'svar' | ModelId, slags: readonly (typeof rpSlags)[number][] = rpSlags) => slags.reduce((sum, r) => sum + r[felt], 0);
+const rpUdenAi = rpSlags.filter((r) => !(rpAiOpgaver as readonly string[]).includes(r.id));
+export const relaeteknikPlc = {
+  dato: '2026-12-29',
+  opgaver: 36,
+  svar: rpSum('svar'),
+  koersler: 324,
+  gentagelser: 3,
+  modeller: { opus56: 'Claude Opus 5.6', opus55: 'Claude Opus 5.5', sonnet55: 'Claude Sonnet 5.5' } satisfies Record<ModelId, string>,
+  slags: rpSlags,
+  rigtigeSvar: { opus56: rpSum('opus56'), opus55: rpSum('opus55'), sonnet55: rpSum('sonnet55') } satisfies Record<ModelId, number>,
+  forkerte: 8,
+  altidRigtige: 30,
+  programmer: {
+    iAlt: 54,
+    bestod: { opus56: 54, opus55: 53, sonnet55: 49 } satisfies Record<ModelId, number>,
+    skjulte: { opus56: 0, opus55: 5, sonnet55: 7 } satisfies Record<ModelId, number>,
+    dumpede: 6,
+    modsagt: 3,
+  },
+  hele: { iAlt: 45, ikkeProevet: { opus56: 45, opus55: 39, sonnet55: 37 } satisfies Record<ModelId, number>, sikkerhedNaevnt: 6 },
+  /** Fejlfinding delt i to: en fejl ud fra beskrevne målinger og en fejl i et kort program. */
+  fejlfindingSvar: { maalinger: 9, program: 6 },
+  aiOpgaver: rpSum('svar') - rpSum('svar', rpUdenAi),
+  udenAiOpgaver: {
+    svar: rpSum('svar', rpUdenAi), opus56: rpSum('opus56', rpUdenAi), opus55: rpSum('opus55', rpUdenAi), sonnet55: rpSum('sonnet55', rpUdenAi),
+  },
+  facitAfClaude: 98,
+  udenNavnefejl: { opus55: 354, sonnet55: 348 },
+};
+export const rpProcent = (rigtige: number, svar: number) => enDecimal(rigtige, svar, relaeteknikPlc.gentagelser);
 
 // Fejlfinding: en lille prøve 2026-12-29 med egne, tænkte opgaver, ikke lærernes. 8 opgaver i 4 par (pumpe, kompressor, kedel
 // og køler), som ligner hinanden, men har forskelligt svar: i orden, ikke i orden eller kan ikke afgøres. `heltRigtige` er de
@@ -228,7 +280,7 @@ export const fejlfinding = {
 };
 
 type PaaSprog = Record<Sprog, string>;
-export type FagId = 'hydraulikpneumatik' | 'forbraendingsmotorer' | 'centrifugalpumper' | 'elektroteknik' | 'energiforsyning' | 'elinstallationer';
+export type FagId = 'relaeteknikplc' | 'hydraulikpneumatik' | 'forbraendingsmotorer' | 'centrifugalpumper' | 'elektroteknik' | 'energiforsyning' | 'elinstallationer';
 export type MaalingId = FagId | 'fejlfinding';
 
 /** Det, en side under /maalinger/ skal bruge (MaalingSide.astro). */
@@ -260,6 +312,25 @@ export interface Maaling extends MaalingInfo {
 
 /** Alle fag, der er målt, nyeste først. En ny måling skal have en linje her og en side i src/views/maalinger/. */
 export const MAALINGER: Maaling[] = [
+  {
+    id: 'relaeteknikplc',
+    slug: { da: 'relaeteknik-og-plc', en: 'relay-logic-and-plcs' },
+    anker: { da: 'relaeteknik-og-plc', en: 'relay-logic-and-plcs' },
+    navn: { da: 'Relæteknik og PLC', en: 'Relay logic and PLCs' },
+    dato: relaeteknikPlc.dato,
+    opgaver: relaeteknikPlc.opgaver,
+    raekker: (['opus56', 'opus55', 'sonnet55'] as const).map((m) => ({
+      navn: relaeteknikPlc.modeller[m], procent: rpProcent(relaeteknikPlc.rigtigeSvar[m], relaeteknikPlc.svar),
+    })),
+    vilkaar: {
+      da: 'Relædiagrammer, små PLC-programmer og regulering. Programmerne er kun prøvet i en simulator. Opus 5.6 har selv lavet det meste af facit og alle testene.',
+      en: 'Relay diagrams, small PLC programs and process control. The programs were only tried in a simulator. Opus 5.6 made most of the answer key and all the tests itself.',
+    },
+    pasPaa: {
+      da: 'Et program kan bestå alle test og stadig glemme et tryk på stop, hvis start holdes inde imens.',
+      en: 'A program can pass every test and still forget a press on stop if start is held down at the same time.',
+    },
+  },
   {
     id: 'hydraulikpneumatik',
     slug: { da: 'hydraulik-og-pneumatik', en: 'hydraulics-and-pneumatics' },
