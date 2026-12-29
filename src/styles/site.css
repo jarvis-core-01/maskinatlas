@@ -1181,6 +1181,11 @@ body.app.skriver { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .maaling-tabel caption { text-align: left; caption-side: top; margin-bottom: .3rem; }
 .maaling-tabel th[scope='row'] { color: var(--heading); font-size: .95rem; letter-spacing: 0; text-transform: none; }
 .maaling-tabel .tal { font: 800 1.5rem/1.1 var(--font-display); white-space: nowrap; font-variant-numeric: lining-nums; color: var(--heading); }
+/* På mobil skal alle kolonner kunne ses uden at rulle sidelæns */
+@media (max-width: 30rem) {
+  .maaling-tabel th, .maaling-tabel td { padding-inline: 0 .45rem; }
+  .maaling-tabel .tal { font-size: 1.15rem; }
+}
 .paa-siden { margin: 1.5rem 0; }
 /* Kan, farlig og kan ikke: hver sin farve i kanten og hvert sit tegn, så farven aldrig står alene */
 :root { --god: #0a7a22; --advar: #a35200; --daarlig: #b3282b; }

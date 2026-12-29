@@ -4,19 +4,19 @@
 // siden og har andre tal. Skriv ikke, hvorfor Sonnet fejler (det vides ikke), og ikke, at det "kun" gælder pumper.
 import MaalingSide from '../../components/MaalingSide.astro';
 import Fold from '../../components/Fold.astro';
-import { fejlfinding as ff, type Proevemodel } from '../../data/maalinger';
+import { fejlfinding as ff, type ModelId } from '../../data/maalinger';
 import { datoLang, sti, type Sprog } from '../../i18n/sprog';
 
 interface Props { sprog: Sprog }
 const { sprog } = Astro.props;
 const en = sprog === 'en';
 const dato = (d: string) => datoLang(sprog).format(new Date(`${d}T12:00:00Z`));
-const modeller: Proevemodel[] = ['opus56', 'opus55', 'sonnet55'];
-const kort = (m: Proevemodel) => ff.modeller[m].replace('Claude ', '');
+const modeller: ModelId[] = ['opus56', 'opus55', 'sonnet55'];
+const kort = (m: ModelId) => ff.modeller[m].replace('Claude ', '');
 const af = en ? 'of' : 'af';
 // De to pumpeopgaver lagt sammen: "i orden" uden grundlag pr. model.
 const pumper = ff.udenGrundlag.slice(0, 2);
-const pumpe = (m: Proevemodel) => pumper.reduce((sum, r) => sum + r[m], 0);
+const pumpe = (m: ModelId) => pumper.reduce((sum, r) => sum + r[m], 0);
 const pumpeKoersler = pumper.length * ff.gentagelser;
 const eksempel = [
   { navn: en ? 'Water through the impeller' : 'Vand gennem løbehjulet', rask: '100 m³/h', slidt: '100 m³/h' },

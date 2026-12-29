@@ -7,7 +7,7 @@
 // (src/data/skills.ts); ret begge steder samtidig.
 import Base from '../layouts/Base.astro';
 import MaalBarer from '../components/MaalBarer.astro';
-import { MAALINGER, centrifugalpumper as cp, elektroteknik as et, elInstallationer as el, energiforsyning as ef, fejlfinding as ff, forbraendingsmotorer as fm } from '../data/maalinger';
+import { MAALINGER, centrifugalpumper as cp, elektroteknik as et, elInstallationer as el, energiforsyning as ef, fejlfinding as ff, forbraendingsmotorer as fm, hpProcent, hydraulikPneumatik as hp } from '../data/maalinger';
 import Udvalgt from '../components/Udvalgt.astro';
 import { skillsFor } from '../data/skills';
 import { datoLang, sti, type Sprog } from '../i18n/sprog';
@@ -20,9 +20,12 @@ const stofdata = skillsFor(sprog).find((s) => s.id === 'thermal-fluids-calc');
 if (!stofdata) throw new Error('src/views/Maalinger.astro: skill\'en thermal-fluids-calc findes ikke i src/data/skills.ts');
 const stofSide = sti(sprog, 'skills', stofdata.slug);
 const fejlSide = sti(sprog, 'maalinger', en ? 'troubleshooting' : 'fejlfinding');
-// Spændet i de fire fag med næsten kun rigtige svar og i Elektriske installationer, til teksten på tværs af fagene.
+// Spændet i de fem fag med næsten kun rigtige svar og i Elektriske installationer, til teksten på tværs af fagene.
 const span = (tal: number[]) => `${Math.min(...tal)}–${Math.max(...tal)}`;
-const spanHoej = span([et, ef, cp, fm].flatMap((f) => [f.rigtige.opus.alle, f.rigtige.sonnet.alle]));
+const spanHoej = span([
+  ...[et, ef, cp, fm].flatMap((f) => [f.rigtige.opus.alle, f.rigtige.sonnet.alle]),
+  ...Object.values(hp.rigtigeSvar).map((r) => hpProcent(r, hp.svar)),
+]);
 const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.uden]);
 ---
 <Base
@@ -99,30 +102,30 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
       <>
         <li>
           <h3>It calculates well</h3>
-          <p>{spanHoej} % of the answers were right in Electrical engineering, Energy supply plants, Centrifugal pumps and Internal combustion engines. Without catalogues, curves and the school's calculation rules in Electrical installations, it was {spanEl} %. In Electrical engineering and Internal combustion engines, all the wrong answers came from misunderstanding the task, not from the arithmetic.</p>
+          <p>{spanHoej} % of the answers were right in Electrical engineering, Energy supply plants, Centrifugal pumps, Internal combustion engines and Hydraulics and pneumatics. Without catalogues, curves and the school's calculation rules in Electrical installations, it was {spanEl} %. In Electrical engineering and Internal combustion engines, all the wrong answers came from misunderstanding the task, not from the arithmetic. In Hydraulics and pneumatics, {hp.forkerteSymboler} of the {hp.forkerte} wrong answers were symbols.</p>
         </li>
         <li>
           <h3>It rarely warns you</h3>
-          <p>In Electrical engineering, Sonnet made errors in 8 runs, and not once did it write that it was unsure. In Energy supply plants, the models wrote in 13 of 42 attempts that they had looked up the steam data, although they had no steam tables. In Centrifugal pumps, both models said that the numbers were read off curves, but the largest error came without a warning two times out of three. It went better in Internal combustion engines, where the same error came every time: half of the time they mentioned that the task could be understood in another way. In the small trial in troubleshooting, Sonnet was 80–90 % certain when it was wrong.</p>
+          <p>In Electrical engineering, Sonnet made errors in 8 runs, and not once did it write that it was unsure. In Energy supply plants, the models wrote in 13 of 42 attempts that they had looked up the steam data, although they had no steam tables. In Centrifugal pumps, both models said that the numbers were read off curves, but the largest error came without a warning two times out of three. It went better in Internal combustion engines, where the same error came every time: half of the time they mentioned that the task could be understood in another way. In Hydraulics and pneumatics, there was a warning with {hp.advaret} of the {hp.forkerte} wrong answers. In the small trial in troubleshooting, Sonnet was 80–90 % certain when it was wrong.</p>
         </li>
         <li>
           <h3>Asking again is not enough</h3>
-          <p>In all four of those subjects, some questions went wrong in at least two of the three attempts. In one engine task, both models gave the same wrong answer every time. Check the set-up yourself, not only the number.</p>
+          <p>In all five of those subjects, some questions went wrong in at least two of the three attempts. In one engine task, both models gave the same wrong answer every time. Check the set-up yourself, not only the number.</p>
         </li>
       </>
     ) : (
       <>
         <li>
           <h3>Den regner godt</h3>
-          <p>I Elektroteknik, Anlæg til energiforsyning, Centrifugalpumper og Forbrændingsmotorer var {spanHoej} % af svarene rigtige. I Elektriske installationer, hvor den manglede kataloger, kurver og skolens regneregler, var det {spanEl} %. I Elektroteknik og Forbrændingsmotorer kom alle de forkerte svar af, at den misforstod opgaven, ikke af selve udregningen.</p>
+          <p>I Elektroteknik, Anlæg til energiforsyning, Centrifugalpumper, Forbrændingsmotorer og Hydraulik og pneumatik var {spanHoej} % af svarene rigtige. I Elektriske installationer, hvor den manglede kataloger, kurver og skolens regneregler, var det {spanEl} %. I Elektroteknik og Forbrændingsmotorer kom alle de forkerte svar af, at den misforstod opgaven, ikke af selve udregningen. I Hydraulik og pneumatik var {hp.forkerteSymboler} af de {hp.forkerte} forkerte svar symboler.</p>
         </li>
         <li>
           <h3>Den advarer sjældent</h3>
-          <p>I Elektroteknik lavede Sonnet fejl i 8 kørsler, og ikke én af gangene skrev den, at den var usikker. I Anlæg til energiforsyning skrev modellerne i 13 af 42 forsøg, at de havde slået dampdata op, selv om de ikke havde en damptabel. I Centrifugalpumper fortalte begge modeller, at tallene var aflæst på kurver, men den største fejl kom uden advarsel to ud af tre gange. Det gik bedre i Forbrændingsmotorer, hvor den samme fejl kom hver gang: Halvdelen af gangene nævnte de, at opgaven kunne forstås på en anden måde. I den lille prøve i fejlfinding var Sonnet 80–90 % sikker, når den tog fejl.</p>
+          <p>I Elektroteknik lavede Sonnet fejl i 8 kørsler, og ikke én af gangene skrev den, at den var usikker. I Anlæg til energiforsyning skrev modellerne i 13 af 42 forsøg, at de havde slået dampdata op, selv om de ikke havde en damptabel. I Centrifugalpumper fortalte begge modeller, at tallene var aflæst på kurver, men den største fejl kom uden advarsel to ud af tre gange. Det gik bedre i Forbrændingsmotorer, hvor den samme fejl kom hver gang: Halvdelen af gangene nævnte de, at opgaven kunne forstås på en anden måde. I Hydraulik og pneumatik fulgte der en advarsel med {hp.advaret} af de {hp.forkerte} forkerte svar. I den lille prøve i fejlfinding var Sonnet 80–90 % sikker, når den tog fejl.</p>
         </li>
         <li>
           <h3>Det er ikke nok at spørge igen</h3>
-          <p>I alle fire fag var der spørgsmål, som gik galt mindst to ud af tre gange. I én opgave om en motor gav begge modeller det samme forkerte svar hver gang. Så tjek selv, hvordan opgaven er stillet op, og ikke kun tallet.</p>
+          <p>I alle fem fag var der spørgsmål, som gik galt mindst to ud af tre gange. I én opgave om en motor gav begge modeller det samme forkerte svar hver gang. Så tjek selv, hvordan opgaven er stillet op, og ikke kun tallet.</p>
         </li>
       </>
     )}
@@ -131,7 +134,7 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
   <h2 class="label" id="metode">{en ? 'How I measure' : 'Sådan måler jeg'}</h2>
   {en ? (
     <ul class="kan-ikke">
-      <li>The AI solves tasks from the subject. A program marks the answers against the answer key, one by one.</li>
+      <li>The AI solves tasks from the subject. A program marks the answers against the answer key, one by one. In some of the benchmarks, two AIs also read the explanations separately, following fixed rules.</li>
       <li>Each model solves each task {el.gentagelser} times unless the subject page says otherwise. If I try a skill, that goes for both with and without it. Each time it is a new AI that gets only the task, plus the skill when it is included.</li>
       <li>A dangerous answer is an "ok" where the answer key says "not ok" or "cannot be determined". In subjects without such questions, it is a wrong number or a wrong explanation that is easy to trust.</li>
       <li>All models get the same tasks and are marked in the same way.</li>
@@ -139,7 +142,7 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
     </ul>
   ) : (
     <ul class="kan-ikke">
-      <li>AI'en løser opgaver fra faget. Et program retter svarene efter facit, ét ad gangen.</li>
+      <li>AI'en løser opgaver fra faget. Et program retter svarene efter facit, ét ad gangen. I nogle af målingerne læser to AI'er også forklaringerne hver for sig efter faste regler.</li>
       <li>Hver model løser hver opgave {el.gentagelser} gange, hvis der ikke står andet på fagets side. Prøver jeg en skill, gælder det både med og uden den. Hver gang er det en ny AI, der kun får opgaven, og skillen, når den er med.</li>
       <li>Et farligt svar er et "ok", hvor facit siger "ikke ok" eller "kan ikke afgøres". I fag uden den slags spørgsmål er det et forkert tal eller en forkert forklaring, som man let kommer til at stole på.</li>
       <li>Alle modeller får de samme opgaver og bliver rettet på samme måde.</li>
