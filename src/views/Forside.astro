@@ -11,7 +11,7 @@ import SkillGrupper from '../components/SkillGrupper.astro';
 import Soegefelt from '../components/Soegefelt.astro';
 import TokenTaeller from '../components/TokenTaeller.astro';
 import Udvalgt from '../components/Udvalgt.astro';
-import { MAALINGER } from '../data/maalinger';
+import { MAALINGER, type FagId } from '../data/maalinger';
 import { github, githubOffentlig, licens, licensEn } from '../data/profil';
 import { skills } from '../data/skills';
 import stof from '../data/studie/stof.json';
@@ -55,6 +55,11 @@ const modeller = FREMVISTE.map((id) => {
   if (!k || !billede) throw new Error(`src/views/Forside.astro: komponenten ${id} findes ikke eller mangler et billede`);
   return { navn: k.titel, href: d.komponentHref(id), billede };
 });
+// Tre målinger, så forsiden ikke bliver for voldsom (Claus 2026-12-29); resten står på /maalinger/. Elektriske installationer
+// har sin egen boks øverst (Udvalgt.astro). De tre dækker hydraulik, el og varme og hele spændet i tallene fra de andre fag,
+// så udvalget ikke pynter på resultatet. Hold øje med det, når de bliver skiftet ud.
+const FREMVISTE_FAG: FagId[] = ['hydraulikpneumatik', 'elektroteknik', 'energiforsyning'];
+const maalinger = FREMVISTE_FAG.map((id) => MAALINGER.find((m) => m.id === id)!);
 const om = sti(sprog, 'om');
 ---
 <Base title={SITENAVN[sprog]} description={en ? 'What can AI do for marine engineers? Machine Atlas measures what AI can and cannot do in the marine engineering subjects, and where it is dangerous, subject by subject and with and without a skill. With AI skills, formulas, concepts and property tables. All open source: download, use, correct and share.' : 'Hvad kan AI for maskinmestre? Maskinatlas måler, hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig, fag for fag og med og uden skill. Med AI-skills, formler, begreber og stoftabeller. Alt sammen open source: hent, brug, ret og del.'} andet={forside(en ? 'da' : 'en')}>
@@ -86,7 +91,7 @@ const om = sti(sprog, 'om');
 
   <h2 class="label">{en ? 'Benchmarks: the share of correct answers' : 'Målinger: andelen af rigtige svar'}</h2>
   <ul class="cards maal-liste" role="list">
-    {MAALINGER.map((m) => (
+    {maalinger.map((m) => (
       <li>
         <div>
           <h3><a href={sti(sprog, 'maalinger', m.slug[sprog])}>{m.navn[sprog]}</a></h3>
@@ -97,8 +102,10 @@ const om = sti(sprog, 'om');
     ))}
   </ul>
   <p class="meta">
-    {en ? 'Without a skill. The conditions differ, so the subjects cannot be compared directly.' : 'Uden skill. Vilkårene er forskellige, så fagene kan ikke sammenlignes direkte.'}
-    {' '}<a href={sti(sprog, 'maalinger')}>{en ? 'All benchmarks and how I measure →' : 'Alle målinger, og hvordan jeg måler →'}</a>
+    {en
+      ? `Three of the ${MAALINGER.length} subjects, without a skill. The conditions differ, so they cannot be compared directly.`
+      : `Tre af de ${MAALINGER.length} fag, uden skill. Vilkårene er forskellige, så de kan ikke sammenlignes direkte.`}
+    {' '}<a href={sti(sprog, 'maalinger')}>{en ? `All ${MAALINGER.length} subjects and how I measure →` : `Alle ${MAALINGER.length} fag, og hvordan jeg måler →`}</a>
   </p>
 
   <h2 class="label">{en ? 'AI skills: help for the task' : 'AI-skills: hjælp til opgaven'}</h2>
