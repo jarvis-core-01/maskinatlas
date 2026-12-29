@@ -1,6 +1,6 @@
 // Målingerne (/maalinger/): hvad AI kan og ikke kan i maskinmesterens fag, og hvor den er farlig. Ét fag ad gangen,
 // og igen, når der kommer nye modeller. Overblikket er src/views/Maalinger.astro, og hvert fag har sin egen side med sin
-// tekst i src/views/maalinger/. Listen MAALINGER nederst styrer rækkefølgen, adresserne og forsidens tal.
+// tekst i src/views/maalinger/. Listen MAALINGER nederst styrer rækkefølgen og adresserne; forsiden viser tre af dem (Forside.astro).
 // Lærernes opgaver, løsninger, kurver og katalogsider kommer aldrig her eller nogen andre steder på sitet: kun
 // egne tal og fund. Alle modeller får de samme opgaver og den samme bedømmer.
 
