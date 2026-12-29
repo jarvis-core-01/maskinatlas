@@ -76,7 +76,7 @@ const scriptTekster = en
   <h1>{T.titel}</h1>
   {!APP && <p class="lead">{T.lead}</p>}
 
-  <section class="fasediagram" data-en={en ? '1' : '0'} data-tekster={JSON.stringify(scriptTekster)} data-eksempler={JSON.stringify(EKS)} data-tomt={JSON.stringify(tomt(en))}>
+  <section class="fasediagram" data-en={en ? '1' : '0'} data-adresse={new URL(sti(sprog, 'fasediagram'), Astro.site)} data-tekster={JSON.stringify(scriptTekster)} data-eksempler={JSON.stringify(EKS)} data-tomt={JSON.stringify(tomt(en))}>
     <div class="vd-genveje">
       <span class="meta">{T.eksempler}</span>
       {EKS.map((e, i) => <button type="button" class="sb-lille-knap" data-eksempel={i}>{e.titel}</button>)}
@@ -117,7 +117,7 @@ const scriptTekster = en
         <div class="fd-rul"><svg class="fd-svg" data-diagram viewBox="0 0 300 200" role="img" aria-label={T.diagram}><g data-tegning></g></svg></div>
         <div class="fd-knapper">
           <button type="button" class="sb-lille-knap" data-kopier-billede>{T.billede}</button><span class="meta" data-sig="billede" aria-live="polite"></span>
-          <button type="button" class="sb-lille-knap" data-kopier-link hidden={APP}>{T.link}</button><span class="meta" data-sig="link" aria-live="polite"></span>
+          <button type="button" class="sb-lille-knap" data-kopier-link>{T.link}</button><span class="meta" data-sig="link" aria-live="polite"></span>
         </div>
       </div>
     </div>
@@ -137,7 +137,18 @@ const scriptTekster = en
     <div class="fd-knapper"><button type="button" class="sb-lille-knap" data-kopier-io>{T.ioKopi}</button><span class="meta" data-sig="io" aria-live="polite"></span></div>
 
     <h2>{T.plc}</h2>
-    {en ? (
+    {APP ? (en ? (
+      <p>
+        On a computer you can save the program as a file for Automation Builder. Press <b>Copy link</b> under the chart, send
+        the link to yourself, and open it on the computer. Here you can copy the program as structured text.
+      </p>
+    ) : (
+      <p>
+        På en computer kan du gemme programmet som en fil til Automation Builder. Tryk på <b>Kopiér link</b> under
+        diagrammet, send linket til dig selv, og åbn det på computeren. Her kan du kopiere programmet som struktureret
+        tekst.
+      </p>
+    )) : en ? (
       <p>
         The file is PLCopen XML, an exchange format for PLC programs. In Automation Builder, open your project, select the
         application and choose <b>Project → Import PLCopenXML</b>. Choose ladder or structured text here first.
