@@ -88,6 +88,9 @@ mappe eller fil i `src/lib/`. Siderne i `src/pages/` begynder med `_`, så Astro
 fjerne `_`, slette linjerne i `public/_redirects` og sætte links ind igen i menuen, på forsiden, i appen og i
 `src/data/fag.ts`.
 
+Den lille prøve i fejlfinding under Målinger er gemt væk samme dag. Tallene står i `src/data/maalinger.ts` (`PROEVER`) og
+teksten i `src/views/maalinger/Fejlfinding.astro`. Skillen Fejlfinding er stadig på siden.
+
 ## Menu, forside og token-tæller
 
 Menuen står i `src/layouts/Base.astro`. Den er kort med vilje: det, man slår op i og regner med (fag, formler, begreber,
