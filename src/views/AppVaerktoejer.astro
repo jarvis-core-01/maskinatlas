@@ -1,5 +1,5 @@
 ---
-// Værktøjer-fanen i appen: stoftabeller, fugtig luft, vektordiagram, fasediagram, 3D-komponenter og søgning i al tekst,
+// Værktøjer-fanen i appen: stoftabeller, fugtig luft, vektordiagram, fasediagram, PID-simulator, 3D-komponenter og søgning i al tekst,
 // og indstillingerne (sprog og tema) og siden om appen. Sproget følger den side, man sidst så (Base.astro gemmer
 // det, AppForside.astro bruger det); temaet gemmes under "tema" som på sitet.
 import Base from '../layouts/Base.astro';
@@ -18,6 +18,7 @@ const vaerktoejer = en
       { href: d.stofHref('fugtig-luft'), titel: d.stofNavn('fugtig-luft'), tekst: 'Mollier h,x chart' },
       { href: sti(sprog, 'vektordiagram'), titel: 'Phasor diagram', tekst: '3-phase loads drawn as phasors' },
       { href: sti(sprog, 'fasediagram'), titel: 'Sequence chart', tekst: 'Draw it, run it and get the ladder' },
+      { href: sti(sprog, 'pidsimulator'), titel: 'PID simulator', tekst: 'Read, tune and run a control loop' },
       { href: sti(sprog, 'komponenter'), titel: '3D components', tekst: `${d.komponenter.length} components sketched in 3D` },
       { href: sti(sprog, 'soeg'), titel: 'Search all text', tekst: 'Subjects, formulas, concepts and models' },
     ]
@@ -26,6 +27,7 @@ const vaerktoejer = en
       { href: d.stofHref('fugtig-luft'), titel: d.stofNavn('fugtig-luft'), tekst: 'Mollier h,x-diagram' },
       { href: sti(sprog, 'vektordiagram'), titel: 'Vektordiagram', tekst: '3-faset belastning tegnet som visere' },
       { href: sti(sprog, 'fasediagram'), titel: 'Fasediagram', tekst: 'Tegn det, kør det, og få ladderen' },
+      { href: sti(sprog, 'pidsimulator'), titel: 'PID-simulator', tekst: 'Aflæs, indstil og kør en sløjfe' },
       { href: sti(sprog, 'komponenter'), titel: '3D-komponenter', tekst: `${d.komponenter.length} komponenter skitseret i 3D` },
       { href: sti(sprog, 'soeg'), titel: 'Søg i al tekst', tekst: 'Fag, formler, begreber og modeller' },
     ];

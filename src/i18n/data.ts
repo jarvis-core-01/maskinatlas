@@ -271,6 +271,7 @@ function byg(s: Sprog): Lok {
   const VAERKTOEJ: Record<string, { afsnit: Afsnit; titel: string }> = {
     '/vektordiagram/': { afsnit: 'vektordiagram', titel: 'Phasor diagram for three-phase loads' },
     '/fasediagram/': { afsnit: 'fasediagram', titel: 'Sequence chart: draw it, run it and get the ladder' },
+    '/pid-simulator/': { afsnit: 'pidsimulator', titel: 'PID simulator: step response, tuning and running it yourself' },
   };
   // Noter under formlerne (content collections): engelsk titel ud fra den danske slug.
   const noteTitler = enFag.noter as Record<string, { slug: string; titel: string }>;

@@ -54,6 +54,7 @@ const komponent = (id: string, titel: string): Link => ({ href: `/komponenter/${
 // Værktøjer på sitet; den engelske titel står i VAERKTOEJ i src/i18n/data.ts
 const VEKTORDIAGRAM: Link = { href: '/vektordiagram/', titel: 'Vektordiagram for 3-faset belastning', type: 'Værktøj' };
 const FASEDIAGRAM: Link = { href: '/fasediagram/', titel: 'Fasediagram: tegn det, kør det, og få ladderen', type: 'Værktøj' };
+const PIDSIMULATOR: Link = { href: '/pid-simulator/', titel: 'PID-simulator: trinsvar, indstilling og kør selv', type: 'Værktøj' };
 
 const tm: FagData[] = [
   {
@@ -355,9 +356,10 @@ const aut: FagData[] = [
         titel: 'Procesanalyse: trinsvar og systemtyper',
         formler: ['rg-K', 'rg-Kpeng', 'rg-1orden', 'rg-1ordendod', 'rg-smith', 'rg-smithL', 'rg-integr', 'rg-tank', 'rg-tautemp', 'rg-opvarm', 'rg-OS2', 'rg-ts'],
         begreber: ['trinsvar', 'doedtid', 'tidskonstant', 'ordenssystem', 'selvregulerende', 'indsvingning', 'forstyrrelse'],
+        links: [PIDSIMULATOR],
       },
-      { titel: 'Regulatortyper', formler: ['rg-P', 'rg-Xp', 'rg-PI', 'rg-Dled', 'rg-ess'], begreber: ['regsloejfe', 'pv-sp', 'udgangssignal', 'direkte-invers', 'onoff', 'trestilling', 'p-reg', 'xp', 'offset', 'i-led', 'd-led', 'pid', 'windup'] },
-      { titel: 'Indstilling af regulatorer', formler: ['rg-zn', 'rg-znTi', 'rg-znPID', 'rg-zntrin', 'rg-zntrinTi', 'rg-simc', 'rg-simcTi', 'rg-lambda', 'rg-overshoot', 'rg-dekay'], begreber: ['ziegler', 'heilmann', 'indsvingning'] },
+      { titel: 'Regulatortyper', formler: ['rg-P', 'rg-Xp', 'rg-PI', 'rg-Dled', 'rg-ess'], begreber: ['regsloejfe', 'pv-sp', 'udgangssignal', 'direkte-invers', 'onoff', 'trestilling', 'p-reg', 'xp', 'offset', 'i-led', 'd-led', 'pid', 'windup'], links: [PIDSIMULATOR] },
+      { titel: 'Indstilling af regulatorer', formler: ['rg-zn', 'rg-znTi', 'rg-znPID', 'rg-zntrin', 'rg-zntrinTi', 'rg-simc', 'rg-simcTi', 'rg-lambda', 'rg-overshoot', 'rg-dekay'], begreber: ['ziegler', 'heilmann', 'indsvingning'], links: [PIDSIMULATOR] },
       { titel: 'Kaskade, feedforward og andre reguleringsformer', begreber: ['kaskade', 'forholdsreg', 'feedforward', 'dosispause'] },
       {
         titel: 'Ventiler og andre handleorganer',
