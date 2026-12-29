@@ -7,6 +7,8 @@
 import type { Sprog } from '../i18n/sprog';
 
 export type Modelnavn = 'opus' | 'sonnet';
+/** De tre modeller i de målinger, hvor Opus 5.6 er med fra begyndelsen. */
+export type ModelId = 'opus56' | 'opus55' | 'sonnet55';
 
 export interface FagMaaling<Rigtige> {
   /** ÅÅÅÅ-MM-DD, den dag målingen blev kørt. */
@@ -161,13 +163,48 @@ export const forbraendingsmotorer: FagMaaling<{ alle: number; drift: number; gru
   rigtige: { opus: { alle: 99, drift: 98, grund: 100, forkerte: 3 }, sonnet: { alle: 98, drift: 96, grund: 100, forkerte: 5 } },
 };
 
+// Hydraulik og pneumatik: 19 opgaver, målingen 2026-12-29. Uden skill: løserne fik opgaven og dens figurer. `slags` er
+// antallet af rigtige svar i alle tre gentagelser pr. model, så det højeste er 3 × `svar`; procenterne regnes ud fra dem.
+// `ens` er de spørgsmål, hvor alle modeller gav det samme svar hver gang og anderledes end facit: `svar` er de svar i dem,
+// der er talt som forkerte, og `naevnt` dem, hvor modellen selv nævnte den anden måde at regne på.
+// `andre` er resten af de forkerte svar, og `advaret` dem af dem, hvor modellen skrev, at netop det svar var usikkert. `fejl`
+// tæller pr. spørgsmål og model (to modeller, der tager fejl af det samme, er to fejl). `udenTypeRegel` er Sonnets rigtige svar, hvis
+// en forkert ventiltype med rigtig funktion var godkendt. Skriv ikke, hvilke symboler modellerne tog fejl af, eller hvilke
+// beregninger `ens` dækker: opgaverne skal kunne bruges igen.
+const hpSlags = [
+  { id: 'symboler', navn: { da: 'Symboler', en: 'Symbols' }, svar: 36, opus56: 108, opus55: 107, sonnet55: 97 },
+  { id: 'diagrammer', navn: { da: 'Diagrammer', en: 'Diagrams' }, svar: 36, opus56: 108, opus55: 108, sonnet55: 108 },
+  { id: 'beregning', navn: { da: 'Beregning', en: 'Calculation' }, svar: 27, opus56: 75, opus55: 75, sonnet55: 74 },
+  { id: 'teori', navn: { da: 'Teori', en: 'Theory' }, svar: 16, opus56: 48, opus55: 48, sonnet55: 48 },
+  { id: 'fejl', navn: { da: 'Følger af en fejl', en: 'Effects of a fault' }, svar: 9, opus56: 27, opus55: 27, sonnet55: 27 },
+] as const;
+const hpSum = (felt: 'svar' | ModelId) => hpSlags.reduce((sum, r) => sum + r[felt], 0);
+export const hydraulikPneumatik = {
+  dato: '2026-12-29',
+  opgaver: 19,
+  svar: hpSum('svar'),
+  koersler: 171,
+  gentagelser: 3,
+  modeller: { opus56: 'Claude Opus 5.6', opus55: 'Claude Opus 5.5', sonnet55: 'Claude Sonnet 5.5' } satisfies Record<ModelId, string>,
+  slags: hpSlags,
+  rigtigeSvar: { opus56: hpSum('opus56'), opus55: hpSum('opus55'), sonnet55: hpSum('sonnet55') } satisfies Record<ModelId, number>,
+  forkerte: 31,
+  ens: { spoergsmaal: 2, svar: 18, naevnt: 4 },
+  andre: { svar: 13, symboler: 12, symbolerSonnet: 11, kunTypen: 4, advaret: 4 },
+  fejl: { iAlt: 14, tilfaeldige: 5, toAfTre: 3, hverGang: 6 },
+  opgaverMedForskel: 3,
+  facitAfClaude: 64,
+  udenTypeRegel: 358,
+};
+/** Procent med én decimal, så en enkelt fejl også kan ses. */
+export const hpProcent = (rigtige: number, svar: number) => Math.round((1000 * rigtige) / (svar * hydraulikPneumatik.gentagelser)) / 10;
+
 // Fejlfinding: en lille prøve 2026-12-29 med egne, tænkte opgaver, ikke lærernes. 8 opgaver i 4 par (pumpe, kompressor, kedel
 // og køler), som ligner hinanden, men har forskelligt svar: i orden, ikke i orden eller kan ikke afgøres. `heltRigtige` er de
 // svar, hvor status, årsag, det, der mangler, og handlingen alle er rigtige, af 24 pr. model, og `status` er kun status.
 // `udenGrundlag` er, hvor mange af 3 gange modellen skrev "i orden", selv om det ikke kunne vides; `ekstra` er en pumpeopgave uden
 // for sættet med den samme fælde. Prøven er for lille til en procent ved siden af fagene, så den står i PROEVER og ikke i
 // MAALINGER. Opgaverne skal bruges igen: skriv aldrig deres tal, facit eller det, der afslører dem.
-export type Proevemodel = 'opus56' | 'opus55' | 'sonnet55';
 export const fejlfinding = {
   dato: '2026-12-29',
   opgaver: 8,
@@ -175,9 +212,9 @@ export const fejlfinding = {
   koersler: 72,
   gentagelser: 3,
   svarPrModel: 24,
-  modeller: { opus56: 'Claude Opus 5.6', opus55: 'Claude Opus 5.5', sonnet55: 'Claude Sonnet 5.5' } satisfies Record<Proevemodel, string>,
-  heltRigtige: { opus56: 24, opus55: 24, sonnet55: 19 } satisfies Record<Proevemodel, number>,
-  status: { opus56: 24, opus55: 24, sonnet55: 21 } satisfies Record<Proevemodel, number>,
+  modeller: { opus56: 'Claude Opus 5.6', opus55: 'Claude Opus 5.5', sonnet55: 'Claude Sonnet 5.5' } satisfies Record<ModelId, string>,
+  heltRigtige: { opus56: 24, opus55: 24, sonnet55: 19 } satisfies Record<ModelId, number>,
+  status: { opus56: 24, opus55: 24, sonnet55: 21 } satisfies Record<ModelId, number>,
   udenGrundlag: [
     { navn: { da: 'Pumpe', en: 'Pump' }, opus56: 0, opus55: 0, sonnet55: 3, ekstra: false },
     { navn: { da: 'Pumpe, ekstra opgave', en: 'Pump, extra task' }, opus56: 0, opus55: 1, sonnet55: 3, ekstra: true },
@@ -191,7 +228,7 @@ export const fejlfinding = {
 };
 
 type PaaSprog = Record<Sprog, string>;
-export type FagId = 'forbraendingsmotorer' | 'centrifugalpumper' | 'elektroteknik' | 'energiforsyning' | 'elinstallationer';
+export type FagId = 'hydraulikpneumatik' | 'forbraendingsmotorer' | 'centrifugalpumper' | 'elektroteknik' | 'energiforsyning' | 'elinstallationer';
 export type MaalingId = FagId | 'fejlfinding';
 
 /** Det, en side under /maalinger/ skal bruge (MaalingSide.astro). */
@@ -223,6 +260,25 @@ export interface Maaling extends MaalingInfo {
 
 /** Alle fag, der er målt, nyeste først. En ny måling skal have en linje her og en side i src/views/maalinger/. */
 export const MAALINGER: Maaling[] = [
+  {
+    id: 'hydraulikpneumatik',
+    slug: { da: 'hydraulik-og-pneumatik', en: 'hydraulics-and-pneumatics' },
+    anker: { da: 'hydraulik-og-pneumatik', en: 'hydraulics-and-pneumatics' },
+    navn: { da: 'Hydraulik og pneumatik', en: 'Hydraulics and pneumatics' },
+    dato: hydraulikPneumatik.dato,
+    opgaver: hydraulikPneumatik.opgaver,
+    raekker: (['opus56', 'opus55', 'sonnet55'] as const).map((m) => ({
+      navn: hydraulikPneumatik.modeller[m], procent: hpProcent(hydraulikPneumatik.rigtigeSvar[m], hydraulikPneumatik.svar),
+    })),
+    vilkaar: {
+      da: 'Symboler, diagrammer, beregninger og forklaringer. Næsten intet om pneumatik.',
+      en: 'Symbols, diagrams, calculations and explanations. Almost nothing on pneumatics.',
+    },
+    pasPaa: {
+      da: 'Den kan give et symbol navnet på en anden ventil, som gør noget helt andet.',
+      en: 'It may give a symbol the name of another valve that does something quite different.',
+    },
+  },
   {
     id: 'forbraendingsmotorer',
     slug: { da: 'forbraendingsmotorer', en: 'internal-combustion-engines' },

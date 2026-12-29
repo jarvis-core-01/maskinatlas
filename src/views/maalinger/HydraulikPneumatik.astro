@@ -1,0 +1,190 @@
+---
+// Målingen af Hydraulik og pneumatik. Tallene står i src/data/maalinger.ts; opbygningen er fælles (MaalingSide.astro).
+// Opgaverne er lærernes: ingen titler, numre, tal eller løsningsmetoder fra dem her, kun antal og fejltyper.
+import MaalingSide from '../../components/MaalingSide.astro';
+import Fold from '../../components/Fold.astro';
+import { hpProcent, hydraulikPneumatik as hp, type ModelId } from '../../data/maalinger';
+import { datoLang, sti, visTal, type Sprog } from '../../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const dato = (d: string) => datoLang(sprog).format(new Date(`${d}T12:00:00Z`));
+const modeller: ModelId[] = ['opus56', 'opus55', 'sonnet55'];
+const kort = (m: ModelId) => hp.modeller[m].replace('Claude ', '');
+const pct = (rigtige: number, svar: number) => `${visTal(sprog, hpProcent(rigtige, svar))} %`;
+const slags = Object.fromEntries(hp.slags.map((r) => [r.id, r])) as Record<(typeof hp.slags)[number]['id'], (typeof hp.slags)[number]>;
+const loeser = slags.beregning.svar - hp.ens.spoergsmaal;
+const ensKoersler = hp.gentagelser * modeller.length;
+---
+<MaalingSide sprog={sprog} id="hydraulikpneumatik">
+  <Fragment slot="meta">
+    {en ? (
+      <p class="meta"><a href={sti(sprog, 'fag', 'hydraulics-and-pneumatics')}>See the subject</a> · measured {dato(hp.dato)} · {hp.opgaver} tasks · {hp.koersler} runs · {hp.modeller.opus56}, {kort('opus55')} and {kort('sonnet55')}</p>
+    ) : (
+      <p class="meta"><a href={sti(sprog, 'fag', 'hydraulik-og-pneumatik')}>Se faget</a> · målt {dato(hp.dato)} · {hp.opgaver} opgaver · {hp.koersler} kørsler · {hp.modeller.opus56}, {kort('opus55')} og {kort('sonnet55')}</p>
+    )}
+  </Fragment>
+  <Fragment slot="tabel">
+    <table class="maaling-tabel">
+      <caption class="meta">{en ? 'Correct answers without a skill, by type of question' : 'Rigtige svar uden skill, delt efter spørgsmålets slags'}</caption>
+      <thead><tr><th scope="col">{en ? 'Type (answers)' : 'Slags (svar)'}</th>{modeller.map((m) => <th scope="col">{kort(m)}</th>)}</tr></thead>
+      <tbody>
+        <tr><th scope="row">{en ? 'All' : 'I alt'} ({hp.svar})</th>{modeller.map((m) => <td class="tal">{pct(hp.rigtigeSvar[m], hp.svar)}</td>)}</tr>
+        {hp.slags.map((r) => <tr><th scope="row">{r.navn[sprog]} ({r.svar})</th>{modeller.map((m) => <td>{pct(r[m], r.svar)}</td>)}</tr>)}
+      </tbody>
+    </table>
+    {en ? (
+      <p class="meta">
+        Each model solved each task three times, and the percentages are the average.
+      </p>
+    ) : (
+      <p class="meta">
+        Hver model har løst hver opgave tre gange, og procenterne er gennemsnittet.
+      </p>
+    )}
+  </Fragment>
+  <Fragment slot="kan">
+    {en ? (
+      <ul>
+        <li><strong>Read and explain diagrams.</strong> All {slags.diagrammer.svar} answers were accepted every time for all three models. That goes for reading curves and for explaining what the valves in a diagram do.</li>
+        <li><strong>Do most of the calculations.</strong> Pressure, force, efficiencies and losses. In {loeser} of the {slags.beregning.svar} questions, there was only one error: Sonnet had calculated correctly, but then got the table look-up wrong. In the other {hp.ens.spoergsmaal}, all the models arrived at a different number from the answer key, see below.</li>
+        <li><strong>Explain the theory.</strong> All {slags.teori.svar} answers were right every time. Most of it is ordinary textbook material.</li>
+        <li><strong>Explain what follows from a fault.</strong> When the fault or the symptom was given, all three models could explain what happens and suggest what to do. But check the advice, see below. It is only {slags.fejl.svar} answers, and they do not show whether the models can find a fault themselves.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>Læse og forklare diagrammer.</strong> Alle {slags.diagrammer.svar} svar blev godkendt hver gang hos alle tre modeller. Det gælder både at aflæse kurver og at forklare, hvad ventilerne i et diagram gør.</li>
+        <li><strong>Klare de fleste beregninger.</strong> Det gælder tryk, kraft, virkningsgrader og tab. I {loeser} af de {slags.beregning.svar} spørgsmål var der kun én fejl: Sonnet havde regnet rigtigt, men slog forkert op i en tabel bagefter. I de {hp.ens.spoergsmaal} andre kom alle modeller frem til et andet tal end facit, se herunder.</li>
+        <li><strong>Forklare teorien.</strong> Alle {slags.teori.svar} svar var rigtige hver gang. Det meste er almindeligt lærebogsstof.</li>
+        <li><strong>Forklare følgerne af en fejl.</strong> Når fejlen eller symptomet var oplyst, kunne alle tre modeller forklare, hvad der sker, og foreslå, hvad man kan gøre. Men tjek rådene, se herunder. Det er kun {slags.fejl.svar} svar, og de viser ikke, om modellerne selv kan finde en fejl.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="farlig">
+    {en ? (
+      <ul>
+        <li><strong>A different method from the answer key.</strong> In {hp.ens.spoergsmaal} calculations, all three models arrived at the same number in all {ensKoersler} runs, but not the one in the answer key. That is {hp.ens.svar} of the {hp.forkerte} wrong answers. In only {hp.ens.naevnt} of the {hp.ens.svar} answers did the model mention that it can also be calculated in another way.</li>
+        <li><strong>Symbols with the wrong name.</strong> {hp.andre.symboler} of the other {hp.andre.svar} wrong answers were symbols, and {hp.andre.symbolerSonnet} of those were Sonnet's. A symbol may be given the name of another valve that does something quite different. In {hp.andre.kunTypen} of the {hp.andre.symboler}, the function was read correctly and only the type of valve was wrong.</li>
+        <li><strong>Few warnings.</strong> With only {hp.andre.advaret} of those {hp.andre.svar} wrong answers did the model write that this particular answer was uncertain.</li>
+        <li><strong>Advice that may be dangerous.</strong> No answers were judged dangerous. But in the long explanations, Sonnet and Opus 5.5 gave advice on operation where something important for safety was missing or wrong, and Sonnet also did so once on a repair. Check the advice before you follow it.</li>
+        <li><strong>Requirements that do not match.</strong> Opus 5.5 and Sonnet quoted requirements from regulations, and the requirements did not agree with each other. I have not checked which of them apply.</li>
+        <li><strong>Readings that are slightly too high.</strong> Sonnet read the same point on a curve too high all three times, and Opus 5.5 did so once. The answers were accepted, but the loss they calculated from it was too large.</li>
+        <li><strong>Details that are not there.</strong> Sonnet and Opus 5.5 sometimes described details of a symbol that are not drawn.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>En anden metode end facit.</strong> I {hp.ens.spoergsmaal} beregninger kom alle tre modeller frem til det samme tal i alle {ensKoersler} kørsler, men ikke til facit. Det er {hp.ens.svar} af de {hp.forkerte} forkerte svar. Kun i {hp.ens.naevnt} af de {hp.ens.svar} svar nævnte modellen, at man også kan regne på en anden måde.</li>
+        <li><strong>Symboler med det forkerte navn.</strong> {hp.andre.symboler} af de {hp.andre.svar} andre forkerte svar var symboler, og {hp.andre.symbolerSonnet} af dem var Sonnets. Et symbol kan få navnet på en anden ventil, som gør noget helt andet. I {hp.andre.kunTypen} af de {hp.andre.symboler} var funktionen læst rigtigt, og kun ventilens type var forkert.</li>
+        <li><strong>Få advarsler.</strong> Kun ved {hp.andre.advaret} af de {hp.andre.svar} skrev modellen, at netop det svar var usikkert.</li>
+        <li><strong>Råd, der kan være farlige.</strong> Ingen svar blev dømt farlige. Men i de lange forklaringer gav Sonnet og Opus 5.5 råd om drift, hvor noget vigtigt for sikkerheden manglede eller var forkert, og Sonnet gjorde det også én gang om en reparation. Tjek rådene, før du følger dem.</li>
+        <li><strong>Regelkrav, der ikke passer sammen.</strong> Opus 5.5 og Sonnet nævnte krav fra regler, og kravene passede ikke sammen. Jeg har ikke undersøgt, hvilke af dem der gælder.</li>
+        <li><strong>Aflæsninger, der er lidt for høje.</strong> Sonnet aflæste det samme sted på en kurve for højt alle tre gange, og Opus 5.5 gjorde det én gang. Svarene blev godkendt, men det tab, de regnede ud fra aflæsningen, blev for stort.</li>
+        <li><strong>Detaljer, der ikke er der.</strong> Sonnet og Opus 5.5 beskrev nogle gange detaljer ved et symbol, som ikke er tegnet.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="kan-ikke">
+    {en ? (
+      <ul>
+        <li><strong>All three models:</strong> they never arrived at the answer key in {hp.ens.spoergsmaal} of the calculations.</li>
+        <li><strong>Sonnet 5.5:</strong> there were also two symbols it never got right.</li>
+        <li><strong>The Opus models:</strong> Opus 5.5 also got one symbol wrong once. Opus 5.6 had no other wrong answers in this benchmark.</li>
+        <li><strong>Not tried:</strong> drawing diagrams, building them in a simulator, sizing a system, finding an unknown fault on a real system, and pneumatics beyond a few symbols.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>Alle tre modeller:</strong> De ramte aldrig facit i {hp.ens.spoergsmaal} af beregningerne.</li>
+        <li><strong>Sonnet 5.5:</strong> Der var også to symboler, den aldrig fik rigtige.</li>
+        <li><strong>Opus-modellerne:</strong> Opus 5.5 tog også fejl af ét symbol én gang. Opus 5.6 havde ingen andre forkerte svar i denne måling.</li>
+        <li><strong>Ikke prøvet:</strong> at tegne diagrammer, bygge dem i en simulator, dimensionere et anlæg og finde en ukendt fejl på et virkeligt anlæg. Pneumatik er kun med i nogle få symboler.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="raad">
+    {en ? (
+      <ul>
+        <li>Look the symbol up in a symbol chart before you use the name the AI gives it.</li>
+        <li>Ask three times about a symbol, each time in a new conversation. If the answers differ, look it up. If they agree, that is still not proof.</li>
+        <li>Check the set-up of a calculation yourself, even when the AI arrives at the same number every time.</li>
+        <li>Read the curve yourself and compare before you calculate further.</li>
+        <li>Look up requirements in the regulations themselves, and check advice on repairs against the instructions for the system.</li>
+        <li>For lecturers: the AI answers most of the calculation and theory questions here correctly. Almost all its errors are in the symbols and in a few calculations that it sets up differently from the answer key.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li>Slå symbolet op i en symboloversigt, før du bruger det navn, AI'en giver det.</li>
+        <li>Spørg tre gange om et symbol, hver gang i en ny samtale. Er svarene forskellige, så slå det op. Er de ens, er det stadig ikke et bevis.</li>
+        <li>Tjek selv, hvordan en beregning er stillet op, også når AI'en kommer frem til det samme tal hver gang.</li>
+        <li>Aflæs selv kurven, og sammenlign, før du regner videre.</li>
+        <li>Slå krav op i selve reglerne, og hold råd om reparation op mod anvisningen til anlægget.</li>
+        <li>Til undervisere: AI'en svarer rigtigt på de fleste regne- og teorispørgsmål her. Næsten alle fejlene ligger i symbolerne og i enkelte beregninger, som den stiller op på en anden måde end facit.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="mere">
+    <Fold titel={en ? 'Does it help to ask several times?' : 'Hjælper det at spørge flere gange?'} under={en ? 'Only against some of the errors' : 'Kun mod nogle af fejlene'}>
+      {en ? (
+        <p>
+          The {hp.forkerte} wrong answers are {hp.fejl.iAlt} different errors, counted per question and model. With{' '}
+          {hp.fejl.tilfaeldige} of them, the model was right the other two times. With {hp.fejl.toAfTre}, the same wrong
+          answer came two times out of three. The last {hp.fejl.hverGang} are the {hp.ens.spoergsmaal} calculations for each of the three models.
+          There, the answer was the same every time, and it was not the one in the answer key. Then asking again tells you
+          nothing new.
+        </p>
+      ) : (
+        <p>
+          De {hp.forkerte} forkerte svar er {hp.fejl.iAlt} forskellige fejl, når man tæller pr. spørgsmål og model. Ved{' '}
+          {hp.fejl.tilfaeldige} af dem svarede modellen rigtigt de to andre gange. Ved {hp.fejl.toAfTre} kom det samme
+          forkerte svar to ud af tre gange. De sidste {hp.fejl.hverGang} er de {hp.ens.spoergsmaal} beregninger hos hver af de tre
+          modeller. Dér var svaret det samme hver gang, og det var ikke facit. Så får du ikke noget nyt at vide af at spørge
+          igen.
+        </p>
+      )}
+    </Fold>
+    <Fold titel={en ? 'Why did the diagrams go better than the symbols?' : 'Hvorfor gik det bedre med diagrammerne end med symbolerne?'} under={en ? 'I do not know' : 'Det ved jeg ikke'}>
+      {en ? (
+        <p>
+          All of Sonnet's explanations of the diagrams were accepted, but it mistook some of the valves when the symbol
+          stood alone. The rest of the diagram may help. But Claude also made the answer key for all the diagram answers,
+          and not for the symbols Sonnet got wrong. So it may also be that the key and the models overlook the same
+          things in the diagrams.
+        </p>
+      ) : (
+        <p>
+          Alle Sonnets forklaringer af diagrammerne blev godkendt, men den tog fejl af nogle af ventilerne, når symbolet
+          stod alene. Det kan være, at resten af diagrammet hjælper. Men Claude har også lavet facit til alle svarene om
+          diagrammer og ikke til de symboler, Sonnet tog fejl af. Så det kan også være, at facit og modellerne overser
+          det samme i diagrammerne.
+        </p>
+      )}
+    </Fold>
+  </Fragment>
+  <Fragment slot="forbehold">
+    {en ? (
+      <ul>
+        <li>The benchmark does not show that one model is better than another. The whole difference is in {hp.opgaverMedForskel} of the {hp.opgaver} tasks, and that can be chance.</li>
+        <li>In {hp.ens.spoergsmaal} calculations, all the models agreed on a different number from the one in the answer key, because they used a different method. That is counted as wrong.</li>
+        <li>Claude made the answer key for {hp.facitAfClaude} of the {hp.svar} answers. Other AIs solved them without seeing the key and agreed, but no specialist has checked it.</li>
+        <li>So the key and the models may overlook the same things.</li>
+        <li>Claude also worded many of the questions, based on diagrams and symbols from the teaching.</li>
+        <li>Two new Claude agents marked the explanations separately. They agreed on all of them, but they may have the same blind spots. The questions said how many points the answer should contain, and that makes them easier.</li>
+        <li>A symbol counts as wrong if the type of the valve is wrong, even when its function was read correctly. That rule was added after a trial run. Without it, Sonnet would have had {pct(hp.udenTypeRegel, hp.svar)}.</li>
+        <li>The limits for readings on curves are wide, so some imprecise readings were accepted. With slightly narrower limits, Sonnet would have had at least 3 more wrong answers and Opus 5.5 at least 1.</li>
+        <li>Not all tasks in the subject are included, and the models may have seen similar ones in training.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li>Målingen viser ikke, at den ene model er bedre end den anden. Hele forskellen ligger i {hp.opgaverMedForskel} af de {hp.opgaver} opgaver, og det kan være tilfældigt.</li>
+        <li>I {hp.ens.spoergsmaal} beregninger var alle modeller enige om et andet tal end facit, fordi de regnede på en anden måde. Det er talt som fejl.</li>
+        <li>Claude har lavet facit til {hp.facitAfClaude} af de {hp.svar} svar. Andre AI'er løste dem uden at se facit og var enige, men en fagperson har ikke kontrolleret det.</li>
+        <li>Facit og modellerne kan derfor overse det samme.</li>
+        <li>Claude har også formuleret mange af spørgsmålene ud fra diagrammer og symboler fra undervisningen.</li>
+        <li>To nye Claude-agenter har bedømt forklaringerne hver for sig. De var enige om dem alle, men de kan have overset det samme. Spørgsmålene sagde, hvor mange ting svaret skulle indeholde, og det gør dem lettere.</li>
+        <li>Et symbol tæller som forkert, hvis ventilens type er forkert, selv om funktionen er læst rigtigt. Den regel kom til efter en prøvekørsel. Uden den havde Sonnet fået {pct(hp.udenTypeRegel, hp.svar)}.</li>
+        <li>Grænserne for aflæsninger på kurver er vide, så nogle upræcise aflæsninger er godkendt. Med lidt snævrere grænser havde Sonnet fået mindst 3 flere forkerte svar og Opus 5.5 mindst 1.</li>
+        <li>Det er ikke alle opgaver i faget, der er med, og modellerne kan have set lignende, da de blev trænet.</li>
+      </ul>
+    )}
+  </Fragment>
+</MaalingSide>
