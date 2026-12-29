@@ -134,14 +134,16 @@ const begreb = data(sprog).begrebHref;
         <p>
           Only one task is about a fault on the engine, and there the fault was given in advance. The AI had to explain what follows from it,
           not find it. Only one question asks whether something is within the limits. So the benchmark cannot show how often the AI would say
-          that an engine is fine when it is not.
+          that an engine is fine when it is not. I have looked at that in a small trial on other machines:{' '}
+          <a href={sti(sprog, 'maalinger', 'troubleshooting')}>Troubleshooting</a>.
         </p>
       ) : (
         <p>
           Kun én opgave handler om en fejl på motoren, og dér fik AI'en at vide, hvad fejlen var. Den skulle forklare
           følgerne, ikke finde fejlen. Og kun ét spørgsmål går ud på, om noget holder sig inden for grænserne.
           Målingen kan derfor ikke vise, hvor tit AI'en ville sige,
-          at en motor er i orden, når den ikke er det.
+          at en motor er i orden, når den ikke er det. Det har jeg set på i en lille prøve med andre maskiner:{' '}
+          <a href={sti(sprog, 'maalinger', 'fejlfinding')}>Fejlfinding</a>.
         </p>
       )}
     </Fold>

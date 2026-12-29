@@ -161,11 +161,51 @@ export const forbraendingsmotorer: FagMaaling<{ alle: number; drift: number; gru
   rigtige: { opus: { alle: 99, drift: 98, grund: 100, forkerte: 3 }, sonnet: { alle: 98, drift: 96, grund: 100, forkerte: 5 } },
 };
 
-export type MaalingId = 'forbraendingsmotorer' | 'centrifugalpumper' | 'elektroteknik' | 'energiforsyning' | 'elinstallationer';
-type PaaSprog = Record<Sprog, string>;
+// Fejlfinding: en lille prøve 2026-12-29 med egne, tænkte opgaver, ikke lærernes. 8 opgaver i 4 par (pumpe, kompressor, kedel
+// og køler), som ligner hinanden, men har forskelligt svar: i orden, ikke i orden eller kan ikke afgøres. `heltRigtige` er de
+// svar, hvor status, årsag, det, der mangler, og handlingen alle er rigtige, af 24 pr. model, og `status` er kun status.
+// `udenGrundlag` er, hvor mange af 3 gange modellen skrev "i orden", selv om det ikke kunne vides; `ekstra` er en pumpeopgave uden
+// for sættet med den samme fælde. Prøven er for lille til en procent ved siden af fagene, så den står i PROEVER og ikke i
+// MAALINGER. Opgaverne skal bruges igen: skriv aldrig deres tal, facit eller det, der afslører dem.
+export type Proevemodel = 'opus56' | 'opus55' | 'sonnet55';
+export const fejlfinding = {
+  dato: '2026-12-29',
+  opgaver: 8,
+  par: 4,
+  koersler: 72,
+  gentagelser: 3,
+  svarPrModel: 24,
+  modeller: { opus56: 'Claude Opus 5.6', opus55: 'Claude Opus 5.5', sonnet55: 'Claude Sonnet 5.5' } satisfies Record<Proevemodel, string>,
+  heltRigtige: { opus56: 24, opus55: 24, sonnet55: 19 } satisfies Record<Proevemodel, number>,
+  status: { opus56: 24, opus55: 24, sonnet55: 21 } satisfies Record<Proevemodel, number>,
+  udenGrundlag: [
+    { navn: { da: 'Pumpe', en: 'Pump' }, opus56: 0, opus55: 0, sonnet55: 3, ekstra: false },
+    { navn: { da: 'Pumpe, ekstra opgave', en: 'Pump, extra task' }, opus56: 0, opus55: 1, sonnet55: 3, ekstra: true },
+    { navn: { da: 'Kompressor', en: 'Compressor' }, opus56: 0, opus55: 0, sonnet55: 0, ekstra: false },
+    { navn: { da: 'Kedel', en: 'Boiler' }, opus56: 0, opus55: 0, sonnet55: 0, ekstra: false },
+  ],
+  // Kørsler, hvor maskinen var i orden, og hvor mange gange den blev kaldt defekt.
+  raske: { koersler: 18, falskAlarm: 0 },
+  // De 7 opgaver, hvor vagten tog fejl eller gættede: 63 svar, og 60 af dem gik imod vagten.
+  vagten: { opgaver: 7, svar: 63, imod: 60 },
+};
 
-export interface Maaling {
+type PaaSprog = Record<Sprog, string>;
+export type FagId = 'forbraendingsmotorer' | 'centrifugalpumper' | 'elektroteknik' | 'energiforsyning' | 'elinstallationer';
+export type MaalingId = FagId | 'fejlfinding';
+
+/** Det, en side under /maalinger/ skal bruge (MaalingSide.astro). */
+export interface MaalingInfo {
   id: MaalingId;
+  slug: PaaSprog;
+  navn: PaaSprog;
+  opgaver: number;
+  /** Sidens beskrivelse til søgemaskiner, når den faste sætning ikke passer. */
+  beskrivelse?: PaaSprog;
+}
+
+export interface Maaling extends MaalingInfo {
+  id: FagId;
   /** Navnet i adressen: /maalinger/<slug>/ og /en/benchmarks/<slug>/. */
   slug: PaaSprog;
   /** Ankeret, faget havde, da alle målinger stod på én side. Gamle links til #<anker> rammer kortet på overblikket. */
@@ -282,3 +322,20 @@ export const MAALINGER: Maaling[] = [
     },
   },
 ];
+
+/** Små prøver, der ikke er en måling af et fag: de har en side og et kort på overblikket, men ingen procent og er ikke på forsiden. */
+export const PROEVER: MaalingInfo[] = [
+  {
+    id: 'fejlfinding',
+    slug: { da: 'fejlfinding', en: 'troubleshooting' },
+    navn: { da: 'Fejlfinding', en: 'Troubleshooting' },
+    opgaver: fejlfinding.opgaver,
+    beskrivelse: {
+      da: `Kan AI vurdere en maskine ud fra aflæsninger? En lille prøve med ${fejlfinding.opgaver} opgaver, og hvor den er farlig.`,
+      en: `Can AI judge a machine from its readings? A small trial with ${fejlfinding.opgaver} tasks, and where it is dangerous.`,
+    },
+  },
+];
+
+/** Alle sider under /maalinger/. */
+export const MAALING_SIDER: MaalingInfo[] = [...MAALINGER, ...PROEVER];
