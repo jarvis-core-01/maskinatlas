@@ -817,6 +817,122 @@ table.res-gitter { display: table; width: 100%; font-size: .9rem; }
 .vd-t-u { fill: var(--vd-u); } .vd-t-i { fill: var(--vd-i); } .vd-t-c { fill: var(--vd-c); }
 .vd-t-l { fill: var(--vd-l); } .vd-t-n { fill: var(--vd-n); } .vd-t-m { fill: var(--muted); }
 .vd-t-hj { fill: var(--heading); font-weight: 600; }
+
+/* Fasediagram (/fasediagram/): skrivefelter til venstre, tegning og simulering til højre på brede skærme. Tegningen
+   laves i src/lib/fasediagram/tegn.ts og ladderen i tegnladder.ts med klasserne herunder. */
+@media (min-width: 64rem) {
+  main:has(> .fasediagram) { max-width: 84rem; }
+  main:has(> .fasediagram) > p, main:has(> .fasediagram) > ul, main:has(> .fasediagram) > ol, main:has(> .fasediagram) > table { max-width: 48rem; }
+  .fd-gitter { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 2.2rem; align-items: start; }
+  .fd-skriv { order: 0; }
+  .fd-vis { position: sticky; top: 4.2rem; }
+  .fd-vis .fd-rul { max-height: calc(100vh - 19rem); min-height: 18rem; }
+}
+.fasediagram { --fd-paa: #0a7a3a; margin-top: 1.5rem; }
+.fasediagram [hidden] { display: none; }
+:root[data-theme="dark"] .fasediagram { --fd-paa: #3ccf82; }
+.fd-gitter { display: flex; flex-direction: column; gap: 1.6rem; }
+@media (min-width: 64rem) { .fd-gitter { display: grid; } }
+@media (max-width: 63.99rem) { .fd-skriv { order: 1; } }
+.fasediagram input:not([type='range'], [type='checkbox']), .fasediagram select { font: inherit; font-size: .9rem; color: var(--text); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: .28rem .5rem; min-width: 0; }
+.fasediagram input[aria-invalid='true'] { border-color: var(--daarlig); }
+.fd-top { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+.fd-top label { display: flex; align-items: center; gap: .5rem; flex: 1; min-width: 0; font-size: .92rem; }
+.fd-top input { flex: 1; width: 0; }
+.fd-status { font-size: .88rem; font-weight: 600; margin: .7rem 0; }
+.fd-god { color: var(--god); } .fd-pas { color: var(--advar); } .fd-daarlig { color: var(--daarlig); }
+.fd-skriv ol { list-style: none; margin: 0 0 .9rem; padding: 0; }
+.fd-kort, [data-alle] .fd-vej { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: .7rem .8rem; margin: 0 0 .7rem; }
+.fd-kort:focus-within { border-color: var(--accent-dim); }
+.fd-hoved { display: flex; align-items: center; gap: .35rem; }
+.fd-hoved input { flex: 1; font-weight: 600; }
+.fd-nr { color: var(--muted); font-size: .82rem; min-width: 1.1rem; }
+.fd-hoved button, .fd-flere button, .fd-bund button { font: inherit; font-size: .82rem; color: var(--muted); background: none; border: 1px solid transparent; border-radius: 6px; padding: .15rem .45rem; cursor: pointer; }
+.fd-hoved button:hover:not(:disabled), .fd-flere button:hover, .fd-bund button:hover { color: var(--heading); border-color: var(--line-strong); }
+.fd-hoved button:disabled { opacity: .3; cursor: default; }
+.fd-udfelt, .fd-naar { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: center; gap: .4rem; margin-top: .45rem; font-size: .85rem; color: var(--muted); }
+.fd-vej { border-top: 1px dashed var(--line-strong); margin-top: .65rem; padding-top: .2rem; }
+[data-alle] .fd-vej { border: 1px solid var(--line); padding-top: .4rem; }
+.fd-til { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; align-items: center; gap: .4rem; margin-top: .4rem; font-size: .85rem; color: var(--muted); }
+.fd-til .fd-og { grid-column: 1 / -1; padding-left: 3.8rem; }
+.fd-til .fd-og + select { grid-column: 2 / -1; } [data-alle] .fd-til select { grid-column: 2 / -1; }
+.fd-flere:not([hidden]) { display: flex; flex-wrap: wrap; gap: .1rem; margin: .3rem 0 0 3.4rem; }
+.fd-mere { font: inherit; line-height: 1; color: var(--muted); background: none; border: 1px solid var(--line-strong); border-radius: 6px; padding: .3rem .5rem .4rem; cursor: pointer; }
+.fd-mere:hover, .fd-mere[aria-expanded='true'] { color: var(--heading); border-color: var(--accent-dim); }
+.fd-bund { display: flex; justify-content: space-between; margin-top: .4rem; }
+.fd-besked { margin: 0; font-size: .82rem; line-height: 1.45; }
+.fd-besked:empty { display: none; }
+.fd-besked span { display: block; margin-top: .35rem; padding-left: .6rem; border-left: 3px solid; }
+.fd-besked .fd-fejl { color: var(--daarlig); } .fd-besked .fd-advarsel { color: var(--advar); } .fd-besked .fd-tip { color: var(--muted); }
+.fd-styr, .fd-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.fd-styr label, .fd-knapper label { display: inline-flex; align-items: center; gap: .4rem; font-size: .88rem; color: var(--muted); }
+.fd-koer { background: var(--accent); border-color: var(--accent); color: #fff; min-width: 5rem; }
+.fd-koer:hover { filter: brightness(1.08); }
+.fasediagram .knap:disabled, .fasediagram .sb-lille-knap:disabled { opacity: .45; cursor: default; }
+.fd-ur { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--heading); font-weight: 600; }
+.fd-signaler { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .5rem; margin-top: .7rem; font-size: .88rem; }
+.fd-gruppe { color: var(--muted); padding-top: .2rem; }
+.fd-signaler > div { display: flex; flex-wrap: wrap; gap: .4rem .5rem; align-items: center; }
+.fd-ind, .fd-udg, .fd-maaler { font: inherit; font-size: .86rem; border: 1px solid var(--line-strong); border-radius: 8px; padding: .2rem .6rem; background: var(--surface); color: var(--text); }
+.fd-ind { cursor: pointer; }
+.fd-ind small { color: var(--muted); margin-left: .35rem; font-size: .7rem; }
+.fd-ind[aria-pressed='true'], .fd-udg.fd-paa { background: var(--fd-paa); border-color: var(--fd-paa); color: #fff; }
+:root[data-theme="dark"] .fd-ind[aria-pressed='true'], :root[data-theme="dark"] .fd-udg.fd-paa { color: #06210f; }
+.fd-ind[aria-pressed='true'] small { color: inherit; }
+.fd-udg { border-style: dashed; border-radius: 999px; }
+.fd-udg.fd-paa { border-style: solid; }
+.fd-maaler { border-color: var(--line); background: linear-gradient(90deg, var(--accent-dim) var(--fyldt, 0%), transparent var(--fyldt, 0%)); font-variant-numeric: tabular-nums; }
+.fd-maaling { display: inline-flex; align-items: center; gap: .5rem; }
+.fd-maaling output { min-width: 2.2rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+.fd-besked-koer { min-height: 1.4rem; margin: .5rem 0 .3rem; font-size: .86rem; color: var(--muted); }
+.fd-rul { overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: .6rem; }
+.fd-svg { display: block; height: auto; max-width: none; margin: 0 auto; }
+@media (min-width: 40rem) { .fd-svg { max-width: 100%; } }
+.fd-vis .fd-knapper { margin-top: .6rem; }
+.fd-svg text { font-family: var(--font-sans); font-size: 13px; fill: var(--text); }
+.fd-svg .fd-navn { font-size: 14px; font-weight: 600; fill: var(--heading); }
+.fd-svg .fd-alle { font-style: italic; fill: var(--muted); }
+.fd-svg .fd-spring { font-weight: 600; fill: var(--accent-text); }
+.fd-s { fill: none; stroke: var(--text); stroke-width: 1.4; }
+.fd-bar { stroke: var(--heading); stroke-width: 3.5; }
+.fd-pil { fill: var(--text); }
+.fd-boks { fill: var(--surface-2); stroke: var(--heading); stroke-width: 1.5; }
+.fd-traef { fill: transparent; }
+.fd-fase, .fd-overgang { cursor: pointer; }
+.fd-fase:hover .fd-boks { stroke: var(--accent); stroke-width: 2; }
+.fd-overgang:hover text, .fd-overgang:hover .fd-bar { fill: var(--accent-text); stroke-width: 4.5; }
+.fd-overgang:hover text { stroke-width: 0; }
+.fd-fase.fd-paa .fd-boks { fill: var(--fd-paa); stroke: var(--fd-paa); }
+.fd-fase.fd-paa .fd-navn { fill: #fff; }
+:root[data-theme="dark"] .fd-fase.fd-paa .fd-navn { fill: #06210f; }
+.fd-overgang.fd-opfyldt text { fill: var(--fd-paa); font-weight: 600; }
+.fd-overgang.fd-opfyldt .fd-bar { stroke: var(--fd-paa); }
+.fd-svg .fd-fejl .fd-boks { stroke: var(--daarlig); } .fd-svg .fd-fejl text { fill: var(--daarlig); }
+.fd-tidsramme { overflow: hidden; }
+.fd-tidssvg { display: block; width: 100%; }
+.fd-tidssvg text { font-family: var(--font-sans); font-size: 12px; fill: var(--text); }
+.fd-tidssvg .fd-t-gruppe { font-weight: 600; fill: var(--heading); } .fd-tidssvg .fd-t-akse { fill: var(--muted); font-size: 11px; }
+.fd-t-nul { stroke: var(--line); stroke-width: 1; }
+.fd-t-ind, .fd-t-fase, .fd-t-ud { fill: none; stroke-width: 2; }
+.fd-t-ind { stroke: var(--accent); } .fd-t-fase { stroke: var(--heading); } .fd-t-ud { stroke: var(--fd-paa); }
+.fd-sikker { display: flex; gap: .6rem; align-items: flex-start; margin: .8rem 0 1.2rem; font-size: .92rem; }
+.fd-sikker input { margin-top: .45rem; } .fd-sikker small { display: block; color: var(--muted); }
+.fd-ladder { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: .4rem 1rem 1rem; overflow-x: auto; }
+@media (min-width: 40rem) { .fd-ladder { max-height: 44rem; overflow-y: auto; } }
+.ld-net p { margin: .9rem 0 .1rem; font-size: .84rem; color: var(--muted); position: sticky; left: 0; width: max-content; } .ld-net p span { color: var(--heading); font-weight: 600; }
+.ld-net svg { display: block; }
+.ld-net line, .ld-net path, .ld-net rect { fill: none; stroke: var(--text); stroke-width: 1.4; }
+.ld-net .ld-skinne { stroke-width: 3; stroke: var(--muted); }
+.ld-net text { font-family: var(--font-sans); font-size: 12px; fill: var(--text); }
+.ld-net .ld-type, .ld-net .ld-sr { font-weight: 700; fill: var(--heading); } .ld-net .ld-ben { fill: var(--muted); font-size: 11px; } .ld-net .ld-vaerdi { fill: var(--fd-paa); font-weight: 600; }
+.ld-net .ld-paa line, .ld-net .ld-paa path, .ld-net .ld-paa rect { stroke: var(--fd-paa); stroke-width: 2.4; }
+.ld-net .ld-paa text { fill: var(--fd-paa); }
+.fd-iotabel { overflow-x: auto; margin-bottom: .6rem; }
+.fd-iotabel table { display: table; min-width: 34rem; } .fd-iotabel input { width: 100%; }
+.fd-iotabel td:nth-child(4) { width: 8rem; }
+.fd-st { margin: 1rem 0; } .fd-st summary { cursor: pointer; } .fd-st pre { max-height: 30rem; overflow: auto; font-size: .82rem; margin-top: .6rem; }
+@media print { .fd-skriv, .fd-styr, .fd-signaler, .fd-knapper, .fd-besked-koer { display: none; } }
+
 /* Kredsløbet over vektordiagrammet */
 .vd-kreds figcaption { margin-top: .4rem; }
 .vd-rul { overflow-x: auto; }

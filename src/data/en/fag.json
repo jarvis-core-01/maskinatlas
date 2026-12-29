@@ -9,6 +9,11 @@
       "navn": "Electrical engineering",
       "omraadeNavn": "Topics",
       "fodnote": "The topics follow the school's curriculum guide (UV-vejl 140, E2026). In some subjects they are the exam areas, in others the headings of the learning objectives, and in a few places I have grouped the learning objectives by topic. The content under the topics is my own."
+    },
+    "Aut": {
+      "navn": "Automation",
+      "omraadeNavn": "Topics",
+      "fodnote": "The topics follow the school's curriculum guide (UV-vejl 150, E2026), where I have grouped what belongs together. The content under the topics is my own."
     }
   },
   "fag": {
@@ -184,6 +189,24 @@
         "Instrument transformers",
         "Earthing in high-voltage installations",
         "Switching and earthing in high-voltage installations"
+      ]
+    },
+    "procesanalyse-og-automation": {
+      "slug": "process-analysis-and-automation",
+      "navn": "Process analysis and automation",
+      "omraader": [
+        "Control and regulation",
+        "PLC: structure, operation and programming",
+        "Sequence charts and sequential control",
+        "Digital and analogue signals",
+        "SCADA, data acquisition and data communication",
+        "Measurements and sensors",
+        "Process analysis: step response and types of system",
+        "Types of controller",
+        "Tuning controllers",
+        "Cascade, feedforward and other forms of control",
+        "Valves and other final control elements",
+        "P&I diagrams and block diagrams"
       ]
     }
   },

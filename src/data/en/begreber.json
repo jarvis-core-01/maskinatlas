@@ -2968,9 +2968,14 @@
       "d": "A PLC language in which the program is drawn as blocks (AND, OR, timers, counters, PID etc.) connected by signal lines. It gives a good overview of the signal paths, especially in control."
     },
     "sekvensdiagram": {
-      "t": "Sequence diagram and timing diagram",
-      "kort": "when each component is on",
-      "d": "A diagram that shows the state of each component step by step in a sequence, for example which cylinders are out or in. It is used to describe and programme a sequential control and to find out which signals are needed to move on."
+      "t": "Timing diagram",
+      "kort": "when each signal is on",
+      "d": "A diagram with a horizontal line for each signal, so that you can see when it is on and off during the sequence. It shows the order in which sensors, valves and cylinders change, and is good for finding faults in a sequence. It is not the same as a sequence chart, which shows the phases and the conditions between them."
+    },
+    "fasediagram": {
+      "t": "Sequence chart",
+      "kort": "the phases of a sequence and the way on",
+      "d": "A drawing of a sequential control as a series of phases. Each phase is a box with what is on, and between the boxes is the condition that must be met to move on. An output must not change in the middle of a phase; if it has to, the phase is split in two. In the PLC, each phase typically becomes a bit that is set and reset."
     },
     "grafcet": {
       "t": "GRAFCET (SFC)",

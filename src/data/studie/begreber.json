@@ -9274,6 +9274,7 @@
    "kort": "trin i en fast rækkefølge",
    "d": "En styring, der afvikler et forløb trin for trin i fast orden. Den går videre til næste trin, når en betingelse er opfyldt eller en tid er gået, fx start af en separator eller en hjælpemotor. Den beskrives med et fasediagram eller en GRAFCET.",
    "se": [
+    "fasediagram",
     "grafcet",
     "sekvensdiagram",
     "kombinatorisk"
@@ -9383,10 +9384,11 @@
   {
    "id": "sekvensdiagram",
    "kat": "Styring",
-   "t": "Sekvensdiagram og fasediagram",
-   "kort": "hvornår hver komponent er tændt",
-   "d": "Et diagram, der viser hver komponents tilstand trin for trin i en sekvens, fx hvilke cylindre der er ude eller inde. Det bruges til at beskrive og programmere en sekvensstyring og til at finde ud af, hvilke signaler der skal til for at gå videre.",
+   "t": "Sekvensdiagram (tidsdiagram)",
+   "kort": "hvornår hvert signal er til",
+   "d": "Et diagram med en vandret linje for hvert signal, så man kan se, hvornår det er til og fra under forløbet. Det viser rækkefølgen, som følere, ventiler og cylindre skifter i, og er godt til at finde fejl i en sekvens. Det er ikke det samme som et fasediagram, hvor man ser faserne og betingelserne imellem dem.",
    "se": [
+    "fasediagram",
     "sekvens",
     "grafcet"
    ]
@@ -9481,6 +9483,19 @@
    "se": [
     "scantid",
     "plc"
+   ]
+  },
+  {
+   "id": "fasediagram",
+   "kat": "Styring",
+   "t": "Fasediagram",
+   "kort": "faserne i en sekvens og vejen videre",
+   "d": "En tegning af en sekvensstyring som en række faser. Hver fase er en kasse med det, der er tændt, og imellem kasserne står den betingelse, der skal være opfyldt for at komme videre. En udgang må ikke skifte midt i en fase; skal den det, deles fasen i to. I PLC'en bliver hver fase typisk til en bit, der bliver sat og nulstillet.",
+   "se": [
+    "sekvens",
+    "sekvensdiagram",
+    "grafcet",
+    "setreset"
    ]
   },
   {

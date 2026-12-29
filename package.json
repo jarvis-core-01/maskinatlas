@@ -14,7 +14,7 @@
     "preview": "astro preview",
     "app": "node scripts/byg-app.mjs",
     "astro": "astro",
-    "tjek": "node scripts/tjek-formler.mjs",
+    "tjek": "node scripts/tjek-formler.mjs && node scripts/tjek-fasediagram.mjs",
     "hent-studiedata": "node scripts/hent-studiedata.mjs",
     "ts-diagram": "node scripts/ts-diagram.mjs"
   },

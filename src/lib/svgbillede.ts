@@ -14,7 +14,7 @@ const EGENSKABER = [
 const MAKS_BREDDE = 720;
 
 /** Kopien af tegningen som SVG-tekst, beskåret til indholdet. Skal køre synkront: temaet skiftes kort undervejs. */
-function svgTekst(svg: SVGSVGElement, indhold: SVGGraphicsElement, ekstra: Element | null) {
+function svgTekst(svg: SVGSVGElement, indhold: SVGGraphicsElement, ekstra: Element | null, maks: number) {
   const rod = document.documentElement;
   const tema = rod.dataset.theme;
   rod.dataset.theme = 'light';
@@ -36,7 +36,7 @@ function svgTekst(svg: SVGSVGElement, indhold: SVGGraphicsElement, ekstra: Eleme
     if (!b.width && !b.height) throw new Error('tom tegning');
     const m = 14;
     const [x, y, w, h] = [b.x - m, b.y - m, b.width + 2 * m, b.height + 2 * m];
-    const skala = Math.min(2, MAKS_BREDDE / w);
+    const skala = Math.min(maks > MAKS_BREDDE ? 3 : 2, maks / w);
     klon.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
     klon.setAttribute('width', String(Math.round(w * skala)));
     klon.setAttribute('height', String(Math.round(h * skala)));
@@ -50,10 +50,11 @@ function svgTekst(svg: SVGSVGElement, indhold: SVGGraphicsElement, ekstra: Eleme
 
 /**
  * Tegningen som PNG på hvid baggrund. indhold er gruppen med selve tegningen (billedet beskæres til den), og
- * ekstra er fx <defs> med pilespidser, der ligger i en anden SVG på siden.
+ * ekstra er fx <defs> med pilespidser, der ligger i en anden SVG på siden. maks er billedets største bredde i pixel;
+ * til en rapport skal den være større end til Mathcad.
  */
-export function svgTilPng(svg: SVGSVGElement, indhold: SVGGraphicsElement, ekstra: Element | null = null): Promise<Blob> {
-  const { tekst, w, h } = svgTekst(svg, indhold, ekstra);
+export function svgTilPng(svg: SVGSVGElement, indhold: SVGGraphicsElement, ekstra: Element | null = null, maks = MAKS_BREDDE): Promise<Blob> {
+  const { tekst, w, h } = svgTekst(svg, indhold, ekstra, maks);
   return new Promise((ok, fejl) => {
     const url = URL.createObjectURL(new Blob([tekst], { type: 'image/svg+xml' }));
     const billede = new Image();
