@@ -1,6 +1,7 @@
 // Det, der sker på siden Fasediagram: man skriver til venstre, og tegning, simulering, ladder og fil følger med.
 // Tekster og eksempler kommer fra src/views/Fasediagram.astro.
 import { kopierBillede, svgTilPng } from '../svgbillede.ts';
+import { advarsler, DELE, FOELERE, kobl, koerTank, muligheder, nyTank, vagt, type Del, type Kobling, type Punkt } from './anlaeg.ts';
 import { fraLink, rens, tilLink } from './gem.ts';
 import { iecTekst, tilLadder, tilST, type Program } from './ladder.ts';
 import { ident, laesDiagram, type Diagram, type Fase, type Fejl, type Laest, type Overgang } from './model.ts';
@@ -8,6 +9,7 @@ import { tilXml } from './plcopen.ts';
 import { regn, scan, start as startTilstand, type Tilstand } from './simuler.ts';
 import { tegnFasediagram } from './tegn.ts';
 import { netBredde, programBredde, stroem, tegnNet } from './tegnladder.ts';
+import type { TankVisning } from './tank3d.ts';
 import { tjek } from './tjek.ts';
 
 const LAGER = 'fasediagram';
@@ -30,6 +32,11 @@ export function startSide(rod: HTMLElement) {
   let fejl: Fejl[] = [];
   let p: Program | null = null;
   let s: Tilstand | null = null;
+  // Tanken i 3D: dens tilstand, hvad der sidder på hver del, og selve billedet, når det er hentet
+  let tank = nyTank();
+  let kobling: Kobling = {};
+  let visning: TankVisning | null = null;
+  let fane: 'diagram' | 'tank' = 'diagram';
 
   // ------------------------------------------------------------------ gem, fortryd og link
   const historik: string[] = [];
@@ -131,6 +138,8 @@ export function startSide(rod: HTMLElement) {
     const i = Number(el.dataset.i);
     if (el.matches('[data-sikker]')) { husk(); d.sikker = (el as unknown as HTMLInputElement).checked || undefined; opdater(); return; }
     if (el.matches('[data-io]')) { ioAendret(el); return; }
+    if (el.matches('[data-tank-styrer]')) { husk(); d.tank = (el as unknown as HTMLInputElement).checked || undefined; opdater(); return; }
+    if (el.dataset.del) { husk(); (d.anlaeg ??= {})[el.dataset.del] = el.value; el.blur(); opdater(); return; }
     if (!o || !el.dataset.felt || el.tagName !== 'SELECT') return;
     husk();
     if (el.dataset.felt === 'til') { if (el.value === '-') o.til.splice(i, 1); else o.til[i] = el.value; }
@@ -249,7 +258,9 @@ export function startSide(rod: HTMLElement) {
         if (v.slags === 'analog') s.tal[v.navn] = gammel && g ? gammel.tal[v.navn] : graenser(v.navn).start;
       }
     } else { s = null; koerer = false; }
+    kobling = d.tank ? kobl(l, d.anlaeg) : {};
     bygSignaler();
+    bygTank();
     bygLadder();
     bygIo();
     forfra();
@@ -300,11 +311,14 @@ export function startSide(rod: HTMLElement) {
   }
   function forfra() {
     tid = 0; rest = 0; sprang = ''; puls.clear(); spor.clear();
+    tank = nyTank();
     vis(true);
   }
   function etScan() {
     if (!p || !s) return;
+    if (d.tank) foelere();
     const g = scan(p, s, SCAN);
+    if (d.tank) koerTank(tank, taendt(), SCAN / 1000);
     tid += SCAN;
     if (g.sprunget.length) sprang = p.variabler.filter((v) => g.sprunget.includes(v.navn)).map((v) => `"${v.tekst}"`).join(', ');
     for (const v of p.variabler) if (v.type === 'BOOL' && (v.slags === 'ind' || v.slags === 'fase' || v.slags === 'ud')) {
@@ -315,6 +329,14 @@ export function startSide(rod: HTMLElement) {
     }
     for (const [n, slut] of puls) if (tid >= slut) { puls.delete(n); const v = p.variabler.find((x) => x.navn === n); if (v) s.bit[n] = !!v.nc; }
   }
+  /** Tanken sætter følerne, før programmet kører, som på et rigtigt anlæg. */
+  function foelere() {
+    const nc = (n: string) => !!p!.variabler.find((v) => v.navn === n)?.nc;
+    for (const f of ['ls_lav', 'ls_hoej'] as const) if (kobling[f]) s!.bit[kobling[f]] = vagt(tank, f) !== nc(kobling[f]);
+    if (kobling.niveau) s!.tal[kobling.niveau] = Math.round(tank.niveau * 10) / 10;
+    if (kobling.temp) s!.tal[kobling.temp] = Math.round(tank.temp * 10) / 10;
+  }
+  const taendt = () => Object.fromEntries(DELE.map((x) => [x, !!(kobling[x] && s?.bit[kobling[x]])])) as Record<Del, boolean>;
   function loekke(nu: number) {
     if (!koerer) return;
     const dt = Math.min(250, nu - sidstBillede);
@@ -358,6 +380,8 @@ export function startSide(rod: HTMLElement) {
     if (ny && tid > SCAN) foelg(ny);
     for (const n of p.netvaerk) if (n.k === 'logik' && n.kilde) tegning.querySelector(`[data-ejer="${n.kilde.ejer}"][data-nr="${n.kilde.nr}"]`)?.classList.toggle('fd-opfyldt', tid > 0 && regn(n.kilde.naar, st));
     for (const el of rod.querySelectorAll<HTMLElement>('[data-ind]')) el.setAttribute('aria-pressed', String(paavirket(el.dataset.ind!, el.dataset.nc === '1')));
+    for (const el of rod.querySelectorAll<HTMLInputElement>('[data-analog]')) if (el.disabled) { el.value = String(st.tal[el.dataset.analog!]); el.nextElementSibling!.textContent = fmt(st.tal[el.dataset.analog!], 0); }
+    visTank();
     for (const el of rod.querySelectorAll<HTMLElement>('[data-udgang]')) el.classList.toggle('fd-paa', st.bit[el.dataset.udgang!]);
     for (const el of rod.querySelectorAll<HTMLElement>('[data-maaler]')) {
       const n = p.netvaerk.find((x) => (x.k === 'timer' || x.k === 'taeller') && x.navn === el.dataset.maaler)!;
@@ -389,9 +413,11 @@ export function startSide(rod: HTMLElement) {
     if (!p || !s) return;
     const vist = (n: string) => [...l.symboler.values()].find((x) => x.ident === n)?.navn ?? n;
     ind.innerHTML = p.variabler.filter((v) => v.slags === 'ind' || v.slags === 'analog').map((v) => {
-      if (v.slags === 'ind') return `<button type="button" class="fd-ind" data-ind="${v.navn}" data-nc="${v.nc ? 1 : 0}" aria-pressed="false">${esc(vist(v.navn))}${v.nc ? '<small>NC</small>' : ''}</button>`;
+      // En føler, som tanken styrer, kan ses, men ikke trykkes på
+      const auto = d.tank && FOELERE.some((x) => kobling[x] === v.navn) ? ` disabled title="${esc(tx.tankStyrer)}"` : '';
+      if (v.slags === 'ind') return `<button type="button" class="fd-ind" data-ind="${v.navn}" data-nc="${v.nc ? 1 : 0}" aria-pressed="false"${auto}>${esc(vist(v.navn))}${v.nc ? '<small>NC</small>' : ''}</button>`;
       const g = graenser(v.navn);
-      return `<label class="fd-maaling">${esc(vist(v.navn))} <input type="range" data-analog="${v.navn}" min="${g.min}" max="${g.maks}" step="${g.maks - g.min > 200 ? 5 : 1}" value="${s!.tal[v.navn]}"><output>${fmt(s!.tal[v.navn], 0)}</output></label>`;
+      return `<label class="fd-maaling">${esc(vist(v.navn))} <input type="range" data-analog="${v.navn}" min="${g.min}" max="${g.maks}" step="${g.maks - g.min > 200 ? 5 : 1}" value="${s!.tal[v.navn]}"${auto}><output>${fmt(s!.tal[v.navn], 0)}</output></label>`;
     }).join('') || `<span class="meta">${tx.ingenInd}</span>`;
     ud.innerHTML = p.variabler.filter((v) => v.slags === 'ud').map((v) => `<span class="fd-udg" data-udgang="${v.navn}">${esc(vist(v.navn))}</span>`).join('') +
       p.netvaerk.filter((n) => n.k === 'timer' || n.k === 'taeller').map((n) => `<span class="fd-maaler" data-maaler="${(n as { navn: string }).navn}">${esc((n as { navn: string }).navn)} <b></b></span>`).join('') || `<span class="meta">${tx.ingenUd}</span>`;
@@ -414,6 +440,54 @@ export function startSide(rod: HTMLElement) {
     s.tal[el.dataset.analog] = Number(el.value);
     el.nextElementSibling!.textContent = fmt(Number(el.value), 0);
     vis(true);
+  });
+
+  // ------------------------------------------------------------------ tanken i 3D
+  const ramme = q('[data-tank]');
+  let henter = false;
+  async function vaelgFane(ny: typeof fane) {
+    fane = ny;
+    for (const k of rod.querySelectorAll<HTMLElement>('[data-fane]')) k.setAttribute('aria-pressed', String(k.dataset.fane === fane));
+    svg.parentElement!.hidden = fane !== 'diagram';
+    ramme.hidden = q('[data-kobling]').hidden = fane !== 'tank';
+    if (fane !== 'tank') return;
+    if (!visning && !henter) {
+      henter = true;
+      q('[data-tank-info]').textContent = tx.henter;
+      try {
+        const { startTank } = await import('./tank3d.ts');
+        visning = startTank(ramme);
+        bygTank();
+      } catch { q('[data-tank-info]').textContent = tx.ingen3d; }
+      henter = false;
+    }
+    vis(true);
+  }
+  /** Navnene ved tankens dele og listerne, hvor man selv kan vælge. */
+  function bygTank() {
+    const punkter = [...DELE, ...FOELERE] as Punkt[];
+    const navnFor = (id?: string) => [...l.symboler.values()].find((x) => x.ident === id)?.navn;
+    visning?.navne(Object.fromEntries(punkter.map((x) => [x, { navn: navnFor(kobling[x]) ?? tx[`tk_${x}`], koblet: !!kobling[x] }])) as Record<Punkt, { navn: string; koblet: boolean }>);
+    const liste = q('[data-kobling-liste]');
+    if (!liste.contains(document.activeElement)) liste.innerHTML = punkter.map((x) => `<label><span>${tx[`tk_${x}`]}</span><select data-del="${x}"><option value="">${tx.intet}</option>${muligheder(l, x).map((y) => `<option value="${y.ident}"${kobling[x] === y.ident ? ' selected' : ''}>${esc(y.navn)}</option>`).join('')}</select></label>`).join('');
+    q<HTMLInputElement>('[data-tank-styrer]').checked = !!d.tank;
+    q('[data-tank-styrer-felt]').hidden = !d.tank && !visning;
+  }
+  function visTank() {
+    if (!visning || !s || fane !== 'tank') return;
+    const til = { ...taendt(), ls_lav: vagt(tank, 'ls_lav'), ls_hoej: vagt(tank, 'ls_hoej'), niveau: false, temp: false };
+    visning.opdater(tank, til, koerer ? Number(q<HTMLSelectElement>('[data-fart]').value) : 0);
+    const aktive = d.faser.filter((x) => s!.bit[l.faseIdent.get(x.id)!]).map((x) => x.navn).join(' + ');
+    q('[data-tank-info]').innerHTML = `<b>${esc(aktive || d.faser[0].navn)}</b><span>${tx.tk_niveau} ${fmt(tank.niveau, 0)} %</span><span>${fmt(tank.temp, 0)} °C</span>`;
+    const uden = !DELE.some((x) => kobling[x]);
+    q('[data-tank-advarsel]').textContent = !d.tank ? tx.tankFra : uden ? tx.tankTom : advarsler(tank).map((x) => (en ? x.en : x.da)).join(' · ');
+  }
+  rod.addEventListener('click', (e) => {
+    const k = (e.target as Element).closest<HTMLElement>('[data-fane]');
+    if (!k) return;
+    const ny = k.dataset.fane as typeof fane;
+    if (ny === 'tank' && !d.tank) { husk(); d.tank = true; opdater(); }
+    void vaelgFane(ny);
   });
 
   // ------------------------------------------------------------------ tidsdiagram
@@ -543,9 +617,10 @@ export function startSide(rod: HTMLElement) {
     byg();
   });
   const knapper = [...rod.querySelectorAll<HTMLButtonElement>('[data-eksempel]')];
-  knapper.forEach((k, i) => k.addEventListener('click', () => { husk(); d = klon(eks[i].d); s = null; saetKoerer(false); byg(); }));
-  q('[data-tomt-knap]').addEventListener('click', () => { husk(); d = klon(tom); s = null; saetKoerer(false); byg('[data-kort] [data-id="f2"] [data-felt="navn"]'); });
+  knapper.forEach((k, i) => k.addEventListener('click', () => { husk(); d = klon(eks[i].d); s = null; saetKoerer(false); byg(); void vaelgFane(d.tank ? 'tank' : 'diagram'); }));
+  q('[data-tomt-knap]').addEventListener('click', () => { husk(); d = klon(tom); s = null; saetKoerer(false); void vaelgFane('diagram'); byg('[data-kort] [data-id="f2"] [data-felt="navn"]'); });
 
   d = hent() ?? klon(eks[0].d);
   byg();
+  void vaelgFane(d.tank ? 'tank' : 'diagram');
 }

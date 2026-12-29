@@ -1,5 +1,6 @@
 // Et fasediagram som tekst: i browserens lager og i et link. Et link kan komme fra hvem som helst, så alt bliver
 // tjekket og skåret til, før det bruges.
+import { DELE, FOELERE } from './anlaeg.ts';
 import type { Diagram, Fase, Overgang } from './model.ts';
 
 const tekst = (x: unknown, maks: number) => (typeof x === 'string' ? x.slice(0, maks) : '');
@@ -30,6 +31,12 @@ export function rens(x: unknown): Diagram | null {
   };
   if (Object.keys(io).length) d.io = io;
   if (raa.sikker === true) d.sikker = true;
+  if (raa.tank === true) d.tank = true;
+  if (raa.anlaeg && typeof raa.anlaeg === 'object') {
+    const a: Record<string, string> = {};
+    for (const p of [...DELE, ...FOELERE]) { const v = (raa.anlaeg as Record<string, unknown>)[p]; if (typeof v === 'string' && /^[A-Za-z0-9_]{0,80}$/.test(v)) a[p] = v; }
+    if (Object.keys(a).length) d.anlaeg = a;
+  }
   return d.faser.length ? d : null;
 }
 

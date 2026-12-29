@@ -7,6 +7,7 @@ import AppFold from '../components/AppFold.astro';
 import { APP } from '../data/app';
 import { data } from '../i18n/data';
 import { sti, type Sprog } from '../i18n/sprog';
+import { HOEJ, LAV } from '../lib/fasediagram/anlaeg';
 import { eksempler, tomt } from '../lib/fasediagram/eksempler';
 
 interface Props { sprog: Sprog }
@@ -21,6 +22,7 @@ const T = en
       beskrivelse: 'Draw a sequence chart by writing the phases, run it step by step and get the ladder program for the PLC.',
       fag: 'Process analysis and automation',
       lead: 'Write the phases, and the chart is drawn for you. Press Run to see the sequence work. You get the ladder program as well.',
+      visning: 'View', diagramFane: 'Chart', tankFane: 'Tank in 3D', tankStyrer: 'Let the tank control the sensors', kobling: 'What controls what?', koblingTekst: 'The parts find their signals by the names in your chart. If one is wrong, choose it here.',
       eksempler: 'Examples', tomt: 'Empty chart', navn: 'Name', faser: 'Phases', nyFase: 'Add phase', fortryd: 'Undo', alle: 'From all phases', nyAlle: 'Add stop from all phases',
       fart: 'Speed', trin: 'One scan', forfra: 'Restart', ind: 'Inputs', ud: 'Outputs', diagram: 'The sequence chart',
       billede: 'Copy as picture', link: 'Copy link', tid: 'Timing diagram', tidTekst: 'What has been on, over time. Press Run and use the inputs.',
@@ -34,6 +36,7 @@ const T = en
       beskrivelse: 'Tegn et fasediagram ved at skrive faserne, kør sekvensen trin for trin, og få ladderprogrammet til PLC\'en.',
       fag: 'Procesanalyse og automation',
       lead: 'Skriv faserne, så bliver diagrammet tegnet. Tryk Kør, og se sekvensen virke. Du får også ladderprogrammet.',
+      visning: 'Visning', diagramFane: 'Diagram', tankFane: 'Tank i 3D', tankStyrer: 'Lad tanken styre følerne', kobling: 'Hvad styrer hvad?', koblingTekst: 'Delene finder selv deres signaler ud fra navnene i dit diagram. Er en af dem forkert, vælger du den her.',
       eksempler: 'Eksempler', tomt: 'Tomt diagram', navn: 'Navn', faser: 'Faser', nyFase: 'Ny fase', fortryd: 'Fortryd', alle: 'Fra alle faser', nyAlle: 'Nyt stop fra alle faser',
       fart: 'Fart', trin: 'Ét gennemløb', forfra: 'Forfra', ind: 'Indgange', ud: 'Udgange', diagram: 'Fasediagrammet',
       billede: 'Kopiér som billede', link: 'Kopiér link', tid: 'Tidsdiagram', tidTekst: 'Det, der har været tændt, over tid. Tryk Kør, og brug indgangene.',
@@ -51,6 +54,8 @@ const scriptTekster = en
       navnLabel: 'Name of the phase', op: 'Move up', ned: 'Move down', slet: 'Delete phase', taendt: 'on', udEks: 'e.g. Pump, T1 = 10 s, C1 + 1', udEksInit: 'e.g. C1 = 0', nyVej: '+ another way on', nyFoersteVej: '+ way on', nyEfter: '+ phase below', fase: 'Phase',
       enFejl: '1 thing must be fixed', fejl: '# things must be fixed', enAdvarsel: '1 thing to check', advarsler: '# things to check', ingenFejl: 'No errors found',
       koer: 'Run', pause: 'Pause', retFoerst: 'Fix the errors in the phases first.', sprang: '# was skipped: its condition was already met.', trykKoer: 'Press Run or an input.', ingenInd: 'No inputs yet', ingenUd: 'No outputs yet',
+      henter: 'Fetching the tank …', ingen3d: 'The tank cannot be shown in this browser.', tankStyrer: 'Controlled by the tank', tankTom: 'Your chart does not control anything on the tank yet. Choose under What controls what, or try the example Mixing tank.', tankFra: 'The tank does not control the sensors.', intet: 'nothing',
+      tk_pumpe: 'Pump', tk_v1: 'Inlet valve', tk_v2: 'Drain valve', tk_omroerer: 'Mixer', tk_varme: 'Heater', tk_ls_lav: 'Low level', tk_ls_hoej: 'High level', tk_niveau: 'Level', tk_temp: 'Temperature',
       indgange: 'Inputs', faser: 'Phases', udgange: 'Outputs', ioNavn: 'Name', ioType: 'Type', ioKontakt: 'Contact', ioAdresse: 'Address', ioTekst: 'Description',
       hentet: 'The file has been saved.', kopieret: 'Copied.', ikkeKopieret: 'Could not be copied in this browser.', billedeKopieret: 'Copied. Paste it into your report.', billedeHentet: 'This browser cannot copy pictures, so it was saved as a file.',
     }
@@ -60,6 +65,8 @@ const scriptTekster = en
       navnLabel: 'Fasens navn', op: 'Flyt op', ned: 'Flyt ned', slet: 'Slet fasen', taendt: 'tændt', udEks: 'fx Pumpe, T1 = 10 s, C1 + 1', udEksInit: 'fx C1 = 0', nyVej: '+ en vej mere', nyFoersteVej: '+ vej videre', nyEfter: '+ fase herunder', fase: 'Fase',
       enFejl: '1 ting skal rettes', fejl: '# ting skal rettes', enAdvarsel: '1 ting at se på', advarsler: '# ting at se på', ingenFejl: 'Ingen fejl fundet',
       koer: 'Kør', pause: 'Pause', retFoerst: 'Ret først fejlene i faserne.', sprang: '# blev sprunget over: Betingelsen var allerede opfyldt.', trykKoer: 'Tryk Kør eller på en indgang.', ingenInd: 'Ingen indgange endnu', ingenUd: 'Ingen udgange endnu',
+      henter: 'Henter tanken …', ingen3d: 'Tanken kan ikke vises i denne browser.', tankStyrer: 'Styres af tanken', tankTom: 'Dit diagram styrer ikke noget på tanken endnu. Vælg under Hvad styrer hvad, eller prøv eksemplet Blandetank.', tankFra: 'Tanken styrer ikke følerne.', intet: 'ingenting',
+      tk_pumpe: 'Pumpe', tk_v1: 'Tilløbsventil', tk_v2: 'Afløbsventil', tk_omroerer: 'Omrører', tk_varme: 'Varme', tk_ls_lav: 'Lavt niveau', tk_ls_hoej: 'Højt niveau', tk_niveau: 'Niveau', tk_temp: 'Temperatur',
       indgange: 'Indgange', faser: 'Faser', udgange: 'Udgange', ioNavn: 'Navn', ioType: 'Type', ioKontakt: 'Kontakt', ioAdresse: 'Adresse', ioTekst: 'Forklaring',
       hentet: 'Filen er gemt.', kopieret: 'Kopieret.', ikkeKopieret: 'Browseren kunne ikke kopiere det.', billedeKopieret: 'Kopieret. Sæt det ind i din rapport.', billedeHentet: 'Browseren kan ikke kopiere billeder, så det er gemt som fil.',
     };
@@ -101,6 +108,12 @@ const scriptTekster = en
         <div class="fd-signaler"><span class="fd-gruppe">{T.ind}</span><div data-indgange></div></div>
         <div class="fd-signaler"><span class="fd-gruppe">{T.ud}</span><div data-udgange></div></div>
         <p class="fd-besked-koer" data-besked-koer role="status"></p>
+        <div class="tk-valg">
+          <div class="ps-tilstand" role="group" aria-label={T.visning}><button type="button" data-fane="diagram" aria-pressed="true">{T.diagramFane}</button><button type="button" data-fane="tank" aria-pressed="false">{T.tankFane}</button></div>
+          <label data-tank-styrer-felt hidden><input type="checkbox" data-tank-styrer /> {T.tankStyrer}</label>
+        </div>
+        <div class="tk-ramme" data-tank hidden><p class="tk-info" data-tank-info></p><p class="tk-advarsel" data-tank-advarsel role="status"></p></div>
+        <details class="tk-kobling" data-kobling hidden><summary>{T.kobling}</summary><p class="meta">{T.koblingTekst}</p><div data-kobling-liste></div></details>
         <div class="fd-rul"><svg class="fd-svg" data-diagram viewBox="0 0 300 200" role="img" aria-label={T.diagram}><g data-tegning></g></svg></div>
         <div class="fd-knapper">
           <button type="button" class="sb-lille-knap" data-kopier-billede>{T.billede}</button><span class="meta" data-sig="billede" aria-live="polite"></span>
@@ -174,6 +187,19 @@ const scriptTekster = en
         </tbody>
       </table>
       </AppFold>
+      <AppFold titel="The tank in 3D">
+      <p>
+        Choose <b>Tank in 3D</b>, and your chart controls a tank with a pump, two valves, a mixer and a heater. The water
+        controls the sensors: the level switches sit at {LAV} % and {HOEJ} %, and the level is measured from 0 to 100 %. If you
+        forget something, you can see it: the tank overflows, or the mixer runs in air.
+      </p>
+      <p>
+        The pump, the valves, the gear motor and the temperature sensor are models from this site:{' '}
+        <a href={d.komponentHref('centrifugalpumpe')}>centrifugal pump</a>, <a href={d.komponentHref('reguleringsventil')}>control valve</a>,{' '}
+        <a href={d.komponentHref('gearmotor')}>gear motor</a> and <a href={d.komponentHref('temperaturfoeler')}>temperature sensor</a>.
+        They are sketches, and they are not to the same scale here. The tank fills and drains much faster than a real one.
+      </p>
+      </AppFold>
       <AppFold titel="From chart to ladder">
       <ol>
         <li>Each phase gets a bit. At start-up, an R_TRIG sets the first one.</li>
@@ -226,6 +252,19 @@ const scriptTekster = en
           <tr><td><code>↑Start</code></td><td>Start er lige gået til. Så gør det ikke noget, at knappen bliver holdt nede</td></tr>
         </tbody>
       </table>
+      </AppFold>
+      <AppFold titel="Tanken i 3D">
+      <p>
+        Vælg <b>Tank i 3D</b>, så styrer dit diagram en tank med pumpe, to ventiler, omrører og varme. Vandet styrer
+        følerne: Niveauvagterne sidder ved {LAV} % og {HOEJ} %, og niveauet bliver målt fra 0 til 100 %. Glemmer du noget,
+        kan du se det: Tanken løber over, eller omrøreren kører i luften.
+      </p>
+      <p>
+        Pumpen, ventilerne, gearmotoren og temperaturføleren er modeller her fra siden:{' '}
+        <a href={d.komponentHref('centrifugalpumpe')}>centrifugalpumpe</a>, <a href={d.komponentHref('reguleringsventil')}>reguleringsventil</a>,{' '}
+        <a href={d.komponentHref('gearmotor')}>gearmotor</a> og <a href={d.komponentHref('temperaturfoeler')}>temperaturføler</a>.
+        De er skitser, og de er ikke vist i samme størrelsesforhold. Tanken fylder og tømmer meget hurtigere end en rigtig.
+      </p>
       </AppFold>
       <AppFold titel="Fra diagram til ladder">
       <ol>

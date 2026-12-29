@@ -28,6 +28,10 @@ export interface Diagram {
   io?: Record<string, { tekst?: string; adresse?: string; nc?: boolean }>;
   /** Regn alle betingelser ud, før der skiftes fase (se Valg i ladder.ts). */
   sikker?: boolean;
+  /** Kører diagrammet på 3D-tanken, så den styrer følerne? */
+  tank?: boolean;
+  /** Tankens dele, hvor man selv har valgt navnet (se kobl i anlaeg.ts). Tom tekst betyder, at intet sidder på delen. */
+  anlaeg?: Record<string, string>;
 }
 
 export type Handling =
