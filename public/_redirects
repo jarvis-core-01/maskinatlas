@@ -26,3 +26,34 @@
 /atlasvaerk https://atlasvaerk.dk/ 301
 /atlas-live/ https://atlasvaerk.dk/ 301
 /atlas-live https://atlasvaerk.dk/ 301
+# Vektordiagram, fasediagram og PID-simulator er lagt på hylden 2026-12-29 (README.md, "På hylden"). 302, for de kan komme
+# tilbage. Slet linjerne, når de gør.
+/vektordiagram /fag/elektriske-beregninger/ 302
+/vektordiagram/ /fag/elektriske-beregninger/ 302
+/webapp/vektordiagram /webapp/fag/elektriske-beregninger/ 302
+/webapp/vektordiagram/ /webapp/fag/elektriske-beregninger/ 302
+/fasediagram /fag/procesanalyse-og-automation/ 302
+/fasediagram/ /fag/procesanalyse-og-automation/ 302
+/webapp/fasediagram /webapp/fag/procesanalyse-og-automation/ 302
+/webapp/fasediagram/ /webapp/fag/procesanalyse-og-automation/ 302
+/pid-simulator /fag/procesanalyse-og-automation/ 302
+/pid-simulator/ /fag/procesanalyse-og-automation/ 302
+/webapp/pid-simulator /webapp/fag/procesanalyse-og-automation/ 302
+/webapp/pid-simulator/ /webapp/fag/procesanalyse-og-automation/ 302
+/en/phasor-diagram /en/subjects/electrical-calculations/ 302
+/en/phasor-diagram/ /en/subjects/electrical-calculations/ 302
+/webapp/en/phasor-diagram /webapp/en/subjects/electrical-calculations/ 302
+/webapp/en/phasor-diagram/ /webapp/en/subjects/electrical-calculations/ 302
+/en/sequence-chart /en/subjects/process-analysis-and-automation/ 302
+/en/sequence-chart/ /en/subjects/process-analysis-and-automation/ 302
+/webapp/en/sequence-chart /webapp/en/subjects/process-analysis-and-automation/ 302
+/webapp/en/sequence-chart/ /webapp/en/subjects/process-analysis-and-automation/ 302
+/en/pid-simulator /en/subjects/process-analysis-and-automation/ 302
+/en/pid-simulator/ /en/subjects/process-analysis-and-automation/ 302
+/webapp/en/pid-simulator /webapp/en/subjects/process-analysis-and-automation/ 302
+/webapp/en/pid-simulator/ /webapp/en/subjects/process-analysis-and-automation/ 302
+# Prøven i fejlfinding under Målinger, også på hylden.
+/maalinger/fejlfinding /maalinger/ 302
+/maalinger/fejlfinding/ /maalinger/ 302
+/en/benchmarks/troubleshooting /en/benchmarks/ 302
+/en/benchmarks/troubleshooting/ /en/benchmarks/ 302

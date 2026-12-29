@@ -80,10 +80,21 @@ formel-, begreb- og stof-id'er; et ukendt id stopper bygget. Et område uden ind
 `Base.astro` kommer med; søgesiden selv (`/soeg/`) gør ikke. Søgningen virker derfor kun i det byggede site, ikke i
 `npm run dev`. `pagefind.yml` holder formlernes LaTeX-kode og mærker som "Bruges ofte" ude af indekset.
 
+## På hylden
+
+Vektordiagram, fasediagram (med tanken i 3D) og PID-simulator er taget af sitet 2026-12-29, fordi de ikke var gode nok
+endnu. Koden er her stadig: `src/views/Vektordiagram.astro`, `Fasediagram.astro` og `PidSimulator.astro` med hver deres
+mappe eller fil i `src/lib/`. Siderne i `src/pages/` begynder med `_`, så Astro ikke bygger dem. De kommer tilbage ved at
+fjerne `_`, slette linjerne i `public/_redirects` og sætte links ind igen i menuen, på forsiden, i appen og i
+`src/data/fag.ts`.
+
+Den lille prøve i fejlfinding under Målinger er gemt væk samme dag. Tallene står i `src/data/maalinger.ts` (`PROEVER`) og
+teksten i `src/views/maalinger/Fejlfinding.astro`. Skillen Fejlfinding er stadig på siden.
+
 ## Menu, forside og token-tæller
 
 Menuen står i `src/layouts/Base.astro`. Den er kort med vilje: det, man slår op i og regner med (fag, formler, begreber,
-stoftabeller, vektordiagram og 3D-modeller), ligger i undermenuen Opslagsværk og i bjælken øverst på de sider. Forsiden
+stoftabeller og 3D-modeller), ligger i undermenuen Opslagsværk og i bjælken øverst på de sider. Forsiden
 (`src/views/Forside.astro`) har ét kort afsnit pr. punkt i menuen. CV-oplysningerne fra LinkedIn står i `src/data/profil.ts`, billedet i
 `public/img/claus.webp`.
 

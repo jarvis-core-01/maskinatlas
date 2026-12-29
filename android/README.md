@@ -1,8 +1,7 @@
 # Maskinatlas som Android-app
 
-Appen er sitet pakket ind i en app: fag, formler med regner, begreber, stoftabeller med stofberegneren, vektordiagrammet,
-fasediagrammet, PID-simulatoren, 3D-modellerne og søgningen ligger alle i appen og virker uden internet. Telefoner på dansk åbner Maskinatlas, alle
-andre Machine Atlas. Blog, AI-skills, Om, Kontakt og Værkstedet er ikke med; et link til dem åbner maskinatlas.dk i
+Appen er sitet pakket ind i en app: fag, formler med regner, begreber, stoftabeller med stofberegneren, 3D-modellerne
+og søgningen ligger alle i appen og virker uden internet. Telefoner på dansk åbner Maskinatlas, alle andre Machine Atlas. Blog, AI-skills, Om, Kontakt og Værkstedet er ikke med; et link til dem åbner maskinatlas.dk i
 telefonens browser, ligesom alle links til producenternes datablade.
 
 Appen beder ikke om nogen tilladelser og sender intet nogen steder hen. I app-udgaven af sitet er statistikken og

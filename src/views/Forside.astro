@@ -30,16 +30,13 @@ const antalSkills = skills.filter((s) => s.slags === 'studie').length;
 const fmt = datoLang(sprog);
 const tal = heltal(sprog);
 const FUGTIG_LUFT = 1; // fugtig luft har sin egen side ved siden af stofferne i stof.json
-// Samme punkter og rækkefølge som undermenuen Opslagsværk (Base.astro). Vektordiagrammet er ét værktøj og har intet tal.
-const opslag: { href: string; navn: string; tal?: number; tekst: string }[] = en
+// Samme punkter og rækkefølge som undermenuen Opslagsværk (Base.astro).
+const opslag: { href: string; navn: string; tal: number; tekst: string }[] = en
   ? [
       { href: sti(sprog, 'fag'), navn: 'Subjects', tal: d.fag.length, tekst: 'With exam areas and topics.' },
       { href: sti(sprog, 'formler'), navn: 'Formulas', tal: d.formler.length, tekst: 'With a calculator that finds the variable you are missing.' },
       { href: sti(sprog, 'begreber'), navn: 'Concepts', tal: d.begreber.length, tekst: 'Briefly explained, with symbol and unit.' },
       { href: sti(sprog, 'stoftabeller'), navn: 'Property tables', tal: stof.stoffer.length + FUGTIG_LUFT, tekst: 'Water, refrigerants and humid air.' },
-      { href: sti(sprog, 'vektordiagram'), navn: 'Phasor diagram', tekst: 'Three-phase loads, drawn and calculated.' },
-      { href: sti(sprog, 'fasediagram'), navn: 'Sequence chart', tekst: 'Draw it, run it and get the ladder.' },
-      { href: sti(sprog, 'pidsimulator'), navn: 'PID simulator', tekst: 'Read, tune and run a control loop.' },
       { href: sti(sprog, 'modeller'), navn: '3D models', tal: d.komponenter.length, tekst: 'Sketches of components you can rotate.' },
     ]
   : [
@@ -47,9 +44,6 @@ const opslag: { href: string; navn: string; tal?: number; tekst: string }[] = en
       { href: sti(sprog, 'formler'), navn: 'Formler', tal: d.formler.length, tekst: 'Med en regner, der finder den variabel, du mangler.' },
       { href: sti(sprog, 'begreber'), navn: 'Begreber', tal: d.begreber.length, tekst: 'Kort forklaret, med symbol og enhed.' },
       { href: sti(sprog, 'stoftabeller'), navn: 'Stoftabeller', tal: stof.stoffer.length + FUGTIG_LUFT, tekst: 'Vand, kølemidler og fugtig luft.' },
-      { href: sti(sprog, 'vektordiagram'), navn: 'Vektordiagram', tekst: '3-faset belastning, tegnet og regnet.' },
-      { href: sti(sprog, 'fasediagram'), navn: 'Fasediagram', tekst: 'Tegn det, kør det, og få ladderen.' },
-      { href: sti(sprog, 'pidsimulator'), navn: 'PID-simulator', tekst: 'Aflæs, indstil og kør en sløjfe.' },
       { href: sti(sprog, 'modeller'), navn: '3D-modeller', tal: d.komponenter.length, tekst: 'Skitser af komponenter, du kan dreje.' },
     ];
 // Seks modeller i én række mellem Opslagsværk og Projekter (Claus 2026-12-28: de skal promoveres lidt, men ikke fylde ret

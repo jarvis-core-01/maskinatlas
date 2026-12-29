@@ -47,8 +47,8 @@ export const tegnebraet: Projekt[] = [
     en: { titel: 'Reference tables', tekst: 'Materials, friction, roughness, loss coefficients (ζ), fuels and bolts, with sources.', slags: 'Tables' },
   },
   {
-    titel: 'Flere anlæg', tekst: 'Tanken under Fasediagram er det første anlæg af komponenterne. Det næste kan være et hydraulik- eller køleanlæg.', slags: 'Modeller',
-    en: { titel: 'More plants', tekst: 'The tank under Sequence chart is the first plant made of the components. The next could be a hydraulic or refrigeration system.', slags: 'Models' },
+    titel: 'Anlæg', tekst: 'Komponenterne sat sammen til hele anlæg, fx et pumpe- eller hydraulikanlæg.', slags: 'Modeller',
+    en: { titel: 'Plants', tekst: 'The components put together into whole plants, e.g. a pump or hydraulic system.', slags: 'Models' },
   },
 ];
 
@@ -63,17 +63,6 @@ export const vaerksted: Projekt[] = [
       titel: 'A skill that draws P&IDs',
       tekst: "Scott Duncan's open source P&ID generator, tested on three tasks from the field, with and without the skill. It comes on the site when it draws better than the AI on its own. Today the American units and symbols pull it down.",
       slags: 'Skill',
-    },
-  },
-  {
-    titel: 'Flere vektordiagrammer',
-    tekst:
-      '1-faset R, L og C, fasekompensering, spændingsfald, transformer, synkrongenerator og asynkronmotor, og kortslutninger og afbrudte faser i 3-faset.',
-    slags: 'Værktøj',
-    en: {
-      titel: 'More phasor diagrams',
-      tekst: 'Single-phase R, L and C, power factor correction, voltage drop, transformer, synchronous generator and induction motor, and short circuits and open phases in three-phase systems.',
-      slags: 'Tool',
     },
   },
   {
@@ -97,11 +86,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
-  { dato: '2026-12-29', titel: 'En tank i 3D, der kører efter det fasediagram, man tegner', href: '/fasediagram/', en: { titel: 'A tank in 3D that runs on the sequence chart you draw' } },
   { dato: '2026-12-29', titel: 'Målinger: Hydraulik og pneumatik, 19 opgaver med symboler, diagrammer og beregninger', href: '/maalinger/', en: { titel: 'Benchmarks: Hydraulics and pneumatics, 19 tasks with symbols, diagrams and calculations' } },
-  { dato: '2026-12-29', titel: 'PID-simulator: aflæs et trinsvar, indstil regulatoren, og kør sløjfen selv', href: '/pid-simulator/', en: { titel: 'PID simulator: read a step response, tune the controller and run the loop yourself' } },
-  { dato: '2026-12-29', titel: 'Fasediagram: skriv faserne, kør sekvensen, og få ladderprogrammet', href: '/fasediagram/', en: { titel: 'Sequence chart: write the phases, run the sequence and get the ladder program' } },
-  { dato: '2026-12-29', titel: "Målinger: en lille prøve i fejlfinding, hvor AI'en skal vurdere en maskine ud fra aflæsninger", href: '/maalinger/', en: { titel: 'Benchmarks: a small trial in troubleshooting, where the AI has to judge a machine from its readings' } },
   { dato: '2026-12-28', titel: 'Målinger: Forbrændingsmotorer, 27 opgaver løst tre gange af hver model', href: '/maalinger/', en: { titel: 'Benchmarks: Internal combustion engines, 27 tasks solved three times by each model' } },
   { dato: '2026-12-28', titel: 'Målinger: Centrifugalpumper, 30 opgaver med kurverne vedlagt', href: '/maalinger/', en: { titel: 'Benchmarks: Centrifugal pumps, 30 tasks with the curves included' } },
   { dato: '2026-12-28', titel: 'AI-skill til elektriske installationer: et regneprogram med de danske regneregler, prøvet på 89 tal fra løste opgaver og autorisationsprøver', href: '/skills/', en: { titel: 'AI skill for electrical installations: a calculation program with the Danish rules, checked against 89 numbers from solved problems and authorisation exams' } },
@@ -117,7 +102,6 @@ export const iDrift: Leveret[] = [
   { dato: '2026-12-15', titel: "Tjeklisten for, hvornår en skill kommer med, også skills lavet af andre", href: '/skills/', en: { titel: 'The checklist for when a skill gets in, including skills made by others' } },
   { dato: '2026-12-15', titel: 'AI-skills ordnet efter arbejdsopgave, med en side til hver skill og de opgaver, den er testet på', href: '/skills/', en: { titel: 'AI skills sorted by task, with a page for each skill and the tasks it is tested on' } },
   { dato: '2026-12-11', titel: 'Maskinatlas som app til Android, der også virker uden internet', href: '/app/', en: { titel: 'Machine Atlas as an Android app that also works without internet' } },
-  { dato: '2026-12-10', titel: 'Vektordiagram for 3-faset belastning: strømmene tegnet i spændingstrekanten', href: '/vektordiagram/', en: { titel: 'Phasor diagram for three-phase loads: the currents drawn in the voltage triangle' } },
   { dato: '2026-12-09', titel: 'Maskinatlas på engelsk: hele sitet som Machine Atlas under /en/', href: '/', en: { titel: 'Machine Atlas in English: the whole site under /en/' } },
   { dato: '2026-12-08', titel: '23 nye komponentmodeller, bl.a. regulator, CP-propel og ottomotor', href: '/modeller/', en: { titel: '23 new component models, including a governor, a CP propeller and a spark-ignition engine' } },
   { dato: '2026-12-08', titel: 'Stoftabeller: T-s-diagram for kølemidlerne, ikke kun for vand', href: '/stoftabeller/', en: { titel: 'Property tables: T-s chart for the refrigerants, not only for water' } },

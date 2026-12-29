@@ -379,7 +379,7 @@ export const MAALINGER: Maaling[] = [
   },
 ];
 
-/** Små prøver, der ikke er en måling af et fag: de har en side og et kort på overblikket, men ingen procent og er ikke på forsiden. */
+/** Små prøver, der ikke er en måling af et fag. Lagt på hylden 2026-12-29 (README.md, "På hylden"): de er ikke med i MAALING_SIDER, så de får ingen side. */
 export const PROEVER: MaalingInfo[] = [
   {
     id: 'fejlfinding',
@@ -394,4 +394,4 @@ export const PROEVER: MaalingInfo[] = [
 ];
 
 /** Alle sider under /maalinger/. */
-export const MAALING_SIDER: MaalingInfo[] = [...MAALINGER, ...PROEVER];
+export const MAALING_SIDER: MaalingInfo[] = MAALINGER;

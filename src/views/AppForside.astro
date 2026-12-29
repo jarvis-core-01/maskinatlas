@@ -26,9 +26,6 @@ const andet = [
   ...d.komponenter.map((k) => [k.titel, en ? '3D model' : '3D-model', d.komponentHref(k.id)]),
   ...d.stoffer.map((x) => [x.navn, en ? 'Property table' : 'Stoftabel', d.stofHref(x.daSlug)]),
   [d.stofNavn('fugtig-luft'), en ? 'Property table' : 'Stoftabel', d.stofHref('fugtig-luft')],
-  [en ? 'Phasor diagram' : 'Vektordiagram', en ? 'Tool' : 'Værktøj', sti(sprog, 'vektordiagram')],
-  [en ? 'Sequence chart' : 'Fasediagram', en ? 'Tool' : 'Værktøj', sti(sprog, 'fasediagram')],
-  [en ? 'PID simulator' : 'PID-simulator', en ? 'Tool' : 'Værktøj', sti(sprog, 'pidsimulator')],
 ];
 const T = en
   ? { soeg: 'Search formulas, concepts and more', ryd: 'Clear', stjerner: 'Starred', seneste: 'Recently used', omraader: 'Areas',
