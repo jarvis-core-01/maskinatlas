@@ -75,7 +75,7 @@ const REGLER = [['znTrin', T.zn1], ['cohen', T.cc], ['simc', T.simc], ['lambda',
   <h1>{T.titel}</h1>
   {!APP && <p class="lead">{T.lead}</p>}
 
-  <section class="pidsim" data-tekster={JSON.stringify(scriptTekster)} data-eksempler={JSON.stringify(EKS)} data-locale={locale(sprog)}>
+  <section class="pidsim" data-tekster={JSON.stringify(scriptTekster)} data-eksempler={JSON.stringify(EKS)} data-locale={locale(sprog)} data-adresse={new URL(sti(sprog, 'pidsimulator'), Astro.site)}>
     <div class="vd-genveje"><span class="meta">{T.proces}</span>{EKS.map((e) => <button type="button" class="sb-lille-knap" data-proces={e.id}>{e.navn}</button>)}</div>
     <div class="ps-faner" role="tablist">
       {['trin', 'indstil', 'koer'].map((id, i) => <button type="button" role="tab" id={`ps-fane-${id}`} aria-controls="ps-indhold" data-fane={id}>{T.faner[i]}</button>)}
@@ -160,7 +160,7 @@ const REGLER = [['znTrin', T.zn1], ['cohen', T.cc], ['simc', T.simc], ['lambda',
           <label class="ps-flueben" data-kun="indstil koer"><input type="checkbox" data-bidrag /> {T.bidrag}</label>
           <button type="button" class="sb-lille-knap" data-kun="indstil" data-husk data-tekst={T.husk} data-tekst2={T.glem}>{T.husk}</button>
           <button type="button" class="sb-lille-knap" data-billede>{T.billede}</button>
-          <button type="button" class="sb-lille-knap" data-link hidden={APP}>{T.link}</button>
+          <button type="button" class="sb-lille-knap" data-link>{T.link}</button>
           <span class="meta" data-sig aria-live="polite"></span>
         </div>
         <div data-kun="indstil koer" class="ps-former"><h2 class="label">{T.andre}</h2><table><tbody data-former></tbody></table></div>

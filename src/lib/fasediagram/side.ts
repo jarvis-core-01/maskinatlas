@@ -593,7 +593,8 @@ export function startSide(rod: HTMLElement) {
     } catch { sig(navn, tx.ikkeKopieret); }
   };
   q('[data-kopier-st]').addEventListener('click', () => { if (p) { const st = tilST(p); void kopier(`${st.erklaering}\n\n${st.program}`, 'st'); } });
-  q('[data-kopier-link]').addEventListener('click', () => void kopier(`${location.origin}${location.pathname}#d=${tilLink(d)}`, 'link'));
+  // Linket går altid til selve sitet, også fra appen og webappen, så man kan åbne det på en computer og hente filen
+  q('[data-kopier-link]').addEventListener('click', () => void kopier(`${rod.dataset.adresse!.replace('/webapp/', '/')}#d=${tilLink(d)}`, 'link'));
   q('[data-kopier-io]').addEventListener('click', () => {
     if (!p) return;
     const r = [[tx.ioNavn, tx.ioType, tx.ioKontakt, tx.ioAdresse, tx.ioTekst], ...p.variabler.filter((v) => ['ind', 'analog', 'ud'].includes(v.slags)).map((v) => { const io = d.io?.[v.navn.toLowerCase()] ?? {}; return [v.navn, v.slags === 'ind' ? 'DI' : v.slags === 'analog' ? 'AI' : 'DO', v.slags === 'ind' ? (io.nc ? 'NC' : 'NO') : '', io.adresse ?? '', io.tekst ?? '']; })];

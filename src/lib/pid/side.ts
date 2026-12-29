@@ -376,7 +376,7 @@ export function startSide(rod: HTMLElement) {
   async function kopier() {
     try {
       const s = btoa(JSON.stringify(v)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      await navigator.clipboard.writeText(`${location.origin}${location.pathname}#d=${s}`);
+      await navigator.clipboard.writeText(`${rod.dataset.adresse!.replace('/webapp/', '/')}#d=${s}`);
       sig(tx.kopieret);
     } catch { sig(tx.ikkeKopieret); }
   }
