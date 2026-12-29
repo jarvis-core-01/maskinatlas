@@ -47,8 +47,8 @@ export const tegnebraet: Projekt[] = [
     en: { titel: 'Reference tables', tekst: 'Materials, friction, roughness, loss coefficients (ζ), fuels and bolts, with sources.', slags: 'Tables' },
   },
   {
-    titel: 'Anlæg', tekst: 'Komponenterne sat sammen til hele anlæg, fx et pumpe- eller hydraulikanlæg.', slags: 'Modeller',
-    en: { titel: 'Plants', tekst: 'The components put together into whole plants, e.g. a pump or hydraulic system.', slags: 'Models' },
+    titel: 'Flere anlæg', tekst: 'Tanken under Fasediagram er det første anlæg af komponenterne. Det næste kan være et hydraulik- eller køleanlæg.', slags: 'Modeller',
+    en: { titel: 'More plants', tekst: 'The tank under Sequence chart is the first plant made of the components. The next could be a hydraulic or refrigeration system.', slags: 'Models' },
   },
 ];
 
@@ -97,6 +97,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-29', titel: 'En tank i 3D, der kører efter det fasediagram, man tegner', href: '/fasediagram/', en: { titel: 'A tank in 3D that runs on the sequence chart you draw' } },
   { dato: '2026-12-29', titel: 'PID-simulator: aflæs et trinsvar, indstil regulatoren, og kør sløjfen selv', href: '/pid-simulator/', en: { titel: 'PID simulator: read a step response, tune the controller and run the loop yourself' } },
   { dato: '2026-12-29', titel: 'Fasediagram: skriv faserne, kør sekvensen, og få ladderprogrammet', href: '/fasediagram/', en: { titel: 'Sequence chart: write the phases, run the sequence and get the ladder program' } },
   { dato: '2026-12-29', titel: "Målinger: en lille prøve i fejlfinding, hvor AI'en skal vurdere en maskine ud fra aflæsninger", href: '/maalinger/', en: { titel: 'Benchmarks: a small trial in troubleshooting, where the AI has to judge a machine from its readings' } },

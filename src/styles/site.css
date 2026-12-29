@@ -991,6 +991,16 @@ table.res-gitter { display: table; width: 100%; font-size: .9rem; }
 .fd-iotabel table { display: table; min-width: 34rem; } .fd-iotabel input { width: 100%; }
 .fd-iotabel td:nth-child(4) { width: 8rem; }
 .fd-st { margin: 1rem 0; } .fd-st summary { cursor: pointer; } .fd-st pre { max-height: 30rem; overflow: auto; font-size: .82rem; margin-top: .6rem; }
+.tk-valg { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; margin-top: .4rem; } .tk-valg label { font-size: .88rem; color: var(--muted); display: inline-flex; gap: .4rem; align-items: center; } .tk-valg .ps-tilstand { margin: .2rem 0 .6rem; }
+.tk-ramme { position: relative; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(var(--surface), var(--surface-2)); overflow: hidden; height: clamp(18rem, min(62vh, 92vw), 40rem); }
+.tk-ramme canvas { display: block; width: 100%; height: 100%; cursor: grab; } .tk-ramme canvas:active { cursor: grabbing; }
+.tk-info { position: absolute; z-index: 2; left: .8rem; top: .7rem; margin: 0; display: flex; flex-wrap: wrap; gap: .2rem .9rem; align-items: baseline; font-size: .86rem; font-variant-numeric: tabular-nums; pointer-events: none; } .tk-info b { font-size: 1.05rem; color: var(--fd-paa); }
+.tk-advarsel { position: absolute; z-index: 2; left: .8rem; right: .8rem; bottom: .7rem; margin: 0; font-size: .9rem; font-weight: 600; color: var(--daarlig); pointer-events: none; }
+.tk-navne { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.tk-navne span { position: absolute; left: 0; top: 0; margin: -.75rem 0 0; padding: 0 .45rem; border: 1px solid var(--line-strong); border-radius: 999px; background: color-mix(in srgb, var(--surface) 86%, transparent); font-size: .76rem; line-height: 1.5; white-space: nowrap; }
+.tk-navne .tk-til { background: var(--fd-paa); border-color: var(--fd-paa); color: #fff; } :root[data-theme="dark"] .tk-navne .tk-til { color: #06210f; } .tk-navne .tk-uden { opacity: .45; border-style: dashed; }
+.tk-kobling { margin-top: .6rem; font-size: .9rem; } .tk-kobling summary { cursor: pointer; font-weight: 600; } .tk-kobling [data-kobling-liste] { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .4rem 1.2rem; } .tk-kobling label { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center; gap: .5rem; }
+.fd-ind:disabled { cursor: default; border-style: dotted; } .fd-ind:disabled[aria-pressed='false'] { color: var(--muted); }
 @media print { .fd-skriv, .fd-styr, .fd-signaler, .fd-knapper, .fd-besked-koer { display: none; } }
 
 /* Kredsløbet over vektordiagrammet */

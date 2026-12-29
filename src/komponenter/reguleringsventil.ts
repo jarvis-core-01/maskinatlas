@@ -165,6 +165,9 @@ export const reguleringsventil: Komponent = {
 
     // Det bevægelige sæde med tværstykke, spindlen og spindelkoblingen bevæger sig sammen
     const bevægelig = new T.Group();
+    // Tanken på fasediagram-siden (src/lib/fasediagram/tank3d.ts) finder spindel og kegle på navnet og lukker ventilen helt
+    bevægelig.name = 'kegle';
+    bevægelig.userData = { åben: false, yÅben: mm(Y_ÅBEN), slag: mm(SLAG) };
     const lodB = new T.Group();
     lodB.rotation.x = -Math.PI / 2;
     bevægelig.add(lodB);

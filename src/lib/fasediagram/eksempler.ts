@@ -51,6 +51,22 @@ export function eksempler(en: boolean): { titel: string; d: Diagram }[] {
         alle: [],
       },
     },
+    {
+      titel: t('Blandetank i 3D', 'Mixing tank in 3D'),
+      d: {
+        navn: t('Blandetank', 'Mixing tank'),
+        faser: [
+          f('f1', 'Init', '', o('Start', '>')),
+          f('f2', t('Fyld vand', 'Fill water'), t('Pumpe', 'Pump'), o(t('Niveau >= 60', 'Level >= 60'), '>')),
+          f('f3', t('Tilsæt', 'Dose'), t('Ventil 1, Omrører', 'Valve 1, Mixer'), o('LH', '>')),
+          f('f4', t('Bland', 'Mix'), t('Omrører', 'Mixer'), o('8 s', '>')),
+          f('f5', t('Tøm', 'Drain'), t('Ventil 2', 'Valve 2'), o('/LL', 'f1')),
+        ],
+        alle: [o('Stop', 'f1')],
+        io: { stop: { nc: true, tekst: t('Stopknap, brydekontakt', 'Stop button, normally closed') }, lh: { tekst: t('Niveauvagt øverst', 'Level switch at the top') }, ll: { tekst: t('Niveauvagt nederst', 'Level switch at the bottom') } },
+        tank: true,
+      },
+    },
   ];
 }
 
