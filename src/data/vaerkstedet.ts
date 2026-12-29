@@ -97,6 +97,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
+  { dato: '2026-12-29', titel: 'PID-simulator: aflæs et trinsvar, indstil regulatoren, og kør sløjfen selv', href: '/pid-simulator/', en: { titel: 'PID simulator: read a step response, tune the controller and run the loop yourself' } },
   { dato: '2026-12-29', titel: 'Fasediagram: skriv faserne, kør sekvensen, og få ladderprogrammet', href: '/fasediagram/', en: { titel: 'Sequence chart: write the phases, run the sequence and get the ladder program' } },
   { dato: '2026-12-29', titel: "Målinger: en lille prøve i fejlfinding, hvor AI'en skal vurdere en maskine ud fra aflæsninger", href: '/maalinger/', en: { titel: 'Benchmarks: a small trial in troubleshooting, where the AI has to judge a machine from its readings' } },
   { dato: '2026-12-28', titel: 'Målinger: Forbrændingsmotorer, 27 opgaver løst tre gange af hver model', href: '/maalinger/', en: { titel: 'Benchmarks: Internal combustion engines, 27 tasks solved three times by each model' } },

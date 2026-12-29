@@ -1,0 +1,257 @@
+---
+// PID-simulator (/pid-simulator/ og /en/pid-simulator/) i tre trin: aflæs processen på et trinsvar, indstil regulatoren
+// efter reglerne, og kør den selv i manuel og automatik. Alt regnes i browseren af src/lib/pid/, og farverne står i
+// site.css under "PID-simulator". Processerne og deres tal er mine egne.
+import Base from '../layouts/Base.astro';
+import AppFold from '../components/AppFold.astro';
+import { APP } from '../data/app';
+import { data } from '../i18n/data';
+import { locale, sti, type Sprog } from '../i18n/sprog';
+import { eksempler } from '../lib/pid/processer';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const d = data(sprog);
+const EKS = eksempler(en);
+const f = (id: string) => d.formelHref(id);
+
+const T = en
+  ? {
+      titel: 'PID simulator', beskrivelse: 'Read a step response, tune a PID controller with the well-known rules and run the loop yourself, with manual, automatic and disturbances.',
+      fag: 'Process analysis and automation', lead: 'Read a process from its step response, tune the controller, and run the loop yourself.',
+      proces: 'Process', faner: ['1 Step response', '2 Tune', '3 Run it yourself'],
+      trinTekst: 'The controller is in manual. The output jumps, and you watch how the measurement answers.', spring: 'Step in the output',
+      selv: 'Read it yourself', selvTekst: 'Point at the curve to read it off. Write your numbers, and check them.', K: 'Gain K', Ki: 'Slope K', Kenh: '% per %', Kienh: '%/s per %', T: 'Time constant T', L: 'Dead time L', tjek: 'Check my numbers', vis: 'Show the reading', videre: 'Go on to tuning',
+      reg: 'Controller', type: 'Type', virkning: 'Action', invers: 'Reverse (heating, filling)', direkte: 'Direct (cooling)', aw: 'Stop the I term when the output is at its limit (anti-windup)', hyst: 'Distance between on and off',
+      sp: 'Step in the setpoint', forst: 'Disturbance', husk: 'Keep curve to compare', glem: 'Remove old curve', bidrag: 'Show P, I and D',
+      regler: 'Rules', brug: 'Use', regel: 'Rule', lambda: 'Wanted time constant λ',
+      zn1: 'Ziegler-Nichols, step response', zn2: 'Ziegler-Nichols, oscillation', cc: 'Cohen-Coon', simc: 'SIMC', lam: 'Lambda', heil: "Heilmann's method",
+      kk: 'Critical gain Kk', tk: 'Period Tk', kkTekst: 'Choose P and turn up Kp until the curve keeps swinging evenly. Then write Kp and the time from top to top here.', kkVis: 'Show Kk and Tk',
+      heilTekst: 'Ti is the time to halfway on the step response. Start with a low Kp, and turn it up until there is a small overshoot.',
+      start: 'Start', forfra: 'Restart', fart: 'Speed', auto: 'Automatic', manuel: 'Manual', saet: 'Setpoint', signal: 'Output', forstKnap: 'Disturbance on/off',
+      tal: 'The numbers of the process', talTekst: 'Hidden, so that you can find them yourself. Change them, and you get your own process.', T2: 'Second time constant', stoej: 'Noise', integ: 'Integrating process', integTekst: 'It does not settle by itself, e.g. a level',
+      billede: 'Copy as picture', link: 'Copy link', kurve: 'Curves of the measurement, setpoint and output',
+      andre: 'The same controller in other forms',
+    }
+  : {
+      titel: 'PID-simulator', beskrivelse: 'Aflæs et trinsvar, indstil en PID-regulator efter de kendte regler, og kør sløjfen selv i manuel og automatik med forstyrrelser.',
+      fag: 'Procesanalyse og automation', lead: 'Aflæs en proces på dens trinsvar, indstil regulatoren, og kør sløjfen selv.',
+      proces: 'Proces', faner: ['1 Trinsvar', '2 Indstil', '3 Kør selv'],
+      trinTekst: 'Regulatoren er i manuel. Styresignalet springer, og du ser, hvordan målingen svarer.', spring: 'Spring i styresignalet',
+      selv: 'Aflæs selv', selvTekst: 'Peg på kurven for at aflæse den. Skriv dine tal, og tjek dem.', K: 'Forstærkning K', Ki: 'Hældning K', Kenh: '% pr. %', Kienh: '%/s pr. %', T: 'Tidskonstant T', L: 'Dødtid L', tjek: 'Tjek mine tal', vis: 'Vis aflæsningen', videre: 'Gå videre til Indstil',
+      reg: 'Regulator', type: 'Type', virkning: 'Virkning', invers: 'Invers (varme, fyldning)', direkte: 'Direkte (køling)', aw: 'Stop I-leddet, når signalet er i bund eller top (anti-windup)', hyst: 'Afstand mellem til og fra',
+      sp: 'Spring i sætpunktet', forst: 'Forstyrrelse', husk: 'Husk kurven, og sammenlign', glem: 'Fjern den gamle kurve', bidrag: 'Vis P, I og D',
+      regler: 'Regler', brug: 'Brug', regel: 'Regel', lambda: 'Ønsket tidskonstant λ',
+      zn1: 'Ziegler-Nichols, trinsvar', zn2: 'Ziegler-Nichols, svingning', cc: 'Cohen-Coon', simc: 'SIMC', lam: 'Lambda', heil: 'Heilmanns metode',
+      kk: 'Kritisk forstærkning Kk', tk: 'Svingningstid Tk', kkTekst: 'Vælg P, og skru op for Kp, til kurven bliver ved med at svinge jævnt. Skriv så Kp og tiden fra top til top her.', kkVis: 'Vis Kk og Tk',
+      heilTekst: 'Ti er tiden til halvvejs på trinsvaret. Begynd med en lav Kp, og skru op, til der kommer et lille oversving.',
+      start: 'Start', forfra: 'Forfra', fart: 'Fart', auto: 'Automatik', manuel: 'Manuel', saet: 'Sætpunkt', signal: 'Styresignal', forstKnap: 'Forstyrrelse til/fra',
+      tal: 'Processens tal', talTekst: 'Skjult, så du selv kan finde dem. Retter du dem, får du din egen proces.', T2: 'Anden tidskonstant', stoej: 'Støj', integ: 'Integrerende proces', integTekst: 'Den finder ikke selv ro, fx et niveau',
+      billede: 'Kopiér som billede', link: 'Kopiér link', kurve: 'Kurver over måling, sætpunkt og styresignal',
+      andre: 'Samme regulator i andre former',
+    };
+const scriptTekster = en
+  ? {
+      sp: 'Setpoint', foer: 'Before', bidrag: 'Contributions', forst: 'Disturbance', slut: 'Final value', halv: '50 %', aflaes: 'Point at the curve to read it.', start: 'Start', pause: 'Pause',
+      oversving: 'Overshoot', ro: 'Settling time', roUnder: 'to within ±2 %', aldrig: 'not reached', blivende: 'Steady-state error', ikkeIRo: 'not at rest yet', stoerst: 'Largest error', stoerstUnder: 'after the disturbance', daempning: 'Decay ratio',
+      ustabil: 'Unstable: the swings do not get smaller. Turn down Kp.', svinger: 'Swings for a long time before it settles. Turn down Kp, or make Ti longer.', haard: 'Fast, but with a large overshoot. Turn down Kp for a calmer loop.', god: 'Settles nicely.', langsom: 'Slow: it has not settled before the disturbance. Turn up Kp, or make Ti shorter.',
+      artBlivende: 'Stays beside the setpoint. That is what a P controller does; an I term removes the error.', onoff: 'On-off always swings around the setpoint. More distance between on and off gives fewer switches, but larger swings.', forkert: 'The controller acts the wrong way: it turns up when it should turn down. Change the action.',
+      passer: '# fits', forStor: '# is too high', forLille: '# is too low', skriv: 'Write a number for #', skjul: 'Hide the reading', trinLige: 'Read at 28.3 % and 63.2 % of the change:', trinInt: 'The slope of the straight part, and where the line meets the start value:',
+      grundlag: 'Calculated with', kanIkke: 'cannot be used here', selv: 'try it', almindelig: 'Standard form', parallel: 'Parallel form', baand: 'Proportional band', plc: 'In a PLC that calculates in % and', kopieret: 'Copied.', ikkeKopieret: 'Could not be copied in this browser.', billedeKopieret: 'Copied. Paste it into your report.', billedeHentet: 'This browser cannot copy pictures, so it was saved as a file.', forstTil: 'Disturbance on', forstFra: 'Disturbance off',
+    }
+  : {
+      sp: 'Sætpunkt', foer: 'Før', bidrag: 'Bidrag', forst: 'Forstyrrelse', slut: 'Slutværdi', halv: '50 %', aflaes: 'Peg på kurven for at aflæse den.', start: 'Start', pause: 'Pause',
+      oversving: 'Oversving', ro: 'Indsvingningstid', roUnder: 'til inden for ±2 %', aldrig: 'ikke nået', blivende: 'Blivende afvigelse', ikkeIRo: 'ikke i ro endnu', stoerst: 'Største afvigelse', stoerstUnder: 'efter forstyrrelsen', daempning: 'Dæmpningsforhold',
+      ustabil: 'Ustabil: Svingningerne bliver ikke mindre. Skru ned for Kp.', svinger: 'Svinger længe, før den falder til ro. Skru ned for Kp, eller gør Ti længere.', haard: 'Hurtig, men med et stort oversving. Skru ned for Kp, hvis den skal være roligere.', god: 'Falder pænt til ro.', langsom: 'Langsom: Den er ikke i ro, før forstyrrelsen kommer. Skru op for Kp, eller gør Ti kortere.',
+      artBlivende: 'Bliver liggende ved siden af sætpunktet. Det gør en P-regulator; et I-led fjerner afvigelsen.', onoff: 'On-off svinger altid omkring sætpunktet. Større afstand mellem til og fra giver færre skift, men større udsving.', forkert: 'Regulatoren virker den forkerte vej: Den skruer op, når den skulle skrue ned. Skift virkningen.',
+      passer: '# passer', forStor: '# er for stor', forLille: '# er for lille', skriv: 'Skriv et tal for #', skjul: 'Skjul aflæsningen', trinLige: 'Aflæst ved 28,3 % og 63,2 % af ændringen:', trinInt: 'Hældningen på det lige stykke, og hvor linjen rammer startværdien:',
+      grundlag: 'Regnet med', kanIkke: 'kan ikke bruges her', selv: 'prøv dig frem', almindelig: 'Almindelig form', parallel: 'Parallel form', baand: 'Proportionalbånd', plc: "I en PLC, der regner i % og", kopieret: 'Kopieret.', ikkeKopieret: 'Browseren kunne ikke kopiere det.', billedeKopieret: 'Kopieret. Sæt det ind i din rapport.', billedeHentet: 'Browseren kan ikke kopiere billeder, så det er gemt som fil.', forstTil: 'Forstyrrelse til', forstFra: 'Forstyrrelse fra',
+    };
+const REGLER = [['znTrin', T.zn1], ['cohen', T.cc], ['simc', T.simc], ['lambda', T.lam], ['sving', T.zn2], ['heil', T.heil]] as const;
+---
+<Base title={T.titel} description={T.beskrivelse} andet={sti(en ? 'da' : 'en', 'pidsimulator')} topTitel={T.titel}>
+  {!APP && <p class="label"><a href={d.fagHref('Procesanalyse og automation')}>{T.fag}</a></p>}
+  <h1>{T.titel}</h1>
+  {!APP && <p class="lead">{T.lead}</p>}
+
+  <section class="pidsim" data-tekster={JSON.stringify(scriptTekster)} data-eksempler={JSON.stringify(EKS)} data-locale={locale(sprog)}>
+    <div class="vd-genveje"><span class="meta">{T.proces}</span>{EKS.map((e) => <button type="button" class="sb-lille-knap" data-proces={e.id}>{e.navn}</button>)}</div>
+    <div class="ps-faner" role="tablist">
+      {['trin', 'indstil', 'koer'].map((id, i) => <button type="button" role="tab" id={`ps-fane-${id}`} aria-controls="ps-indhold" data-fane={id}>{T.faner[i]}</button>)}
+    </div>
+
+    <div class="ps-opdeling" id="ps-indhold" role="tabpanel">
+      <div class="ps-panel">
+        <div data-kun="trin">
+          <p>{T.trinTekst}</p>
+          <label class="ps-felt"><span>{T.spring}</span><input data-tal="du" inputmode="decimal" /><i>%</i></label>
+          <h2 class="label">{T.selv}</h2>
+          <p class="meta">{T.selvTekst}</p>
+          <label class="ps-felt"><span data-k-navn data-selv={T.K} data-int={T.Ki}>{T.K}</span><input data-svar="K" inputmode="decimal" /><i data-k-enhed data-selv={T.Kenh} data-int={T.Kienh}>{T.Kenh}</i></label>
+          <label class="ps-felt" data-ikke-int><span>{T.T}</span><input data-svar="T" inputmode="decimal" /><i>s</i></label>
+          <label class="ps-felt"><span>{T.L}</span><input data-svar="L" inputmode="decimal" /><i>s</i></label>
+          <p class="ps-svar" data-svar-besked role="status"></p>
+          <div class="ps-knapper"><button type="button" class="knap" data-tjek>{T.tjek}</button><button type="button" class="knap" data-vis-aflaesning data-tekst={T.vis} aria-expanded="false">{T.vis}</button></div>
+          <div class="ps-aflaesning" data-aflaesning hidden></div>
+          <button type="button" class="sb-lille-knap" data-videre>{T.videre} →</button>
+        </div>
+
+        <div data-kun="koer">
+          <div class="ps-knapper">
+            <button type="button" class="knap ps-start" data-start>{T.start}</button><button type="button" class="knap" data-forfra>{T.forfra}</button>
+            <label class="ps-inline">{T.fart} <select data-fart><option value="1">1×</option><option value="10" selected>10×</option><option value="60">60×</option></select></label>
+          </div>
+          <div class="ps-tilstand" role="group" aria-label={T.type}>
+            <button type="button" data-tilstand="auto" aria-pressed="true">{T.auto}</button><button type="button" data-tilstand="manuel" aria-pressed="false">{T.manuel}</button>
+          </div>
+          <label class="ps-skyder"><span>{T.saet} <b data-vis-sp></b></span><input type="range" min="0" max="100" step="0.5" data-sp /></label>
+          <label class="ps-skyder"><span>{T.signal} <b data-vis-u></b></span><input type="range" min="0" max="100" step="0.5" data-u disabled /></label>
+          <button type="button" class="knap" data-forst-knap aria-pressed="false">{T.forstKnap}</button>
+        </div>
+
+        <div data-kun="indstil koer">
+          <h2 class="label">{T.reg}</h2>
+          <div class="ps-tilstand" role="group" aria-label={T.type}>
+            {[['P', 'P'], ['PI', 'PI'], ['PID', 'PID'], ['onoff', 'On-off']].map(([v, n]) => <button type="button" data-type={v}>{n}</button>)}
+          </div>
+          {[['Kp', 'Kp', ''], ['Ti', 'Ti', 's'], ['Td', 'Td', 's']].map(([id, n, enh]) => (
+            <div class="ps-par" data-par={id}><label for={`ps-${id}`}>{n}</label><input type="range" min="0" max="1000" data-skyd={id} aria-label={n} /><input id={`ps-${id}`} data-tal={id} inputmode="decimal" /><i>{enh}</i></div>
+          ))}
+          <div class="ps-par" data-par="hyst" hidden><label for="ps-hyst">{T.hyst}</label><input id="ps-hyst" data-tal="hyst" inputmode="decimal" /><i>%</i></div>
+          <label class="ps-felt"><span>{T.virkning}</span><select data-virkning><option value="invers">{T.invers}</option><option value="direkte">{T.direkte}</option></select></label>
+          <label class="ps-flueben" data-aw-felt><input type="checkbox" data-aw /> {T.aw}</label>
+        </div>
+
+        <div data-kun="indstil">
+          <label class="ps-felt"><span>{T.sp}</span><input data-tal="dSp" inputmode="decimal" /><i>%</i></label>
+          <label class="ps-felt"><span>{T.forst}</span><input data-tal="d" inputmode="decimal" /><i>%</i></label>
+          <h2 class="label">{T.regler}</h2>
+          <p class="meta" data-grundlag></p>
+          <div class="ps-regler">
+            <table>
+              <thead><tr><th>{T.regel}</th><th>Kp</th><th>Ti</th><th>Td</th><th></th></tr></thead>
+              <tbody>{REGLER.map(([id, n]) => <tr data-regel={id}><td>{n}</td><td></td><td></td><td></td><td><button type="button" class="sb-lille-knap" data-brug={id} aria-label={`${T.brug} ${n}`}>{T.brug}</button></td></tr>)}</tbody>
+            </table>
+          </div>
+          <label class="ps-felt"><span>{T.lambda}</span><input data-tal="lambda" inputmode="decimal" /><i>s</i></label>
+          <details class="ps-mere"><summary>{T.zn2}</summary>
+            <p class="meta">{T.kkTekst}</p>
+            <label class="ps-felt"><span>{T.kk}</span><input data-tal="Kk" inputmode="decimal" /><i></i></label>
+            <label class="ps-felt"><span>{T.tk}</span><input data-tal="Tk" inputmode="decimal" /><i>s</i></label>
+            <button type="button" class="sb-lille-knap" data-vis-kk>{T.kkVis}</button>
+          </details>
+          <details class="ps-mere"><summary>{T.heil}</summary><p class="meta">{T.heilTekst}</p></details>
+        </div>
+
+        <details class="ps-mere"><summary>{T.tal}</summary>
+          <p class="meta">{T.talTekst}</p>
+          <label class="ps-flueben"><input type="checkbox" data-proces-tal="integrerende" /> <span>{T.integ}<small>{T.integTekst}</small></span></label>
+          {[['K', T.K, T.Kenh], ['T', T.T, 's'], ['T2', T.T2, 's'], ['L', T.L, 's'], ['stoej', T.stoej, '%']].map(([id, n, enh]) => <label class="ps-felt" data-ikke-int={id === 'T' ? '' : undefined}><span>{n}</span><input data-proces-tal={id} inputmode="decimal" /><i>{enh}</i></label>)}
+        </details>
+      </div>
+
+      <div class="ps-vis">
+        <p class="ps-dom" data-dom role="status"></p>
+        <div class="vd-kort" data-kort></div>
+        <div class="ps-ramme"><svg data-kurve role="img" aria-label={T.kurve}><g data-tegning></g></svg></div>
+        <p class="meta ps-aflaes" data-aflaes></p>
+        <div class="ps-knapper">
+          <label class="ps-flueben" data-kun="indstil koer"><input type="checkbox" data-bidrag /> {T.bidrag}</label>
+          <button type="button" class="sb-lille-knap" data-kun="indstil" data-husk data-tekst={T.husk} data-tekst2={T.glem}>{T.husk}</button>
+          <button type="button" class="sb-lille-knap" data-billede>{T.billede}</button>
+          <button type="button" class="sb-lille-knap" data-link hidden={APP}>{T.link}</button>
+          <span class="meta" data-sig aria-live="polite"></span>
+        </div>
+        <div data-kun="indstil koer" class="ps-former"><h2 class="label">{T.andre}</h2><table><tbody data-former></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  {en ? (
+    <>
+      <AppFold titel="How to use it">
+      <ol>
+        <li><b>Step response:</b> read K, T and L off the curve. Check your numbers, or see how they are read.</li>
+        <li><b>Tune:</b> choose a rule, and see at once how the loop answers a new setpoint and a disturbance. Then adjust it yourself.</li>
+        <li><b>Run it yourself:</b> run the loop in real time. Switch between manual and automatic, and disturb the process.</li>
+      </ol>
+      <p>
+        Everything is calculated in per cent: the output of its full range, and the measurement of its measuring range. That
+        way K and Kp have no unit, as in the <a href={d.omraadeHref('reg')}>formulas</a>.
+      </p>
+      </AppFold>
+      <AppFold titel="The rules">
+      <ul>
+        <li><b>Ziegler-Nichols, step response</b> uses <a href={f('rg-zntrin')}>K, T and L</a>. It is quick, but gives a large overshoot.</li>
+        <li><b>Cohen-Coon</b> builds on the same numbers and takes a long dead time into account. It is hard as well. Halve Kp for a calmer loop.</li>
+        <li><b>SIMC</b> gives a <a href={f('rg-simc')}>calm loop</a> with little overshoot. Here the wanted time constant is equal to the dead time.</li>
+        <li><b>Lambda</b> lets you decide <a href={f('rg-lambda')}>how fast the loop should be</a>. A larger λ gives a slower and calmer loop.</li>
+        <li><b>Ziegler-Nichols, oscillation</b> needs no step response, but you must make the loop <a href={f('rg-zn')}>swing</a>. That is not allowed on every plant.</li>
+        <li><b>Heilmann's method</b> is done by <a href={d.begrebHref('heilmann')}>trial and error</a> on the running loop.</li>
+      </ul>
+      <p>K, T and L are read with <a href={f('rg-smith')}>Smith's method</a>: the time to 28.3 % and to 63.2 % of the change.</p>
+      </AppFold>
+      <AppFold titel="Watch out for the names">
+      <p>
+        Here Kp is multiplied on all three terms, and the times are called Ti and Td. Some books call the same times Tn and Tv
+        and keep Ti and Td for the parallel form, where each term has its own number. Then Ti = Tn/Kp and Td = Kp·Tv. Always
+        check which form the controller or the PLC block uses before you type in the numbers.
+      </p>
+      </AppFold>
+      <AppFold titel="What it cannot do">
+      <ul>
+        <li>It is a simplified model with one or two time constants and dead time. A real plant also has friction, slack and valves that are not linear.</li>
+        <li>The processes and their numbers are my own, chosen to show the difference. They are not measured on a plant.</li>
+        <li>The D term looks at the measurement, not the error, and is filtered. Some controllers do it differently and give a kick at a new setpoint.</li>
+        <li>On a real plant you start calmly, and you never make the loop swing without permission.</li>
+      </ul>
+      </AppFold>
+    </>
+  ) : (
+    <>
+      <AppFold titel="Sådan bruger du den">
+      <ol>
+        <li><b>Trinsvar:</b> Aflæs K, T og L på kurven. Tjek dine tal, eller se, hvordan de bliver aflæst.</li>
+        <li><b>Indstil:</b> Vælg en regel, og se med det samme, hvordan sløjfen svarer på et nyt sætpunkt og en forstyrrelse. Ret så selv til.</li>
+        <li><b>Kør selv:</b> Kør sløjfen, mens tiden går. Skift mellem manuel og automatik, og forstyr processen.</li>
+      </ol>
+      <p>
+        Alt regnes i procent: styresignalet af fuldt udslag og målingen af måleområdet. Så har K og Kp ingen enhed, ligesom i{' '}
+        <a href={d.omraadeHref('reg')}>formelsamlingen</a>.
+      </p>
+      </AppFold>
+      <AppFold titel="Reglerne">
+      <ul>
+        <li><b>Ziegler-Nichols, trinsvar</b> bruger <a href={f('rg-zntrin')}>K, T og L</a>. Den er hurtig, men giver et stort oversving.</li>
+        <li><b>Cohen-Coon</b> bygger på de samme tal og tager hensyn til en lang dødtid. Den er også hård. Halvér Kp, hvis sløjfen skal være roligere.</li>
+        <li><b>SIMC</b> giver en <a href={f('rg-simc')}>rolig sløjfe</a> med lidt oversving. Her er den ønskede tidskonstant lig med dødtiden.</li>
+        <li><b>Lambda</b> lader dig bestemme, <a href={f('rg-lambda')}>hvor hurtig sløjfen skal være</a>. En større λ giver en langsommere og roligere sløjfe.</li>
+        <li><b>Ziegler-Nichols, svingning</b> kræver ikke et trinsvar, men du skal have sløjfen til at <a href={f('rg-zn')}>svinge</a>. Det må man ikke på alle anlæg.</li>
+        <li><b>Heilmanns metode</b> er at <a href={d.begrebHref('heilmann')}>prøve sig frem</a> på sløjfen, mens den kører.</li>
+      </ul>
+      <p>K, T og L bliver aflæst med <a href={f('rg-smith')}>Smiths metode</a>: tiden til 28,3 % og til 63,2 % af ændringen.</p>
+      </AppFold>
+      <AppFold titel="Pas på navnene">
+      <p>
+        Her ganges Kp på alle tre led, og tiderne hedder Ti og Td. Nogle bøger kalder de samme tider Tn og Tv og gemmer Ti og
+        Td til den parallelle form, hvor hvert led har sit eget tal. Så er Ti = Tn/Kp og Td = Kp·Tv. Se altid efter, hvilken
+        form regulatoren eller PLC-blokken bruger, før du skriver tallene ind.
+      </p>
+      </AppFold>
+      <AppFold titel="Det kan den ikke">
+      <ul>
+        <li>Det er en forenklet model med en eller to tidskonstanter og dødtid. Et rigtigt anlæg har også friktion, slør og ventiler, der ikke er lineære.</li>
+        <li>Processerne og deres tal er mine egne og valgt, så man kan se forskellen. De er ikke målt på et anlæg.</li>
+        <li>D-leddet ser på målingen og ikke på afvigelsen, og det er dæmpet. Nogle regulatorer gør det anderledes og giver et stød ved et nyt sætpunkt.</li>
+        <li>På et rigtigt anlæg begynder man roligt, og man får aldrig sløjfen til at svinge uden at have fået lov.</li>
+      </ul>
+      </AppFold>
+    </>
+  )}
+</Base>
+
+<script>
+  import { startSide } from '../lib/pid/side';
+  for (const rod of document.querySelectorAll<HTMLElement>('.pidsim')) startSide(rod);
+</script>

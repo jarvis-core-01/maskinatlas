@@ -39,6 +39,7 @@ export const AFSNIT = {
   projekter: { da: 'projekter', en: 'projects' },
   vektordiagram: { da: 'vektordiagram', en: 'phasor-diagram' },
   fasediagram: { da: 'fasediagram', en: 'sequence-chart' },
+  pidsimulator: { da: 'pid-simulator', en: 'pid-simulator' },
   app: { da: 'app', en: 'app' },
   // Kun i Android-appen (src/pages/[...app].astro): én side pr. formel, værktøjerne og siden om appen.
   formel: { da: 'formel', en: 'formula' },
