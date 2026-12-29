@@ -73,19 +73,19 @@ const opslag = en
   ? [
       { navn: 'Look up', punkter: [
         punkt('fag', 'Subjects', 'With exam areas and topics'), punkt('formler', 'Formulas', 'With a calculator and units'),
-        punkt('begreber', 'Concepts', 'Dictionary with symbols and units'), punkt('stoftabeller', 'Property tables', 'Water, refrigerants and moist air'),
+        punkt('begreber', 'Concepts', 'Dictionary with symbols and units'),
       ] },
-      { navn: 'Tools', punkter: [
-        punkt('vektordiagram', 'Phasor diagram', 'Three-phase loads, drawn and calculated'), punkt('fasediagram', 'Sequence chart', 'Draw it, run it and get the ladder'), punkt('pidsimulator', 'PID simulator', 'Step response, tuning and running it yourself'), punkt('modeller', '3D models', 'Components you can rotate', ['komponenter']),
+      { navn: 'Tables and models', punkter: [
+        punkt('stoftabeller', 'Property tables', 'Water, refrigerants and moist air'), punkt('modeller', '3D models', 'Components you can rotate', ['komponenter']),
       ] },
     ]
   : [
       { navn: 'Slå op', punkter: [
         punkt('fag', 'Fag', 'Med eksamensområder og emner'), punkt('formler', 'Formler', 'Med regner og enheder'),
-        punkt('begreber', 'Begreber', 'Ordbog med symboler og enheder'), punkt('stoftabeller', 'Stoftabeller', 'Vand, kølemidler og fugtig luft'),
+        punkt('begreber', 'Begreber', 'Ordbog med symboler og enheder'),
       ] },
-      { navn: 'Værktøjer', punkter: [
-        punkt('vektordiagram', 'Vektordiagram', '3-faset belastning, tegnet og regnet'), punkt('fasediagram', 'Fasediagram', 'Tegn det, kør det, og få ladderen'), punkt('pidsimulator', 'PID-simulator', 'Trinsvar, indstilling og kør selv'), punkt('modeller', '3D-modeller', 'Komponenter, du kan dreje', ['komponenter']),
+      { navn: 'Tabeller og modeller', punkter: [
+        punkt('stoftabeller', 'Stoftabeller', 'Vand, kølemidler og fugtig luft'), punkt('modeller', '3D-modeller', 'Komponenter, du kan dreje', ['komponenter']),
       ] },
     ];
 const opslagPunkter = opslag.flatMap((g) => g.punkter);
@@ -99,7 +99,7 @@ const faner = [
   { href: hjem, label: en ? 'Formulas' : 'Formler', ikon: 'M17 5H7l6 7-6 7h10', omfatter: [hjem, sti(sprog, 'formler'), sti(sprog, 'formel')] },
   { href: sti(sprog, 'begreber'), label: en ? 'Concepts' : 'Begreber', ikon: 'M5 18V6a2 2 0 0 1 2-2h12v13H7a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12', omfatter: [sti(sprog, 'begreber')] },
   { href: sti(sprog, 'vaerktoejer'), label: en ? 'Tools' : 'Værktøjer', ikon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
-    omfatter: (['vaerktoejer', 'stoftabeller', 'vektordiagram', 'fasediagram', 'pidsimulator', 'modeller', 'komponenter', 'omappen', 'soeg'] as const).map((a) => sti(sprog, a)) },
+    omfatter: (['vaerktoejer', 'stoftabeller', 'modeller', 'komponenter', 'omappen', 'soeg'] as const).map((a) => sti(sprog, a)) },
   { href: sti(sprog, 'fag'), label: en ? 'Subjects' : 'Fag', ikon: 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5', omfatter: [sti(sprog, 'fag')] },
 ];
 const aktivFane = faner.find((f) => f.omfatter.some((p) => (p === hjem ? path === hjem : path.startsWith(p))));

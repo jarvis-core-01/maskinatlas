@@ -52,9 +52,6 @@ type FagData = Omit<Fag, 'modul'>;
 const note = (slug: string, titel: string): Link => ({ href: `/formler/${slug}/`, titel, type: 'Formelsamling' });
 const komponent = (id: string, titel: string): Link => ({ href: `/komponenter/${id}/`, titel, type: '3D-komponent' });
 // Værktøjer på sitet; den engelske titel står i VAERKTOEJ i src/i18n/data.ts
-const VEKTORDIAGRAM: Link = { href: '/vektordiagram/', titel: 'Vektordiagram for 3-faset belastning', type: 'Værktøj' };
-const FASEDIAGRAM: Link = { href: '/fasediagram/', titel: 'Fasediagram: tegn det, kør det, og få ladderen', type: 'Værktøj' };
-const PIDSIMULATOR: Link = { href: '/pid-simulator/', titel: 'PID-simulator: trinsvar, indstilling og kør selv', type: 'Værktøj' };
 
 const tm: FagData[] = [
   {
@@ -232,7 +229,7 @@ const el: FagData[] = [
         begreber: ['resistivitet'],
       },
       { titel: '1-faset vekselspænding og -strøm', formler: ['ac-eff', 'ac-XL', 'ac-XC', 'ac-Z', 'ac-cos', 'ac-res', 'ac-P1', 'ac-trekant', 'ac-Q'], begreber: ['effekt', 'cosphi'] },
-      { titel: '3-faset vekselspænding og -strøm', formler: ['ac-stjerne', 'ac-trekantI', 'ac-P3', 'ac-S3', 'ac-nul', 'ac-komp', 'ac-kompC'], begreber: ['effekt', 'cosphi', 'N'], links: [VEKTORDIAGRAM] },
+      { titel: '3-faset vekselspænding og -strøm', formler: ['ac-stjerne', 'ac-trekantI', 'ac-P3', 'ac-S3', 'ac-nul', 'ac-komp', 'ac-kompC'], begreber: ['effekt', 'cosphi', 'N'] },
       { titel: 'Målinger i laboratoriet', formler: ['ek-maaleusik', 'ek-relfejl', 'ek-usiksum'] },
     ],
   },
@@ -271,7 +268,6 @@ const el: FagData[] = [
         titel: '3-fasede belastninger',
         formler: ['ac-P3', 'ac-S3', 'ac-Q', 'ac-nul', 'in-ufald1', 'in-ufald3', 'in-tvaersnit', 'in-maxLufald', 'in-tab'],
         begreber: ['effekt', 'cosphi', 'spfald', 'resistivitet', 'energitab'],
-        links: [VEKTORDIAGRAM],
       },
     ],
   },
@@ -343,7 +339,7 @@ const aut: FagData[] = [
     omraader: [
       { titel: 'Styring og regulering', begreber: ['styring-regulering', 'sloejfe', 'kombinatorisk', 'sekvens'] },
       { titel: 'PLC: opbygning, virkemåde og programmering', formler: ['rg-raw'], begreber: ['plc', 'scantid', 'ladder', 'fbd', 'boolesk', 'sandhedstabel', 'karnaugh', 'setreset', 'flanke', 'timer-taeller', 'watchdog'] },
-      { titel: 'Fasediagrammer og sekvensstyring', begreber: ['fasediagram', 'sekvensdiagram', 'sekvens', 'grafcet'], links: [FASEDIAGRAM] },
+      { titel: 'Fasediagrammer og sekvensstyring', begreber: ['fasediagram', 'sekvensdiagram', 'sekvens', 'grafcet'] },
       { titel: 'Digitale og analoge signaler', formler: ['ek-420', 'ek-420inv', 'ek-010', 'ek-adc', 'rg-raw', 'rg-loop', 'rg-namur'], begreber: ['digitalanalog', 'standardsignal', 'adda', 'skalering'] },
       { titel: 'SRO, dataopsamling og datakommunikation', formler: ['rg-scan'], begreber: ['scada', 'hmi', 'feltbus', 'alarm-trend', 'datalogger'] },
       {
@@ -356,10 +352,9 @@ const aut: FagData[] = [
         titel: 'Procesanalyse: trinsvar og systemtyper',
         formler: ['rg-K', 'rg-Kpeng', 'rg-1orden', 'rg-1ordendod', 'rg-smith', 'rg-smithL', 'rg-integr', 'rg-tank', 'rg-tautemp', 'rg-opvarm', 'rg-OS2', 'rg-ts'],
         begreber: ['trinsvar', 'doedtid', 'tidskonstant', 'ordenssystem', 'selvregulerende', 'indsvingning', 'forstyrrelse'],
-        links: [PIDSIMULATOR],
       },
-      { titel: 'Regulatortyper', formler: ['rg-P', 'rg-Xp', 'rg-PI', 'rg-Dled', 'rg-ess'], begreber: ['regsloejfe', 'pv-sp', 'udgangssignal', 'direkte-invers', 'onoff', 'trestilling', 'p-reg', 'xp', 'offset', 'i-led', 'd-led', 'pid', 'windup'], links: [PIDSIMULATOR] },
-      { titel: 'Indstilling af regulatorer', formler: ['rg-zn', 'rg-znTi', 'rg-znPID', 'rg-zntrin', 'rg-zntrinTi', 'rg-simc', 'rg-simcTi', 'rg-lambda', 'rg-overshoot', 'rg-dekay'], begreber: ['ziegler', 'heilmann', 'indsvingning'], links: [PIDSIMULATOR] },
+      { titel: 'Regulatortyper', formler: ['rg-P', 'rg-Xp', 'rg-PI', 'rg-Dled', 'rg-ess'], begreber: ['regsloejfe', 'pv-sp', 'udgangssignal', 'direkte-invers', 'onoff', 'trestilling', 'p-reg', 'xp', 'offset', 'i-led', 'd-led', 'pid', 'windup'] },
+      { titel: 'Indstilling af regulatorer', formler: ['rg-zn', 'rg-znTi', 'rg-znPID', 'rg-zntrin', 'rg-zntrinTi', 'rg-simc', 'rg-simcTi', 'rg-lambda', 'rg-overshoot', 'rg-dekay'], begreber: ['ziegler', 'heilmann', 'indsvingning'] },
       { titel: 'Kaskade, feedforward og andre reguleringsformer', begreber: ['kaskade', 'forholdsreg', 'feedforward', 'dosispause'] },
       {
         titel: 'Ventiler og andre handleorganer',
