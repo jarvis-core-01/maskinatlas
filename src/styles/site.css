@@ -145,13 +145,13 @@ h3.label { margin: 1.75rem 0 .9rem; padding-bottom: .5rem; border-bottom: 1px so
   .menu-knap svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
   .site-header nav { order: 4; width: 100%; margin: 0; }
   .js .site-header:not(.menu-aaben) nav { display: none; }
-  .site-header nav { display: block; padding: .3rem 0 .2rem; }
+  .site-header nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; padding: .3rem 0 .2rem; }
   .site-header nav > a, .site-header nav .menu-panel a { display: block; padding: .6rem 0; font-size: 1.02rem; color: var(--heading); border-bottom: 1px solid var(--line); }
   .site-header nav a[aria-current='page'] { color: var(--accent-text); border-bottom-color: var(--accent); }
-  /* Opslagsværket står åbent, to og to, så alt kan nås med ét tryk fra menuen */
-  .menu-gruppe-knap, .menu-panel small { display: none; }
-  .menu-panel { padding: .9rem 0 .7rem; display: grid; gap: .8rem; }
-  .menu-panel ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  /* Alle punkter står to og to i samme net, også dem i opslagsværket, så alt kan nås med ét tryk, og der ikke bliver
+     huller mellem grupperne. Grupperne og deres overskrifter er kun til panelet på brede skærme. */
+  .menu-gruppe-knap, .menu-panel small, .menu-panel .lille { display: none; }
+  .menu-gruppe, .menu-panel, .menu-panel > div, .menu-panel ul, .menu-panel li { display: contents; }
 }
 /* Smalle telefoner: fire knapper og navnet skal stå på én linje */
 @media (max-width: 459px) {
