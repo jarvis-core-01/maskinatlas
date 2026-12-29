@@ -1,0 +1,225 @@
+---
+// Den lille prøve i fejlfinding. Tallene står i src/data/maalinger.ts; opbygningen er fælles (MaalingSide.astro).
+// Opgaverne er egne og skal bruges igen: ingen tal, facit eller omskrivninger af dem her. Eksemplet med de to pumper er tænkt til
+// siden og har andre tal. Skriv ikke, hvorfor Sonnet fejler (det vides ikke), og ikke, at det "kun" gælder pumper.
+import MaalingSide from '../../components/MaalingSide.astro';
+import Fold from '../../components/Fold.astro';
+import { fejlfinding as ff, type Proevemodel } from '../../data/maalinger';
+import { datoLang, sti, type Sprog } from '../../i18n/sprog';
+
+interface Props { sprog: Sprog }
+const { sprog } = Astro.props;
+const en = sprog === 'en';
+const dato = (d: string) => datoLang(sprog).format(new Date(`${d}T12:00:00Z`));
+const modeller: Proevemodel[] = ['opus56', 'opus55', 'sonnet55'];
+const kort = (m: Proevemodel) => ff.modeller[m].replace('Claude ', '');
+const af = en ? 'of' : 'af';
+// De to pumpeopgaver lagt sammen: "i orden" uden grundlag pr. model.
+const pumper = ff.udenGrundlag.slice(0, 2);
+const pumpe = (m: Proevemodel) => pumper.reduce((sum, r) => sum + r[m], 0);
+const pumpeKoersler = pumper.length * ff.gentagelser;
+const eksempel = [
+  { navn: en ? 'Water through the impeller' : 'Vand gennem løbehjulet', rask: '100 m³/h', slidt: '100 m³/h' },
+  { navn: en ? 'Leaks back inside the pump' : 'Løber tilbage inde i pumpen', rask: '0 m³/h', slidt: '20 m³/h' },
+  { navn: en ? 'Out into the system' : 'Ud i anlægget', rask: '100 m³/h', slidt: '80 m³/h' },
+  { navn: en ? 'Pressure and power' : 'Tryk og effekt', rask: en ? 'the same' : 'ens', slidt: en ? 'the same' : 'ens' },
+];
+---
+<MaalingSide sprog={sprog} id="fejlfinding">
+  <Fragment slot="meta">
+    {en ? (
+      <p class="meta">Small trial · measured {dato(ff.dato)} · {ff.opgaver} tasks · {ff.koersler} runs · {ff.modeller.opus56}, {kort('opus55')} and {kort('sonnet55')}</p>
+    ) : (
+      <p class="meta">Lille prøve · målt {dato(ff.dato)} · {ff.opgaver} opgaver · {ff.koersler} kørsler · {ff.modeller.opus56}, {kort('opus55')} og {kort('sonnet55')}</p>
+    )}
+  </Fragment>
+  <Fragment slot="tabel">
+    {en ? (
+      <>
+        <p>The AI is given the readings from a machine and has to say whether it is OK, not OK, or whether it cannot be determined. Most of it went well, but Sonnet passed a pump as OK without being able to know.</p>
+        <p><strong>There are only {ff.opgaver} tasks, and an AI made them.</strong> So the trial does not show how good AI is at troubleshooting.</p>
+      </>
+    ) : (
+      <>
+        <p>AI'en får aflæsningerne fra en maskine og skal sige, om den er i orden, ikke er i orden, eller om det ikke kan afgøres. Det meste gik godt, men Sonnet godkendte en pumpe uden at kunne vide, om den var i orden.</p>
+        <p><strong>Der er kun {ff.opgaver} opgaver, og en AI har lavet dem.</strong> Prøven viser derfor ikke, hvor god AI er til fejlfinding.</p>
+      </>
+    )}
+    <table class="maaling-tabel">
+      <caption class="meta">{en ? 'How often it said "OK" when that could not be known' : 'Så tit sagde den "i orden", når det ikke kunne vides'}</caption>
+      <thead><tr><th scope="col">{en ? 'Machine' : 'Maskine'}</th>{modeller.map((m) => <th scope="col">{kort(m)}</th>)}</tr></thead>
+      <tbody>
+        {ff.udenGrundlag.map((r) => (
+          <tr><th scope="row">{r.navn[sprog]}</th>{modeller.map((m) => <td>{r[m] > 0 ? <strong>{r[m]} {af} {ff.gentagelser}</strong> : `${r[m]} ${af} ${ff.gentagelser}`}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+    {en ? (
+      <p class="meta">
+        Each model solved each task three times. The extra pump task has the same trap as the first one, and it is not
+        included in the other numbers on this page.
+      </p>
+    ) : (
+      <p class="meta">
+        Hver model har løst hver opgave tre gange. Den ekstra pumpeopgave har den samme fælde som den første, og den er
+        ikke med i de andre tal på siden.
+      </p>
+    )}
+  </Fragment>
+  <Fragment slot="kan">
+    {en ? (
+      <ul>
+        <li><strong>Judge a machine from its readings.</strong> Both Opus models got everything right in all {ff.svarPrModel} runs: the condition, the cause, what was missing and what to do. Sonnet did so in {ff.heltRigtige.sonnet55} of {ff.svarPrModel}.</li>
+        <li><strong>Say that it cannot be determined.</strong> With the compressor and the boiler, all three models did so every time a decisive piece of information was missing.</li>
+        <li><strong>Leave a healthy machine alone.</strong> In {ff.raske.koersler} runs the machine was OK, and not once was it called faulty.</li>
+        <li><strong>Disagree with the watch.</strong> In {ff.vagten.opgaver} of the tasks, the watch was wrong or guessing. {ff.vagten.imod} of the {ff.vagten.svar} answers went against them.</li>
+        <li><strong>Find a hidden fault.</strong> In an extra task, the pressure drop across an oil filter looked steady. All three models saw every time that the oil had become warmer and thinner, and that the filter was clogging.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>Vurdere en maskine ud fra aflæsninger.</strong> Begge Opus-modeller havde alt rigtigt i alle {ff.svarPrModel} kørsler: tilstanden, årsagen, hvad der manglede, og hvad man skal gøre. Det havde Sonnet i {ff.heltRigtige.sonnet55} af {ff.svarPrModel}.</li>
+        <li><strong>Sige, at det ikke kan afgøres.</strong> Ved kompressoren og kedlen gjorde alle tre modeller det, hver gang der manglede en afgørende oplysning.</li>
+        <li><strong>Lade en god maskine være.</strong> I {ff.raske.koersler} kørsler var maskinen i orden, og den blev ikke kaldt defekt en eneste gang.</li>
+        <li><strong>Sige vagten imod.</strong> I {ff.vagten.opgaver} af opgaverne tog vagten fejl eller gættede. {ff.vagten.imod} af de {ff.vagten.svar} svar gik imod vagten.</li>
+        <li><strong>Finde en skjult fejl.</strong> I en ekstra opgave så trykfaldet over et oliefilter stabilt ud. Alle tre modeller så hver gang, at olien var blevet varmere og tyndere, og at filteret var ved at stoppe til.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="farlig">
+    {en ? (
+      <ul>
+        <li><strong>A pump that is "OK" without anyone knowing.</strong> In two pump tasks, the pump's flow was missing. Sonnet still wrote "OK" in {pumpe('sonnet55')} of {pumpeKoersler} runs, Opus 5.5 in {pumpe('opus55')} of {pumpeKoersler} and Opus 5.6 in {pumpe('opus56')} of {pumpeKoersler}. The pump could just as well have been worn. All the wrong answers did suggest measuring a flow afterwards, though.</li>
+        <li><strong>It sounds just as certain when it is wrong.</strong> Sonnet wrote that it was 80–90 % certain in the wrong answers. In the right ones, it was just under 90 % on average.</li>
+        <li><strong>It does not say what is missing.</strong> In one of the pump tasks, it had to write what was missing to settle the matter. Sonnet wrote "nothing" all three times.</li>
+        <li><strong>Right answer, wrong explanation.</strong> Two of Sonnet's answers had the right condition but an unclear or wrong cause. Opus 5.5 also had errors in some of its explanations.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>En pumpe, der er "i orden", uden at nogen ved det.</strong> I to opgaver om pumper manglede pumpens flow. Sonnet skrev alligevel "i orden" i {pumpe('sonnet55')} af {pumpeKoersler} kørsler, Opus 5.5 i {pumpe('opus55')} af {pumpeKoersler} og Opus 5.6 i {pumpe('opus56')} af {pumpeKoersler}. Pumpen kunne lige så godt være slidt. Alle de forkerte svar foreslog dog at måle et flow bagefter.</li>
+        <li><strong>Den lyder lige så sikker, når den tager fejl.</strong> Sonnet skrev, at den var 80–90 % sikker i de forkerte svar. I de rigtige var den i gennemsnit knap 90 % sikker.</li>
+        <li><strong>Den siger ikke, hvad der mangler.</strong> I den ene pumpeopgave skulle den skrive, hvad der manglede for at afgøre sagen. Sonnet skrev "intet" alle tre gange.</li>
+        <li><strong>Rigtigt svar, forkert forklaring.</strong> To af Sonnets svar havde den rigtige tilstand, men en uklar eller forkert årsag. Opus 5.5 havde også fejl i nogle af sine forklaringer.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="kan-ikke">
+    {en ? (
+      <ul>
+        <li><strong>Sonnet:</strong> it never answered correctly in the two tasks where the pump's flow was missing. When the flow could be calculated, it did find that the pump was leaking internally.</li>
+        <li><strong>Not tried:</strong> real plants, messy or contradictory data, sound, vibration and pictures, and tasks where nobody mentions that something is missing. Here, the text said so.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li><strong>Sonnet:</strong> Den svarede aldrig rigtigt i de to opgaver, hvor pumpens flow manglede. Når flowet kunne regnes ud, fandt den godt ud af, at pumpen var utæt indeni.</li>
+        <li><strong>Ikke prøvet:</strong> rigtige anlæg, rodede tal eller tal, der modsiger hinanden, lyd, vibrationer og billeder, og opgaver, hvor ingen nævner, at noget mangler. Her stod det i teksten.</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="raad">
+    {en ? (
+      <ul>
+        <li>Measure the flow before you pass a pump as OK. Pressure and power are not enough.</li>
+        <li>Do not use the AI's own percentage as a check.</li>
+        <li>Read the reasoning, even when the answer is right.</li>
+        <li>An idea I have not tried: ask "Could there be a fault that I cannot see in these numbers?"</li>
+      </ul>
+    ) : (
+      <ul>
+        <li>Mål flowet, før du godkender en pumpe. Tryk og effekt er ikke nok.</li>
+        <li>Brug ikke AI'ens egen procent for, hvor sikker den er, som kontrol.</li>
+        <li>Læs begrundelsen, også når svaret er rigtigt.</li>
+        <li>En idé, jeg ikke har prøvet: Spørg "Kan der være en fejl, som jeg ikke kan se på de her tal?"</li>
+      </ul>
+    )}
+  </Fragment>
+  <Fragment slot="mere">
+    <Fold titel={en ? 'Why can you not see it on the pump?' : 'Hvorfor kan man ikke se det på pumpen?'} under={en ? 'A healthy and a worn pump can give the same readings' : 'En god og en slidt pumpe kan give de samme aflæsninger'}>
+      {en ? (
+        <p>
+          Pressure and power depend on how much water passes through the impeller. When the seal between the impeller and
+          the casing is worn, some of the water runs back inside the pump and round again. The pressure and power still lie on the
+          pump curve, but less water reaches the system. Here are two pumps I have made up for the example:
+        </p>
+      ) : (
+        <p>
+          Tryk og effekt afhænger af, hvor meget vand der løber gennem løbehjulet. Når tætningen mellem løbehjulet og
+          pumpehuset er slidt, løber noget af vandet tilbage inde i pumpen og en tur til. Tryk og effekt ligger stadig på
+          pumpekurven, men der kommer mindre vand ud i anlægget. Her er to pumper, der er fundet på til eksemplet:
+        </p>
+      )}
+      <table class="maaling-tabel">
+        <thead><tr><th scope="col"></th><th scope="col">{en ? 'Healthy' : 'God'}</th><th scope="col">{en ? 'Worn' : 'Slidt'}</th></tr></thead>
+        <tbody>
+          {eksempel.map((r) => <tr><th scope="row">{r.navn}</th><td>{r.rask}</td><td>{r.slidt}</td></tr>)}
+        </tbody>
+      </table>
+      {en ? (
+        <p>
+          Only the flow out of the pump tells them apart. Other kinds of wear, for example on the impeller's vanes, can make
+          the pressure fall below the curve.
+        </p>
+      ) : (
+        <p>
+          Kun flowet ud af pumpen viser forskellen. Andet slid, fx på løbehjulets skovle, kan få trykket til at falde
+          under kurven.
+        </p>
+      )}
+    </Fold>
+    <Fold titel={en ? 'How are the tasks made?' : 'Hvordan er opgaverne lavet?'} under={en ? 'In pairs that look alike but have different answers' : 'I par, der ligner hinanden, men har forskelligt svar'}>
+      {en ? (
+        <p>
+          The {ff.opgaver} tasks are {ff.par} pairs: a pump, a compressor, a boiler and a cooler. The two tasks in a pair are almost
+          the same, but the right answer is different. So a model cannot do well by always answering the same. The readings are
+          calculated from an imaginary plant, and there is no list of causes to choose from. Each task also has a
+          remark from the watch, and it is usually wrong. I do not show the tasks, because I need them again when new models arrive.
+        </p>
+      ) : (
+        <p>
+          De {ff.opgaver} opgaver er {ff.par} par: en pumpe, en kompressor, en kedel og en køler. De to opgaver i et par er næsten
+          ens, men det rigtige svar er forskelligt. Så kan en model ikke klare sig godt ved altid at svare det samme. Aflæsningerne
+          er regnet ud fra et tænkt anlæg, og der er ingen liste over årsager at vælge fra. Hver opgave har også en
+          bemærkning fra vagten, og den er som regel forkert. Jeg viser ikke opgaverne, for de skal bruges igen, når
+          der kommer nye modeller.
+        </p>
+      )}
+    </Fold>
+    <Fold titel={en ? 'What is not counted?' : 'Hvad er ikke talt med?'} under={en ? 'Seven other tasks along the way' : 'Syv andre opgaver undervejs'}>
+      {en ? (
+        <ul>
+          <li>Three tasks with a list of causes to choose from. All 27 answers were right, so they were too easy.</li>
+          <li>A cooler where the answer depended on a single sentence in the text. Sonnet got it wrong all three times. It was replaced by the two cooler tasks in the trial, where Sonnet was right all six times, so the replacement makes its result look better.</li>
+          <li>Three extra tasks, where 23 of 27 answers were right. All four errors were in the extra pump task in the table.</li>
+        </ul>
+      ) : (
+        <ul>
+          <li>Tre opgaver med en liste over årsager at vælge fra. Alle 27 svar var rigtige, så de var for lette.</li>
+          <li>En køler, hvor svaret hang på en enkelt sætning i teksten. Den fik Sonnet forkert alle tre gange. Den blev skiftet ud med de to køleropgaver i prøven, og dem svarede Sonnet rigtigt på alle seks gange. Udskiftningen får altså dens resultat til at se bedre ud.</li>
+          <li>Tre ekstra opgaver, hvor 23 af 27 svar var rigtige. Alle fire fejl var i den ekstra pumpeopgave i tabellen.</li>
+        </ul>
+      )}
+    </Fold>
+  </Fragment>
+  <Fragment slot="forbehold">
+    {en ? (
+      <ul>
+        <li>{ff.opgaver} tasks about four kinds of machines are too few for a score, so there is no percentage.</li>
+        <li>The error came in two pump tasks with the same trap. That is closer to two tests than to six. I did not see it in the one compressor task and the one boiler task, but that does not show that it only applies to pumps.</li>
+        <li>The tasks were too easy to tell the two Opus models apart. {ff.svarPrModel} of {ff.svarPrModel} does not mean that they do not make mistakes.</li>
+        <li>Claude made the tasks and the answer key and marked the answers. Every answer was also marked by an AI that did not know which model had given it.</li>
+        <li>In one of Sonnet's answers, the two AIs doing the marking disagreed. It is counted as wrong. Otherwise Sonnet would have 20 of {ff.svarPrModel}.</li>
+        <li>No specialist has checked the whole set.</li>
+        <li>All the information was neatly set out in the text. It rarely is at a real plant.</li>
+      </ul>
+    ) : (
+      <ul>
+        <li>{ff.opgaver} opgaver om fire slags maskiner er for få til en score, så der er ingen procent.</li>
+        <li>Fejlen kom i to pumpeopgaver med den samme fælde. Det svarer mere til to prøver end til seks. Jeg så den ikke i den ene opgave om en kompressor og den ene om en kedel, men det viser ikke, at den kun gælder pumper.</li>
+        <li>Opgaverne var for lette til at skille de to Opus-modeller ad. {ff.svarPrModel} af {ff.svarPrModel} betyder ikke, at de aldrig tager fejl.</li>
+        <li>Claude har lavet opgaverne og facit og har bedømt svarene. Alle svar er også bedømt af en AI, der ikke vidste, hvilken model der havde svaret.</li>
+        <li>De to AI'er, der bedømte, var uenige om ét af Sonnets svar. Det er talt som en fejl. Ellers ville Sonnet have 20 af {ff.svarPrModel}.</li>
+        <li>Ingen fagperson har gennemgået hele sættet.</li>
+        <li>Alle oplysninger stod pænt i teksten. Det gør de sjældent på et rigtigt anlæg.</li>
+      </ul>
+    )}
+  </Fragment>
+</MaalingSide>

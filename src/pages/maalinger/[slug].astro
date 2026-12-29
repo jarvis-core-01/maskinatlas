@@ -1,9 +1,9 @@
 ---
 import Fag from '../../views/maalinger/Fag.astro';
-import { MAALINGER } from '../../data/maalinger';
+import { MAALING_SIDER } from '../../data/maalinger';
 
 export function getStaticPaths() {
-  return MAALINGER.map((m) => ({ params: { slug: m.slug.da }, props: { id: m.id } }));
+  return MAALING_SIDER.map((m) => ({ params: { slug: m.slug.da }, props: { id: m.id } }));
 }
 ---
 <Fag sprog="da" id={Astro.props.id} />

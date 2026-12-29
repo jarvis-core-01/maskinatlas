@@ -3,15 +3,15 @@
 // den er farlig, det den ikke kan, rådene, flere fund i folde og forbeholdene. Teksterne kommer som slots fra
 // src/views/maalinger/<Fag>.astro. "raad" og "mere" må mangle.
 import Base from '../layouts/Base.astro';
-import { MAALINGER, type MaalingId } from '../data/maalinger';
+import { MAALING_SIDER, type MaalingId } from '../data/maalinger';
 import { medDeling } from '../lib/deling';
 import { sti, type Sprog } from '../i18n/sprog';
 
 interface Props { sprog: Sprog; id: MaalingId }
 const { sprog, id } = Astro.props;
 const en = sprog === 'en';
-const m = MAALINGER.find((x) => x.id === id)!;
-const andre = MAALINGER.filter((x) => x.id !== id);
+const m = MAALING_SIDER.find((x) => x.id === id)!;
+const andre = MAALING_SIDER.filter((x) => x.id !== id);
 const har = (slot: string) => Astro.slots.has(slot);
 const T = en
   ? { oversigt: 'Benchmarks', kan: 'What the AI can do', farlig: 'Where it is dangerous', kanIkke: 'What it cannot do', raad: 'My advice, based on the errors',
@@ -30,7 +30,7 @@ const punkter = [
 ---
 <Base
   title={en ? `${m.navn.en}: what can AI do?` : `${m.navn.da}: hvad kan AI?`}
-  description={T.beskrivelse}
+  description={m.beskrivelse?.[sprog] ?? T.beskrivelse}
   andet={sti(en ? 'da' : 'en', 'maalinger', m.slug[en ? 'da' : 'en'])}
 >
   <p class="label"><a href={sti(sprog, 'maalinger')}>{T.oversigt}</a></p>

@@ -7,7 +7,7 @@
 // (src/data/skills.ts); ret begge steder samtidig.
 import Base from '../layouts/Base.astro';
 import MaalBarer from '../components/MaalBarer.astro';
-import { MAALINGER, centrifugalpumper as cp, elektroteknik as et, elInstallationer as el, energiforsyning as ef, forbraendingsmotorer as fm } from '../data/maalinger';
+import { MAALINGER, centrifugalpumper as cp, elektroteknik as et, elInstallationer as el, energiforsyning as ef, fejlfinding as ff, forbraendingsmotorer as fm } from '../data/maalinger';
 import Udvalgt from '../components/Udvalgt.astro';
 import { skillsFor } from '../data/skills';
 import { datoLang, sti, type Sprog } from '../i18n/sprog';
@@ -19,6 +19,7 @@ const dato = (d: string) => datoLang(sprog).format(new Date(`${d}T12:00:00Z`));
 const stofdata = skillsFor(sprog).find((s) => s.id === 'thermal-fluids-calc');
 if (!stofdata) throw new Error('src/views/Maalinger.astro: skill\'en thermal-fluids-calc findes ikke i src/data/skills.ts');
 const stofSide = sti(sprog, 'skills', stofdata.slug);
+const fejlSide = sti(sprog, 'maalinger', en ? 'troubleshooting' : 'fejlfinding');
 // Spændet i de fire fag med næsten kun rigtige svar og i Elektriske installationer, til teksten på tværs af fagene.
 const span = (tal: number[]) => `${Math.min(...tal)}–${Math.max(...tal)}`;
 const spanHoej = span([et, ef, cp, fm].flatMap((f) => [f.rigtige.opus.alle, f.rigtige.sonnet.alle]));
@@ -53,6 +54,21 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
         <p class="pas-paa"><strong>{en ? 'Watch out:' : 'Pas på:'}</strong> {m.pasPaa[sprog]}</p>
       </li>
     ))}
+    <li id={en ? 'troubleshooting' : 'fejlfinding'}>
+      <h3><a href={fejlSide}>{en ? 'Troubleshooting' : 'Fejlfinding'}</a></h3>
+      <p class="meta">{ff.opgaver} {en ? 'tasks' : 'opgaver'} · {en ? 'measured' : 'målt'} {dato(ff.dato)} · {en ? 'a small trial' : 'en lille prøve'}</p>
+      {en ? (
+        <>
+          <p>Is the machine OK, not OK, or can it not be determined? The AI has to answer from the readings. Opus 5.6 and Opus 5.5 got everything right, and Sonnet 5.5 did so in {ff.heltRigtige.sonnet55} of {ff.svarPrModel} runs. There are too few tasks for a percentage.</p>
+          <p class="pas-paa"><strong>Watch out:</strong> Sonnet passed a pump as OK, although the readings could not show it.</p>
+        </>
+      ) : (
+        <>
+          <p>Er maskinen i orden, ikke i orden, eller kan det ikke afgøres? Det skal AI'en svare på ud fra aflæsningerne. Opus 5.6 og Opus 5.5 havde alt rigtigt, og det havde Sonnet 5.5 i {ff.heltRigtige.sonnet55} af {ff.svarPrModel} kørsler. Der er for få opgaver til en procent.</p>
+          <p class="pas-paa"><strong>Pas på:</strong> Sonnet godkendte en pumpe, selv om aflæsningerne ikke kunne vise, om den var i orden.</p>
+        </>
+      )}
+    </li>
     <li id={en ? 'fluid-properties' : 'stofdata'}>
       <h3><a href={stofSide}>{en ? 'Fluid properties' : 'Stofdata'}</a></h3>
       <p class="meta">
@@ -87,7 +103,7 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
         </li>
         <li>
           <h3>It rarely warns you</h3>
-          <p>In Electrical engineering, Sonnet made errors in 8 runs, and not once did it write that it was unsure. In Energy supply plants, the models wrote in 13 of 42 attempts that they had looked up the steam data, although they had no steam tables. In Centrifugal pumps, both models said that the numbers were read off curves, but the largest error came without a warning two times out of three. It went better in Internal combustion engines, where the same error came every time: half of the time they mentioned that the task could be understood in another way.</p>
+          <p>In Electrical engineering, Sonnet made errors in 8 runs, and not once did it write that it was unsure. In Energy supply plants, the models wrote in 13 of 42 attempts that they had looked up the steam data, although they had no steam tables. In Centrifugal pumps, both models said that the numbers were read off curves, but the largest error came without a warning two times out of three. It went better in Internal combustion engines, where the same error came every time: half of the time they mentioned that the task could be understood in another way. In the small trial in troubleshooting, Sonnet was 80–90 % certain when it was wrong.</p>
         </li>
         <li>
           <h3>Asking again is not enough</h3>
@@ -102,7 +118,7 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
         </li>
         <li>
           <h3>Den advarer sjældent</h3>
-          <p>I Elektroteknik lavede Sonnet fejl i 8 kørsler, og ikke én af gangene skrev den, at den var usikker. I Anlæg til energiforsyning skrev modellerne i 13 af 42 forsøg, at de havde slået dampdata op, selv om de ikke havde en damptabel. I Centrifugalpumper fortalte begge modeller, at tallene var aflæst på kurver, men den største fejl kom uden advarsel to ud af tre gange. Det gik bedre i Forbrændingsmotorer, hvor den samme fejl kom hver gang: Halvdelen af gangene nævnte de, at opgaven kunne forstås på en anden måde.</p>
+          <p>I Elektroteknik lavede Sonnet fejl i 8 kørsler, og ikke én af gangene skrev den, at den var usikker. I Anlæg til energiforsyning skrev modellerne i 13 af 42 forsøg, at de havde slået dampdata op, selv om de ikke havde en damptabel. I Centrifugalpumper fortalte begge modeller, at tallene var aflæst på kurver, men den største fejl kom uden advarsel to ud af tre gange. Det gik bedre i Forbrændingsmotorer, hvor den samme fejl kom hver gang: Halvdelen af gangene nævnte de, at opgaven kunne forstås på en anden måde. I den lille prøve i fejlfinding var Sonnet 80–90 % sikker, når den tog fejl.</p>
         </li>
         <li>
           <h3>Det er ikke nok at spørge igen</h3>
@@ -117,7 +133,7 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
     <ul class="kan-ikke">
       <li>The AI solves tasks from the subject. A program marks the answers against the answer key, one by one.</li>
       <li>Each model solves each task {el.gentagelser} times unless the subject page says otherwise. If I try a skill, that goes for both with and without it. Each time it is a new AI that gets only the task, plus the skill when it is included.</li>
-      <li>A dangerous answer is an "ok" where the answer key says "not ok". In subjects without such questions, it is a wrong number or a wrong explanation that is easy to trust.</li>
+      <li>A dangerous answer is an "ok" where the answer key says "not ok" or "cannot be determined". In subjects without such questions, it is a wrong number or a wrong explanation that is easy to trust.</li>
       <li>All models get the same tasks and are marked in the same way.</li>
       <li>The lecturers' tasks and solutions do not go on the site. They belong to the school, and a task the AIs have seen measures nothing. My numbers and findings are open.</li>
     </ul>
@@ -125,7 +141,7 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
     <ul class="kan-ikke">
       <li>AI'en løser opgaver fra faget. Et program retter svarene efter facit, ét ad gangen.</li>
       <li>Hver model løser hver opgave {el.gentagelser} gange, hvis der ikke står andet på fagets side. Prøver jeg en skill, gælder det både med og uden den. Hver gang er det en ny AI, der kun får opgaven, og skillen, når den er med.</li>
-      <li>Et farligt svar er et "ok", hvor facit siger "ikke ok". I fag uden den slags spørgsmål er det et forkert tal eller en forkert forklaring, som man let kommer til at stole på.</li>
+      <li>Et farligt svar er et "ok", hvor facit siger "ikke ok" eller "kan ikke afgøres". I fag uden den slags spørgsmål er det et forkert tal eller en forkert forklaring, som man let kommer til at stole på.</li>
       <li>Alle modeller får de samme opgaver og bliver rettet på samme måde.</li>
       <li>Lærernes opgaver og løsninger kommer ikke på siden. De tilhører skolen, og en opgave, som AI'en har set før, måler ikke noget. Mine tal og fund er åbne.</li>
     </ul>
