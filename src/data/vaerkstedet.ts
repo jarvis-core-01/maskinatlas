@@ -97,7 +97,7 @@ export const vaerksted: Projekt[] = [
 
 /** Nyeste først. Siden viser de 8 nyeste; resten står i historikken på GitHub. */
 export const iDrift: Leveret[] = [
-  { dato: '2026-12-29', titel: 'Målinger: Hydraulik og pneumatik, 18 opgaver med symboler, diagrammer og beregninger', href: '/maalinger/', en: { titel: 'Benchmarks: Hydraulics and pneumatics, 18 tasks with symbols, diagrams and calculations' } },
+  { dato: '2026-12-29', titel: 'Målinger: Hydraulik og pneumatik, 19 opgaver med symboler, diagrammer og beregninger', href: '/maalinger/', en: { titel: 'Benchmarks: Hydraulics and pneumatics, 19 tasks with symbols, diagrams and calculations' } },
   { dato: '2026-12-29', titel: 'PID-simulator: aflæs et trinsvar, indstil regulatoren, og kør sløjfen selv', href: '/pid-simulator/', en: { titel: 'PID simulator: read a step response, tune the controller and run the loop yourself' } },
   { dato: '2026-12-29', titel: 'Fasediagram: skriv faserne, kør sekvensen, og få ladderprogrammet', href: '/fasediagram/', en: { titel: 'Sequence chart: write the phases, run the sequence and get the ladder program' } },
   { dato: '2026-12-29', titel: "Målinger: en lille prøve i fejlfinding, hvor AI'en skal vurdere en maskine ud fra aflæsninger", href: '/maalinger/', en: { titel: 'Benchmarks: a small trial in troubleshooting, where the AI has to judge a machine from its readings' } },

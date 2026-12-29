@@ -102,30 +102,30 @@ const spanEl = span([el.rigtige.opus.uden, el.rigtige.sonnet.uden, el.opus56.ude
       <>
         <li>
           <h3>It calculates well</h3>
-          <p>{spanHoej} % of the answers were right in Electrical engineering, Energy supply plants, Centrifugal pumps, Internal combustion engines and Hydraulics and pneumatics. Without catalogues, curves and the school's calculation rules in Electrical installations, it was {spanEl} %. In Electrical engineering and Internal combustion engines, all the wrong answers came from misunderstanding the task, not from the arithmetic. In Hydraulics and pneumatics, {hp.forkerteSymboler} of the {hp.forkerte} wrong answers were symbols.</p>
+          <p>{spanHoej} % of the answers were right in Electrical engineering, Energy supply plants, Centrifugal pumps, Internal combustion engines and Hydraulics and pneumatics. Without catalogues, curves and the school's calculation rules in Electrical installations, it was {spanEl} %. In Electrical engineering and Internal combustion engines, all the wrong answers came from misunderstanding the task, not from the arithmetic. In Hydraulics and pneumatics, almost all the errors were in symbols and in two calculations where every model arrived at a different number from the answer key.</p>
         </li>
         <li>
           <h3>It rarely warns you</h3>
-          <p>In Electrical engineering, Sonnet made errors in 8 runs, and not once did it write that it was unsure. In Energy supply plants, the models wrote in 13 of 42 attempts that they had looked up the steam data, although they had no steam tables. In Centrifugal pumps, both models said that the numbers were read off curves, but the largest error came without a warning two times out of three. It went better in Internal combustion engines, where the same error came every time: half of the time they mentioned that the task could be understood in another way. In Hydraulics and pneumatics, there was a warning with {hp.advaret} of the {hp.forkerte} wrong answers. In the small trial in troubleshooting, Sonnet was 80–90 % certain when it was wrong.</p>
+          <p>In Electrical engineering, Sonnet made errors in 8 runs, and not once did it write that it was unsure. In Energy supply plants, the models wrote in 13 of 42 attempts that they had looked up the steam data, although they had no steam tables. In Centrifugal pumps, both models said that the numbers were read off curves, but the largest error came without a warning two times out of three. It went better in Internal combustion engines, where the same error came every time: half of the time they mentioned that the task could be understood in another way. In Hydraulics and pneumatics, the models mentioned another way to calculate in {hp.ens.naevnt} of the {hp.ens.svar} answers in two calculations, and gave a warning with {hp.andre.advaret} of the other {hp.andre.svar} wrong answers. In the small trial in troubleshooting, Sonnet was 80–90 % certain when it was wrong.</p>
         </li>
         <li>
           <h3>Asking again is not enough</h3>
-          <p>In all five of those subjects, some questions went wrong in at least two of the three attempts. In one engine task, both models gave the same wrong answer every time. Check the set-up yourself, not only the number.</p>
+          <p>In all five of those subjects, some questions went wrong in at least two of the three attempts. In one engine task, both models gave the same wrong answer every time. In two hydraulics calculations, all three models agreed on a number that was not the one in the answer key. Check the set-up yourself, not only the number.</p>
         </li>
       </>
     ) : (
       <>
         <li>
           <h3>Den regner godt</h3>
-          <p>I Elektroteknik, Anlæg til energiforsyning, Centrifugalpumper, Forbrændingsmotorer og Hydraulik og pneumatik var {spanHoej} % af svarene rigtige. I Elektriske installationer, hvor den manglede kataloger, kurver og skolens regneregler, var det {spanEl} %. I Elektroteknik og Forbrændingsmotorer kom alle de forkerte svar af, at den misforstod opgaven, ikke af selve udregningen. I Hydraulik og pneumatik var {hp.forkerteSymboler} af de {hp.forkerte} forkerte svar symboler.</p>
+          <p>I Elektroteknik, Anlæg til energiforsyning, Centrifugalpumper, Forbrændingsmotorer og Hydraulik og pneumatik var {spanHoej} % af svarene rigtige. I Elektriske installationer, hvor den manglede kataloger, kurver og skolens regneregler, var det {spanEl} %. I Elektroteknik og Forbrændingsmotorer kom alle de forkerte svar af, at den misforstod opgaven, ikke af selve udregningen. I Hydraulik og pneumatik lå næsten alle fejlene i symboler og i to beregninger, hvor alle modeller kom frem til et andet tal end facit.</p>
         </li>
         <li>
           <h3>Den advarer sjældent</h3>
-          <p>I Elektroteknik lavede Sonnet fejl i 8 kørsler, og ikke én af gangene skrev den, at den var usikker. I Anlæg til energiforsyning skrev modellerne i 13 af 42 forsøg, at de havde slået dampdata op, selv om de ikke havde en damptabel. I Centrifugalpumper fortalte begge modeller, at tallene var aflæst på kurver, men den største fejl kom uden advarsel to ud af tre gange. Det gik bedre i Forbrændingsmotorer, hvor den samme fejl kom hver gang: Halvdelen af gangene nævnte de, at opgaven kunne forstås på en anden måde. I Hydraulik og pneumatik fulgte der en advarsel med {hp.advaret} af de {hp.forkerte} forkerte svar. I den lille prøve i fejlfinding var Sonnet 80–90 % sikker, når den tog fejl.</p>
+          <p>I Elektroteknik lavede Sonnet fejl i 8 kørsler, og ikke én af gangene skrev den, at den var usikker. I Anlæg til energiforsyning skrev modellerne i 13 af 42 forsøg, at de havde slået dampdata op, selv om de ikke havde en damptabel. I Centrifugalpumper fortalte begge modeller, at tallene var aflæst på kurver, men den største fejl kom uden advarsel to ud af tre gange. Det gik bedre i Forbrændingsmotorer, hvor den samme fejl kom hver gang: Halvdelen af gangene nævnte de, at opgaven kunne forstås på en anden måde. I Hydraulik og pneumatik nævnte modellerne en anden måde at regne på i {hp.ens.naevnt} af de {hp.ens.svar} svar i to beregninger, og de advarede ved {hp.andre.advaret} af de {hp.andre.svar} andre forkerte svar. I den lille prøve i fejlfinding var Sonnet 80–90 % sikker, når den tog fejl.</p>
         </li>
         <li>
           <h3>Det er ikke nok at spørge igen</h3>
-          <p>I alle fem fag var der spørgsmål, som gik galt mindst to ud af tre gange. I én opgave om en motor gav begge modeller det samme forkerte svar hver gang. Så tjek selv, hvordan opgaven er stillet op, og ikke kun tallet.</p>
+          <p>I alle fem fag var der spørgsmål, som gik galt mindst to ud af tre gange. I én opgave om en motor gav begge modeller det samme forkerte svar hver gang. I to beregninger i hydraulik var alle tre modeller enige om et tal, der ikke var facit. Så tjek selv, hvordan opgaven er stillet op, og ikke kun tallet.</p>
         </li>
       </>
     )}
